@@ -59,6 +59,7 @@ export interface SubagentUiProjector {
   }) => void;
   recordToolEvent: (event: ChatAgentToolEvent) => void;
   finalize: (outcome?: "completed" | "failed" | "cancelled") => ChatSwarmState | undefined;
+  flushPersistence: () => Promise<void>;
   getSnapshot: () => ChatSwarmState | undefined;
 }
 
@@ -133,6 +134,7 @@ export function createSubagentUiProjector(params: {
   };
 
   const ensureStarted = (goal?: string) => {
+    if (finalized) return;
     if (goal?.trim()) {
       state.goal = goal.trim().slice(0, 160);
     }
@@ -154,6 +156,7 @@ export function createSubagentUiProjector(params: {
   };
 
   const setGoal = (goal: string) => {
+    if (finalized) return;
     const trimmed = goal.trim().slice(0, 160);
     if (!trimmed) return;
     state.goal = trimmed;
@@ -172,6 +175,7 @@ export function createSubagentUiProjector(params: {
   };
 
   const upsertAgent: SubagentUiProjector["upsertAgent"] = (input) => {
+    if (finalized) return;
     if (!started) ensureStarted();
     const existingIndex = state.agents.findIndex((a) => a.id === input.id);
     if (existingIndex < 0 && state.agents.length >= MAX_UI_AGENTS) {
@@ -219,6 +223,7 @@ export function createSubagentUiProjector(params: {
   };
 
   const appendMessage: SubagentUiProjector["appendMessage"] = (input) => {
+    if (finalized) return;
     if (!started) ensureStarted();
     const message: ChatAgentMessage = {
       id: (input.id ?? `${swarmId}-msg-${state.messages.length + 1}`).slice(0, 96),
@@ -263,6 +268,7 @@ export function createSubagentUiProjector(params: {
   };
 
   const recordToolEvent: SubagentUiProjector["recordToolEvent"] = (event) => {
+    if (finalized) return;
     if (!started) ensureStarted();
     const toolEvent: ChatAgentToolEvent = {
       id: event.id.slice(0, 120),
@@ -299,19 +305,27 @@ export function createSubagentUiProjector(params: {
   const finalize = (
     outcome: "completed" | "failed" | "cancelled" = "completed"
   ): ChatSwarmState | undefined => {
-    if (!started) return undefined;
+    if (!started) {
+      finalized = true;
+      return undefined;
+    }
     if (!finalized) {
       finalized = true;
-      for (const agent of state.agents) {
+      for (const [index, agent] of state.agents.entries()) {
         if (agent.status === "running" || agent.status === "queued") {
-          agent.status = "cancelled";
-          agent.summary = "Parent run ended before this subagent completed.";
+          // Previously emitted events and queued writes retain their original status.
+          const cancelled: ChatSubagentNode = {
+            ...agent,
+            status: "cancelled",
+            summary: "Parent run ended before this subagent completed.",
+          };
+          state.agents[index] = cancelled;
           params.onProgress?.({
             type: "swarm_agent_update",
             swarmId: state.swarmId,
-            agent: { ...agent },
+            agent: cancelled,
           });
-          persistAgentNode(agent);
+          persistAgentNode(cancelled);
         }
       }
       setPhase(outcome);
@@ -327,11 +341,14 @@ export function createSubagentUiProjector(params: {
   return {
     ensureStarted,
     setGoal,
-    setPhase,
+    setPhase: (phase) => {
+      if (!finalized) setPhase(phase);
+    },
     upsertAgent,
     appendMessage,
     recordToolEvent,
     finalize,
+    flushPersistence: () => persistenceChain,
     getSnapshot: () =>
       started
         ? {

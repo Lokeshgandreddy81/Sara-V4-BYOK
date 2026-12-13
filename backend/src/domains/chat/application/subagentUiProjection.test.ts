@@ -48,3 +48,36 @@ for (const outcome of ["completed", "failed", "cancelled"] as const) {
     );
   });
 }
+
+test("finalized projections ignore late worker events and preserve earlier event values", () => {
+  const updates: { status: string }[] = [];
+  let eventCount = 0;
+  const projector = createSubagentUiProjector({
+    onProgress(event) {
+      eventCount++;
+      if (event.type === "swarm_agent_update") updates.push(event.agent);
+    },
+  });
+  const worker = { id: "worker", name: "Researcher", role: "research", objective: "Read evidence" };
+  projector.upsertAgent({ ...worker, status: "running" });
+  const final = projector.finalize("failed");
+  const count = eventCount;
+  projector.ensureStarted("late start");
+  projector.setGoal("late goal");
+  projector.setPhase("deliberating");
+  projector.upsertAgent({ ...worker, status: "completed", summary: "late result" });
+  projector.appendMessage({ from: "worker", to: "Sara", content: "late message" });
+  projector.recordToolEvent({
+    id: "late",
+    agentId: "worker",
+    toolName: "Read",
+    status: "completed",
+    summary: "late",
+  });
+  assert.deepEqual(projector.finalize("completed"), final);
+  assert.equal(eventCount, count);
+  assert.deepEqual(
+    updates.map((agent) => agent.status),
+    ["running", "cancelled"]
+  );
+});

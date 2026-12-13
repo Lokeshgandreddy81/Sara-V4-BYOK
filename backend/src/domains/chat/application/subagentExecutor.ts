@@ -933,6 +933,50 @@ export function createSubagentToolCoordinator(
     return allowed;
   };
 
+  const releaseInstanceResources = async (inst: ManagedSubagentInstance): Promise<boolean> => {
+    if (inst.persistentToolkit) {
+      const toolkitToClose = inst.persistentToolkit;
+      inst.persistentToolkit = null;
+      await toolkitToClose.dispose().catch(() => undefined);
+    }
+    let deletedWorkspace = false;
+    if (inst.record.workspaceMode !== "inherit" && inst.record.isolatedRootDir) {
+      await cleanupSubagentWorkspace(
+        {
+          mode: inst.record.workspaceMode,
+          workspaceDir: inst.record.workspaceDir,
+          isolatedRootDir: inst.record.isolatedRootDir,
+          ...(inst.record.isGitWorktree !== undefined
+            ? { isGitWorktree: inst.record.isGitWorktree }
+            : {}),
+        },
+        parentWorkspaceDir
+      );
+      deletedWorkspace = true;
+    }
+
+    return deletedWorkspace;
+  };
+
+  const stopInstance = (inst: ManagedSubagentInstance) => {
+    inst.controller?.abort("subagent_killed");
+    inst.pendingMessages.length = 0;
+    inst.steeringQueue.length = 0;
+    inst.record.status = "killed";
+    inst.record.updatedAt = Date.now();
+    inst.record.finishedAt = inst.record.updatedAt;
+    inst.record.logs.push({
+      timestamp: inst.record.updatedAt,
+      event: "killed",
+      detail: `Subagent ${inst.record.role} killed.`,
+    });
+
+    for (const wake of inst.wakeupWaiters) wake();
+    inst.wakeupWaiters.clear();
+    for (const wait of inst.completionWaiters) wait(inst.record);
+    inst.completionWaiters.clear();
+  };
+
   const killSubtree = async (
     targetId: string,
     callerParentAgentId: string | null,
@@ -951,43 +995,8 @@ export function createSubagentToolCoordinator(
       await killSubtree(childId, inst.record.conversationId, true);
     }
 
-    inst.controller?.abort("subagent_killed");
-    inst.pendingMessages.length = 0;
-    inst.steeringQueue.length = 0;
-    if (inst.persistentToolkit) {
-      const toolkitToClose = inst.persistentToolkit;
-      inst.persistentToolkit = null;
-      await toolkitToClose.dispose().catch(() => undefined);
-    }
-    inst.record.status = "killed";
-    inst.record.updatedAt = Date.now();
-    inst.record.finishedAt = inst.record.updatedAt;
-    inst.record.logs.push({
-      timestamp: inst.record.updatedAt,
-      event: "killed",
-      detail: `Subagent ${inst.record.role} killed.`,
-    });
-
-    for (const wake of inst.wakeupWaiters) wake();
-    inst.wakeupWaiters.clear();
-    for (const wait of inst.completionWaiters) wait(inst.record);
-    inst.completionWaiters.clear();
-
-    let deletedWorkspace = false;
-    if (inst.record.workspaceMode !== "inherit" && inst.record.isolatedRootDir) {
-      await cleanupSubagentWorkspace(
-        {
-          mode: inst.record.workspaceMode,
-          workspaceDir: inst.record.workspaceDir,
-          isolatedRootDir: inst.record.isolatedRootDir,
-          ...(inst.record.isGitWorktree !== undefined
-            ? { isGitWorktree: inst.record.isGitWorktree }
-            : {}),
-        },
-        parentWorkspaceDir
-      );
-      deletedWorkspace = true;
-    }
+    stopInstance(inst);
+    const deletedWorkspace = await releaseInstanceResources(inst);
 
     params.onProgress?.({
       type: "activity",
@@ -1474,6 +1483,8 @@ export function createSubagentToolCoordinator(
             }
           }
 
+          if (disposed) return;
+          combinedSignal.throwIfAborted();
           const turnUsage = recordTurnUsage(inst.record.resolvedModel, subResult.usage);
           if (turnUsage) {
             const prev = inst.record.usage;
@@ -1492,7 +1503,8 @@ export function createSubagentToolCoordinator(
           inst.record.updatedAt = Date.now();
         }
 
-        if (inst.record.status === "killed") return;
+        if (disposed || inst.record.status === "killed") return;
+        combinedSignal.throwIfAborted();
         const subtreeStillRunning = hasActiveChildren(inst.record.conversationId);
         if (subtreeStillRunning) {
           inst.record.subtreeStillRunning = true;
@@ -2800,20 +2812,24 @@ export function createSubagentToolCoordinator(
       scheduleCoordinator.dispose();
       for (const wake of rootWakeupWaiters) wake();
       rootWakeupWaiters.clear();
-      await workflowExecutor.dispose();
-      await workflowReadToolkit.dispose();
-      await swarmManager.dispose();
-      const topLevel = getDirectChildren(null);
-      for (const child of topLevel) {
-        if (child.record.status !== "killed") {
-          await killSubtree(child.record.conversationId, null, true);
-        } else if (child.persistentToolkit) {
-          const toolkitToClose = child.persistentToolkit;
-          child.persistentToolkit = null;
-          await toolkitToClose.dispose().catch(() => undefined);
+      // A parent exception can bypass normal finalization. Seal the projection before
+      // aborting unfinished turns so their late callbacks cannot rewrite history.
+      uiProjector.finalize("cancelled");
+      try {
+        await workflowExecutor.dispose();
+        await workflowReadToolkit.dispose();
+        await swarmManager.dispose();
+        // Children are inserted after parents. Release nested workspaces first,
+        // including descendants of workers that have already settled.
+        for (const child of [...instances.values()].reverse()) {
+          if (child.record.status === "killed") continue;
+          if (child.record.status === "running") stopInstance(child);
+          await releaseInstanceResources(child);
         }
+        await closeMcpBindings(params.mcpBindings);
+      } finally {
+        await uiProjector.flushPersistence();
       }
-      await closeMcpBindings(params.mcpBindings);
     },
   };
 }

@@ -4,7 +4,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 
 ## Milestone 1 · Trust and reliability
 
-- [ ] F01 Preserve completed and failed outcomes during cleanup
+- [x] F01 Preserve completed and failed outcomes during cleanup
 - [ ] F02 Require explicit permission modes
 - [ ] F03 Gate Python workflows on isolated execution
 - [ ] F04 Require per-request provider and endpoint consent
@@ -68,6 +68,8 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - Coordinator owns the shared contracts, provider boundary, integration checks, documentation and commits.
 
 ## Verification log
+
+- F01 30 executor and projection tests passed. Original success and failure probes now end with their true terminal statuses.
 
 ## Known issues
 

@@ -14,6 +14,7 @@ import {
 import { runAnthropicToolLoop } from "../../skills/application/anthropicToolLoop.js";
 import { SubagentTypeRegistry, resolveSubagentModel } from "./subagentPrimitives.js";
 import { validateBrowserUrl, detectBrowserGate } from "./subagentBuiltinTypes.js";
+import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
 import { cancelActiveSwarmAgent } from "./activeSwarmRegistry.js";
 import {
   computeNextCronFireMs,
@@ -1844,4 +1845,103 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
     setDefaultDaemonSchedulePersister(null);
     await coordinator.dispose();
   }
+});
+
+test("coordinator disposal preserves settled results and flushes delayed writes before reload", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-dispose-"));
+  const parentWorkspaceDir = path.join(base, "workspace");
+  await fs.mkdir(parentWorkspaceDir);
+  const db = openChatDatabase(":memory:");
+  const repo = new SubagentRunRepository(db);
+  const userId = "dispose-user";
+  const conversationId = "dispose-conversation";
+  const write = repo.upsertRun.bind(repo);
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  t.mock.method(repo, "upsertRun", async (...args: Parameters<typeof write>) => {
+    await gate;
+    if (args[1].status === "cancelled")
+      await new Promise<void>((resolve) => setTimeout(resolve, 30));
+    return write(...args);
+  });
+
+  let aborted = false;
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId,
+    userId,
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir,
+    subagentPersistence: { userId, conversationId, repository: repo },
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unused" }),
+    runToolLoop: async ({ messages, signal }) => {
+      const prompt = String(messages[0]?.content);
+      if (prompt.includes("fail-worker")) throw new Error("fixture failure");
+      if (prompt.includes("hold-worker")) {
+        await new Promise<void>((resolve) => {
+          signal?.addEventListener(
+            "abort",
+            () => {
+              aborted = true;
+              resolve();
+            },
+            { once: true }
+          );
+        });
+      }
+      return { finalText: "Verified answer" };
+    },
+  });
+  t.after(async () => {
+    release();
+    await coordinator.dispose();
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+  });
+
+  for (const role of ["done", "fail", "hold"]) {
+    const result = await coordinator.executeTool("invoke_subagent", {
+      TypeName: "research",
+      Role: role,
+      Prompt: role + "-worker",
+      Workspace: "branch",
+    });
+    assert.ok(!result.isError, result.content);
+    if (role !== "hold") await coordinator.waitForPendingWakeup();
+  }
+
+  const snapshot = coordinator.finalizeUiProjection("completed");
+  assert.deepEqual(
+    snapshot?.agents.map((a) => a.status),
+    ["completed", "failed", "cancelled"]
+  );
+  const disposing = coordinator.dispose();
+  release();
+  await disposing;
+
+  assert.ok(aborted);
+  assert.deepEqual(coordinator.getSwarmStateSnapshot(), snapshot);
+  assert.deepEqual(
+    coordinator.listDirectRecords().map((a) => a.status),
+    ["completed", "failed", "killed"]
+  );
+  assert.deepEqual(await fs.readdir(path.join(base, "subagents")), []);
+  const runs = await new SubagentRunRepository(db).listByConversation(userId, conversationId);
+  assert.equal(runs.length, 3);
+  for (const agent of snapshot!.agents) {
+    const stored = runs.find((row) => row.id === agent.id);
+    assert.equal(stored?.status, agent.status);
+    assert.equal(stored?.summary, agent.summary);
+    assert.ok(stored?.finishedAt);
+  }
+  assert.equal(
+    runs.find((row) => row.role === "done")?.messages.at(-1)?.content,
+    "Verified answer"
+  );
+  assert.match(runs.find((row) => row.role === "fail")?.error ?? "", /fixture failure/);
 });
