@@ -319,6 +319,10 @@ async function runAnthropicSkillsToolLoop(params: {
               .map(({ role, content }) => ({ role, content })),
       runToolLoop: (loopParams) => {
         const loopProvider = loopParams.provider ?? params.effectiveProvider;
+        const switchingProvider = loopProvider !== params.effectiveProvider;
+        if (switchingProvider && (!loopParams.apiKey || !loopParams.baseUrl)) {
+          throw new Error("Fallback provider requires its own credential and endpoint.");
+        }
         const requestedModel = loopParams.model?.trim();
         const registeredModel = requestedModel ? MODEL_REGISTRY[requestedModel] : undefined;
         const useRegisteredModel =
@@ -335,9 +339,9 @@ async function runAnthropicSkillsToolLoop(params: {
             injectedApiKey: loopParams.apiKey || params.options.injectedApiKey,
             injectedBaseUrl: loopParams.baseUrl || params.options.injectedBaseUrl,
             allowLocalHttpForTests: params.options.allowLocalHttpForTests,
-          }) ?? primaryAdapter;
+          }) ?? (switchingProvider ? null : primaryAdapter);
         if (!subAdapter) {
-          if (params.effectiveProvider === "anthropic") {
+          if (!switchingProvider && params.effectiveProvider === "anthropic") {
             return runAnthropicToolLoop({
               ...loopParams,
               repo: params.skillRepo,

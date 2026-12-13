@@ -7,7 +7,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F01 Preserve completed and failed outcomes during cleanup
 - [x] F02 Require explicit permission modes
 - [x] F03 Gate Python workflows on isolated execution
-- [ ] F04 Require per-request provider and endpoint consent
+- [x] F04 Require per-request provider and endpoint consent
 - [ ] F05 Enforce budget admission across delegation paths
 - [ ] F08 Delete child records and reject late persistence
 - [ ] F09 Make conversation ownership immutable
@@ -72,6 +72,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F01 30 executor and projection tests passed. Original success and failure probes now end with their true terminal statuses.
 - F02 21 permission and integration tests passed. Unattended requests deny actions requiring approval.
 - F03 29 workflow and coordinator tests passed. Host Python is disabled outside explicitly opted-in local development and tests. No hosted runner is provisioned.
+- F04 32 BYOK, routing and chaos tests passed. Secondary destinations require a matching per-request provider and endpoint. Browser defaults to no secondary destinations.
 
 ## Known issues
 

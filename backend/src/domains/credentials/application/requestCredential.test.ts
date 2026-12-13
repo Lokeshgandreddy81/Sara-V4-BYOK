@@ -4,8 +4,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { Request } from "express";
-import { PROVIDER_CATALOG } from "@charan-interiors/contracts";
-import { resolveRequestProviderCredential } from "./requestCredential.js";
+import { ChatRequestSchema, PROVIDER_CATALOG } from "@charan-interiors/contracts";
+import {
+  resolveRequestProviderCredential,
+  resolveCrossProviderFallbackCredentials,
+} from "./requestCredential.js";
 import { saveProviderCredential } from "./credentialVault.js";
 
 const FREE_MODEL = "openrouter-nemotron-3.5-lightning-free";
@@ -172,6 +175,47 @@ test("the shared OpenRouter key never crosses to or from a non-OpenRouter endpoi
     );
     assert.equal(free.apiKey, HOST_FREE_KEY);
     assert.equal(free.baseUrl, PROVIDER_CATALOG.custom.defaultBaseUrl);
+  } finally {
+    cleanup();
+  }
+});
+
+test("cross-provider failover requires per-request approval of the exact saved destination", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const user = "secondary-consent";
+    const req = makeRequest({}, user);
+    const base = { model: "claude-sonnet-5.5", messages: [{ role: "user", content: "check" }] };
+    const approval = {
+      provider: "openai" as const,
+      baseUrl: PROVIDER_CATALOG.openai.defaultBaseUrl,
+    };
+    const other = { provider: "google" as const, baseUrl: PROVIDER_CATALOG.google.defaultBaseUrl };
+    await saveProviderCredential(user, "openai", { apiKey: "sk-openai-saved-fixture" });
+    await saveProviderCredential(user, "google", { apiKey: "AIza-google-saved-fixture" });
+    const resolve = resolveCrossProviderFallbackCredentials;
+    assert.deepEqual(await resolve(req, base), []);
+    const allowed = ChatRequestSchema.parse({ ...base, approvedFallbacks: [approval, approval] });
+    assert.deepEqual(await resolve(req, allowed), [
+      { ...approval, apiKey: "sk-openai-saved-fixture" },
+    ]);
+    assert.deepEqual(await resolve(makeRequest({}), allowed), []);
+    assert.deepEqual(
+      await resolve(req, { ...base, approvedFallbacks: [{ ...approval, baseUrl: EVIL_URL }] }),
+      []
+    );
+    await saveProviderCredential(user, "openai", {
+      apiKey: "sk-new-fixture",
+      baseUrl: "https://proxy.example.org/openai",
+    });
+    assert.deepEqual(await resolve(req, allowed), []);
+    assert.deepEqual(await resolve(req, { ...base, approvedFallbacks: [other] }), [
+      { ...other, apiKey: "AIza-google-saved-fixture" },
+    ]);
+    assert.equal(
+      ChatRequestSchema.safeParse({ ...base, approvedFallbacks: Array(4).fill(approval) }).success,
+      false
+    );
   } finally {
     cleanup();
   }

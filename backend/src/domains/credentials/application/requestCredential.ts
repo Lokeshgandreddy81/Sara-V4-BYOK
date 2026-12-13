@@ -12,11 +12,7 @@ import {
   sanitizeApiKey,
   sanitizeBaseUrl,
 } from "../../../platform/config/index.js";
-import {
-  CredentialDecryptionError,
-  getProviderCredential,
-  listProviderCredentials,
-} from "./credentialVault.js";
+import { CredentialDecryptionError, getProviderCredential } from "./credentialVault.js";
 import { logEvent } from "../../../platform/observability/logger.js";
 
 export type ProviderModelRequest = Pick<ChatRequest, "model" | "customModel" | "customProvider">;
@@ -130,39 +126,30 @@ export async function resolveRequestProviderCredential(
   return { apiKey: undefined, baseUrl: callerBaseUrl };
 }
 
-/**
- * Loads up to 3 secondary saved BYOK provider credentials from the user's vault so the
- * swarm circuit breaker can automatically fail over across providers on sustained 429/5xx.
- */
+/** A saved key is never implicit consent to send work to another provider. */
 export async function resolveCrossProviderFallbackCredentials(
   req: Request,
-  payload: ProviderModelRequest
-): Promise<Array<{ provider: ProviderId; apiKey: string; baseUrl?: string | undefined }>> {
+  payload: ProviderModelRequest & Pick<ChatRequest, "approvedFallbacks">
+): Promise<Array<{ provider: ProviderId; apiKey: string; baseUrl: string }>> {
   const userId = req.principal?.uid;
-  if (!userId) return [];
-  const primaryProvider = providerForModelRequest(payload);
-  try {
-    const configuredProviders = await listProviderCredentials(userId);
-    const fallbacks: Array<{ provider: ProviderId; apiKey: string; baseUrl?: string | undefined }> =
-      [];
-    for (const provider of configuredProviders) {
-      if (provider === primaryProvider || provider === "custom") continue;
-      if (fallbacks.length >= 3) break;
-      try {
-        const cred = await getProviderCredential(userId, provider);
-        if (cred?.apiKey?.trim()) {
-          fallbacks.push({
-            provider,
-            apiKey: cred.apiKey.trim(),
-            ...(cred.baseUrl?.trim() ? { baseUrl: cred.baseUrl.trim() } : {}),
-          });
-        }
-      } catch {
-        // Skip unreadable secondary credentials without interrupting primary execution.
-      }
+  if (!userId || !payload.approvedFallbacks?.length) return [];
+  const seen = new Set<ProviderId>([providerForModelRequest(payload), "custom"]);
+  const fallbacks: Array<{ provider: ProviderId; apiKey: string; baseUrl: string }> = [];
+  for (const { provider, baseUrl } of payload.approvedFallbacks.slice(0, 3)) {
+    if (seen.has(provider)) continue;
+    seen.add(provider);
+    const catalog = PROVIDER_CATALOG[provider];
+    if (!catalog.supportsSwarmTools && provider !== "google") continue;
+    try {
+      const approved = normalizeBaseUrl(baseUrl);
+      const saved = await getProviderCredential(userId, provider);
+      if (!saved?.apiKey?.trim()) continue;
+      const destination = normalizeBaseUrl(saved.baseUrl?.trim() || catalog.defaultBaseUrl);
+      if (destination !== approved) continue;
+      fallbacks.push({ provider, apiKey: saved.apiKey.trim(), baseUrl: destination });
+    } catch {
+      // Invalid, changed or unreadable destinations are unavailable for this run.
     }
-    return fallbacks;
-  } catch {
-    return [];
   }
+  return fallbacks;
 }

@@ -135,6 +135,18 @@ export const ChatRequestSchema = z.object({
   effort: z.enum(["Low", "Medium", "High", "Extra", "Max"]).optional(),
   promptTier: z.enum(["full", "voice"]).optional(),
   swarmMode: z.enum(["auto", "swarm", "off", "plan"]).optional(),
+  // Per-request consent. The destination must match the saved credential exactly.
+  approvedFallbacks: z
+    .array(
+      z
+        .object({
+          provider: z.enum(PROVIDER_IDS),
+          baseUrl: z.string().trim().min(1).max(2048),
+        })
+        .strict()
+    )
+    .max(3)
+    .optional(),
   skillIds: z
     .array(z.enum(["document-grounding", "workspace-context", "executive-directness"]))
     .max(3)
