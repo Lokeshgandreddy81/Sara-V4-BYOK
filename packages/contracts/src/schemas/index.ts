@@ -343,6 +343,87 @@ export const VerifySubagentPatchRequestSchema = z.object({
   command: z.string().trim().min(1).max(1_000).optional(),
 });
 
+/** Record a review comment on a patch overall or on a specific changed file. */
+export const CommentSubagentPatchRequestSchema = z.object({
+  digest: SubagentPatchDigestSchema,
+  body: z.string().trim().min(1).max(2_000),
+  filePath: z.string().trim().min(1).max(1_024).optional(),
+});
+
+export const SubagentPatchCommandRunSchema = z.object({
+  command: z.string(),
+  exitCode: z.number().int().nullable(),
+  timedOut: z.boolean().optional(),
+  outputSnippet: z.string().optional(),
+  ranAt: z.number(),
+});
+
+export const SubagentPatchFileSchema = z.object({
+  path: z.string(),
+  status: z.enum(["added", "modified", "deleted"]),
+  diff: z.string().optional(),
+  baseBytes: z.number().int().nonnegative().optional(),
+  newBytes: z.number().int().nonnegative().optional(),
+  baseSha256: z.string().optional(),
+  newSha256: z.string().optional(),
+  binary: z.boolean().optional(),
+  diffTruncated: z.boolean().optional(),
+});
+
+export const SubagentPatchVerificationSchema = z.object({
+  command: z.string(),
+  exitCode: z.number().int().nullable(),
+  passed: z.boolean(),
+  timedOut: z.boolean().optional(),
+  outputSnippet: z.string().optional(),
+  verifiedAt: z.number(),
+  patchDigest: z.string(),
+  basis: z.enum(["parent", "base"]),
+});
+
+export const SubagentPatchCommentSchema = z.object({
+  id: z.string(),
+  body: z.string(),
+  filePath: z.string().optional(),
+  createdAt: z.number(),
+});
+
+export const SubagentPatchProvenanceSchema = z.object({
+  requestedMode: z.enum(["inherit", "snapshot", "worktree"]),
+  mode: z.enum(["inherit", "snapshot", "worktree"]),
+  gitRepository: z.boolean(),
+  baseRevision: z.string().optional(),
+  uncommittedChanges: z.enum(["shared", "copied", "excluded"]).optional(),
+  parentModifiedFiles: z.number().int().nonnegative().optional(),
+  parentUntrackedFiles: z.number().int().nonnegative().optional(),
+  skippedFiles: z.number().int().nonnegative().optional(),
+  fallback: z
+    .object({
+      from: z.string(),
+      reason: z.string(),
+    })
+    .optional(),
+});
+
+export const SubagentPatchPreviewSchema = z.object({
+  subagentId: z.string(),
+  role: z.string(),
+  typeName: z.string(),
+  exportPath: z.string(),
+  provenance: SubagentPatchProvenanceSchema,
+  changedFiles: z.array(SubagentPatchFileSchema),
+  commandRuns: z.array(SubagentPatchCommandRunSchema),
+  digest: z.string(),
+  exportedAt: z.number(),
+  verification: SubagentPatchVerificationSchema.optional(),
+  comments: z.array(SubagentPatchCommentSchema).optional(),
+  applied: z.boolean(),
+  appliedAt: z.number().optional(),
+  appliedFiles: z.array(z.string()).optional(),
+  rejected: z.boolean().optional(),
+  rejectedAt: z.number().optional(),
+});
+
 export const MAX_CUSTOM_INSTRUCTIONS_LENGTH = 4_000;
 
 export const ChatPreferencesSchema = z.object({
@@ -1019,6 +1100,12 @@ export type WorkspaceRulesRequest = z.infer<typeof WorkspaceRulesRequestSchema>;
 export type ApplySubagentPatchRequest = z.infer<typeof ApplySubagentPatchRequestSchema>;
 export type RejectSubagentPatchRequest = z.infer<typeof RejectSubagentPatchRequestSchema>;
 export type VerifySubagentPatchRequest = z.infer<typeof VerifySubagentPatchRequestSchema>;
+export type CommentSubagentPatchRequest = z.infer<typeof CommentSubagentPatchRequestSchema>;
+export type SubagentPatchCommandRun = z.infer<typeof SubagentPatchCommandRunSchema>;
+export type SubagentPatchFileEntry = z.infer<typeof SubagentPatchFileSchema>;
+export type SubagentPatchVerificationRecord = z.infer<typeof SubagentPatchVerificationSchema>;
+export type SubagentPatchComment = z.infer<typeof SubagentPatchCommentSchema>;
+export type SubagentPatchPreviewRecord = z.infer<typeof SubagentPatchPreviewSchema>;
 export type ChatPreferences = z.infer<typeof ChatPreferencesSchema>;
 export type UpdateChatPreferencesRequest = z.infer<typeof UpdateChatPreferencesRequestSchema>;
 export type CreateConversationRequest = z.infer<typeof CreateConversationRequestSchema>;

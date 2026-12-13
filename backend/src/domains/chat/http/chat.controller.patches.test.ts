@@ -1044,4 +1044,92 @@ test("POST /patches/:subagentId/verify validates auth/body/state, isolates non-o
   ).json()) as { patch: { verification?: { passed: boolean; exitCode: number } } };
   assert.equal(reloaded.patch.verification?.passed, true);
   assert.equal(reloaded.patch.verification?.exitCode, 0);
+
+  // Per-file and patch-level review comments validate schema/ownership and persist across GET + re-export.
+  const { CommentSubagentPatchRequestSchema } = await import("@charan-interiors/contracts");
+  assert.equal(
+    CommentSubagentPatchRequestSchema.safeParse({ digest: okInit.patch.digest, body: "   " })
+      .success,
+    false
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ digest: okInit.patch.digest, body: "hi" }),
+      })
+    ).status,
+    401
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/comments`, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer test-access-token:other-user",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ digest: okInit.patch.digest, body: "hi" }),
+      })
+    ).status,
+    404
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/comments`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({
+          digest: okInit.patch.digest,
+          body: "Check unknown path",
+          filePath: "nonexistent.mjs",
+        }),
+      })
+    ).status,
+    400
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/comments`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest: "f".repeat(64), body: "stale digest" }),
+      })
+    ).status,
+    409
+  );
+  const fileCommentRes = await nativeFetch(`${baseUrl}/${okSubId}/comments`, {
+    method: "POST",
+    headers: ownerHeaders,
+    body: JSON.stringify({
+      digest: okInit.patch.digest,
+      body: "Clean up " + "addition here.",
+      filePath: "math.mjs",
+    }),
+  });
+  assert.equal(fileCommentRes.status, 200);
+  const patchCommentRes = await nativeFetch(`${baseUrl}/${okSubId}/comments`, {
+    method: "POST",
+    headers: ownerHeaders,
+    body: JSON.stringify({
+      digest: okInit.patch.digest,
+      body: "Ready after tests.",
+    }),
+  });
+  assert.equal(patchCommentRes.status, 200);
+
+  await coord.executeTool("manage_subagents", { Action: "preview" });
+  const reloadedWithComments = (await (
+    await nativeFetch(`${baseUrl}/${okSubId}`, { headers: ownerHeaders })
+  ).json()) as {
+    patch: { comments?: Array<{ body: string; filePath?: string }> };
+  };
+  assert.deepEqual(
+    reloadedWithComments.patch.comments?.map((c) => [c.filePath ?? null, c.body]),
+    [
+      ["math.mjs", "Clean up addition here."],
+      [null, "Ready after tests."],
+    ]
+  );
 });

@@ -3,6 +3,7 @@ import {
   ApplySubagentPatchRequestSchema,
   ChapterChatRequestSchema,
   ChatRequestSchema,
+  CommentSubagentPatchRequestSchema,
   RejectSubagentPatchRequestSchema,
   UpdateChatPreferencesRequestSchema,
   VerifySubagentPatchRequestSchema,
@@ -25,6 +26,7 @@ import {
   handleApplySubagentPatch,
   handleRejectSubagentPatch,
   handleVerifySubagentPatch,
+  handleCommentSubagentPatch,
   handleChapterChat,
   handleChapterChatStream,
   handleGetChatPreferences,
@@ -120,6 +122,13 @@ chatRouter.post(
   chatRateLimiter,
   validateBody(VerifySubagentPatchRequestSchema),
   asyncHandler(handleVerifySubagentPatch)
+);
+chatRouter.post(
+  "/chat/conversations/:conversationId/patches/:subagentId/comments",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(CommentSubagentPatchRequestSchema),
+  asyncHandler(handleCommentSubagentPatch)
 );
 chatRouter.post(
   "/chat/chapter",

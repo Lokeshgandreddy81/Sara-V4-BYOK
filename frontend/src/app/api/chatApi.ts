@@ -1,4 +1,11 @@
-import type { ChatAgentToolEvent, ChatSubagentStatus } from "@charan-interiors/contracts";
+import {
+  SubagentPatchPreviewSchema,
+  type ChatAgentToolEvent,
+  type ChatSubagentStatus,
+  type SubagentPatchComment,
+  type SubagentPatchPreviewRecord,
+  type SubagentPatchVerificationRecord,
+} from "@charan-interiors/contracts";
 import { getSupabaseAccessToken } from "../integrations/supabaseAuth";
 import { consumeAiSdkUiMessageStream } from "./aiSdkUiMessageStream";
 
@@ -709,4 +716,283 @@ export async function consumeChatStream(
     throw new Error("The model returned an empty response.");
   }
   return resolvedContent;
+}
+
+/** Retains loaded unified diffs across summary updates for an unchanged patch digest. */
+export function mergePatchPreviewPreservingDiffs(
+  existing: SubagentPatchPreviewRecord | undefined,
+  incoming: SubagentPatchPreviewRecord
+): SubagentPatchPreviewRecord {
+  if (!existing || existing.digest !== incoming.digest) return incoming;
+  const diffsByPath = new Map<string, string>();
+  for (const file of existing.changedFiles) {
+    if (typeof file.diff === "string") diffsByPath.set(file.path, file.diff);
+  }
+  if (diffsByPath.size === 0) return incoming;
+  return {
+    ...incoming,
+    changedFiles: incoming.changedFiles.map((file) => {
+      if (typeof file.diff === "string") return file;
+      const savedDiff = diffsByPath.get(file.path);
+      return savedDiff !== undefined ? { ...file, diff: savedDiff } : file;
+    }),
+  };
+}
+
+function parsePatchPreview(raw: unknown): SubagentPatchPreviewRecord | null {
+  const parsed = SubagentPatchPreviewSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}
+
+function readPatchError(payload: Record<string, unknown> | null, fallback: string): string {
+  return typeof payload?.error === "string" && payload.error.trim() ? payload.error : fallback;
+}
+
+function readPatchConflicts(payload: Record<string, unknown> | null): string[] | undefined {
+  if (!Array.isArray(payload?.conflicts)) return undefined;
+  const valid = payload.conflicts.filter((entry): entry is string => typeof entry === "string");
+  return valid.length > 0 ? valid : undefined;
+}
+
+export async function fetchConversationPatches(
+  conversationId: string,
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<SubagentPatchPreviewRecord[]> {
+  if (!conversationId.trim()) return [];
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/conversations/${encodeURIComponent(conversationId)}/patches`,
+      { method: "GET" },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    if (!response.ok) return [];
+    const payload = (await response.json().catch(() => null)) as { patches?: unknown } | null;
+    if (!payload || !Array.isArray(payload.patches)) return [];
+    return payload.patches
+      .map(parsePatchPreview)
+      .filter((patch): patch is SubagentPatchPreviewRecord => patch !== null);
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchConversationPatchDetail(
+  conversationId: string,
+  subagentId: string,
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<SubagentPatchPreviewRecord | null> {
+  if (!conversationId.trim() || !subagentId.trim()) return null;
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/conversations/${encodeURIComponent(conversationId)}/patches/${encodeURIComponent(subagentId)}`,
+      { method: "GET" },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    if (!response.ok) return null;
+    const payload = (await response.json().catch(() => null)) as { patch?: unknown } | null;
+    return payload ? parsePatchPreview(payload.patch) : null;
+  } catch {
+    return null;
+  }
+}
+
+export type PatchMutationResult =
+  | {
+      ok: true;
+      patch: SubagentPatchPreviewRecord | null;
+      appliedFiles?: string[];
+      deletedFiles?: string[];
+      verification?: SubagentPatchVerificationRecord;
+      comment?: SubagentPatchComment;
+    }
+  | {
+      ok: false;
+      error: string;
+      conflicts?: string[];
+    };
+
+async function postPatchAction(
+  pathSuffix: string,
+  params: {
+    conversationId: string;
+    subagentId: string;
+    body: Record<string, unknown>;
+    fallbackError: string;
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<PatchMutationResult> {
+  if (!params.conversationId.trim() || !params.subagentId.trim()) {
+    return { ok: false, error: "Patch identifier is missing." };
+  }
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/conversations/${encodeURIComponent(params.conversationId)}/patches/${encodeURIComponent(params.subagentId)}/${pathSuffix}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(params.body),
+      },
+      params.expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!response.ok) {
+      const conflicts = readPatchConflicts(payload);
+      return {
+        ok: false,
+        error: readPatchError(payload, `${params.fallbackError} (${response.status}).`),
+        ...(conflicts ? { conflicts } : {}),
+      };
+    }
+    const patch = payload ? parsePatchPreview(payload.patch) : null;
+    return {
+      ok: true,
+      patch,
+      ...(Array.isArray(payload?.appliedFiles)
+        ? {
+            appliedFiles: payload.appliedFiles.filter(
+              (item): item is string => typeof item === "string"
+            ),
+          }
+        : {}),
+      ...(Array.isArray(payload?.deletedFiles)
+        ? {
+            deletedFiles: payload.deletedFiles.filter(
+              (item): item is string => typeof item === "string"
+            ),
+          }
+        : {}),
+      ...(payload?.verification && typeof payload.verification === "object"
+        ? { verification: payload.verification as SubagentPatchVerificationRecord }
+        : {}),
+      ...(payload?.comment && typeof payload.comment === "object"
+        ? { comment: payload.comment as SubagentPatchComment }
+        : {}),
+    };
+  } catch {
+    return { ok: false, error: `${params.fallbackError}.` };
+  }
+}
+
+export function applyConversationPatch(
+  params: {
+    conversationId: string;
+    subagentId: string;
+    digest: string;
+    files?: string[];
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<PatchMutationResult> {
+  return postPatchAction(
+    "apply",
+    {
+      conversationId: params.conversationId,
+      subagentId: params.subagentId,
+      body: {
+        digest: params.digest,
+        ...(params.files?.length ? { files: params.files } : {}),
+      },
+      fallbackError: "Could not apply patch",
+      expectedUserId: params.expectedUserId,
+    },
+    getAccessToken,
+    fetcher
+  );
+}
+
+export function rejectConversationPatch(
+  params: {
+    conversationId: string;
+    subagentId: string;
+    digest: string;
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<PatchMutationResult> {
+  return postPatchAction(
+    "reject",
+    {
+      conversationId: params.conversationId,
+      subagentId: params.subagentId,
+      body: { digest: params.digest },
+      fallbackError: "Could not reject patch",
+      expectedUserId: params.expectedUserId,
+    },
+    getAccessToken,
+    fetcher
+  );
+}
+
+export function verifyConversationPatch(
+  params: {
+    conversationId: string;
+    subagentId: string;
+    digest: string;
+    command?: string;
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<PatchMutationResult> {
+  const trimmedCmd = params.command?.trim();
+  return postPatchAction(
+    "verify",
+    {
+      conversationId: params.conversationId,
+      subagentId: params.subagentId,
+      body: {
+        digest: params.digest,
+        ...(trimmedCmd ? { command: trimmedCmd } : {}),
+      },
+      fallbackError: "Could not verify patch",
+      expectedUserId: params.expectedUserId,
+    },
+    getAccessToken,
+    fetcher
+  );
+}
+
+export function commentConversationPatch(
+  params: {
+    conversationId: string;
+    subagentId: string;
+    digest: string;
+    body: string;
+    filePath?: string;
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<PatchMutationResult> {
+  const trimmedFile = params.filePath?.trim();
+  return postPatchAction(
+    "comments",
+    {
+      conversationId: params.conversationId,
+      subagentId: params.subagentId,
+      body: {
+        digest: params.digest,
+        body: params.body.trim(),
+        ...(trimmedFile ? { filePath: trimmedFile } : {}),
+      },
+      fallbackError: "Could not save review comment",
+      expectedUserId: params.expectedUserId,
+    },
+    getAccessToken,
+    fetcher
+  );
 }

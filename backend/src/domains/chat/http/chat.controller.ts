@@ -7,6 +7,7 @@ import type {
   ChatSubagentNode,
   ChatSubagentStatus,
   ChatSwarmState,
+  CommentSubagentPatchRequest,
   RejectSubagentPatchRequest,
   UpdateChatPreferencesRequest,
   VerifySubagentPatchRequest,
@@ -14,6 +15,7 @@ import type {
 } from "@charan-interiors/contracts";
 import {
   applySubagentWorkspaceExport,
+  commentSubagentPatch,
   listSubagentPatchPreviews,
   readSubagentPatchPreview,
   rejectSubagentPatch,
@@ -1882,6 +1884,37 @@ export async function handleVerifySubagentPatch(req: Request, res: Response): Pr
   }
   res.status(200).json({
     verification: result.verification,
+    patch: result.preview ? summarizePatch(result.preview) : undefined,
+  });
+}
+
+/** Records a persistent comment on an implementer patch or on one changed file. */
+export async function handleCommentSubagentPatch(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const body = req.body as CommentSubagentPatchRequest;
+  const result = await commentSubagentPatch({
+    sandboxBaseDir: scope.sandboxBaseDir,
+    subagentConversationId: scope.subagentId,
+    expectedDigest: body.digest,
+    body: body.body,
+    filePath: body.filePath,
+  });
+  if (!result.commented) {
+    const message = result.error ?? "The comment could not be saved.";
+    const status = /No exported patch preview/.test(message)
+      ? 404
+      : /is not part of this patch preview|between 1 and 2000/.test(message)
+        ? 400
+        : 409;
+    res.status(status).json({
+      error: status === 404 ? "Patch not found." : message,
+      requestId: req.id,
+    });
+    return;
+  }
+  res.status(200).json({
+    comment: result.comment,
     patch: result.preview ? summarizePatch(result.preview) : undefined,
   });
 }

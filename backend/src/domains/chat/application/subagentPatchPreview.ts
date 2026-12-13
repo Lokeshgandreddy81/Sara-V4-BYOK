@@ -61,6 +61,8 @@ export interface SubagentPatchPreview {
   exportedAt: number;
   /** Latest independent verification run against a fresh copy of parent + patch. */
   verification?: SubagentPatchVerification;
+  /** Persistent review comments recorded against the patch or specific changed files. */
+  comments?: SubagentPatchComment[];
   /** True once every changed file has been applied; `appliedFiles` tracks partial applies. */
   applied: boolean;
   appliedAt?: number;
@@ -68,6 +70,13 @@ export interface SubagentPatchPreview {
   /** The user rejected this patch; it can no longer be applied. */
   rejected?: boolean;
   rejectedAt?: number;
+}
+
+export interface SubagentPatchComment {
+  id: string;
+  body: string;
+  filePath?: string;
+  createdAt: number;
 }
 
 export interface SubagentPatchVerification {
@@ -505,6 +514,7 @@ export async function exportSubagentWorkspacePreview(params: {
       ...(sameReview?.verification && sameReview.verification.patchDigest === digest
         ? { verification: sameReview.verification }
         : {}),
+      ...(sameReview?.comments?.length ? { comments: sameReview.comments } : {}),
       applied: sameReview?.applied === true,
       ...(sameReview?.appliedAt !== undefined ? { appliedAt: sameReview.appliedAt } : {}),
       ...(sameReview?.appliedFiles?.length ? { appliedFiles: sameReview.appliedFiles } : {}),
@@ -589,6 +599,70 @@ export async function rejectSubagentPatch(params: {
     const updated: SubagentPatchPreview = { ...preview, rejected: true, rejectedAt: Date.now() };
     await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updated, null, 2));
     return { rejected: true, preview: updated };
+  });
+}
+
+/** Appends a persistent review comment to a patch overall or to one changed file. */
+export async function commentSubagentPatch(params: {
+  sandboxBaseDir: string;
+  subagentConversationId: string;
+  expectedDigest: string;
+  body: string;
+  filePath?: string | undefined;
+}): Promise<{
+  commented: boolean;
+  comment?: SubagentPatchComment;
+  preview?: SubagentPatchPreview;
+  error?: string;
+}> {
+  let safeId: string;
+  try {
+    safeId = assertSafeSubagentId(params.subagentConversationId);
+  } catch (err) {
+    return {
+      commented: false,
+      error: err instanceof Error ? err.message : "Invalid subagent ID.",
+    };
+  }
+  const body = params.body.trim();
+  if (!body || body.length > 2_000) {
+    return {
+      commented: false,
+      error: "Comment text must be between 1 and 2000 characters.",
+    };
+  }
+  const filePath = params.filePath?.trim() || undefined;
+  const exportDir = path.join(path.resolve(params.sandboxBaseDir), "subagent-exports", safeId);
+  return withPatchLock(exportDir, async () => {
+    const preview = await readPreviewFile(path.join(exportDir, PREVIEW_FILE));
+    if (!preview) {
+      return { commented: false, error: `No exported patch preview found for '${safeId}'.` };
+    }
+    if (preview.digest !== params.expectedDigest) {
+      return {
+        commented: false,
+        error: "The patch changed after it was reviewed. Review the new preview first.",
+      };
+    }
+    if (filePath && !preview.changedFiles.some((file) => file.path === filePath)) {
+      return {
+        commented: false,
+        error: `File '${filePath}' is not part of this patch preview.`,
+      };
+    }
+    const comment: SubagentPatchComment = {
+      id: randomUUID(),
+      body,
+      ...(filePath ? { filePath } : {}),
+      createdAt: Date.now(),
+    };
+    const nextComments = [...(preview.comments ?? []), comment].slice(-200);
+    const updated: SubagentPatchPreview = {
+      ...preview,
+      comments: nextComments,
+    };
+    await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updated, null, 2));
+    return { commented: true, comment, preview: updated };
   });
 }
 

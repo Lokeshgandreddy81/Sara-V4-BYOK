@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  applyConversationPatch,
   cancelSubagent,
+  commentConversationPatch,
   consumeChatStream,
+  fetchConversationPatchDetail,
+  fetchConversationPatches,
   fetchConversationSubagents,
+  mergePatchPreviewPreservingDiffs,
+  rejectConversationPatch,
   sendSubagentFollowUp,
+  verifyConversationPatch,
 } from "./chatApi";
 
 function sseResponse(events: string[], headers?: HeadersInit): Response {
@@ -627,4 +634,158 @@ test("cancelSubagent distinguishes a pending stop from worker confirmation", asy
       status
     );
   }
+});
+
+test("patch review API helpers call authenticated endpoints, parse payloads, handle conflicts, and retain diffs", async () => {
+  const digest = "a".repeat(64);
+  const samplePatch = {
+    subagentId: "sub-1",
+    role: "Implementer",
+    typeName: "implementer",
+    exportPath: "subagent-exports/sub-1",
+    provenance: {
+      requestedMode: "worktree" as const,
+      mode: "worktree" as const,
+      gitRepository: true,
+      baseRevision: "abc12345",
+    },
+    changedFiles: [{ path: "src/a.ts", status: "modified" as const }],
+    commandRuns: [{ command: "node --test", exitCode: 0, ranAt: 100 }],
+    digest,
+    exportedAt: 100,
+    applied: false,
+  };
+  const withDiff = {
+    ...samplePatch,
+    changedFiles: [
+      {
+        path: "src/a.ts",
+        status: "modified" as const,
+        diff: "--- a/src/a.ts\n+++ b/src/a.ts\n-1\n+2",
+      },
+    ],
+  };
+
+  const requests: Array<{ url: string; method?: string; body?: unknown; headers: Headers }> = [];
+  const token = async () => "patch-tok";
+  const fetcher: typeof fetch = async (input, init) => {
+    const body = typeof init?.body === "string" ? JSON.parse(init.body) : undefined;
+    requests.push({
+      url: String(input),
+      method: init?.method,
+      body,
+      headers: new Headers(init?.headers),
+    });
+    const url = String(input);
+    if (url.endsWith("/patches")) {
+      return Response.json({ patches: [samplePatch] });
+    }
+    if (url.endsWith("/patches/sub%2F1")) {
+      return Response.json({ patch: withDiff });
+    }
+    if (url.endsWith("/apply")) {
+      return Response.json({ error: "Parent changed", conflicts: ["src/a.ts"] }, { status: 409 });
+    }
+    if (url.endsWith("/verify")) {
+      return Response.json({
+        verification: {
+          command: "npm test",
+          exitCode: 0,
+          passed: true,
+          verifiedAt: 200,
+          patchDigest: digest,
+          basis: "parent",
+        },
+        patch: samplePatch,
+      });
+    }
+    if (url.endsWith("/comments")) {
+      return Response.json({
+        comment: { id: "c1", body: "Looks clean", filePath: "src/a.ts", createdAt: 300 },
+        patch: {
+          ...samplePatch,
+          comments: [{ id: "c1", body: "Looks clean", filePath: "src/a.ts", createdAt: 300 }],
+        },
+      });
+    }
+    return Response.json({ patch: { ...samplePatch, rejected: true } });
+  };
+
+  const list = await fetchConversationPatches("conv/1", "u1", token, fetcher);
+  assert.equal(list.length, 1);
+  assert.equal(list[0]!.subagentId, "sub-1");
+
+  const detail = await fetchConversationPatchDetail("conv/1", "sub/1", "u1", token, fetcher);
+  assert.match(detail?.changedFiles[0]?.diff ?? "", /\+2/);
+
+  const conflict = await applyConversationPatch(
+    {
+      conversationId: "conv/1",
+      subagentId: "sub-1",
+      digest,
+      files: ["src/a.ts"],
+      expectedUserId: "u1",
+    },
+    token,
+    fetcher
+  );
+  assert.equal(conflict.ok, false);
+  if (!conflict.ok) {
+    assert.deepEqual(conflict.conflicts, ["src/a.ts"]);
+  }
+
+  const verified = await verifyConversationPatch(
+    {
+      conversationId: "conv/1",
+      subagentId: "sub-1",
+      digest,
+      command: "npm test",
+      expectedUserId: "u1",
+    },
+    token,
+    fetcher
+  );
+  assert.equal(verified.ok, true);
+  if (verified.ok) {
+    assert.equal(verified.verification?.passed, true);
+  }
+
+  const commented = await commentConversationPatch(
+    {
+      conversationId: "conv/1",
+      subagentId: "sub-1",
+      digest,
+      body: "Looks clean",
+      filePath: "src/a.ts",
+      expectedUserId: "u1",
+    },
+    token,
+    fetcher
+  );
+  assert.equal(commented.ok, true);
+  if (commented.ok) {
+    assert.equal(commented.comment?.filePath, "src/a.ts");
+  }
+
+  const rejected = await rejectConversationPatch(
+    { conversationId: "conv/1", subagentId: "sub-1", digest, expectedUserId: "u1" },
+    token,
+    fetcher
+  );
+  assert.equal(rejected.ok, true);
+
+  assert.equal(requests[0]!.headers.get("Authorization"), "Bearer patch-tok");
+  assert.equal(requests[0]!.headers.get("X-Expected-User-Id"), "u1");
+  assert.deepEqual(requests[2]!.body, { digest, files: ["src/a.ts"] });
+  assert.deepEqual(requests[3]!.body, { digest, command: "npm test" });
+  assert.deepEqual(requests[4]!.body, { digest, body: "Looks clean", filePath: "src/a.ts" });
+
+  // Diff preservation retains diffs for same digest and discards them when digest changes.
+  const retained = mergePatchPreviewPreservingDiffs(detail!, { ...samplePatch, applied: true });
+  assert.match(retained.changedFiles[0]?.diff ?? "", /\+2/);
+  const dropped = mergePatchPreviewPreservingDiffs(detail!, {
+    ...samplePatch,
+    digest: "b".repeat(64),
+  });
+  assert.equal(dropped.changedFiles[0]?.diff, undefined);
 });

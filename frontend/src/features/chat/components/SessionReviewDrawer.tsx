@@ -1,19 +1,39 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Check, ChevronDown, Code2, Copy, FileCode2, Layers, X } from "lucide-react";
+import type { SubagentPatchPreviewRecord } from "@charan-interiors/contracts";
 import type { TurnDiffItem } from "../state/turnDiffs";
+import { PatchReviewCard, type PatchReviewActionState } from "./PatchReviewCard";
 
 interface SessionReviewDrawerProps {
   items: readonly TurnDiffItem[];
+  patches?: readonly SubagentPatchPreviewRecord[];
+  patchActionStates?: Record<string, PatchReviewActionState>;
   focusMessageId?: string | null;
   onClose: () => void;
   onJumpToMessage?: (messageId: string) => void;
+  onLoadPatchDetail?: (subagentId: string) => void;
+  onApplyPatch?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
+  onRejectPatch?: (patch: SubagentPatchPreviewRecord) => void | Promise<void>;
+  onVerifyPatch?: (patch: SubagentPatchPreviewRecord, command?: string) => void | Promise<void>;
+  onCommentPatch?: (
+    patch: SubagentPatchPreviewRecord,
+    body: string,
+    filePath?: string
+  ) => Promise<boolean> | boolean | void;
 }
 
 export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
   items,
+  patches = [],
+  patchActionStates,
   focusMessageId = null,
   onClose,
   onJumpToMessage,
+  onLoadPatchDetail,
+  onApplyPatch,
+  onRejectPatch,
+  onVerifyPatch,
+  onCommentPatch,
 }) => {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -46,11 +66,11 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
     >
       <header className="flex shrink-0 items-center justify-between gap-3 px-5 py-3.5">
         <div className="flex min-w-0 items-center gap-2">
-          <h2 className="text-[14px] font-medium tracking-[-0.01em] text-[var(--text-strong,#161616)]">
+          <h2 className="font-serif text-[17px] font-normal tracking-[-0.015em] text-[var(--text-strong,#161616)]">
             Review
           </h2>
-          <span className="rounded-[5px] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))] tabular-nums">
-            {items.length}
+          <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
+            {items.length + patches.length}
           </span>
           {(totalLinesAdded > 0 || totalLinesRemoved > 0) && (
             <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium tabular-nums text-[var(--text-muted,#808080)]">
@@ -93,6 +113,31 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 space-y-2.5">
+        {patches.length > 0 && (
+          <section aria-label="Patch proposals" className="space-y-2.5">
+            <div className="flex items-center justify-between px-0.5">
+              <h3 className="font-serif text-[14px] font-normal text-[var(--text-strong,#161616)]">
+                Patch proposals
+              </h3>
+              <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
+                {patches.length}
+              </span>
+            </div>
+            {patches.map((patch, index) => (
+              <PatchReviewCard
+                key={`${patch.subagentId}-${patch.digest}`}
+                patch={patch}
+                defaultExpanded={index === 0 || (!patch.applied && !patch.rejected)}
+                actionState={patchActionStates?.[patch.subagentId]}
+                onLoadDetail={onLoadPatchDetail}
+                onApply={onApplyPatch}
+                onReject={onRejectPatch}
+                onVerify={onVerifyPatch}
+                onComment={onCommentPatch}
+              />
+            ))}
+          </section>
+        )}
         {items.length > 1 && (
           <div className="overflow-hidden rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)]">
             <button
@@ -128,7 +173,7 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
             )}
           </div>
         )}
-        {items.length === 0 ? (
+        {items.length === 0 && patches.length === 0 ? (
           <div className="rounded-[10px] bg-[var(--surface-base,#ffffff)] px-4 py-8 text-center text-[13px] text-[var(--text-muted,#808080)] shadow-[0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))]">
             Generated code blocks, diagrams, and agent files in this conversation will appear here
             for review.

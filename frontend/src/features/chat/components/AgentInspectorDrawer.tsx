@@ -13,9 +13,11 @@ import type {
   ChatAgentToolEvent,
   ChatSubagentNode,
   ChatSwarmState,
+  SubagentPatchPreviewRecord,
 } from "@charan-interiors/contracts";
 import { AssistantResponse } from "./AssistantResponse";
 import { OPENCODE_QUESTION_NEUTRAL_BTN } from "./intelligent-ui/OpenCodeQuestionCard";
+import { PatchReviewCard, type PatchReviewActionState } from "./PatchReviewCard";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 import { formatSubagentDuration } from "./subagentDuration";
 import { useSwarmHistory } from "./useSwarmHistory";
@@ -38,6 +40,17 @@ interface AgentInspectorDrawerProps {
   previewMaxWidth?: number;
   embedded?: boolean;
   headerActions?: React.ReactNode;
+  patchPreview?: SubagentPatchPreviewRecord;
+  patchActionState?: PatchReviewActionState;
+  onLoadPatchDetail?: (subagentId: string) => void;
+  onApplyPatch?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
+  onRejectPatch?: (patch: SubagentPatchPreviewRecord) => void | Promise<void>;
+  onVerifyPatch?: (patch: SubagentPatchPreviewRecord, command?: string) => void | Promise<void>;
+  onCommentPatch?: (
+    patch: SubagentPatchPreviewRecord,
+    body: string,
+    filePath?: string
+  ) => Promise<boolean> | boolean | void;
 }
 
 function formatToolDuration(durationMs?: number): string | null {
@@ -133,6 +146,13 @@ export function AgentInspectorDrawer({
   previewMaxWidth = 900,
   embedded = false,
   headerActions,
+  patchPreview,
+  patchActionState,
+  onLoadPatchDetail,
+  onApplyPatch,
+  onRejectPatch,
+  onVerifyPatch,
+  onCommentPatch,
 }: AgentInspectorDrawerProps) {
   const drawerRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -606,6 +626,20 @@ export function AgentInspectorDrawer({
               </ul>
             </section>
           ) : null}
+          {patchPreview && (
+            <section aria-label="Patch proposal" className="space-y-2">
+              <PatchReviewCard
+                patch={patchPreview}
+                defaultExpanded
+                actionState={patchActionState}
+                onLoadDetail={onLoadPatchDetail}
+                onApply={onApplyPatch}
+                onReject={onRejectPatch}
+                onVerify={onVerifyPatch}
+                onComment={onCommentPatch}
+              />
+            </section>
+          )}
           {displayedToolEvents.length > 0 && (
             <section aria-label="Recent agent activity" className="space-y-2">
               <h3 className="font-medium text-neutral-950 dark:text-neutral-950">

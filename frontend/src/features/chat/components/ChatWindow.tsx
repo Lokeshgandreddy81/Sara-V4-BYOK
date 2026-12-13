@@ -80,14 +80,22 @@ import {
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import {
+  applyConversationPatch,
   authenticatedChatFetch,
   cancelActiveRun,
   cancelSubagent,
+  commentConversationPatch,
+  fetchConversationPatchDetail,
+  fetchConversationPatches,
   fetchConversationSubagents,
+  mergePatchPreviewPreservingDiffs,
+  rejectConversationPatch,
   resolveActiveRunPermission,
   sendSubagentFollowUp,
+  verifyConversationPatch,
   type PersistedSubagentRun,
 } from "../../../app/api/chatApi";
+import type { PatchReviewActionState } from "./PatchReviewCard";
 import { resumeActiveChatRun } from "../state/chatRunExecutor";
 import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
 import {
@@ -113,6 +121,7 @@ import {
   type ChatSubagentNode,
   type ComputedRow,
   type ConversationSearchHit,
+  type SubagentPatchPreviewRecord,
 } from "@charan-interiors/contracts";
 import {
   buildPermissionDecisionPrompt,
@@ -477,6 +486,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [persistedSubagentsByConversation, setPersistedSubagentsByConversation] = useState<
     Record<string, Record<string, PersistedSubagentRun>>
   >({});
+  const [patchesByConversation, setPatchesByConversation] = useState<
+    Record<string, SubagentPatchPreviewRecord[]>
+  >({});
+  const [patchActionStates, setPatchActionStates] = useState<
+    Record<string, PatchReviewActionState>
+  >({});
   const [sendingSubagentKey, setSendingSubagentKey] = useState<string | null>(null);
   const [subagentFollowUpError, setSubagentFollowUpError] = useState<string | null>(null);
   const [agentPreviewWidth, setAgentPreviewWidth] = useState(560);
@@ -491,6 +506,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const attachmentPreviewUrlsRef = useRef(new Set<string>());
   const attachmentPreviewRequestsRef = useRef(new Map<string, Promise<string | undefined>>());
   const attachmentPreviewCacheRef = useRef(new Map<string, string>());
+  const patchDetailInFlightRef = useRef(new Set<string>());
   const chatPreviewMainRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
@@ -2115,10 +2131,259 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         [conversationId]: mergePersistedSubagentRuns(prev[conversationId] ?? {}, runs),
       }));
     });
+    void fetchConversationPatches(conversationId, userId).then((patches) => {
+      if (
+        cancelled ||
+        !isMountedRef.current ||
+        currentUserIdRef.current !== userId ||
+        activeConversationIdRef.current !== conversationId
+      ) {
+        return;
+      }
+      setPatchesByConversation((prev) => {
+        const existing = prev[conversationId] ?? [];
+        const byId = new Map(existing.map((entry) => [entry.subagentId, entry]));
+        return {
+          ...prev,
+          [conversationId]: patches.map((patch) =>
+            mergePatchPreviewPreservingDiffs(byId.get(patch.subagentId), patch)
+          ),
+        };
+      });
+    });
     return () => {
       cancelled = true;
     };
-  }, [activeConversationId, isTemporaryChat, user?.uid]);
+  }, [activeConversationId, isTemporaryChat, user?.uid, currentRun?.streamSettled]);
+
+  const activeConversationPatches =
+    !isTemporaryChat && activeConversationId && !isDraftConversationId(activeConversationId)
+      ? (patchesByConversation[activeConversationId] ?? [])
+      : [];
+  const pendingPatchCount = activeConversationPatches.filter(
+    (patch) => !patch.applied && !patch.rejected
+  ).length;
+  const activePatchActionStates = useMemo(() => {
+    if (!activeConversationId) return {};
+    const prefix = `${activeConversationId}:`;
+    const mapped: Record<string, PatchReviewActionState> = {};
+    for (const [key, value] of Object.entries(patchActionStates)) {
+      if (key.startsWith(prefix)) {
+        mapped[key.slice(prefix.length)] = value;
+      }
+    }
+    return mapped;
+  }, [activeConversationId, patchActionStates]);
+
+  const upsertConversationPatch = useCallback(
+    (conversationId: string, updated: SubagentPatchPreviewRecord) => {
+      setPatchesByConversation((prev) => {
+        const current = prev[conversationId] ?? [];
+        const found = current.some((item) => item.subagentId === updated.subagentId);
+        const nextList = found
+          ? current.map((item) =>
+              item.subagentId === updated.subagentId
+                ? mergePatchPreviewPreservingDiffs(item, updated)
+                : item
+            )
+          : [updated, ...current];
+        return { ...prev, [conversationId]: nextList };
+      });
+    },
+    []
+  );
+
+  const handleLoadPatchDetail = useCallback(
+    (subagentId: string) => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        return;
+      }
+      const key = `${conversationId}:${subagentId}`;
+      if (patchDetailInFlightRef.current.has(key)) return;
+      patchDetailInFlightRef.current.add(key);
+      setPatchActionStates((prev) => ({
+        ...prev,
+        [key]: { ...prev[key], busyAction: "detail" },
+      }));
+      void fetchConversationPatchDetail(conversationId, subagentId, userId)
+        .then((detail) => {
+          setPatchActionStates((prev) => {
+            const next = { ...prev };
+            if (next[key]?.busyAction === "detail") {
+              const rest = { ...next[key] };
+              delete rest.busyAction;
+              next[key] = rest;
+            }
+            return next;
+          });
+          if (detail) upsertConversationPatch(conversationId, detail);
+        })
+        .finally(() => {
+          patchDetailInFlightRef.current.delete(key);
+        });
+    },
+    [activeConversationId, isTemporaryChat, upsertConversationPatch, user?.uid]
+  );
+
+  const handleApplyPatch = useCallback(
+    async (patch: SubagentPatchPreviewRecord, files?: string[]) => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        return;
+      }
+      const key = `${conversationId}:${patch.subagentId}`;
+      setPatchActionStates((prev) => ({
+        ...prev,
+        [key]: {
+          busyAction: "apply",
+          ...(files?.length === 1 ? { busyFilePath: files[0] } : {}),
+        },
+      }));
+      const result = await applyConversationPatch({
+        conversationId,
+        subagentId: patch.subagentId,
+        digest: patch.digest,
+        files,
+        expectedUserId: userId,
+      });
+      if (!result.ok) {
+        setPatchActionStates((prev) => ({
+          ...prev,
+          [key]: {
+            error: result.error,
+            ...(result.conflicts ? { conflicts: result.conflicts } : {}),
+          },
+        }));
+        return;
+      }
+      setPatchActionStates((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      if (result.patch) upsertConversationPatch(conversationId, result.patch);
+      const count = (result.appliedFiles?.length ?? 0) + (result.deletedFiles?.length ?? 0);
+      pushToast(
+        files?.length === 1 ? `Applied ${files[0]}` : `Applied ${count} file change(s)`,
+        "success"
+      );
+    },
+    [activeConversationId, isTemporaryChat, pushToast, upsertConversationPatch, user?.uid]
+  );
+
+  const handleRejectPatch = useCallback(
+    async (patch: SubagentPatchPreviewRecord) => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        return;
+      }
+      const key = `${conversationId}:${patch.subagentId}`;
+      setPatchActionStates((prev) => ({ ...prev, [key]: { busyAction: "reject" } }));
+      const result = await rejectConversationPatch({
+        conversationId,
+        subagentId: patch.subagentId,
+        digest: patch.digest,
+        expectedUserId: userId,
+      });
+      if (!result.ok) {
+        setPatchActionStates((prev) => ({ ...prev, [key]: { error: result.error } }));
+        return;
+      }
+      setPatchActionStates((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      if (result.patch) upsertConversationPatch(conversationId, result.patch);
+      pushToast("Patch rejected", "success");
+    },
+    [activeConversationId, isTemporaryChat, pushToast, upsertConversationPatch, user?.uid]
+  );
+
+  const handleVerifyPatch = useCallback(
+    async (patch: SubagentPatchPreviewRecord, command?: string) => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        return;
+      }
+      const key = `${conversationId}:${patch.subagentId}`;
+      setPatchActionStates((prev) => ({ ...prev, [key]: { busyAction: "verify" } }));
+      const result = await verifyConversationPatch({
+        conversationId,
+        subagentId: patch.subagentId,
+        digest: patch.digest,
+        command,
+        expectedUserId: userId,
+      });
+      if (!result.ok) {
+        setPatchActionStates((prev) => ({
+          ...prev,
+          [key]: {
+            error: result.error,
+            ...(result.conflicts ? { conflicts: result.conflicts } : {}),
+          },
+        }));
+        return;
+      }
+      setPatchActionStates((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      if (result.patch) upsertConversationPatch(conversationId, result.patch);
+      pushToast(
+        result.verification?.passed
+          ? "Independent verification passed"
+          : `Verification exited ${result.verification?.exitCode ?? "?"}`,
+        result.verification?.passed ? "success" : "info"
+      );
+    },
+    [activeConversationId, isTemporaryChat, pushToast, upsertConversationPatch, user?.uid]
+  );
+
+  const handleCommentPatch = useCallback(
+    async (
+      patch: SubagentPatchPreviewRecord,
+      body: string,
+      filePath?: string
+    ): Promise<boolean> => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        return false;
+      }
+      const key = `${conversationId}:${patch.subagentId}`;
+      setPatchActionStates((prev) => ({
+        ...prev,
+        [key]: { busyAction: "comment", ...(filePath ? { busyFilePath: filePath } : {}) },
+      }));
+      const result = await commentConversationPatch({
+        conversationId,
+        subagentId: patch.subagentId,
+        digest: patch.digest,
+        body,
+        filePath,
+        expectedUserId: userId,
+      });
+      if (!result.ok) {
+        setPatchActionStates((prev) => ({ ...prev, [key]: { error: result.error } }));
+        return false;
+      }
+      setPatchActionStates((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      if (result.patch) upsertConversationPatch(conversationId, result.patch);
+      return true;
+    },
+    [activeConversationId, isTemporaryChat, upsertConversationPatch, user?.uid]
+  );
 
   const dispatchLegacyAgentFollowUp = useCallback(
     (agent: ChatSubagentNode, prompt: string) => {
@@ -2930,29 +3195,33 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
             {/* Center/Right: Find, Export Menu & Temporary Chat Toggle Button */}
             <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
-              {!isEmptyChat && conversationTurnDiffs.length > 0 && (
-                <button
-                  type="button"
-                  data-testid="chat-review-trigger"
-                  aria-label={isReviewPaneOpen ? "Close review panel" : "Open review panel"}
-                  aria-pressed={isReviewPaneOpen}
-                  title="Review generated outputs"
-                  onClick={() => {
-                    setReviewFocusMessageId(null);
-                    setIsReviewPaneOpen((prev) => !prev);
-                  }}
-                  className={`inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                    isReviewPaneOpen
-                      ? "bg-neutral-100 text-neutral-900"
-                      : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                  }`}
-                >
-                  <PanelRight size={15} strokeWidth={1.75} />
-                  <span className="hidden sm:inline rounded-full bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 tabular-nums">
-                    {conversationTurnDiffs.length}
-                  </span>
-                </button>
-              )}
+              {!isEmptyChat &&
+                (conversationTurnDiffs.length > 0 || activeConversationPatches.length > 0) && (
+                  <button
+                    type="button"
+                    data-testid="chat-review-trigger"
+                    aria-label={isReviewPaneOpen ? "Close review panel" : "Open review panel"}
+                    aria-pressed={isReviewPaneOpen}
+                    title="Review patches and generated outputs"
+                    onClick={() => {
+                      setReviewFocusMessageId(null);
+                      setIsReviewPaneOpen((prev) => !prev);
+                    }}
+                    className={`inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                      isReviewPaneOpen
+                        ? "bg-neutral-100 text-neutral-900"
+                        : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                    }`}
+                  >
+                    <PanelRight size={15} strokeWidth={1.75} />
+                    <span className="hidden sm:inline rounded-full bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 tabular-nums">
+                      {conversationTurnDiffs.length +
+                        (pendingPatchCount > 0
+                          ? pendingPatchCount
+                          : activeConversationPatches.length)}
+                    </span>
+                  </button>
+                )}
               {currentMessages.length > 0 && (
                 <button
                   type="button"
@@ -3938,6 +4207,29 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             </div>
                           );
                         })()}
+                        {pendingPatchCount > 0 && !isReviewPaneOpen && (
+                          <div
+                            data-testid="pending-patches-banner"
+                            className="chat-composer-column mb-2 flex w-full items-center justify-between gap-2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.09))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-1.5 text-[12px] text-[var(--text-strong,#161616)]"
+                          >
+                            <span className="truncate tabular-nums">
+                              {pendingPatchCount}{" "}
+                              {pendingPatchCount === 1
+                                ? "implementer patch awaiting review"
+                                : "implementer patches awaiting review"}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setReviewFocusMessageId(null);
+                                setIsReviewPaneOpen(true);
+                              }}
+                              className="shrink-0 rounded-full border border-neutral-900 bg-neutral-900 px-3 py-0.5 text-[11px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
+                            >
+                              Review patches
+                            </button>
+                          </div>
+                        )}
                         <ChatInput
                           draftScopeId={composerDraftScopeId}
                           initialText={composerDraftPrompt}
@@ -4068,12 +4360,19 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 {isReviewPaneOpen && (
                   <SessionReviewDrawer
                     items={conversationTurnDiffs}
+                    patches={activeConversationPatches}
+                    patchActionStates={activePatchActionStates}
                     focusMessageId={reviewFocusMessageId}
                     onClose={() => setIsReviewPaneOpen(false)}
                     onJumpToMessage={(messageId) => {
                       jumpToMessage(messageId, { transientHighlight: true });
                       setIsReviewPaneOpen(false);
                     }}
+                    onLoadPatchDetail={handleLoadPatchDetail}
+                    onApplyPatch={handleApplyPatch}
+                    onRejectPatch={handleRejectPatch}
+                    onVerifyPatch={handleVerifyPatch}
+                    onCommentPatch={handleCommentPatch}
                   />
                 )}
                 {diagramPreview && (
@@ -4243,6 +4542,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   onChangeLayout={setAgentWorkspaceLayout}
                 />
               }
+              patchPreview={activeConversationPatches.find(
+                (patch) => patch.subagentId === openAgentEntries[0]!.agent.id
+              )}
+              patchActionState={activePatchActionStates[openAgentEntries[0]!.agent.id]}
+              onLoadPatchDetail={handleLoadPatchDetail}
+              onApplyPatch={handleApplyPatch}
+              onRejectPatch={handleRejectPatch}
+              onVerifyPatch={handleVerifyPatch}
+              onCommentPatch={handleCommentPatch}
               childFollowUps={mergePersistedSubagentFollowUps(
                 openAgentEntries[0]!.agent,
                 openAgentEntries[0]!.persistedRun,
@@ -4359,6 +4667,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         swarm={entry.swarm}
                         agent={entry.agent}
                         onClose={() => handleCloseAgentInspector(entry.agent.id)}
+                        patchPreview={activeConversationPatches.find(
+                          (patch) => patch.subagentId === entry.agent.id
+                        )}
+                        patchActionState={activePatchActionStates[entry.agent.id]}
+                        onLoadPatchDetail={handleLoadPatchDetail}
+                        onApplyPatch={handleApplyPatch}
+                        onRejectPatch={handleRejectPatch}
+                        onVerifyPatch={handleVerifyPatch}
+                        onCommentPatch={handleCommentPatch}
                         childFollowUps={mergePersistedSubagentFollowUps(
                           entry.agent,
                           entry.persistedRun,
