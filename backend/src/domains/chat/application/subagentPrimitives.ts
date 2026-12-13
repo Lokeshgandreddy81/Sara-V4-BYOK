@@ -1,9 +1,11 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { MODEL_REGISTRY, type ProviderId } from "@charan-interiors/contracts";
 import { BUILTIN_SUBAGENT_SPECS } from "./subagentBuiltinTypes.js";
+import type { SubagentPatchPreview } from "./subagentPatchPreview.js";
 import { resolveCatalogModelPricing } from "./swarmModelTier.js";
 
 const execFileAsync = promisify(execFile);
@@ -135,6 +137,9 @@ export interface SubagentRecord {
     endPage: number;
     verified: boolean;
   }>;
+  /** Preview-gated implementers: isolated changes and command checks awaiting user review. */
+  patchPreview?: SubagentPatchPreview;
+  patchExportError?: string;
   usage?: {
     inputTokens: number;
     outputTokens: number;
@@ -266,19 +271,20 @@ export const SEND_MESSAGE_TOOL_DEFINITION = {
 export const MANAGE_SUBAGENTS_TOOL_DEFINITION = {
   name: "manage_subagents",
   description:
-    "Manage direct subagents of this conversation: 'types' lists every specialist type with the tools it would actually get, 'list' shows active subagents, 'kill' stops specific ones, 'kill_all' stops all. Killing exports and removes snapshot/worktree workspaces while preserving logs.",
+    "Manage direct subagents of this conversation: 'types' lists every specialist type with the tools it would actually get, 'list' shows active subagents, 'preview' returns an implementer's diff, test command results and provenance, 'apply' requests explicit user approval to apply a reviewed previewed patch to the parent workspace, 'kill' stops specific ones, 'kill_all' stops all. Killing exports and removes snapshot/worktree workspaces while preserving logs.",
   input_schema: {
     type: "object",
     properties: {
       Action: {
         type: "string",
-        enum: ["types", "list", "kill", "kill_all"],
+        enum: ["types", "list", "preview", "apply", "kill", "kill_all"],
         description: "Management action to perform.",
       },
       ConversationIds: {
         type: "array",
         items: { type: "string" },
-        description: "Subagent conversation IDs to kill (required for Action='kill').",
+        description:
+          "Subagent conversation IDs (required for 'kill'; single target ID for 'apply', optional filter for 'preview').",
       },
     },
     required: ["Action"],
@@ -802,18 +808,20 @@ function isInsideRoot(root: string, target: string): boolean {
 interface SnapshotManifestEntry {
   size: number;
   mtimeMs: number;
+  sha256?: string;
 }
 
 async function copyWorkspaceSnapshot(
   srcDir: string,
-  destDir: string
+  destDir: string,
+  baseDestDir?: string
 ): Promise<{ manifest: Record<string, SnapshotManifestEntry>; skippedFiles: number }> {
   let fileCount = 0;
   let totalBytes = 0;
   let skippedFiles = 0;
   const manifest: Record<string, SnapshotManifestEntry> = {};
 
-  const walk = async (src: string, dest: string): Promise<void> => {
+  const walk = async (src: string, dest: string, baseDest?: string): Promise<void> => {
     let entries;
     try {
       entries = await fs.readdir(src, { withFileTypes: true });
@@ -821,13 +829,15 @@ async function copyWorkspaceSnapshot(
       return;
     }
     await fs.mkdir(dest, { recursive: true });
+    if (baseDest) await fs.mkdir(baseDest, { recursive: true });
     for (const entry of entries) {
       if (entry.isSymbolicLink() || IGNORED_COPY_NAMES.has(entry.name)) continue;
       if (entry.name.toLowerCase().startsWith(".env")) continue;
       const srcPath = path.join(src, entry.name);
       const destPath = path.join(dest, entry.name);
+      const basePath = baseDest ? path.join(baseDest, entry.name) : undefined;
       if (entry.isDirectory()) {
-        await walk(srcPath, destPath);
+        await walk(srcPath, destPath, basePath);
       } else if (entry.isFile()) {
         const stat = await fs.stat(srcPath);
         if (fileCount >= MAX_BRANCH_COPY_FILES || totalBytes + stat.size > MAX_BRANCH_COPY_BYTES) {
@@ -836,17 +846,21 @@ async function copyWorkspaceSnapshot(
         }
         fileCount += 1;
         totalBytes += stat.size;
-        await fs.copyFile(srcPath, destPath);
+        const bytes = await fs.readFile(srcPath);
+        const hash = createHash("sha256").update(bytes).digest("hex");
+        await fs.writeFile(destPath, bytes);
+        if (basePath) await fs.writeFile(basePath, bytes);
         const copied = await fs.stat(destPath);
         manifest[path.relative(destDir, destPath).split(path.sep).join("/")] = {
           size: copied.size,
           mtimeMs: copied.mtimeMs,
+          sha256: hash,
         };
       }
     }
   };
 
-  await walk(srcDir, destDir);
+  await walk(srcDir, destDir, baseDestDir);
   return { manifest, skippedFiles };
 }
 
@@ -949,6 +963,7 @@ export async function prepareSubagentWorkspace(params: {
   parentBaseDir: string;
   parentWorkspaceDir: string;
   subagentConversationId: string;
+  captureBase?: boolean | undefined;
 }): Promise<SubagentWorkspaceHandle> {
   const basePath = path.resolve(params.parentWorkspaceDir);
   if (params.mode === "inherit") {
@@ -1031,9 +1046,11 @@ export async function prepareSubagentWorkspace(params: {
   }
 
   await fs.mkdir(workspaceDir, { recursive: true });
+  const baseDir = params.captureBase ? path.join(isolatedRootDir, "base") : undefined;
   const { manifest, skippedFiles } = await copyWorkspaceSnapshot(
     params.parentWorkspaceDir,
-    workspaceDir
+    workspaceDir,
+    baseDir
   );
   await fs.writeFile(path.join(isolatedRootDir, SNAPSHOT_MANIFEST_FILE), JSON.stringify(manifest));
   return await save({
@@ -1124,7 +1141,14 @@ export async function listSubagentWorkspaceChanges(
           seen.add(relative);
           const stat = await fs.stat(full);
           const before = manifest[relative];
-          if (!before || before.size !== stat.size || before.mtimeMs !== stat.mtimeMs) {
+          if (!before) {
+            changed.add(relative);
+          } else if (before.sha256) {
+            const actualSha = createHash("sha256")
+              .update(await fs.readFile(full))
+              .digest("hex");
+            if (actualSha !== before.sha256) changed.add(relative);
+          } else if (before.size !== stat.size || before.mtimeMs !== stat.mtimeMs) {
             changed.add(relative);
           }
         }
@@ -1196,8 +1220,9 @@ export async function cleanupSubagentWorkspace(
     const changes = await listSubagentWorkspaceChanges(handle);
     if (changes.changed.length > 0 || changes.deleted.length > 0) {
       const exportDir = subagentWorkspaceExportDir(isolatedRootDir);
-      await fs.rm(exportDir, { recursive: true, force: true });
       const filesDir = path.join(exportDir, "files");
+      await fs.rm(filesDir, { recursive: true, force: true });
+      await fs.rm(path.join(exportDir, "deleted.txt"), { force: true });
       for (const relative of changes.changed) {
         const target = path.resolve(filesDir, relative);
         if (!isInsideRoot(filesDir, target)) throw new Error("Changed path escapes export root.");

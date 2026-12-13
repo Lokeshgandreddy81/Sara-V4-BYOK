@@ -16,7 +16,8 @@ export type BuiltinSubagentTypeName =
   | "performance-optimizer"
   | "repo-reader"
   | "doc-analyst"
-  | "browser";
+  | "browser"
+  | "implementer";
 
 /** Cites `path:line` or `path:start-end` so every claim can be checked against the workspace. */
 export const REPO_READER_TYPE_NAME = "repo-reader";
@@ -24,6 +25,8 @@ export const REPO_READER_TYPE_NAME = "repo-reader";
 export const DOC_ANALYST_TYPE_NAME = "doc-analyst";
 /** Browses only origins the user approves, one origin at a time. */
 export const BROWSER_TYPE_NAME = "browser";
+/** Edits and tests only inside an isolated workspace; changes apply only after user review. */
+export const IMPLEMENTER_TYPE_NAME = "implementer";
 
 export interface BuiltinSubagentSpec {
   name: BuiltinSubagentTypeName;
@@ -163,6 +166,24 @@ export const BUILTIN_SUBAGENT_SPECS: readonly BuiltinSubagentSpec[] = [
     defaultModelTier: "inherit",
     builtinToolNames: ["browser_navigate", "browser_snapshot", "browser_click", "browser_type"],
   },
+  {
+    name: "implementer",
+    description:
+      "Opt-in preview-gated implementer: reads, edits, writes and tests code only inside an " +
+      "isolated workspace (snapshot or worktree, never inherit). Changes are exported as a " +
+      "preview patch and applied to the parent workspace only after explicit user review.",
+    systemPrompt:
+      "You are an isolated implementation specialist. Use list_files, search_files, read_file, " +
+      "Write, Edit and Bash only inside your isolated workspace. Read relevant files before " +
+      "editing, keep changes focused, and run verification or test commands via Bash. Your edits " +
+      "are preview-gated and will not reach the parent workspace until the user reviews and " +
+      "accepts them. Report every file you changed and every command you ran with its real outcome.",
+    enableWriteTools: false,
+    enableMcpTools: false,
+    enableSubagentTools: false,
+    defaultModelTier: "inherit",
+    builtinToolNames: ["list_files", "read_file", "search_files", "Write", "Edit", "Bash"],
+  },
 ];
 
 export const WEB_SEARCH_TOOL_DEFINITION = {
@@ -276,6 +297,51 @@ export const GENERATE_IMAGE_TOOL_DEFINITION = {
   },
 } as const;
 
+export const IMPLEMENTER_WRITE_TOOL_DEFINITION = {
+  name: "Write",
+  description: "Write text content to a file inside the isolated sandbox workspace.",
+  input_schema: {
+    type: "object",
+    properties: {
+      path: { type: "string", description: "Path relative to the workspace." },
+      content: { type: "string", description: "Text content to write." },
+    },
+    required: ["path", "content"],
+  },
+} as const;
+
+export const IMPLEMENTER_EDIT_TOOL_DEFINITION = {
+  name: "Edit",
+  description:
+    "Perform an exact string replacement in an existing file inside the isolated sandbox workspace.",
+  input_schema: {
+    type: "object",
+    properties: {
+      path: { type: "string", description: "Path relative to the workspace." },
+      oldString: { type: "string", description: "Exact non-empty text to replace." },
+      newString: { type: "string", description: "Replacement text." },
+      replaceAll: {
+        type: "boolean",
+        description: "If true, replace all occurrences instead of requiring a unique match.",
+      },
+    },
+    required: ["path", "oldString", "newString"],
+  },
+} as const;
+
+export const IMPLEMENTER_BASH_TOOL_DEFINITION = {
+  name: "Bash",
+  description:
+    "Execute a shell command inside the isolated sandbox workspace. Commands are capped at 60s timeout.",
+  input_schema: {
+    type: "object",
+    properties: {
+      command: { type: "string", description: "The shell command line string to run." },
+    },
+    required: ["command"],
+  },
+} as const;
+
 export const BUILTIN_TOOL_DEFINITIONS_BY_NAME: Record<
   string,
   { name: string; description: string; input_schema: Record<string, unknown> }
@@ -288,6 +354,9 @@ export const BUILTIN_TOOL_DEFINITIONS_BY_NAME: Record<
   browser_snapshot: BROWSER_SNAPSHOT_TOOL_DEFINITION,
   browser_screenshot: BROWSER_SCREENSHOT_TOOL_DEFINITION,
   generate_image: GENERATE_IMAGE_TOOL_DEFINITION,
+  Write: IMPLEMENTER_WRITE_TOOL_DEFINITION,
+  Edit: IMPLEMENTER_EDIT_TOOL_DEFINITION,
+  Bash: IMPLEMENTER_BASH_TOOL_DEFINITION,
 };
 
 export interface BrowserHostFacts {

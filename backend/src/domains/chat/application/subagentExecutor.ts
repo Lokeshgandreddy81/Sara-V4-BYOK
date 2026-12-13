@@ -62,12 +62,21 @@ import {
   filterSpecialistCoordinationTools,
   filterSpecialistTools,
   GATED_BROWSER_TOOL_NAMES,
+  ISOLATED_IMPLEMENTER_TOOL_NAMES,
   isBudgetedReadTool,
   isSpecialistCoordinationTool,
   isSpecialistToolAllowed,
   READ_ONLY_DOCUMENT_TOOL_NAMES,
   READ_ONLY_WORKSPACE_TOOL_NAMES,
 } from "./subagentToolPolicy.js";
+import {
+  applySubagentWorkspaceExport,
+  exportSubagentWorkspacePreview,
+  readSubagentPatchPreview,
+  type ApplySubagentPatchResult,
+  type SubagentCommandRun,
+  type SubagentPatchPreview,
+} from "./subagentPatchPreview.js";
 import {
   describeDocumentCitationCheck,
   usableDocuments,
@@ -82,6 +91,7 @@ import {
   BROWSER_TYPE_NAME,
   createBuiltinSubagentToolkit,
   DOC_ANALYST_TYPE_NAME,
+  IMPLEMENTER_TYPE_NAME,
   isBrowserRuntimeAvailable,
   type BrowserOriginApprover,
   REPO_READER_TYPE_NAME,
@@ -415,7 +425,7 @@ export interface CreateAnthropicCustomToolExecutorParams {
     name: string,
     input: Record<string, unknown>,
     ctx?: SubagentToolExecutionContext
-  ) => Promise<{ content: string; isError?: boolean }>;
+  ) => Promise<{ content: string; isError?: boolean; exitCode?: number; timedOut?: boolean }>;
   timeoutMs?: number;
 }
 
@@ -484,6 +494,8 @@ interface ManagedSubagentInstance extends SteerableSubagentInstance {
   suppressParentWakeup?: boolean;
   /** Workspace reads so far, bounded by SPECIALIST_READ_BUDGET. */
   workspaceReads?: { calls: number; chars: number };
+  /** Sandbox commands run by an isolated implementer, recorded with exit status. */
+  commandRuns?: SubagentCommandRun[];
 }
 
 /** Per-specialist ceiling on workspace reads, so a reader cannot walk the whole repository. */
@@ -533,6 +545,11 @@ export interface SubagentToolCoordinator {
   finalizeUiProjection: (
     outcome?: "completed" | "failed" | "cancelled"
   ) => ChatSwarmState | undefined;
+  getPatchPreview: (conversationId: string) => SubagentPatchPreview | undefined;
+  applySubagentPatch: (
+    conversationId: string,
+    options: { approvedByUser: boolean; files?: readonly string[] | undefined }
+  ) => Promise<ApplySubagentPatchResult>;
   dispose: () => Promise<void>;
 }
 
@@ -1228,13 +1245,19 @@ export function createSubagentToolCoordinator(
       const names = tools.map((tool) => getToolName(tool)).filter((name): name is string => !!name);
       return {
         tools: names,
-        workspace: names.some((name) => READ_ONLY_WORKSPACE_TOOL_NAMES.has(name))
-          ? ("read-only" as const)
-          : ("none" as const),
+        workspace: names.some((name) => ISOLATED_IMPLEMENTER_TOOL_NAMES.has(name))
+          ? ("isolated-preview" as const)
+          : names.some((name) => READ_ONLY_WORKSPACE_TOOL_NAMES.has(name))
+            ? ("read-only" as const)
+            : ("none" as const),
         documents: names.some((name) => READ_ONLY_DOCUMENT_TOOL_NAMES.has(name))
           ? ("read-only" as const)
           : ("none" as const),
         canWriteFiles: names.some((name) => WRITE_TOOL_NAMES.has(name) && name !== "write_scratch"),
+        canRunCommands: names.includes("Bash"),
+        changesApplied: names.some((name) => ISOLATED_IMPLEMENTER_TOOL_NAMES.has(name))
+          ? ("after-review" as const)
+          : ("none" as const),
         canSearchWeb: names.includes("web_search"),
         canBrowse: names.some((name) => name.startsWith("browser_")),
         browsing: names.some((name) => GATED_BROWSER_TOOL_NAMES.has(name))
@@ -1248,6 +1271,81 @@ export function createSubagentToolCoordinator(
     }
   };
 
+  const isImplementerDefinition = (definition: SubagentDefinition): boolean =>
+    definition.name === IMPLEMENTER_TYPE_NAME ||
+    (definition.builtinToolNames ?? []).some((tool) => ISOLATED_IMPLEMENTER_TOOL_NAMES.has(tool));
+
+  const refreshPatchPreview = async (
+    inst: ManagedSubagentInstance
+  ): Promise<SubagentPatchPreview | null> => {
+    if (
+      inst.record.workspaceMode === "inherit" ||
+      !inst.record.isolatedRootDir ||
+      !inst.record.workspaceProvenance
+    ) {
+      return null;
+    }
+    if (!isImplementerDefinition(inst.definition) && !(inst.commandRuns?.length ?? 0)) {
+      return null;
+    }
+    try {
+      const preview = await exportSubagentWorkspacePreview({
+        handle: {
+          mode: inst.record.workspaceMode,
+          workspaceDir: inst.record.workspaceDir,
+          isolatedRootDir: inst.record.isolatedRootDir,
+          ...(inst.record.isGitWorktree !== undefined
+            ? { isGitWorktree: inst.record.isGitWorktree }
+            : {}),
+          provenance: inst.record.workspaceProvenance,
+        },
+        sandboxBaseDir,
+        subagentId: inst.record.conversationId,
+        role: inst.record.role,
+        typeName: inst.record.typeName,
+        ...(inst.commandRuns ? { commandRuns: inst.commandRuns } : {}),
+        previousPreview: inst.record.patchPreview ?? null,
+      });
+      if (preview) {
+        inst.record.patchPreview = preview;
+        delete inst.record.patchExportError;
+      }
+      return preview;
+    } catch (error) {
+      inst.record.patchExportError = error instanceof Error ? error.message : String(error);
+      return null;
+    }
+  };
+
+  const formatPatchPreviewSuffix = (inst: ManagedSubagentInstance): string => {
+    const preview = inst.record.patchPreview;
+    if (preview) {
+      return `\n\n[PATCH_PREVIEW] ${JSON.stringify({
+        subagentId: preview.subagentId,
+        exportPath: preview.exportPath,
+        workspaceMode: preview.provenance.mode,
+        ...(preview.provenance.baseRevision
+          ? { baseRevision: preview.provenance.baseRevision }
+          : {}),
+        changedFiles: preview.changedFiles.map((file) => ({
+          path: file.path,
+          status: file.status,
+        })),
+        commandRuns: preview.commandRuns.map((run) => ({
+          command: run.command,
+          exitCode: run.exitCode,
+          ...(run.timedOut ? { timedOut: true } : {}),
+        })),
+        applied: preview.applied,
+        note: "Parent workspace is unchanged. Inspect diffs with manage_subagents(Action='preview') and apply only after user approval.",
+      })}`;
+    }
+    if (inst.record.patchExportError) {
+      return `\n\n[PATCH_PREVIEW_ERROR] ${inst.record.patchExportError}`;
+    }
+    return "";
+  };
+
   const releaseInstanceResources = async (
     inst: ManagedSubagentInstance
   ): Promise<ReturnType<typeof describeSubagentWorkspaceCleanup>> => {
@@ -1257,6 +1355,15 @@ export function createSubagentToolCoordinator(
       await toolkitToClose.dispose().catch(() => undefined);
     }
     if (inst.record.workspaceMode !== "inherit" && inst.record.isolatedRootDir) {
+      if (isImplementerDefinition(inst.definition) || (inst.commandRuns?.length ?? 0) > 0) {
+        await refreshPatchPreview(inst);
+        if (inst.record.patchExportError) {
+          return {
+            deletedWorkspace: false,
+            workspaceRetained: `Changes could not be exported, so the workspace was kept: ${inst.record.patchExportError}`,
+          };
+        }
+      }
       const cleanup = await cleanupSubagentWorkspace(
         {
           mode: inst.record.workspaceMode,
@@ -1583,6 +1690,20 @@ export function createSubagentToolCoordinator(
                         isError: true,
                       };
                     }
+                    if (
+                      isImplementerDefinition(inst.definition) &&
+                      (ISOLATED_IMPLEMENTER_TOOL_NAMES.has(toolName) ||
+                        WRITE_TOOL_NAMES.has(toolName)) &&
+                      (inst.record.workspaceMode === "inherit" ||
+                        !inst.record.isolatedRootDir ||
+                        path.resolve(inst.record.workspaceDir) === path.resolve(parentWorkspaceDir))
+                    ) {
+                      return {
+                        content:
+                          "Error: Preview-gated implementer cannot modify or run commands outside an isolated workspace.",
+                        isError: true,
+                      };
+                    }
                     if (isMcpToolName(toolName) && !inst.definition.enableMcpTools) {
                       return {
                         content: `Error: MCP tool '${toolName}' is disabled for subagent '${inst.record.typeName}'.`,
@@ -1688,11 +1809,31 @@ export function createSubagentToolCoordinator(
                               : {}),
                           };
                         }
-                        return params.executeSandboxTool(toolName, toolInput, {
+                        const sandboxRes = await params.executeSandboxTool(toolName, toolInput, {
                           workspaceDir: inst.record.workspaceDir,
                           conversationId: inst.record.conversationId,
                           signal: combinedSignal,
                         });
+                        if (toolName === "Bash") {
+                          inst.commandRuns ??= [];
+                          if (inst.commandRuns.length < 50) {
+                            inst.commandRuns.push({
+                              command: String(toolInput["command"] ?? "").slice(0, 500),
+                              exitCode:
+                                typeof sandboxRes.exitCode === "number"
+                                  ? sandboxRes.exitCode
+                                  : sandboxRes.isError
+                                    ? 1
+                                    : 0,
+                              ...(sandboxRes.timedOut ? { timedOut: true } : {}),
+                              ...(sandboxRes.content
+                                ? { outputSnippet: sandboxRes.content.slice(0, 600) }
+                                : {}),
+                              ranAt: Date.now(),
+                            });
+                          }
+                        }
+                        return sandboxRes;
                       },
                       {
                         originGated:
@@ -2030,11 +2171,16 @@ export function createSubagentToolCoordinator(
           }
         }
 
+        if (isImplementerDefinition(inst.definition) || (inst.commandRuns?.length ?? 0) > 0) {
+          await refreshPatchPreview(inst);
+        }
+
         if (!inst.suppressParentWakeup) {
           const browserFacts = builtinToolkit.getBrowserHostFacts();
           const browserFactsSuffix = browserFacts
             ? `\n\n[BROWSER_HOST_FACTS] ${JSON.stringify(browserFacts)}`
             : "";
+          const patchPreviewSuffix = formatPatchPreviewSuffix(inst);
           const subtreeStatusTag = subtreeStillRunning ? " | subtreeStillRunning=true" : "";
           const subtreeSuffix = subtreeStillRunning
             ? `\n\n[Background work still running: nested subagents or jobs for ${inst.record.conversationId} are still active; wait for completion notifications before treating this subtree as idle.]`
@@ -2059,7 +2205,7 @@ export function createSubagentToolCoordinator(
             directRecords.length >= 2 ? buildBatchConvergenceBrief(directRecords) : "";
           notifyParent(
             inst.record.parentAgentId,
-            `[Subagent Message from ${inst.record.conversationId} (${inst.record.role} | status=completed${subtreeStatusTag})]:\n${inst.record.summary || "Task completed."}${browserFactsSuffix}${subtreeSuffix}${batchBrief}`,
+            `[Subagent Message from ${inst.record.conversationId} (${inst.record.role} | status=completed${subtreeStatusTag})]:\n${inst.record.summary || "Task completed."}${browserFactsSuffix}${patchPreviewSuffix}${subtreeSuffix}${batchBrief}`,
             inst.record.conversationId
           );
         }
@@ -2118,7 +2264,12 @@ export function createSubagentToolCoordinator(
           });
         }
 
+        if (isImplementerDefinition(inst.definition) || (inst.commandRuns?.length ?? 0) > 0) {
+          await refreshPatchPreview(inst);
+        }
+
         if (!inst.suppressParentWakeup) {
+          const patchPreviewSuffix = formatPatchPreviewSuffix(inst);
           const subtreeStatusTag = subtreeStillRunning ? " | subtreeStillRunning=true" : "";
           const subtreeSuffix = subtreeStillRunning
             ? `\n\n[Background work still running: nested subagents or jobs for ${inst.record.conversationId} are still active; wait for completion notifications before treating this subtree as idle.]`
@@ -2129,7 +2280,7 @@ export function createSubagentToolCoordinator(
               : "";
           notifyParent(
             inst.record.parentAgentId,
-            `[Subagent Message from ${inst.record.conversationId} (${inst.record.role} | status=failed${subtreeStatusTag})]:\nError: ${message}${subtreeSuffix}${batchBrief}`,
+            `[Subagent Message from ${inst.record.conversationId} (${inst.record.role} | status=failed${subtreeStatusTag})]:\nError: ${message}${patchPreviewSuffix}${subtreeSuffix}${batchBrief}`,
             inst.record.conversationId
           );
         }
@@ -2464,7 +2615,19 @@ export function createSubagentToolCoordinator(
           };
         }
       }
-      const workspaceMode = normalizeSubagentWorkspaceMode(input["Workspace"]);
+      const isPreviewImplementer = isImplementerDefinition(definition);
+      if (isPreviewImplementer && input["Workspace"] !== undefined) {
+        if (normalizeSubagentWorkspaceMode(input["Workspace"]) === "inherit") {
+          return {
+            content: `Error: '${definition.name}' writes only in an isolated workspace ('snapshot' or 'worktree'), never 'inherit'.`,
+            isError: true,
+          };
+        }
+      }
+      const workspaceMode =
+        input["Workspace"] === undefined && isPreviewImplementer
+          ? "snapshot"
+          : normalizeSubagentWorkspaceMode(input["Workspace"]);
       const handoffIds = normalizeHandoffIds(input["HandoffFrom"]);
       const allowPartialHandoff = input["AllowPartialHandoff"] !== false;
       const handoffResolution = buildStructuredHandoffBlock({
@@ -2501,6 +2664,7 @@ export function createSubagentToolCoordinator(
       const subagentConvId = `sub-${asyncSubagentCounter}-${randomUUID().slice(0, 8)}`;
       const callerWorkspaceDir = parentInstance?.record.workspaceDir ?? parentWorkspaceDir;
       if (
+        !isPreviewImplementer &&
         (definition.builtinToolNames ?? []).some((name) => READ_ONLY_WORKSPACE_TOOL_NAMES.has(name))
       ) {
         if (!(await hasVisibleFile(callerWorkspaceDir))) {
@@ -2541,6 +2705,7 @@ export function createSubagentToolCoordinator(
         parentBaseDir: sandboxBaseDir,
         parentWorkspaceDir: callerWorkspaceDir,
         subagentConversationId: subagentConvId,
+        captureBase: isPreviewImplementer,
       });
 
       const now = Date.now();
@@ -2704,6 +2869,12 @@ export function createSubagentToolCoordinator(
       }
 
       if (!wasRunning && requestedTypeSwitch && nextDefinition) {
+        if (isImplementerDefinition(nextDefinition) && target.record.workspaceMode === "inherit") {
+          return {
+            content: `Error: Cannot switch an 'inherit' subagent to '${nextDefinition.name}'; it writes only in an isolated ('snapshot' or 'worktree') workspace.`,
+            isError: true,
+          };
+        }
         if (params.permissionCoordinator) {
           const callerInst = callerParentAgentId ? instances.get(callerParentAgentId) : undefined;
           const checkSignal = callerInst?.controller?.signal ?? params.signal;
@@ -2848,8 +3019,167 @@ export function createSubagentToolCoordinator(
           ...(inst.record.documentEvidence?.length
             ? { documentEvidence: inst.record.documentEvidence }
             : {}),
+          ...(inst.record.patchPreview
+            ? {
+                patchPreview: {
+                  exportPath: inst.record.patchPreview.exportPath,
+                  ...(inst.record.patchPreview.provenance.baseRevision
+                    ? { baseRevision: inst.record.patchPreview.provenance.baseRevision }
+                    : {}),
+                  changedFiles: inst.record.patchPreview.changedFiles.map((file) => ({
+                    path: file.path,
+                    status: file.status,
+                  })),
+                  commandRuns: inst.record.patchPreview.commandRuns.map((run) => ({
+                    command: run.command,
+                    exitCode: run.exitCode,
+                    ...(run.timedOut ? { timedOut: true } : {}),
+                  })),
+                  digest: inst.record.patchPreview.digest,
+                  applied: inst.record.patchPreview.applied,
+                },
+              }
+            : {}),
         }));
         return { content: JSON.stringify({ subagents: direct }) };
+      }
+
+      if (action === "preview") {
+        const filterIds = Array.isArray(input["ConversationIds"])
+          ? new Set(
+              input["ConversationIds"].filter(
+                (id): id is string => typeof id === "string" && !!id.trim()
+              )
+            )
+          : typeof input["ConversationId"] === "string" && input["ConversationId"].trim()
+            ? new Set([input["ConversationId"].trim()])
+            : null;
+        const previews: SubagentPatchPreview[] = [];
+        for (const inst of getDirectChildren(callerParentAgentId)) {
+          if (filterIds && !filterIds.has(inst.record.conversationId)) continue;
+          if (
+            inst.record.status !== "running" &&
+            inst.record.status !== "queued" &&
+            inst.record.status !== "killed" &&
+            (isImplementerDefinition(inst.definition) || (inst.commandRuns?.length ?? 0) > 0)
+          ) {
+            await refreshPatchPreview(inst);
+          }
+          const preview =
+            inst.record.patchPreview ??
+            (await readSubagentPatchPreview(sandboxBaseDir, inst.record.conversationId).catch(
+              () => null
+            ));
+          if (preview) previews.push(preview);
+        }
+        return { content: JSON.stringify({ previews }) };
+      }
+
+      if (action === "apply") {
+        if (callerParentAgentId !== null) {
+          return {
+            content:
+              "Error: Only the top-level coordinator may request applying an implementer's patch after user approval.",
+            isError: true,
+          };
+        }
+        const rawIds = Array.isArray(input["ConversationIds"])
+          ? input["ConversationIds"].filter(
+              (id): id is string => typeof id === "string" && !!id.trim()
+            )
+          : typeof input["ConversationId"] === "string" && input["ConversationId"].trim()
+            ? [input["ConversationId"].trim()]
+            : [];
+        if (rawIds.length !== 1) {
+          return {
+            content:
+              "Error: Specify exactly one subagent ID in ConversationIds when Action='apply'.",
+            isError: true,
+          };
+        }
+        const targetId = rawIds[0]!;
+        const inst = instances.get(targetId);
+        if (!inst || inst.record.parentAgentId !== null) {
+          return {
+            content: `Error: No direct subagent found with conversationId '${targetId}'.`,
+            isError: true,
+          };
+        }
+        if (inst.record.status === "running" || inst.record.status === "queued") {
+          return {
+            content: `Error: Subagent '${targetId}' is still ${inst.record.status}. Wait until it finishes before reviewing or applying its patch.`,
+            isError: true,
+          };
+        }
+        if (inst.record.status !== "killed" && isImplementerDefinition(inst.definition)) {
+          await refreshPatchPreview(inst);
+        }
+        const preview =
+          inst.record.patchPreview ??
+          (await readSubagentPatchPreview(sandboxBaseDir, targetId).catch(() => null));
+        if (!preview || preview.changedFiles.length === 0) {
+          return {
+            content: `Error: Subagent '${targetId}' has no exported file changes to apply.`,
+            isError: true,
+          };
+        }
+        if (preview.applied) {
+          return {
+            content: `Error: Patch for '${targetId}' has already been applied.`,
+            isError: true,
+          };
+        }
+        if (!params.permissionCoordinator?.interactive) {
+          return {
+            content: `Error: Applying implementer changes to the parent workspace requires explicit user review and approval (Ask mode or host review). Changes remain isolated in ${preview.exportPath}.`,
+            isError: true,
+          };
+        }
+        const lastCmd = preview.commandRuns[preview.commandRuns.length - 1];
+        const testSummary = lastCmd
+          ? `last command "${lastCmd.command.slice(0, 60)}" exit=${lastCmd.exitCode ?? "unknown"}`
+          : "no test commands run";
+        const changedCount = preview.changedFiles.filter(
+          (file) => file.status !== "deleted"
+        ).length;
+        const deletedCount = preview.changedFiles.filter(
+          (file) => file.status === "deleted"
+        ).length;
+        const effectiveSignal = callSignal ?? params.signal;
+        const permDecision = await params.permissionCoordinator.evaluateToolCall(
+          "apply_subagent_patch",
+          {
+            patchId: `${targetId}:${preview.digest.slice(0, 12)}`,
+            role: inst.record.role,
+            changedCount,
+            deletedCount,
+            ...(preview.provenance.baseRevision
+              ? { baseRevision: preview.provenance.baseRevision }
+              : {}),
+            testSummary,
+          },
+          {
+            ...(effectiveSignal ? { signal: effectiveSignal } : {}),
+            alwaysAsk: true,
+          }
+        );
+        if (permDecision.decision === "deny") {
+          return {
+            content: `Error: ${permDecision.reason}`,
+            isError: true,
+          };
+        }
+        const applied = await applySubagentWorkspaceExport({
+          sandboxBaseDir,
+          parentWorkspaceDir,
+          subagentConversationId: targetId,
+          approvedByUser: true,
+        });
+        if (applied.preview) inst.record.patchPreview = applied.preview;
+        return {
+          content: JSON.stringify(applied),
+          ...(applied.applied ? {} : { isError: true }),
+        };
       }
 
       if (action === "kill") {
@@ -3439,6 +3769,39 @@ export function createSubagentToolCoordinator(
       analyzeBatchDecisionAxes(getDirectChildren(null).map((child) => child.record)),
     getSwarmStateSnapshot: () => uiProjector.getSnapshot(),
     finalizeUiProjection: (outcome = "completed") => uiProjector.finalize(outcome),
+    getPatchPreview: (conversationId) => instances.get(conversationId)?.record.patchPreview,
+    applySubagentPatch: async (conversationId, options) => {
+      if (!options.approvedByUser) {
+        return {
+          applied: false,
+          error:
+            "Applying implementer changes to the parent workspace requires explicit user review and approval.",
+        };
+      }
+      const inst = instances.get(conversationId);
+      if (inst) {
+        if (inst.record.status === "running" || inst.record.status === "queued") {
+          return {
+            applied: false,
+            error: `Subagent '${conversationId}' is still ${inst.record.status}.`,
+          };
+        }
+        if (inst.record.status !== "killed" && isImplementerDefinition(inst.definition)) {
+          await refreshPatchPreview(inst);
+        }
+      }
+      const result = await applySubagentWorkspaceExport({
+        sandboxBaseDir,
+        parentWorkspaceDir,
+        subagentConversationId: conversationId,
+        approvedByUser: options.approvedByUser,
+        files: options.files,
+      });
+      if (inst && result.preview) {
+        inst.record.patchPreview = result.preview;
+      }
+      return result;
+    },
     dispose: async () => {
       disposed = true;
       unregisterActiveSwarm?.();

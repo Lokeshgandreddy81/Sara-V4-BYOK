@@ -108,9 +108,9 @@
     - **Required fix:** Reject unknown roles with valid alternatives instead of silently falling back to `self`; surface effective per-specialist tools/capabilities before launch; add an opt-in read-only repository specialist with exact citation evidence links before write-enabled roles.
     - **Regression test:** Unknown roles, denied tools, valid aliases, empty workspaces, and unsupported models.
 
-13. **Scoped repository, document, browser and implementation specialists** _(Milestone 3 feature)_
+13. ✅ **Scoped repository, document, browser and implementation specialists** _(Milestone 3 feature)_
     - Implement bounded, per-role read-only repository reader (file/line revision citations), document analyst (page citations), gated browser specialist, and preview-gated implementation specialist.
-    - Split into S1–S4 in the spec. ✅ S1 repository reader, ✅ S2 document analyst and ✅ S3 gated browser done; S4 preview-gated implementer remains.
+    - Split into S1–S4 in the spec. ✅ S1 repository reader, ✅ S2 document analyst, ✅ S3 gated browser, and ✅ S4 preview-gated implementer complete.
 
 14. **Isolated edits, independent verification and patch review** _(Milestone 3 feature)_
     - Implement isolated patch proposals for preview-enabled implementers: show base revision, changed files/diffs, test command + exit status, independent verification, comments, selective acceptance, and rollback.

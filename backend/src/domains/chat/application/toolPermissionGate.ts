@@ -564,6 +564,24 @@ export function classifyToolAction(
     };
   }
 
+  if (toolName === "apply_subagent_patch") {
+    const patchId = firstString(input, ["patchId"]) ?? "subagent-patch";
+    const role = firstString(input, ["role"]) ?? "implementer";
+    const changed = typeof input["changedCount"] === "number" ? input["changedCount"] : 0;
+    const deleted = typeof input["deletedCount"] === "number" ? input["deletedCount"] : 0;
+    const baseRevision = firstString(input, ["baseRevision"]);
+    const testSummary = firstString(input, ["testSummary"]);
+    const revSuffix = baseRevision ? ` from ${baseRevision.slice(0, 12)}` : "";
+    const testSuffix = testSummary ? `; ${testSummary}` : "";
+    return {
+      action: "workspace_write",
+      resource: patchId,
+      actionKind: "workspace_write",
+      sandboxScope: "workspace",
+      summary: `Apply ${normalizeSingleLine(role, 40)} preview (${changed} changed, ${deleted} deleted${revSuffix}${testSuffix}) to parent workspace.`,
+    };
+  }
+
   if (WORKSPACE_WRITE_TOOLS.has(toolName)) {
     const resource =
       firstString(input, ["path", "file_path", "filePath", "target", "filename"]) ?? toolName;
@@ -668,6 +686,7 @@ function titleForAction(classified: ClassifiedToolAction, toolName: string): str
     case "orchestration_control":
       return "Coordinate orchestration";
     case "workspace_write":
+      if (toolName === "apply_subagent_patch") return "Apply previewed patch";
       return toolName === "SendUserFile" ? "Send workspace file" : "Write workspace file";
     case "sandbox_exec":
       return "Run sandbox command";

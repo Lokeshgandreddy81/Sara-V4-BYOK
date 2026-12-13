@@ -791,22 +791,27 @@ export async function executeBash(
     userId?: string | null;
     signal?: AbortSignal | undefined;
   }
-): Promise<{ content: string; isError?: boolean }> {
+): Promise<{ content: string; isError?: boolean; exitCode?: number; timedOut?: boolean }> {
   if (options?.conversationId) {
     const rateCheck = checkBashRateLimit(options.conversationId, options.userId);
     if (!rateCheck.allowed) {
       return {
         content: rateCheck.message || "Rate limit exceeded for Bash tool calls.",
         isError: true,
+        exitCode: 1,
       };
     }
   }
 
   if (!command || !command.trim()) {
-    return { content: "Error: Empty command.", isError: true };
+    return { content: "Error: Empty command.", isError: true, exitCode: 1 };
   }
   if (options?.signal?.aborted) {
-    return { content: "Error: Command aborted. Process tree killed.", isError: true };
+    return {
+      content: "Error: Command aborted. Process tree killed.",
+      isError: true,
+      exitCode: 130,
+    };
   }
 
   const executor = options?.executor ?? getSandboxExecutor();
@@ -834,10 +839,12 @@ export async function executeBash(
     return {
       content: output || `Command exited with code ${result.exitCode}`,
       isError: true,
+      exitCode: result.exitCode,
+      ...(result.timedOut ? { timedOut: true } : {}),
     };
   }
 
-  return { content: output || "(Command produced no output)" };
+  return { content: output || "(Command produced no output)", exitCode: result.exitCode };
 }
 
 function makeWritableRecursive(targetPath: string): void {

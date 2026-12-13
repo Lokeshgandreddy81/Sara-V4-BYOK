@@ -679,6 +679,7 @@ test("context-only built-in specialists expose no general-purpose tools", async 
         "repo-reader",
         "doc-analyst",
         "browser",
+        "implementer",
       ]
     );
     const overwriteAttempt = await coordinator.executeTool("define_subagent", {

@@ -9,8 +9,10 @@ import { suggestSubagentType, verifyRepositoryCitations } from "./subagentPrimit
 
 type Capabilities = {
   tools: string[];
-  workspace: "none" | "read-only";
+  workspace: "none" | "read-only" | "isolated-preview";
   canWriteFiles: boolean;
+  canRunCommands: boolean;
+  changesApplied: "after-review" | "none";
   canSearchWeb: boolean;
   canDelegate: boolean;
 };
@@ -129,9 +131,19 @@ test("each type's real tools are visible before launch and match what it receive
     ["list_files", "read_file", "search_files"]
   );
   for (const [typeName, capabilities] of byName) {
-    assert.equal(capabilities.canWriteFiles, false, typeName);
+    assert.equal(capabilities.canWriteFiles, typeName === "implementer", typeName);
+    assert.equal(capabilities.canRunCommands, typeName === "implementer", typeName);
+    assert.equal(
+      capabilities.changesApplied,
+      typeName === "implementer" ? "after-review" : "none",
+      typeName
+    );
     assert.equal(capabilities.canSearchWeb, false, typeName);
-    if (typeName !== "repo-reader") assert.equal(capabilities.workspace, "none", typeName);
+    if (typeName === "implementer") {
+      assert.equal(capabilities.workspace, "isolated-preview", typeName);
+    } else if (typeName !== "repo-reader") {
+      assert.equal(capabilities.workspace, "none", typeName);
+    }
   }
   assert.equal(byName.get("self")!.canDelegate, true);
   assert.equal(byName.get("research")!.canDelegate, false);

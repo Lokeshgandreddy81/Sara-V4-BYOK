@@ -51,6 +51,17 @@ export const GATED_BROWSER_TOOL_NAMES: ReadonlySet<string> = new Set([
   "browser_type",
 ]);
 
+/**
+ * Write and command tools the preview-gated `implementer` specialist may hold.
+ * They are allowed only inside an isolated (`snapshot` or `worktree`) workspace;
+ * never in `inherit` mode.
+ */
+export const ISOLATED_IMPLEMENTER_TOOL_NAMES: ReadonlySet<string> = new Set([
+  "Write",
+  "Edit",
+  "Bash",
+]);
+
 /** Reads that count against a specialist's read budget. */
 export function isBudgetedReadTool(toolName: string): boolean {
   return (
@@ -60,8 +71,8 @@ export function isBudgetedReadTool(toolName: string): boolean {
 
 /**
  * Specialists get coordination tools, plus read-only workspace or document
- * tools or origin-gated browser tools only when their type grants them
- * (`repo-reader`, `doc-analyst`, `browser`).
+ * tools, origin-gated browser tools, or isolated implementer tools only when
+ * their type grants them (`repo-reader`, `doc-analyst`, `browser`, `implementer`).
  */
 export function isSpecialistToolAllowed(
   toolName: string,
@@ -69,7 +80,9 @@ export function isSpecialistToolAllowed(
 ): boolean {
   return (
     isSpecialistCoordinationTool(toolName) ||
-    ((isBudgetedReadTool(toolName) || GATED_BROWSER_TOOL_NAMES.has(toolName)) &&
+    ((isBudgetedReadTool(toolName) ||
+      GATED_BROWSER_TOOL_NAMES.has(toolName) ||
+      ISOLATED_IMPLEMENTER_TOOL_NAMES.has(toolName)) &&
       grantedToolNames.includes(toolName))
   );
 }

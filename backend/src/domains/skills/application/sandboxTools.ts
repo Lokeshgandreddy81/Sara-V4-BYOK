@@ -276,7 +276,7 @@ export async function executeSandboxTool(
   userId?: string | null,
   orgId?: string | null,
   signal?: AbortSignal | undefined
-): Promise<{ content: string; isError?: boolean }> {
+): Promise<{ content: string; isError?: boolean; exitCode?: number; timedOut?: boolean }> {
   if (signal?.aborted) {
     return { content: "Error: Tool execution was cancelled.", isError: true };
   }
@@ -360,7 +360,7 @@ async function executeOnVercelSandbox(
   userId?: string | null,
   orgId?: string | null,
   signal?: AbortSignal | undefined
-): Promise<{ content: string; isError?: boolean }> {
+): Promise<{ content: string; isError?: boolean; exitCode?: number; timedOut?: boolean }> {
   if (signal?.aborted) {
     return { content: "Error: Tool execution was cancelled.", isError: true };
   }

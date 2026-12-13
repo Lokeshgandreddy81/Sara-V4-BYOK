@@ -1,0 +1,642 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import type { ChatPermissionRequest } from "@charan-interiors/contracts";
+import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
+import { initSandbox } from "../../skills/application/sandboxManager.js";
+import { executeSandboxTool } from "../../skills/application/sandboxTools.js";
+import { setSkillRepository } from "../../skills/application/skillRepositoryProvider.js";
+import { SkillRepository } from "../../skills/repositories/skillRepository.js";
+import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
+import { processChat } from "./chat.service.js";
+import { createSubagentToolCoordinator } from "./subagentExecutor.js";
+import {
+  formatUnifiedDiff,
+  readSubagentPatchPreview,
+  type SubagentPatchPreview,
+} from "./subagentPatchPreview.js";
+import {
+  AUTO_PERMISSION_RULES,
+  createRunPermissionCoordinator,
+  type RunPermissionCoordinator,
+} from "./toolPermissionGate.js";
+
+const gitEnv = {
+  ...process.env,
+  GIT_AUTHOR_NAME: "Test",
+  GIT_AUTHOR_EMAIL: "test@example.com",
+  GIT_COMMITTER_NAME: "Test",
+  GIT_COMMITTER_EMAIL: "test@example.com",
+  GIT_CONFIG_GLOBAL: "/dev/null",
+  GIT_CONFIG_NOSYSTEM: "1",
+};
+const git = (dir: string, ...args: string[]) =>
+  execFileSync("git", ["-C", dir, ...args], { env: gitEnv, encoding: "utf8" }).trim();
+
+function askingUser(
+  runId: string,
+  rules: {
+    rules?: typeof AUTO_PERMISSION_RULES;
+    approvePatch?: (req: ChatPermissionRequest) => boolean;
+  } = {}
+) {
+  const asked: ChatPermissionRequest[] = [];
+  const holder: { coordinator?: RunPermissionCoordinator } = {};
+  const coordinator = createRunPermissionCoordinator({
+    runId,
+    ownerId: "user-impl",
+    ...(rules.rules ? { rules: rules.rules } : {}),
+    onAskPermission: (request) => {
+      asked.push(request);
+      const approved =
+        request.title === "Apply previewed patch" ? (rules.approvePatch?.(request) ?? false) : true;
+      setImmediate(() =>
+        holder.coordinator!.resolvePermissionDecision({
+          permissionId: request.id,
+          approved,
+        })
+      );
+    },
+  });
+  holder.coordinator = coordinator;
+  return { coordinator, asked };
+}
+
+async function createImplementerHarness(
+  t: { after: (fn: () => Promise<void>) => void },
+  options: {
+    permissionCoordinator?: RunPermissionCoordinator | undefined;
+    seedFiles?: Record<string, string>;
+    initGit?: boolean;
+    dirtyAfterCommit?: Record<string, string>;
+    runScript: (helpers: {
+      call: (
+        tool: string,
+        input?: Record<string, unknown>
+      ) => Promise<{ content: string; isError?: boolean } | undefined>;
+      workspaceDir: string | undefined;
+      tools: string[];
+    }) => Promise<string>;
+  }
+) {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "implementer-spec-"));
+  const parentWorkspace = path.join(base, "workspace");
+  const skillsMountDir = path.join(base, "mnt", "skills");
+  const attachmentsDir = path.join(base, "attachments");
+  await fs.mkdir(parentWorkspace, { recursive: true });
+  await fs.mkdir(skillsMountDir, { recursive: true });
+  await fs.mkdir(attachmentsDir, { recursive: true });
+
+  for (const [rel, body] of Object.entries(options.seedFiles ?? {})) {
+    const full = path.join(parentWorkspace, rel);
+    await fs.mkdir(path.dirname(full), { recursive: true });
+    await fs.writeFile(full, body, "utf8");
+  }
+  let head: string | undefined;
+  if (options.initGit) {
+    git(parentWorkspace, "init", "-q");
+    git(parentWorkspace, "add", ".");
+    git(parentWorkspace, "commit", "-q", "-m", "initial");
+    head = git(parentWorkspace, "rev-parse", "HEAD");
+    for (const [rel, body] of Object.entries(options.dirtyAfterCommit ?? {})) {
+      const full = path.join(parentWorkspace, rel);
+      await fs.mkdir(path.dirname(full), { recursive: true });
+      await fs.writeFile(full, body, "utf8");
+    }
+  }
+
+  const launchedTools: string[][] = [];
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-impl",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: parentWorkspace,
+    baseSubagentTools: [],
+    writeTools: [{ name: "SendUserFile" }],
+    permissionCoordinator: options.permissionCoordinator,
+    executeSandboxTool: (name, input, ctx) =>
+      executeSandboxTool(
+        name,
+        input,
+        ctx?.conversationId ?? "conv-impl",
+        {
+          baseDir: base,
+          workspaceDir: ctx?.workspaceDir ?? parentWorkspace,
+          skillsMountDir,
+          attachmentsDir,
+        },
+        undefined,
+        "user-impl",
+        null,
+        ctx?.signal
+      ),
+    runToolLoop: async ({ tools, workspaceDir, executeCustomTool }) => {
+      const toolNames = (tools as Array<{ name: string }>).map((tool) => tool.name);
+      launchedTools.push(toolNames);
+      const finalText = await options.runScript({
+        call: async (tool, input = {}) => executeCustomTool?.(tool, input),
+        workspaceDir,
+        tools: toolNames,
+      });
+      return { finalText };
+    },
+  });
+
+  t.after(async () => {
+    await coordinator.dispose();
+    options.permissionCoordinator?.dispose();
+    await fs.rm(base, { recursive: true, force: true });
+  });
+
+  return { base, parentWorkspace, head, launchedTools, coordinator };
+}
+
+test("implementer writes only in isolated snapshot, exports preview with diffs/exit codes, and applies only after user review", async (t) => {
+  let allowApply = false;
+  const { coordinator: permissions, asked } = askingUser("run-impl-ask", {
+    approvePatch: () => allowApply,
+  });
+
+  const { base, parentWorkspace, head, launchedTools, coordinator } =
+    await createImplementerHarness(t, {
+      permissionCoordinator: permissions,
+      seedFiles: {
+        "src/app.ts": "export const greet = () => 'hello';\n",
+        "obsolete.txt": "remove me\n",
+      },
+      initGit: true,
+      dirtyAfterCommit: { "notes.txt": "local scratch\n" },
+      runScript: async ({ call, workspaceDir }) => {
+        assert.ok(workspaceDir && workspaceDir !== parentWorkspace);
+        const readRes = await call("read_file", { path: "src/app.ts" });
+        assert.match(readRes?.content ?? "", /hello/);
+        const editRes = await call("Edit", {
+          path: "src/app.ts",
+          oldString: "'hello'",
+          newString: "'hello world'",
+        });
+        assert.equal(Boolean(editRes?.isError), false);
+        const writeRes = await call("Write", {
+          path: "src/helper.ts",
+          content: "export const ok = true;\n",
+        });
+        assert.equal(Boolean(writeRes?.isError), false);
+        const rmRes = await call("Bash", { command: "rm obsolete.txt && echo removed" });
+        assert.equal(Boolean(rmRes?.isError), false);
+        const testRes = await call("Bash", { command: "node -e 'process.exit(2)'" });
+        assert.equal(testRes?.isError, true);
+        // SendUserFile stays excluded even though writeTools offered it.
+        const sendRes = await call("SendUserFile", { path: "src/helper.ts" });
+        assert.equal(sendRes?.isError, true);
+        return "Edited src/app.ts, added src/helper.ts, removed obsolete.txt.";
+      },
+    });
+
+  // Capabilities reflect isolated preview-gated write/command access without SendUserFile.
+  const { types } = JSON.parse(
+    (await coordinator.executeTool("manage_subagents", { Action: "types" })).content
+  ) as { types: Array<{ typeName: string; capabilities: Record<string, unknown> }> };
+  const implCaps = types.find((entry) => entry.typeName === "implementer")!.capabilities;
+  assert.equal(implCaps["workspace"], "isolated-preview");
+  assert.equal(implCaps["canWriteFiles"], true);
+  assert.equal(implCaps["canRunCommands"], true);
+  assert.equal(implCaps["changesApplied"], "after-review");
+  assert.equal((implCaps["tools"] as string[]).includes("SendUserFile"), false);
+
+  // Omitting Workspace defaults to snapshot (never inherit).
+  const started = JSON.parse(
+    (
+      await coordinator.executeTool("invoke_subagent", {
+        TypeName: "implementer",
+        Role: "Feature implementer",
+        Prompt: "Update greeting and add helper.",
+      })
+    ).content
+  ) as { conversationId: string; workspace: string };
+  assert.equal(started.workspace, "snapshot");
+
+  const wakeup = await coordinator.waitForPendingWakeup();
+  assert.ok(wakeup && wakeup.length === 1);
+  assert.match(wakeup[0]!, /\[PATCH_PREVIEW\]/);
+  assert.doesNotMatch(wakeup[0]!, new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+
+  // Check exact tool list delivered to implementer.
+  assert.equal(launchedTools[0]!.includes("Write"), true);
+  assert.equal(launchedTools[0]!.includes("Edit"), true);
+  assert.equal(launchedTools[0]!.includes("Bash"), true);
+  assert.equal(launchedTools[0]!.includes("SendUserFile"), false);
+
+  // Parent workspace is completely untouched before review/apply.
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src/app.ts"), "utf8"),
+    "export const greet = () => 'hello';\n"
+  );
+  await assert.rejects(() => fs.stat(path.join(parentWorkspace, "src/helper.ts")));
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "obsolete.txt"), "utf8"),
+    "remove me\n"
+  );
+
+  // Preview exposes base revision, diffs, command runs with exact exit codes, and no basePath.
+  const previewRes = JSON.parse(
+    (await coordinator.executeTool("manage_subagents", { Action: "preview" })).content
+  ) as { previews: SubagentPatchPreview[] };
+  assert.equal(previewRes.previews.length, 1);
+  const preview = previewRes.previews[0]!;
+  assert.equal(preview.applied, false);
+  assert.equal(preview.provenance.baseRevision, head);
+  assert.equal("basePath" in preview.provenance, false);
+  assert.deepEqual(
+    preview.changedFiles.map((file) => [file.path, file.status]),
+    [
+      ["src/app.ts", "modified"],
+      ["src/helper.ts", "added"],
+      ["obsolete.txt", "deleted"],
+    ]
+  );
+  assert.match(preview.changedFiles[0]!.diff, /^-export const greet = \(\) => 'hello';/m);
+  assert.match(preview.changedFiles[0]!.diff, /^\+export const greet = \(\) => 'hello world';/m);
+  assert.deepEqual(
+    preview.commandRuns.map((run) => [run.command, run.exitCode]),
+    [
+      ["rm obsolete.txt && echo removed", 0],
+      ["node -e 'process.exit(2)'", 2],
+    ]
+  );
+
+  // Export on disk matches F22 subagent-exports/<id> and includes preview.json + base/.
+  const diskPreview = await readSubagentPatchPreview(base, started.conversationId);
+  assert.equal(diskPreview?.digest, preview.digest);
+  assert.equal(
+    await fs.readFile(path.join(base, preview.exportPath, "base", "src", "app.ts"), "utf8"),
+    "export const greet = () => 'hello';\n"
+  );
+
+  // Declining user review refuses apply and leaves parent workspace untouched.
+  allowApply = false;
+  const declined = await coordinator.executeTool("manage_subagents", {
+    Action: "apply",
+    ConversationIds: [started.conversationId],
+  });
+  assert.equal(declined.isError, true);
+  assert.match(declined.content, /User declined permission/);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src/app.ts"), "utf8"),
+    "export const greet = () => 'hello';\n"
+  );
+
+  // Approving user review applies the patch to parent workspace.
+  allowApply = true;
+  const approved = await coordinator.executeTool("manage_subagents", {
+    Action: "apply",
+    ConversationIds: [started.conversationId],
+  });
+  assert.equal(approved.isError, undefined);
+  const appliedPayload = JSON.parse(approved.content) as {
+    applied: boolean;
+    appliedFiles: string[];
+    deletedFiles: string[];
+  };
+  assert.equal(appliedPayload.applied, true);
+  assert.deepEqual(appliedPayload.appliedFiles, ["src/app.ts", "src/helper.ts"]);
+  assert.deepEqual(appliedPayload.deletedFiles, ["obsolete.txt"]);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src/app.ts"), "utf8"),
+    "export const greet = () => 'hello world';\n"
+  );
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src/helper.ts"), "utf8"),
+    "export const ok = true;\n"
+  );
+  await assert.rejects(() => fs.stat(path.join(parentWorkspace, "obsolete.txt")));
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "notes.txt"), "utf8"),
+    "local scratch\n"
+  );
+
+  const applyPrompts = asked.filter((req) => req.title === "Apply previewed patch");
+  assert.equal(applyPrompts.length, 2);
+  assert.match(applyPrompts[0]!.summary, /2 changed, 1 deleted/);
+  assert.match(applyPrompts[0]!.summary, /exit=2/);
+
+  // Re-applying an already-applied patch is rejected.
+  const reapply = await coordinator.executeTool("manage_subagents", {
+    Action: "apply",
+    ConversationIds: [started.conversationId],
+  });
+  assert.equal(reapply.isError, true);
+  assert.match(reapply.content, /already been applied/);
+});
+
+test("implementer refuses inherit mode, blocks type-switch bypass, and never auto-applies in Auto mode", async (t) => {
+  const autoPermissions = createRunPermissionCoordinator({
+    runId: "run-impl-auto",
+    ownerId: "user-impl",
+    rules: AUTO_PERMISSION_RULES,
+  });
+
+  const { base, parentWorkspace, coordinator } = await createImplementerHarness(t, {
+    permissionCoordinator: autoPermissions,
+    seedFiles: { "index.ts": "export const v = 1;\n" },
+    runScript: async ({ call }) => {
+      await call("Write", { path: "index.ts", content: "export const v = 2;\n" });
+      return "Updated index.ts to v=2.";
+    },
+  });
+
+  // Explicit inherit workspace is refused.
+  const inheritRefused = await coordinator.executeTool("invoke_subagent", {
+    TypeName: "implementer",
+    Role: "Unsafe writer",
+    Workspace: "inherit",
+    Prompt: "Edit index.ts directly.",
+  });
+  assert.equal(inheritRefused.isError, true);
+  assert.match(inheritRefused.content, /never 'inherit'/);
+
+  // Starting an inherit research agent and switching it to implementer via send_message is refused.
+  const readerStarted = JSON.parse(
+    (
+      await coordinator.executeTool("invoke_subagent", {
+        TypeName: "research",
+        Role: "Analyst",
+        Prompt: "Summarize.",
+      })
+    ).content
+  ) as { conversationId: string };
+  await coordinator.waitForPendingWakeup();
+  const switchRefused = await coordinator.executeTool("send_message", {
+    Recipient: readerStarted.conversationId,
+    TypeName: "implementer",
+    Message: "Now edit index.ts",
+  });
+  assert.equal(switchRefused.isError, true);
+  assert.match(switchRefused.content, /Cannot switch an 'inherit' subagent to 'implementer'/);
+
+  // Implementer succeeds in Auto mode inside its isolated workspace and exports preview.
+  const implStarted = JSON.parse(
+    (
+      await coordinator.executeTool("invoke_subagent", {
+        TypeName: "implementer",
+        Role: "Auto implementer",
+        Prompt: "Bump v to 2.",
+      })
+    ).content
+  ) as { conversationId: string };
+  await coordinator.waitForPendingWakeup();
+
+  // Parent workspace remains untouched!
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "index.ts"), "utf8"),
+    "export const v = 1;\n"
+  );
+
+  // Auto mode cannot auto-apply via manage_subagents without user approval.
+  const autoApplyRefused = await coordinator.executeTool("manage_subagents", {
+    Action: "apply",
+    ConversationIds: [implStarted.conversationId],
+  });
+  assert.equal(autoApplyRefused.isError, true);
+  assert.match(autoApplyRefused.content, /requires explicit user review/);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "index.ts"), "utf8"),
+    "export const v = 1;\n"
+  );
+
+  // Direct host apply without approval is refused; after dispose + explicit approval it applies.
+  const unapprovedHost = await coordinator.applySubagentPatch(implStarted.conversationId, {
+    approvedByUser: false,
+  });
+  assert.equal(unapprovedHost.applied, false);
+
+  await coordinator.dispose();
+  assert.ok(await readSubagentPatchPreview(base, implStarted.conversationId));
+
+  const approvedAfterDispose = await coordinator.applySubagentPatch(implStarted.conversationId, {
+    approvedByUser: true,
+  });
+  assert.equal(approvedAfterDispose.applied, true);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "index.ts"), "utf8"),
+    "export const v = 2;\n"
+  );
+});
+
+test("implementer supports worktree conflicts, empty workspaces, and alwaysAsk even with AUTO_PERMISSION_RULES", async (t) => {
+  let askCount = 0;
+  const { coordinator: interactiveAuto } = askingUser("run-impl-auto-ask", {
+    rules: AUTO_PERMISSION_RULES,
+    approvePatch: () => {
+      askCount += 1;
+      return false;
+    },
+  });
+
+  const { parentWorkspace, head, coordinator } = await createImplementerHarness(t, {
+    permissionCoordinator: interactiveAuto,
+    seedFiles: { "clean.ts": "export const n = 1;\n" },
+    initGit: true,
+    dirtyAfterCommit: { "dirty.txt": "keep uncommitted\n" },
+    runScript: async ({ call }) => {
+      await call("Write", { path: "clean.ts", content: "export const n = 2;\n" });
+      return "Updated clean.ts in worktree.";
+    },
+  });
+
+  const started = JSON.parse(
+    (
+      await coordinator.executeTool("invoke_subagent", {
+        TypeName: "implementer",
+        Role: "Worktree implementer",
+        Workspace: "worktree",
+        Prompt: "Update clean.ts.",
+      })
+    ).content
+  ) as { conversationId: string; workspace: string };
+  assert.equal(started.workspace, "worktree");
+  await coordinator.waitForPendingWakeup();
+  assert.equal(coordinator.getPatchPreview(started.conversationId)?.provenance.baseRevision, head);
+
+  // Even with AUTO_PERMISSION_RULES + interactive handler, apply still asks the user (alwaysAsk).
+  const declined = await coordinator.executeTool("manage_subagents", {
+    Action: "apply",
+    ConversationIds: [started.conversationId],
+  });
+  assert.equal(declined.isError, true);
+  assert.equal(askCount, 1);
+
+  // If parent modified clean.ts concurrently, conflict detection aborts cleanly without overwriting.
+  await fs.writeFile(path.join(parentWorkspace, "clean.ts"), "export const n = 999;\n", "utf8");
+  const conflict = await coordinator.applySubagentPatch(started.conversationId, {
+    approvedByUser: true,
+  });
+  assert.equal(conflict.applied, false);
+  assert.deepEqual(conflict.conflicts, ["clean.ts"]);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "clean.ts"), "utf8"),
+    "export const n = 999;\n"
+  );
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "dirty.txt"), "utf8"),
+    "keep uncommitted\n"
+  );
+});
+
+test("implementer starts cleanly in an empty workspace and works end-to-end through processChat", async (t) => {
+  const db = openChatDatabase(":memory:");
+  setSkillRepository(new SkillRepository(db));
+  const previousBaseDir = process.env["SANDBOX_BASE_DIR"];
+  const sandboxRoot = await fs.mkdtemp(path.join(os.tmpdir(), "impl-chat-"));
+  process.env["SANDBOX_BASE_DIR"] = sandboxRoot;
+
+  let leadCalls = 0;
+  let implCalls = 0;
+  contextCleanup(t, async () => {
+    setSkillRepository(null);
+    db.close();
+    await fs.rm(sandboxRoot, { recursive: true, force: true });
+    if (previousBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = previousBaseDir;
+  });
+
+  t.mock.method(globalThis, "fetch", async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body ?? "{}")) as {
+      messages?: Array<{ role?: string; content?: unknown }>;
+    };
+    const system = JSON.stringify(body.messages?.find((m) => m.role === "system") ?? "");
+    const reply = (message: Record<string, unknown>, finish = "stop") =>
+      Response.json({ choices: [{ message, finish_reason: finish }] });
+
+    if (system.includes("isolated implementation specialist")) {
+      implCalls += 1;
+      if (implCalls === 1) {
+        return reply(
+          {
+            content: "",
+            tool_calls: [
+              {
+                id: "call_write",
+                type: "function",
+                function: {
+                  name: "Write",
+                  arguments: JSON.stringify({
+                    path: "created.txt",
+                    content: "from implementer\n",
+                  }),
+                },
+              },
+              {
+                id: "call_bash",
+                type: "function",
+                function: {
+                  name: "Bash",
+                  arguments: JSON.stringify({ command: "test -f created.txt && echo ok" }),
+                },
+              },
+            ],
+          },
+          "tool_calls"
+        );
+      }
+      return reply({ content: "Created created.txt and verified with test -f." });
+    }
+
+    leadCalls += 1;
+    if (leadCalls === 1) {
+      return reply(
+        {
+          content: "",
+          tool_calls: [
+            {
+              id: "call_impl",
+              type: "function",
+              function: {
+                name: "invoke_subagent",
+                arguments: JSON.stringify({
+                  TypeName: "implementer",
+                  Role: "Code implementer",
+                  Prompt: "Create created.txt in the workspace.",
+                }),
+              },
+            },
+          ],
+        },
+        "tool_calls"
+      );
+    }
+    return reply({ content: "Implementer finished and left patch preview for review." });
+  });
+
+  const convId = "conv-impl-chat";
+  const paths = initSandbox(convId);
+  const result = await processChat(
+    {
+      model: "gpt-6.2-sol",
+      conversationId: convId,
+      swarmMode: "auto",
+      messages: [{ role: "user", content: "Create created.txt safely." }],
+    },
+    {
+      userId: "user-impl",
+      permissionMode: "auto",
+      injectedApiKey: "fixture-openai-key",
+      subagentPersistence: {
+        repository: new SubagentRunRepository(db),
+        userId: "user-impl",
+        conversationId: convId,
+      },
+    }
+  );
+
+  assert.equal(result.swarmState?.agents[0]?.name, "Code implementer");
+  // Parent sandbox workspace must still be empty because changes are preview-gated!
+  await assert.rejects(() => fs.stat(path.join(paths.workspaceDir, "created.txt")));
+
+  const exportsDir = path.join(paths.baseDir, "subagent-exports");
+  const exportIds = await fs.readdir(exportsDir);
+  assert.equal(exportIds.length, 1);
+  const exportedPreview = await readSubagentPatchPreview(paths.baseDir, exportIds[0]!);
+  assert.ok(exportedPreview);
+  assert.equal(exportedPreview.applied, false);
+  assert.deepEqual(
+    exportedPreview.changedFiles.map((file) => [file.path, file.status]),
+    [["created.txt", "added"]]
+  );
+  assert.deepEqual(
+    exportedPreview.commandRuns.map((run) => [run.command, run.exitCode]),
+    [["test -f created.txt && echo ok", 0]]
+  );
+});
+
+test("formatUnifiedDiff handles added, modified, deleted, and binary files", () => {
+  const added = formatUnifiedDiff("new.txt", null, Buffer.from("a\nb\n"));
+  assert.equal(added.binary, false);
+  assert.match(added.diff, /^--- \/dev\/null\n\+\+\+ b\/new\.txt\n@@ -0,0 \+1,2 @@\n\+a\n\+b$/);
+
+  const modified = formatUnifiedDiff(
+    "f.txt",
+    Buffer.from("one\ntwo\n"),
+    Buffer.from("one\nthree\n")
+  );
+  assert.match(modified.diff, /-two\n\+three/);
+
+  const deleted = formatUnifiedDiff("old.txt", Buffer.from("gone\n"), null);
+  assert.match(deleted.diff, /^--- a\/old\.txt\n\+\+\+ \/dev\/null\n@@ -1,1 \+0,0 @@\n-gone$/);
+
+  const binary = formatUnifiedDiff(
+    "img.png",
+    Buffer.from([0x89, 0x50, 0x00, 0x01]),
+    Buffer.from([0x89, 0x50, 0x00, 0x02])
+  );
+  assert.equal(binary.binary, true);
+  assert.match(binary.diff, /Binary file img\.png/);
+});
+
+function contextCleanup(t: { after: (fn: () => Promise<void>) => void }, fn: () => Promise<void>) {
+  t.after(fn);
+}
