@@ -61,7 +61,7 @@
    - **Required fix:** Share one idempotent completion persistence routine keyed by `runId`; save answer, sources, usage, `executionTrace`, `swarmState`/`taskPlan`, and child references before clearing recovery pointers.
    - **Regression test:** Verify a second reload retains answer + sources + swarmState, and test failed-save retention/warning behavior.
 
-6. **`F19` · P1 · Drain queued follow-ups on resume** _(after `F17`–`F18`)_
+6. ✅ **`F19` · P1 · Drain queued follow-ups on resume** _(done)_
    - **Problem:** Follow-ups queued while resuming a run can stay stuck in the queue because `resumeActiveChatRun` skips the normal settlement queue drain.
    - **Files:** `frontend/src/features/chat/state/chatRunExecutor.ts`, `frontend/src/features/chat/state/chatRunStore.ts`, `frontend/src/features/chat/components/ChatWindow.tsx`
    - **Required fix:** Unify settlement and queue dispatch across live completion and resume.

@@ -221,6 +221,28 @@ async function persistAssistantCompletion(params: {
   }
 }
 
+/**
+ * Settles a run and dispatches at most one queued follow-up: a "Send now"
+ * dispatch first, otherwise the next queued message after a completed run.
+ * Without an execution context the message is restored to the composer as
+ * an explicit draft instead of being dropped.
+ */
+export function settleRunAndDispatchQueued(
+  runKey: string,
+  base: ChatRunExecutionContext | null | undefined
+): void {
+  chatRunStore.settleRun(runKey);
+  const queued =
+    chatRunStore.takePendingDispatch(runKey) ?? chatRunStore.takeNextCompletedMessage(runKey);
+  if (!queued) return;
+  const nextRequest = base ? createQueuedRunRequest(base, runKey, queued) : null;
+  if (nextRequest) {
+    void chatRunStore.executeRun(nextRequest);
+    return;
+  }
+  chatRunUiStore.dispatch({ type: "restore_composer", prompt: queued.text });
+}
+
 const UNSAVED_REPLY_WARNING = "Your reply is visible here, but could not be saved to chat history.";
 
 export function getResumableChatRun(conversationId: string): ResumableChatRunPointer | null {
@@ -1556,13 +1578,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       if (run?.status === "streaming") {
         chatRunStore.failRun(runKey, run.error ?? "The chat stream ended before completion.");
       }
-      chatRunStore.settleRun(runKey);
-      const queued =
-        chatRunStore.takePendingDispatch(runKey) ?? chatRunStore.takeNextCompletedMessage(runKey);
-      if (queued) {
-        const nextRequest = createQueuedRunRequest(request, runKey, queued);
-        if (nextRequest) void chatRunStore.executeRun(nextRequest);
-      }
+      settleRunAndDispatchQueued(runKey, request);
     }
   }
 }
@@ -1577,8 +1593,12 @@ export async function resumeActiveChatRun(params: {
   model: AiModelId;
   fetcher?: typeof fetch;
   getAccessToken?: Parameters<typeof authenticatedChatFetch>[3];
+  /** Current page context, read at settlement, for dispatching queued follow-ups. */
+  getExecutionContext?: () => ChatRunExecutionContext;
 }): Promise<boolean> {
   const { conversationId, user, model, fetcher = fetch, getAccessToken } = params;
+  const settleAndDispatch = () =>
+    settleRunAndDispatchQueued(conversationId, params.getExecutionContext?.() ?? null);
   if (!conversationId || isDraftConversationId(conversationId)) return false;
   const existingRun = chatRunStore.getRun(conversationId);
   if (existingRun && !existingRun.streamSettled) return false;
@@ -1918,7 +1938,7 @@ export async function resumeActiveChatRun(params: {
           saveResumableChatRun({ ...pointer, lastEventId: String(Math.max(0, doneEventId - 1)) });
         }
       }
-      chatRunStore.settleRun(conversationId);
+      settleAndDispatch();
       return true;
     } catch (err) {
       if (chatRunStore.getRun(conversationId)?.status === "stopped") {
@@ -1927,7 +1947,7 @@ export async function resumeActiveChatRun(params: {
           isStreaming: false,
           generationStatus: "stopped",
         });
-        chatRunStore.settleRun(conversationId);
+        settleAndDispatch();
         return false;
       }
       const message = err instanceof Error ? err.message : "Resumed stream interrupted.";
@@ -1945,7 +1965,7 @@ export async function resumeActiveChatRun(params: {
         visualRepairStatus: null,
       }));
       chatRunStore.failRun(conversationId, message);
-      chatRunStore.settleRun(conversationId);
+      settleAndDispatch();
       // Keep the resumable pointer so a transient failure can be retried on next load.
       return false;
     }

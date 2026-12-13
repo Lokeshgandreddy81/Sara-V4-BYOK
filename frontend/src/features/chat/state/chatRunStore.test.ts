@@ -9,6 +9,7 @@ import {
 } from "./chatRunExecutor";
 import { mapStoredConversationToChatConversation } from "./conversationFork";
 import { chatConversationStore } from "./chatConversationStore";
+import { chatRunUiStore } from "./chatRunUiStore";
 import type { SwarmMode } from "../components/chatTypes";
 
 function start(store: ChatRunStore, runKey: string, ownerUserId: string | null = "user-a") {
@@ -1006,4 +1007,179 @@ test("a failed resumed save warns, keeps a pointer before done, and the next rel
     chatRunStore.setIdentity(null);
     restore();
   }
+});
+
+function heldResume(convId: string, runId: string) {
+  const encoder = new TextEncoder();
+  let push: (frame: string) => void = () => undefined;
+  let finish: () => void = () => undefined;
+  let fail: (error: Error) => void = () => undefined;
+  let opened: () => void = () => undefined;
+  const ready = new Promise<void>((resolve) => {
+    opened = resolve;
+  });
+  const fetcher: typeof fetch = async (_url, init) =>
+    new Response(
+      new ReadableStream({
+        start(controller) {
+          push = (frame) => controller.enqueue(encoder.encode(frame));
+          finish = () => controller.close();
+          fail = (error) => controller.error(error);
+          init?.signal?.addEventListener("abort", () =>
+            controller.error(new DOMException("Aborted", "AbortError"))
+          );
+          opened();
+        },
+      }),
+      { status: 200, headers: { "Content-Type": "text/event-stream" } }
+    );
+  return {
+    fetcher,
+    ready,
+    push: (frame: string) => push(frame),
+    finish: () => finish(),
+    fail: (error: Error) => fail(error),
+    pointer: JSON.stringify({
+      runId,
+      steerToken: "tok",
+      lastEventId: "0",
+      conversationId: convId,
+      startedAt: Date.now(),
+    }),
+  };
+}
+
+async function withQueuedResume(
+  name: string,
+  body: (ctx: {
+    convId: string;
+    stream: ReturnType<typeof heldResume>;
+    resume: (withContext?: boolean) => Promise<boolean>;
+    enqueue: (text: string) => string;
+    dispatched: string[];
+  }) => Promise<void>
+) {
+  const { storage, restore } = installSessionStorage();
+  const convId = `conv-queue-${name}`;
+  const stream = heldResume(convId, `run-queue-${name}`);
+  storage.set(`sara:active-stream:${convId}`, stream.pointer);
+  chatRunStore.setIdentity(null);
+  chatConversationStore.setConversations([
+    {
+      id: convId,
+      title: "Queue",
+      model: "gemini-3.5-flash-lite",
+      messages: [{ id: "u1", role: "user", content: "First", timestamp: "2026-12-13T00:00:00Z" }],
+    },
+  ]);
+  chatConversationStore.setActiveConversationId(convId);
+  const dispatched: string[] = [];
+  const originalExecute = chatRunStore.executeRun.bind(chatRunStore);
+  chatRunStore.executeRun = async (request) => {
+    dispatched.push(request.text);
+  };
+  const context = {
+    activeConversation: null,
+    activeConversationId: convId,
+    conversations: [],
+    docTitle: "",
+    enabledSkills: [],
+    isTemporaryChat: false,
+    temporaryMessages: [],
+    temporaryRunKey: "temp",
+    user: null,
+    chapters: [],
+    sandboxPolicy: "ask",
+  } as unknown as Parameters<typeof createQueuedRunRequest>[0];
+  try {
+    await body({
+      convId,
+      stream,
+      dispatched,
+      resume: (withContext = true) =>
+        resumeActiveChatRun({
+          conversationId: convId,
+          user: null,
+          model: "gemini-3.5-flash-lite",
+          fetcher: stream.fetcher,
+          ...(withContext ? { getExecutionContext: () => context } : {}),
+        }),
+      enqueue: (text) => {
+        const id = `queued-${text}`;
+        assert.equal(
+          chatRunStore.enqueueMessage(convId, {
+            id,
+            text,
+            model: "gemini-3.5-flash-lite",
+            attachments: [],
+          }),
+          "queued"
+        );
+        return id;
+      },
+    });
+  } finally {
+    chatRunStore.executeRun = originalExecute;
+    chatRunStore.setIdentity(null);
+    restore();
+  }
+}
+
+const doneFrame = `id: 9\nevent: done\ndata: ${JSON.stringify({ content: "Done." })}\n\n`;
+
+test("a follow-up queued during a resumed run dispatches exactly once when it completes", async () => {
+  await withQueuedResume("ordinary", async ({ stream, resume, enqueue, dispatched, convId }) => {
+    const resumed = resume();
+    await stream.ready;
+    enqueue("Next question");
+    stream.push(doneFrame);
+    stream.finish();
+    assert.equal(await resumed, true);
+    assert.deepEqual(dispatched, ["Next question"]);
+    assert.deepEqual(chatRunStore.getRun(convId)?.queuedMessages, []);
+  });
+});
+
+test("Send now during a resumed run stops it and dispatches the message exactly once", async () => {
+  await withQueuedResume("send-now", async ({ stream, resume, enqueue, dispatched, convId }) => {
+    const resumed = resume();
+    await stream.ready;
+    const id = enqueue("Urgent change");
+    const result = chatRunStore.requestSendNow(convId, id);
+    assert.deepEqual(result, { ok: true, dispatch: null, waitingForSettlement: true });
+    assert.equal(await resumed, false);
+    assert.deepEqual(dispatched, ["Urgent change"]);
+    assert.equal(chatRunStore.getRun(convId)?.pendingDispatch, null);
+  });
+});
+
+test("a failed resume keeps queued follow-ups until the user retries them", async () => {
+  await withQueuedResume("retry", async ({ stream, resume, enqueue, dispatched, convId }) => {
+    const resumed = resume();
+    await stream.ready;
+    const id = enqueue("After the error");
+    stream.fail(new Error("Network dropped"));
+    assert.equal(await resumed, false);
+    assert.deepEqual(dispatched, []);
+    assert.equal(chatRunStore.getRun(convId)?.queuedMessages[0]?.id, id);
+    // Retrying the retained message sends it once.
+    const retry = chatRunStore.requestSendNow(convId, id);
+    assert.equal(retry.ok && retry.dispatch?.text, "After the error");
+    assert.deepEqual(chatRunStore.getRun(convId)?.queuedMessages, []);
+  });
+});
+
+test("without page context a resumed run restores the queued follow-up as a draft", async () => {
+  await withQueuedResume("draft", async ({ stream, resume, enqueue, dispatched }) => {
+    const resumed = resume(false);
+    await stream.ready;
+    enqueue("Keep this draft");
+    stream.push(doneFrame);
+    stream.finish();
+    assert.equal(await resumed, true);
+    assert.deepEqual(dispatched, []);
+    const action = chatRunUiStore.getSnapshot();
+    assert.equal(action?.type, "restore_composer");
+    assert.equal(action?.type === "restore_composer" ? action.prompt : null, "Keep this draft");
+  });
 });
