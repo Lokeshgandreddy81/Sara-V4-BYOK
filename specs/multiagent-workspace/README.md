@@ -23,7 +23,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [ ] F13 Deliver steering notes during execution
 - [ ] F14 Align multi-wave capacity and archive validation
 - [ ] F15 Preserve per-agent usage and model metadata
-- [ ] F16 Generate distinct message IDs after rollover
+- [x] F16 Generate distinct message IDs after rollover
 - [ ] F17 Restore progress on replay
 - [ ] F18 Persist resumed results and sources
 - [ ] F19 Drain queued follow-ups on resume
@@ -75,6 +75,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F04 32 BYOK, routing and chaos tests passed. Secondary destinations require a matching per-request provider and endpoint. Browser defaults to no secondary destinations.
 - F08 37 focused tests passed. SQLite triggers and a PostgreSQL parent constraint reject late writes. Existing orphan rows stay hidden pending retention review.
 - F09 20 repository, route and integration tests passed. Mismatched conversations fail before model calls. Historical turns use fresh linked IDs.
+- F16 5 backend and 19 client tests passed. All 100 generated IDs are distinct and the latest 96 remain accessible.
 
 ## Known issues
 

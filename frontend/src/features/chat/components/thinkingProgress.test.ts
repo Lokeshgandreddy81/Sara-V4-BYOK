@@ -780,3 +780,31 @@ test("parseChatClarificationRequest accepts valid concise question prompts", () 
   });
   assert.equal(parsed?.questions[0]?.prompt, "Depth?");
 });
+
+test("swarm replay deduplicates one ID and preserves distinct post-rollover messages", () => {
+  const swarmId = "projection";
+  let progress = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId,
+    goal: "Track updates",
+    agents: [],
+  });
+  for (const n of [97, 98, 99, 100, 97]) {
+    progress = applyChatProgressEvent(progress, {
+      type: "swarm_message",
+      swarmId,
+      message: {
+        id: `${swarmId}-msg-${n}`,
+        from: "worker",
+        to: "Sara",
+        round: 1,
+        content: String(n),
+      },
+    });
+  }
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(
+    progress.swarm.messages.map((message) => message.content),
+    ["97", "98", "99", "100"]
+  );
+});

@@ -72,6 +72,7 @@ export function createSubagentUiProjector(params: {
   const swarmId = params.swarmId ?? `orch-${randomUUID().slice(0, 8)}`;
   let started = false;
   let finalized = false;
+  let messageSequence = 0;
   let persistenceRepo = params.persistence?.repository;
   let persistenceChain: Promise<void> = Promise.resolve();
   const state: ChatSwarmState = {
@@ -225,8 +226,9 @@ export function createSubagentUiProjector(params: {
   const appendMessage: SubagentUiProjector["appendMessage"] = (input) => {
     if (finalized) return;
     if (!started) ensureStarted();
+    const suffix = `-msg-${++messageSequence}`;
     const message: ChatAgentMessage = {
-      id: (input.id ?? `${swarmId}-msg-${state.messages.length + 1}`).slice(0, 96),
+      id: input.id?.slice(0, 96) ?? `${swarmId.slice(0, 96 - suffix.length)}${suffix}`,
       from: input.from.slice(0, 80),
       to: input.to.slice(0, 80),
       round: Math.max(1, input.round ?? 1),

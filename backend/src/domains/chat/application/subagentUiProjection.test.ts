@@ -81,3 +81,25 @@ test("finalized projections ignore late worker events and preserve earlier event
     ["running", "cancelled"]
   );
 });
+
+test("message IDs stay distinct when the projection drops older messages", () => {
+  for (const swarmId of ["projection", "s".repeat(96)]) {
+    const emitted: string[] = [];
+    const projector = createSubagentUiProjector({
+      swarmId,
+      onProgress(event) {
+        if (event.type === "swarm_message") emitted.push(event.message.id);
+      },
+    });
+    for (let i = 1; i <= 100; i++) {
+      projector.appendMessage({ from: "worker", to: "Sara", content: String(i) });
+    }
+
+    const retained = projector.getSnapshot()!.messages.map((message) => message.id);
+    assert.equal(new Set(emitted).size, 100);
+    assert.ok(emitted.every((id) => id.length <= 96));
+    assert.equal(new Set(retained).size, 96);
+    assert.deepEqual(retained, emitted.slice(4));
+    assert.match(retained[95]!, /-msg-100$/);
+  }
+});
