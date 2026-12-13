@@ -2,10 +2,16 @@ import type { Request } from "express";
 import {
   getModelMeta,
   MODEL_REGISTRY,
+  PROVIDER_CATALOG,
   type ChatRequest,
   type ProviderId,
 } from "@charan-interiors/contracts";
-import { isValidApiKey, sanitizeApiKey, sanitizeBaseUrl } from "../../../platform/config/index.js";
+import {
+  isValidApiKey,
+  normalizeBaseUrl,
+  sanitizeApiKey,
+  sanitizeBaseUrl,
+} from "../../../platform/config/index.js";
 import {
   CredentialDecryptionError,
   getProviderCredential,
@@ -28,6 +34,52 @@ export function providerForModelRequest(payload: ProviderModelRequest): Provider
   return payload.model === "custom-model"
     ? payload.customProvider || "custom"
     : getModelMeta(payload.model).provider;
+}
+
+/**
+ * `custom` (Sara's free OpenRouter models and custom IDs) and `openrouter` (the full OpenRouter
+ * catalog) both default to OpenRouter, so one saved OpenRouter key serves both.
+ */
+const OPENROUTER_KEY_SIBLING: Partial<Record<ProviderId, ProviderId>> = {
+  custom: "openrouter",
+  openrouter: "custom",
+};
+
+function isOpenRouterEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl?.trim()) return true;
+  try {
+    return (
+      normalizeBaseUrl(baseUrl) === normalizeBaseUrl(PROVIDER_CATALOG.openrouter.defaultBaseUrl)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The sibling's saved key, only when both the request and the sibling credential point at
+ * OpenRouter itself: a key saved for another endpoint must never be sent to OpenRouter, and an
+ * OpenRouter key must never follow a caller-chosen endpoint elsewhere.
+ */
+async function getSiblingOpenRouterKey(
+  userId: string,
+  provider: ProviderId,
+  requestBaseUrl: string | undefined
+): Promise<string | undefined> {
+  const sibling = OPENROUTER_KEY_SIBLING[provider];
+  if (!sibling || !isOpenRouterEndpoint(requestBaseUrl)) return undefined;
+  try {
+    const credential = await getProviderCredential(userId, sibling);
+    const apiKey = credential?.apiKey?.trim();
+    return apiKey && isOpenRouterEndpoint(credential?.baseUrl) ? apiKey : undefined;
+  } catch (error) {
+    logEvent("WARN sibling OpenRouter credential unreadable", {
+      userId,
+      provider: sibling,
+      error: error instanceof Error ? error.message : "UnknownError",
+    });
+    return undefined;
+  }
 }
 
 export async function resolveRequestProviderCredential(
@@ -54,19 +106,28 @@ export async function resolveRequestProviderCredential(
         provider,
         error: error instanceof Error ? error.message : "UnknownError",
       });
-      if (error instanceof CredentialDecryptionError) throw error;
+      // A corrupted vault row only blocks the request when no header key can replace it.
+      if (error instanceof CredentialDecryptionError && !headerApiKey) throw error;
     }
   }
 
-  const userKey = headerApiKey?.trim() || savedCredential?.apiKey;
+  const callerBaseUrl = headerBaseUrl?.trim() || savedCredential?.baseUrl;
+  const userKey =
+    headerApiKey?.trim() ||
+    savedCredential?.apiKey ||
+    (req.principal?.uid
+      ? await getSiblingOpenRouterKey(req.principal.uid, provider, callerBaseUrl)
+      : undefined);
+  if (userKey) return { apiKey: userKey, baseUrl: callerBaseUrl };
+
   const isCatalogFreeModel =
     payload.model !== "custom-model" && MODEL_REGISTRY[payload.model]?.isFree === true;
-  const apiKey = userKey || (isCatalogFreeModel ? getConfiguredFreeTierKey() : undefined);
+  const freeTierKey = isCatalogFreeModel ? getConfiguredFreeTierKey() : undefined;
+  // The host-owned free-tier key must only ever reach OpenRouter: caller-supplied endpoints
+  // (header or saved vault override) would otherwise exfiltrate it to an arbitrary host.
+  if (freeTierKey) return { apiKey: freeTierKey, baseUrl: PROVIDER_CATALOG.custom.defaultBaseUrl };
 
-  return {
-    apiKey,
-    baseUrl: headerBaseUrl?.trim() || savedCredential?.baseUrl,
-  };
+  return { apiKey: undefined, baseUrl: callerBaseUrl };
 }
 
 /**

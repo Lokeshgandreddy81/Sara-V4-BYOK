@@ -63,6 +63,16 @@ test("assertProductionConfig throws in production if BYOK_ENCRYPTION_KEY is miss
       () => assertProductionConfig(),
       /BYOK_ENCRYPTION_KEY must be a valid base64-encoded 32-byte key/
     );
+
+    // A base64url key decodes to 32 bytes in Node but the vault rejects it at runtime,
+    // so startup must reject it too.
+    const urlSafeKey = Buffer.alloc(32, 0xfb).toString("base64url");
+    assert.equal(Buffer.from(urlSafeKey, "base64").length, 32);
+    process.env["BYOK_ENCRYPTION_KEY"] = urlSafeKey;
+    assert.throws(
+      () => assertProductionConfig(),
+      /BYOK_ENCRYPTION_KEY must be a valid base64-encoded 32-byte key/
+    );
   } finally {
     if (oldNodeEnv === undefined) delete process.env["NODE_ENV"];
     else process.env["NODE_ENV"] = oldNodeEnv;

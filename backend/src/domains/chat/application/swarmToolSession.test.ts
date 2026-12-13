@@ -451,6 +451,23 @@ test("providers expose swarm tool support only through implemented adapters", ()
   assert.equal(supportsSwarmTools("anthropic"), true);
   assert.equal(supportsSwarmTools("openai"), true);
   assert.equal(supportsSwarmTools("google"), true);
+  // OpenAI-compatible providers enabled through the catalog flag share the Chat Completions adapter.
+  for (const provider of [
+    "openrouter",
+    "groq",
+    "mistral",
+    "together",
+    "fireworks",
+    "deepseek",
+    "qwen",
+    "xai",
+    "kimi",
+  ] as const) {
+    assert.equal(supportsSwarmTools(provider), true, provider);
+  }
+  for (const provider of ["azure", "amazon-bedrock", "google-vertex", "perplexity"] as const) {
+    assert.equal(supportsSwarmTools(provider), false, provider);
+  }
   assert.equal(
     createAnthropicSwarmToolTurnAdapter({
       modelId: "gemini-3.8-flash",

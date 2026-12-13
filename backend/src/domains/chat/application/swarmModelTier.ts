@@ -112,7 +112,9 @@ export function resolveSameProviderFallbackModel(params: {
   const preferred =
     candidates.find((m) => /flash|haiku|mini|fast/i.test(m.id) || m.tag === "Fast") ??
     candidates[0]!;
-  return preferred.upstreamModelId;
+  // Return the catalog id: callers re-resolve credentials via MODEL_REGISTRY, which rejects
+  // upstream ids as UNKNOWN_MODEL.
+  return preferred.id;
 }
 
 /**

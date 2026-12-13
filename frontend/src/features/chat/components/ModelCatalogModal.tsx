@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Search, X } from "lucide-react";
+import { Check, ChevronRight, Search, X } from "lucide-react";
 import {
   getChatModels,
   getModelMeta,
   PROVIDER_CATALOG,
+  PROVIDER_IDS,
   type ProviderId,
 } from "@charan-interiors/contracts";
 import type { DiscoveredProviderModel } from "../../customize/publicApi";
@@ -47,6 +48,8 @@ interface ModelCatalogModalProps {
   closeButtonRef: React.RefObject<HTMLButtonElement | null>;
   onSelectModel: (modelId: AiModelId) => void;
   onSelectDiscoveredModel?: (providerId: ProviderId, upstreamModelId: string) => void;
+  /** Opens provider key settings from an unconnected provider's section. */
+  onConnectProvider?: (providerId: ProviderId) => void;
   onClose: () => void;
 }
 
@@ -60,6 +63,13 @@ interface ProviderSection {
   providerId?: ProviderId;
   models: AiModelOption[];
   discoveredModels: DiscoveredProviderModel[];
+  /** The user's configured custom model id when it runs on this section's provider. */
+  customModelId?: string;
+  /**
+   * Unconnected providers start folded while browsing so connected ones stay on screen; a
+   * search always shows its matches.
+   */
+  collapsed: boolean;
 }
 
 /**
@@ -70,12 +80,17 @@ export function buildModelCatalogSections({
   hasKey,
   hasAccessToFreeModels,
   discoveredModelsByProvider,
+  customModel,
+  selectedModel,
   query,
   filter,
 }: {
   hasKey: (provider: ProviderId) => boolean;
   hasAccessToFreeModels?: boolean;
   discoveredModelsByProvider?: Partial<Record<ProviderId, DiscoveredProviderModel[]>>;
+  customModel?: { modelId: string; provider: ProviderId } | undefined;
+  /** Keeps the section holding the current selection open. */
+  selectedModel?: AiModelId | undefined;
   query: string;
   filter: CatalogFilter;
 }): ProviderSection[] {
@@ -84,7 +99,13 @@ export function buildModelCatalogSections({
   const matchesQuery = (model: AiModelOption, providerLabel: string) => {
     if (!normalizedQuery) return true;
     const meta = getModelMeta(model.id);
-    const haystack = [model.name, model.id, providerLabel, describeModelCapabilities(meta)]
+    const haystack = [
+      model.name,
+      model.id,
+      meta.upstreamModelId,
+      providerLabel,
+      describeModelCapabilities(meta),
+    ]
       .join(" ")
       .toLowerCase();
     return haystack.includes(normalizedQuery);
@@ -109,6 +130,7 @@ export function buildModelCatalogSections({
       isFree: true,
       models: freeModels,
       discoveredModels: [],
+      collapsed: false,
     });
   }
 
@@ -119,30 +141,51 @@ export function buildModelCatalogSections({
   const nonFreeModels = CATALOG_MODELS.filter(
     (model) => !getModelMeta(model.id).isFree && model.id !== "custom-model"
   );
-  const providerOrder = [...new Set(nonFreeModels.map((model) => getModelMeta(model.id).provider))];
-  const sortedProviders = providerOrder.sort((a, b) => {
-    const aConn = hasKey(a) ? 0 : 1;
-    const bConn = hasKey(b) ? 0 : 1;
-    return aConn - bConn;
-  });
+  const configuredCustomModelId = customModel?.modelId.trim();
+  const providerOrder = [
+    ...new Set([
+      ...nonFreeModels.map((model) => getModelMeta(model.id).provider),
+      ...(configuredCustomModelId && customModel ? [customModel.provider] : []),
+    ]),
+  ];
+  const catalogRank = (provider: ProviderId) => PROVIDER_IDS.indexOf(provider);
+  const sortedProviders = providerOrder.sort(
+    (a, b) => (hasKey(a) ? 0 : 1) - (hasKey(b) ? 0 : 1) || catalogRank(a) - catalogRank(b)
+  );
+  const selectedProvider =
+    selectedModel && selectedModel !== "custom-model"
+      ? getModelMeta(selectedModel).provider
+      : customModel?.provider;
 
   for (const providerId of sortedProviders) {
     const connected = hasKey(providerId);
     if (filter === "connected" && !connected) continue;
     const providerLabel = PROVIDER_CATALOG[providerId]?.name ?? providerId;
-    const models = nonFreeModels.filter(
-      (model) =>
-        getModelMeta(model.id).provider === providerId && matchesQuery(model, providerLabel)
+    const providerModels = nonFreeModels.filter(
+      (model) => getModelMeta(model.id).provider === providerId
     );
+    const models = providerModels.filter((model) => matchesQuery(model, providerLabel));
+    // Live models that are already catalog entries show once, as the catalog entry, even
+    // when the search hides that entry.
     const catalogUpstreamIds = new Set(
-      models.map((model) => getModelMeta(model.id).upstreamModelId)
+      providerModels.map((model) => getModelMeta(model.id).upstreamModelId)
     );
-    const discoveredModels = connected
-      ? (discoveredModelsByProvider?.[providerId] ?? []).filter(
-          (item) => !catalogUpstreamIds.has(item.id) && matchesDiscoveredQuery(item, providerLabel)
-        )
-      : [];
-    if (models.length === 0 && discoveredModels.length === 0) continue;
+    const providerDiscovered = connected ? (discoveredModelsByProvider?.[providerId] ?? []) : [];
+    const discoveredModels = providerDiscovered.filter(
+      (item) => !catalogUpstreamIds.has(item.id) && matchesDiscoveredQuery(item, providerLabel)
+    );
+    const sectionCustomModelId =
+      configuredCustomModelId &&
+      customModel?.provider === providerId &&
+      !catalogUpstreamIds.has(configuredCustomModelId) &&
+      !providerDiscovered.some((item) => item.id === configuredCustomModelId) &&
+      matchesDiscoveredQuery(
+        { id: configuredCustomModelId, name: configuredCustomModelId },
+        `${providerLabel} custom`
+      )
+        ? configuredCustomModelId
+        : undefined;
+    if (models.length === 0 && discoveredModels.length === 0 && !sectionCustomModelId) continue;
     sections.push({
       id: providerId,
       label: providerLabel,
@@ -150,6 +193,8 @@ export function buildModelCatalogSections({
       providerId,
       models,
       discoveredModels,
+      ...(sectionCustomModelId ? { customModelId: sectionCustomModelId } : {}),
+      collapsed: !connected && !normalizedQuery && providerId !== selectedProvider,
     });
   }
 
@@ -169,11 +214,20 @@ export function ModelCatalogModal({
   closeButtonRef,
   onSelectModel,
   onSelectDiscoveredModel,
+  onConnectProvider,
   onClose,
 }: ModelCatalogModalProps) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<CatalogFilter>("all");
+  const [expandedSections, setExpandedSections] = useState<ReadonlySet<string>>(() => new Set());
   const hasGoogleKey = hasKey("google");
+  const toggleSection = (sectionId: string) =>
+    setExpandedSections((current) => {
+      const next = new Set(current);
+      if (next.has(sectionId)) next.delete(sectionId);
+      else next.add(sectionId);
+      return next;
+    });
   useModalFocusTrap(true, modalRef, onClose);
 
   const sections = useMemo(
@@ -182,10 +236,23 @@ export function ModelCatalogModal({
         hasKey,
         hasAccessToFreeModels,
         discoveredModelsByProvider,
+        ...(selectedCustomModel?.trim() && selectedCustomProvider
+          ? { customModel: { modelId: selectedCustomModel, provider: selectedCustomProvider } }
+          : {}),
+        selectedModel,
         query,
         filter,
       }),
-    [discoveredModelsByProvider, filter, hasAccessToFreeModels, hasKey, query]
+    [
+      discoveredModelsByProvider,
+      filter,
+      hasAccessToFreeModels,
+      hasKey,
+      query,
+      selectedCustomModel,
+      selectedCustomProvider,
+      selectedModel,
+    ]
   );
 
   const modalContent = (
@@ -272,123 +339,194 @@ export function ModelCatalogModal({
             </div>
           ) : (
             <div className="space-y-4">
-              {sections.map((section) => (
-                <section key={section.id} aria-label={`${section.label} models`}>
-                  <div className="flex items-center justify-between gap-2 px-2.5 pb-1.5">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                      {section.label}
-                    </span>
-                    {section.providerId === "google" && hasGoogleKey ? (
-                      <span className="text-[10.5px] font-medium text-neutral-500">
-                        {isCheckingGoogleModels
-                          ? "Checking model listing…"
-                          : googleModelAvailability
-                            ? "Catalog checked"
-                            : "Check model listing in Providers"}
-                      </span>
-                    ) : (
-                      <span
-                        className={`text-[10.5px] font-medium ${
-                          section.connected ? "text-emerald-700" : "text-neutral-400"
-                        }`}
-                      >
-                        {section.connected
-                          ? section.isFree
-                            ? "Ready"
-                            : "Connected"
-                          : "Key required"}
-                      </span>
-                    )}
-                  </div>
-                  <div className="space-y-1">
-                    {section.models.map((model) => {
-                      const isSelected = model.id === selectedModel;
-                      const googleModelNotListed =
-                        section.providerId === "google" &&
-                        googleModelAvailability?.[model.id] === false;
-                      return (
+              {sections.map((section) => {
+                const isFolded = section.collapsed && !expandedSections.has(section.id);
+                const modelCount =
+                  section.models.length +
+                  section.discoveredModels.length +
+                  (section.customModelId ? 1 : 0);
+                return (
+                  <section key={section.id} aria-label={`${section.label} models`}>
+                    <div className="flex items-center justify-between gap-2 px-2.5 pb-1.5">
+                      {section.collapsed ? (
                         <button
-                          key={model.id}
                           type="button"
-                          onClick={() => onSelectModel(model.id)}
-                          disabled={googleModelNotListed}
-                          aria-label={
-                            googleModelNotListed
-                              ? `${model.name}, not listed for this Google key`
-                              : model.name
-                          }
-                          className={`flex w-full items-center justify-between gap-3 rounded-[6px] border-0 px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                            isSelected
-                              ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                              : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
-                          } ${
-                            googleModelNotListed
-                              ? "cursor-not-allowed opacity-55 hover:bg-transparent"
-                              : "cursor-pointer"
-                          }`}
+                          onClick={() => toggleSection(section.id)}
+                          aria-expanded={!isFolded}
+                          aria-label={`${isFolded ? "Show" : "Hide"} ${section.label} models`}
+                          className="flex min-w-0 items-center gap-1 rounded-[4px] border-0 bg-transparent p-0 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
                         >
-                          <span className="min-w-0">
-                            <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
-                              {model.name}
-                            </span>
-                            <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
-                              {googleModelNotListed
-                                ? "Not listed for this Google key"
-                                : describeModelCapabilities(getModelMeta(model.id))}
-                            </span>
-                          </span>
-                          <span className="flex shrink-0 items-center gap-2">
-                            {googleModelAvailability?.[model.id] === true &&
-                              section.providerId === "google" && (
-                                <span className="text-[10.5px] font-medium text-emerald-700">
-                                  Listed
-                                </span>
-                              )}
-                            {isSelected && !googleModelNotListed && (
-                              <Check size={15} className="shrink-0 text-neutral-950" />
-                            )}
+                          <ChevronRight
+                            size={12}
+                            aria-hidden="true"
+                            className={`shrink-0 transition-transform ${isFolded ? "" : "rotate-90"}`}
+                          />
+                          <span className="truncate">{section.label}</span>
+                          <span className="rounded-full bg-[var(--surface-inset,#f2f2f2)] px-1.5 text-[10px] font-medium normal-case tracking-normal tabular-nums text-neutral-500">
+                            {modelCount}
                           </span>
                         </button>
-                      );
-                    })}
-                    {onSelectDiscoveredModel &&
-                      section.providerId &&
-                      section.discoveredModels.map((item) => {
-                        const isLiveSelected =
-                          selectedModel === "custom-model" &&
-                          selectedCustomProvider === section.providerId &&
-                          selectedCustomModel === item.id;
-                        return (
+                      ) : (
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                          {section.label}
+                        </span>
+                      )}
+                      {section.providerId === "google" && hasGoogleKey ? (
+                        <span className="text-[10.5px] font-medium text-neutral-500">
+                          {isCheckingGoogleModels
+                            ? "Checking model listing…"
+                            : googleModelAvailability
+                              ? "Catalog checked"
+                              : "Check model listing in Providers"}
+                        </span>
+                      ) : !section.connected && section.providerId && onConnectProvider ? (
+                        <button
+                          type="button"
+                          onClick={() => onConnectProvider(section.providerId!)}
+                          aria-label={`Connect ${section.label} key`}
+                          className="rounded-full border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
+                        >
+                          Connect key
+                        </button>
+                      ) : (
+                        <span
+                          className={`text-[10.5px] font-medium ${
+                            section.connected ? "text-emerald-700" : "text-neutral-400"
+                          }`}
+                        >
+                          {section.connected
+                            ? section.isFree
+                              ? "Ready"
+                              : "Connected"
+                            : "Key required"}
+                        </span>
+                      )}
+                    </div>
+                    {!isFolded && (
+                      <div className="space-y-1">
+                        {section.models.map((model) => {
+                          const isSelected = model.id === selectedModel;
+                          const googleModelNotListed =
+                            section.providerId === "google" &&
+                            googleModelAvailability?.[model.id] === false;
+                          return (
+                            <button
+                              key={model.id}
+                              type="button"
+                              onClick={() => onSelectModel(model.id)}
+                              disabled={googleModelNotListed}
+                              aria-label={
+                                googleModelNotListed
+                                  ? `${model.name}, not listed for this Google key`
+                                  : model.name
+                              }
+                              className={`flex w-full items-center justify-between gap-3 rounded-[6px] border-0 px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                isSelected
+                                  ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                  : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                              } ${
+                                googleModelNotListed
+                                  ? "cursor-not-allowed opacity-55 hover:bg-transparent"
+                                  : "cursor-pointer"
+                              }`}
+                            >
+                              <span className="min-w-0">
+                                <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                  {model.name}
+                                </span>
+                                <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                  {googleModelNotListed
+                                    ? "Not listed for this Google key"
+                                    : describeModelCapabilities(getModelMeta(model.id))}
+                                </span>
+                              </span>
+                              <span className="flex shrink-0 items-center gap-2">
+                                {googleModelAvailability?.[model.id] === true &&
+                                  section.providerId === "google" && (
+                                    <span className="text-[10.5px] font-medium text-emerald-700">
+                                      Listed
+                                    </span>
+                                  )}
+                                {isSelected && !googleModelNotListed && (
+                                  <Check size={15} className="shrink-0 text-neutral-950" />
+                                )}
+                              </span>
+                            </button>
+                          );
+                        })}
+                        {onSelectDiscoveredModel &&
+                          section.providerId &&
+                          section.discoveredModels.map((item) => {
+                            const isLiveSelected =
+                              selectedModel === "custom-model" &&
+                              selectedCustomProvider === section.providerId &&
+                              selectedCustomModel === item.id;
+                            return (
+                              <button
+                                key={`live:${section.providerId}:${item.id}`}
+                                type="button"
+                                onClick={() =>
+                                  onSelectDiscoveredModel(section.providerId!, item.id)
+                                }
+                                className={`flex w-full items-center justify-between gap-3 rounded-[6px] border-0 px-2.5 py-2 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                  isLiveSelected
+                                    ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                    : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                                }`}
+                              >
+                                <span className="min-w-0">
+                                  <span className="block truncate text-[12.5px] font-medium text-neutral-900">
+                                    {item.name}
+                                  </span>
+                                  <span className="mt-0.5 block truncate font-mono text-[10.5px] text-neutral-400">
+                                    {item.id}
+                                  </span>
+                                </span>
+                                <span className="flex shrink-0 items-center gap-2">
+                                  <span className="text-[10px] font-medium text-emerald-700">
+                                    Live
+                                  </span>
+                                  {isLiveSelected && (
+                                    <Check size={15} className="shrink-0 text-neutral-950" />
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        {section.customModelId && (
                           <button
-                            key={`live:${section.providerId}:${item.id}`}
                             type="button"
-                            onClick={() => onSelectDiscoveredModel(section.providerId!, item.id)}
+                            onClick={() => onSelectModel("custom-model")}
+                            aria-label={`${section.customModelId}, custom model`}
                             className={`flex w-full items-center justify-between gap-3 rounded-[6px] border-0 px-2.5 py-2 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                              isLiveSelected
+                              selectedModel === "custom-model"
                                 ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
                                 : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
                             }`}
                           >
                             <span className="min-w-0">
-                              <span className="block truncate text-[12.5px] font-medium text-neutral-900">
-                                {item.name}
+                              <span className="block truncate font-mono text-[12.5px] font-medium text-neutral-900">
+                                {section.customModelId}
                               </span>
-                              <span className="mt-0.5 block truncate font-mono text-[10.5px] text-neutral-400">
-                                {item.id}
+                              <span className="mt-0.5 block truncate text-[10.5px] text-neutral-500">
+                                Your custom model
                               </span>
                             </span>
                             <span className="flex shrink-0 items-center gap-2">
-                              <span className="text-[10px] font-medium text-emerald-700">Live</span>
-                              {isLiveSelected && (
+                              <span className="rounded-full border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.12))] px-1.5 text-[10px] font-medium text-neutral-600">
+                                Custom
+                              </span>
+                              {selectedModel === "custom-model" && (
                                 <Check size={15} className="shrink-0 text-neutral-950" />
                               )}
                             </span>
                           </button>
-                        );
-                      })}
-                  </div>
-                </section>
-              ))}
+                        )}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
             </div>
           )}
         </div>

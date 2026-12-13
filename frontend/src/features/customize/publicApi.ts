@@ -3,6 +3,7 @@ export {
   getProviderKeyDrafts,
   getProviderChatRequestConfig,
   getKeyForModel,
+  getCustomModelId,
   hasKeyForProvider,
   hasKeyForModel,
   hasAccountKeyForProvider,

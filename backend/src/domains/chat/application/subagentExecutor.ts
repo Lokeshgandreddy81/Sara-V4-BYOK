@@ -48,6 +48,7 @@ import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import {
   createBuiltinSubagentToolkit,
   type BrowserSubagentDriver,
+  type GoogleImageCredential,
   type ImageGeneratorFn,
   type WebSearchFn,
 } from "./subagentBuiltinTypes.js";
@@ -452,6 +453,14 @@ export function createSubagentToolCoordinator(
 ): SubagentToolCoordinator {
   const timeoutMs = params.timeoutMs ?? 90_000;
   const providerCircuitBreaker = params.providerCircuitBreaker ?? defaultProviderCircuitBreaker;
+  // Breaker state is isolated per (userId, providerId) so tenants never trip each other.
+  const breakerScope = { userId: params.userId };
+  // Image generation only ever uses the user's own Google key: the active one, else a saved one.
+  const googleImageCredential: GoogleImageCredential | undefined =
+    (params.providerId ?? inferProviderFromModel(params.upstreamModelId)) === "google" &&
+    params.apiKey
+      ? { apiKey: params.apiKey, baseUrl: params.baseUrl }
+      : params.crossProviderFallbacks?.find((candidate) => candidate.provider === "google");
   const maxDepth = params.maxSubagentDepth ?? MAX_SUBAGENT_DEPTH;
   const maxConcurrentSubagents =
     typeof params.maxConcurrentSubagents === "number" &&
@@ -1078,6 +1087,7 @@ export function createSubagentToolCoordinator(
         webSearchFn: params.webSearchFn,
         browserDriverFactory: params.browserDriverFactory,
         imageGeneratorFn: params.imageGeneratorFn,
+        googleImageCredential,
       });
     if (keepPersistentToolkit && !inst.persistentToolkit) {
       inst.persistentToolkit = builtinToolkit;
@@ -1327,6 +1337,7 @@ export function createSubagentToolCoordinator(
               primaryProvider,
               candidates: params.crossProviderFallbacks ?? [],
               circuitBreaker: providerCircuitBreaker,
+              userId: params.userId,
             });
             if (!cross) return null;
             inst.record.resolvedModel = cross.modelId;
@@ -1359,7 +1370,7 @@ export function createSubagentToolCoordinator(
             return cross;
           };
 
-          const preRoutedCross = providerCircuitBreaker.isOpen(primaryProvider)
+          const preRoutedCross = providerCircuitBreaker.isOpen(primaryProvider, breakerScope)
             ? tryCrossProvider("open_circuit_breaker")
             : null;
           if (preRoutedCross) {
@@ -1369,7 +1380,7 @@ export function createSubagentToolCoordinator(
               apiKey: preRoutedCross.apiKey,
               baseUrl: preRoutedCross.baseUrl,
             });
-            providerCircuitBreaker.recordSuccess(preRoutedCross.provider);
+            providerCircuitBreaker.recordSuccess(preRoutedCross.provider, breakerScope);
           } else {
             try {
               subResult = await invokeLoopForTarget({
@@ -1378,7 +1389,7 @@ export function createSubagentToolCoordinator(
                 apiKey: params.apiKey!,
                 baseUrl: primaryBaseUrl,
               });
-              providerCircuitBreaker.recordSuccess(primaryProvider);
+              providerCircuitBreaker.recordSuccess(primaryProvider, breakerScope);
             } catch (primaryErr) {
               const category = classifyProviderFailure(primaryErr);
               const isSameProviderFailoverCategory =
@@ -1393,7 +1404,10 @@ export function createSubagentToolCoordinator(
               const canFailover = !combinedSignal.aborted && isCrossProviderFailoverCategory;
               if (!canFailover) throw primaryErr;
 
-              const breakerStatus = providerCircuitBreaker.recordFailure(primaryProvider);
+              const breakerStatus = providerCircuitBreaker.recordFailure(primaryProvider, {
+                ...breakerScope,
+                category,
+              });
               const fallbackModel =
                 !breakerStatus.opened && isSameProviderFailoverCategory
                   ? resolveSameProviderFallbackModel({
@@ -1430,9 +1444,12 @@ export function createSubagentToolCoordinator(
                     apiKey: params.apiKey!,
                     baseUrl: primaryBaseUrl,
                   });
-                  providerCircuitBreaker.recordSuccess(primaryProvider);
+                  providerCircuitBreaker.recordSuccess(primaryProvider, breakerScope);
                 } catch (sameProviderErr) {
-                  providerCircuitBreaker.recordFailure(primaryProvider);
+                  providerCircuitBreaker.recordFailure(primaryProvider, {
+                    ...breakerScope,
+                    category: classifyProviderFailure(sameProviderErr),
+                  });
                   const cross = tryCrossProvider(category);
                   if (!cross) throw sameProviderErr;
                   subResult = await invokeLoopForTarget({
@@ -1441,7 +1458,7 @@ export function createSubagentToolCoordinator(
                     apiKey: cross.apiKey,
                     baseUrl: cross.baseUrl,
                   });
-                  providerCircuitBreaker.recordSuccess(cross.provider);
+                  providerCircuitBreaker.recordSuccess(cross.provider, breakerScope);
                 }
               } else {
                 const cross = tryCrossProvider(category);
@@ -1452,7 +1469,7 @@ export function createSubagentToolCoordinator(
                   apiKey: cross.apiKey,
                   baseUrl: cross.baseUrl,
                 });
-                providerCircuitBreaker.recordSuccess(cross.provider);
+                providerCircuitBreaker.recordSuccess(cross.provider, breakerScope);
               }
             }
           }
@@ -1710,7 +1727,10 @@ export function createSubagentToolCoordinator(
       const doomLoopGuard = createDoomLoopGuard();
       const subResult = await params.runToolLoop({
         apiKey: params.apiKey,
-        baseUrl: params.baseUrl || PROVIDER_CATALOG.anthropic.defaultBaseUrl,
+        baseUrl:
+          params.baseUrl ||
+          PROVIDER_CATALOG[params.providerId ?? inferProviderFromModel(params.upstreamModelId)]
+            .defaultBaseUrl,
         model: params.upstreamModelId,
         messages: [{ role: "user", content: promptWithHandoff }],
         systemInstruction: buildSubagentSystemInstruction(role),
@@ -2551,7 +2571,10 @@ export function createSubagentToolCoordinator(
       const doomLoopGuard = createDoomLoopGuard();
       const res = await params.runToolLoop({
         apiKey: params.apiKey,
-        baseUrl: params.baseUrl || PROVIDER_CATALOG.anthropic.defaultBaseUrl,
+        baseUrl:
+          params.baseUrl ||
+          PROVIDER_CATALOG[params.providerId ?? inferProviderFromModel(member.model)]
+            .defaultBaseUrl,
         model: member.model,
         messages,
         systemInstruction,

@@ -9,6 +9,21 @@ import crypto from "node:crypto";
 export const COMPROMISED_BYOK_KEY_SHA256 =
   "9d7104e48ba641f587fb04ab5e6bba92c3283da59de9a87996e5b6f0f7d57682";
 
+/** Canonical base64 encoding of exactly 32 bytes; shared with the credential vault. */
+export const BYOK_ENCRYPTION_KEY_PATTERN = /^[A-Za-z0-9+/]{43}=$/;
+
+/**
+ * Production-like runtimes (production Node, Vercel, the app container) must never fall back
+ * to a locally generated vault key file.
+ */
+export function isProductionRuntime(env: NodeJS.ProcessEnv = process.env): boolean {
+  return (
+    env["NODE_ENV"] === "production" ||
+    env["VERCEL"] === "1" ||
+    env["OPENEDUP_CONTAINER_RUNTIME"] === "1"
+  );
+}
+
 export function byokKeyFingerprint(decoded: Buffer): string {
   return crypto.createHash("sha256").update(decoded).digest("hex");
 }
@@ -67,11 +82,7 @@ export function warnIfCompromisedFallbackKeys(
  * configurations are missing or insecure.
  */
 export function assertProductionConfig(): void {
-  const isProductionRuntime =
-    process.env["NODE_ENV"] === "production" ||
-    process.env["VERCEL"] === "1" ||
-    process.env["OPENEDUP_CONTAINER_RUNTIME"] === "1";
-  if (!isProductionRuntime) {
+  if (!isProductionRuntime()) {
     return;
   }
 
@@ -88,7 +99,7 @@ export function assertProductionConfig(): void {
     );
   }
   const decoded = Buffer.from(byokKey, "base64");
-  if (decoded.length !== 32) {
+  if (!BYOK_ENCRYPTION_KEY_PATTERN.test(byokKey) || decoded.length !== 32) {
     throw new Error(
       `FATAL: BYOK_ENCRYPTION_KEY must be a valid base64-encoded 32-byte key (got ${decoded.length} bytes).`
     );

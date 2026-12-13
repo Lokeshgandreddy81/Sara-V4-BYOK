@@ -11,7 +11,7 @@ const PLOT_BOTTOM = 355;
 const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT;
 const PLOT_HEIGHT = PLOT_BOTTOM - PLOT_TOP;
 const T_MIN = new Date("2022-11-01T00:00:00Z").getTime();
-const T_MAX = new Date("2026-11-17T00:00:00Z").getTime();
+const T_MAX = new Date("2026-12-11T00:00:00Z").getTime();
 
 function getXCoordinate(dateStr: string): number {
   const t = new Date(dateStr + (dateStr.length === 10 ? "T00:00:00Z" : "")).getTime();
@@ -65,7 +65,7 @@ const FRONTIER_CREATORS: CreatorConfig[] = [
 
 /**
  * Chronological frontier model releases with published Artificial Analysis scores
- * (Nov 2022 – Nov 17, 2026).
+ * (Nov 2022 – Dec 11, 2026).
  */
 const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
   // ── Anthropic (#cc785c) ──
@@ -542,6 +542,16 @@ const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
     dateStr: "2026-11-17",
     displayDate: "November 17, 2026",
     score: 57,
+  },
+  {
+    id: "openai-gpt-6-3-astra-18",
+    name: "GPT-6.3 Astra (Max)",
+    creatorId: "openai",
+    creatorName: "OpenAI",
+    color: "#1f1f1f",
+    dateStr: "2026-12-11",
+    displayDate: "December 11, 2026",
+    score: 64,
   },
 
   // ── Google (#34A853) ──
@@ -1466,6 +1476,16 @@ const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
     dateStr: "2026-06-01",
     displayDate: "June 1, 2026",
     score: 29,
+  },
+  {
+    id: "minimax-minimax-m4-5",
+    name: "MiniMax-M4 (Max)",
+    creatorId: "minimax",
+    creatorName: "MiniMax",
+    color: "#EB3568",
+    dateStr: "2026-12-03",
+    displayDate: "December 3, 2026",
+    score: 47,
   },
 
   // ── Thinking Machines (#676767) ──

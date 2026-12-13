@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
+import dns from "node:dns/promises";
+import { syncBuiltinESMExports } from "node:module";
 import {
   normalizeMimeType,
   normalizeAnthropicMediaType,
@@ -16,6 +18,10 @@ import {
   resolveOpenAiEffort,
   normalizeBaseUrl,
   fetchProvider,
+  AZURE_OPENAI_API_VERSION,
+  openAiCompatibleChatRequest,
+  usesGeminiApi,
+  buildBedrockMessages,
 } from "./llm.service.js";
 import { processChat, processChatStream } from "../application/chat.service.js";
 import {
@@ -24,12 +30,21 @@ import {
 } from "../../../platform/observability/logger.js";
 import { ThinkingLevel } from "@google/genai";
 import {
+  CURATED_MODEL_IDS,
   MODEL_REGISTRY,
+  type ProviderId,
+  PROVIDER_CATALOG,
+  PROVIDER_IDS,
   getChatModels,
   getChatModelsForProvider,
   modelSupportsInput,
 } from "@charan-interiors/contracts";
 import { actionableProviderError, classifyProviderFailure } from "./providerErrors.js";
+
+/** Effort controls are reviewed per curated model; snapshot models use provider defaults. */
+function curatedChatModelsFor(provider: "anthropic" | "google") {
+  return getChatModelsForProvider(provider).filter((model) => CURATED_MODEL_IDS.includes(model.id));
+}
 
 function chunkedSseResponse(chunks: string[]): Response {
   const encoder = new TextEncoder();
@@ -100,6 +115,11 @@ test("every selectable catalog model reaches its documented provider adapter", a
   t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = input instanceof Request ? input.url : String(input);
     requests.push({ url, init });
+    if (url.endsWith("/converse")) {
+      return Response.json({
+        output: { message: { role: "assistant", content: [{ text: "provider reply" }] } },
+      });
+    }
     if (url.includes(":generateContent")) {
       return new Response(
         JSON.stringify({
@@ -136,11 +156,21 @@ test("every selectable catalog model reaches its documented provider adapter", a
     assert.equal(result.providerUsed, model.provider, model.id);
     assert.equal(request.init?.method, "POST", model.id);
     const body = JSON.parse(String(request.init?.body)) as { model?: string };
-    if (model.provider === "google") {
+    if (usesGeminiApi(model.provider)) {
       assert.match(request.url, new RegExp(`/models/${expectedModel}:generateContent$`), model.id);
       assert.equal(
         new Headers(request.init?.headers).get("x-goog-api-key"),
         `fixture-key-${model.provider}`
+      );
+    } else if (model.provider === "amazon-bedrock") {
+      assert.equal(
+        request.url,
+        `https://1.1.1.1/v1/model/${encodeURIComponent(expectedModel)}/converse`,
+        model.id
+      );
+      assert.equal(
+        new Headers(request.init?.headers).get("authorization"),
+        `Bearer fixture-key-${model.provider}`
       );
     } else if (model.provider === "anthropic") {
       assert.equal(request.url, "https://1.1.1.1/v1/messages", model.id);
@@ -151,18 +181,24 @@ test("every selectable catalog model reaches its documented provider adapter", a
       );
       assert.equal(new Headers(request.init?.headers).get("anthropic-version"), "2023-06-01");
     } else {
-      assert.equal(request.url, "https://1.1.1.1/v1/chat/completions", model.id);
-      assert.equal(body.model, expectedModel, model.id);
-      assert.equal(
-        new Headers(request.init?.headers).get("authorization"),
-        `Bearer fixture-key-${model.provider}`,
-        model.id
+      const expected = openAiCompatibleChatRequest(
+        model.provider,
+        "https://1.1.1.1/v1",
+        expectedModel,
+        `fixture-key-${model.provider}`
       );
+      assert.equal(request.url, expected.url, model.id);
+      assert.equal(body.model, expectedModel, model.id);
+      const headers = new Headers(request.init?.headers);
+      for (const [name, value] of Object.entries(expected.headers)) {
+        assert.equal(headers.get(name), value, model.id);
+      }
     }
 
-    const expectedProtocol =
-      model.provider === "google"
-        ? "gemini-generate-content"
+    const expectedProtocol = usesGeminiApi(model.provider)
+      ? "gemini-generate-content"
+      : model.provider === "amazon-bedrock"
+        ? "bedrock-converse"
         : model.provider === "anthropic"
           ? "anthropic-messages"
           : model.id === "custom-model"
@@ -171,6 +207,394 @@ test("every selectable catalog model reaches its documented provider adapter", a
     assert.equal(model.apiProtocol, expectedProtocol, model.id);
   }
   assert.equal(requests.length, getChatModels().length);
+});
+
+test("every provider routes its catalog models to the catalog endpoint and protocol", async (t) => {
+  t.mock.method(dns, "lookup", async () => [{ address: "1.1.1.1", family: 4 }]);
+  syncBuiltinESMExports();
+  t.after(() => {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+  });
+  const requests: Array<{ url: string; headers: Headers; body: Record<string, unknown> }> = [];
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = input instanceof Request ? input.url : String(input);
+    requests.push({
+      url,
+      headers: new Headers(init?.headers),
+      body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+    });
+    if (url.includes(":generateContent")) {
+      return Response.json({ candidates: [{ content: { parts: [{ text: "reply" }] } }] });
+    }
+    if (url.endsWith("/messages"))
+      return Response.json({ content: [{ type: "text", text: "reply" }] });
+    if (url.endsWith("/converse")) {
+      return Response.json({ output: { message: { content: [{ text: "reply" }] } } });
+    }
+    return Response.json({ choices: [{ message: { content: "reply" } }] });
+  });
+
+  // Account-scoped providers are exercised with a filled-in endpoint of the catalog's shape.
+  const accountEndpoints: Partial<Record<ProviderId, string>> = {
+    cloudflare: "https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1",
+    azure: "https://contoso.openai.azure.com/openai/v1",
+  };
+  for (const provider of PROVIDER_IDS) {
+    const catalogModel = getChatModelsForProvider(provider).find(
+      (model) => model.id !== "custom-model"
+    );
+    // Providers without catalog models (for example GitHub Models) are reached with a custom ID.
+    const route = catalogModel
+      ? { modelId: catalogModel.id, upstream: catalogModel.upstreamModelId }
+      : { modelId: "custom-model", upstream: "vendor/test-model" };
+    const params = {
+      modelId: route.modelId,
+      ...(catalogModel ? {} : { customModel: route.upstream, customProvider: provider }),
+      messages: [{ role: "user" as const, content: "hello" }],
+      systemInstruction: "Be concise.",
+      injectedApiKey: `fixture-key-${provider}`,
+    };
+    const { defaultBaseUrl, requiresBaseUrl } = PROVIDER_CATALOG[provider];
+    if (requiresBaseUrl) {
+      await assert.rejects(
+        generateMultiProviderChat(params),
+        new RegExp(`^Error: MISSING_API_KEY:${provider}:.*account endpoint`),
+        provider
+      );
+    }
+    const accountEndpoint = accountEndpoints[provider];
+    assert.ok(!requiresBaseUrl || accountEndpoint, `${provider} needs an endpoint fixture`);
+    const baseUrl = requiresBaseUrl ? accountEndpoint! : defaultBaseUrl;
+    const result = await generateMultiProviderChat({
+      ...params,
+      ...(requiresBaseUrl ? { injectedBaseUrl: baseUrl } : {}),
+    });
+    const request = requests.at(-1)!;
+    assert.equal(result.providerUsed, provider);
+    if (usesGeminiApi(provider)) {
+      assert.equal(request.url, `${baseUrl}/models/${route.upstream}:generateContent`);
+      assert.equal(request.headers.get("x-goog-api-key"), `fixture-key-${provider}`);
+    } else if (provider === "amazon-bedrock") {
+      assert.equal(
+        request.url,
+        `${baseUrl}/model/${encodeURIComponent(route.upstream)}/converse`,
+        provider
+      );
+      assert.equal(request.headers.get("authorization"), `Bearer fixture-key-${provider}`);
+    } else if (provider === "anthropic") {
+      assert.equal(request.url, `${baseUrl}/messages`);
+      assert.equal(request.headers.get("x-api-key"), `fixture-key-${provider}`);
+    } else {
+      const expected = openAiCompatibleChatRequest(
+        provider,
+        baseUrl,
+        route.upstream,
+        `fixture-key-${provider}`
+      );
+      assert.ok(request.url.startsWith(baseUrl.replace(/\/+$/, "")), provider);
+      assert.equal(request.url, expected.url, provider);
+      assert.equal(request.body.model, route.upstream, provider);
+      for (const [name, value] of Object.entries(expected.headers)) {
+        assert.equal(request.headers.get(name), value, provider);
+      }
+    }
+  }
+});
+
+test("models.dev snapshot models use provider defaults instead of unreviewed effort parameters", async (t) => {
+  const bodies: Array<Record<string, unknown>> = [];
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = input instanceof Request ? input.url : String(input);
+    bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+    if (url.includes(":generateContent")) {
+      return Response.json({ candidates: [{ content: { parts: [{ text: "reply" }] } }] });
+    }
+    if (url.endsWith("/messages"))
+      return Response.json({ content: [{ type: "text", text: "reply" }] });
+    return Response.json({ choices: [{ message: { content: "reply" } }] });
+  });
+  const snapshotModel = (provider: "anthropic" | "google" | "openai" | "groq") => {
+    const model = getChatModels().find(
+      (candidate) => candidate.provider === provider && candidate.sourceUrl === "https://models.dev"
+    );
+    assert.ok(model, `fixture needs a ${provider} snapshot model`);
+    return model;
+  };
+  const send = (modelId: string) =>
+    generateMultiProviderChat({
+      modelId,
+      messages: [{ role: "user", content: "hello" }],
+      systemInstruction: "Be concise.",
+      injectedApiKey: "fixture-token",
+      injectedBaseUrl: "https://1.1.1.1/v1",
+      effort: "High",
+    });
+
+  await send(snapshotModel("anthropic").id);
+  assert.equal(bodies.at(-1)!.output_config, undefined);
+  await send(snapshotModel("google").id);
+  assert.equal(
+    (bodies.at(-1)!.generationConfig as Record<string, unknown>).thinkingConfig,
+    undefined
+  );
+  await send(snapshotModel("groq").id);
+  assert.equal(bodies.at(-1)!.reasoning_effort, undefined);
+  assert.equal(bodies.at(-1)!.temperature, 0.2);
+  // OpenAI reasoning families are recognizable from the upstream ID and keep their parameters.
+  const openAiModel = snapshotModel("openai");
+  assert.match(openAiModel.upstreamModelId, /^(?:o\d|gpt-[56])/);
+  await send(openAiModel.id);
+  assert.equal(bodies.at(-1)!.reasoning_effort, "high");
+  assert.equal(typeof bodies.at(-1)!.max_completion_tokens, "number");
+});
+
+test("Azure OpenAI uses api-key auth with v1 and classic deployment endpoint shapes", async (t) => {
+  const requests: Array<{ url: string; headers: Headers; body: Record<string, unknown> }> = [];
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    requests.push({
+      url: input instanceof Request ? input.url : String(input),
+      headers: new Headers(init?.headers),
+      body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+    });
+    return init?.body && String(init.body).includes('"stream":true')
+      ? chunkedSseResponse([
+          'data: {"choices":[{"delta":{"content":"streamed"}}]}\n\n',
+          "data: [DONE]\n\n",
+        ])
+      : Response.json({ choices: [{ message: { content: "azure reply" } }] });
+  });
+  const azureModel = getChatModelsForProvider("azure").find((model) =>
+    /^gpt-[56]/.test(model.upstreamModelId)
+  );
+  assert.ok(azureModel, "fixture needs an Azure reasoning deployment");
+  const base = {
+    messages: [{ role: "user" as const, content: "hello" }],
+    systemInstruction: "Be concise.",
+    injectedApiKey: "azure-fixture-key",
+    effort: "High" as const,
+  };
+
+  await assert.rejects(
+    generateMultiProviderChat({ ...base, modelId: azureModel.id }),
+    /^Error: MISSING_API_KEY:azure:.*account endpoint/
+  );
+
+  // v1 endpoint: the deployment name travels in the body.
+  const v1 = await generateMultiProviderChat({
+    ...base,
+    modelId: azureModel.id,
+    injectedBaseUrl: "https://1.1.1.1/openai/v1",
+  });
+  assert.equal(v1.text, "azure reply");
+  assert.equal(requests[0]?.url, "https://1.1.1.1/openai/v1/chat/completions");
+  assert.equal(requests[0]?.headers.get("api-key"), "azure-fixture-key");
+  assert.equal(requests[0]?.headers.get("authorization"), null);
+  assert.equal(requests[0]?.body.model, azureModel.upstreamModelId);
+  // OpenAI reasoning deployments keep OpenAI's reasoning parameters on Azure.
+  assert.equal(requests[0]?.body.reasoning_effort, "high");
+  assert.equal(typeof requests[0]?.body.max_completion_tokens, "number");
+  assert.equal(requests[0]?.body.temperature, undefined);
+
+  // Classic resource endpoint: deployment and API version go in the URL, streaming included.
+  let streamed = "";
+  await generateMultiProviderChatStream(
+    {
+      ...base,
+      modelId: "custom-model",
+      customModel: "my deploy",
+      customProvider: "azure",
+      injectedBaseUrl: "https://1.1.1.1/openai",
+    },
+    (delta) => {
+      streamed += delta;
+    }
+  );
+  assert.equal(streamed, "streamed");
+  assert.equal(
+    requests[1]?.url,
+    `https://1.1.1.1/openai/deployments/my%20deploy/chat/completions?api-version=${AZURE_OPENAI_API_VERSION}`
+  );
+  assert.equal(requests[1]?.headers.get("api-key"), "azure-fixture-key");
+  assert.equal(requests[1]?.headers.get("authorization"), null);
+});
+
+test("OpenAI-compatible request helper keeps Bearer auth for every non-Azure provider", () => {
+  for (const provider of PROVIDER_IDS) {
+    if (provider === "azure" || provider === "anthropic" || usesGeminiApi(provider)) continue;
+    const request = openAiCompatibleChatRequest(provider, "https://1.1.1.1/v1/", "m", "key-1");
+    assert.equal(request.url, "https://1.1.1.1/v1/chat/completions", provider);
+    assert.deepEqual(request.headers, { Authorization: "Bearer key-1" }, provider);
+  }
+  assert.equal(
+    openAiCompatibleChatRequest(
+      "azure",
+      "https://res.openai.azure.com/openai/deployments/old",
+      "gpt-x",
+      "k"
+    ).url,
+    `https://res.openai.azure.com/openai/deployments/gpt-x/chat/completions?api-version=${AZURE_OPENAI_API_VERSION}`
+  );
+});
+
+test("Google Vertex AI reuses the Gemini adapter with express keys or OAuth access tokens", async (t) => {
+  t.mock.method(dns, "lookup", async () => [{ address: "1.1.1.1", family: 4 }]);
+  syncBuiltinESMExports();
+  t.after(() => {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+  });
+  const requests: Array<{ url: string; headers: Headers }> = [];
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = input instanceof Request ? input.url : String(input);
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+    new Headers(init?.headers).forEach((value, name) => headers.set(name, value));
+    requests.push({ url, headers });
+    return url.includes(":streamGenerateContent")
+      ? chunkedSseResponse([
+          'data: {"candidates":[{"content":{"parts":[{"text":"vertex stream"}]}}]}\n\n',
+        ])
+      : Response.json({ candidates: [{ content: { parts: [{ text: "vertex reply" }] } }] });
+  });
+  const vertexModel = getChatModelsForProvider("google-vertex")[0];
+  assert.ok(vertexModel, "fixture needs a Vertex Gemini model");
+  assert.equal(vertexModel.apiProtocol, "gemini-generate-content");
+  const base = {
+    modelId: vertexModel.id,
+    messages: [{ role: "user" as const, content: "hello" }],
+    systemInstruction: "Be concise.",
+  };
+
+  // Express mode: the catalog endpoint and an API key header, exactly like Gemini.
+  const express = await generateMultiProviderChat({ ...base, injectedApiKey: "AIza-vertex-key" });
+  assert.equal(express.text, "vertex reply");
+  assert.equal(express.providerUsed, "google-vertex");
+  assert.equal(
+    requests[0]?.url,
+    `https://aiplatform.googleapis.com/v1/publishers/google/models/${vertexModel.upstreamModelId}:generateContent`
+  );
+  assert.equal(requests[0]?.headers.get("x-goog-api-key"), "AIza-vertex-key");
+  assert.equal(requests[0]?.headers.get("authorization"), null);
+
+  // Project endpoint with an OAuth access token: Bearer auth and no API key header.
+  const projectBase =
+    "https://us-central1-aiplatform.googleapis.com/v1/projects/demo/locations/us-central1/publishers/google";
+  let streamed = "";
+  await generateMultiProviderChatStream(
+    { ...base, injectedApiKey: "ya29.vertex-token", injectedBaseUrl: projectBase },
+    (delta) => {
+      streamed += delta;
+    }
+  );
+  assert.equal(streamed, "vertex stream");
+  assert.ok(
+    requests[1]?.url.startsWith(
+      `${projectBase}/models/${vertexModel.upstreamModelId}:streamGenerateContent`
+    )
+  );
+  assert.equal(requests[1]?.headers.get("authorization"), "Bearer ya29.vertex-token");
+  assert.equal(requests[1]?.headers.get("x-goog-api-key"), null);
+
+  // A Gemini API key that happens to look like a token is never rewritten for direct Google.
+  const google = getChatModelsForProvider("google")[0]!;
+  await generateMultiProviderChat({
+    ...base,
+    modelId: google.id,
+    injectedApiKey: "ya29.not-for-google",
+  });
+  assert.equal(requests.at(-1)?.headers.get("x-goog-api-key"), "ya29.not-for-google");
+  assert.equal(requests.at(-1)?.headers.get("authorization"), null);
+});
+
+test("Amazon Bedrock uses the Converse API through fetchProvider with Bearer API keys", async (t) => {
+  const requests: Array<{ url: string; headers: Headers; body: Record<string, unknown> }> = [];
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    requests.push({
+      url: input instanceof Request ? input.url : String(input),
+      headers: new Headers(init?.headers),
+      body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+    });
+    return Response.json({
+      output: {
+        message: { role: "assistant", content: [{ text: "bedrock " }, { text: "reply" }] },
+      },
+      stopReason: "end_turn",
+      usage: { inputTokens: 12, outputTokens: 3, totalTokens: 15 },
+    });
+  });
+  const bedrockModel = getChatModelsForProvider("amazon-bedrock").find(
+    (model) => model.upstreamModelId.includes(":") && model.inputModalities?.includes("image")
+  );
+  assert.ok(bedrockModel, "fixture needs a vision Bedrock model ID that requires URL encoding");
+  assert.equal(bedrockModel.apiProtocol, "bedrock-converse");
+  const base = {
+    modelId: bedrockModel.id,
+    messages: [
+      { role: "user" as const, content: "first" },
+      { role: "assistant" as const, content: "ok" },
+      { role: "user" as const, content: "describe this" },
+    ],
+    systemInstruction: "Be concise.",
+    injectedApiKey: "ABSK-fixture",
+    injectedBaseUrl: "https://1.1.1.1",
+    images: [{ mimeType: "image/jpg", base64Data: "aGVsbG8=" }],
+  };
+
+  const result = await generateMultiProviderChat(base);
+  assert.equal(result.text, "bedrock reply");
+  assert.equal(result.providerUsed, "amazon-bedrock");
+  assert.equal(result.finishReason, "END_TURN");
+  assert.deepEqual(result.usage, { inputTokens: 12, outputTokens: 3, totalTokens: 15 });
+  const request = requests[0]!;
+  assert.equal(
+    request.url,
+    `https://1.1.1.1/model/${encodeURIComponent(bedrockModel.upstreamModelId)}/converse`
+  );
+  assert.equal(request.headers.get("authorization"), "Bearer ABSK-fixture");
+  assert.deepEqual(request.body.system, [{ text: "Be concise." }]);
+  assert.equal(
+    (request.body.inferenceConfig as { maxTokens: number }).maxTokens,
+    bedrockModel.maxOutputTokens
+  );
+  const messages = request.body.messages as Array<{ role: string; content: unknown[] }>;
+  assert.deepEqual(
+    messages.map((message) => message.role),
+    ["user", "assistant", "user"]
+  );
+  assert.deepEqual(messages[2]!.content, [
+    { text: "describe this" },
+    { image: { format: "jpeg", source: { bytes: "aGVsbG8=" } } },
+  ]);
+
+  // Streaming delivers the Converse reply as one delta.
+  const deltas: string[] = [];
+  const streamed = await generateMultiProviderChatStream(base, (delta) => deltas.push(delta));
+  assert.deepEqual(deltas, ["bedrock reply"]);
+  assert.equal(streamed.text, "bedrock reply");
+
+  // SSRF rules still apply: a private endpoint is refused before any request is sent.
+  const before = requests.length;
+  await assert.rejects(
+    generateMultiProviderChat({ ...base, injectedBaseUrl: "https://10.0.0.5" }),
+    /private or local network/
+  );
+  assert.equal(requests.length, before);
+});
+
+test("buildBedrockMessages never sends blank text blocks", () => {
+  const messages = buildBedrockMessages(
+    [
+      { role: "user", content: "   " },
+      { role: "assistant", content: "" },
+      { role: "user", content: "next" },
+    ],
+    []
+  );
+  for (const message of messages) {
+    for (const block of message.content) {
+      assert.ok("text" in block && block.text.trim().length > 0, JSON.stringify(messages));
+    }
+  }
 });
 
 test("1. MIME type normalization", () => {
@@ -1218,7 +1642,7 @@ test("Anthropic non-streaming requests forward all advertised effort levels for 
     });
   });
 
-  const models = getChatModelsForProvider("anthropic");
+  const models = curatedChatModelsFor("anthropic");
   const efforts = ["Low", "Medium", "High", "Extra", "Max"] as const;
   for (const model of models) {
     for (const effort of efforts) {
@@ -1238,7 +1662,10 @@ test("Anthropic non-streaming requests forward all advertised effort levels for 
       efforts.map((effort) => (effort === "Extra" ? "xhigh" : effort.toLowerCase()))
     )
   );
-  assert.ok(bodies.every((body) => body.max_tokens === 128000));
+  assert.deepEqual(
+    bodies.map((body) => body.max_tokens),
+    models.flatMap((model) => efforts.map(() => model.maxOutputTokens))
+  );
 });
 
 test("Google generation sends Gemini generateContent and returns candidate text", async (t) => {
@@ -1330,7 +1757,7 @@ test("Google generation forwards Low, Medium, and High effort to the selected mo
     );
   });
 
-  const models = getChatModelsForProvider("google");
+  const models = curatedChatModelsFor("google");
   const efforts = ["Low", "Medium", "High"] as const;
   for (const model of models) {
     for (const effort of efforts) {
@@ -1361,7 +1788,7 @@ test("Google generation forwards Low, Medium, and High effort to the selected mo
       efforts.map((effort) => ({
         model: `/v1beta/models/${model.upstreamModelId}:generateContent`,
         thinkingLevel: effort.toUpperCase(),
-        maxOutputTokens: 65536,
+        maxOutputTokens: model.maxOutputTokens,
       }))
     )
   );
@@ -1495,7 +1922,7 @@ test("streaming Gemini adapter sends every advertised thinking level for every c
     ]);
   });
 
-  const models = getChatModelsForProvider("google");
+  const models = curatedChatModelsFor("google");
   const efforts = ["Low", "Medium", "High"] as const;
   for (const model of models) {
     for (const effort of efforts) {
@@ -1524,7 +1951,7 @@ test("streaming Gemini adapter sends every advertised thinking level for every c
       efforts.map((effort) => ({
         url: `/v1beta/models/${model.upstreamModelId}:streamGenerateContent`,
         thinkingLevel: effort.toUpperCase(),
-        maxOutputTokens: 65536,
+        maxOutputTokens: model.maxOutputTokens,
       }))
     )
   );
@@ -1817,7 +2244,7 @@ test("Anthropic streaming requests forward all advertised effort levels for ever
     ]);
   });
 
-  const models = getChatModelsForProvider("anthropic");
+  const models = curatedChatModelsFor("anthropic");
   const efforts = ["Low", "Medium", "High", "Extra", "Max"] as const;
   for (const model of models) {
     for (const effort of efforts) {
@@ -1840,7 +2267,10 @@ test("Anthropic streaming requests forward all advertised effort levels for ever
       efforts.map((effort) => (effort === "Extra" ? "xhigh" : effort.toLowerCase()))
     )
   );
-  assert.ok(bodies.every((body) => body.max_tokens === 128000));
+  assert.deepEqual(
+    bodies.map((body) => body.max_tokens),
+    models.flatMap((model) => efforts.map(() => model.maxOutputTokens))
+  );
 });
 
 test("Google streaming returns generated text and emits incremental candidate content", async (t) => {
@@ -2455,4 +2885,97 @@ test("Streaming extracts cachedTokens for Anthropic cache_read_input_tokens and 
     outputTokens: 25,
     cachedTokens: 95,
   });
+});
+
+function captureProviderRequests(
+  t: TestContext,
+  respond: (body: Record<string, unknown>, url: string) => Response
+) {
+  const bodies: Array<{ url: string; body: Record<string, unknown> }> = [];
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = input instanceof Request ? input.url : String(input);
+    const body = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
+    bodies.push({ url, body });
+    return respond(body, url);
+  });
+  return bodies;
+}
+
+const jsonResponse = (payload: unknown) =>
+  new Response(JSON.stringify(payload), { headers: { "Content-Type": "application/json" } });
+
+test("custom-model routes reasoning effort by customProvider via the matching catalog entry", async (t) => {
+  const bodies = captureProviderRequests(t, (_body, url) =>
+    url.endsWith("/messages")
+      ? jsonResponse({ content: [{ type: "text", text: "ok" }], stop_reason: "end_turn" })
+      : jsonResponse({ choices: [{ message: { content: "ok" } }] })
+  );
+
+  await generateMultiProviderChat({
+    modelId: "custom-model",
+    customModel: "claude-sonnet-5-5",
+    customProvider: "anthropic",
+    effort: "High",
+    messages: [{ role: "user", content: "hi" }],
+    systemInstruction: "Be brief.",
+    injectedApiKey: "sk-ant-test",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  });
+  assert.deepEqual(bodies.at(-1)?.body["output_config"], { effort: "high" });
+
+  await generateMultiProviderChat({
+    modelId: "custom-model",
+    customModel: "deepseek-flash",
+    customProvider: "deepseek",
+    messages: [{ role: "user", content: "hi" }],
+    systemInstruction: "Be brief.",
+    injectedApiKey: "sk-deepseek-test",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  });
+  assert.equal(bodies.at(-1)?.body["reasoning_effort"], "high");
+  assert.deepEqual(bodies.at(-1)?.body["thinking"], { type: "enabled" });
+
+  // Unknown custom ids stay conservative: no effort parameters are sent.
+  await generateMultiProviderChat({
+    modelId: "custom-model",
+    customModel: "claude-legacy-unlisted",
+    customProvider: "anthropic",
+    messages: [{ role: "user", content: "hi" }],
+    systemInstruction: "Be brief.",
+    injectedApiKey: "sk-ant-test",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  });
+  assert.equal(bodies.at(-1)?.body["output_config"], undefined);
+});
+
+test("empty-stream recovery never exceeds the model's maxOutputTokens", async (t) => {
+  const testModelId = "test-small-output-model";
+  MODEL_REGISTRY[testModelId] = {
+    ...MODEL_REGISTRY["deepseek-v4.1-flash"]!,
+    id: testModelId,
+    upstreamModelId: "small-output-upstream",
+    maxOutputTokens: 8192,
+  };
+  try {
+    const bodies = captureProviderRequests(t, (body) =>
+      body["stream"]
+        ? new Response("data: [DONE]\n\n", { headers: { "Content-Type": "text/event-stream" } })
+        : jsonResponse({ choices: [{ message: { content: "recovered" } }] })
+    );
+    const result = await generateMultiProviderChatStream(
+      {
+        modelId: testModelId,
+        messages: [{ role: "user", content: "hi" }],
+        systemInstruction: "Be brief.",
+        injectedApiKey: "sk-test",
+        injectedBaseUrl: "https://1.1.1.1/v1",
+      },
+      () => {}
+    );
+    assert.equal(result.text, "recovered");
+    assert.equal(bodies.length, 2);
+    assert.equal(bodies[1]!.body["max_tokens"], 8192);
+  } finally {
+    delete MODEL_REGISTRY[testModelId];
+  }
 });

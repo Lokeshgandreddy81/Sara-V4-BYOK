@@ -8,6 +8,14 @@ import type { RoadmapTopicDescriptor } from "./roadmapProgressStore";
 
 export const DEFAULT_ROADMAP_TUTOR_MODEL = "openrouter-nemotron-3.5-lightning-free";
 
+/** Use the learner's configured custom model once its provider key is connected; otherwise stay on the free tier. */
+export function resolveRoadmapTutorModel(
+  customModelId: string,
+  hasCustomModelKey: boolean
+): string {
+  return customModelId.trim() && hasCustomModelKey ? "custom-model" : DEFAULT_ROADMAP_TUTOR_MODEL;
+}
+
 export interface RoadmapQuizQuestion {
   id: string;
   question: string;

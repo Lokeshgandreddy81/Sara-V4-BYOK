@@ -14,10 +14,17 @@ import { redactSecretsString } from "../../../platform/observability/logger.js";
 import { CredentialDecryptionError } from "../../credentials/application/credentialVault.js";
 
 const scheduledTasks = new ScheduledTaskService();
-export const DEFAULT_USER_ID = "default";
-
-function getUserId(req: Request): string {
-  return req.principal?.uid || DEFAULT_USER_ID;
+/**
+ * Scheduled tasks run unattended with the owner's vault credentials, so every route needs a
+ * verified principal in every environment; there is no shared anonymous task bucket.
+ */
+function getUserId(req: Request, res: Response): string | null {
+  const uid = req.principal?.uid;
+  if (!uid) {
+    res.status(401).json({ error: "Sign in to manage scheduled tasks.", requestId: req.id });
+    return null;
+  }
+  return uid;
 }
 
 function handleKnownRequestError(error: unknown, req: Request, res: Response, next: NextFunction) {
@@ -50,7 +57,9 @@ function extractHeaderCredential(req: Request): {
 }
 
 export async function listScheduledTasks(req: Request, res: Response): Promise<void> {
-  res.json({ tasks: await scheduledTasks.list(getUserId(req)) });
+  const userId = getUserId(req, res);
+  if (!userId) return;
+  res.json({ tasks: await scheduledTasks.list(userId) });
 }
 
 export async function createScheduledTask(
@@ -58,13 +67,11 @@ export async function createScheduledTask(
   res: Response,
   next: NextFunction
 ): Promise<void> {
+  const userId = getUserId(req, res);
+  if (!userId) return;
   try {
     const { headerBaseUrl } = extractHeaderCredential(req);
-    const task = await scheduledTasks.create(
-      getUserId(req),
-      req.body as ScheduledTaskInput,
-      headerBaseUrl
-    );
+    const task = await scheduledTasks.create(userId, req.body as ScheduledTaskInput, headerBaseUrl);
     res.status(201).json({ task });
   } catch (error) {
     handleKnownRequestError(error, req, res, next);
@@ -76,10 +83,12 @@ export async function updateScheduledTask(
   res: Response,
   next: NextFunction
 ): Promise<void> {
+  const userId = getUserId(req, res);
+  if (!userId) return;
   try {
     const { headerBaseUrl } = extractHeaderCredential(req);
     const task = await scheduledTasks.update(
-      getUserId(req),
+      userId,
       req.params["id"]!,
       req.body as UpdateScheduledTaskRequest,
       headerBaseUrl
@@ -95,7 +104,9 @@ export async function updateScheduledTask(
 }
 
 export async function deleteScheduledTask(req: Request, res: Response): Promise<void> {
-  if (!(await scheduledTasks.delete(getUserId(req), req.params["id"]!))) {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+  if (!(await scheduledTasks.delete(userId, req.params["id"]!))) {
     res.status(404).json({ error: "Scheduled task not found.", requestId: req.id });
     return;
   }
@@ -107,18 +118,22 @@ export async function importScheduledTasks(
   res: Response,
   next: NextFunction
 ): Promise<void> {
+  const userId = getUserId(req, res);
+  if (!userId) return;
   try {
-    res.json(await scheduledTasks.import(getUserId(req), req.body as ImportScheduledTasksRequest));
+    res.json(await scheduledTasks.import(userId, req.body as ImportScheduledTasksRequest));
   } catch (error) {
     handleKnownRequestError(error, req, res, next);
   }
 }
 
 export async function queueScheduledTaskRun(req: Request, res: Response): Promise<void> {
+  const userId = getUserId(req, res);
+  if (!userId) return;
   try {
     const { headerApiKey, headerBaseUrl } = extractHeaderCredential(req);
     const run = await scheduledTasks.runNow(
-      getUserId(req),
+      userId,
       req.params["id"]!,
       headerApiKey || headerBaseUrl
         ? {
@@ -154,7 +169,9 @@ export async function queueScheduledTaskRun(req: Request, res: Response): Promis
 }
 
 export async function getScheduledTaskRun(req: Request, res: Response): Promise<void> {
-  const run = await scheduledTasks.getRun(getUserId(req), req.params["runId"]!);
+  const userId = getUserId(req, res);
+  if (!userId) return;
+  const run = await scheduledTasks.getRun(userId, req.params["runId"]!);
   if (!run) {
     res.status(404).json({ error: "Scheduled task run not found.", requestId: req.id });
     return;
@@ -163,7 +180,9 @@ export async function getScheduledTaskRun(req: Request, res: Response): Promise<
 }
 
 export async function listScheduledTaskRuns(req: Request, res: Response): Promise<void> {
-  const runs = await scheduledTasks.listRuns(getUserId(req), req.params["id"]!);
+  const userId = getUserId(req, res);
+  if (!userId) return;
+  const runs = await scheduledTasks.listRuns(userId, req.params["id"]!);
   if (!runs) {
     res.status(404).json({ error: "Scheduled task not found.", requestId: req.id });
     return;

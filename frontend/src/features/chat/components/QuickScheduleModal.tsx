@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { CalendarClock, Check, X } from "lucide-react";
+import { getProviderChatRequestConfig } from "../../customize/publicApi";
 import { createScheduledTask, type TaskFrequency } from "../../scheduled";
 import { useModalFocusTrap } from "../hooks/useModalFocusTrap";
 
@@ -54,26 +55,35 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
       setError("Enter a prompt for this scheduled run.");
       return;
     }
+    const providerConfig = getProviderChatRequestConfig(selectedModel, userId);
+    if (selectedModel === "custom-model" && !providerConfig.customModelFields.customModel) {
+      setError("Set a custom model ID in Customize → Providers before scheduling it.");
+      return;
+    }
     setSaving(true);
     setError("");
     try {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-      const safeModel = selectedModel === "custom-model" ? "gpt-6-astra" : selectedModel;
-      await createScheduledTask(userId, {
-        title: cleanTitle,
-        prompt: cleanPrompt,
-        icon: "Clock",
-        frequency,
-        time,
-        timezone,
-        ...(frequency === "weekly" ? { dayOfWeek: new Date().getDay() } : {}),
-        ...(frequency === "monthly" ? { dayOfMonth: new Date().getDate() } : {}),
-        isActive: true,
-        model: safeModel,
-        effort: "Medium",
-        notifications: "Important updates",
-        startInNewChat: true,
-      });
+      await createScheduledTask(
+        userId,
+        {
+          title: cleanTitle,
+          prompt: cleanPrompt,
+          icon: "Clock",
+          frequency,
+          time,
+          timezone,
+          ...(frequency === "weekly" ? { dayOfWeek: new Date().getDay() } : {}),
+          ...(frequency === "monthly" ? { dayOfMonth: new Date().getDate() } : {}),
+          isActive: true,
+          model: selectedModel,
+          ...providerConfig.customModelFields,
+          effort: "Medium",
+          notifications: "Important updates",
+          startInNewChat: true,
+        },
+        providerConfig.headers
+      );
       setSaved(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create scheduled task.");

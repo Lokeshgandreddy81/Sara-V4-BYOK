@@ -5,7 +5,9 @@ import {
   buildExplainPrompt,
   buildFullChatHandoffPrompt,
   buildMasteryCheckPrompt,
+  DEFAULT_ROADMAP_TUTOR_MODEL,
   parseMasteryQuizResponse,
+  resolveRoadmapTutorModel,
 } from "./roadmapTutorService.js";
 
 const SAMPLE_TOPIC = {
@@ -68,4 +70,13 @@ test("parseMasteryQuizResponse falls back to markdown on incomplete or invalid J
   const parsed = parseMasteryQuizResponse(partial);
   assert.equal(parsed.questions.length, 0);
   assert.equal(parsed.markdown, partial);
+});
+
+test("roadmap tutor uses the configured custom model only once its provider key is connected", () => {
+  assert.equal(resolveRoadmapTutorModel("deepseek/deepseek-v4", true), "custom-model");
+  assert.equal(
+    resolveRoadmapTutorModel("deepseek/deepseek-v4", false),
+    DEFAULT_ROADMAP_TUTOR_MODEL
+  );
+  assert.equal(resolveRoadmapTutorModel("   ", true), DEFAULT_ROADMAP_TUTOR_MODEL);
 });

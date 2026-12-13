@@ -381,13 +381,14 @@ export function resolveSubagentModel(params: {
       : params.tier === "flash"
         ? "SUBAGENT_MODEL_FLASH"
         : "SUBAGENT_MODEL_PRO";
+  const provider = params.provider ?? inferProviderFromModel(params.parentUpstreamModelId);
   const override = env[envKey]?.trim();
-  if (override) {
-    const registered = MODEL_REGISTRY[override];
-    return registered ? registered.upstreamModelId : override;
+  // Overrides only apply when they target the parent's provider: the run only holds that
+  // provider's BYOK credential, so a cross-provider override would silently misroute.
+  if (override && inferProviderFromModel(override) === provider) {
+    return MODEL_REGISTRY[override]?.upstreamModelId ?? override;
   }
 
-  const provider = params.provider ?? inferProviderFromModel(params.parentUpstreamModelId);
   const candidates = Object.values(MODEL_REGISTRY)
     .filter(
       (model) =>

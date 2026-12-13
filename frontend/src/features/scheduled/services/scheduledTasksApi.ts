@@ -122,6 +122,8 @@ function fromApiTask(task: ScheduledTaskRecord): ScheduledTask {
     notifications: task.notifications,
     startInNewChat: task.startInNewChat,
     model: task.model,
+    ...(task.customModel ? { customModel: task.customModel } : {}),
+    ...(task.customProvider ? { customProvider: task.customProvider } : {}),
     effort: task.effort,
   };
 }
@@ -141,6 +143,9 @@ function toApiTask(task: ScheduledTask): ScheduledTaskInput {
       : {}),
     isActive: task.isActive,
     model: task.model || "gpt-6-astra",
+    ...(task.model === "custom-model" && task.customModel
+      ? { customModel: task.customModel, customProvider: task.customProvider }
+      : {}),
     effort: task.effort || "Medium",
     notifications: task.notifications || "Important updates",
     startInNewChat: task.startInNewChat || false,

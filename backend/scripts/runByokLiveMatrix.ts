@@ -9,6 +9,7 @@ import {
   classifyProviderFailure,
   type ProviderFailureCategory,
 } from "../src/domains/chat/providers/providerErrors.js";
+import { liveProbeImage, type ImageProbeSize } from "./byokLiveMatrixSupport.js";
 
 const CONFIRMATION = "I_UNDERSTAND_THIS_MAY_COST";
 const PROBE_TEXT = "BYOK_LIVE_MATRIX_OK";
@@ -24,6 +25,9 @@ interface MatrixRecord {
   modelId: string;
   upstreamModelId: string;
   probe: Probe;
+  /** Image probes only: which image was sent and its size, so usage maps to pixels. */
+  imageSize: ImageProbeSize | null;
+  image: { width: number; height: number; bytes: number } | null;
   mode: Mode;
   outcome: Outcome;
   failureCategory: FailureCategory | null;
@@ -44,6 +48,7 @@ function readConfig(): {
   apiKey: string;
   baseUrl?: string;
   probe: Probe;
+  imageSize: ImageProbeSize | null;
   mode: Mode;
 } {
   if (process.env.BYOK_LIVE_CONFIRM !== CONFIRMATION) {
@@ -79,6 +84,12 @@ function readConfig(): {
     );
   }
 
+  const rawImageSize = process.env.BYOK_LIVE_IMAGE_SIZE?.trim() || "probe";
+  if (rawImageSize !== "probe" && rawImageSize !== "ocr-page") {
+    throw new Error('BYOK_LIVE_IMAGE_SIZE must be "probe" or "ocr-page".');
+  }
+  const imageSize: ImageProbeSize | null = probe === "image" ? rawImageSize : null;
+
   const mode = required("BYOK_LIVE_MODE");
   if (mode !== "stream" && mode !== "non-stream") {
     throw new Error('BYOK_LIVE_MODE must be "stream" or "non-stream".');
@@ -93,6 +104,7 @@ function readConfig(): {
     apiKey,
     ...(baseUrl ? { baseUrl } : {}),
     probe,
+    imageSize,
     mode,
   };
 }
@@ -117,6 +129,7 @@ async function main(): Promise<void> {
     probe: config.probe,
     mode: config.mode,
   } as const;
+  const probeImage = config.imageSize ? liveProbeImage(config.imageSize) : null;
   const startedAt = Date.now();
   const controller = new AbortController();
   const timeout = setTimeout(
@@ -131,21 +144,20 @@ async function main(): Promise<void> {
   try {
     const probeText =
       config.probe === "image"
-        ? `Inspect the attached test image. It is a solid red square. Reply exactly ${PROBE_TEXT} if you can inspect it.`
+        ? `Inspect the attached test image. It is solid red. Reply exactly ${PROBE_TEXT} if you can inspect it.`
         : `Reply exactly ${PROBE_TEXT}`;
     const params = {
       modelId: config.modelId,
       ...(config.customModel ? { customModel: config.customModel } : {}),
       ...(config.modelId === "custom-model" ? { customProvider: config.provider } : {}),
       messages: [{ role: "user" as const, content: probeText }],
-      ...(config.probe === "image"
+      ...(probeImage
         ? {
             images: [
               {
-                name: "byok-live-red-square.png",
+                name: "byok-live-red.png",
                 mimeType: "image/png",
-                base64Data:
-                  "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP4z8AARAwQCgAf7gP9i18U1AAAAABJRU5ErkJggg==",
+                base64Data: probeImage.base64Data,
               },
             ],
           }
@@ -181,6 +193,10 @@ async function main(): Promise<void> {
 
   const record: MatrixRecord = {
     ...recordBase,
+    imageSize: config.imageSize,
+    image: probeImage
+      ? { width: probeImage.width, height: probeImage.height, bytes: probeImage.bytes }
+      : null,
     outcome,
     failureCategory,
     durationMs: Date.now() - startedAt,

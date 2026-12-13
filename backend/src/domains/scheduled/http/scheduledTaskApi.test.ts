@@ -7,7 +7,29 @@ import test from "node:test";
 test("scheduled task HTTP lifecycle validates, persists, runs safely, and deletes", async () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "scheduled-task-api-"));
   const originalDatabasePath = process.env["CHAT_DB_PATH"];
+  const originalSupabaseUrl = process.env["SUPABASE_URL"];
+  const originalSupabaseKey = process.env["SUPABASE_PUBLISHABLE_KEY"];
   process.env["CHAT_DB_PATH"] = path.join(directory, "chat.sqlite");
+  process.env["SUPABASE_URL"] = "https://mock-scheduled-api.supabase.co";
+  process.env["SUPABASE_PUBLISHABLE_KEY"] = "mock-publishable-key-for-scheduled-api-test";
+
+  // Scheduled routes require a verified principal; stub Supabase's user lookup for one user.
+  const nativeFetch = globalThis.fetch;
+  globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = input instanceof Request ? input.url : String(input);
+    if (url.startsWith("https://mock-scheduled-api.supabase.co/auth/v1/user")) {
+      return new Response(
+        JSON.stringify({ id: "scheduled-api-user", email_confirmed_at: "2026-01-01T00:00:00Z" }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }
+    return nativeFetch(input, init);
+  };
+  const authed = (url: string, init: RequestInit = {}) =>
+    fetch(url, {
+      ...init,
+      headers: { ...(init.headers as Record<string, string>), Authorization: "Bearer api-test" },
+    });
 
   let closeDatabase: (() => void) | undefined;
   let server: ReturnType<(typeof import("node:http"))["createServer"]> | undefined;
@@ -40,14 +62,23 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
       startInNewChat: false,
     };
 
-    const invalid = await fetch(baseUrl, {
+    const anonymous = await fetch(baseUrl);
+    assert.equal(anonymous.status, 401);
+    const anonymousCreate = await fetch(baseUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    assert.equal(anonymousCreate.status, 401);
+
+    const invalid = await authed(baseUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...input, time: "25:99" }),
     });
     assert.equal(invalid.status, 400);
 
-    const invalidBaseUrl = await fetch(baseUrl, {
+    const invalidBaseUrl = await authed(baseUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -58,7 +89,7 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
     assert.equal(invalidBaseUrl.status, 400);
     assert.match((await invalidBaseUrl.json()).error, /HTTPS/);
 
-    const createdResponse = await fetch(baseUrl, {
+    const createdResponse = await authed(baseUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(input),
@@ -71,13 +102,13 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
     assert.equal(created.isActive, true);
     assert.ok(created.nextRunAt && created.nextRunAt > Date.now());
 
-    const listResponse = await fetch(baseUrl);
+    const listResponse = await authed(baseUrl);
     assert.equal(listResponse.status, 200);
     const { tasks: listed } = (await listResponse.json()) as { tasks: Array<{ id: string }> };
     assert.equal(listed.length, 1);
     assert.equal(listed[0]?.id, created.id);
 
-    const pausedResponse = await fetch(`${baseUrl}/${created.id}`, {
+    const pausedResponse = await authed(`${baseUrl}/${created.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...input, isActive: false }),
@@ -89,18 +120,18 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
     assert.equal(paused.isActive, false);
     assert.equal(paused.nextRunAt, null);
 
-    const noCredentialRun = await fetch(`${baseUrl}/${created.id}/run`, { method: "POST" });
+    const noCredentialRun = await authed(`${baseUrl}/${created.id}/run`, { method: "POST" });
     assert.equal(noCredentialRun.status, 401);
     assert.match((await noCredentialRun.json()).error, /Connect your OpenAI key/);
 
-    const historyResponse = await fetch(`${baseUrl}/${created.id}/runs`);
+    const historyResponse = await authed(`${baseUrl}/${created.id}/runs`);
     assert.equal(historyResponse.status, 200);
     assert.deepEqual((await historyResponse.json()).runs, []);
 
-    const deletedResponse = await fetch(`${baseUrl}/${created.id}`, { method: "DELETE" });
+    const deletedResponse = await authed(`${baseUrl}/${created.id}`, { method: "DELETE" });
     assert.equal(deletedResponse.status, 204);
-    assert.deepEqual((await (await fetch(baseUrl)).json()).tasks, []);
-    assert.equal((await fetch(`${baseUrl}/${created.id}`)).status, 404);
+    assert.deepEqual((await (await authed(baseUrl)).json()).tasks, []);
+    assert.equal((await authed(`${baseUrl}/${created.id}`)).status, 404);
   } finally {
     if (server?.listening) {
       await new Promise<void>((resolve, reject) => {
@@ -108,8 +139,13 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
       });
     }
     closeDatabase?.();
+    globalThis.fetch = nativeFetch;
     if (originalDatabasePath === undefined) delete process.env["CHAT_DB_PATH"];
     else process.env["CHAT_DB_PATH"] = originalDatabasePath;
+    if (originalSupabaseUrl === undefined) delete process.env["SUPABASE_URL"];
+    else process.env["SUPABASE_URL"] = originalSupabaseUrl;
+    if (originalSupabaseKey === undefined) delete process.env["SUPABASE_PUBLISHABLE_KEY"];
+    else process.env["SUPABASE_PUBLISHABLE_KEY"] = originalSupabaseKey;
     fs.rmSync(directory, { recursive: true, force: true });
   }
 });

@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CHAT_AGENT_ARCHETYPES } from "@charan-interiors/contracts";
+import {
+  CHAT_AGENT_ARCHETYPES,
+  getChatModelsForProvider,
+  PROVIDER_CATALOG,
+  PROVIDER_IDS,
+  type ProviderId,
+} from "@charan-interiors/contracts";
 import { createGeminiSwarmToolTurnAdapter } from "./geminiSwarmToolAdapter.js";
 import { createOpenAiCompatibleSwarmToolTurnAdapter } from "./openAiCompatibleSwarmToolAdapter.js";
 import { createSwarmToolTurnAdapter, supportsSwarmTools } from "./swarmToolAdapters.js";
@@ -439,4 +445,111 @@ test("OpenAI-compatible adapter preserves reasoningContent across thinking tool 
       reasoningContent: "DeepSeek round-2 chain",
     },
   ]);
+});
+
+const OPENAI_TOOL_PROVIDERS: ProviderId[] = [
+  "openai",
+  "deepseek",
+  "kimi",
+  "qwen",
+  "xai",
+  "openrouter",
+  "groq",
+  "mistral",
+  "together",
+  "fireworks",
+  "custom",
+];
+
+test("swarm tool support follows the catalog flag and never reaches providers without an adapter", () => {
+  for (const provider of OPENAI_TOOL_PROVIDERS) {
+    assert.equal(PROVIDER_CATALOG[provider].supportsSwarmTools, true, provider);
+    assert.equal(supportsSwarmTools(provider), true, provider);
+  }
+  // Non-Bearer or non-Chat-Completions tool APIs, and providers without verified tool calling.
+  for (const provider of [
+    "azure",
+    "google-vertex",
+    "amazon-bedrock",
+    "perplexity",
+    "cohere",
+    "nebius",
+    "novita",
+    "nvidia",
+    "cloudflare",
+    "ollama",
+    "github-models",
+  ] as const) {
+    assert.equal(supportsSwarmTools(provider), false, provider);
+  }
+  // Every flagged provider has an adapter; Anthropic and Google keep their own.
+  for (const provider of PROVIDER_IDS) {
+    if (PROVIDER_CATALOG[provider].supportsSwarmTools) {
+      assert.equal(supportsSwarmTools(provider), true, provider);
+    }
+  }
+  assert.equal(supportsSwarmTools("anthropic"), true);
+  assert.equal(supportsSwarmTools("google"), true);
+});
+
+test("newly enabled OpenAI-compatible providers build tool turns only for tool-capable models", async (context) => {
+  const requests: Array<{ url: string; headers: Headers; body: Record<string, unknown> }> = [];
+  context.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    requests.push({
+      url: String(input),
+      headers: new Headers(init?.headers),
+      body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+    });
+    return Response.json({
+      choices: [
+        {
+          message: {
+            content: "",
+            tool_calls: [{ id: "c1", function: { name: "read_file", arguments: '{"path":"a"}' } }],
+          },
+          finish_reason: "tool_calls",
+        },
+      ],
+    });
+  });
+  for (const provider of ["openrouter", "groq", "mistral", "together", "fireworks"] as const) {
+    const model = getChatModelsForProvider(provider).find((candidate) => candidate.supportsTools);
+    assert.ok(model, `${provider} needs a tool-capable catalog model`);
+    const adapter = createSwarmToolTurnAdapter({
+      modelId: model.id,
+      injectedApiKey: `fixture-${provider}-key`,
+      injectedBaseUrl: "https://1.1.1.1/v1",
+    });
+    assert.equal(adapter?.providerId, provider);
+    const result = await adapter!.runToolTurn({
+      messages: [{ role: "user", content: "Read a." }],
+      systemPrompt: "Use tools.",
+      tools: [tool],
+      signal: new AbortController().signal,
+      maxOutputTokens: 1024,
+    });
+    assert.deepEqual(result.toolCalls, [{ id: "c1", name: "read_file", input: { path: "a" } }]);
+    const request = requests.at(-1)!;
+    assert.equal(request.url, "https://1.1.1.1/v1/chat/completions", provider);
+    assert.equal(request.headers.get("authorization"), `Bearer fixture-${provider}-key`);
+    assert.equal(request.body.model, model.upstreamModelId);
+    assert.equal(request.body.max_tokens, 1024, provider);
+    assert.equal(request.body.max_completion_tokens, undefined, provider);
+    assert.equal((request.body.tools as unknown[]).length, 1);
+  }
+
+  // A catalog model without upstream tool calling never gets a tool adapter.
+  const noTools = getChatModelsForProvider("openrouter").find((model) => !model.supportsTools);
+  assert.ok(noTools);
+  assert.equal(
+    createSwarmToolTurnAdapter({ modelId: noTools.id, injectedApiKey: "fixture-openrouter-key" }),
+    null
+  );
+  // Providers outside the flag get no adapter, even with a valid key.
+  const nvidia = getChatModelsForProvider("nvidia").find((model) => model.supportsTools);
+  assert.ok(nvidia);
+  assert.equal(
+    createSwarmToolTurnAdapter({ modelId: nvidia.id, injectedApiKey: "fixture-nvidia-key" }),
+    null
+  );
 });

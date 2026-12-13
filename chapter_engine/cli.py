@@ -38,6 +38,31 @@ _STOPWORDS = frozenset(
 )
 
 
+# Mirrors python/src/pdf_chapter_extractor.py looks_like_scanned_pdf so both engines agree.
+_SCANNED_MAX_WORDS = 25
+_SCANNED_IMAGE_SCAN_PAGES = 20
+
+
+def _has_embedded_images(pdf_path: str) -> bool:
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    try:
+        reader = PdfReader(pdf_path)
+        return any(
+            len(reader.pages[p].images) > 0
+            for p in range(min(len(reader.pages), _SCANNED_IMAGE_SCAN_PAGES))
+        )
+    except (OSError, ValueError, NotImplementedError, PyPdfError):
+        return False
+
+
+def _looks_scanned(pdf_path: str, total_words: int, flags: list[str]) -> bool:
+    if "SCANNED_PDF" in flags:
+        return True
+    return total_words < _SCANNED_MAX_WORDS and _has_embedded_images(pdf_path)
+
+
 def _derive_summary(title: str, content: str, start_page: int, end_page: int) -> str:
     cleaned = re.sub(r"\s+", " ", content).strip()
     if not cleaned:
@@ -201,13 +226,15 @@ def run_cli() -> int:
                 }
             )
 
+        flags = list(res.flags or [])
+        is_scanned = _looks_scanned(pdf_path, res.total_words or 0, flags)
         payload = {
             "document_title": doc_title,
             "total_pages": res.total_pages,
             "total_chapters": len(legacy_chapters),
             "has_explicit_structure": res.status in ("auto_accepted", "needs_review"),
-            "is_scanned_pdf": "SCANNED_PDF" in (res.flags or []),
-            "ocr_recommended": "NEEDS_OCR" in (res.flags or []),
+            "is_scanned_pdf": is_scanned,
+            "ocr_recommended": is_scanned or "NEEDS_OCR" in flags,
             "total_words": res.total_words,
             "status": res.status,
             "confidence": res.confidence,

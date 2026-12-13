@@ -2,12 +2,14 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, ChevronRight, Square, X } from "lucide-react";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { AssistantResponse, SubagentProgressIndicator } from "../../chat/publicApi";
+import { getCustomModelId, useProviderKeys } from "../../customize/publicApi";
 import type { RoadmapTopicDescriptor, RoadmapTopicStatus } from "../services/roadmapProgressStore";
 import {
   buildExplainPrompt,
   buildFullChatHandoffPrompt,
   buildMasteryCheckPrompt,
   parseMasteryQuizResponse,
+  resolveRoadmapTutorModel,
   streamRoadmapTutorReply,
 } from "../services/roadmapTutorService";
 import { useRoadmapChatNavigation } from "./RoadmapIdContext";
@@ -53,6 +55,11 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
   onAppendNote,
 }) => {
   const { user } = useChatAuth();
+  const { hasKeyForModel } = useProviderKeys();
+  const tutorModel = resolveRoadmapTutorModel(
+    getCustomModelId(user?.uid ?? null),
+    hasKeyForModel("custom-model")
+  );
   const onNavigateToChat = useRoadmapChatNavigation();
   const key = cacheKey(roadmapTitle, topic.id);
 
@@ -98,6 +105,7 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
         prompt,
         roadmapTitle,
         userId: user?.uid ?? null,
+        model: tutorModel,
         signal: controller.signal,
         onDelta: (accumulated) => {
           if (controller.signal.aborted) return;

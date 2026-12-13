@@ -783,27 +783,29 @@ export const ProviderCredentialRequestSchema = z.object({
     .string()
     .trim()
     .min(1)
-    .max(1000)
+    .max(4096)
     .regex(
       /^[\x21-\x7E]+$/,
       "API key must contain only visible ASCII characters without control characters or whitespace."
     ),
+  /** Omit to keep the saved endpoint; `""` or `null` clears it back to the provider default. */
   baseUrl: z
     .string()
     .trim()
     .max(2048)
-    .regex(/^[\x20-\x7E]+$/, "Base URL must not contain newlines or control characters.")
+    .regex(/^[\x20-\x7E]*$/, "Base URL must not contain newlines or control characters.")
+    .nullable()
     .optional(),
 });
 
 export const ProviderEndpointRequestSchema = z.object({
   provider: z.enum(PROVIDER_IDS),
+  /** `""` clears the saved endpoint so the provider's catalog default applies. */
   baseUrl: z
     .string()
     .trim()
-    .min(1)
     .max(2048)
-    .regex(/^[\x20-\x7E]+$/, "Base URL must not contain newlines or control characters."),
+    .regex(/^[\x20-\x7E]*$/, "Base URL must not contain newlines or control characters."),
 });
 
 const ScheduledRecurrenceSchema = z.object({
@@ -828,14 +830,24 @@ export const ScheduledTaskInputSchema = z
     apiKey: z
       .string()
       .trim()
-      .max(1000)
+      .max(4096)
       .regex(
         /^[\x21-\x7E]+$/,
         "API key must contain only visible ASCII characters without control characters or whitespace."
       )
       .optional(),
+    /** Required with `model: "custom-model"`: the provider's own model id and its provider. */
+    customModel: z.string().trim().min(1).max(200).optional(),
+    customProvider: z.enum(PROVIDER_IDS).optional(),
   })
   .superRefine((task, context) => {
+    if (task.model === "custom-model" && (!task.customModel || !task.customProvider)) {
+      context.addIssue({
+        code: "custom",
+        message: "Custom model tasks need both a model ID and a provider.",
+        path: ["customModel"],
+      });
+    }
     if (task.frequency === "weekly" && task.dayOfWeek === undefined) {
       context.addIssue({
         code: "custom",

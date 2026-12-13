@@ -1,4 +1,4 @@
-import type { CapabilityId, ChatMessage } from "@charan-interiors/contracts";
+import { MODEL_REGISTRY, type CapabilityId, type ChatMessage } from "@charan-interiors/contracts";
 import type { LlmGenerateParams, LlmGenerateResult } from "../providers/llm.service.js";
 import {
   workspaceToolActivityLabel,
@@ -143,11 +143,28 @@ function wrapUpSystemPrompt(
 
 export function createSwarmToolSession(params: {
   adapter: SwarmToolTurnAdapter;
+  /**
+   * Builds an adapter for a different catalog model on the same provider (and credential),
+   * so per-request routing such as the fast tier or a same-provider fallback takes effect.
+   */
+  adapterForModel?: ((modelId: string) => SwarmToolTurnAdapter | null) | undefined;
   tools: SwarmToolDefinition[];
   coalescer?: SwarmToolCoalescer;
   now?: () => number;
 }): SwarmToolSession {
   const coalescer = params.coalescer ?? new SwarmToolCoalescer(params.now);
+  const adapterForRequest = (modelId: string | undefined): SwarmToolTurnAdapter => {
+    const requested = modelId ? MODEL_REGISTRY[modelId] : undefined;
+    if (
+      !requested ||
+      requested.id === "custom-model" ||
+      requested.provider !== params.adapter.providerId ||
+      requested.upstreamModelId === params.adapter.modelUsed
+    ) {
+      return params.adapter;
+    }
+    return params.adapterForModel?.(requested.id) ?? params.adapter;
+  };
   const toolByName = new Map<string, SwarmToolDefinition>(
     params.tools.map((tool) => [tool.name, tool])
   );
@@ -155,6 +172,7 @@ export function createSwarmToolSession(params: {
   return {
     coalescer,
     async run(request) {
+      const adapter = adapterForRequest(request.params.modelId);
       const limits = {
         maxToolSteps: request.budgetLimits?.maxToolSteps ?? SWARM_TOOL_SESSION_LIMITS.maxToolSteps,
         maxToolCallsTotal:
@@ -215,7 +233,7 @@ export function createSwarmToolSession(params: {
                 }
               : {}),
             invoke: () =>
-              params.adapter.runToolTurn({
+              adapter.runToolTurn({
                 messages: allowOverflowRecovery ? [...conversation] : turn.messages,
                 systemPrompt: turn.systemPrompt,
                 tools: turn.tools,
@@ -264,8 +282,8 @@ export function createSwarmToolSession(params: {
           if (!requestedTools) {
             return {
               text: turn.text,
-              modelUsed: params.adapter.modelUsed,
-              providerUsed: params.adapter.providerId,
+              modelUsed: adapter.modelUsed,
+              providerUsed: adapter.providerId,
               usage: accumulateToolTurnUsage(turnUsages),
               finishReason: turn.stopReason,
             };
@@ -611,8 +629,8 @@ export function createSwarmToolSession(params: {
       ) {
         return {
           text: finalText,
-          modelUsed: params.adapter.modelUsed,
-          providerUsed: params.adapter.providerId,
+          modelUsed: adapter.modelUsed,
+          providerUsed: adapter.providerId,
           usage: accumulateToolTurnUsage(turnUsages),
           finishReason: finalStopReason,
         };
@@ -634,8 +652,8 @@ export function createSwarmToolSession(params: {
       );
       return {
         text: wrapUp.text,
-        modelUsed: params.adapter.modelUsed,
-        providerUsed: params.adapter.providerId,
+        modelUsed: adapter.modelUsed,
+        providerUsed: adapter.providerId,
         usage: accumulateToolTurnUsage(turnUsages),
         finishReason: wrapUp.stopReason,
       };

@@ -31,6 +31,8 @@ interface TaskRow extends Record<string, unknown> {
   day_of_month: number | null;
   is_active: number;
   model_id: string;
+  custom_model: string | null;
+  custom_provider: ScheduledTaskInput["customProvider"] | null;
   effort: ScheduledTaskInput["effort"];
   notifications: ScheduledTaskInput["notifications"];
   start_in_new_chat: number;
@@ -58,8 +60,16 @@ interface RunRow extends Record<string, unknown> {
 }
 
 const TASK_COLUMNS = `id, user_id, legacy_id, title, prompt, icon, frequency, time, timezone,
-  day_of_week, day_of_month, is_active, model_id, effort, notifications, start_in_new_chat,
-  conversation_id, created_at, updated_at, last_run_at, next_run_at`;
+  day_of_week, day_of_month, is_active, model_id, custom_model, custom_provider, effort,
+  notifications, start_in_new_chat, conversation_id, created_at, updated_at, last_run_at,
+  next_run_at`;
+
+/** Custom model fields are only stored for `custom-model` tasks. */
+function customModelColumns(task: ScheduledTaskInput): [string | null, string | null] {
+  return task.model === "custom-model"
+    ? [task.customModel ?? null, task.customProvider ?? null]
+    : [null, null];
+}
 
 function timestamp(value: number | string | null): number | null {
   // node-postgres returns BIGINT values as strings; API timestamps are numbers.
@@ -91,6 +101,8 @@ function toTask(row: TaskRow): ScheduledTaskRecord {
     ...(row.day_of_month === null ? {} : { dayOfMonth: row.day_of_month }),
     isActive: Boolean(row.is_active),
     model: row.model_id,
+    ...(row.custom_model ? { customModel: row.custom_model } : {}),
+    ...(row.custom_provider ? { customProvider: row.custom_provider } : {}),
     effort: row.effort,
     notifications: row.notifications,
     startInNewChat: Boolean(row.start_in_new_chat),
@@ -190,9 +202,9 @@ export class ScheduledTaskRepository {
       .prepare(
         `INSERT INTO scheduled_tasks (
       id, user_id, legacy_id, title, prompt, icon, frequency, time, timezone, day_of_week,
-      day_of_month, is_active, model_id, effort, notifications, start_in_new_chat,
-      created_at, updated_at, next_run_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      day_of_month, is_active, model_id, custom_model, custom_provider, effort, notifications,
+      start_in_new_chat, created_at, updated_at, next_run_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         id,
@@ -208,6 +220,7 @@ export class ScheduledTaskRepository {
         input.dayOfMonth ?? null,
         Number(input.isActive),
         input.model,
+        ...customModelColumns(input),
         input.effort,
         input.notifications,
         Number(input.startInNewChat),
@@ -232,8 +245,9 @@ export class ScheduledTaskRepository {
     await this.db
       .prepare(
         `UPDATE scheduled_tasks SET title = ?, prompt = ?, icon = ?, frequency = ?, time = ?,
-      timezone = ?, day_of_week = ?, day_of_month = ?, is_active = ?, model_id = ?, effort = ?,
-      notifications = ?, start_in_new_chat = ?, updated_at = ?, next_run_at = ?
+      timezone = ?, day_of_week = ?, day_of_month = ?, is_active = ?, model_id = ?,
+      custom_model = ?, custom_provider = ?, effort = ?, notifications = ?, start_in_new_chat = ?,
+      updated_at = ?, next_run_at = ?
       WHERE user_id = ? AND id = ?`
       )
       .run(
@@ -247,6 +261,7 @@ export class ScheduledTaskRepository {
         merged.dayOfMonth ?? null,
         Number(merged.isActive),
         merged.model,
+        ...customModelColumns(merged),
         merged.effort,
         merged.notifications,
         Number(merged.startInNewChat),

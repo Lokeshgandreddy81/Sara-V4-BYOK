@@ -186,6 +186,8 @@ CREATE TABLE IF NOT EXISTS scheduled_tasks (
   day_of_month INTEGER,
   is_active INTEGER NOT NULL DEFAULT 1,
   model_id TEXT NOT NULL,
+  custom_model TEXT,
+  custom_provider TEXT,
   effort TEXT NOT NULL CHECK(effort IN ('Low', 'Medium', 'High')),
   notifications TEXT NOT NULL CHECK(notifications IN ('Important updates', 'Failed runs only')),
   start_in_new_chat INTEGER NOT NULL DEFAULT 0,
@@ -388,6 +390,17 @@ function migrateChatDatabase(database: ChatDatabase): void {
   }
   if (!names.has("tags_json")) {
     database.exec("ALTER TABLE chat_artifacts ADD COLUMN tags_json TEXT NOT NULL DEFAULT '[]'");
+  }
+  const taskColumns = new Set(
+    (database.pragma("table_info(scheduled_tasks)") as Array<{ name: string }>).map(
+      (column) => column.name
+    )
+  );
+  if (taskColumns.size > 0 && !taskColumns.has("custom_model")) {
+    database.exec("ALTER TABLE scheduled_tasks ADD COLUMN custom_model TEXT");
+  }
+  if (taskColumns.size > 0 && !taskColumns.has("custom_provider")) {
+    database.exec("ALTER TABLE scheduled_tasks ADD COLUMN custom_provider TEXT");
   }
   const runColumns = database.pragma("table_info(scheduled_task_runs)") as Array<{ name: string }>;
   const runColumnNames = new Set(runColumns.map((column) => column.name));

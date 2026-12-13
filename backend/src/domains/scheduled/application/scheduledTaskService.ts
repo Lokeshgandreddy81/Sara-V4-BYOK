@@ -22,12 +22,29 @@ import {
 } from "../../credentials/application/credentialVault.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
+import { AppError } from "../../../platform/errors/errors.js";
 import {
   ScheduledTaskRepository,
   type ClaimedScheduledRun,
 } from "../repositories/scheduledTaskRepository.js";
 
 type ChatGenerator = typeof processChat;
+
+type TaskModel = Pick<ScheduledTaskInput, "model" | "customModel" | "customProvider">;
+
+/** Custom-model tasks run on their `customProvider`; catalog tasks on the model's provider. */
+function taskProvider(task: TaskModel): ProviderId {
+  return task.model === "custom-model"
+    ? task.customProvider || "custom"
+    : getModelMeta(task.model).provider;
+}
+
+/** Reject placeholder or malformed keys before they are persisted to the vault. */
+function assertValidSuppliedApiKey(apiKey: string): void {
+  if (!isValidApiKey(apiKey)) {
+    throw new AppError("Enter a valid provider API key, not a placeholder value.", 400);
+  }
+}
 type CredentialLoader = typeof getProviderCredential;
 
 export class ScheduledTaskService {
@@ -44,15 +61,17 @@ export class ScheduledTaskService {
 
   private async resolveAndPersistCredential(
     userId: string,
-    modelId: string,
+    task: TaskModel,
     rawApiKey?: string,
     rawBaseUrl?: string
   ): Promise<string | undefined> {
-    const provider = getModelMeta(modelId).provider as ProviderId;
+    const provider = taskProvider(task);
     const validatedBaseUrl =
       rawBaseUrl && rawBaseUrl.trim().length > 0 ? normalizeBaseUrl(rawBaseUrl) : undefined;
+    const suppliedKey = rawApiKey?.trim();
+    if (suppliedKey) assertValidSuppliedApiKey(suppliedKey);
     const existing = await this.loadCredential(userId, provider);
-    const apiKey = rawApiKey?.trim() || existing?.apiKey;
+    const apiKey = suppliedKey || existing?.apiKey;
     const baseUrl = validatedBaseUrl || existing?.baseUrl;
     if (apiKey) {
       await saveProviderCredential(userId, provider, {
@@ -69,7 +88,7 @@ export class ScheduledTaskService {
     headerBaseUrl?: string
   ): Promise<ScheduledTaskRecord> {
     this.assertModel(input.model);
-    await this.resolveAndPersistCredential(userId, input.model, input.apiKey, headerBaseUrl);
+    await this.resolveAndPersistCredential(userId, input, input.apiKey, headerBaseUrl);
     return await this.tasks.create(userId, input);
   }
 
@@ -80,7 +99,7 @@ export class ScheduledTaskService {
     headerBaseUrl?: string
   ): Promise<ScheduledTaskRecord | null> {
     this.assertModel(input.model);
-    await this.resolveAndPersistCredential(userId, input.model, input.apiKey, headerBaseUrl);
+    await this.resolveAndPersistCredential(userId, input, input.apiKey, headerBaseUrl);
     return await this.tasks.update(userId, id, input);
   }
 
@@ -92,7 +111,8 @@ export class ScheduledTaskService {
     for (const task of input.tasks) {
       this.assertModel(task.model);
       if (task.apiKey?.trim()) {
-        const provider = getModelMeta(task.model).provider as ProviderId;
+        assertValidSuppliedApiKey(task.apiKey.trim());
+        const provider = taskProvider(task);
         const existing = await this.loadCredential(userId, provider);
         await saveProviderCredential(userId, provider, {
           apiKey: task.apiKey.trim(),
@@ -110,10 +130,10 @@ export class ScheduledTaskService {
   ): Promise<ScheduledTaskRunRecord | null> {
     const task = await this.tasks.get(userId, taskId);
     if (!task) return null;
-    const provider = getModelMeta(task.model).provider as ProviderId;
+    const provider = taskProvider(task);
     const apiKey = await this.resolveAndPersistCredential(
       userId,
-      task.model,
+      task,
       credential?.apiKey,
       credential?.baseUrl
     );
@@ -184,7 +204,7 @@ export class ScheduledTaskService {
     try {
       const model = MODEL_REGISTRY[task.model];
       if (!model?.isChatModel) throw new Error("The selected model is no longer available.");
-      const provider = getModelMeta(task.model).provider as ProviderId;
+      const provider = taskProvider(task);
       const credential = await this.loadCredential(task.userId, provider);
       if (!credential || !isValidApiKey(credential.apiKey)) {
         throw new Error(
@@ -196,6 +216,8 @@ export class ScheduledTaskService {
         {
           messages: [{ role: "user", content: task.prompt }],
           model: task.model,
+          ...(task.customModel ? { customModel: task.customModel } : {}),
+          ...(task.customProvider ? { customProvider: task.customProvider } : {}),
           effort: task.effort,
         },
         {
@@ -224,7 +246,7 @@ export class ScheduledTaskService {
       logEvent("Scheduled task run failed", {
         taskId: task.id,
         runId: run.id,
-        provider: MODEL_REGISTRY[task.model]?.provider,
+        provider: taskProvider(task),
         model: task.model,
         failureCategory,
         errorType: error instanceof Error ? error.name : "UnknownError",

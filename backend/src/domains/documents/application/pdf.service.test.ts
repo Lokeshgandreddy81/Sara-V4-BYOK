@@ -205,3 +205,77 @@ test("invalid OCR model output fails instead of substituting local chapter data"
     /selected model returned invalid PDF chapter data/i
   );
 });
+
+function ocrResponse(chapters: Array<{ start_page: number; end_page: number }>): Response {
+  return new Response(
+    JSON.stringify({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({
+              document_title: "Scan",
+              total_pages: 1,
+              has_explicit_structure: true,
+              chapters: chapters.map((pages, index) => ({
+                chapter_number: index + 1,
+                title: `Section ${index + 1}`,
+                content: "OCR text.",
+                summary: "OCR summary.",
+                key_topics: ["scan"],
+                word_count: 2,
+                is_explicit_chapter: true,
+                ...pages,
+              })),
+            }),
+          },
+        },
+      ],
+    }),
+    { headers: { "Content-Type": "application/json" } }
+  );
+}
+
+test("OCR chapters outside the PDF's page count fail instead of inflating the page total", async (t) => {
+  for (const pages of [
+    { start_page: 2, end_page: 2 },
+    { start_page: 1, end_page: 9 },
+  ]) {
+    t.mock.method(globalThis, "fetch", async () => ocrResponse([pages]));
+    await assert.rejects(
+      parsePdfChapters({
+        mimeType: "application/pdf",
+        base64Data: (await makeScannedPdf()).toString("base64"),
+        modelId: "gpt-6-astra",
+        apiKey: "test-provider-key",
+        baseUrl: "https://1.1.1.1/v1",
+      }),
+      { statusCode: 502, message: /invalid PDF chapter data/i },
+      JSON.stringify(pages)
+    );
+    t.mock.restoreAll();
+  }
+});
+
+test("OCR provider errors fail the request with a safe message and no local recovery", async (t) => {
+  let providerCalls = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    providerCalls += 1;
+    return new Response(
+      JSON.stringify({ error: { message: "Invalid API key sk-should-not-leak-1234" } }),
+      { status: 401, headers: { "Content-Type": "application/json" } }
+    );
+  });
+
+  const error = await parsePdfChapters({
+    mimeType: "application/pdf",
+    base64Data: (await makeScannedPdf()).toString("base64"),
+    modelId: "gpt-6-astra",
+    apiKey: "test-provider-key",
+    baseUrl: "https://1.1.1.1/v1",
+  }).then(
+    () => assert.fail("provider errors must not return local recovery chapters"),
+    (caught: unknown) => caught as Error
+  );
+  assert.equal(providerCalls, 1, "authentication errors must not be retried");
+  assert.doesNotMatch(error.message, /sk-should-not-leak-1234/);
+});

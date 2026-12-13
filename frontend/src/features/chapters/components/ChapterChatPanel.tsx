@@ -812,7 +812,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           typeof error.error === "string" &&
           error.error.startsWith("MISSING_API_KEY:")
         ) {
-          const providerName = PROVIDER_CATALOG[getModelMeta(model).provider]?.name ?? "Provider";
+          const providerName = provider.providerName;
           publishRequestHistory([
             ...updatedHistory,
             {

@@ -816,6 +816,15 @@ async function createSwarmRuntime(params: {
     permissionCoordinator = null;
   };
 
+  // Lets per-request routing (fast tier, same-provider fallback) switch catalog models while
+  // reusing the same provider credential.
+  const adapterForModel = (modelId: string) =>
+    createSwarmToolTurnAdapter({
+      modelId,
+      injectedApiKey: params.requestParams.injectedApiKey,
+      injectedBaseUrl: params.requestParams.injectedBaseUrl,
+      allowLocalHttpForTests: params.requestParams.allowLocalHttpForTests,
+    });
   const wrapSession =
     (
       session: ReturnType<typeof createSwarmToolSession>,
@@ -841,7 +850,9 @@ async function createSwarmRuntime(params: {
         ...(request.onWrapUp ? { onWrapUp: request.onWrapUp } : {}),
       });
   const coordinationRunner = leadAdapter
-    ? wrapSession(createSwarmToolSession({ adapter: leadAdapter, tools: [], coalescer }))
+    ? wrapSession(
+        createSwarmToolSession({ adapter: leadAdapter, adapterForModel, tools: [], coalescer })
+      )
     : undefined;
   const emptyRuntime = {
     deps,
@@ -869,6 +880,7 @@ async function createSwarmRuntime(params: {
     const workspaceDir = path.join(getSandboxBaseDir(params.payload.conversationId), "workspace");
     const session = createSwarmToolSession({
       adapter: leadAdapter,
+      adapterForModel,
       tools: workspace.tools,
       coalescer,
     });

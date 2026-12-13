@@ -1822,20 +1822,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setIsCompacting(true);
     setCheckpointStatus("Compacting conversation…");
     try {
+      // Compaction calls the selected model, so it needs the same BYOK key and endpoint
+      // headers as a chat turn (signed-out keys exist only in browser memory).
+      const providerConfig = getProviderChatRequestConfig(selectedModel, currentUserId ?? null);
       const response = await authenticatedChatFetch(
         `/api/conversations/${encodeURIComponent(activeConversationId)}/compact`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: providerConfig.headers,
           signal: controller.signal,
           body: JSON.stringify({
             model: selectedModel,
-            ...(selectedModel === "custom-model" && customModelId
-              ? { customModel: customModelId }
-              : {}),
-            ...(selectedModel === "custom-model" && customModelProvider
-              ? { customProvider: customModelProvider }
-              : {}),
+            ...providerConfig.customModelFields,
             messages: currentMessages.map(({ role, content, sequence }) => ({
               role,
               content,
@@ -1887,8 +1885,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     activeConversationId,
     currentUserId,
     currentMessages,
-    customModelId,
-    customModelProvider,
     isCompacting,
     isTemporaryChat,
     isThinking,

@@ -1,3 +1,5 @@
+import type { ProviderId } from "@charan-interiors/contracts";
+
 export type TaskFrequency = "daily" | "weekdays" | "weekly" | "monthly";
 
 export interface ScheduledTask {
@@ -17,6 +19,8 @@ export interface ScheduledTask {
   notifications?: "Important updates" | "Failed runs only";
   startInNewChat?: boolean;
   model?: string;
+  customModel?: string;
+  customProvider?: ProviderId;
   effort?: "Low" | "Medium" | "High";
   apiKey?: string;
   runOnThisComputer?: boolean;

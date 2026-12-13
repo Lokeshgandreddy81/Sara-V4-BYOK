@@ -3,6 +3,7 @@ import { isIP, type LookupFunction } from "node:net";
 import { Agent } from "undici";
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
+  CURATED_MODEL_IDS,
   PROVIDER_CATALOG,
   MODEL_REGISTRY,
   getModelMeta,
@@ -498,10 +499,12 @@ export async function generateMultiProviderChatStream(
     params.allowLocalHttpForTests
   );
   const effort = resolveEffort(params.effort);
-  const supportsNativeEffort =
-    params.modelId !== "custom-model"
-      ? supportsProviderReasoningEffort(provider, params.modelId)
-      : provider === "openai" && isOpenAiReasoningModel(upstreamModelId);
+  const effortModelId = resolveEffortModelId(params.modelId, provider, upstreamModelId);
+  const supportsNativeEffort = supportsNativeReasoningEffort(
+    effortModelId,
+    provider,
+    upstreamModelId
+  );
   const effectiveEffort = supportsNativeEffort ? effort : "medium";
   const modelMeta = getModelMeta(resolveLiveModelId(params.modelId));
   const maxTokens = Math.min(
@@ -532,14 +535,14 @@ export async function generateMultiProviderChatStream(
     providerFinishReason ??= "STREAM_INTERRUPTED";
   };
 
-  if (provider === "google") {
+  if (usesGeminiApi(provider)) {
     const contents = buildGeminiContents(params.messages, allImages);
     const ai = new GoogleGenAI({
       apiKey: cleanApiKey,
       httpOptions: {
         baseUrl,
         apiVersion: "",
-        fetch: (input, init) => fetchProviderFromSdk(input, init, params.allowLocalHttpForTests),
+        fetch: geminiApiFetch(provider, cleanApiKey, params.allowLocalHttpForTests),
       },
     });
     const stream = await ai.models.generateContentStream({
@@ -644,6 +647,22 @@ export async function generateMultiProviderChatStream(
       recoverInterruptedStream(error);
     }
     modelUsed = upstreamModelId;
+  } else if (provider === "amazon-bedrock") {
+    // Converse streaming uses AWS's binary event-stream framing; one Converse call delivered as a
+    // single delta keeps the adapter on plain JSON.
+    const generated = await callBedrockConverse({
+      apiKey,
+      baseUrl,
+      model: upstreamModelId,
+      messages: params.messages,
+      systemInstruction: params.systemInstruction,
+      maxTokens,
+      images: allImages,
+      signal: params.signal,
+    });
+    usage = generated.usage;
+    providerFinishReason = generated.finishReason;
+    if (generated.text) emitDelta(generated.text);
   } else if (provider === "anthropic") {
     const response = await fetchProvider(`${baseUrl.replace(/\/+$/, "")}/messages`, {
       method: "POST",
@@ -717,17 +736,23 @@ export async function generateMultiProviderChatStream(
       recoverInterruptedStream(error);
     }
   } else {
-    const response = await fetchProvider(`${baseUrl.replace(/\/+$/, "")}/chat/completions`, {
+    const chatRequest = openAiCompatibleChatRequest(
+      provider,
+      baseUrl,
+      upstreamModelId,
+      cleanApiKey
+    );
+    const response = await fetchProvider(chatRequest.url, {
       method: "POST",
       ...(params.signal ? { signal: params.signal } : {}),
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${cleanApiKey}` },
+      headers: { "Content-Type": "application/json", ...chatRequest.headers },
       body: JSON.stringify({
         model: upstreamModelId,
         stream: true,
         ...(provider === "openai" ? { stream_options: { include_usage: true } } : {}),
         ...openAiCompatibleEffortPayload(
           provider,
-          params.modelId,
+          effortModelId,
           effectiveEffort,
           maxTokens,
           supportsNativeEffort
@@ -788,11 +813,13 @@ export async function generateMultiProviderChatStream(
   // with a boosted token budget before failing the turn. This recovers from streaming chunk drops,
   // reasoning models exhausting small streaming buffers, or empty SSE streams.
   if (!text.trim() && !params.signal?.aborted) {
-    const recoveryTokens = Math.max(maxTokens, 16384);
+    // Boost the budget for the retry, but never past the model's documented output limit.
+    const recoveryTokens = Math.max(maxTokens, Math.min(16384, modelMeta.maxOutputTokens ?? 16384));
     try {
-      if (provider === "google") {
+      if (usesGeminiApi(provider)) {
         if (!googleBlockReason && !googleFinishReason) {
           const fallback = await callGoogleGemini({
+            provider,
             apiKey,
             baseUrl,
             model: upstreamModelId,
@@ -810,6 +837,23 @@ export async function generateMultiProviderChatStream(
             usage ??= fallback.usage;
             onDelta(text);
           }
+        }
+      } else if (provider === "amazon-bedrock") {
+        const fallback = await callBedrockConverse({
+          apiKey,
+          baseUrl,
+          model: upstreamModelId,
+          messages: params.messages,
+          systemInstruction: params.systemInstruction,
+          maxTokens: recoveryTokens,
+          images: allImages,
+          signal: params.signal,
+        });
+        if (fallback.text?.trim()) {
+          text = fallback.text;
+          providerFinishReason ??= fallback.finishReason;
+          usage ??= fallback.usage;
+          onDelta(text);
         }
       } else if (provider === "anthropic") {
         const fallback = await callAnthropic({
@@ -841,7 +885,7 @@ export async function generateMultiProviderChatStream(
           supportsNativeEffort,
           maxTokens: recoveryTokens,
           provider,
-          modelId: params.modelId,
+          modelId: effortModelId,
           images: allImages,
           signal: params.signal,
         });
@@ -859,10 +903,10 @@ export async function generateMultiProviderChatStream(
     }
   }
   if (!text.trim()) {
-    if (provider === "google" && googleBlockReason) {
+    if (usesGeminiApi(provider) && googleBlockReason) {
       throw new Error(`EMPTY_PROVIDER_RESPONSE:google:PROMPT_BLOCKED:${googleBlockReason}`);
     }
-    if (provider === "google" && googleFinishReason) {
+    if (usesGeminiApi(provider) && googleFinishReason) {
       throw new Error(`EMPTY_PROVIDER_RESPONSE:google:FINISH_REASON:${googleFinishReason}`);
     }
     if (providerFinishReason) {
@@ -1278,7 +1322,56 @@ function fetchProviderFromSdk(
   return fetchProvider(url, requestOptions, allowLocalHttpForTests);
 }
 
+/** Providers whose models speak Gemini `generateContent` at `{baseUrl}/models/{model}`. */
+export function usesGeminiApi(provider: ProviderId): boolean {
+  return provider === "google" || provider === "google-vertex";
+}
+
+/**
+ * The Gemini SDK sends keys as `x-goog-api-key`, which Vertex express mode accepts. A Vertex
+ * OAuth access token (`ya29.`) must instead travel as a Bearer token.
+ */
+function geminiApiFetch(
+  provider: ProviderId,
+  apiKey: string,
+  allowLocalHttpForTests?: boolean
+): (input: RequestInfo | URL, init?: RequestInit) => Promise<Response> {
+  const useBearer = provider === "google-vertex" && apiKey.startsWith("ya29.");
+  return (input, init) => {
+    if (!useBearer) return fetchProviderFromSdk(input, init, allowLocalHttpForTests);
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+    new Headers(init?.headers).forEach((value, name) => headers.set(name, value));
+    headers.delete("x-goog-api-key");
+    headers.set("Authorization", `Bearer ${apiKey}`);
+    return fetchProviderFromSdk(input, { ...init, headers }, allowLocalHttpForTests);
+  };
+}
+
 export { normalizeBaseUrl };
+
+/** API version for classic Azure deployment endpoints (`.../openai/deployments/{name}`). */
+export const AZURE_OPENAI_API_VERSION = "2024-10-21";
+
+/**
+ * Chat Completions URL and auth headers for OpenAI-compatible providers. Azure OpenAI takes an
+ * `api-key` header and either its v1 endpoint (`.../openai/v1`, model in the body) or the classic
+ * deployment shape (`.../openai/deployments/{deployment}/chat/completions?api-version=`).
+ */
+export function openAiCompatibleChatRequest(
+  provider: ProviderId,
+  baseUrl: string,
+  model: string,
+  apiKey: string
+): { url: string; headers: Record<string, string> } {
+  const base = baseUrl.replace(/\/+$/, "");
+  if (provider !== "azure") {
+    return { url: `${base}/chat/completions`, headers: { Authorization: `Bearer ${apiKey}` } };
+  }
+  const url = /\/openai\/v1$/i.test(base)
+    ? `${base}/chat/completions`
+    : `${base.replace(/\/deployments(?:\/[^/]*)?$/i, "")}/deployments/${encodeURIComponent(model)}/chat/completions?api-version=${AZURE_OPENAI_API_VERSION}`;
+  return { url, headers: { "api-key": apiKey } };
+}
 
 /** Chat generation accepts only a key supplied for this user/request. */
 export function resolveProviderCredentials(
@@ -1325,6 +1418,13 @@ export function resolveProviderCredentials(
   // 1. Check client-supplied BYOK key
   if (isValidApiKey(injectedApiKey)) {
     const rawBase = injectedBaseUrl?.trim();
+    // The catalog URL is only a template for account-scoped endpoints; reuse the missing-key
+    // path so clients send the user to the provider settings where the endpoint is entered.
+    if (!rawBase && providerMeta.requiresBaseUrl) {
+      throw new Error(
+        `MISSING_API_KEY:${meta.provider}:${providerMeta.name} also needs your account endpoint. Add it with your key in Customize → Providers.`
+      );
+    }
     const baseUrl = rawBase
       ? normalizeBaseUrl(rawBase, allowLocalHttpForTests && meta.provider === "google")
       : providerMeta.defaultBaseUrl.replace(/\/+$/, "");
@@ -1393,6 +1493,42 @@ function isOpenAiReasoningModel(modelId: string): boolean {
   return /^(?:o1|o3|o4|gpt-5|gpt-6)(?:[.-]|$)/i.test(modelId);
 }
 
+/**
+ * A custom model whose upstream id matches a catalog entry on its `customProvider` inherits that
+ * entry's reasoning behavior (Anthropic effort, Gemini thinking, OpenAI-compatible effort).
+ */
+function resolveEffortModelId(
+  modelId: string,
+  provider: ProviderId,
+  upstreamModelId: string
+): string {
+  if (modelId !== "custom-model") return modelId;
+  const catalogMatch = Object.values(MODEL_REGISTRY).find(
+    (model) =>
+      model.id !== "custom-model" &&
+      model.provider === provider &&
+      model.upstreamModelId === upstreamModelId
+  );
+  return catalogMatch?.id ?? modelId;
+}
+
+const CURATED_MODELS = new Set(CURATED_MODEL_IDS);
+/** Providers that serve OpenAI's own models and so take OpenAI's reasoning parameters. */
+const OPENAI_API_FAMILY: ReadonlySet<ProviderId> = new Set<ProviderId>(["openai", "azure"]);
+
+function supportsNativeReasoningEffort(
+  effortModelId: string,
+  provider: ProviderId,
+  upstreamModelId: string
+): boolean {
+  if (effortModelId !== "custom-model" && CURATED_MODELS.has(resolveLiveModelId(effortModelId))) {
+    return supportsProviderReasoningEffort(provider, effortModelId);
+  }
+  // Custom IDs and models.dev snapshot entries have no reviewed effort parameters, so they use
+  // provider defaults unless the reasoning family is recognizable from the upstream id.
+  return OPENAI_API_FAMILY.has(provider) && isOpenAiReasoningModel(upstreamModelId);
+}
+
 function supportsProviderReasoningEffort(provider: ProviderId, modelId: string): boolean {
   modelId = resolveLiveModelId(modelId);
   if (provider === "google") return getModelMeta(modelId).supportsReasoning === true;
@@ -1412,7 +1548,7 @@ function openAiCompatibleEffortPayload(
 ): Record<string, unknown> {
   const isReasoning =
     supportsNativeEffort || (provider === "openai" && isOpenAiReasoningModel(modelId));
-  if (provider === "openai" && isReasoning) {
+  if (OPENAI_API_FAMILY.has(provider) && isReasoning) {
     return { reasoning_effort: effort, max_completion_tokens: maxTokens };
   }
   if (!supportsNativeEffort) return { temperature: 0.2, max_tokens: maxTokens };
@@ -1595,14 +1731,16 @@ async function callOpenAICompatible(params: {
 }): Promise<{ text: string; usage?: LlmGenerateResult["usage"]; finishReason?: string }> {
   const images = params.images || [];
   const cleanApiKey = params.apiKey.replace(/[^\x21-\x7E]/g, "");
-  const endpoint = `${params.baseUrl.replace(/\/+$/, "")}/chat/completions`;
-  const response = await fetchProvider(endpoint, {
+  const chatRequest = openAiCompatibleChatRequest(
+    params.provider,
+    params.baseUrl,
+    params.model,
+    cleanApiKey
+  );
+  const response = await fetchProvider(chatRequest.url, {
     method: "POST",
     ...(params.signal ? { signal: params.signal } : {}),
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${cleanApiKey}`,
-    },
+    headers: { "Content-Type": "application/json", ...chatRequest.headers },
     body: JSON.stringify({
       model: params.model,
       ...(params.responseFormat === "json" ? { response_format: { type: "json_object" } } : {}),
@@ -1662,10 +1800,91 @@ async function callOpenAICompatible(params: {
   };
 }
 
+type BedrockContentBlock =
+  | { text: string }
+  | { image: { format: "jpeg" | "png" | "gif" | "webp"; source: { bytes: string } } };
+
+/** Converse API messages: same turn rules as Anthropic, with Bedrock's content block shape. */
+export function buildBedrockMessages(
+  rawMessages: ChatMessage[],
+  allImages: PreparedImage[]
+): Array<{ role: "user" | "assistant"; content: BedrockContentBlock[] }> {
+  return buildAnthropicMessages(rawMessages, allImages).map((message) => ({
+    role: message.role,
+    content:
+      typeof message.content === "string"
+        ? [{ text: message.content.trim() || "Hello" }]
+        : message.content.map((block): BedrockContentBlock =>
+            block.type === "text"
+              ? { text: block.text }
+              : {
+                  image: {
+                    format: block.source.media_type.slice("image/".length) as
+                      "jpeg" | "png" | "gif" | "webp",
+                    source: { bytes: block.source.data },
+                  },
+                }
+          ),
+  }));
+}
+
+/**
+ * Calls Amazon Bedrock's Converse API with a Bedrock API key (Bearer). Requests go through
+ * `fetchProvider`, so the SSRF and DNS-pinning rules apply as for every other provider.
+ */
+async function callBedrockConverse(params: {
+  apiKey: string;
+  baseUrl: string;
+  model: string;
+  messages: ChatMessage[];
+  systemInstruction: string;
+  maxTokens: number;
+  images?: PreparedImage[];
+  signal?: AbortSignal | undefined;
+}): Promise<{ text: string; usage?: LlmGenerateResult["usage"]; finishReason?: string }> {
+  const cleanApiKey = params.apiKey.replace(/[^\x21-\x7E]/g, "");
+  const endpoint = `${params.baseUrl.replace(/\/+$/, "")}/model/${encodeURIComponent(params.model)}/converse`;
+  const response = await fetchProvider(endpoint, {
+    method: "POST",
+    ...(params.signal ? { signal: params.signal } : {}),
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${cleanApiKey}` },
+    body: JSON.stringify({
+      messages: buildBedrockMessages(params.messages, params.images || []),
+      ...(params.systemInstruction.trim() ? { system: [{ text: params.systemInstruction }] } : {}),
+      inferenceConfig: { maxTokens: params.maxTokens },
+    }),
+  });
+  if (!response.ok) {
+    const errBody = await response.text().catch(() => "");
+    const safeErr = redactSecretsString(errBody || response.statusText);
+    throw new Error(`Provider API error (${response.status}): ${safeErr}`);
+  }
+  const data = (await response.json()) as {
+    output?: { message?: { content?: Array<{ text?: unknown }> } };
+    stopReason?: unknown;
+    usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number };
+  };
+  const text = (data.output?.message?.content ?? [])
+    .map((block) => (typeof block.text === "string" ? block.text : ""))
+    .join("");
+  const usage = normalizeUsage(
+    data.usage?.inputTokens,
+    data.usage?.outputTokens,
+    data.usage?.totalTokens
+  );
+  const finishReason = safeProviderReason(data.stopReason);
+  return {
+    text: requireProviderText(text, "amazon-bedrock"),
+    ...(usage ? { usage } : {}),
+    ...(finishReason ? { finishReason } : {}),
+  };
+}
+
 /**
  * Calls the user-selected Google Gemini model with the user's injected key.
  */
 async function callGoogleGemini(params: {
+  provider: ProviderId;
   apiKey: string;
   baseUrl: string;
   model: string;
@@ -1693,7 +1912,7 @@ async function callGoogleGemini(params: {
     httpOptions: {
       baseUrl: params.baseUrl,
       apiVersion: "",
-      fetch: (input, init) => fetchProviderFromSdk(input, init, params.allowLocalHttpForTests),
+      fetch: geminiApiFetch(params.provider, cleanApiKey, params.allowLocalHttpForTests),
     },
   });
   const response = await ai.models.generateContent({
@@ -1756,10 +1975,12 @@ export async function generateMultiProviderChat(
   );
 
   const effort = resolveEffort(params.effort);
-  const supportsNativeEffort =
-    params.modelId !== "custom-model"
-      ? supportsProviderReasoningEffort(provider, params.modelId)
-      : provider === "openai" && isOpenAiReasoningModel(upstreamModelId);
+  const effortModelId = resolveEffortModelId(params.modelId, provider, upstreamModelId);
+  const supportsNativeEffort = supportsNativeReasoningEffort(
+    effortModelId,
+    provider,
+    upstreamModelId
+  );
   const effectiveEffort = supportsNativeEffort ? effort : "medium";
   const modelMeta = getModelMeta(resolveLiveModelId(params.modelId));
   const maxTokens = Math.min(
@@ -1792,8 +2013,23 @@ export async function generateMultiProviderChat(
     };
   }
 
-  if (provider === "google") {
+  if (provider === "amazon-bedrock") {
+    const generated = await callBedrockConverse({
+      apiKey,
+      baseUrl,
+      model: upstreamModelId,
+      messages: params.messages,
+      systemInstruction: params.systemInstruction,
+      maxTokens,
+      images: allImages,
+      signal: params.signal,
+    });
+    return { ...generated, modelUsed: upstreamModelId, providerUsed: provider };
+  }
+
+  if (usesGeminiApi(provider)) {
     const generated = await callGoogleGemini({
+      provider,
       apiKey,
       baseUrl,
       model: upstreamModelId,
@@ -1815,7 +2051,7 @@ export async function generateMultiProviderChat(
     apiKey,
     baseUrl,
     model: upstreamModelId,
-    modelId: params.modelId,
+    modelId: effortModelId,
     messages: params.messages,
     systemInstruction: params.systemInstruction,
     effort: effectiveEffort,
