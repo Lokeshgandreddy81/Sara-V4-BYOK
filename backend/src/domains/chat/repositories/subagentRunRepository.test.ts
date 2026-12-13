@@ -414,3 +414,23 @@ test("legacy orphans survive schema upgrade but remain invisible to child operat
     { messages_json: "[]", cancel_requested: 0 }
   );
 });
+
+test("upsertRun cannot move a run to another conversation owned by the same user", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  parent(db, "a");
+  parent(db, "b");
+  const repo = new SubagentRunRepository(db);
+  const run = { id: "immutable", role: "Reader", status: "completed" as const };
+  const original = await repo.upsertRun("user-a", {
+    ...run,
+    conversationId: "a",
+    summary: "original",
+  });
+  await assert.rejects(
+    repo.upsertRun("user-a", { ...run, conversationId: "b", summary: "replaced" }),
+    /another user or conversation/i
+  );
+  assert.deepEqual(await repo.getRun("user-a", run.id), original);
+  assert.deepEqual(await repo.listByConversation("user-a", "b"), []);
+});

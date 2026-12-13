@@ -264,7 +264,6 @@ export class SubagentRunRepository {
     const startedAt = record.startedAt ?? updatedAt;
 
     const updateAssignments = [
-      "conversation_id = excluded.conversation_id",
       "role = excluded.role",
       "status = excluded.status",
       "updated_at = excluded.updated_at",
@@ -320,7 +319,8 @@ export class SubagentRunRepository {
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
           ${updateAssignments.join(",\n          ")}
-        WHERE subagent_runs.user_id = excluded.user_id`,
+        WHERE subagent_runs.user_id = excluded.user_id
+          AND subagent_runs.conversation_id = excluded.conversation_id`,
         [
           record.id,
           userId,
@@ -343,7 +343,7 @@ export class SubagentRunRepository {
       );
 
       if (result.changes === 0) {
-        throw new Error(`Subagent run "${record.id}" is owned by another user.`);
+        throw new Error(`Subagent run "${record.id}" is owned by another user or conversation.`);
       }
 
       const row = await tx.get<SubagentRunRow>(
@@ -434,6 +434,23 @@ export class SubagentRunRepository {
        FROM subagent_runs
        WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
       [userId, runId]
+    );
+    return row ? mapSubagentRunRow(row) : null;
+  }
+
+  /** Follow-up attempts keep the original agent ID as their thread key. */
+  async latestFollowUp(
+    userId: string,
+    conversationId: string,
+    agentId: string
+  ): Promise<StoredSubagentRun | null> {
+    const row = await this.db.get<SubagentRunRow>(
+      `SELECT ${SUBAGENT_RUN_COLUMNS}
+       FROM subagent_runs
+       WHERE user_id = ? AND conversation_id = ? AND parent_agent_id = ?
+         AND id LIKE 'followup-%' AND status = 'completed' AND ${HAS_OWNED_PARENT}
+       ORDER BY updated_at DESC, started_at DESC, id DESC LIMIT 1`,
+      [userId, conversationId, agentId]
     );
     return row ? mapSubagentRunRow(row) : null;
   }

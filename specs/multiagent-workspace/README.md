@@ -10,7 +10,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F04 Require per-request provider and endpoint consent
 - [ ] F05 Enforce budget admission across delegation paths
 - [x] F08 Delete child records and reject late persistence
-- [ ] F09 Make conversation ownership immutable
+- [x] F09 Make conversation ownership immutable
 - [ ] F11 Distinguish cancellation requests from worker acknowledgment
 - [ ] F29 Prevent failed schedule edits from mutating credentials
 
@@ -74,6 +74,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F03 29 workflow and coordinator tests passed. Host Python is disabled outside explicitly opted-in local development and tests. No hosted runner is provisioned.
 - F04 32 BYOK, routing and chaos tests passed. Secondary destinations require a matching per-request provider and endpoint. Browser defaults to no secondary destinations.
 - F08 37 focused tests passed. SQLite triggers and a PostgreSQL parent constraint reject late writes. Existing orphan rows stay hidden pending retention review.
+- F09 20 repository, route and integration tests passed. Mismatched conversations fail before model calls. Historical turns use fresh linked IDs.
 
 ## Known issues
 
