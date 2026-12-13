@@ -324,6 +324,19 @@ export const WorkspaceRulesRequestSchema = z.object({
   content: z.string().max(20_000).default(""),
 });
 
+/** SHA-256 fingerprint of the patch preview the user reviewed. */
+export const SubagentPatchDigestSchema = z.string().regex(/^[a-f0-9]{64}$/);
+
+/** Apply a reviewed implementer patch, optionally only some of its files. */
+export const ApplySubagentPatchRequestSchema = z.object({
+  digest: SubagentPatchDigestSchema,
+  files: z.array(z.string().min(1).max(1_024)).min(1).max(500).optional(),
+});
+
+export const RejectSubagentPatchRequestSchema = z.object({
+  digest: SubagentPatchDigestSchema,
+});
+
 export const MAX_CUSTOM_INSTRUCTIONS_LENGTH = 4_000;
 
 export const ChatPreferencesSchema = z.object({
@@ -997,6 +1010,8 @@ export type ChatMessage = z.infer<typeof ChatMessageSchema>;
 export type ChatRequest = z.infer<typeof ChatRequestSchema>;
 export type ChapterChatRequest = z.infer<typeof ChapterChatRequestSchema>;
 export type WorkspaceRulesRequest = z.infer<typeof WorkspaceRulesRequestSchema>;
+export type ApplySubagentPatchRequest = z.infer<typeof ApplySubagentPatchRequestSchema>;
+export type RejectSubagentPatchRequest = z.infer<typeof RejectSubagentPatchRequestSchema>;
 export type ChatPreferences = z.infer<typeof ChatPreferencesSchema>;
 export type UpdateChatPreferencesRequest = z.infer<typeof UpdateChatPreferencesRequestSchema>;
 export type CreateConversationRequest = z.infer<typeof CreateConversationRequestSchema>;

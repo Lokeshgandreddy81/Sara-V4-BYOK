@@ -110,13 +110,15 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 
 - S3/S4 review (Rule 11, round 1). Two BLOCKING defects fixed. (1) An apply could write a patch other than the one approved: the approval wait is up to five minutes, and a resumed implementer re-exports meanwhile. Apply now requires the approved digest, checks each exported file against its previewed SHA-256 and writes those verified bytes; a deletion without a recorded base is a conflict while the parent still has the file. (2) On Vercel (production) the implementer's Write/Edit/Bash run in a remote sandbox, so its changes never reached the isolated workspace; the implementer is now refused there (invoke and type switch). Regression tests: approval race via send_message, stale-digest host apply, tampered export, base-less deletion, Vercel refusal; the first two fail without the fix. Full gates green: backend 921 passed, 1 skipped.
 
+- Item 14 (P1) Adds authenticated, per-user patch review endpoints (`GET /api/chat/conversations/:conversationId/patches`, `GET .../patches/:subagentId`, `POST .../patches/:subagentId/apply`, `POST .../patches/:subagentId/reject`) with contract digest validation (`ApplySubagentPatchRequestSchema`, `RejectSubagentPatchRequestSchema`), per-patch serialized locking across export/apply/reject, and path redaction through `conversationSandboxDirs`. Selective apply (`files`) now updates `appliedFiles` and keeps unapplied files open for subsequent HTTP or Ask-mode `manage_subagents` apply, while `reject` persists across re-exports and blocks unapplied files; `files: []`, unsafe IDs (`.` / `..`), non-owners, stale digests, and external parent conflicts fail closed. Regression: `chat.controller.patches.test.ts` and `implementerSpecialist.test.ts` pass, and breaking the empty `files` guard fails the new regression test.
+
 ## Known issues
 
 Unchecked items remain open. No live provider credentials are assumed.
 
 Non-blocking findings from the S3/S4 review (follow-ups, not fixed):
 
-- Selective apply (`files`) marks the whole preview applied, so the remaining files can never be applied later.
+- ~~Selective apply (`files`) marks the whole preview applied, so the remaining files can never be applied later.~~ Resolved in Item 14 (P1): `appliedFiles` tracks applied paths so unapplied files remain applyable or rejectable.
 - In Ask mode every isolated implementer Write/Edit/Bash still triggers the generic per-call prompt, even though nothing reaches the parent until apply.
 - Unified diffs normalise CRLF and drop the trailing newline, so a line-ending-only change is listed as modified with an empty diff. An edit to an empty base file gets an `-1,0` hunk header instead of `-0,0`. There is no `\ No newline at end of file` marker.
 - With `SANDBOX_MODE=unsafe-local` (dev/test only), Bash in a worktree workspace can run Git commands against the parent repository's shared `.git`, for example moving a branch ref. The Docker executor mounts only the isolated workspace.

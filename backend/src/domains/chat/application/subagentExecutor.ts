@@ -3135,9 +3135,10 @@ export function createSubagentToolCoordinator(
         if (inst.record.status !== "killed" && isImplementerDefinition(inst.definition)) {
           await refreshPatchPreview(inst);
         }
+        // The export on disk holds review decisions made outside this run (the review API).
         const preview =
-          inst.record.patchPreview ??
-          (await readSubagentPatchPreview(sandboxBaseDir, targetId).catch(() => null));
+          (await readSubagentPatchPreview(sandboxBaseDir, targetId).catch(() => null)) ??
+          inst.record.patchPreview;
         if (!preview || preview.changedFiles.length === 0) {
           return {
             content: `Error: Subagent '${targetId}' has no exported file changes to apply.`,
@@ -3147,6 +3148,12 @@ export function createSubagentToolCoordinator(
         if (preview.applied) {
           return {
             content: `Error: Patch for '${targetId}' has already been applied.`,
+            isError: true,
+          };
+        }
+        if (preview.rejected) {
+          return {
+            content: `Error: The user rejected the patch from '${targetId}'; it cannot be applied.`,
             isError: true,
           };
         }
@@ -3160,12 +3167,12 @@ export function createSubagentToolCoordinator(
         const testSummary = lastCmd
           ? `last command "${lastCmd.command.slice(0, 60)}" exit=${lastCmd.exitCode ?? "unknown"}`
           : "no test commands run";
-        const changedCount = preview.changedFiles.filter(
-          (file) => file.status !== "deleted"
-        ).length;
-        const deletedCount = preview.changedFiles.filter(
-          (file) => file.status === "deleted"
-        ).length;
+        // Only the files not yet applied (a partial apply may have taken some).
+        const remaining = preview.changedFiles.filter(
+          (file) => !(preview.appliedFiles ?? []).includes(file.path)
+        );
+        const changedCount = remaining.filter((file) => file.status !== "deleted").length;
+        const deletedCount = remaining.filter((file) => file.status === "deleted").length;
         const effectiveSignal = callSignal ?? params.signal;
         const permDecision = await params.permissionCoordinator.evaluateToolCall(
           "apply_subagent_patch",

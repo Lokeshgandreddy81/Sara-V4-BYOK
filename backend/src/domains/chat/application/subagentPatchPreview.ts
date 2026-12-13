@@ -54,9 +54,13 @@ export interface SubagentPatchPreview {
   commandRuns: SubagentCommandRun[];
   digest: string;
   exportedAt: number;
+  /** True once every changed file has been applied; `appliedFiles` tracks partial applies. */
   applied: boolean;
   appliedAt?: number;
   appliedFiles?: string[];
+  /** The user rejected this patch; it can no longer be applied. */
+  rejected?: boolean;
+  rejectedAt?: number;
 }
 
 export interface ApplySubagentPatchResult {
@@ -410,70 +414,69 @@ export async function exportSubagentWorkspacePreview(params: {
     return null;
   }
 
-  await fs.rm(filesDir, { recursive: true, force: true });
-  await fs.rm(baseExportDir, { recursive: true, force: true });
-  await fs.rm(path.join(exportDir, DELETED_FILE_NAME), { force: true });
-  await fs.mkdir(exportDir, { recursive: true });
+  return withPatchLock(path.resolve(exportDir), async () => {
+    await fs.rm(filesDir, { recursive: true, force: true });
+    await fs.rm(baseExportDir, { recursive: true, force: true });
+    await fs.rm(path.join(exportDir, DELETED_FILE_NAME), { force: true });
+    await fs.mkdir(exportDir, { recursive: true });
 
-  for (const item of filePayloads) {
-    if (item.afterBuf) {
-      const dest = path.resolve(filesDir, item.meta.path);
-      if (!isInsideRoot(filesDir, dest)) throw new Error("Changed path escapes export root.");
-      await fs.mkdir(path.dirname(dest), { recursive: true });
-      await fs.writeFile(dest, item.afterBuf);
+    for (const item of filePayloads) {
+      if (item.afterBuf) {
+        const dest = path.resolve(filesDir, item.meta.path);
+        if (!isInsideRoot(filesDir, dest)) throw new Error("Changed path escapes export root.");
+        await fs.mkdir(path.dirname(dest), { recursive: true });
+        await fs.writeFile(dest, item.afterBuf);
+      }
+      if (item.beforeBuf) {
+        const baseDest = path.resolve(baseExportDir, item.meta.path);
+        if (!isInsideRoot(baseExportDir, baseDest))
+          throw new Error("Base path escapes export root.");
+        await fs.mkdir(path.dirname(baseDest), { recursive: true });
+        await fs.writeFile(baseDest, item.beforeBuf);
+      }
     }
-    if (item.beforeBuf) {
-      const baseDest = path.resolve(baseExportDir, item.meta.path);
-      if (!isInsideRoot(baseExportDir, baseDest)) throw new Error("Base path escapes export root.");
-      await fs.mkdir(path.dirname(baseDest), { recursive: true });
-      await fs.writeFile(baseDest, item.beforeBuf);
+
+    const deletedPaths = changedFiles
+      .filter((file) => file.status === "deleted")
+      .map((file) => file.path);
+    if (deletedPaths.length > 0) {
+      await fs.writeFile(path.join(exportDir, DELETED_FILE_NAME), `${deletedPaths.join("\n")}\n`);
     }
-  }
 
-  const deletedPaths = changedFiles
-    .filter((file) => file.status === "deleted")
-    .map((file) => file.path);
-  if (deletedPaths.length > 0) {
-    await fs.writeFile(path.join(exportDir, DELETED_FILE_NAME), `${deletedPaths.join("\n")}\n`);
-  }
+    await fs.writeFile(
+      path.join(exportDir, PROVENANCE_FILE),
+      JSON.stringify(handle.provenance, null, 2)
+    );
 
-  await fs.writeFile(
-    path.join(exportDir, PROVENANCE_FILE),
-    JSON.stringify(handle.provenance, null, 2)
-  );
+    const digest = computePreviewDigest(handle.provenance.baseRevision, changedFiles);
+    // Review decisions live on disk (the HTTP review API writes them there), so a
+    // re-export never forgets an apply or a rejection of the same patch.
+    const previous =
+      (await readPreviewFile(path.join(exportDir, PREVIEW_FILE))) ?? params.previousPreview ?? null;
+    const sameReview = previous?.digest === digest ? previous : null;
+    const preview: SubagentPatchPreview = {
+      subagentId: safeId,
+      role: params.role,
+      typeName: params.typeName,
+      exportPath: path.relative(params.sandboxBaseDir, exportDir).split(path.sep).join("/"),
+      provenance: describeSubagentWorkspace(handle.provenance),
+      changedFiles,
+      commandRuns,
+      digest,
+      exportedAt: Date.now(),
+      applied: sameReview?.applied === true,
+      ...(sameReview?.appliedAt !== undefined ? { appliedAt: sameReview.appliedAt } : {}),
+      ...(sameReview?.appliedFiles?.length ? { appliedFiles: sameReview.appliedFiles } : {}),
+      ...(sameReview?.rejected ? { rejected: true } : {}),
+      ...(sameReview?.rejectedAt !== undefined ? { rejectedAt: sameReview.rejectedAt } : {}),
+    };
 
-  const digest = computePreviewDigest(handle.provenance.baseRevision, changedFiles);
-  const keepApplied =
-    params.previousPreview?.applied === true && params.previousPreview.digest === digest;
-  const preview: SubagentPatchPreview = {
-    subagentId: safeId,
-    role: params.role,
-    typeName: params.typeName,
-    exportPath: path.relative(params.sandboxBaseDir, exportDir).split(path.sep).join("/"),
-    provenance: describeSubagentWorkspace(handle.provenance),
-    changedFiles,
-    commandRuns,
-    digest,
-    exportedAt: Date.now(),
-    applied: keepApplied,
-    ...(keepApplied && params.previousPreview?.appliedAt !== undefined
-      ? { appliedAt: params.previousPreview.appliedAt }
-      : {}),
-    ...(keepApplied && params.previousPreview?.appliedFiles
-      ? { appliedFiles: params.previousPreview.appliedFiles }
-      : {}),
-  };
-
-  await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(preview, null, 2));
-  return preview;
+    await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(preview, null, 2));
+    return preview;
+  });
 }
 
-export async function readSubagentPatchPreview(
-  sandboxBaseDir: string,
-  subagentConversationId: string
-): Promise<SubagentPatchPreview | null> {
-  const safeId = assertSafeSubagentId(subagentConversationId);
-  const previewPath = path.join(sandboxBaseDir, "subagent-exports", safeId, PREVIEW_FILE);
+async function readPreviewFile(previewPath: string): Promise<SubagentPatchPreview | null> {
   try {
     return JSON.parse(await fs.readFile(previewPath, "utf8")) as SubagentPatchPreview;
   } catch {
@@ -481,12 +484,95 @@ export async function readSubagentPatchPreview(
   }
 }
 
+export async function readSubagentPatchPreview(
+  sandboxBaseDir: string,
+  subagentConversationId: string
+): Promise<SubagentPatchPreview | null> {
+  const safeId = assertSafeSubagentId(subagentConversationId);
+  return readPreviewFile(path.join(sandboxBaseDir, "subagent-exports", safeId, PREVIEW_FILE));
+}
+
+/** Every exported patch preview in a conversation's sandbox, newest first. */
+export async function listSubagentPatchPreviews(
+  sandboxBaseDir: string
+): Promise<SubagentPatchPreview[]> {
+  const exportsRoot = path.join(sandboxBaseDir, "subagent-exports");
+  const entries = await fs.readdir(exportsRoot, { withFileTypes: true }).catch(() => []);
+  const previews: SubagentPatchPreview[] = [];
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !SAFE_SEGMENT_RE.test(entry.name)) continue;
+    const preview = await readPreviewFile(path.join(exportsRoot, entry.name, PREVIEW_FILE));
+    if (preview && preview.subagentId === entry.name) previews.push(preview);
+  }
+  return previews.sort((a, b) => b.exportedAt - a.exportedAt);
+}
+
+// One review decision at a time per patch, so two applies cannot interleave.
+const patchLocks = new Map<string, Promise<unknown>>();
+async function withPatchLock<T>(key: string, run: () => Promise<T>): Promise<T> {
+  const previous = patchLocks.get(key) ?? Promise.resolve();
+  const current = previous.catch(() => undefined).then(run);
+  patchLocks.set(key, current);
+  try {
+    return await current;
+  } finally {
+    if (patchLocks.get(key) === current) patchLocks.delete(key);
+  }
+}
+
+/** Rejects a reviewed patch so it can never be applied. Files already applied stay applied. */
+export async function rejectSubagentPatch(params: {
+  sandboxBaseDir: string;
+  subagentConversationId: string;
+  expectedDigest: string;
+}): Promise<{ rejected: boolean; preview?: SubagentPatchPreview; error?: string }> {
+  let safeId: string;
+  try {
+    safeId = assertSafeSubagentId(params.subagentConversationId);
+  } catch (err) {
+    return { rejected: false, error: err instanceof Error ? err.message : "Invalid subagent ID." };
+  }
+  const exportDir = path.join(path.resolve(params.sandboxBaseDir), "subagent-exports", safeId);
+  return withPatchLock(exportDir, async () => {
+    const preview = await readPreviewFile(path.join(exportDir, PREVIEW_FILE));
+    if (!preview)
+      return { rejected: false, error: `No exported patch preview found for '${safeId}'.` };
+    if (preview.digest !== params.expectedDigest) {
+      return {
+        rejected: false,
+        error: "The patch changed after it was reviewed. Review the new preview first.",
+      };
+    }
+    if (preview.applied) return { rejected: false, error: "This patch has already been applied." };
+    if (preview.rejected) return { rejected: true, preview };
+    const updated: SubagentPatchPreview = { ...preview, rejected: true, rejectedAt: Date.now() };
+    await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updated, null, 2));
+    return { rejected: true, preview: updated };
+  });
+}
+
 /**
  * Applies an exported patch from `subagent-exports/<id>` to `parentWorkspaceDir`.
  * Refuses unless `approvedByUser` is true and every selected path passes conflict
  * and workspace-containment checks before any parent file is mutated.
  */
-export async function applySubagentWorkspaceExport(params: {
+export async function applySubagentWorkspaceExport(
+  params: ApplySubagentWorkspaceExportParams
+): Promise<ApplySubagentPatchResult> {
+  let exportKey: string;
+  try {
+    exportKey = path.join(
+      path.resolve(params.sandboxBaseDir),
+      "subagent-exports",
+      assertSafeSubagentId(params.subagentConversationId)
+    );
+  } catch (err) {
+    return { applied: false, error: err instanceof Error ? err.message : "Invalid subagent ID." };
+  }
+  return withPatchLock(exportKey, () => applyUnlocked(params));
+}
+
+interface ApplySubagentWorkspaceExportParams {
   sandboxBaseDir: string;
   parentWorkspaceDir: string;
   subagentConversationId: string;
@@ -498,7 +584,11 @@ export async function applySubagentWorkspaceExport(params: {
    * different digest is refused rather than applied.
    */
   expectedDigest?: string | undefined;
-}): Promise<ApplySubagentPatchResult> {
+}
+
+async function applyUnlocked(
+  params: ApplySubagentWorkspaceExportParams
+): Promise<ApplySubagentPatchResult> {
   if (!params.approvedByUser) {
     return {
       applied: false,
@@ -525,6 +615,9 @@ export async function applySubagentWorkspaceExport(params: {
   if (preview.applied) {
     return { applied: false, error: "This patch preview has already been applied." };
   }
+  if (preview.rejected) {
+    return { applied: false, error: "This patch was rejected and cannot be applied." };
+  }
   if (params.expectedDigest !== undefined && params.expectedDigest !== preview.digest) {
     return {
       applied: false,
@@ -533,9 +626,17 @@ export async function applySubagentWorkspaceExport(params: {
     };
   }
 
-  let selected = preview.changedFiles;
-  if (params.files && params.files.length > 0) {
+  // A partial apply leaves the other files reviewable and applicable later.
+  const alreadyApplied = new Set(preview.appliedFiles ?? []);
+  let selected = preview.changedFiles.filter((file) => !alreadyApplied.has(file.path));
+  if (params.files !== undefined) {
+    if (params.files.length === 0) {
+      return { applied: false, error: "Select at least one file to apply." };
+    }
     const wanted = new Set(params.files);
+    if ([...wanted].some((file) => alreadyApplied.has(file))) {
+      return { applied: false, error: "One or more selected files have already been applied." };
+    }
     selected = preview.changedFiles.filter((file) => wanted.has(file.path));
     if (selected.length !== wanted.size) {
       return {
@@ -641,11 +742,12 @@ export async function applySubagentWorkspaceExport(params: {
     }
   }
 
+  const allApplied = [...alreadyApplied, ...appliedFiles, ...deletedFiles];
   const updatedPreview: SubagentPatchPreview = {
     ...preview,
-    applied: true,
+    applied: allApplied.length >= preview.changedFiles.length,
     appliedAt: Date.now(),
-    appliedFiles: [...appliedFiles, ...deletedFiles],
+    appliedFiles: allApplied,
   };
   await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updatedPreview, null, 2));
 

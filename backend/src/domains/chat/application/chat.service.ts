@@ -232,6 +232,15 @@ function resolveWorkflowLlmModelParams(
 
 const PLAN_MODE_READ_ONLY_TOOLS = new Set(["read", "glob", "skill", "loaduischema"]);
 
+/** Where a conversation's sandbox, and the workspace its patches apply to, live on this server. */
+export function conversationSandboxDirs(conversationId: string): {
+  sandboxBaseDir: string;
+  workspaceDir: string;
+} {
+  const sandboxBaseDir = getSandboxBaseDir(conversationId);
+  return { sandboxBaseDir, workspaceDir: path.join(sandboxBaseDir, "workspace") };
+}
+
 export function isPlanModeToolAllowed(toolName: string): boolean {
   return PLAN_MODE_READ_ONLY_TOOLS.has(toolName.toLowerCase().replace(/[^a-z0-9]/g, ""));
 }

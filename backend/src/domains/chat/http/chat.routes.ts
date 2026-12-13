@@ -1,7 +1,9 @@
 import { Router } from "express";
 import {
+  ApplySubagentPatchRequestSchema,
   ChapterChatRequestSchema,
   ChatRequestSchema,
+  RejectSubagentPatchRequestSchema,
   UpdateChatPreferencesRequestSchema,
   WorkspaceRulesRequestSchema,
 } from "@charan-interiors/contracts";
@@ -17,6 +19,10 @@ import {
   handleCancelSwarmAgent,
   handleListSubagentRuns,
   handleMessageSubagentRun,
+  handleListSubagentPatches,
+  handleGetSubagentPatch,
+  handleApplySubagentPatch,
+  handleRejectSubagentPatch,
   handleChapterChat,
   handleChapterChatStream,
   handleGetChatPreferences,
@@ -79,6 +85,32 @@ chatRouter.post(
   requireSupabaseUser,
   chatRateLimiter,
   asyncHandler(handleMessageSubagentRun)
+);
+chatRouter.get(
+  "/chat/conversations/:conversationId/patches",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListSubagentPatches)
+);
+chatRouter.get(
+  "/chat/conversations/:conversationId/patches/:subagentId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleGetSubagentPatch)
+);
+chatRouter.post(
+  "/chat/conversations/:conversationId/patches/:subagentId/apply",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(ApplySubagentPatchRequestSchema),
+  asyncHandler(handleApplySubagentPatch)
+);
+chatRouter.post(
+  "/chat/conversations/:conversationId/patches/:subagentId/reject",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(RejectSubagentPatchRequestSchema),
+  asyncHandler(handleRejectSubagentPatch)
 );
 chatRouter.post(
   "/chat/chapter",

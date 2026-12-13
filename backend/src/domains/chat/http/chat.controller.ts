@@ -1,16 +1,26 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import type {
+  ApplySubagentPatchRequest,
   ChapterChatRequest,
   ChatRequest,
   ChatSubagentNode,
   ChatSubagentStatus,
   ChatSwarmState,
+  RejectSubagentPatchRequest,
   UpdateChatPreferencesRequest,
   WorkspaceRulesRequest,
 } from "@charan-interiors/contracts";
 import {
+  applySubagentWorkspaceExport,
+  listSubagentPatchPreviews,
+  readSubagentPatchPreview,
+  rejectSubagentPatch,
+  type SubagentPatchPreview,
+} from "../application/subagentPatchPreview.js";
+import {
   CHAT_GENERATION_TIMEOUT_MS,
+  conversationSandboxDirs,
   processChat,
   processChatStream,
 } from "../application/chat.service.js";
@@ -1710,4 +1720,132 @@ export function handleSaveRules(req: Request, res: Response): void {
     });
     res.status(500).json({ error: "Failed to save workspace rules." });
   }
+}
+
+/** A patch without its diffs, for listing. */
+function summarizePatch(preview: SubagentPatchPreview) {
+  return {
+    ...preview,
+    changedFiles: preview.changedFiles.map(({ diff: _diff, ...file }) => file),
+  };
+}
+
+/**
+ * Resolves the caller's conversation sandbox. The sandbox belongs to the
+ * conversation, so owning the conversation is what authorizes its patches.
+ */
+async function resolveOwnedPatchSandbox(
+  req: Request,
+  res: Response
+): Promise<{ sandboxBaseDir: string; workspaceDir: string; subagentId: string } | null> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to review patches.", requestId: req.id });
+    return null;
+  }
+  const conversationId = req.params["conversationId"]?.trim() ?? "";
+  const subagentId = req.params["subagentId"]?.trim() ?? "";
+  if (
+    !conversationId ||
+    conversationId === "." ||
+    conversationId === ".." ||
+    conversationId.includes("..") ||
+    !/^[a-zA-Z0-9._-]+$/.test(conversationId)
+  ) {
+    res.status(400).json({ error: "Invalid conversationId.", requestId: req.id });
+    return null;
+  }
+  if (
+    req.params["subagentId"] !== undefined &&
+    (!subagentId ||
+      subagentId === "." ||
+      subagentId === ".." ||
+      subagentId.includes("..") ||
+      !/^[a-zA-Z0-9._-]+$/.test(subagentId))
+  ) {
+    res.status(400).json({ error: "Invalid subagentId.", requestId: req.id });
+    return null;
+  }
+  const owned = await new ConversationRepository().get(userId, conversationId);
+  if (!owned) {
+    res.status(404).json({ error: "Conversation not found.", requestId: req.id });
+    return null;
+  }
+  return { ...conversationSandboxDirs(conversationId), subagentId };
+}
+
+/** Lists implementer patches awaiting or past review in a conversation (no diffs). */
+export async function handleListSubagentPatches(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const previews = await listSubagentPatchPreviews(scope.sandboxBaseDir);
+  res.status(200).json({ patches: previews.map(summarizePatch) });
+}
+
+/** One implementer patch with its diffs, command results and provenance. */
+export async function handleGetSubagentPatch(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const preview = await readSubagentPatchPreview(scope.sandboxBaseDir, scope.subagentId);
+  if (!preview) {
+    res.status(404).json({ error: "Patch not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ patch: preview });
+}
+
+/**
+ * Applies a reviewed patch. The user's own request, carrying the digest of the
+ * preview they saw, is the approval; a changed patch or a conflict is refused.
+ */
+export async function handleApplySubagentPatch(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const body = req.body as ApplySubagentPatchRequest;
+  if (!(await readSubagentPatchPreview(scope.sandboxBaseDir, scope.subagentId))) {
+    res.status(404).json({ error: "Patch not found.", requestId: req.id });
+    return;
+  }
+  const result = await applySubagentWorkspaceExport({
+    sandboxBaseDir: scope.sandboxBaseDir,
+    parentWorkspaceDir: scope.workspaceDir,
+    subagentConversationId: scope.subagentId,
+    approvedByUser: true,
+    expectedDigest: body.digest,
+    files: body.files,
+  });
+  if (!result.applied) {
+    const missing = /No exported patch preview/.test(result.error ?? "");
+    res.status(missing ? 404 : 409).json({
+      error: missing ? "Patch not found." : (result.error ?? "The patch could not be applied."),
+      ...(result.conflicts ? { conflicts: result.conflicts } : {}),
+      requestId: req.id,
+    });
+    return;
+  }
+  res.status(200).json({
+    appliedFiles: result.appliedFiles ?? [],
+    deletedFiles: result.deletedFiles ?? [],
+    patch: result.preview ? summarizePatch(result.preview) : undefined,
+  });
+}
+
+/** Rejects a reviewed patch so it can never be applied. */
+export async function handleRejectSubagentPatch(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const body = req.body as RejectSubagentPatchRequest;
+  const result = await rejectSubagentPatch({
+    sandboxBaseDir: scope.sandboxBaseDir,
+    subagentConversationId: scope.subagentId,
+    expectedDigest: body.digest,
+  });
+  if (!result.rejected) {
+    const missing = /No exported patch preview/.test(result.error ?? "");
+    res
+      .status(missing ? 404 : 409)
+      .json({ error: missing ? "Patch not found." : result.error, requestId: req.id });
+    return;
+  }
+  res.status(200).json({ patch: result.preview ? summarizePatch(result.preview) : undefined });
 }
