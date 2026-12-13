@@ -28,7 +28,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [ ] F18 Persist resumed results and sources
 - [ ] F19 Drain queued follow-ups on resume
 - [x] F20 Compare snapshot and durable timestamps correctly
-- [ ] F21 Prevent artifact conflicts between writers
+- [x] F21 Prevent artifact conflicts between writers
 
 ## Milestone 3 · Specialist and workspace controls
 
@@ -84,6 +84,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F20 8 mapping and reconciliation tests passed. Inspector uses message sequence, mapped server timestamp and linked historical transcripts.
 - F28 46 credential, daemon and scheduled tests passed. Verified endpoint matching, revocation and no credential copying in both directions.
 - F07 65 session, lead and budget tests passed. Captured 400-token limits through wrap-up and a 175-token remaining allocation.
+- F21 19 artifact and chaos tests passed, including competing processes. Durable revisions use a SQLite sidecar on the same filesystem. Legacy JSON is imported once.
 
 ## Known issues
 
