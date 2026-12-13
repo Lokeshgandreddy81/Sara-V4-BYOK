@@ -24,7 +24,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F14 Align multi-wave capacity and archive validation
 - [x] F15 Preserve per-agent usage and model metadata
 - [x] F16 Generate distinct message IDs after rollover
-- [ ] F17 Restore progress on replay
+- [x] F17 Restore progress on replay
 - [ ] F18 Persist resumed results and sources
 - [ ] F19 Drain queued follow-ups on resume
 - [x] F20 Compare snapshot and durable timestamps correctly
@@ -90,6 +90,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F10 209 focused backend tests passed, including a crashed and a healthy attempt in one conversation. Children carry the real parent run ID; active rows hold a 30 s worker lease renewed every 10 s; recovery aborts only expired or interrupted-parent active rows and never edits settled ones. Message steering still resolves by conversation until F12.
 - F12 Message route addresses a live child by run ID (or any run in the conversation) and never crosses conversations. Fixed-mode workers answer not_steerable; active rows with no reachable worker answer worker_unavailable; settled work needs an explicit continue. Tests assert zero provider calls for live steers and refusals.
 - F13 Dynamic-lead steering is queued per specialist with unique IDs and drained once before each model call through the session wrapper. Notes that miss the final call run one chained follow-up (max 2 per specialist, 15 s budget floor) or fail visibly. Notes move accepted → delivered → applied/failed, with telemetry counts and a sent → completed/failed board message.
+- F17 A reload resume asks the replay for retained progress events at or before its cursor (never earlier tokens), rebuilds progress from them without re-showing old permission or clarification prompts, and never moves the saved cursor back. Test disconnects after swarm_started and sees later agent and tool updates before done; it fails without the fix.
 
 ## Known issues
 

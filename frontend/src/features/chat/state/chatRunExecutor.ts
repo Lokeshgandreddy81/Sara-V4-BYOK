@@ -1559,7 +1559,13 @@ export async function resumeActiveChatRun(params: {
   const resumeHeaders = new Headers({
     "Last-Event-ID": pointer.lastEventId,
     "X-Chat-Run-Token": pointer.steerToken,
+    // Progress lives only in memory, so a reload asks for the retained
+    // progress events up to the cursor as well (never earlier tokens).
+    "X-Rehydrate-Progress": "1",
   });
+  const resumeCursor = Number(pointer.lastEventId) || 0;
+  let savedCursor = resumeCursor;
+  let currentEventId = Number.POSITIVE_INFINITY;
 
   try {
     let response: Response;
@@ -1746,6 +1752,19 @@ export async function resumeActiveChatRun(params: {
             return;
           }
           if (event.type !== "progress") return;
+          if (currentEventId <= resumeCursor) {
+            // Rehydration: rebuild progress only. Prompts and repair notices
+            // from before the disconnect were already handled or expired.
+            if (parseChatClarificationRequest(event.data) || parseChatPermissionRequest(event.data))
+              return;
+            requestProgress =
+              applyChatProgressEvent(requestProgress, event.data) ?? requestProgress;
+            chatRunStore.updateRun(conversationId, (run) => ({
+              ...run,
+              thinkingProgress: requestProgress,
+            }));
+            return;
+          }
           const repairStatus = extractVisualRepairStatus(event);
           if (repairStatus) {
             chatRunStore.updateRun(conversationId, (run) => ({
@@ -1790,6 +1809,11 @@ export async function resumeActiveChatRun(params: {
         },
         {
           onEventId: (id) => {
+            const numericId = Number(id);
+            currentEventId = Number.isFinite(numericId) ? numericId : Number.POSITIVE_INFINITY;
+            // Rehydrated events sit at or before the cursor; never move it back.
+            if (currentEventId <= savedCursor) return;
+            if (Number.isFinite(numericId)) savedCursor = numericId;
             saveResumableChatRun({ ...pointer, lastEventId: id });
           },
           signal: controller.signal,

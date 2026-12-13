@@ -49,7 +49,7 @@
    - **Required fix:** Queue steering messages with unique IDs; wire `consumeSteeringNotes` through `wrapSession` / `swarmToolSession` so notes are consumed once before the next model call, or launch an authorized bounded follow-up when a note arrives immediately before finalization; distinguish `accepted`, `delivered`, and `applied`.
    - **Regression test:** Mid-tool steering note applied before the next tool/model turn, and a note arriving immediately before finalization.
 
-4. **`F17` · P1 · Restore progress on replay**
+4. ✅ **`F17` · P1 · Restore progress on replay** _(done)_
    - **Problem:** Resuming an active run requests events only after the saved SSE cursor and starts with empty `thinkingProgress`, so `swarm_agent_update` events arriving without `swarm_started` are dropped and controls can disappear until `done`.
    - **Files:** `frontend/src/features/chat/state/chatRunExecutor.ts`, `frontend/src/features/chat/components/thinkingProgress.ts`, `backend/src/domains/chat/application/chatStreamReplay.ts` (if snapshot/replay metadata is needed)
    - **Required fix:** Rehydrate the cursor's progress snapshot or replay from start so live swarm progress and controls remain visible across reconnects.

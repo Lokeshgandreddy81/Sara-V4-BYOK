@@ -866,6 +866,7 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
     ownerId: identity.userId,
     ...(steerToken ? { steerToken } : {}),
     lastEventId,
+    rehydrateProgress: readHeaderValue(req, "x-rehydrate-progress") === "1",
     onEvent: (event) => {
       if (event === null) {
         if (pingRef.timer) clearInterval(pingRef.timer);

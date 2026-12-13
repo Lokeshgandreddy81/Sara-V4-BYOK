@@ -303,6 +303,12 @@ export function subscribeChatStreamReplay(params: {
   ownerId: string;
   steerToken?: string | undefined;
   lastEventId: number;
+  /**
+   * Also replay retained `progress` events at or before the cursor, so a
+   * client that lost its in-memory progress can rebuild it. Tokens before the
+   * cursor are never resent.
+   */
+  rehydrateProgress?: boolean | undefined;
   persistDir?: string | undefined;
   onEvent: (event: BufferedSseEvent | null) => void;
 }): StreamReplaySubscribeOutcome {
@@ -323,7 +329,11 @@ export function subscribeChatStreamReplay(params: {
     }
   }
 
-  const replayed = entry.events.filter((item) => item.id > params.lastEventId);
+  const replayed = entry.events.filter(
+    (item) =>
+      item.id > params.lastEventId ||
+      (params.rehydrateProgress === true && item.event === "progress")
+  );
   if (entry.finished) {
     return {
       status: "ok",

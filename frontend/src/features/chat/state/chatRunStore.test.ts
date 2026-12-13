@@ -615,3 +615,156 @@ test("resumeActiveChatRun settles as stopped and clears pointer when user stops"
     }
   }
 });
+
+test("resumeActiveChatRun rehydrates swarm progress so post-cursor updates render before done", async () => {
+  const storage = new Map<string, string>();
+  const previousWindow = (globalThis as Record<string, unknown>).window;
+  (globalThis as Record<string, unknown>).window = {
+    sessionStorage: {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        storage.set(key, value);
+      },
+      removeItem: (key: string) => {
+        storage.delete(key);
+      },
+    },
+  };
+  const convId = "conv-resume-swarm";
+  const storageKey = `sara:active-stream:${convId}`;
+  chatRunStore.setIdentity(null);
+  chatConversationStore.setConversations([
+    {
+      id: convId,
+      title: "Swarm resume",
+      model: "gemini-3.5-flash-lite",
+      messages: [{ id: "u1", role: "user", content: "Audit", timestamp: "2026-12-13T00:00:00Z" }],
+    },
+  ]);
+  chatConversationStore.setActiveConversationId(convId);
+  // The tab disconnected right after swarm_started (id 1) and a permission prompt (id 2).
+  storage.set(
+    storageKey,
+    JSON.stringify({
+      runId: "run-swarm-1",
+      steerToken: "tok-swarm",
+      lastEventId: "2",
+      conversationId: convId,
+      startedAt: Date.now(),
+    })
+  );
+
+  const frame = (id: number, event: string, data: unknown) =>
+    `id: ${id}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  const agent = {
+    id: "auditor",
+    name: "Auditor",
+    role: "Security",
+    objective: "Audit auth",
+  };
+  const encoder = new TextEncoder();
+  let push: (chunk: string) => void = () => undefined;
+  let close: () => void = () => undefined;
+  let requestHeaders: Headers | undefined;
+  const cursors: string[] = [];
+  let renderedBeforeDone = false;
+  let sawPermission = false;
+  const unsubscribe = chatRunStore.subscribe(() => {
+    const raw = storage.get(storageKey);
+    if (raw) cursors.push((JSON.parse(raw) as { lastEventId: string }).lastEventId);
+    const live = chatRunStore.getRun(convId);
+    if (live?.permissionRequest) sawPermission = true;
+    const progress = live?.thinkingProgress;
+    if (
+      progress?.mode === "swarm" &&
+      progress.swarm.agents[0]?.status === "running" &&
+      progress.swarm.toolEvents.some((event) => event.id === "tool-1")
+    ) {
+      renderedBeforeDone = true;
+    }
+  });
+
+  try {
+    const resumed = resumeActiveChatRun({
+      conversationId: convId,
+      user: null,
+      model: "gemini-3.5-flash-lite",
+      fetcher: async (_url, init) => {
+        requestHeaders = new Headers(init?.headers);
+        return new Response(
+          new ReadableStream({
+            start(controller) {
+              push = (chunk) => controller.enqueue(encoder.encode(chunk));
+              close = () => controller.close();
+              // Rehydrated progress at or before the cursor.
+              push(
+                frame(1, "progress", {
+                  type: "swarm_started",
+                  swarmId: "swarm-r",
+                  goal: "Audit auth",
+                  agents: [{ ...agent, status: "queued" }],
+                  toolsAvailable: true,
+                })
+              );
+              push(
+                frame(2, "progress", {
+                  type: "permission",
+                  id: "perm-old",
+                  title: "Write file",
+                  actionKind: "workspace_write",
+                  target: "notes.md",
+                  summary: "Create notes.md",
+                })
+              );
+              // Live events after the cursor.
+              push(
+                frame(3, "progress", {
+                  type: "swarm_agent_update",
+                  swarmId: "swarm-r",
+                  agent: { ...agent, status: "running" },
+                })
+              );
+              push(
+                frame(4, "progress", {
+                  type: "swarm_tool_update",
+                  swarmId: "swarm-r",
+                  toolEvent: {
+                    id: "tool-1",
+                    agentId: "auditor",
+                    toolName: "Search",
+                    status: "running",
+                    summary: "Searching auth guards.",
+                  },
+                })
+              );
+            },
+          }),
+          { status: 200, headers: { "Content-Type": "text/event-stream" } }
+        );
+      },
+    });
+
+    const until = Date.now() + 2_000;
+    while (!renderedBeforeDone && Date.now() < until) {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    assert.equal(renderedBeforeDone, true);
+    push(frame(5, "done", { content: "Audit complete." }));
+    close();
+    assert.equal(await resumed, true);
+
+    assert.equal(requestHeaders?.get("X-Rehydrate-Progress"), "1");
+    assert.equal(requestHeaders?.get("Last-Event-ID"), "2");
+    assert.equal(sawPermission, false);
+    assert.ok(cursors.every((cursor) => Number(cursor) >= 2));
+    assert.ok(cursors.includes("4"));
+  } finally {
+    unsubscribe();
+    chatRunStore.setIdentity(null);
+    if (previousWindow === undefined) {
+      delete (globalThis as Record<string, unknown>).window;
+    } else {
+      (globalThis as Record<string, unknown>).window = previousWindow;
+    }
+  }
+});
