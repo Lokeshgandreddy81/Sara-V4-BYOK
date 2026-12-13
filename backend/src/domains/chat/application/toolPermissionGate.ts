@@ -78,10 +78,17 @@ export interface CoordinatorResolveParams {
 export interface RunPermissionCoordinator {
   readonly runId: string;
   readonly ownerId: string;
+  /** True when an `ask` can reach the user; otherwise every `ask` is denied. */
+  readonly interactive: boolean;
+  /**
+   * `alwaysAsk` ignores allow rules (including Auto mode) and asks the user
+   * unless a deny rule matches or the user already approved this exact
+   * resource for the session.
+   */
   evaluateToolCall: (
     toolName: string,
     input: Record<string, unknown>,
-    options?: { signal?: AbortSignal | undefined }
+    options?: { signal?: AbortSignal | undefined; alwaysAsk?: boolean | undefined }
   ) => Promise<ToolPermissionDecision>;
   resolvePermissionDecision: (params: CoordinatorResolveParams) => ResolvePermissionStatus;
   getSessionRules: () => readonly PermissionRule[];
@@ -157,6 +164,9 @@ const READ_ONLY_MUTATION_SUFFIXES = [
   "_health",
   "_status",
 ];
+
+/** Input key that turns `browser_navigate` into a whole-origin approval request. */
+export const BROWSER_ORIGIN_APPROVAL_KEY = "origin";
 
 const EXTERNAL_TOOL_EXACT = new Set([
   "browser_navigate",
@@ -615,6 +625,18 @@ export function classifyToolAction(
     };
   }
 
+  const browserOrigin =
+    toolName === "browser_navigate" ? firstString(input, [BROWSER_ORIGIN_APPROVAL_KEY]) : undefined;
+  if (browserOrigin) {
+    return {
+      action: "external_call",
+      resource: browserOrigin,
+      actionKind: "external_call",
+      sandboxScope: "external",
+      summary: `Let the browser specialist open, read and interact with pages on ${normalizeSingleLine(browserOrigin, 120)} for the rest of this run.`,
+    };
+  }
+
   if (isExternalTool(toolName)) {
     const isMcp = toolName.startsWith("mcp_") || toolName.startsWith("mcp__");
     const url = firstString(input, ["url", "endpoint", "target", "path"]);
@@ -656,6 +678,7 @@ function titleForAction(classified: ClassifiedToolAction, toolName: string): str
     case "bulk_mutation":
       return "Apply bulk update";
     case "external_call":
+      if (toolName === "browser_navigate") return "Allow browsing this site";
       return toolName.startsWith("mcp_") || toolName.startsWith("mcp__")
         ? "Call external MCP tool"
         : "Call external service";
@@ -811,11 +834,12 @@ export function createRunPermissionCoordinator(
   return {
     runId: params.runId,
     ownerId: params.ownerId,
+    interactive: Boolean(params.onAskPermission),
 
     async evaluateToolCall(
       toolName: string,
       input: Record<string, unknown>,
-      options?: { signal?: AbortSignal | undefined }
+      options?: { signal?: AbortSignal | undefined; alwaysAsk?: boolean | undefined }
     ): Promise<ToolPermissionDecision> {
       if (disposed) {
         return { decision: "deny", reason: "Permission coordinator is disposed." };
@@ -827,7 +851,14 @@ export function createRunPermissionCoordinator(
       const classified = classifyToolAction(toolName, input);
       const matched = evaluatePolicy(currentPolicy(), classified.action, classified.resource);
 
-      if (matched.effect === "allow") {
+      if (options?.alwaysAsk && matched.effect !== "deny") {
+        const remembered = evaluatePolicyRule(
+          createPolicyFromRules(sessionApprovals),
+          classified.action,
+          classified.resource
+        );
+        if (remembered?.effect === "allow") return { decision: "allow" };
+      } else if (matched.effect === "allow") {
         return { decision: "allow" };
       }
 

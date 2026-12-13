@@ -39,6 +39,18 @@ export const READ_ONLY_DOCUMENT_TOOL_NAMES: ReadonlySet<string> = new Set([
   "read_document_pages",
 ]);
 
+/**
+ * Browser tools the gated `browser` specialist may hold. Every origin it opens
+ * or reads needs the user's approval first (see `approveBrowserOrigin`).
+ * Uploads and screenshots stay off: both touch the workspace.
+ */
+export const GATED_BROWSER_TOOL_NAMES: ReadonlySet<string> = new Set([
+  "browser_navigate",
+  "browser_snapshot",
+  "browser_click",
+  "browser_type",
+]);
+
 /** Reads that count against a specialist's read budget. */
 export function isBudgetedReadTool(toolName: string): boolean {
   return (
@@ -48,7 +60,8 @@ export function isBudgetedReadTool(toolName: string): boolean {
 
 /**
  * Specialists get coordination tools, plus read-only workspace or document
- * tools only when their type grants them (`repo-reader`, `doc-analyst`).
+ * tools or origin-gated browser tools only when their type grants them
+ * (`repo-reader`, `doc-analyst`, `browser`).
  */
 export function isSpecialistToolAllowed(
   toolName: string,
@@ -56,7 +69,8 @@ export function isSpecialistToolAllowed(
 ): boolean {
   return (
     isSpecialistCoordinationTool(toolName) ||
-    (isBudgetedReadTool(toolName) && grantedToolNames.includes(toolName))
+    ((isBudgetedReadTool(toolName) || GATED_BROWSER_TOOL_NAMES.has(toolName)) &&
+      grantedToolNames.includes(toolName))
   );
 }
 

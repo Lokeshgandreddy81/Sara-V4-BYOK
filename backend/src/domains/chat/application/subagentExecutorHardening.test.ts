@@ -151,12 +151,12 @@ test("SubagentTypeRegistry normalizes skill agents, protects built-ins, enforces
     },
   ]);
 
-  assert.equal(registered.length, 3);
+  assert.equal(registered.length, 2);
   // Built-ins remain intact
   assert.equal(registry.get("research")?.isBuiltin, true);
   assert.equal(registry.get("research")?.enableWriteTools, false);
-  assert.equal(registry.get("Browser")?.isBuiltin, false);
-  assert.deepEqual(registry.get("Browser")?.builtinToolNames, []);
+  assert.equal(registry.get("browser")?.isBuiltin, true);
+  assert.equal(registry.get("Browser")?.isBuiltin, true);
 
   const specialist = registry.get("research-specialist");
   assert.ok(specialist);
@@ -175,7 +175,6 @@ test("SubagentTypeRegistry normalizes skill agents, protects built-ins, enforces
     registry.formatAvailableTypesSummary(),
     [
       "- alpha-searcher: Read-only web searcher",
-      "- Browser: Attempt to overwrite built-in case-insensitively",
       "- research-specialist: Deep citation verifier",
     ].join("\n")
   );

@@ -87,7 +87,7 @@ test("unknown roles are rejected with valid alternatives instead of becoming 'se
   assert.equal(unknown.isError, true);
   assert.doesNotMatch(unknown.content, /Did you mean/);
 
-  const blocked = await invoke(coordinator, { TypeName: "browser" });
+  const blocked = await invoke(coordinator, { TypeName: "computer" });
   assert.equal(blocked.isError, true);
   assert.match(blocked.content, /not available to specialists/);
   assert.equal(launched.length, 0);

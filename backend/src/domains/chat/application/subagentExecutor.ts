@@ -61,6 +61,7 @@ import { createDoomLoopGuard, type DoomLoopGuard } from "./doomLoopGuard.js";
 import {
   filterSpecialistCoordinationTools,
   filterSpecialistTools,
+  GATED_BROWSER_TOOL_NAMES,
   isBudgetedReadTool,
   isSpecialistCoordinationTool,
   isSpecialistToolAllowed,
@@ -73,10 +74,16 @@ import {
   verifyDocumentCitations,
   type ChatDocument,
 } from "./documentTools.js";
-import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import {
+  BROWSER_ORIGIN_APPROVAL_KEY,
+  type RunPermissionCoordinator,
+} from "./toolPermissionGate.js";
+import {
+  BROWSER_TYPE_NAME,
   createBuiltinSubagentToolkit,
   DOC_ANALYST_TYPE_NAME,
+  isBrowserRuntimeAvailable,
+  type BrowserOriginApprover,
   REPO_READER_TYPE_NAME,
   type BrowserSubagentDriver,
   type GoogleImageCredential,
@@ -536,7 +543,6 @@ export interface SubagentToolCoordinator {
  * - reactive wakeup notifications without polling
  */
 const BLOCKED_LEGACY_SUBAGENT_TYPES = new Set([
-  "browser",
   "computer",
   "bash",
   "shell",
@@ -1069,7 +1075,8 @@ export function createSubagentToolCoordinator(
     toolName: string,
     toolInput: Record<string, unknown>,
     signal: AbortSignal,
-    run: () => Promise<{ content: string; isError?: boolean }>
+    run: () => Promise<{ content: string; isError?: boolean }>,
+    options: { originGated?: boolean } = {}
   ): Promise<{ content: string; isError?: boolean }> => {
     const loopCheck = doomLoopGuard.checkBeforeExecute(toolName, toolInput);
     if (loopCheck.blocked) {
@@ -1079,7 +1086,8 @@ export function createSubagentToolCoordinator(
       };
     }
 
-    if (params.permissionCoordinator) {
+    // Origin-gated browser tools ask once per site inside the toolkit instead of per call.
+    if (params.permissionCoordinator && !options.originGated) {
       const permDecision = await params.permissionCoordinator.evaluateToolCall(
         toolName,
         toolInput,
@@ -1157,6 +1165,35 @@ export function createSubagentToolCoordinator(
     return allowed;
   };
 
+  // One decision per origin per run, shared by every browser specialist in it.
+  const browserOriginDecisions = new Map<
+    string,
+    { approved: true } | { approved: false; reason: string }
+  >();
+  const approveBrowserOrigin: BrowserOriginApprover = async ({ origin }, signal) => {
+    const known = browserOriginDecisions.get(origin);
+    if (known) return known;
+    if (!params.permissionCoordinator?.interactive) {
+      return {
+        approved: false,
+        reason:
+          "Browsing needs the user's approval for each site, which requires Ask permission mode.",
+      };
+    }
+    const decision = await params.permissionCoordinator.evaluateToolCall(
+      "browser_navigate",
+      { [BROWSER_ORIGIN_APPROVAL_KEY]: origin },
+      { signal, alwaysAsk: true }
+    );
+    const result =
+      decision.decision === "allow"
+        ? ({ approved: true } as const)
+        : ({ approved: false, reason: decision.reason } as const);
+    // An aborted wait is not the user's answer, so it can be asked again.
+    if (!signal.aborted) browserOriginDecisions.set(origin, result);
+    return result;
+  };
+
   /**
    * The tools a specialist of this type would actually receive at this depth,
    * built the same way as a launch, so the lead sees real capabilities first.
@@ -1200,6 +1237,9 @@ export function createSubagentToolCoordinator(
         canWriteFiles: names.some((name) => WRITE_TOOL_NAMES.has(name) && name !== "write_scratch"),
         canSearchWeb: names.includes("web_search"),
         canBrowse: names.some((name) => name.startsWith("browser_")),
+        browsing: names.some((name) => GATED_BROWSER_TOOL_NAMES.has(name))
+          ? ("approval-per-origin" as const)
+          : ("none" as const),
         canUseMcp: names.some((name) => isMcpToolName(name)),
         canDelegate: names.includes("invoke_subagent"),
       };
@@ -1379,7 +1419,7 @@ export function createSubagentToolCoordinator(
       input_schema: tool.inputSchema,
     }));
 
-    const keepPersistentToolkit = inst.definition.name === "browser";
+    const keepPersistentToolkit = inst.definition.name === BROWSER_TYPE_NAME;
     const builtinToolkit =
       (keepPersistentToolkit ? inst.persistentToolkit : null) ??
       createBuiltinSubagentToolkit({
@@ -1391,6 +1431,7 @@ export function createSubagentToolCoordinator(
         imageGeneratorFn: params.imageGeneratorFn,
         googleImageCredential,
         documents: params.documents,
+        approveBrowserOrigin,
       });
     if (keepPersistentToolkit && !inst.persistentToolkit) {
       inst.persistentToolkit = builtinToolkit;
@@ -1652,6 +1693,11 @@ export function createSubagentToolCoordinator(
                           conversationId: inst.record.conversationId,
                           signal: combinedSignal,
                         });
+                      },
+                      {
+                        originGated:
+                          GATED_BROWSER_TOOL_NAMES.has(toolName) &&
+                          (inst.definition.builtinToolNames ?? []).includes(toolName),
                       }
                     );
                   },
@@ -2474,6 +2520,20 @@ export function createSubagentToolCoordinator(
           content: `Error: '${definition.name}' reads attached documents, but none are attached to this turn. Ask the user to attach the document, or use a context-only type.`,
           isError: true,
         };
+      }
+      if ((definition.builtinToolNames ?? []).some((name) => GATED_BROWSER_TOOL_NAMES.has(name))) {
+        if (!isBrowserRuntimeAvailable(params.browserDriverFactory)) {
+          return {
+            content: `Error: '${definition.name}' needs a browser, and browsing is not enabled on this server.`,
+            isError: true,
+          };
+        }
+        if (!params.permissionCoordinator?.interactive) {
+          return {
+            content: `Error: '${definition.name}' asks the user to approve each site, which needs Ask permission mode. Ask the user to switch to Ask mode, or answer without browsing.`,
+            isError: true,
+          };
+        }
       }
       const capabilities = await describeSpecialistCapabilities(definition, depth);
       const workspaceHandle = await prepareSubagentWorkspace({

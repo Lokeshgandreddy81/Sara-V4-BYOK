@@ -678,6 +678,7 @@ test("context-only built-in specialists expose no general-purpose tools", async 
         "performance-optimizer",
         "repo-reader",
         "doc-analyst",
+        "browser",
       ]
     );
     const overwriteAttempt = await coordinator.executeTool("define_subagent", {
@@ -685,8 +686,9 @@ test("context-only built-in specialists expose no general-purpose tools", async 
       Description: "Override",
       SystemPrompt: "Override",
     });
-    assert.equal(overwriteAttempt.isError, undefined);
-    assert.deepEqual(registry.get("browser"), undefined);
+    assert.match(overwriteAttempt.content, /Cannot overwrite built-in subagent type 'browser'/);
+    assert.equal(registry.get("browser")?.isBuiltin, true);
+    assert.notEqual(registry.get("browser")?.description, "Override");
 
     // URL validation checks
     assert.equal(validateBrowserUrl("file:///etc/passwd").ok, false);
@@ -1003,6 +1005,7 @@ test("run_workflow call_tool routes through the permission coordinator and doom-
   const permissionCoordinator = {
     runId: "run-perm-test",
     ownerId: "user-perm",
+    interactive: false,
     evaluateToolCall: async (toolName: string, toolInput: Record<string, unknown>) => {
       evaluated.push({ toolName, toolInput });
       if (toolName === "Read") {
@@ -1312,7 +1315,7 @@ test("schedule timers, TimerCondition early cancellation, cron parser, stall mon
   }
 });
 
-test("browser specialist capability is unavailable in this release", async () => {
+test("browser specialist is refused when no one can approve the sites it opens", async () => {
   let browserCreated = false;
   const coordinator = createSubagentToolCoordinator({
     upstreamModelId: "claude-sonnet-5-5",
@@ -1334,6 +1337,7 @@ test("browser specialist capability is unavailable in this release", async () =>
       Prompt: "Open a page",
     });
     assert.equal(result.isError, true);
+    assert.match(result.content, /needs Ask permission mode/);
     assert.equal(browserCreated, false);
   } finally {
     await coordinator.dispose();
@@ -1764,8 +1768,10 @@ test("ask_question emits ChatClarificationRequest progress event and validates o
   }
 });
 
-test("browser gate workflow is unreachable when browser specialists are removed", async () => {
-  let browserCreated = false;
+test("browser specialist is refused when the browser runtime is not enabled", async () => {
+  const previous = process.env["SUBAGENT_BROWSER_ENABLED"];
+  delete process.env["SUBAGENT_BROWSER_ENABLED"];
+  let launched = false;
   const coordinator = createSubagentToolCoordinator({
     upstreamModelId: "claude-sonnet-5-5",
     providerId: "anthropic",
@@ -1773,11 +1779,10 @@ test("browser gate workflow is unreachable when browser specialists are removed"
     apiKey: "sk-ant-test",
     baseSubagentTools: [],
     executeSandboxTool: async () => ({ content: "unexpected" }),
-    browserDriverFactory: async () => {
-      browserCreated = true;
-      throw new Error("browser must not start");
+    runToolLoop: async () => {
+      launched = true;
+      return { finalText: "unexpected" };
     },
-    runToolLoop: async () => ({ finalText: "unexpected" }),
   });
   try {
     const result = await coordinator.executeTool("invoke_subagent", {
@@ -1786,8 +1791,11 @@ test("browser gate workflow is unreachable when browser specialists are removed"
       Prompt: "Open a page.",
     });
     assert.equal(result.isError, true);
-    assert.equal(browserCreated, false);
+    assert.match(result.content, /browsing is not enabled on this server/);
+    assert.equal(launched, false);
   } finally {
+    if (previous === undefined) delete process.env["SUBAGENT_BROWSER_ENABLED"];
+    else process.env["SUBAGENT_BROWSER_ENABLED"] = previous;
     await coordinator.dispose();
   }
 });
