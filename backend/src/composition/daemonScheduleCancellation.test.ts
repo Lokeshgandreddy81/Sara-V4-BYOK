@@ -206,7 +206,12 @@ test("a saved task whose link cannot be written is removed instead of left uncan
   const db = openChatDatabase(":memory:");
   t.after(() => db.close());
   const tasks = new ScheduledTaskRepository(db);
-  const service = new ScheduledTaskService(tasks, new ConversationRepository(db));
+  const service = new ScheduledTaskService(
+    tasks,
+    new ConversationRepository(db),
+    undefined,
+    async () => ({ apiKey: "test-provider-key", baseUrl: "https://provider.example.com" })
+  );
   const persist = createDaemonSchedulePersister(
     () => service,
     () => ({

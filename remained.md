@@ -83,7 +83,7 @@
    - **Required fix:** Retain a durable schedule-to-task ID mapping, propagate pause, delete, and cancel-all to durable storage, and return durable acknowledgment.
    - **Regression test:** Cancel a persisted daemon schedule, simulate restart, and assert zero subsequent executions.
 
-9. **`F30` · P1 · Require a usable unattended credential before activation**
+9. ✅ **`F30` · P1 · Require a usable unattended credential before activation** _(done)_
    - **Problem:** Quick Schedule can pass a temporary header key without ensuring a saved vault credential exists for unattended runs.
    - **Files:** `frontend/src/features/chat/components/QuickScheduleModal.tsx`, `frontend/src/features/scheduled/services/scheduledTasksApi.ts`, `backend/src/domains/scheduled/http/scheduledTask.controller.ts`
    - **Required fix:** Require a saved vault credential or explicit user-confirmed credential save before activating a scheduled task; never silently persist a temporary header key.

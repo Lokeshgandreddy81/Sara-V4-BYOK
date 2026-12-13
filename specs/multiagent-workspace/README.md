@@ -50,7 +50,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F26 Propagate cancellation to durable schedules
 - [x] F27 Preserve the selected catalog model in scheduled runs
 - [x] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
-- [ ] F30 Require a usable unattended credential before activation
+- [x] F30 Require a usable unattended credential before activation
 - [ ] Reusable teams, mixed-model routing and selective re-execution
 
 ## Milestone 6 · Competitive validation
@@ -95,6 +95,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F19 Live and resumed runs settle through one routine that dispatches at most one queued follow-up (Send now first, otherwise the next queued message after completion). ChatWindow passes its current page context to resume; without one the message is restored to the composer. Failed runs keep queued messages for an explicit retry. Three of the four new tests fail without the fix.
 - F25 Daemon cron persistence maps a cron expression to a recurring task only when every occurrence is preserved (one time of day: daily, weekdays, one weekday, or day 1-28 of the month) and stores the in-chat cron's IANA zone; anything else is rejected with a persist warning and no task. 18 cadence/boundary cases compare the next ten in-chat and persisted occurrences across month end and both DST transitions.
 - F26 Daemon persistence records a durable link (`daemon_schedule_links`, per user and conversation, RLS in Supabase) from the in-chat schedule to its saved task, and deletes the task if the link cannot be written. `manage_schedules` lists saved tasks and propagates `cancel`, `pause` (task kept, deactivated) and `cancel_all` to them, across turns and restarts, returning a `savedTask` acknowledgment (`deleted`/`paused`/`failed`; failures set `isError`). The saved task ID is now set on the live schedule entry instead of a copy. Restart regression: cancel after reopening the database leaves no next execution; pause keeps the task inactive; another user's or conversation's tasks are untouched.
+- F30 Creating or updating a scheduled task as active now requires a usable provider key saved in the vault (409 `MISSING_API_KEY` otherwise); inactive tasks can still be saved. Header keys are never stored, and the frontend no longer sends the session `x-provider-key` when saving a task. Quick Schedule offers "Save paused" when no saved key exists. Regression: a signed-in, header-only session gets 409 and no vault row on create and on resume, can save the task explicitly inactive, and can activate it once a key is saved; daemon schedules without a saved key return a persist warning and no task.
 
 ## Known issues
 

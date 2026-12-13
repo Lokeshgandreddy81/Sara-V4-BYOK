@@ -10,6 +10,7 @@ import {
   normalizeTimeForSelection,
   resolveModelCreator,
   runScheduledTask,
+  ScheduledCredentialRequiredError,
   scheduledModelName,
   taskInput,
   updateScheduledTask,
@@ -335,4 +336,57 @@ test("catalog-model tasks never send stale custom model fields", () => {
   });
   assert.equal("customModel" in payload, false);
   assert.equal("customProvider" in payload, false);
+});
+
+test("saving a task never sends the session key and reports when a saved key is required", async () => {
+  await withBrowserStorage(async () => {
+    const previousFetch = globalThis.fetch;
+    const sent: Array<{ key: string | null; baseUrl: string | null; isActive: boolean }> = [];
+    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const headers = new Headers(init?.headers);
+      const body = JSON.parse(String(init?.body)) as { isActive: boolean };
+      sent.push({
+        key: headers.get("x-provider-key"),
+        baseUrl: headers.get("x-provider-base-url"),
+        isActive: body.isActive,
+      });
+      if (body.isActive) {
+        return Response.json(
+          { error: "MISSING_API_KEY:openai:Save your OpenAI key in Customize → Providers." },
+          { status: 409 }
+        );
+      }
+      return Response.json({ task: { ...taskRecord, isActive: false } }, { status: 201 });
+    }) as typeof fetch;
+    try {
+      const providerHeaders = {
+        "x-provider-key": "sk-session-only-key",
+        "X-Provider-Key": "sk-session-only-key",
+        "x-provider-base-url": "https://api.example.com/v1",
+      };
+      await assert.rejects(
+        createScheduledTask("scheduled-account-a", taskInput(task), providerHeaders),
+        (error: unknown) =>
+          error instanceof ScheduledCredentialRequiredError &&
+          error.message === "Save your OpenAI key in Customize → Providers."
+      );
+      await assert.rejects(
+        updateScheduledTask("scheduled-account-a", task.id, task, providerHeaders),
+        ScheduledCredentialRequiredError
+      );
+      const paused = await createScheduledTask(
+        "scheduled-account-a",
+        { ...taskInput(task), isActive: false },
+        providerHeaders
+      );
+      assert.equal(paused.isActive, false);
+      assert.deepEqual(sent, [
+        { key: null, baseUrl: "https://api.example.com/v1", isActive: true },
+        { key: null, baseUrl: "https://api.example.com/v1", isActive: true },
+        { key: null, baseUrl: "https://api.example.com/v1", isActive: false },
+      ]);
+    } finally {
+      globalThis.fetch = previousFetch;
+    }
+  });
 });

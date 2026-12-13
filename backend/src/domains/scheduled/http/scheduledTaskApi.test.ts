@@ -91,18 +91,44 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
     assert.equal(invalidBaseUrl.status, 400);
     assert.match((await invalidBaseUrl.json()).error, /HTTPS/);
 
+    const vaultRows = () =>
+      database.getChatDatabase().prepare("SELECT COUNT(*) AS n FROM provider_credentials").get();
+    // A signed-in session holding only a temporary header key cannot activate a task,
+    // and that key is never written to the vault.
+    const headerOnlyKey = {
+      "Content-Type": "application/json",
+      "x-provider-key": "sk-session-only-key",
+    };
+    const headerOnly = await authed(baseUrl, {
+      method: "POST",
+      headers: headerOnlyKey,
+      body: JSON.stringify(input),
+    });
+    assert.equal(headerOnly.status, 409);
+    assert.match((await headerOnly.json()).error, /Save your OpenAI key in Customize → Providers/);
+    assert.deepEqual(vaultRows(), { n: 0 });
+    assert.deepEqual((await (await authed(baseUrl)).json()).tasks, []);
+
     const createdResponse = await authed(baseUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(input),
+      headers: headerOnlyKey,
+      body: JSON.stringify({ ...input, isActive: false }),
     });
     assert.equal(createdResponse.status, 201);
     const { task: created } = (await createdResponse.json()) as {
       task: { id: string; title: string; isActive: boolean; nextRunAt: number | null };
     };
     assert.equal(created.title, input.title);
-    assert.equal(created.isActive, true);
-    assert.ok(created.nextRunAt && created.nextRunAt > Date.now());
+    assert.equal(created.isActive, false);
+    assert.equal(created.nextRunAt, null);
+    assert.deepEqual(vaultRows(), { n: 0 });
+    const blockedResume = await authed(`${baseUrl}/${created.id}`, {
+      method: "PUT",
+      headers: headerOnlyKey,
+      body: JSON.stringify(input),
+    });
+    assert.equal(blockedResume.status, 409);
+    assert.deepEqual(vaultRows(), { n: 0 });
 
     const listResponse = await authed(baseUrl);
     assert.equal(listResponse.status, 200);
@@ -176,6 +202,20 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
     const matched = await edit(saved.apiKey, saved.baseUrl + "/");
     assert.equal(matched.status, 200);
     assert.equal("apiKey" in (await matched.json()).task, false);
+    assert.deepEqual(vaultRow(), before);
+
+    // With a saved key the task can be turned on.
+    const resumed = await authed(`${baseUrl}/${created.id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    assert.equal(resumed.status, 200);
+    const { task: active } = (await resumed.json()) as {
+      task: { isActive: boolean; nextRunAt: number | null };
+    };
+    assert.equal(active.isActive, true);
+    assert.ok(active.nextRunAt && active.nextRunAt > Date.now());
     assert.deepEqual(vaultRow(), before);
 
     const deletedResponse = await authed(`${baseUrl}/${created.id}`, { method: "DELETE" });
