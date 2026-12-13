@@ -120,6 +120,26 @@ export class ScheduledTaskService {
     return await this.tasks.update(userId, id, task);
   }
 
+  async get(userId: string, id: string): Promise<ScheduledTaskRecord | null> {
+    return await this.tasks.get(userId, id);
+  }
+
+  /** Stops future runs while keeping the task, so the user can resume it later. */
+  async pause(userId: string, id: string): Promise<ScheduledTaskRecord | null> {
+    const current = await this.tasks.get(userId, id);
+    if (!current) return null;
+    if (!current.isActive) return current;
+    const {
+      id: _id,
+      createdAt: _c,
+      updatedAt: _u,
+      lastRunAt: _l,
+      nextRunAt: _n,
+      ...input
+    } = current;
+    return await this.tasks.update(userId, id, { ...input, isActive: false });
+  }
+
   async delete(userId: string, id: string): Promise<boolean> {
     return await this.tasks.delete(userId, id);
   }

@@ -5,6 +5,7 @@ import type { ScheduleRecord } from "../domains/chat/application/subagentSchedul
 import { ConversationRepository } from "../domains/conversations/repositories/conversationRepository.js";
 import { ScheduledTaskService } from "../domains/scheduled/application/scheduledTaskService.js";
 import { ScheduledTaskRepository } from "../domains/scheduled/repositories/scheduledTaskRepository.js";
+import { DaemonScheduleLinkRepository } from "../domains/chat/repositories/daemonScheduleLinkRepository.js";
 import { openChatDatabase } from "../platform/database/chatDatabase.js";
 import { createDaemonSchedulePersister } from "./daemonSchedulePersister.js";
 
@@ -58,7 +59,10 @@ for (const { selection, provider } of [
         };
       }
     );
-    const persist = createDaemonSchedulePersister(() => service);
+    const persist = createDaemonSchedulePersister(
+      () => service,
+      () => new DaemonScheduleLinkRepository(db)
+    );
     const persisted = await persist(schedule, { ...context, scheduledModel: selection });
     assert.ok(persisted);
     const dueAt = Date.now() - 1_000;
@@ -81,7 +85,10 @@ test("daemon rejects missing, incomplete or unknown selections before insert", a
   t.after(() => db.close());
   const tasks = new ScheduledTaskRepository(db);
   const service = new ScheduledTaskService(tasks, new ConversationRepository(db));
-  const persist = createDaemonSchedulePersister(() => service);
+  const persist = createDaemonSchedulePersister(
+    () => service,
+    () => new DaemonScheduleLinkRepository(db)
+  );
   await assert.rejects(persist(schedule, context), /selected model/);
   await assert.rejects(
     persist(schedule, { ...context, scheduledModel: { model: "custom-model" } }),
@@ -99,7 +106,10 @@ test("daemon refuses a cadence it cannot store exactly and creates no task", asy
   t.after(() => db.close());
   const tasks = new ScheduledTaskRepository(db);
   const service = new ScheduledTaskService(tasks, new ConversationRepository(db));
-  const persist = createDaemonSchedulePersister(() => service);
+  const persist = createDaemonSchedulePersister(
+    () => service,
+    () => new DaemonScheduleLinkRepository(db)
+  );
   await assert.rejects(
     persist(
       { ...schedule, cronExpression: "*/15 * * * *" },

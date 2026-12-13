@@ -1777,19 +1777,23 @@ test("browser gate workflow is unreachable when browser specialists are removed"
 
 test("IsDaemon cron persists via composition persister and /swarm forces swarm route", async () => {
   const createdRecords: Array<{ userId: string; input: ScheduledTaskInput }> = [];
-  const persister = createDaemonSchedulePersister(() => ({
-    create: async (userId, input) => {
-      createdRecords.push({ userId, input });
-      return {
-        id: "persisted-task-123",
-        ...input,
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-        lastRunAt: null,
-        nextRunAt: Date.now() + 60_000,
-      };
-    },
-  }));
+  const persister = createDaemonSchedulePersister(
+    () => ({
+      create: async (userId, input) => {
+        createdRecords.push({ userId, input });
+        return {
+          id: "persisted-task-123",
+          ...input,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          lastRunAt: null,
+          nextRunAt: Date.now() + 60_000,
+        };
+      },
+      delete: async () => true,
+    }),
+    () => ({ link: async () => undefined })
+  );
   setDefaultDaemonSchedulePersister(persister);
 
   const coordinator = createSubagentToolCoordinator({
@@ -1816,6 +1820,7 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
     };
     assert.equal(parsed.isDaemon, true);
     assert.equal(parsed.persistedTaskId, "persisted-task-123");
+    assert.equal(coordinator.listSchedules()[0]?.persistedTaskId, "persisted-task-123");
     assert.equal(createdRecords.length, 1);
     assert.equal(createdRecords[0]?.userId, "user-daemon-1");
     assert.equal(createdRecords[0]?.input.model, "openrouter/anthropic/claude-sonnet-5");

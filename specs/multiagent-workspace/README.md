@@ -47,7 +47,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 ## Milestone 5 · Advanced orchestration
 
 - [x] F25 Preserve exact scheduled recurrence
-- [ ] F26 Propagate cancellation to durable schedules
+- [x] F26 Propagate cancellation to durable schedules
 - [x] F27 Preserve the selected catalog model in scheduled runs
 - [x] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
 - [ ] F30 Require a usable unattended credential before activation
@@ -94,6 +94,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F18 Normal and resumed completions share one save routine keyed by run ID (`assistant-<runId>`, deduplicated by the existing message-ID idempotency). It stores answer, sources, usage, trace, task plan and swarm state; sources are now allowed in message metadata. A resumed reply clears its recovery pointer only after the save succeeds; on failure it warns and rewinds the pointer to just before done so the next reload retries the same ID.
 - F19 Live and resumed runs settle through one routine that dispatches at most one queued follow-up (Send now first, otherwise the next queued message after completion). ChatWindow passes its current page context to resume; without one the message is restored to the composer. Failed runs keep queued messages for an explicit retry. Three of the four new tests fail without the fix.
 - F25 Daemon cron persistence maps a cron expression to a recurring task only when every occurrence is preserved (one time of day: daily, weekdays, one weekday, or day 1-28 of the month) and stores the in-chat cron's IANA zone; anything else is rejected with a persist warning and no task. 18 cadence/boundary cases compare the next ten in-chat and persisted occurrences across month end and both DST transitions.
+- F26 Daemon persistence records a durable link (`daemon_schedule_links`, per user and conversation, RLS in Supabase) from the in-chat schedule to its saved task, and deletes the task if the link cannot be written. `manage_schedules` lists saved tasks and propagates `cancel`, `pause` (task kept, deactivated) and `cancel_all` to them, across turns and restarts, returning a `savedTask` acknowledgment (`deleted`/`paused`/`failed`; failures set `isError`). The saved task ID is now set on the live schedule entry instead of a copy. Restart regression: cancel after reopening the database leaves no next execution; pause keeps the task inactive; another user's or conversation's tasks are untouched.
 
 ## Known issues
 

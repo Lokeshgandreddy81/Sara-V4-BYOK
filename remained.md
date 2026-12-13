@@ -77,7 +77,7 @@
    - **Required fix:** Persist exact validated cron expression and IANA timezone, or reject unrepresentable expressions rather than silently rewriting cadence.
    - **Regression test:** Compare the next 10 occurrences before and after persistence, including month and daylight-saving boundaries.
 
-8. **`F26` · P1 · Propagate cancellation to durable schedules**
+8. ✅ **`F26` · P1 · Propagate cancellation to durable schedules** _(done)_
    - **Problem:** Daemon persistence writes a task ID to a copied record while `manage_schedules` cancels only local timers, leaving durable background jobs active.
    - **Files:** `backend/src/domains/chat/application/subagentExecutor.ts`, `backend/src/domains/chat/application/subagentScheduleTools.ts`, `backend/src/composition/daemonSchedulePersister.ts`
    - **Required fix:** Retain a durable schedule-to-task ID mapping, propagate pause, delete, and cancel-all to durable storage, and return durable acknowledgment.

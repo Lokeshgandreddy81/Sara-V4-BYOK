@@ -1,11 +1,13 @@
 import { ScheduledTaskInputSchema, type ScheduledTaskInput } from "@charan-interiors/contracts";
 import {
   parseCronExpression,
+  type DaemonScheduleDirectory,
   type DaemonSchedulePersister,
   type ScheduleRecord,
   type ScheduledModel,
 } from "../domains/chat/application/subagentScheduleTools.js";
 import { ScheduledTaskService } from "../domains/scheduled/application/scheduledTaskService.js";
+import { DaemonScheduleLinkRepository } from "../domains/chat/repositories/daemonScheduleLinkRepository.js";
 
 type CronRecurrence = Pick<
   ScheduledTaskInput,
@@ -106,14 +108,82 @@ export function cronScheduleToTaskInput(
  * to `ScheduledTaskService` so recurring daemon jobs survive past chat request disposal.
  */
 export function createDaemonSchedulePersister(
-  getService: () => Pick<ScheduledTaskService, "create"> = () => new ScheduledTaskService()
+  getService: () => Pick<ScheduledTaskService, "create" | "delete"> = () =>
+    new ScheduledTaskService(),
+  getLinks: () => Pick<DaemonScheduleLinkRepository, "link"> = () =>
+    new DaemonScheduleLinkRepository()
 ): DaemonSchedulePersister {
   return async (schedule, context) => {
     if (!schedule.isDaemon || schedule.kind !== "cron" || !context.userId) {
       return null;
     }
     const input = cronScheduleToTaskInput(schedule, context.scheduledModel);
-    const created = await getService().create(context.userId, input);
+    const service = getService();
+    const created = await service.create(context.userId, input);
+    try {
+      await getLinks().link(context.userId, {
+        scheduleId: schedule.scheduleId,
+        conversationId: context.conversationId,
+        taskId: created.id,
+        prompt: schedule.prompt,
+      });
+    } catch (err) {
+      // A task the chat can no longer find would be impossible to cancel from it.
+      await service.delete(context.userId, created.id).catch(() => undefined);
+      throw err;
+    }
     return { taskId: created.id };
+  };
+}
+
+/**
+ * Durable side of `manage_schedules`: finds the tasks saved from a
+ * conversation and pauses or deletes them, dropping links whose task the user
+ * already deleted from Scheduled tasks.
+ */
+export function createDaemonScheduleDirectory(
+  getService: () => Pick<ScheduledTaskService, "get" | "pause" | "delete"> = () =>
+    new ScheduledTaskService(),
+  getLinks: () => DaemonScheduleLinkRepository = () => new DaemonScheduleLinkRepository()
+): DaemonScheduleDirectory {
+  const findLink = async (userId: string, conversationId: string, scheduleId: string) =>
+    (await getLinks().listByConversation(userId, conversationId)).find(
+      (link) => link.scheduleId === scheduleId
+    );
+  return {
+    async list(userId, conversationId) {
+      const service = getService();
+      const entries = [];
+      for (const link of await getLinks().listByConversation(userId, conversationId)) {
+        const task = await service.get(userId, link.taskId);
+        if (!task) {
+          await getLinks().remove(userId, conversationId, link.scheduleId);
+          continue;
+        }
+        entries.push({
+          scheduleId: link.scheduleId,
+          taskId: link.taskId,
+          prompt: link.prompt,
+          status: task.isActive ? ("active" as const) : ("paused" as const),
+        });
+      }
+      return entries;
+    },
+    async cancel(userId, conversationId, scheduleId) {
+      const link = await findLink(userId, conversationId, scheduleId);
+      if (!link) return null;
+      await getService().delete(userId, link.taskId);
+      await getLinks().remove(userId, conversationId, scheduleId);
+      return { taskId: link.taskId };
+    },
+    async pause(userId, conversationId, scheduleId) {
+      const link = await findLink(userId, conversationId, scheduleId);
+      if (!link) return null;
+      if (!(await getService().pause(userId, link.taskId))) {
+        await getLinks().remove(userId, conversationId, scheduleId);
+        return null;
+      }
+      return { taskId: link.taskId };
+    },
   };
 }

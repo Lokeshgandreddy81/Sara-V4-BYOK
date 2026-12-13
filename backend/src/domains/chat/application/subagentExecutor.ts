@@ -24,7 +24,10 @@ import {
   SCHEDULE_TOOL_DEFINITION,
   createScheduleCoordinator,
   createSwarmStallMonitor,
+  executeManageSchedulesWithDurable,
+  getDefaultDaemonScheduleDirectory,
   getDefaultDaemonSchedulePersister,
+  type DaemonScheduleDirectory,
   type DaemonSchedulePersister,
   type ScheduledModel,
   type ScheduleRecord,
@@ -334,6 +337,7 @@ export interface CreateAnthropicCustomToolExecutorParams {
   stallCheckIntervalMs?: number | undefined;
   stallThresholdMs?: number | undefined;
   persistDaemonCron?: DaemonSchedulePersister | undefined;
+  daemonScheduleDirectory?: DaemonScheduleDirectory | undefined;
   runWorkflowLlm?: CreateWorkflowToolExecutorParams["runLlmTask"] | undefined;
   runToolLoop: (params: AnthropicSubagentLoopParams) => Promise<{
     finalText: string;
@@ -2683,7 +2687,7 @@ export function createSubagentToolCoordinator(
             conversationId: params.conversationId,
           });
           if (persisted?.taskId) {
-            scheduleRecord.persistedTaskId = persisted.taskId;
+            scheduleCoordinator.markPersisted(scheduleRecord.scheduleId, persisted.taskId);
             return {
               content: JSON.stringify({
                 ...parsed,
@@ -2711,7 +2715,13 @@ export function createSubagentToolCoordinator(
           isError: true,
         };
       }
-      return scheduleCoordinator.executeManageSchedulesTool(input);
+      return await executeManageSchedulesWithDurable({
+        coordinator: scheduleCoordinator,
+        directory: params.daemonScheduleDirectory ?? getDefaultDaemonScheduleDirectory(),
+        userId: params.userId ?? undefined,
+        conversationId: params.conversationId,
+        input,
+      });
     }
 
     if (name === "ask_question") {
