@@ -93,3 +93,19 @@ test("daemon rejects missing, incomplete or unknown selections before insert", a
   );
   assert.deepEqual(await tasks.list(context.userId), []);
 });
+
+test("daemon refuses a cadence it cannot store exactly and creates no task", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  const tasks = new ScheduledTaskRepository(db);
+  const service = new ScheduledTaskService(tasks, new ConversationRepository(db));
+  const persist = createDaemonSchedulePersister(() => service);
+  await assert.rejects(
+    persist(
+      { ...schedule, cronExpression: "*/15 * * * *" },
+      { ...context, scheduledModel: { model: "openrouter/anthropic/claude-sonnet-5" } }
+    ),
+    /cannot be saved as a recurring task/
+  );
+  assert.deepEqual(await tasks.list(context.userId), []);
+});

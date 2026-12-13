@@ -71,7 +71,7 @@
 
 ### B. Multiagent Workspace — Milestone 5 Scheduled & Credential Hardening (Can run independently)
 
-7. **`F25` · P1 · Preserve exact scheduled recurrence**
+7. ✅ **`F25` · P1 · Preserve exact scheduled recurrence** _(done)_
    - **Problem:** `cronScheduleToTaskInput` can silently alter recurrence (e.g., converting `*/15 * * * *` to daily at `09:00 UTC`).
    - **Files:** `backend/src/composition/daemonSchedulePersister.ts`, `backend/src/domains/chat/application/subagentScheduleTools.ts`, `backend/src/domains/scheduled/...`
    - **Required fix:** Persist exact validated cron expression and IANA timezone, or reject unrepresentable expressions rather than silently rewriting cadence.

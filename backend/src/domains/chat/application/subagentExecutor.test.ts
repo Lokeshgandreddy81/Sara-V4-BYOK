@@ -1821,7 +1821,11 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
     assert.equal(createdRecords[0]?.input.model, "openrouter/anthropic/claude-sonnet-5");
     assert.equal(createdRecords[0]?.input.frequency, "weekdays");
     assert.equal(createdRecords[0]?.input.time, "09:30");
-    assert.equal(createdRecords[0]?.input.timezone, "UTC");
+    // Persisted in the zone the in-chat cron runs on, so the cadence is unchanged.
+    assert.equal(
+      createdRecords[0]?.input.timezone,
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
+    );
 
     const route = await resolveAgentSwarmRoute({
       payload: {

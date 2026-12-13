@@ -46,7 +46,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 
 ## Milestone 5 · Advanced orchestration
 
-- [ ] F25 Preserve exact scheduled recurrence
+- [x] F25 Preserve exact scheduled recurrence
 - [ ] F26 Propagate cancellation to durable schedules
 - [x] F27 Preserve the selected catalog model in scheduled runs
 - [x] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
@@ -93,6 +93,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F17 A reload resume asks the replay for retained progress events at or before its cursor (never earlier tokens), rebuilds progress from them without re-showing old permission or clarification prompts, and never moves the saved cursor back. Test disconnects after swarm_started and sees later agent and tool updates before done; it fails without the fix.
 - F18 Normal and resumed completions share one save routine keyed by run ID (`assistant-<runId>`, deduplicated by the existing message-ID idempotency). It stores answer, sources, usage, trace, task plan and swarm state; sources are now allowed in message metadata. A resumed reply clears its recovery pointer only after the save succeeds; on failure it warns and rewinds the pointer to just before done so the next reload retries the same ID.
 - F19 Live and resumed runs settle through one routine that dispatches at most one queued follow-up (Send now first, otherwise the next queued message after completion). ChatWindow passes its current page context to resume; without one the message is restored to the composer. Failed runs keep queued messages for an explicit retry. Three of the four new tests fail without the fix.
+- F25 Daemon cron persistence maps a cron expression to a recurring task only when every occurrence is preserved (one time of day: daily, weekdays, one weekday, or day 1-28 of the month) and stores the in-chat cron's IANA zone; anything else is rejected with a persist warning and no task. 18 cadence/boundary cases compare the next ten in-chat and persisted occurrences across month end and both DST transitions.
 
 ## Known issues
 
