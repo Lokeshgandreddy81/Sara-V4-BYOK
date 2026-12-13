@@ -6,7 +6,12 @@ import {
 } from "@charan-interiors/contracts";
 import {
   cleanupSubagentWorkspace,
+  describeSubagentWorkspace,
+  describeSubagentWorkspaceCleanup,
   inferProviderFromModel,
+  SUBAGENT_WORKSPACE_DESCRIPTION,
+  SUBAGENT_WORKSPACE_MODES,
+  type SubagentWorkspaceProvenance,
   normalizeSubagentWorkspaceMode,
   prepareSubagentWorkspace,
   resolveSubagentModel,
@@ -31,6 +36,7 @@ export interface SwarmWorkerRecord {
   model: string;
   workspace: SubagentWorkspaceMode;
   workspaceDir: string;
+  workspaceProvenance?: SubagentWorkspaceProvenance;
   isolatedRootDir?: string;
   isGitWorktree?: boolean;
   state: SwarmWorkerState;
@@ -82,8 +88,8 @@ export const SWARM_TOOL_DEFINITION = {
       },
       workspace: {
         type: "string",
-        enum: ["inherit", "share", "branch"],
-        description: "Workspace mode for added workers (default 'inherit').",
+        enum: [...SUBAGENT_WORKSPACE_MODES],
+        description: SUBAGENT_WORKSPACE_DESCRIPTION,
       },
       n: {
         type: "integer",
@@ -594,6 +600,7 @@ export function createSwarmBoardManager(params: CreateSwarmBoardManagerParams): 
         conversationId: string;
         model: string;
         workspace: string;
+        workspaceDetails: ReturnType<typeof describeSubagentWorkspace>;
       }> = [];
 
       for (const spec of targetSpecs) {
@@ -614,8 +621,9 @@ export function createSwarmBoardManager(params: CreateSwarmBoardManagerParams): 
           ownerName: caller,
           conversationId,
           model: modelRes.model,
-          workspace: workspaceMode,
+          workspace: wsHandle.mode,
           workspaceDir: wsHandle.workspaceDir,
+          workspaceProvenance: wsHandle.provenance,
           ...(wsHandle.isolatedRootDir ? { isolatedRootDir: wsHandle.isolatedRootDir } : {}),
           ...(wsHandle.isGitWorktree !== undefined
             ? { isGitWorktree: wsHandle.isGitWorktree }
@@ -640,7 +648,8 @@ export function createSwarmBoardManager(params: CreateSwarmBoardManagerParams): 
           name: workerName,
           conversationId,
           model: modelRes.model,
-          workspace: workspaceMode,
+          workspace: wsHandle.mode,
+          workspaceDetails: describeSubagentWorkspace(wsHandle.provenance),
         });
       }
 
@@ -735,9 +744,11 @@ export function createSwarmBoardManager(params: CreateSwarmBoardManagerParams): 
       member.record.updatedAt = Date.now();
       params.onWorkerChange?.({ ...member.record });
 
-      let deletedWorkspace = false;
+      let workspaceCleanup: ReturnType<typeof describeSubagentWorkspaceCleanup> = {
+        deletedWorkspace: false,
+      };
       if (member.record.workspace !== "inherit" && member.record.isolatedRootDir) {
-        await cleanupSubagentWorkspace(
+        const cleanup = await cleanupSubagentWorkspace(
           {
             mode: member.record.workspace,
             workspaceDir: member.record.workspaceDir,
@@ -748,12 +759,12 @@ export function createSwarmBoardManager(params: CreateSwarmBoardManagerParams): 
           },
           params.parentWorkspaceDir
         );
-        deletedWorkspace = true;
+        workspaceCleanup = describeSubagentWorkspaceCleanup(cleanup, params.sandboxBaseDir);
       }
 
       appendBoardMessage(caller, targetName, `Killed swarm worker @${targetName}.`);
       return {
-        content: JSON.stringify({ ok: true, name: targetName, killed: true, deletedWorkspace }),
+        content: JSON.stringify({ ok: true, name: targetName, killed: true, ...workspaceCleanup }),
       };
     }
 

@@ -239,7 +239,15 @@ test("define_subagent, invoke_subagent, send_message, manage_subagents, and mode
     };
     assert.equal(branchMeta.status, "running");
     assert.equal(branchMeta.resolvedModel, "claude-haiku-5-5");
-    assert.equal(branchMeta.workspace, "branch");
+    assert.equal(branchMeta.workspace, "snapshot");
+    const branchDetails = (
+      JSON.parse(invBranch.content) as {
+        workspaceDetails: Record<string, unknown>;
+      }
+    ).workspaceDetails;
+    assert.equal(branchDetails["requestedMode"], "snapshot");
+    assert.equal(branchDetails["uncommittedChanges"], "copied");
+    assert.equal("basePath" in branchDetails, false);
 
     // Wait reactively (no polling!)
     const wake1 = await coordinator.waitForPendingWakeup();

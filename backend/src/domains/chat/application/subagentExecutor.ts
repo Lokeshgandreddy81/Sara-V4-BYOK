@@ -37,6 +37,8 @@ import {
   INVOKE_SUBAGENT_TOOL_DEFINITION,
   SubagentTypeRegistry,
   cleanupSubagentWorkspace,
+  describeSubagentWorkspace,
+  describeSubagentWorkspaceCleanup,
   normalizeSubagentModelTier,
   normalizeSubagentTypeName,
   inferProviderFromModel,
@@ -1090,15 +1092,16 @@ export function createSubagentToolCoordinator(
     return allowed;
   };
 
-  const releaseInstanceResources = async (inst: ManagedSubagentInstance): Promise<boolean> => {
+  const releaseInstanceResources = async (
+    inst: ManagedSubagentInstance
+  ): Promise<ReturnType<typeof describeSubagentWorkspaceCleanup>> => {
     if (inst.persistentToolkit) {
       const toolkitToClose = inst.persistentToolkit;
       inst.persistentToolkit = null;
       await toolkitToClose.dispose().catch(() => undefined);
     }
-    let deletedWorkspace = false;
     if (inst.record.workspaceMode !== "inherit" && inst.record.isolatedRootDir) {
-      await cleanupSubagentWorkspace(
+      const cleanup = await cleanupSubagentWorkspace(
         {
           mode: inst.record.workspaceMode,
           workspaceDir: inst.record.workspaceDir,
@@ -1109,10 +1112,9 @@ export function createSubagentToolCoordinator(
         },
         parentWorkspaceDir
       );
-      deletedWorkspace = true;
+      return describeSubagentWorkspaceCleanup(cleanup, sandboxBaseDir);
     }
-
-    return deletedWorkspace;
+    return { deletedWorkspace: false };
   };
 
   const stopInstance = (inst: ManagedSubagentInstance) => {
@@ -1138,7 +1140,11 @@ export function createSubagentToolCoordinator(
     targetId: string,
     callerParentAgentId: string | null,
     forceAll = false
-  ): Promise<{ killed: boolean; reason?: string; deletedWorkspace?: boolean }> => {
+  ): Promise<
+    { killed: boolean; reason?: string } & Partial<
+      ReturnType<typeof describeSubagentWorkspaceCleanup>
+    >
+  > => {
     const inst = instances.get(targetId);
     if (!inst) return { killed: false, reason: "not_found" };
     if (!forceAll && inst.record.parentAgentId !== callerParentAgentId) {
@@ -1153,7 +1159,7 @@ export function createSubagentToolCoordinator(
     }
 
     stopInstance(inst);
-    const deletedWorkspace = await releaseInstanceResources(inst);
+    const workspaceCleanup = await releaseInstanceResources(inst);
 
     params.onProgress?.({
       type: "activity",
@@ -1176,7 +1182,7 @@ export function createSubagentToolCoordinator(
       });
     }
 
-    return { killed: true, deletedWorkspace };
+    return { killed: true, ...workspaceCleanup };
   };
 
   const agentAccountingPayload = (record: SubagentRecord) => ({
@@ -2301,8 +2307,9 @@ export function createSubagentToolCoordinator(
         ...(modelResolution.pricingVersion
           ? { pricingVersion: modelResolution.pricingVersion }
           : {}),
-        workspaceMode,
+        workspaceMode: workspaceHandle.mode,
         workspaceDir: workspaceHandle.workspaceDir,
+        workspaceProvenance: workspaceHandle.provenance,
         ...(workspaceHandle.isolatedRootDir
           ? { isolatedRootDir: workspaceHandle.isolatedRootDir }
           : {}),
@@ -2320,7 +2327,7 @@ export function createSubagentToolCoordinator(
           {
             timestamp: now,
             event: "invoked",
-            detail: `Invoked ${definition.name} (${role}) with model=${modelTier} workspace=${workspaceMode}.`,
+            detail: `Invoked ${definition.name} (${role}) with model=${modelTier} workspace=${workspaceHandle.mode}${workspaceHandle.provenance.fallback ? ` (fallback from worktree: ${workspaceHandle.provenance.fallback.reason})` : ""}.`,
           },
         ],
       };
@@ -2366,7 +2373,8 @@ export function createSubagentToolCoordinator(
           role,
           modelTier,
           resolvedModel,
-          workspace: workspaceMode,
+          workspace: workspaceHandle.mode,
+          workspaceDetails: describeSubagentWorkspace(workspaceHandle.provenance),
           note:
             instance.record.status === "queued"
               ? "Subagent queued for a concurrency slot."

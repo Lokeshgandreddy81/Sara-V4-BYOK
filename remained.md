@@ -93,7 +93,7 @@
 
 ### C. Multiagent Workspace — Milestone 3 (Specialist & Workspace Controls)
 
-10. **`F22` · P2 · Make workspace mode semantics explicit**
+10. ✅ **`F22` · P2 · Make workspace mode semantics explicit** _(done)_
     - **Files:** `backend/src/domains/chat/application/subagentPrimitives.ts`, `subagentExecutor.ts`
     - **Required fix:** Expose explicit `inherit` (same directory), `snapshot`/`branch` (copied workspace), and `worktree` (isolated Git worktree) semantics; record base revision/path, dirty/untracked file policy, and any fallback; require review or export before deleting future writable workspaces.
     - **Regression test:** Dirty, untracked, and non-Git directory inputs.
