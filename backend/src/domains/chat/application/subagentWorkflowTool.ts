@@ -86,8 +86,15 @@ export interface CreateWorkflowToolExecutorParams {
         prompt: string;
         system?: string;
         model?: string;
+        maxOutputTokens?: number;
         signal: AbortSignal;
-      }) => Promise<{ ok: boolean; text: string; error?: string; limit?: boolean }>)
+      }) => Promise<{
+        ok: boolean;
+        text: string;
+        error?: string;
+        limit?: boolean;
+        usage?: import("./specialistBudget.js").SpecialistUsage | null | undefined;
+      }>)
     | undefined;
   callWorkflowTool: (
     toolName: string,

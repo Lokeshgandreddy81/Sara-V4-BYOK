@@ -8,7 +8,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F02 Require explicit permission modes
 - [x] F03 Gate Python workflows on isolated execution
 - [x] F04 Require per-request provider and endpoint consent
-- [ ] F05 Enforce budget admission across delegation paths
+- [x] F05 Enforce budget admission across delegation paths
 - [x] F08 Delete child records and reject late persistence
 - [x] F09 Make conversation ownership immutable
 - [ ] F11 Distinguish cancellation requests from worker acknowledgment
@@ -77,6 +77,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F09 20 repository, route and integration tests passed. Mismatched conversations fail before model calls. Historical turns use fresh linked IDs.
 - F16 5 backend and 19 client tests passed. All 100 generated IDs are distinct and the latest 96 remain accessible.
 - F29 24 scheduled tests passed, including the 11 independently rerun service and API tests. Failed edits leave the encrypted vault unchanged. Scheduling only accepts matching saved settings.
+- F05 96 focused tests passed. One-slot probe launches A only and stops at 10 tokens. Output reservations cover attempts and reconcile reported usage. Unreported input and provider charges cannot be bounded exactly.
 
 ## Known issues
 

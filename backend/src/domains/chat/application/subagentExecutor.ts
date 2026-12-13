@@ -1,3 +1,9 @@
+import {
+  createSpecialistBudget,
+  normalizeSpecialistUsage,
+  type ReserveModelCall,
+  type SpecialistUsage,
+} from "./specialistBudget.js";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import {
@@ -243,6 +249,8 @@ export interface SubagentToolExecutionContext {
 }
 
 export interface AnthropicSubagentLoopParams {
+  maxTokens?: number;
+  reserveModelCall?: ReserveModelCall;
   apiKey: string;
   baseUrl: string;
   model: string;
@@ -508,27 +516,24 @@ export function createSubagentToolCoordinator(
       ...(reason ? { reason } : {}),
     };
   };
-  const recordTurnUsage = (
-    modelId: string,
-    usage?: {
-      inputTokens?: number | undefined;
-      outputTokens?: number | undefined;
-      totalTokens?: number | undefined;
-    }
-  ): { inputTokens: number; outputTokens: number; totalTokens: number } | null => {
-    if (!usage) return null;
-    const inTok = Math.max(0, usage.inputTokens ?? 0);
-    const outTok = Math.max(0, usage.outputTokens ?? 0);
-    const totTok = Math.max(inTok + outTok, usage.totalTokens ?? 0);
-    if (totTok <= 0) return null;
-    cumulativeRunTokens += totTok;
-    cumulativeRunCostUsd += estimateRunCostUsd({
-      modelId,
-      inputTokens: inTok,
-      outputTokens: outTok,
-    });
-    return { inputTokens: inTok, outputTokens: outTok, totalTokens: totTok };
+  const runBudgeted = createSpecialistBudget(() => ({
+    tokens: maxRunTokens - cumulativeRunTokens,
+    usd: maxRunCostUsd - cumulativeRunCostUsd,
+  }));
+  const recordTurnUsage = (modelId: string, usage: SpecialistUsage) => {
+    const measured = normalizeSpecialistUsage(usage);
+    if (!measured) return;
+    cumulativeRunTokens += measured.totalTokens;
+    cumulativeRunCostUsd += estimateRunCostUsd({ modelId, ...measured });
   };
+  const runToolLoop = (options: AnthropicSubagentLoopParams) =>
+    runBudgeted(
+      options.model,
+      options.maxTokens ?? 4096,
+      (usage) => recordTurnUsage(options.model, usage),
+      (maxTokens, reserveModelCall) =>
+        params.runToolLoop({ ...options, maxTokens, reserveModelCall })
+    );
   let activeSubagentTurns = 0;
   const subagentSlotWaiters: Array<() => void> = [];
   const acquireSubagentSlot = async (signal: AbortSignal): Promise<void> => {
@@ -672,7 +677,7 @@ export function createSubagentToolCoordinator(
     if (visited.has(agentId)) return false;
     visited.add(agentId);
     for (const child of getDirectChildren(agentId)) {
-      if (child.record.status === "running") return true;
+      if (child.record.status === "running" || child.record.status === "queued") return true;
       if (
         child.record.status !== "killed" &&
         hasActiveDescendant(child.record.conversationId, visited)
@@ -689,6 +694,7 @@ export function createSubagentToolCoordinator(
         getDirectChildren(null).some(
           (inst) =>
             inst.record.status === "running" ||
+            inst.record.status === "queued" ||
             (inst.record.status !== "killed" &&
               !inst.suppressParentWakeup &&
               hasActiveDescendant(inst.record.conversationId))
@@ -1027,7 +1033,8 @@ export function createSubagentToolCoordinator(
 
     const controller = new AbortController();
     inst.controller = controller;
-    inst.record.status = "running";
+    const queued = activeSubagentTurns >= maxConcurrentSubagents;
+    inst.record.status = queued ? "queued" : "running";
     inst.record.updatedAt = Date.now();
 
     const timeoutSignal = AbortSignal.timeout(timeoutMs);
@@ -1046,7 +1053,7 @@ export function createSubagentToolCoordinator(
       type: "activity",
       id: activityId,
       kind: "agent",
-      summary: `Running ${inst.record.role}`,
+      summary: `${queued ? "Queued" : "Running"} ${inst.record.role}`,
       status: "active",
     });
     if (inst.record.parentAgentId === null && !inst.suppressParentWakeup) {
@@ -1056,7 +1063,7 @@ export function createSubagentToolCoordinator(
         name: inst.record.role,
         role: inst.record.typeName,
         objective: String(inst.pendingMessages[0] ?? inst.steeringQueue[0] ?? inst.record.role),
-        status: "running",
+        status: inst.record.status,
         ...(inst.record.handoffFrom?.length ? { handoffFrom: inst.record.handoffFrom } : {}),
         modelId: inst.record.resolvedModel,
         startedAt: inst.record.startedAt,
@@ -1119,6 +1126,24 @@ export function createSubagentToolCoordinator(
       try {
         await acquireSubagentSlot(combinedSignal);
         slotAcquired = true;
+        combinedSignal.throwIfAborted();
+        if (disposed) return;
+        if (getBudgetSnapshot().exhausted)
+          throw new Error("Run budget limit reached while waiting for a slot.");
+        if (queued) {
+          inst.record.status = "running";
+          inst.record.startedAt = inst.record.updatedAt = Date.now();
+          if (inst.record.parentAgentId === null && !inst.suppressParentWakeup)
+            uiProjector.upsertAgent({
+              id: inst.record.conversationId,
+              name: inst.record.role,
+              role: inst.record.typeName,
+              objective: String(inst.pendingMessages[0] ?? inst.record.role),
+              status: "running",
+              modelId: inst.record.resolvedModel,
+              startedAt: inst.record.startedAt,
+            });
+        }
         while (inst.pendingMessages.length > 0 || inst.steeringQueue.length > 0) {
           if (combinedSignal.aborted || inst.record.status === "killed" || disposed) break;
           const nextUserPrompt =
@@ -1168,7 +1193,7 @@ export function createSubagentToolCoordinator(
               signal: combinedSignal,
               maxTransientRetries: 2,
               invoke: () =>
-                params.runToolLoop({
+                runToolLoop({
                   apiKey: target.apiKey,
                   baseUrl: target.baseUrl,
                   model: target.model,
@@ -1486,7 +1511,7 @@ export function createSubagentToolCoordinator(
 
           if (disposed) return;
           combinedSignal.throwIfAborted();
-          const turnUsage = recordTurnUsage(inst.record.resolvedModel, subResult.usage);
+          const turnUsage = normalizeSpecialistUsage(subResult.usage);
           if (turnUsage) {
             const prev = inst.record.usage;
             inst.record.usage = {
@@ -1671,6 +1696,8 @@ export function createSubagentToolCoordinator(
         inst.activeRunPromise = null;
         if (
           !disposed &&
+          !combinedSignal.aborted &&
+          !getBudgetSnapshot().exhausted &&
           inst.record.status !== "killed" &&
           (inst.pendingMessages.length > 0 || inst.steeringQueue.length > 0)
         ) {
@@ -1738,7 +1765,7 @@ export function createSubagentToolCoordinator(
 
     try {
       const doomLoopGuard = createDoomLoopGuard();
-      const subResult = await params.runToolLoop({
+      const subResult = await runToolLoop({
         apiKey: params.apiKey,
         baseUrl:
           params.baseUrl ||
@@ -1804,7 +1831,6 @@ export function createSubagentToolCoordinator(
           );
         },
       });
-      recordTurnUsage(params.upstreamModelId, subResult.usage);
       params.onProgress?.({
         type: "activity",
         id: activityId,
@@ -2073,13 +2099,16 @@ export function createSubagentToolCoordinator(
       return {
         content: JSON.stringify({
           conversationId: subagentConvId,
-          status: "running",
+          status: instance.record.status,
           typeName: definition.name,
           role,
           modelTier,
           resolvedModel,
           workspace: workspaceMode,
-          note: "Subagent is running in the background; you will be notified automatically when it finishes or replies (do not poll).",
+          note:
+            instance.record.status === "queued"
+              ? "Subagent queued for a concurrency slot."
+              : "Subagent is running in the background; you will be notified automatically when it finishes or replies (do not poll).",
         }),
       };
     }
@@ -2582,7 +2611,7 @@ export function createSubagentToolCoordinator(
         ...swarmToolsForWorker,
       ]);
       const doomLoopGuard = createDoomLoopGuard();
-      const res = await params.runToolLoop({
+      const res = await runToolLoop({
         apiKey: params.apiKey,
         baseUrl:
           params.baseUrl ||
@@ -2645,7 +2674,17 @@ export function createSubagentToolCoordinator(
     signal: params.signal,
     onProgress: params.onProgress,
     onWakeupNotification: (notification) => notifyParent(null, notification, "workflow"),
-    ...(params.runWorkflowLlm ? { runLlmTask: params.runWorkflowLlm } : {}),
+    runLlmTask: params.runWorkflowLlm
+      ? async (options) => {
+          const model = options.model?.trim() || params.upstreamModelId;
+          return runBudgeted(
+            model,
+            4096,
+            (usage) => recordTurnUsage(model, usage),
+            (maxOutputTokens) => params.runWorkflowLlm!({ ...options, maxOutputTokens })
+          );
+        }
+      : undefined,
     runAgentTask: async ({ prompt, role, typeName, model, workspace, signal }) => {
       const invokeResult = await executeScopedTool(
         "invoke_subagent",
@@ -2668,7 +2707,7 @@ export function createSubagentToolCoordinator(
         return { ok: false, text: "", error: "Workflow subagent instance disappeared." };
       }
       const settledRecord = await new Promise<SubagentRecord>((resolve) => {
-        if (inst.record.status !== "running") {
+        if (inst.record.status !== "running" && inst.record.status !== "queued") {
           resolve(inst.record);
           return;
         }
@@ -2756,7 +2795,8 @@ export function createSubagentToolCoordinator(
         cancelAgent: (agentId) => {
           const inst = instances.get(agentId);
           if (inst) {
-            if (inst.record.status !== "running") return "not_running";
+            if (inst.record.status !== "running" && inst.record.status !== "queued")
+              return "not_running";
             void killSubtree(agentId, inst.record.parentAgentId, true);
             return "cancelled";
           }
@@ -2824,7 +2864,8 @@ export function createSubagentToolCoordinator(
         // including descendants of workers that have already settled.
         for (const child of [...instances.values()].reverse()) {
           if (child.record.status === "killed") continue;
-          if (child.record.status === "running") stopInstance(child);
+          if (child.record.status === "running" || child.record.status === "queued")
+            stopInstance(child);
           await releaseInstanceResources(child);
         }
         await closeMcpBindings(params.mcpBindings);

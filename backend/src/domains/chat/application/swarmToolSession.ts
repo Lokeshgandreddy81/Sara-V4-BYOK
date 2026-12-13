@@ -64,6 +64,7 @@ export interface SwarmToolSessionRequest {
   workspaceDir?: string | undefined;
   permissionCoordinator?: RunPermissionCoordinator | undefined;
   sleep?: ((ms: number, signal?: AbortSignal) => Promise<void>) | undefined;
+  reserveModelCall?: import("./specialistBudget.js").ReserveModelCall | undefined;
   onModelCall?: (usage: SwarmToolTurnResult["usage"]) => void;
   consumeSteeringNotes?: () => string[];
   onToolEvent?: (event: {
@@ -214,6 +215,7 @@ export function createSwarmToolSession(params: {
       ): Promise<SwarmToolTurnResult> => {
         if (request.signal.aborted) throw toAbortError(request.signal, "Specialist aborted");
         let result: SwarmToolTurnResult | undefined;
+        let allocation: ReturnType<NonNullable<typeof request.reserveModelCall>> | undefined;
         try {
           result = await runTurnWithResilience({
             signal: request.signal,
@@ -232,21 +234,33 @@ export function createSwarmToolSession(params: {
                   },
                 }
               : {}),
-            invoke: () =>
-              adapter.runToolTurn({
-                messages: allowOverflowRecovery ? [...conversation] : turn.messages,
-                systemPrompt: turn.systemPrompt,
-                tools: turn.tools,
-                signal: request.signal,
-                maxOutputTokens: 2_048,
-              }),
+            invoke: async () => {
+              allocation = request.reserveModelCall?.(2048);
+              try {
+                const response = await adapter.runToolTurn({
+                  messages: allowOverflowRecovery ? [...conversation] : turn.messages,
+                  systemPrompt: turn.systemPrompt,
+                  tools: turn.tools,
+                  signal: request.signal,
+                  maxOutputTokens: allocation?.maxOutputTokens ?? 2048,
+                });
+                return response;
+              } catch (error) {
+                allocation?.finish();
+                throw error;
+              }
+            },
           });
           finalText = result.text || finalText;
           finalStopReason = result.stopReason;
           return result;
         } finally {
           turnUsages.push(result?.usage ?? null);
-          request.onModelCall?.(result?.usage ?? null);
+          try {
+            request.onModelCall?.(result?.usage ?? null);
+          } finally {
+            allocation?.finish();
+          }
         }
       };
 

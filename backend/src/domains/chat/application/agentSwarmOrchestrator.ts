@@ -297,6 +297,7 @@ export interface AgentSessionRequest {
   signal?: AbortSignal | undefined;
   remainingBudgetMs: () => number;
   budgetLimits?: SwarmToolSessionBudgetLimits | undefined;
+  reserveModelCall?: import("./specialistBudget.js").ReserveModelCall | undefined;
   onModelCall?: ((usage: NonNullable<LlmGenerateResult["usage"]> | null) => void) | undefined;
   onDelta?: ((delta: string) => void) | undefined;
   onToolEvent?: ((event: AgentSessionToolActivity) => void) | undefined;

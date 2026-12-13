@@ -341,17 +341,13 @@ async function runAnthropicSkillsToolLoop(params: {
             allowLocalHttpForTests: params.options.allowLocalHttpForTests,
           }) ?? (switchingProvider ? null : primaryAdapter);
         if (!subAdapter) {
-          if (!switchingProvider && params.effectiveProvider === "anthropic") {
-            return runAnthropicToolLoop({
-              ...loopParams,
-              repo: params.skillRepo,
-            });
-          }
           throw new Error(`No tool adapter available for provider '${params.effectiveProvider}'.`);
         }
         const subWorkspaceDir = loopParams.workspaceDir ?? params.sandboxPaths?.workspaceDir;
         return runProviderToolLoop({
           adapter: subAdapter,
+          ...(loopParams.maxTokens ? { maxTokens: loopParams.maxTokens } : {}),
+          ...(loopParams.reserveModelCall ? { reserveModelCall: loopParams.reserveModelCall } : {}),
           messages: loopParams.messages,
           systemInstruction: loopParams.systemInstruction,
           conversationId: loopParams.conversationId,
@@ -381,7 +377,7 @@ async function runAnthropicSkillsToolLoop(params: {
             })),
         });
       },
-      runWorkflowLlm: async ({ prompt, system, model, signal }) => {
+      runWorkflowLlm: async ({ prompt, system, model, signal, maxOutputTokens }) => {
         const modelParams = resolveWorkflowLlmModelParams(model, {
           modelId: params.modelId,
           customModel: params.customModel,
@@ -392,6 +388,7 @@ async function runAnthropicSkillsToolLoop(params: {
         try {
           const res = await generateMultiProviderChat({
             ...modelParams,
+            ...(maxOutputTokens ? { maxOutputTokens } : {}),
             injectedApiKey: params.options.injectedApiKey,
             injectedBaseUrl: params.options.injectedBaseUrl,
             allowLocalHttpForTests: params.options.allowLocalHttpForTests,
@@ -399,7 +396,7 @@ async function runAnthropicSkillsToolLoop(params: {
             systemInstruction: system?.trim() || "Respond clearly and concisely.",
             signal,
           });
-          return { ok: true, text: res.text };
+          return { ok: true, text: res.text, usage: res.usage };
         } catch (error) {
           const errorMessage = error instanceof Error ? error.message : String(error);
           const failureKind = classifyProviderFailure(error, signal.aborted);
@@ -849,6 +846,7 @@ async function createSwarmRuntime(params: {
         ...(request.budgetLimits ? { budgetLimits: request.budgetLimits } : {}),
         ...(workspaceDir ? { workspaceDir } : {}),
         permissionCoordinator: ensurePermissionCoordinator(),
+        ...(request.reserveModelCall ? { reserveModelCall: request.reserveModelCall } : {}),
         ...(request.onModelCall ? { onModelCall: request.onModelCall } : {}),
         ...(request.onToolEvent ? { onToolEvent: request.onToolEvent } : {}),
         ...(request.onWrapUp ? { onWrapUp: request.onWrapUp } : {}),

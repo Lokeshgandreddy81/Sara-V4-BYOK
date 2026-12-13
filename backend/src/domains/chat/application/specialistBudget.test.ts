@@ -1,0 +1,149 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createSubagentToolCoordinator } from "./subagentExecutor.js";
+import { createSpecialistBudget } from "./specialistBudget.js";
+import { runProviderToolLoop } from "./providerToolLoop.js";
+
+test("one slot and ten tokens admit only A across queued, new and legacy calls", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "sara-budget-"));
+  let release!: () => void;
+  const blocked = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let calls = 0;
+  const coordinator = createSubagentToolCoordinator({
+    conversationId: "budget",
+    apiKey: "fixture",
+    upstreamModelId: "claude-sonnet-4-5",
+    sandboxBaseDir: dir,
+    parentWorkspaceDir: join(dir, "workspace"),
+    baseSubagentTools: [],
+    maxRunTokens: 10,
+    maxConcurrentSubagents: 1,
+    runToolLoop: async ({ maxTokens }) => {
+      calls++;
+      assert.equal(maxTokens, 10);
+      await blocked;
+      return { finalText: "Done.", usage: { inputTokens: 5, outputTokens: 5, totalTokens: 10 } };
+    },
+    executeSandboxTool: async () => ({ content: "" }),
+  });
+  try {
+    for (const Role of ["A", "B"])
+      await coordinator.executeTool("invoke_subagent", {
+        Role,
+        Prompt: "Read the supplied context.",
+      });
+    assert.deepEqual(
+      coordinator.listDirectRecords().map((r) => r.status),
+      ["running", "queued"]
+    );
+    assert.deepEqual(
+      coordinator.getSwarmStateSnapshot()?.agents.map((r) => r.status),
+      ["running", "queued"]
+    );
+    release();
+    for (let i = 0; i < 100 && coordinator.hasActiveSubagents(); i++)
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.deepEqual(
+      coordinator.listDirectRecords().map((r) => r.status),
+      ["completed", "failed"]
+    );
+    assert.equal(
+      (await coordinator.executeTool("invoke_subagent", { Role: "C", Prompt: "Check." })).isError,
+      true
+    );
+    assert.equal(
+      (await coordinator.executeTool("Subagent", { role: "D", prompt: "Check." })).isError,
+      true
+    );
+    assert.equal(calls, 1);
+    assert.equal(coordinator.getBudgetSnapshot().tokensUsed, 10);
+  } finally {
+    release();
+    await coordinator.dispose();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("in-flight reservations share capacity and release it on failure", async () => {
+  const run = createSpecialistBudget(() => ({ tokens: 10, usd: 1 }));
+  const limits: number[] = [];
+  const first = run(
+    "fixture",
+    8,
+    () => {},
+    async (cap) => {
+      limits.push(cap);
+      throw Error("fixture failure");
+    }
+  );
+  const second = run(
+    "fixture",
+    8,
+    () => {},
+    async (cap) => {
+      limits.push(cap);
+      return { usage: { totalTokens: 1 } };
+    }
+  );
+  await assert.rejects(first, /fixture failure/);
+  await second;
+  await run(
+    "fixture",
+    10,
+    () => {},
+    async (cap) => {
+      limits.push(cap);
+      return { usage: { totalTokens: 1 } };
+    }
+  );
+  assert.deepEqual(limits, [8, 2, 10]);
+});
+
+test("each provider retry and continuation reserves again and charges only actual usage", async () => {
+  let used = 0;
+  const run = createSpecialistBudget(() => ({ tokens: 10 - used, usd: 1 }));
+  const limits: number[] = [];
+  await assert.rejects(
+    run(
+      "fixture",
+      4096,
+      (usage) => {
+        used += usage.totalTokens ?? 0;
+      },
+      (maxTokens, reserveModelCall) =>
+        runProviderToolLoop({
+          maxTokens,
+          reserveModelCall,
+          conversationId: "fixture",
+          messages: [{ role: "user", content: "Read" }],
+          systemInstruction: "Read",
+          tools: [],
+          executeCustomTool: () => ({ content: "" }),
+          sleep: async () => {},
+          adapter: {
+            providerId: "google",
+            modelUsed: "fixture",
+            async runToolTurn({ maxOutputTokens }) {
+              limits.push(maxOutputTokens!);
+              if (limits.length === 1) throw new Error("HTTP 503 Service Unavailable");
+              const totalTokens = limits.length === 2 ? 7 : 3;
+              return {
+                text: "Continue",
+                toolCalls: [],
+                stopReason: "max_tokens",
+                usage: { inputTokens: 0, outputTokens: totalTokens, totalTokens },
+              };
+            },
+          },
+        })
+    ),
+    /budget limit/
+  );
+  assert.deepEqual(limits, [10, 10, 3]);
+  assert.equal(used, 10);
+});

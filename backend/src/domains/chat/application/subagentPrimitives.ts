@@ -13,7 +13,7 @@ export type SubagentModelTier = (typeof SUBAGENT_MODEL_TIERS)[number];
 export const SUBAGENT_WORKSPACE_MODES = ["inherit", "branch", "share"] as const;
 export type SubagentWorkspaceMode = (typeof SUBAGENT_WORKSPACE_MODES)[number];
 
-export type SubagentStatus = "running" | "idle" | "completed" | "failed" | "killed";
+export type SubagentStatus = "queued" | "running" | "idle" | "completed" | "failed" | "killed";
 
 export interface SubagentDefinition {
   name: string;
