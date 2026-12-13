@@ -1,5 +1,6 @@
 import { lookup } from "node:dns/promises";
 import { isIP, type LookupFunction } from "node:net";
+import { BedrockEventStream } from "./bedrockEventStream.js";
 import { Agent } from "undici";
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
@@ -648,21 +649,53 @@ export async function generateMultiProviderChatStream(
     }
     modelUsed = upstreamModelId;
   } else if (provider === "amazon-bedrock") {
-    // Converse streaming uses AWS's binary event-stream framing; one Converse call delivered as a
-    // single delta keeps the adapter on plain JSON.
-    const generated = await callBedrockConverse({
-      apiKey,
-      baseUrl,
-      model: upstreamModelId,
-      messages: params.messages,
-      systemInstruction: params.systemInstruction,
-      maxTokens,
-      images: allImages,
-      signal: params.signal,
-    });
-    usage = generated.usage;
-    providerFinishReason = generated.finishReason;
-    if (generated.text) emitDelta(generated.text);
+    const response = await fetchBedrockConverse(
+      {
+        apiKey,
+        baseUrl,
+        model: upstreamModelId,
+        messages: params.messages,
+        systemInstruction: params.systemInstruction,
+        maxTokens,
+        images: allImages,
+        signal: params.signal,
+      },
+      "converse-stream"
+    );
+    if (!response.body) throw new Error("Provider returned no streaming body.");
+    const reader = response.body.getReader();
+    const events = new BedrockEventStream();
+    let reachedEnd = false;
+    try {
+      while (true) {
+        const { value, done } = await readStreamChunkWithTimeout(reader, params.signal);
+        if (done) {
+          reachedEnd = true;
+          events.finish();
+          break;
+        }
+        for (const { type, payload } of events.push(value)) {
+          if (type === "contentBlockDelta" && typeof payload.delta?.text === "string") {
+            emitDelta(payload.delta.text);
+          } else if (type === "messageStop") {
+            providerFinishReason = safeProviderReason(payload.stopReason);
+          } else if (type === "metadata" && payload.usage) {
+            const counts = payload.usage;
+            usage = normalizeUsage(
+              counts.inputTokens,
+              counts.outputTokens,
+              counts.totalTokens,
+              counts.cacheReadInputTokens
+            );
+          }
+        }
+      }
+    } catch (error) {
+      recoverInterruptedStream(error);
+    } finally {
+      if (!reachedEnd) await cancelStreamReaderBounded(reader);
+      reader.releaseLock();
+    }
   } else if (provider === "anthropic") {
     const response = await fetchProvider(`${baseUrl.replace(/\/+$/, "")}/messages`, {
       method: "POST",
@@ -1832,7 +1865,7 @@ export function buildBedrockMessages(
  * Calls Amazon Bedrock's Converse API with a Bedrock API key (Bearer). Requests go through
  * `fetchProvider`, so the SSRF and DNS-pinning rules apply as for every other provider.
  */
-async function callBedrockConverse(params: {
+type BedrockParams = {
   apiKey: string;
   baseUrl: string;
   model: string;
@@ -1841,9 +1874,14 @@ async function callBedrockConverse(params: {
   maxTokens: number;
   images?: PreparedImage[];
   signal?: AbortSignal | undefined;
-}): Promise<{ text: string; usage?: LlmGenerateResult["usage"]; finishReason?: string }> {
+};
+
+async function fetchBedrockConverse(
+  params: BedrockParams,
+  operation: "converse" | "converse-stream"
+) {
   const cleanApiKey = params.apiKey.replace(/[^\x21-\x7E]/g, "");
-  const endpoint = `${params.baseUrl.replace(/\/+$/, "")}/model/${encodeURIComponent(params.model)}/converse`;
+  const endpoint = `${params.baseUrl.replace(/\/+$/, "")}/model/${encodeURIComponent(params.model)}/${operation}`;
   const response = await fetchProvider(endpoint, {
     method: "POST",
     ...(params.signal ? { signal: params.signal } : {}),
@@ -1859,6 +1897,13 @@ async function callBedrockConverse(params: {
     const safeErr = redactSecretsString(errBody || response.statusText);
     throw new Error(`Provider API error (${response.status}): ${safeErr}`);
   }
+  return response;
+}
+
+async function callBedrockConverse(
+  params: BedrockParams
+): Promise<{ text: string; usage?: LlmGenerateResult["usage"]; finishReason?: string }> {
+  const response = await fetchBedrockConverse(params, "converse");
   const data = (await response.json()) as {
     output?: { message?: { content?: Array<{ text?: unknown }> } };
     stopReason?: unknown;

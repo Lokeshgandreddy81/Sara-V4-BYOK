@@ -1,3 +1,4 @@
+import { crc32 } from "node:zlib";
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import dns from "node:dns/promises";
@@ -506,6 +507,69 @@ test("Google Vertex AI reuses the Gemini adapter with express keys or OAuth acce
   assert.equal(requests.at(-1)?.headers.get("authorization"), null);
 });
 
+function bedrockFrame(type: string, payload: object, exception = false) {
+  const headers = Buffer.concat(
+    Object.entries({
+      ":message-type": exception ? "exception" : "event",
+      ":content-type": "application/json",
+      [exception ? ":exception-type" : ":event-type"]: type,
+    }).map(([name, value]) =>
+      Buffer.concat([
+        Buffer.from([name.length]),
+        Buffer.from(name),
+        Buffer.from([7, 0, value.length]),
+        Buffer.from(value),
+      ])
+    )
+  );
+  const body = Buffer.from(JSON.stringify(payload));
+  const frame = Buffer.alloc(16 + headers.length + body.length);
+  frame.writeUInt32BE(frame.length);
+  frame.writeUInt32BE(headers.length, 4);
+  frame.writeUInt32BE(crc32(frame.subarray(0, 8)), 8);
+  headers.copy(frame, 12);
+  body.copy(frame, 12 + headers.length);
+  frame.writeUInt32BE(crc32(frame.subarray(0, -4)), frame.length - 4);
+  return frame;
+}
+
+test("Bedrock rejects stream exceptions, damaged checksums and truncated frames without replay", async (t) => {
+  const stop = bedrockFrame("messageStop", { stopReason: "end_turn" });
+  const damaged = Buffer.from(stop);
+  damaged.writeUInt32BE(0, damaged.length - 4);
+  const badPrelude = Buffer.from(stop);
+  badPrelude.writeUInt32BE(0, 8);
+  let frame = stop;
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => new Response(frame));
+  const malformed = /malformed streaming data/;
+  const cases = [
+    [
+      bedrockFrame("throttlingException", { message: "secret" }, true),
+      /^Error: Provider API error \(429\): Bedrock stream failed\.$/,
+    ],
+    [damaged, malformed],
+    [badPrelude, malformed],
+    [stop.subarray(0, -2), malformed],
+  ] as const;
+  for (const [bytes, expected] of cases) {
+    frame = bytes;
+    await assert.rejects(
+      generateMultiProviderChatStream(
+        {
+          modelId: getChatModelsForProvider("amazon-bedrock")[0]!.id,
+          messages: [{ role: "user", content: "hello" }],
+          systemInstruction: "",
+          injectedApiKey: "ABSK-fixture",
+          injectedBaseUrl: "https://1.1.1.1",
+        },
+        () => assert.fail("unexpected token")
+      ),
+      expected
+    );
+  }
+  assert.equal(fetchMock.mock.callCount(), cases.length);
+});
+
 test("Amazon Bedrock uses the Converse API through fetchProvider with Bearer API keys", async (t) => {
   const requests: Array<{ url: string; headers: Headers; body: Record<string, unknown> }> = [];
   t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -514,6 +578,29 @@ test("Amazon Bedrock uses the Converse API through fetchProvider with Bearer API
       headers: new Headers(init?.headers),
       body: JSON.parse(String(init?.body)) as Record<string, unknown>,
     });
+    if (String(input).endsWith("/converse-stream")) {
+      const bytes = Buffer.concat([
+        bedrockFrame("messageStart", { role: "assistant" }),
+        bedrockFrame("contentBlockDelta", { delta: { text: "bedrock " } }),
+        bedrockFrame("contentBlockDelta", { delta: { text: "reply 🌎" } }),
+        bedrockFrame("messageStop", { stopReason: "end_turn" }),
+        bedrockFrame("metadata", {
+          usage: { inputTokens: 12, outputTokens: 3, totalTokens: 15, cacheReadInputTokens: 4 },
+        }),
+      ]);
+      const split = bytes.indexOf("🌎") + 1;
+      return new Response(
+        new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(bytes.subarray(0, 5));
+            controller.enqueue(bytes.subarray(5, split));
+            controller.enqueue(bytes.subarray(split));
+            controller.close();
+          },
+        }),
+        { headers: { "Content-Type": "application/vnd.amazon.eventstream" } }
+      );
+    }
     return Response.json({
       output: {
         message: { role: "assistant", content: [{ text: "bedrock " }, { text: "reply" }] },
@@ -566,16 +653,26 @@ test("Amazon Bedrock uses the Converse API through fetchProvider with Bearer API
     { image: { format: "jpeg", source: { bytes: "aGVsbG8=" } } },
   ]);
 
-  // Streaming delivers the Converse reply as one delta.
   const deltas: string[] = [];
   const streamed = await generateMultiProviderChatStream(base, (delta) => deltas.push(delta));
-  assert.deepEqual(deltas, ["bedrock reply"]);
-  assert.equal(streamed.text, "bedrock reply");
+  assert.deepEqual(deltas, ["bedrock ", "reply 🌎"]);
+  assert.equal(streamed.text, "bedrock reply 🌎");
+  assert.equal(streamed.finishReason, "END_TURN");
+  assert.deepEqual(streamed.usage, { ...result.usage, cachedTokens: 4 });
+  assert.equal(requests[1]!.url, request.url + "-stream");
+  assert.equal(requests[1]!.headers.get("authorization"), "Bearer ABSK-fixture");
+  assert.deepEqual(requests[1]!.body, request.body);
 
   // SSRF rules still apply: a private endpoint is refused before any request is sent.
   const before = requests.length;
   await assert.rejects(
     generateMultiProviderChat({ ...base, injectedBaseUrl: "https://10.0.0.5" }),
+    /private or local network/
+  );
+  await assert.rejects(
+    generateMultiProviderChatStream({ ...base, injectedBaseUrl: "https://10.0.0.5" }, () =>
+      assert.fail()
+    ),
     /private or local network/
   );
   assert.equal(requests.length, before);
