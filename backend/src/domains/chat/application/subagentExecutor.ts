@@ -40,7 +40,7 @@ import {
   normalizeSubagentWorkspaceMode,
   prepareSubagentWorkspace,
   resolveDefaultSubagentTier,
-  resolveSubagentModel,
+  resolveSubagentModelTarget,
   type SkillSubagentSpecInput,
   type SubagentDecisionAxis,
   type SubagentDefinition,
@@ -85,7 +85,13 @@ import {
   normalizeHandoffIds,
   type BatchDecisionDiagnostics,
 } from "./unifiedHandoffBridge.js";
-import { estimateRunCostUsd, resolveSameProviderFallbackModel } from "./swarmModelTier.js";
+import {
+  accumulateSubagentAccounting,
+  calculateCallCostAccounting,
+  resolveCatalogModelPricing,
+  resolveSameProviderFallbackModel,
+  type ModelPricingRates,
+} from "./swarmModelTier.js";
 import {
   defaultProviderCircuitBreaker,
   resolveCrossProviderFallbackTarget,
@@ -255,6 +261,7 @@ export interface AnthropicSubagentLoopParams {
   apiKey: string;
   baseUrl: string;
   model: string;
+  catalogModelId?: string | undefined;
   provider?: ProviderId | undefined;
   messages: Array<{ role: "user" | "assistant"; content: unknown }>;
   systemInstruction: string;
@@ -280,6 +287,7 @@ export interface AnthropicSubagentLoopParams {
 
 export interface CreateAnthropicCustomToolExecutorParams {
   upstreamModelId: string;
+  parentCatalogModelId?: string | undefined;
   scheduledModel?: ScheduledModel | undefined;
   providerId?: ProviderId | undefined;
   conversationId: string;
@@ -302,6 +310,14 @@ export interface CreateAnthropicCustomToolExecutorParams {
   maxConcurrentSubagents?: number | undefined;
   maxRunTokens?: number | undefined;
   maxRunCostUsd?: number | undefined;
+  hardDollarMode?: boolean | undefined;
+  requestUnknownRateBound?:
+    | ((target: {
+        modelId: string;
+        catalogModelId?: string;
+        providerId?: ProviderId;
+      }) => Promise<ModelPricingRates | null> | ModelPricingRates | null)
+    | undefined;
   crossProviderFallbacks?: readonly CrossProviderFallbackCandidate[] | undefined;
   providerCircuitBreaker?: ProviderCircuitBreaker | undefined;
   skillAgents?: ReadonlyArray<SkillSubagentSpecInput> | undefined;
@@ -324,6 +340,7 @@ export interface CreateAnthropicCustomToolExecutorParams {
           inputTokens?: number | undefined;
           outputTokens?: number | undefined;
           totalTokens?: number | undefined;
+          billedCostUsd?: number | undefined;
         }
       | undefined;
   }>;
@@ -405,6 +422,10 @@ export interface SubagentRunBudgetSnapshot {
   maxTokens: number;
   costUsd: number;
   maxCostUsd: number;
+  unpricedTokens?: number | undefined;
+  pricingStatus?: "estimated" | "unpriced" | "partial" | undefined;
+  billedCostUsd?: number | undefined;
+  hardDollarMode?: boolean | undefined;
   exhausted: boolean;
   reason?: string;
 }
@@ -488,6 +509,54 @@ export function createSubagentToolCoordinator(
       : Number.isFinite(envMaxRunTokens) && envMaxRunTokens > 0
         ? Math.floor(envMaxRunTokens)
         : DEFAULT_MAX_RUN_TOKENS;
+  const parentCatalogModelId =
+    params.parentCatalogModelId ??
+    (params.scheduledModel?.model && params.scheduledModel.model !== "custom-model"
+      ? params.scheduledModel.model
+      : undefined);
+  const parentProviderId =
+    params.providerId ??
+    params.scheduledModel?.customProvider ??
+    inferProviderFromModel(parentCatalogModelId ?? params.upstreamModelId);
+  const hardDollarMode =
+    params.hardDollarMode ??
+    (process.env["SWARM_HARD_DOLLAR_MODE"]?.trim().toLowerCase() === "true" ||
+      (typeof params.maxRunCostUsd === "number" &&
+        Number.isFinite(params.maxRunCostUsd) &&
+        params.maxRunCostUsd > 0 &&
+        params.maxRunTokens === undefined));
+  const approvedRateBounds = new Map<string, ModelPricingRates>();
+  const rateBoundKey = (target: {
+    modelId: string;
+    catalogModelId?: string | undefined;
+    providerId?: ProviderId | undefined;
+  }) => `${target.providerId ?? ""}:${target.catalogModelId ?? target.modelId}`;
+  const resolveOrRequestRateBound = async (target: {
+    modelId: string;
+    catalogModelId?: string | undefined;
+    providerId?: ProviderId | undefined;
+  }): Promise<ModelPricingRates | null> => {
+    const key = rateBoundKey(target);
+    const cached = approvedRateBounds.get(key);
+    if (cached) return cached;
+    if (!params.requestUnknownRateBound) return null;
+    const bound = await params.requestUnknownRateBound({
+      modelId: target.modelId,
+      ...(target.catalogModelId ? { catalogModelId: target.catalogModelId } : {}),
+      ...(target.providerId ? { providerId: target.providerId } : {}),
+    });
+    if (
+      bound &&
+      Number.isFinite(bound.inputUsdPerMillion) &&
+      bound.inputUsdPerMillion >= 0 &&
+      Number.isFinite(bound.outputUsdPerMillion) &&
+      bound.outputUsdPerMillion >= 0
+    ) {
+      approvedRateBounds.set(key, bound);
+      return bound;
+    }
+    return null;
+  };
   const envMaxRunCostUsd = Number(process.env["SWARM_MAX_RUN_COST_USD"]);
   const maxRunCostUsd =
     typeof params.maxRunCostUsd === "number" &&
@@ -499,6 +568,11 @@ export function createSubagentToolCoordinator(
         : DEFAULT_MAX_RUN_COST_USD;
   let cumulativeRunTokens = 0;
   let cumulativeRunCostUsd = 0;
+  let hasEstimatedCost = false;
+  let cumulativeUnpricedTokens = 0;
+  let cumulativeBilledCostUsd = 0;
+  let allCallsHaveBilledCost = true;
+  let callsMeasured = 0;
   let budgetNoticeEmitted = false;
   const getBudgetSnapshot = (): SubagentRunBudgetSnapshot => {
     const tokenExceeded = cumulativeRunTokens >= maxRunTokens;
@@ -509,30 +583,95 @@ export function createSubagentToolCoordinator(
       : costExceeded
         ? `Cost cap reached ($${cumulativeRunCostUsd.toFixed(4)} / $${maxRunCostUsd.toFixed(2)} USD).`
         : undefined;
+    const pricingStatus =
+      callsMeasured === 0
+        ? undefined
+        : cumulativeUnpricedTokens > 0 && hasEstimatedCost
+          ? ("partial" as const)
+          : cumulativeUnpricedTokens > 0
+            ? ("unpriced" as const)
+            : ("estimated" as const);
     return {
       tokensUsed: cumulativeRunTokens,
       maxTokens: maxRunTokens,
       costUsd: Number(cumulativeRunCostUsd.toFixed(6)),
       maxCostUsd: maxRunCostUsd,
+      ...(callsMeasured > 0
+        ? {
+            unpricedTokens: cumulativeUnpricedTokens,
+            pricingStatus,
+            ...(allCallsHaveBilledCost
+              ? { billedCostUsd: Number(cumulativeBilledCostUsd.toFixed(6)) }
+              : {}),
+          }
+        : {}),
+      ...(hardDollarMode ? { hardDollarMode: true } : {}),
       exhausted,
       ...(reason ? { reason } : {}),
     };
   };
-  const runBudgeted = createSpecialistBudget(() => ({
-    tokens: maxRunTokens - cumulativeRunTokens,
-    usd: maxRunCostUsd - cumulativeRunCostUsd,
-  }));
-  const recordTurnUsage = (modelId: string, usage: SpecialistUsage) => {
+  const runBudgeted = createSpecialistBudget(
+    () => ({
+      tokens: maxRunTokens - cumulativeRunTokens,
+      usd: maxRunCostUsd - cumulativeRunCostUsd,
+    }),
+    {
+      hardDollarMode,
+      ...(hardDollarMode ? { requestUnknownRateBound: resolveOrRequestRateBound } : {}),
+    }
+  );
+  const recordTurnUsage = (
+    target: {
+      modelId: string;
+      catalogModelId?: string | undefined;
+      providerId?: ProviderId | undefined;
+    },
+    usage: SpecialistUsage,
+    rateBound?: ModelPricingRates
+  ) => {
     const measured = normalizeSpecialistUsage(usage);
     if (!measured) return;
-    cumulativeRunTokens += measured.totalTokens;
-    cumulativeRunCostUsd += estimateRunCostUsd({ modelId, ...measured });
+    const accounting = calculateCallCostAccounting({
+      modelId: target.modelId,
+      catalogModelId: target.catalogModelId,
+      providerId: target.providerId,
+      inputTokens: measured.inputTokens,
+      outputTokens: measured.outputTokens,
+      totalTokens: measured.totalTokens,
+      billedCostUsd: measured.billedCostUsd,
+      rateBound: rateBound ?? approvedRateBounds.get(rateBoundKey(target)),
+    });
+    callsMeasured += 1;
+    cumulativeRunTokens += accounting.usage.totalTokens;
+    if (accounting.estimatedCostUsd !== undefined) {
+      hasEstimatedCost = true;
+      cumulativeRunCostUsd += accounting.estimatedCostUsd;
+    }
+    cumulativeUnpricedTokens += accounting.unpricedTokens;
+    if (accounting.billedCostUsd !== undefined && allCallsHaveBilledCost) {
+      cumulativeBilledCostUsd += accounting.billedCostUsd;
+    } else {
+      allCallsHaveBilledCost = false;
+    }
   };
   const runToolLoop = (options: AnthropicSubagentLoopParams) =>
     runBudgeted(
-      options.model,
+      {
+        modelId: options.model,
+        ...(options.catalogModelId ? { catalogModelId: options.catalogModelId } : {}),
+        ...(options.provider ? { providerId: options.provider } : {}),
+      },
       options.maxTokens ?? 4096,
-      (usage) => recordTurnUsage(options.model, usage),
+      (usage, resolvedBound) =>
+        recordTurnUsage(
+          {
+            modelId: options.model,
+            ...(options.catalogModelId ? { catalogModelId: options.catalogModelId } : {}),
+            ...(options.provider ? { providerId: options.provider } : {}),
+          },
+          usage,
+          resolvedBound
+        ),
       (maxTokens, reserveModelCall) =>
         params.runToolLoop({ ...options, maxTokens, reserveModelCall })
     );
@@ -1021,6 +1160,7 @@ export function createSubagentToolCoordinator(
         role: inst.record.typeName,
         objective: inst.record.role,
         status: "cancelled",
+        ...agentAccountingPayload(inst.record),
         startedAt: inst.record.startedAt,
         durationMs: Math.max(0, inst.record.updatedAt - inst.record.startedAt),
         summary: "Killed by coordinator",
@@ -1029,6 +1169,18 @@ export function createSubagentToolCoordinator(
 
     return { killed: true, deletedWorkspace };
   };
+
+  const agentAccountingPayload = (record: SubagentRecord) => ({
+    modelId: record.resolvedModel,
+    ...(record.providerId ? { providerId: record.providerId } : {}),
+    ...(record.catalogModelId ? { catalogModelId: record.catalogModelId } : {}),
+    ...(record.usage ? { usage: record.usage } : {}),
+    ...(record.pricingStatus ? { pricingStatus: record.pricingStatus } : {}),
+    ...(record.pricingVersion ? { pricingVersion: record.pricingVersion } : {}),
+    ...(record.estimatedCostUsd !== undefined ? { estimatedCostUsd: record.estimatedCostUsd } : {}),
+    ...(record.unpricedTokens !== undefined ? { unpricedTokens: record.unpricedTokens } : {}),
+    ...(record.billedCostUsd !== undefined ? { billedCostUsd: record.billedCostUsd } : {}),
+  });
 
   const runInstanceTurn = (inst: ManagedSubagentInstance): void => {
     if (inst.activeRunPromise || inst.record.status === "killed" || disposed) return;
@@ -1067,7 +1219,7 @@ export function createSubagentToolCoordinator(
         objective: String(inst.pendingMessages[0] ?? inst.steeringQueue[0] ?? inst.record.role),
         status: inst.record.status,
         ...(inst.record.handoffFrom?.length ? { handoffFrom: inst.record.handoffFrom } : {}),
-        modelId: inst.record.resolvedModel,
+        ...agentAccountingPayload(inst.record),
         startedAt: inst.record.startedAt,
       });
     }
@@ -1142,7 +1294,7 @@ export function createSubagentToolCoordinator(
               role: inst.record.typeName,
               objective: String(inst.pendingMessages[0] ?? inst.record.role),
               status: "running",
-              modelId: inst.record.resolvedModel,
+              ...agentAccountingPayload(inst.record),
               startedAt: inst.record.startedAt,
             });
         }
@@ -1179,7 +1331,7 @@ export function createSubagentToolCoordinator(
               role: inst.record.typeName,
               objective: inst.record.role,
               status: "running",
-              modelId: inst.record.resolvedModel,
+              ...agentAccountingPayload(inst.record),
               startedAt: inst.record.startedAt,
               summary: liveStreamBuffer,
               skipPersistence: true,
@@ -1187,6 +1339,7 @@ export function createSubagentToolCoordinator(
           };
           const invokeLoopForTarget = (target: {
             model: string;
+            catalogModelId?: string | undefined;
             provider: ProviderId;
             apiKey: string;
             baseUrl: string;
@@ -1199,6 +1352,7 @@ export function createSubagentToolCoordinator(
                   apiKey: target.apiKey,
                   baseUrl: target.baseUrl,
                   model: target.model,
+                  ...(target.catalogModelId ? { catalogModelId: target.catalogModelId } : {}),
                   provider: target.provider,
                   messages: [...inst.messages],
                   systemInstruction: buildSubagentSystemInstruction(
@@ -1360,15 +1514,24 @@ export function createSubagentToolCoordinator(
                   inputTokens?: number | undefined;
                   outputTokens?: number | undefined;
                   totalTokens?: number | undefined;
+                  billedCostUsd?: number | undefined;
                 }
               | undefined;
           };
-          const primaryProvider =
-            params.providerId ?? inferProviderFromModel(inst.record.resolvedModel);
+          const primaryProvider = inst.record.providerId ?? parentProviderId;
           const primaryBaseUrl =
             params.baseUrl ||
             PROVIDER_CATALOG[primaryProvider]?.defaultBaseUrl ||
             PROVIDER_CATALOG.anthropic.defaultBaseUrl;
+          let activeTarget: {
+            modelId: string;
+            catalogModelId?: string | undefined;
+            providerId: ProviderId;
+          } = {
+            modelId: inst.record.resolvedModel,
+            catalogModelId: inst.record.catalogModelId,
+            providerId: primaryProvider,
+          };
           const tryCrossProvider = (reason: string) => {
             const cross = resolveCrossProviderFallbackTarget({
               primaryProvider,
@@ -1377,7 +1540,30 @@ export function createSubagentToolCoordinator(
               userId: params.userId,
             });
             if (!cross) return null;
+            const crossPricing = resolveCatalogModelPricing({
+              modelId: cross.modelId,
+              providerId: cross.provider,
+            });
             inst.record.resolvedModel = cross.modelId;
+            inst.record.providerId = cross.provider;
+            if (crossPricing.catalogModelId) {
+              inst.record.catalogModelId = crossPricing.catalogModelId;
+            } else {
+              delete inst.record.catalogModelId;
+            }
+            if (crossPricing.pricingVersion) {
+              inst.record.pricingVersion = crossPricing.pricingVersion;
+            } else {
+              delete inst.record.pricingVersion;
+            }
+            if (!inst.record.usage) {
+              inst.record.pricingStatus = crossPricing.pricingStatus;
+            }
+            activeTarget = {
+              modelId: cross.modelId,
+              catalogModelId: crossPricing.catalogModelId,
+              providerId: cross.provider,
+            };
             inst.record.logs.push({
               timestamp: Date.now(),
               event: "invoked",
@@ -1393,7 +1579,7 @@ export function createSubagentToolCoordinator(
                 ...(inst.record.handoffFrom?.length
                   ? { handoffFrom: inst.record.handoffFrom }
                   : {}),
-                modelId: cross.modelId,
+                ...agentAccountingPayload(inst.record),
                 startedAt: inst.record.startedAt,
               });
               uiProjector.appendMessage({
@@ -1413,6 +1599,7 @@ export function createSubagentToolCoordinator(
           if (preRoutedCross) {
             subResult = await invokeLoopForTarget({
               model: preRoutedCross.modelId,
+              catalogModelId: activeTarget.catalogModelId,
               provider: preRoutedCross.provider,
               apiKey: preRoutedCross.apiKey,
               baseUrl: preRoutedCross.baseUrl,
@@ -1422,6 +1609,7 @@ export function createSubagentToolCoordinator(
             try {
               subResult = await invokeLoopForTarget({
                 model: inst.record.resolvedModel,
+                catalogModelId: inst.record.catalogModelId,
                 provider: primaryProvider,
                 apiKey: params.apiKey!,
                 baseUrl: primaryBaseUrl,
@@ -1454,7 +1642,27 @@ export function createSubagentToolCoordinator(
                   : null;
 
               if (fallbackModel) {
+                const fallbackPricing = resolveCatalogModelPricing({
+                  modelId: fallbackModel,
+                  catalogModelId: fallbackModel,
+                  providerId: primaryProvider,
+                });
                 inst.record.resolvedModel = fallbackModel;
+                inst.record.providerId = primaryProvider;
+                if (fallbackPricing.catalogModelId) {
+                  inst.record.catalogModelId = fallbackPricing.catalogModelId;
+                }
+                if (fallbackPricing.pricingVersion) {
+                  inst.record.pricingVersion = fallbackPricing.pricingVersion;
+                }
+                if (!inst.record.usage) {
+                  inst.record.pricingStatus = fallbackPricing.pricingStatus;
+                }
+                activeTarget = {
+                  modelId: fallbackModel,
+                  catalogModelId: fallbackPricing.catalogModelId,
+                  providerId: primaryProvider,
+                };
                 inst.record.logs.push({
                   timestamp: Date.now(),
                   event: "invoked",
@@ -1470,13 +1678,14 @@ export function createSubagentToolCoordinator(
                     ...(inst.record.handoffFrom?.length
                       ? { handoffFrom: inst.record.handoffFrom }
                       : {}),
-                    modelId: fallbackModel,
+                    ...agentAccountingPayload(inst.record),
                     startedAt: inst.record.startedAt,
                   });
                 }
                 try {
                   subResult = await invokeLoopForTarget({
                     model: fallbackModel,
+                    catalogModelId: fallbackPricing.catalogModelId,
                     provider: primaryProvider,
                     apiKey: params.apiKey!,
                     baseUrl: primaryBaseUrl,
@@ -1491,6 +1700,7 @@ export function createSubagentToolCoordinator(
                   if (!cross) throw sameProviderErr;
                   subResult = await invokeLoopForTarget({
                     model: cross.modelId,
+                    catalogModelId: activeTarget.catalogModelId,
                     provider: cross.provider,
                     apiKey: cross.apiKey,
                     baseUrl: cross.baseUrl,
@@ -1502,6 +1712,7 @@ export function createSubagentToolCoordinator(
                 if (!cross) throw primaryErr;
                 subResult = await invokeLoopForTarget({
                   model: cross.modelId,
+                  catalogModelId: activeTarget.catalogModelId,
                   provider: cross.provider,
                   apiKey: cross.apiKey,
                   baseUrl: cross.baseUrl,
@@ -1515,12 +1726,31 @@ export function createSubagentToolCoordinator(
           combinedSignal.throwIfAborted();
           const turnUsage = normalizeSpecialistUsage(subResult.usage);
           if (turnUsage) {
-            const prev = inst.record.usage;
-            inst.record.usage = {
-              inputTokens: (prev?.inputTokens ?? 0) + turnUsage.inputTokens,
-              outputTokens: (prev?.outputTokens ?? 0) + turnUsage.outputTokens,
-              totalTokens: (prev?.totalTokens ?? 0) + turnUsage.totalTokens,
-            };
+            const callAccounting = calculateCallCostAccounting({
+              modelId: activeTarget.modelId,
+              catalogModelId: activeTarget.catalogModelId,
+              providerId: activeTarget.providerId,
+              inputTokens: turnUsage.inputTokens,
+              outputTokens: turnUsage.outputTokens,
+              totalTokens: turnUsage.totalTokens,
+              billedCostUsd: turnUsage.billedCostUsd,
+              rateBound: approvedRateBounds.get(rateBoundKey(activeTarget)),
+            });
+            const merged = accumulateSubagentAccounting(inst.record, callAccounting);
+            if (merged.usage) inst.record.usage = merged.usage;
+            if (merged.pricingStatus) inst.record.pricingStatus = merged.pricingStatus;
+            if (merged.pricingVersion) inst.record.pricingVersion = merged.pricingVersion;
+            if (merged.estimatedCostUsd !== undefined) {
+              inst.record.estimatedCostUsd = merged.estimatedCostUsd;
+            }
+            if (merged.unpricedTokens !== undefined) {
+              inst.record.unpricedTokens = merged.unpricedTokens;
+            }
+            if (merged.billedCostUsd !== undefined) {
+              inst.record.billedCostUsd = merged.billedCostUsd;
+            } else {
+              delete inst.record.billedCostUsd;
+            }
           }
           inst.messages.push({ role: "assistant", content: subResult.finalText });
           inst.record.summary = subResult.finalText.slice(0, 2_000);
@@ -1563,8 +1793,7 @@ export function createSubagentToolCoordinator(
             role: inst.record.typeName,
             objective: inst.record.role,
             status: "completed",
-            modelId: inst.record.resolvedModel,
-            ...(inst.record.usage ? { usage: inst.record.usage } : {}),
+            ...agentAccountingPayload(inst.record),
             startedAt: inst.record.startedAt,
             durationMs: Math.max(0, inst.record.finishedAt - inst.record.startedAt),
             ...(inst.record.summary ? { summary: inst.record.summary } : {}),
@@ -1661,8 +1890,7 @@ export function createSubagentToolCoordinator(
             role: inst.record.typeName,
             objective: inst.record.role,
             status: uiTerminalStatus,
-            modelId: inst.record.resolvedModel,
-            ...(inst.record.usage ? { usage: inst.record.usage } : {}),
+            ...agentAccountingPayload(inst.record),
             startedAt: inst.record.startedAt,
             durationMs: Math.max(0, inst.record.finishedAt - inst.record.startedAt),
             summary: message,
@@ -1769,11 +1997,10 @@ export function createSubagentToolCoordinator(
       const doomLoopGuard = createDoomLoopGuard();
       const subResult = await runToolLoop({
         apiKey: params.apiKey,
-        baseUrl:
-          params.baseUrl ||
-          PROVIDER_CATALOG[params.providerId ?? inferProviderFromModel(params.upstreamModelId)]
-            .defaultBaseUrl,
+        baseUrl: params.baseUrl || PROVIDER_CATALOG[parentProviderId].defaultBaseUrl,
         model: params.upstreamModelId,
+        ...(parentCatalogModelId ? { catalogModelId: parentCatalogModelId } : {}),
+        provider: parentProviderId,
         messages: [{ role: "user", content: promptWithHandoff }],
         systemInstruction: buildSubagentSystemInstruction(role),
         conversationId: params.conversationId,
@@ -1984,11 +2211,27 @@ export function createSubagentToolCoordinator(
               definitionDefaultTier: definition.defaultModelTier,
             })
           : normalizeSubagentModelTier(input["Model"]);
-      const resolvedModel = resolveSubagentModel({
+      const resolvedTargetProvider = parentInstance?.record.providerId ?? params.providerId;
+      const modelResolution = resolveSubagentModelTarget({
         tier: modelTier,
         parentUpstreamModelId: parentInstance?.record.resolvedModel ?? params.upstreamModelId,
-        ...(params.providerId ? { provider: params.providerId } : {}),
+        parentCatalogModelId: parentInstance?.record.catalogModelId ?? parentCatalogModelId,
+        ...(resolvedTargetProvider ? { provider: resolvedTargetProvider } : {}),
       });
+      const resolvedModel = modelResolution.upstreamModelId;
+      if (hardDollarMode && modelResolution.pricingStatus === "unpriced") {
+        const bound = await resolveOrRequestRateBound({
+          modelId: resolvedModel,
+          catalogModelId: modelResolution.catalogModelId,
+          providerId: modelResolution.providerId,
+        });
+        if (!bound) {
+          return {
+            content: `Error: Hard-dollar budget mode stopped: rate for unpriced model '${modelResolution.providerId}/${resolvedModel}' is unknown and no bound was provided.`,
+            isError: true,
+          };
+        }
+      }
       const workspaceMode = normalizeSubagentWorkspaceMode(input["Workspace"]);
       const handoffIds = normalizeHandoffIds(input["HandoffFrom"]);
       const allowPartialHandoff = input["AllowPartialHandoff"] !== false;
@@ -2041,6 +2284,14 @@ export function createSubagentToolCoordinator(
         role,
         modelTier,
         resolvedModel,
+        providerId: modelResolution.providerId,
+        ...(modelResolution.catalogModelId
+          ? { catalogModelId: modelResolution.catalogModelId }
+          : {}),
+        pricingStatus: modelResolution.pricingStatus,
+        ...(modelResolution.pricingVersion
+          ? { pricingVersion: modelResolution.pricingVersion }
+          : {}),
         workspaceMode,
         workspaceDir: workspaceHandle.workspaceDir,
         ...(workspaceHandle.isolatedRootDir
@@ -2221,13 +2472,42 @@ export function createSubagentToolCoordinator(
           (requestedTypeSwitch
             ? (target.definition.defaultModelTier ?? "inherit")
             : target.record.modelTier);
-        const nextResolvedModel = resolveSubagentModel({
+        const nextTargetProvider = parentInst?.record.providerId ?? params.providerId;
+        const nextResolution = resolveSubagentModelTarget({
           tier: nextTier,
           parentUpstreamModelId: parentInst?.record.resolvedModel ?? params.upstreamModelId,
-          ...(params.providerId ? { provider: params.providerId } : {}),
+          parentCatalogModelId: parentInst?.record.catalogModelId ?? parentCatalogModelId,
+          ...(nextTargetProvider ? { provider: nextTargetProvider } : {}),
         });
+        if (hardDollarMode && nextResolution.pricingStatus === "unpriced") {
+          const bound = await resolveOrRequestRateBound({
+            modelId: nextResolution.upstreamModelId,
+            catalogModelId: nextResolution.catalogModelId,
+            providerId: nextResolution.providerId,
+          });
+          if (!bound) {
+            return {
+              content: `Error: Hard-dollar budget mode stopped: rate for unpriced model '${nextResolution.providerId}/${nextResolution.upstreamModelId}' is unknown and no bound was provided.`,
+              isError: true,
+            };
+          }
+        }
         target.record.modelTier = nextTier;
-        target.record.resolvedModel = nextResolvedModel;
+        target.record.resolvedModel = nextResolution.upstreamModelId;
+        target.record.providerId = nextResolution.providerId;
+        if (nextResolution.catalogModelId) {
+          target.record.catalogModelId = nextResolution.catalogModelId;
+        } else {
+          delete target.record.catalogModelId;
+        }
+        if (nextResolution.pricingVersion) {
+          target.record.pricingVersion = nextResolution.pricingVersion;
+        } else {
+          delete target.record.pricingVersion;
+        }
+        if (!target.record.usage) {
+          target.record.pricingStatus = nextResolution.pricingStatus;
+        }
       }
 
       const deliveryStatus = sendMessageToInstance({
@@ -2613,13 +2893,17 @@ export function createSubagentToolCoordinator(
         ...swarmToolsForWorker,
       ]);
       const doomLoopGuard = createDoomLoopGuard();
+      const workerProvider = params.providerId ?? inferProviderFromModel(member.model);
+      const workerPricing = resolveCatalogModelPricing({
+        modelId: member.model,
+        providerId: workerProvider,
+      });
       const res = await runToolLoop({
         apiKey: params.apiKey,
-        baseUrl:
-          params.baseUrl ||
-          PROVIDER_CATALOG[params.providerId ?? inferProviderFromModel(member.model)]
-            .defaultBaseUrl,
+        baseUrl: params.baseUrl || PROVIDER_CATALOG[workerProvider].defaultBaseUrl,
         model: member.model,
+        ...(workerPricing.catalogModelId ? { catalogModelId: workerPricing.catalogModelId } : {}),
+        provider: workerProvider,
         messages,
         systemInstruction,
         conversationId: member.conversationId,
@@ -2679,10 +2963,17 @@ export function createSubagentToolCoordinator(
     runLlmTask: params.runWorkflowLlm
       ? async (options) => {
           const model = options.model?.trim() || params.upstreamModelId;
+          const workflowTarget = {
+            modelId: model,
+            ...(model === params.upstreamModelId && parentCatalogModelId
+              ? { catalogModelId: parentCatalogModelId }
+              : {}),
+            providerId: parentProviderId,
+          };
           return runBudgeted(
-            model,
+            workflowTarget,
             4096,
-            (usage) => recordTurnUsage(model, usage),
+            (usage, resolvedBound) => recordTurnUsage(workflowTarget, usage, resolvedBound),
             (maxOutputTokens) => params.runWorkflowLlm!({ ...options, maxOutputTokens })
           );
         }

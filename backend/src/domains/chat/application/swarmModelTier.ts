@@ -1,8 +1,11 @@
 import {
   MODEL_REGISTRY,
   type ChatAgentArchetype,
+  type ChatSubagentAccounting,
   type ProviderId,
 } from "@charan-interiors/contracts";
+
+export const CATALOG_PRICING_VERSION = "2026-12-13";
 
 export type SwarmModelTierPhase =
   "lead" | "synthesis" | "subagent" | "planning" | "supervision" | "verification";
@@ -117,21 +120,227 @@ export function resolveSameProviderFallbackModel(params: {
   return preferred.id;
 }
 
+export interface ModelPricingRates {
+  inputUsdPerMillion: number;
+  outputUsdPerMillion: number;
+}
+
+export interface CatalogModelPricingResolution {
+  providerId?: ProviderId;
+  catalogModelId?: string;
+  upstreamModelId: string;
+  pricing?: ModelPricingRates;
+  pricingStatus: "estimated" | "unpriced";
+  pricingVersion?: string;
+  ambiguous?: boolean;
+}
+
+export interface CallCostAccounting {
+  modelId: string;
+  providerId?: ProviderId;
+  catalogModelId?: string;
+  usage: { inputTokens: number; outputTokens: number; totalTokens: number };
+  pricingStatus: "estimated" | "unpriced";
+  pricingVersion?: string;
+  estimatedCostUsd?: number;
+  unpricedTokens: number;
+  billedCostUsd?: number;
+}
+
+function isValidPricingRates(pricing: unknown): pricing is ModelPricingRates {
+  if (!pricing || typeof pricing !== "object") return false;
+  const candidate = pricing as Record<string, unknown>;
+  return (
+    typeof candidate["inputUsdPerMillion"] === "number" &&
+    Number.isFinite(candidate["inputUsdPerMillion"]) &&
+    candidate["inputUsdPerMillion"] >= 0 &&
+    typeof candidate["outputUsdPerMillion"] === "number" &&
+    Number.isFinite(candidate["outputUsdPerMillion"]) &&
+    candidate["outputUsdPerMillion"] >= 0
+  );
+}
+
+/**
+ * Resolves catalog pricing scoped to provider and catalog ID so identically named
+ * upstream models never borrow rates from another provider.
+ */
+export function resolveCatalogModelPricing(params: {
+  modelId: string;
+  catalogModelId?: string | undefined;
+  providerId?: ProviderId | undefined;
+}): CatalogModelPricingResolution {
+  const modelId = params.modelId.trim();
+  const catalogModelId = params.catalogModelId?.trim();
+  let entry = catalogModelId ? MODEL_REGISTRY[catalogModelId] : undefined;
+  if (entry && params.providerId && entry.provider !== params.providerId) {
+    entry = undefined;
+  }
+  if (!entry) {
+    const direct = MODEL_REGISTRY[modelId];
+    if (direct && (!params.providerId || direct.provider === params.providerId)) {
+      entry = direct;
+    }
+  }
+  let ambiguous = false;
+  if (!entry && params.providerId) {
+    const providerMatches = Object.values(MODEL_REGISTRY).filter(
+      (model) => model.provider === params.providerId && model.upstreamModelId === modelId
+    );
+    entry =
+      providerMatches.find((model) => model.isChatModel && isValidPricingRates(model.pricing)) ??
+      providerMatches.find((model) => model.isChatModel) ??
+      providerMatches[0];
+  } else if (!entry) {
+    const upstreamMatches = Object.values(MODEL_REGISTRY).filter(
+      (model) => model.upstreamModelId === modelId
+    );
+    const providers = new Set(upstreamMatches.map((model) => model.provider));
+    if (providers.size === 1) {
+      entry =
+        upstreamMatches.find((model) => model.isChatModel && isValidPricingRates(model.pricing)) ??
+        upstreamMatches.find((model) => model.isChatModel) ??
+        upstreamMatches[0];
+    } else if (providers.size > 1) {
+      ambiguous = true;
+    }
+  }
+
+  if (entry) {
+    const priced = isValidPricingRates(entry.pricing);
+    return {
+      providerId: entry.provider,
+      catalogModelId: entry.id,
+      upstreamModelId: entry.upstreamModelId,
+      ...(priced ? { pricing: { ...entry.pricing! } } : {}),
+      pricingStatus: priced ? "estimated" : "unpriced",
+      pricingVersion: entry.reviewedAt ?? CATALOG_PRICING_VERSION,
+    };
+  }
+
+  return {
+    ...(params.providerId ? { providerId: params.providerId } : {}),
+    ...(catalogModelId ? { catalogModelId } : {}),
+    upstreamModelId: modelId,
+    pricingStatus: "unpriced",
+    ...(ambiguous ? { ambiguous: true } : {}),
+  };
+}
+
+export function calculateCallCostAccounting(params: {
+  modelId: string;
+  catalogModelId?: string | undefined;
+  providerId?: ProviderId | undefined;
+  inputTokens?: number | undefined;
+  outputTokens?: number | undefined;
+  totalTokens?: number | undefined;
+  billedCostUsd?: number | undefined;
+  rateBound?: ModelPricingRates | undefined;
+}): CallCostAccounting {
+  const inputTokens =
+    typeof params.inputTokens === "number" && Number.isFinite(params.inputTokens)
+      ? Math.max(0, Math.round(params.inputTokens))
+      : 0;
+  const outputTokens =
+    typeof params.outputTokens === "number" && Number.isFinite(params.outputTokens)
+      ? Math.max(0, Math.round(params.outputTokens))
+      : 0;
+  const rawTotal =
+    typeof params.totalTokens === "number" && Number.isFinite(params.totalTokens)
+      ? Math.max(0, Math.round(params.totalTokens))
+      : 0;
+  const totalTokens = Math.max(inputTokens + outputTokens, rawTotal);
+
+  const resolution = resolveCatalogModelPricing({
+    modelId: params.modelId,
+    catalogModelId: params.catalogModelId,
+    providerId: params.providerId,
+  });
+  const effectivePricing =
+    resolution.pricing ?? (isValidPricingRates(params.rateBound) ? params.rateBound : undefined);
+  const pricingVersion =
+    resolution.pricingVersion ?? (effectivePricing ? "caller-bound" : undefined);
+  const estimatedCostUsd = effectivePricing
+    ? Number(
+        (
+          (inputTokens / 1_000_000) * effectivePricing.inputUsdPerMillion +
+          (outputTokens / 1_000_000) * effectivePricing.outputUsdPerMillion
+        ).toFixed(6)
+      )
+    : undefined;
+  const pricingStatus = estimatedCostUsd !== undefined ? "estimated" : "unpriced";
+  const unpricedTokens = pricingStatus === "unpriced" ? totalTokens : 0;
+  const billedCostUsd =
+    typeof params.billedCostUsd === "number" &&
+    Number.isFinite(params.billedCostUsd) &&
+    params.billedCostUsd >= 0
+      ? Number(params.billedCostUsd.toFixed(6))
+      : undefined;
+
+  return {
+    modelId: params.modelId,
+    ...(resolution.providerId ? { providerId: resolution.providerId } : {}),
+    ...(resolution.catalogModelId ? { catalogModelId: resolution.catalogModelId } : {}),
+    usage: { inputTokens, outputTokens, totalTokens },
+    pricingStatus,
+    ...(pricingVersion ? { pricingVersion } : {}),
+    ...(estimatedCostUsd !== undefined ? { estimatedCostUsd } : {}),
+    unpricedTokens,
+    ...(billedCostUsd !== undefined ? { billedCostUsd } : {}),
+  };
+}
+
+export function accumulateSubagentAccounting(
+  prev: ChatSubagentAccounting | undefined,
+  call: CallCostAccounting
+): ChatSubagentAccounting {
+  const inputTokens = (prev?.usage?.inputTokens ?? 0) + call.usage.inputTokens;
+  const outputTokens = (prev?.usage?.outputTokens ?? 0) + call.usage.outputTokens;
+  const totalTokens = (prev?.usage?.totalTokens ?? 0) + call.usage.totalTokens;
+  const unpricedTokens = (prev?.unpricedTokens ?? 0) + call.unpricedTokens;
+  const hasEstimated = prev?.estimatedCostUsd !== undefined || call.estimatedCostUsd !== undefined;
+  const estimatedCostUsd = hasEstimated
+    ? Number(((prev?.estimatedCostUsd ?? 0) + (call.estimatedCostUsd ?? 0)).toFixed(6))
+    : undefined;
+  const pricingStatus: ChatSubagentAccounting["pricingStatus"] =
+    unpricedTokens > 0 && estimatedCostUsd !== undefined
+      ? "partial"
+      : unpricedTokens > 0
+        ? "unpriced"
+        : estimatedCostUsd !== undefined
+          ? "estimated"
+          : (prev?.pricingStatus ?? call.pricingStatus);
+  const hadPriorUsage = Boolean(prev?.usage && prev.usage.totalTokens > 0);
+  const canAggregateBilled =
+    call.billedCostUsd !== undefined && (!hadPriorUsage || prev?.billedCostUsd !== undefined);
+  const billedCostUsd = canAggregateBilled
+    ? Number(((prev?.billedCostUsd ?? 0) + call.billedCostUsd!).toFixed(6))
+    : undefined;
+  const providerId = call.providerId ?? prev?.providerId;
+  const catalogModelId = call.catalogModelId ?? prev?.catalogModelId;
+  const pricingVersion = call.pricingVersion ?? prev?.pricingVersion;
+
+  return {
+    modelId: call.modelId || prev?.modelId,
+    ...(providerId ? { providerId } : {}),
+    ...(catalogModelId ? { catalogModelId } : {}),
+    usage: { inputTokens, outputTokens, totalTokens },
+    pricingStatus,
+    ...(pricingVersion ? { pricingVersion } : {}),
+    ...(estimatedCostUsd !== undefined ? { estimatedCostUsd } : {}),
+    unpricedTokens,
+    ...(billedCostUsd !== undefined ? { billedCostUsd } : {}),
+  };
+}
+
 /**
  * Estimates cumulative USD cost for a run from token usage and MODEL_REGISTRY pricing.
  */
 export function estimateRunCostUsd(params: {
   modelId: string;
+  catalogModelId?: string | undefined;
+  providerId?: ProviderId | undefined;
   inputTokens: number;
   outputTokens: number;
 }): number {
-  const entry =
-    MODEL_REGISTRY[params.modelId] ??
-    Object.values(MODEL_REGISTRY).find((m) => m.upstreamModelId === params.modelId);
-  if (!entry?.pricing) return 0;
-  const inputCost =
-    (Math.max(0, params.inputTokens) / 1_000_000) * entry.pricing.inputUsdPerMillion;
-  const outputCost =
-    (Math.max(0, params.outputTokens) / 1_000_000) * entry.pricing.outputUsdPerMillion;
-  return Number((inputCost + outputCost).toFixed(6));
+  return calculateCallCostAccounting(params).estimatedCostUsd ?? 0;
 }

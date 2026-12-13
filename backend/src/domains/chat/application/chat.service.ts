@@ -286,6 +286,7 @@ async function runAnthropicSkillsToolLoop(params: {
 
     coordinator = createSubagentToolCoordinator({
       upstreamModelId: params.upstreamModelId,
+      ...(params.modelId !== "custom-model" ? { parentCatalogModelId: params.modelId } : {}),
       scheduledModel: {
         model: params.modelId,
         ...(params.modelId === "custom-model"
@@ -329,8 +330,15 @@ async function runAnthropicSkillsToolLoop(params: {
         if (switchingProvider && (!loopParams.apiKey || !loopParams.baseUrl)) {
           throw new Error("Fallback provider requires its own credential and endpoint.");
         }
+        const requestedCatalogId = loopParams.catalogModelId?.trim();
         const requestedModel = loopParams.model?.trim();
-        const registeredModel = requestedModel ? MODEL_REGISTRY[requestedModel] : undefined;
+        const catalogEntry = requestedCatalogId ? MODEL_REGISTRY[requestedCatalogId] : undefined;
+        const registeredModel =
+          catalogEntry && catalogEntry.provider === loopProvider
+            ? catalogEntry
+            : requestedModel
+              ? MODEL_REGISTRY[requestedModel]
+              : undefined;
         const useRegisteredModel =
           Boolean(registeredModel) && registeredModel?.provider === loopProvider;
         const subAdapter =

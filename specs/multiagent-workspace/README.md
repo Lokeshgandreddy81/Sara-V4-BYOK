@@ -16,7 +16,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 
 ## Milestone 2 · Durable execution and spend
 
-- [ ] F06 Account for unpriced and ambiguous models
+- [x] F06 Account for unpriced and ambiguous models
 - [x] F07 Respect specialist output caps
 - [ ] F10 Uniquely identify runs and reconcile interruptions
 - [ ] F12 Route steering to the correct live worker
@@ -86,6 +86,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F07 65 session, lead and budget tests passed. Captured 400-token limits through wrap-up and a 175-token remaining allocation.
 - F21 19 artifact and chaos tests passed, including competing processes. Durable revisions use a SQLite sidecar on the same filesystem. Legacy JSON is imported once.
 - F15 13 contracts, 7 projection and 31 frontend tests passed (plus 193 backend and 83 frontend focused tests). Live, done and archive schemas preserve model, provider, usage and pricing status while distinguishing unknown cost from zero.
+- F06 129 pricing, budget, routing and orchestration tests passed. Provider and catalog IDs stay bound per call; unpriced custom/ambiguous models separate unpriced tokens from estimated and billed dollars and stop unless bounded in hard-dollar mode.
 
 ## Known issues
 

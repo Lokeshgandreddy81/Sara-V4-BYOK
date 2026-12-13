@@ -5,7 +5,12 @@ import {
   resolveSwarmModelTier,
   isUnsupportedSwarmTierModelError,
   resolveSameProviderFallbackModel,
+  resolveCatalogModelPricing,
+  calculateCallCostAccounting,
+  accumulateSubagentAccounting,
+  estimateRunCostUsd,
 } from "./swarmModelTier.js";
+import { resolveSubagentModelTarget } from "./subagentPrimitives.js";
 import { createSwarmToolSession } from "./swarmToolSession.js";
 import { EvidenceLedger } from "./evidenceLedger.js";
 import type { SwarmToolTurnAdapter } from "./swarmToolTurnAdapter.js";
@@ -148,4 +153,92 @@ test("swarm tool session runs on request.params.modelId when it differs from the
     assert.deepEqual([...new Set(calls)], ["claude-sonnet-5-5"]);
   }
   assert.deepEqual(builtFor, ["claude-haiku-5.5"]);
+});
+
+test("catalog pricing scopes identical upstream names by provider and keeps unpriced models separate", () => {
+  const kimi = resolveCatalogModelPricing({ modelId: "kimi-k3.1-pro", providerId: "kimi" });
+  const azure = resolveCatalogModelPricing({ modelId: "kimi-k3.1-pro", providerId: "azure" });
+  const custom = resolveCatalogModelPricing({ modelId: "kimi-k3.1-pro", providerId: "custom" });
+
+  assert.equal(kimi.providerId, "kimi");
+  assert.equal(kimi.catalogModelId, "kimi-k3.1-pro");
+  assert.equal(kimi.pricingStatus, "estimated");
+  assert.ok(kimi.pricingVersion);
+  assert.equal(kimi.pricing?.inputUsdPerMillion, 2);
+
+  assert.equal(azure.providerId, "azure");
+  assert.equal(azure.catalogModelId, "azure/kimi-k3.1-pro");
+  assert.equal(azure.pricingStatus, "estimated");
+  assert.ok(azure.pricingVersion);
+  assert.equal(azure.pricing?.inputUsdPerMillion, 2.3);
+
+  assert.equal(custom.providerId, "custom");
+  assert.equal(custom.catalogModelId, undefined);
+  assert.equal(custom.pricingStatus, "unpriced");
+  assert.equal(custom.pricing, undefined);
+
+  assert.notEqual(
+    estimateRunCostUsd({
+      modelId: "kimi-k3.1-pro",
+      providerId: "kimi",
+      inputTokens: 1_000_000,
+      outputTokens: 0,
+    }),
+    estimateRunCostUsd({
+      modelId: "kimi-k3.1-pro",
+      providerId: "azure",
+      inputTokens: 1_000_000,
+      outputTokens: 0,
+    })
+  );
+
+  const ambiguous = resolveCatalogModelPricing({ modelId: "deepseek/deepseek-r1-0528" });
+  assert.equal(ambiguous.pricingStatus, "unpriced");
+  assert.equal(ambiguous.ambiguous, true);
+
+  const unpricedCatalog = resolveCatalogModelPricing({
+    modelId: "gpt-6-luna",
+    providerId: "openai",
+  });
+  assert.equal(unpricedCatalog.catalogModelId, "gpt-6-luna");
+  assert.equal(unpricedCatalog.pricingStatus, "unpriced");
+
+  const azureLuna = resolveCatalogModelPricing({
+    modelId: "gpt-6-luna",
+    providerId: "azure",
+  });
+  assert.equal(azureLuna.catalogModelId, "azure/gpt-6-luna");
+  assert.equal(azureLuna.pricingStatus, "estimated");
+
+  const target = resolveSubagentModelTarget({
+    tier: "inherit",
+    parentUpstreamModelId: "kimi-k3.1-pro",
+    provider: "azure",
+  });
+  assert.equal(target.providerId, "azure");
+  assert.equal(target.catalogModelId, "azure/kimi-k3.1-pro");
+  assert.equal(target.pricingStatus, "estimated");
+  assert.ok(target.pricingVersion);
+
+  const pricedCall = calculateCallCostAccounting({
+    modelId: "kimi-k3.1-pro",
+    providerId: "azure",
+    inputTokens: 1_000_000,
+    outputTokens: 0,
+    billedCostUsd: 2.1,
+  });
+  const unpricedCall = calculateCallCostAccounting({
+    modelId: "kimi-k3.1-pro",
+    providerId: "custom",
+    inputTokens: 400,
+    outputTokens: 100,
+  });
+  assert.equal(unpricedCall.estimatedCostUsd, undefined);
+  assert.equal(unpricedCall.unpricedTokens, 500);
+  const partial = accumulateSubagentAccounting(pricedCall, unpricedCall);
+  assert.equal(partial.pricingStatus, "partial");
+  assert.equal(partial.usage?.totalTokens, 1_000_500);
+  assert.equal(partial.estimatedCostUsd, 2.3);
+  assert.equal(partial.unpricedTokens, 500);
+  assert.equal(partial.billedCostUsd, undefined);
 });

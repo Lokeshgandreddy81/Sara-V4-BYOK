@@ -4,6 +4,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { MODEL_REGISTRY, type ProviderId } from "@charan-interiors/contracts";
 import { BUILTIN_SUBAGENT_SPECS } from "./subagentBuiltinTypes.js";
+import { resolveCatalogModelPricing } from "./swarmModelTier.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -72,6 +73,13 @@ export interface SubagentRecord {
   role: string;
   modelTier: SubagentModelTier;
   resolvedModel: string;
+  providerId?: ProviderId;
+  catalogModelId?: string;
+  pricingStatus?: "estimated" | "unpriced" | "partial";
+  pricingVersion?: string;
+  estimatedCostUsd?: number;
+  unpricedTokens?: number;
+  billedCostUsd?: number;
   workspaceMode: SubagentWorkspaceMode;
   workspaceDir: string;
   isolatedRootDir?: string;
@@ -360,18 +368,48 @@ export function inferProviderFromModel(upstreamOrId: string): ProviderId {
   return "anthropic";
 }
 
+export interface SubagentModelResolution {
+  upstreamModelId: string;
+  catalogModelId?: string;
+  providerId: ProviderId;
+  pricingStatus: "estimated" | "unpriced";
+  pricingVersion?: string;
+}
+
 /**
- * Resolves Antigravity model tier ("inherit" | "flash_lite" | "flash" | "pro")
- * to an upstream model ID compatible with the parent's provider.
+ * Resolves a subagent model tier ("inherit" | "flash_lite" | "flash" | "pro")
+ * to an upstream model ID plus its catalog identity and pricing metadata.
  */
-export function resolveSubagentModel(params: {
+export function resolveSubagentModelTarget(params: {
   tier: SubagentModelTier;
   parentUpstreamModelId: string;
-  provider?: ProviderId;
+  parentCatalogModelId?: string | undefined;
+  provider?: ProviderId | undefined;
   env?: Record<string, string | undefined>;
-}): string {
+}): SubagentModelResolution {
+  const provider =
+    params.provider ??
+    inferProviderFromModel(params.parentCatalogModelId ?? params.parentUpstreamModelId);
+  const resolveEntry = (
+    upstreamModelId: string,
+    catalogModelId?: string
+  ): SubagentModelResolution => {
+    const pricing = resolveCatalogModelPricing({
+      modelId: upstreamModelId,
+      catalogModelId,
+      providerId: provider,
+    });
+    return {
+      upstreamModelId,
+      providerId: pricing.providerId ?? provider,
+      ...(pricing.catalogModelId ? { catalogModelId: pricing.catalogModelId } : {}),
+      pricingStatus: pricing.pricingStatus,
+      ...(pricing.pricingVersion ? { pricingVersion: pricing.pricingVersion } : {}),
+    };
+  };
+
   if (params.tier === "inherit") {
-    return params.parentUpstreamModelId;
+    return resolveEntry(params.parentUpstreamModelId, params.parentCatalogModelId);
   }
 
   const env = params.env ?? process.env;
@@ -381,12 +419,23 @@ export function resolveSubagentModel(params: {
       : params.tier === "flash"
         ? "SUBAGENT_MODEL_FLASH"
         : "SUBAGENT_MODEL_PRO";
-  const provider = params.provider ?? inferProviderFromModel(params.parentUpstreamModelId);
   const override = env[envKey]?.trim();
   // Overrides only apply when they target the parent's provider: the run only holds that
   // provider's BYOK credential, so a cross-provider override would silently misroute.
-  if (override && inferProviderFromModel(override) === provider) {
-    return MODEL_REGISTRY[override]?.upstreamModelId ?? override;
+  if (override) {
+    const direct = MODEL_REGISTRY[override];
+    const providerMatch =
+      direct && direct.provider === provider
+        ? direct
+        : Object.values(MODEL_REGISTRY).find(
+            (model) => model.provider === provider && model.upstreamModelId === override
+          );
+    if (providerMatch) {
+      return resolveEntry(providerMatch.upstreamModelId, providerMatch.id);
+    }
+    if (!direct && inferProviderFromModel(override) === provider) {
+      return resolveEntry(override);
+    }
   }
 
   const candidates = Object.values(MODEL_REGISTRY)
@@ -402,23 +451,39 @@ export function resolveSubagentModel(params: {
     );
 
   if (candidates.length === 0) {
-    return params.parentUpstreamModelId;
+    return resolveEntry(params.parentUpstreamModelId, params.parentCatalogModelId);
   }
 
   if (params.tier === "flash_lite") {
     const lite = candidates.find((m) => /lite|mini|nano|haiku/i.test(m.id));
-    return (lite ?? candidates[0]!).upstreamModelId;
+    const picked = lite ?? candidates[0]!;
+    return resolveEntry(picked.upstreamModelId, picked.id);
   }
   if (params.tier === "flash") {
     const fast = candidates.find((m) => /flash|haiku|fast/i.test(m.id) || m.tag === "Fast");
-    return (fast ?? candidates[0]!).upstreamModelId;
+    const picked = fast ?? candidates[0]!;
+    return resolveEntry(picked.upstreamModelId, picked.id);
   }
   const pro =
     [...candidates]
       .reverse()
       .find((m) => /pro|opus|fable|astra|top|frontier/i.test(`${m.id} ${m.tag ?? ""}`)) ??
     candidates[candidates.length - 1]!;
-  return pro.upstreamModelId;
+  return resolveEntry(pro.upstreamModelId, pro.id);
+}
+
+/**
+ * Resolves Antigravity model tier ("inherit" | "flash_lite" | "flash" | "pro")
+ * to an upstream model ID compatible with the parent's provider.
+ */
+export function resolveSubagentModel(params: {
+  tier: SubagentModelTier;
+  parentUpstreamModelId: string;
+  parentCatalogModelId?: string | undefined;
+  provider?: ProviderId | undefined;
+  env?: Record<string, string | undefined>;
+}): string {
+  return resolveSubagentModelTarget(params).upstreamModelId;
 }
 
 export function createDefaultSubagentDefinitions(): SubagentDefinition[] {

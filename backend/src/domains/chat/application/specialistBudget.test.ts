@@ -147,3 +147,44 @@ test("each provider retry and continuation reserves again and charges only actua
   assert.deepEqual(limits, [10, 10, 3]);
   assert.equal(used, 10);
 });
+
+test("hard-dollar mode stops unpriced custom entries unless an explicit rate bound is supplied", async () => {
+  let called = 0;
+  const strict = createSpecialistBudget(() => ({ tokens: 50_000, usd: 1 }), {
+    hardDollarMode: true,
+  });
+  await assert.rejects(
+    strict(
+      { modelId: "kimi-k3.1-pro", providerId: "custom" },
+      1000,
+      () => {},
+      async () => {
+        called += 1;
+        return { usage: { inputTokens: 10, outputTokens: 10, totalTokens: 20 } };
+      }
+    ),
+    /Hard-dollar budget mode stopped/
+  );
+  assert.equal(called, 0);
+
+  const boundRequests: string[] = [];
+  const bounded = createSpecialistBudget(() => ({ tokens: 50_000, usd: 0.01 }), {
+    hardDollarMode: true,
+    requestUnknownRateBound: ({ modelId, providerId }) => {
+      boundRequests.push(`${providerId}:${modelId}`);
+      return { inputUsdPerMillion: 10, outputUsdPerMillion: 5000 };
+    },
+  });
+  let observedCap = 0;
+  await bounded(
+    { modelId: "custom-model", catalogModelId: "custom-model", providerId: "custom" },
+    4000,
+    () => {},
+    async (cap) => {
+      observedCap = cap;
+      return { usage: { inputTokens: 10, outputTokens: 1, totalTokens: 11 } };
+    }
+  );
+  assert.deepEqual(boundRequests, ["custom:custom-model"]);
+  assert.equal(observedCap, 2);
+});

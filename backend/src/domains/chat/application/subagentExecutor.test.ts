@@ -2010,3 +2010,153 @@ test("the coordinator consumes a durable stop and confirms it only after worker 
   assert.equal(await requester.requestCancel(userId, parentRunId, id), "cancelled");
   assert.equal(coordinator.getSwarmStateSnapshot()?.agents[0]?.status, "cancelled");
 });
+
+test("coordinator carries provider, catalog ID and price version and enforces hard-dollar bounds", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-pricing-"));
+  t.after(async () => {
+    await fs.rm(base, { recursive: true, force: true });
+  });
+
+  const azureCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "azure",
+    conversationId: "pricing-azure",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "azure"),
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => ({
+      finalText: "Azure check complete.",
+      usage: {
+        inputTokens: 1_000_000,
+        outputTokens: 0,
+        totalTokens: 1_000_000,
+        billedCostUsd: 2.15,
+      },
+    }),
+  });
+  t.after(() => azureCoord.dispose());
+
+  const azureInvoke = await azureCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Azure Analyst",
+    Prompt: "Run check",
+    Model: "inherit",
+  });
+  assert.ok(!azureInvoke.isError, azureInvoke.content);
+  while (azureCoord.hasActiveSubagents()) await azureCoord.waitForPendingWakeup();
+
+  const azureSnap = azureCoord.getSwarmStateSnapshot();
+  const azureAgent = azureSnap?.agents[0];
+  assert.equal(azureAgent?.providerId, "azure");
+  assert.equal(azureAgent?.catalogModelId, "azure/kimi-k3.1-pro");
+  assert.ok(azureAgent?.pricingVersion);
+  assert.equal(azureAgent?.pricingStatus, "estimated");
+  assert.equal(azureAgent?.estimatedCostUsd, 2.3);
+  assert.equal(azureAgent?.unpricedTokens, 0);
+  assert.equal(azureAgent?.billedCostUsd, 2.15);
+  assert.equal(azureCoord.getBudgetSnapshot().costUsd, 2.3);
+  assert.equal(azureCoord.getBudgetSnapshot().billedCostUsd, 2.15);
+  assert.equal(azureCoord.getBudgetSnapshot().unpricedTokens, 0);
+
+  let customCalls = 0;
+  const customStrictCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "custom",
+    conversationId: "pricing-custom-strict",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "custom-strict"),
+    hardDollarMode: true,
+    maxRunCostUsd: 1,
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => {
+      customCalls += 1;
+      return { finalText: "Should not run" };
+    },
+  });
+  t.after(() => customStrictCoord.dispose());
+
+  const denied = await customStrictCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Custom Worker",
+    Prompt: "Should stop before dispatch",
+    Model: "inherit",
+  });
+  assert.equal(denied.isError, true);
+  assert.match(denied.content, /Hard-dollar budget mode stopped/);
+  assert.equal(customCalls, 0);
+
+  const customOpenCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "custom",
+    conversationId: "pricing-custom-open",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "custom-open"),
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => ({
+      finalText: "Unpriced custom complete.",
+      usage: { inputTokens: 600, outputTokens: 400, totalTokens: 1_000 },
+    }),
+  });
+  t.after(() => customOpenCoord.dispose());
+
+  const openInvoke = await customOpenCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Custom Unpriced",
+    Prompt: "Measure unpriced usage",
+    Model: "inherit",
+  });
+  assert.ok(!openInvoke.isError, openInvoke.content);
+  while (customOpenCoord.hasActiveSubagents()) await customOpenCoord.waitForPendingWakeup();
+
+  const customSnap = customOpenCoord.getSwarmStateSnapshot()?.agents[0];
+  assert.equal(customSnap?.providerId, "custom");
+  assert.equal(customSnap?.pricingStatus, "unpriced");
+  assert.equal(customSnap?.estimatedCostUsd, undefined);
+  assert.equal(customSnap?.unpricedTokens, 1_000);
+  assert.equal(customOpenCoord.getBudgetSnapshot().tokensUsed, 1_000);
+  assert.equal(customOpenCoord.getBudgetSnapshot().unpricedTokens, 1_000);
+  assert.equal(customOpenCoord.getBudgetSnapshot().costUsd, 0);
+  assert.equal(customOpenCoord.getBudgetSnapshot().pricingStatus, "unpriced");
+
+  const boundPrompts: string[] = [];
+  const customBoundedCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "custom",
+    conversationId: "pricing-custom-bounded",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "custom-bounded"),
+    hardDollarMode: true,
+    maxRunCostUsd: 1,
+    requestUnknownRateBound: ({ providerId, modelId }) => {
+      boundPrompts.push(`${providerId}:${modelId}`);
+      return { inputUsdPerMillion: 1, outputUsdPerMillion: 2 };
+    },
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => ({
+      finalText: "Bounded custom complete.",
+      usage: { inputTokens: 500_000, outputTokens: 250_000, totalTokens: 750_000 },
+    }),
+  });
+  t.after(() => customBoundedCoord.dispose());
+
+  const boundedInvoke = await customBoundedCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Bounded Custom",
+    Prompt: "Run with explicit bound",
+    Model: "inherit",
+  });
+  assert.ok(!boundedInvoke.isError, boundedInvoke.content);
+  while (customBoundedCoord.hasActiveSubagents()) await customBoundedCoord.waitForPendingWakeup();
+  assert.deepEqual(boundPrompts, ["custom:kimi-k3.1-pro"]);
+  assert.equal(customBoundedCoord.getBudgetSnapshot().costUsd, 1);
+  assert.equal(customBoundedCoord.getBudgetSnapshot().unpricedTokens, 0);
+  assert.equal(customBoundedCoord.getSwarmStateSnapshot()?.agents[0]?.estimatedCostUsd, 1);
+});
