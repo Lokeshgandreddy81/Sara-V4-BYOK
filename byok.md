@@ -857,7 +857,7 @@
 - `M2-T09`–`T11`: `CustomizePage.tsx` `PROVIDER_LOGO_CREATOR` entries for the new exhaustive keys.
 - `M2-T03`: `benchmarkProviders.ts` needed no change. Its `ProviderId` is the benchmarks feature's own type, not the contracts one.
 
-#### Known issues and follow-ups (non-blocking)
+#### Historical follow-ups at the end of Milestone 2
 
 - **Key-check discovery for Azure, Vertex, and Bedrock.** `checkProviderModels` lists models with `GET {base}/models` and Bearer auth. Azure needs `api-key`; Vertex express and Bedrock runtime have no such listing. Discovery returns a clear 4xx for these providers. Testing a specific model works, because it goes through the adapters. Cloudflare's `/ai/v1/models` listing is also unverified.
 - **Bedrock SigV4** (IAM access key + secret) is not supported; only Bedrock API keys (Bearer) are. ConverseStream (incremental tokens) is also a follow-up.
@@ -878,3 +878,12 @@
 | `npm run check:backend-domain-boundaries`      | 34 tracked edges, no new edges                                                              |
 | `npm run audit:secrets`                        | clean                                                                                       |
 | `npm run lint`                                 | 0 errors, 181 warnings (unchanged baseline)                                                 |
+
+## Post-milestone continuation (2026-12-13)
+
+- [ ] R1 / T24 remains pending. This checkout has no `backend/.byok-live.env`, so the live matrix, usage summary and measured image ceiling remain outstanding.
+- [x] R2 shares eligible OpenRouter keys on the provider endpoint.
+- [x] R3 adds Azure, Vertex, Bedrock and Cloudflare discovery and incremental Bedrock Converse streaming. Vertex checks a single model. Bedrock uses bearer keys and requires list permission for discovery.
+- [x] R4 extends tool support to the verified compatible providers.
+- [x] R5 loads generated models on demand in the browser and keeps the backend catalog eager. The shared browser chunk now measures 229.23 kB (61.91 kB gzip).
+- [x] R6 retained T20’s rate-limited public probe, removed generated caches and passed all seven root gates. See [verification details](specs/byok-continuation/README.md#verification).
