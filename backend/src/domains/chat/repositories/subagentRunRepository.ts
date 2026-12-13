@@ -40,6 +40,9 @@ export interface SubagentRunRecordInput {
   startedAt?: number | undefined;
   updatedAt?: number | undefined;
   finishedAt?: number | null | undefined;
+  /** Owning worker; recorded with `leaseExpiresAt` on queued/running writes. */
+  workerId?: string | undefined;
+  leaseExpiresAt?: number | undefined;
 }
 
 export interface StoredSubagentRun {
@@ -61,6 +64,13 @@ export interface StoredSubagentRun {
   updatedAt: number;
   finishedAt: number | null;
 }
+
+/** Error recorded on active rows whose worker disappeared before settling them. */
+export const SUBAGENT_INTERRUPTED_ERROR =
+  "Interrupted: the worker running this specialist stopped before it finished.";
+
+/** Active rows written before leases existed are stale once idle this long. */
+export const LEGACY_UNLEASED_STALE_MS = 10 * 60_000;
 
 interface SubagentRunRow extends Record<string, unknown> {
   id: string;
@@ -85,6 +95,7 @@ interface SubagentRunRow extends Record<string, unknown> {
 const SUBAGENT_RUN_COLUMNS = `id, user_id, conversation_id, parent_run_id, parent_agent_id,
   role, type_name, objective, status, cancel_requested, tool_events_json, messages_json,
   summary, error, started_at, updated_at, finished_at`;
+// Worker IDs and lease times stay internal: runs are returned to clients as stored.
 
 // Legacy rows without an owned conversation stay quarantined, including on
 // transcript, tool and cancellation paths that only receive a run ID.
@@ -309,6 +320,17 @@ export class SubagentRunRepository {
     if (record.finishedAt !== undefined) {
       updateAssignments.push("finished_at = excluded.finished_at");
     }
+    const isActive = record.status === "running" || record.status === "queued";
+    const leased = isActive && record.workerId !== undefined && record.leaseExpiresAt !== undefined;
+    if (leased) {
+      updateAssignments.push(
+        "worker_id = excluded.worker_id",
+        "heartbeat_at = excluded.heartbeat_at",
+        "lease_expires_at = excluded.lease_expires_at"
+      );
+    } else if (!isActive) {
+      updateAssignments.push("lease_expires_at = NULL");
+    }
 
     const toolEventsJson = JSON.stringify(
       record.toolEvents ? mergeToolEvents([], record.toolEvents) : []
@@ -323,8 +345,8 @@ export class SubagentRunRepository {
           id, user_id, conversation_id, parent_run_id, parent_agent_id,
           role, type_name, objective, status, cancel_requested,
           tool_events_json, messages_json, summary, error,
-          started_at, updated_at, finished_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          started_at, updated_at, finished_at, worker_id, heartbeat_at, lease_expires_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
           ${updateAssignments.join(",\n          ")}
         WHERE subagent_runs.user_id = excluded.user_id
@@ -348,6 +370,9 @@ export class SubagentRunRepository {
           startedAt,
           updatedAt,
           record.finishedAt ?? null,
+          leased ? record.workerId : null,
+          leased ? updatedAt : null,
+          leased ? record.leaseExpiresAt : null,
         ]
       );
 
@@ -492,6 +517,57 @@ export class SubagentRunRepository {
       [userId, conversationId, agentId]
     );
     return row ? mapSubagentRunRow(row) : null;
+  }
+
+  /** Heartbeat: extend the lease on this worker's active rows for one parent run. */
+  async renewLeases(
+    userId: string,
+    parentRunId: string,
+    conversationId: string,
+    workerId: string,
+    leaseExpiresAt: number
+  ): Promise<number> {
+    const result = await this.db.run(
+      `UPDATE subagent_runs
+       SET heartbeat_at = ?, lease_expires_at = ?
+       WHERE user_id = ? AND parent_run_id = ? AND conversation_id = ? AND worker_id = ?
+         AND status IN ('queued', 'running') AND ${HAS_OWNED_PARENT}`,
+      [Date.now(), leaseExpiresAt, userId, parentRunId, conversationId, workerId]
+    );
+    return result.changes;
+  }
+
+  /**
+   * Settle active rows whose owner is gone. Without `parentRunId` this sweeps
+   * rows whose lease expired (or unleased legacy rows idle past
+   * `LEGACY_UNLEASED_STALE_MS`). With `userId` + `parentRunId` it settles every
+   * active child of a parent run already known to be interrupted. Settled rows
+   * are never modified.
+   */
+  async reconcileStaleActiveRuns(
+    params: { now?: number; userId?: string; parentRunId?: string } = {}
+  ): Promise<number> {
+    const now = params.now ?? Date.now();
+    const scoped = params.userId !== undefined && params.parentRunId !== undefined;
+    const result = await this.db.run(
+      `UPDATE subagent_runs
+       SET status = 'aborted', error = ?, finished_at = ?, updated_at = ?,
+           lease_expires_at = NULL, cancel_requested = 0
+       WHERE status IN ('queued', 'running') AND ${HAS_OWNED_PARENT}
+         AND ${
+           scoped
+             ? "user_id = ? AND parent_run_id = ?"
+             : `((lease_expires_at IS NOT NULL AND lease_expires_at < ?)
+                OR (lease_expires_at IS NULL AND updated_at < ?))`
+         }`,
+      [
+        SUBAGENT_INTERRUPTED_ERROR,
+        now,
+        now,
+        ...(scoped ? [params.userId, params.parentRunId] : [now, now - LEGACY_UNLEASED_STALE_MS]),
+      ]
+    );
+    return result.changes;
   }
 
   async listByConversation(

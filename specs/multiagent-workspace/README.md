@@ -18,7 +18,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 
 - [x] F06 Account for unpriced and ambiguous models
 - [x] F07 Respect specialist output caps
-- [ ] F10 Uniquely identify runs and reconcile interruptions
+- [x] F10 Uniquely identify runs and reconcile interruptions
 - [ ] F12 Route steering to the correct live worker
 - [ ] F13 Deliver steering notes during execution
 - [x] F14 Align multi-wave capacity and archive validation
@@ -87,6 +87,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F21 19 artifact and chaos tests passed, including competing processes. Durable revisions use a SQLite sidecar on the same filesystem. Legacy JSON is imported once.
 - F15 13 contracts, 7 projection and 31 frontend tests passed (plus 193 backend and 83 frontend focused tests). Live, done and archive schemas preserve model, provider, usage and pricing status while distinguishing unknown cost from zero.
 - F06 129 pricing, budget, routing and orchestration tests passed. Provider and catalog IDs stay bound per call; unpriced custom/ambiguous models separate unpriced tokens from estimated and billed dollars and stop unless bounded in hard-dollar mode.
+- F10 209 focused backend tests passed, including a crashed and a healthy attempt in one conversation. Children carry the real parent run ID; active rows hold a 30 s worker lease renewed every 10 s; recovery aborts only expired or interrupted-parent active rows and never edits settled ones. Message steering still resolves by conversation until F12.
 
 ## Known issues
 

@@ -6,8 +6,10 @@ import { join } from "node:path";
 import { ConversationRepository } from "../../conversations/repositories/conversationRepository.js";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import {
+  LEGACY_UNLEASED_STALE_MS,
   MAX_SUBAGENT_TOOL_EVENTS,
   MAX_SUBAGENT_TRANSCRIPT_MESSAGES,
+  SUBAGENT_INTERRUPTED_ERROR,
   SubagentRunRepository,
 } from "./subagentRunRepository.js";
 
@@ -448,4 +450,137 @@ test("upsertRun cannot move a run to another conversation owned by the same user
   );
   assert.deepEqual(await repo.getRun("user-a", run.id), original);
   assert.deepEqual(await repo.listByConversation("user-a", "b"), []);
+});
+
+test("interruption recovery settles only the crashed attempt's active children", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  const repo = new SubagentRunRepository(db);
+  parent(db, "conv-1");
+  const now = 1_000_000;
+  const child = (
+    id: string,
+    parentRunId: string,
+    status: "running" | "completed",
+    lease?: number
+  ) =>
+    repo.upsertRun("user-a", {
+      id,
+      conversationId: "conv-1",
+      parentRunId,
+      role: id,
+      status,
+      startedAt: now - 60_000,
+      updatedAt: now - 60_000,
+      ...(status === "completed" ? { summary: `${id} done`, finishedAt: now - 50_000 } : {}),
+      ...(lease !== undefined ? { workerId: "worker-a", leaseExpiresAt: lease } : {}),
+    });
+
+  // Two attempts in one conversation: the crashed worker's lease lapsed, the
+  // healthy worker's lease is still current.
+  await child("crashed-active", "run-crashed", "running", now - 1);
+  await child("crashed-settled", "run-crashed", "completed");
+  await child("healthy-active", "run-healthy", "running", now + 20_000);
+  await child("healthy-settled", "run-healthy", "completed");
+  const settledBefore = await repo.getRun("user-a", "crashed-settled");
+
+  assert.equal(await repo.reconcileStaleActiveRuns({ now }), 1);
+
+  const crashed = await repo.getRun("user-a", "crashed-active");
+  assert.equal(crashed?.status, "aborted");
+  assert.equal(crashed?.error, SUBAGENT_INTERRUPTED_ERROR);
+  assert.equal(crashed?.finishedAt, now);
+  assert.deepEqual(await repo.getRun("user-a", "crashed-settled"), settledBefore);
+  assert.equal((await repo.getRun("user-a", "healthy-active"))?.status, "running");
+  assert.equal((await repo.getRun("user-a", "healthy-settled"))?.status, "completed");
+  assert.deepEqual(
+    (await repo.listByParentRun("user-a", "run-crashed")).map((run) => run.id).sort(),
+    ["crashed-active", "crashed-settled"]
+  );
+
+  // A renewed lease keeps the healthy attempt alive past its original expiry.
+  assert.equal(
+    await repo.renewLeases("user-a", "run-healthy", "conv-1", "worker-a", now + 60_000),
+    1
+  );
+  assert.equal(await repo.reconcileStaleActiveRuns({ now: now + 30_000 }), 0);
+  assert.equal((await repo.getRun("user-a", "healthy-active"))?.status, "running");
+
+  // A parent run known to be interrupted settles its active children at once,
+  // lease or not, and only for its owner.
+  assert.equal(
+    await repo.reconcileStaleActiveRuns({ userId: "user-b", parentRunId: "run-healthy" }),
+    0
+  );
+  assert.equal(
+    await repo.reconcileStaleActiveRuns({ userId: "user-a", parentRunId: "run-healthy" }),
+    1
+  );
+  assert.equal((await repo.getRun("user-a", "healthy-active"))?.status, "aborted");
+  assert.equal((await repo.getRun("user-a", "healthy-settled"))?.status, "completed");
+});
+
+test("leases clear on settle, and unleased legacy rows reconcile only once idle", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  const repo = new SubagentRunRepository(db);
+  parent(db, "conv-1");
+  const now = 5_000_000;
+  const lease = () =>
+    db.prepare("SELECT worker_id, lease_expires_at FROM subagent_runs WHERE id = 'leased'").get();
+
+  await repo.upsertRun("user-a", {
+    id: "leased",
+    conversationId: "conv-1",
+    parentRunId: "run-1",
+    role: "Researcher",
+    status: "running",
+    workerId: "worker-a",
+    leaseExpiresAt: now,
+  });
+  assert.deepEqual(lease(), { worker_id: "worker-a", lease_expires_at: now });
+  await repo.upsertRun("user-a", {
+    id: "leased",
+    conversationId: "conv-1",
+    role: "Researcher",
+    status: "completed",
+  });
+  assert.deepEqual(lease(), { worker_id: "worker-a", lease_expires_at: null });
+
+  const legacy = (id: string, updatedAt: number) =>
+    repo.upsertRun("user-a", {
+      id,
+      conversationId: "conv-1",
+      parentRunId: "conv-1",
+      role: id,
+      status: "running",
+      updatedAt,
+    });
+  await legacy("legacy-idle", now - LEGACY_UNLEASED_STALE_MS - 1);
+  await legacy("legacy-recent", now - 1_000);
+  assert.equal(await repo.reconcileStaleActiveRuns({ now }), 1);
+  assert.equal((await repo.getRun("user-a", "legacy-idle"))?.status, "aborted");
+  assert.equal((await repo.getRun("user-a", "legacy-recent"))?.status, "running");
+  assert.equal((await repo.getRun("user-a", "leased"))?.status, "completed");
+});
+
+test("schema upgrade adds lease columns to an existing subagent_runs table", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "subagent-lease-"));
+  const filename = join(dir, "chat.sqlite");
+  let db = openChatDatabase(filename);
+  t.after(() => {
+    db.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  db.exec(
+    "DROP INDEX IF EXISTS idx_subagent_runs_active_lease; ALTER TABLE subagent_runs DROP COLUMN lease_expires_at; ALTER TABLE subagent_runs DROP COLUMN heartbeat_at; ALTER TABLE subagent_runs DROP COLUMN worker_id"
+  );
+  db.close();
+  db = openChatDatabase(filename);
+  const columns = (db.pragma("table_info(subagent_runs)") as Array<{ name: string }>).map(
+    (column) => column.name
+  );
+  for (const name of ["worker_id", "heartbeat_at", "lease_expires_at"]) {
+    assert.ok(columns.includes(name), `missing ${name}`);
+  }
 });

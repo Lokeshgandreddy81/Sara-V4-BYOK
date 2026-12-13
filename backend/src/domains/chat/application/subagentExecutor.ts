@@ -291,6 +291,8 @@ export interface CreateAnthropicCustomToolExecutorParams {
   scheduledModel?: ScheduledModel | undefined;
   providerId?: ProviderId | undefined;
   conversationId: string;
+  /** The parent chat run; children persist it as `parent_run_id`. A unique ID is generated when absent. */
+  runId?: string | undefined;
   apiKey?: string | undefined;
   baseUrl?: string | undefined;
   userId?: string | null | undefined;
@@ -484,6 +486,9 @@ export function createSubagentToolCoordinator(
   params: CreateAnthropicCustomToolExecutorParams
 ): SubagentToolCoordinator {
   const timeoutMs = params.timeoutMs ?? 90_000;
+  // Each attempt gets its own parent ID so overlapping or retried runs in one
+  // conversation never share child rows, stop requests or recovery joins.
+  const parentRunId = params.runId?.trim() || `run-${randomUUID()}`;
   const providerCircuitBreaker = params.providerCircuitBreaker ?? defaultProviderCircuitBreaker;
   // Breaker state is isolated per (userId, providerId) so tenants never trip each other.
   const breakerScope = { userId: params.userId };
@@ -849,7 +854,7 @@ export function createSubagentToolCoordinator(
   };
 
   const uiProjector = createSubagentUiProjector({
-    swarmId: params.conversationId,
+    swarmId: parentRunId,
     onProgress: params.onProgress,
     ...(params.subagentPersistence ? { persistence: params.subagentPersistence } : {}),
   });
@@ -3083,8 +3088,9 @@ export function createSubagentToolCoordinator(
 
   const unregisterActiveSwarm = params.userId
     ? registerActiveSwarm({
-        swarmId: params.conversationId,
+        swarmId: parentRunId,
         userId: params.userId,
+        conversationId: params.conversationId,
         persistence: params.subagentPersistence,
         cancelAgent: (agentId) => {
           const inst = instances.get(agentId);

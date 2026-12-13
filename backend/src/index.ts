@@ -7,6 +7,10 @@ import {
   startSandboxJanitor,
   stopSandboxJanitor,
 } from "./domains/skills/application/sandboxManager.js";
+import {
+  startSubagentLeaseReaper,
+  stopSubagentLeaseReaper,
+} from "./domains/chat/application/subagentLeaseReaper.js";
 
 const app = createApp();
 export default app;
@@ -19,6 +23,7 @@ const scheduledTaskWorker = isVercel ? undefined : new ScheduledTaskWorker();
 if (scheduledTaskWorker) {
   scheduledTaskWorker.start();
   startSandboxJanitor();
+  startSubagentLeaseReaper();
 }
 
 // Vercel's function runtime imports the app as a handler, but its container
@@ -39,6 +44,7 @@ if (!isVercel || isVercelContainer) {
     forceExit.unref();
     if (scheduledTaskWorker) {
       stopSandboxJanitor();
+      stopSubagentLeaseReaper();
     }
     void (scheduledTaskWorker?.stop() ?? Promise.resolve())
       .catch((err) => logger.warn({ err }, "Error stopping scheduled worker during shutdown"))

@@ -5,7 +5,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
-import { cancelActiveSwarmAgent, registerActiveSwarm } from "./activeSwarmRegistry.js";
+import {
+  cancelActiveSwarmAgent,
+  messageActiveSwarmAgent,
+  registerActiveSwarm,
+} from "./activeSwarmRegistry.js";
+import { SUBAGENT_LEASE_MS, SUBAGENT_LEASE_RENEW_MS } from "./subagentWorkerLease.js";
 
 test("active swarm registry enforces owner and removes registrations", () => {
   let cancelled = false;
@@ -82,4 +87,81 @@ test("worker registration consumes only active durable stops for its owner, swar
   });
   assert.equal(await requester.requestCancel("owner", "swarm", "agent"), "cancelled");
   assert.deepEqual(await worker.pendingCancellations("owner", "swarm", "conv"), []);
+});
+
+test("overlapping runs in one conversation stay separate by run ID", () => {
+  const calls: string[] = [];
+  const register = (swarmId: string) =>
+    registerActiveSwarm({
+      swarmId,
+      userId: "owner",
+      conversationId: "conv-shared",
+      cancelAgent: (agentId) => {
+        if (agentId !== `${swarmId}-agent`) return "not_found";
+        calls.push(`cancel:${agentId}`);
+        return "cancelled";
+      },
+      messageAgent: (agentId) => {
+        if (agentId !== `${swarmId}-agent`) return "not_found";
+        calls.push(`message:${agentId}`);
+        return "steered";
+      },
+    });
+  const unregisterA = register("run-a");
+  const unregisterB = register("run-b");
+
+  // A run ID only reaches that run's children.
+  assert.equal(cancelActiveSwarmAgent("owner", "run-a", "run-b-agent"), "not_found");
+  assert.equal(cancelActiveSwarmAgent("owner", "run-b", "run-b-agent"), "cancelled");
+  // Conversation-scoped routes still find a child in any active run there.
+  assert.equal(messageActiveSwarmAgent("owner", "conv-shared", "run-a-agent", "hi"), "steered");
+  assert.equal(messageActiveSwarmAgent("other", "conv-shared", "run-a-agent", "hi"), null);
+  assert.deepEqual(calls, ["cancel:run-b-agent", "message:run-a-agent"]);
+
+  unregisterA();
+  assert.equal(messageActiveSwarmAgent("owner", "conv-shared", "run-a-agent", "hi"), "not_found");
+  unregisterB();
+  assert.equal(messageActiveSwarmAgent("owner", "conv-shared", "run-b-agent", "hi"), null);
+});
+
+test("an active registration renews its worker lease while it runs", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 1_000 });
+  const renewals: Array<{ parentRunId: string; conversationId: string; expiresAt: number }> = [];
+  const repository = {
+    pendingCancellations: async () => [],
+    renewLeases: async (
+      _userId: string,
+      parentRunId: string,
+      conversationId: string,
+      _workerId: string,
+      expiresAt: number
+    ) => {
+      renewals.push({ parentRunId, conversationId, expiresAt });
+      return 1;
+    },
+  } as unknown as SubagentRunRepository;
+  const unregister = registerActiveSwarm({
+    swarmId: "run-lease",
+    userId: "owner",
+    persistence: { userId: "owner", conversationId: "conv", repository },
+    cancelAgent: () => "not_found",
+  });
+  const advance = async (ms: number) => {
+    for (let elapsed = 0; elapsed < ms; elapsed += 750) {
+      t.mock.timers.tick(750);
+      for (let i = 0; i < 5; i += 1) await Promise.resolve();
+    }
+  };
+
+  await advance(SUBAGENT_LEASE_RENEW_MS - 750);
+  assert.equal(renewals.length, 0);
+  await advance(1_500);
+  assert.equal(renewals.length, 1);
+  assert.equal(renewals[0]?.parentRunId, "run-lease");
+  assert.equal(renewals[0]?.conversationId, "conv");
+  assert.ok(renewals[0]!.expiresAt >= 1_000 + SUBAGENT_LEASE_RENEW_MS + SUBAGENT_LEASE_MS - 750);
+
+  unregister();
+  await advance(SUBAGENT_LEASE_RENEW_MS * 2);
+  assert.equal(renewals.length, 1);
 });

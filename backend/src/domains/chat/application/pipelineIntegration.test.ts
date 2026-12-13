@@ -1010,7 +1010,8 @@ test("subagentExecutor forwards subagentPersistence and runToolLoop tool events 
     assert.equal(stored.status, "completed");
     assert.equal(stored.role, "Persistence Auditor");
     assert.equal(stored.typeName, "research");
-    assert.equal(stored.parentRunId, "conv-m6a-persist");
+    // Without a caller run ID each attempt gets its own parent run ID, never the conversation ID.
+    assert.match(stored.parentRunId ?? "", /^run-[0-9a-f-]{36}$/);
     assert.equal(stored.toolEvents.length, 1);
     assert.equal(stored.toolEvents[0]?.id, "tool-persist-1");
     assert.equal(stored.toolEvents[0]?.agentId, subagentRunId);

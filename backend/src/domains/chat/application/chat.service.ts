@@ -295,6 +295,7 @@ async function runAnthropicSkillsToolLoop(params: {
       },
       providerId: params.effectiveProvider,
       conversationId: params.conversationId,
+      ...(params.options.runId ? { runId: params.options.runId } : {}),
       apiKey: params.options.injectedApiKey,
       baseUrl: params.options.injectedBaseUrl,
       userId: params.options.userId,

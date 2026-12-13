@@ -807,11 +807,16 @@ export async function handleBuildInterruptedRunResume(req: Request, res: Respons
   let settledSubagents: Array<{ role: string; status: string; summary?: string | null }> = [];
   if (outcome.checkpoint.conversationId && req.principal?.uid) {
     try {
-      const runs = await new SubagentRunRepository().listByConversation(
-        req.principal.uid,
-        outcome.checkpoint.conversationId,
-        20
-      );
+      const repository = new SubagentRunRepository();
+      const uid = req.principal.uid;
+      // The parent run is interrupted, so none of its children can still be
+      // running. Settle them before building the prompt; settled rows are kept.
+      await repository.reconcileStaleActiveRuns({ userId: uid, parentRunId: runId });
+      let runs = await repository.listByParentRun(uid, runId);
+      if (runs.length === 0) {
+        // Rows written before runs had unique IDs used the conversation ID.
+        runs = await repository.listByConversation(uid, outcome.checkpoint.conversationId, 20);
+      }
       settledSubagents = runs.map((r) => ({
         role: r.role,
         status: r.status,

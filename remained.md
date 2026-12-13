@@ -31,7 +31,7 @@
 
 ### A. Multiagent Workspace — Milestone 2 Remaining (Durable execution, steering & client replay)
 
-1. **`F10` · P1 · Uniquely identify runs and reconcile interruptions** _(must land before `F12` and `F13`)_
+1. ✅ **`F10` · P1 · Uniquely identify runs and reconcile interruptions** _(done; unblocks `F12` and `F13`)_
    - **Problem:** Unified orchestration reuses `conversationId` as `swarmId` / `parentRunId`, so overlapping runs overwrite registrations, and crash recovery inspects parent checkpoint files without a reliable child-attempt join.
    - **Files:** `backend/src/domains/chat/application/subagentExecutor.ts`, `backend/src/domains/chat/application/activeSwarmRegistry.ts`, `backend/src/domains/chat/application/subagentUiProjection.ts`, `backend/src/domains/chat/application/backgroundChatRunManager.ts`, `backend/src/domains/chat/repositories/subagentRunRepository.ts`, `backend/src/domains/chat/application/chat.service.ts`
    - **Required fix:** Use the real parent `runId` (and distinct child attempt ID), record worker heartbeat and expiring worker lease, and reconcile stale active child rows on interruption recovery without modifying already-settled children.
