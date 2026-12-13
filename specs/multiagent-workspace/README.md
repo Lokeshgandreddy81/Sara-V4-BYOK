@@ -1,0 +1,74 @@
+# Multiagent workspace implementation
+
+Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit/findings.md) records the original behavior, paths and acceptance tests for each ID. This checklist tracks implementation. Each change requires a focused regression check, independent review and a local commit before the next integration. Final gates run from the root.
+
+## Milestone 1 · Trust and reliability
+
+- [ ] F01 Preserve completed and failed outcomes during cleanup
+- [ ] F02 Require explicit permission modes
+- [ ] F03 Gate Python workflows on isolated execution
+- [ ] F04 Require per-request provider and endpoint consent
+- [ ] F05 Enforce budget admission across delegation paths
+- [ ] F08 Delete child records and reject late persistence
+- [ ] F09 Make conversation ownership immutable
+- [ ] F11 Distinguish cancellation requests from worker acknowledgment
+- [ ] F29 Prevent failed schedule edits from mutating credentials
+
+## Milestone 2 · Durable execution and spend
+
+- [ ] F06 Account for unpriced and ambiguous models
+- [ ] F07 Respect specialist output caps
+- [ ] F10 Uniquely identify runs and reconcile interruptions
+- [ ] F12 Route steering to the correct live worker
+- [ ] F13 Deliver steering notes during execution
+- [ ] F14 Align multi-wave capacity and archive validation
+- [ ] F15 Preserve per-agent usage and model metadata
+- [ ] F16 Generate distinct message IDs after rollover
+- [ ] F17 Restore progress on replay
+- [ ] F18 Persist resumed results and sources
+- [ ] F19 Drain queued follow-ups on resume
+- [ ] F20 Compare snapshot and durable timestamps correctly
+- [ ] F21 Prevent artifact conflicts between writers
+
+## Milestone 3 · Specialist and workspace controls
+
+- [ ] F22 Make workspace mode semantics explicit
+- [ ] F23 Enforce Direct mode across delegation mechanisms
+- [ ] F24 Validate role selection and expose actual specialist capabilities
+- [ ] Scoped repository, document, browser and implementation specialists
+- [ ] Isolated edits, independent verification and patch review
+
+## Milestone 4 · Workspace
+
+- [ ] Dedicated workspace navigation, child sessions and activity history
+- [ ] Interactive dependency graph and versioned artifact center
+- [ ] Approval inbox, live budget dashboard and responsive controls
+
+## Milestone 5 · Advanced orchestration
+
+- [ ] F25 Preserve exact scheduled recurrence
+- [ ] F26 Propagate cancellation to durable schedules
+- [ ] F27 Preserve the selected catalog model in scheduled runs
+- [ ] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
+- [ ] F30 Require a usable unattended credential before activation
+- [ ] Reusable teams, mixed-model routing and selective re-execution
+
+## Milestone 6 · Competitive validation
+
+- [ ] Direct, Auto and Swarm workload benchmarks and authorized live provider evaluation
+- [ ] Failure, recovery, concurrency, spending and browser acceptance matrix
+
+## Assignments
+
+Owners work on independent scopes. Shared-file work waits for handoff. Each owner may edit their named modules and matching tests. Refer to the linked audit for detailed triggers and expected outcomes. Escalate conflicts to the coordinator.
+
+- listing owns F01 in subagentExecutor and subagentUiProjection, followed by runtime budget work.
+- stream owns F02 then F03 in chat.service, toolPermissionGate and subagentWorkflowTool.
+- catalog owns F08 then F09 in conversation and subagent repositories, persistence schemas, migrations and child history handlers.
+- Coordinator owns the shared contracts, provider boundary, integration checks, documentation and commits.
+
+## Verification log
+
+## Known issues
+
+Unchecked items remain open. No live provider credentials are assumed.
