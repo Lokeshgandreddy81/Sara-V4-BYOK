@@ -389,6 +389,28 @@ const ChatSwarmSpecialistResultSchema = z.object({
   rawFallbackText: z.string().max(4_000).optional(),
 });
 
+// Token counters and costs are cumulative per worker. A missing estimate is unknown, even
+// when the catalog happens to contain an identically named model on another provider.
+export const ChatSubagentAccountingSchema = z.object({
+  modelId: z.string().trim().min(1).max(200).optional(),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  catalogModelId: z.string().trim().min(1).max(200).optional(),
+  usage: z
+    .object({
+      inputTokens: z.number().int().nonnegative(),
+      outputTokens: z.number().int().nonnegative(),
+      totalTokens: z.number().int().nonnegative(),
+    })
+    .optional(),
+  pricingStatus: z.enum(["estimated", "unpriced", "partial"]).optional(),
+  pricingVersion: z.string().trim().min(1).max(120).optional(),
+  estimatedCostUsd: z.number().finite().nonnegative().optional(),
+  unpricedTokens: z.number().int().nonnegative().optional(),
+  billedCostUsd: z.number().finite().nonnegative().optional(),
+});
+
+export type ChatSubagentAccounting = z.infer<typeof ChatSubagentAccountingSchema>;
+
 const ChatSwarmStateSchema = z.object({
   swarmId: z.string().min(1).max(120),
   goal: z.string().max(1_200),
@@ -412,6 +434,7 @@ const ChatSwarmStateSchema = z.object({
   agents: z
     .array(
       z.object({
+        ...ChatSubagentAccountingSchema.shape,
         id: z.string().min(1).max(120),
         name: z.string().max(120),
         role: z.string().max(120),

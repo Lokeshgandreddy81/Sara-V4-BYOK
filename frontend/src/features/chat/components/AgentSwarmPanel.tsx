@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import {
-  MODEL_REGISTRY,
   type ChatSubagentNode,
   type ChatSubagentReviewStatus,
   type ChatSubagentStatus,
@@ -31,7 +30,7 @@ interface AgentSwarmPanelProps {
 }
 
 function formatCompactTokens(totalTokens?: number): string | null {
-  if (typeof totalTokens !== "number" || !Number.isFinite(totalTokens) || totalTokens <= 0) {
+  if (typeof totalTokens !== "number" || !Number.isFinite(totalTokens) || totalTokens < 0) {
     return null;
   }
   return totalTokens >= 1_000
@@ -39,19 +38,50 @@ function formatCompactTokens(totalTokens?: number): string | null {
     : `${Math.round(totalTokens)} tok`;
 }
 
-function estimateSwarmCostUsd(agents: readonly ChatSubagentNode[]): number {
-  let totalUsd = 0;
-  for (const agent of agents) {
-    if (!agent.usage || !agent.modelId) continue;
-    const entry =
-      MODEL_REGISTRY[agent.modelId] ??
-      Object.values(MODEL_REGISTRY).find((m) => m.upstreamModelId === agent.modelId);
-    if (!entry?.pricing) continue;
-    totalUsd +=
-      (Math.max(0, agent.usage.inputTokens) / 1_000_000) * entry.pricing.inputUsdPerMillion +
-      (Math.max(0, agent.usage.outputTokens) / 1_000_000) * entry.pricing.outputUsdPerMillion;
+function formatCostLabel(agents: readonly ChatSubagentNode[]): string | null {
+  // Use the worker's recorded estimate. Browser catalog prices can change after the run.
+  const reported = agents.filter(
+    (agent) =>
+      agent.usage ||
+      agent.pricingStatus ||
+      agent.estimatedCostUsd !== undefined ||
+      agent.billedCostUsd !== undefined
+  );
+  if (!reported.length) return null;
+  const allBilled =
+    reported.length === agents.length &&
+    reported.every((agent) => agent.billedCostUsd !== undefined);
+  let total = 0;
+  let incomplete = reported.length < agents.length;
+  let hasPrice = false;
+  for (const agent of reported) {
+    const amount = allBilled ? agent.billedCostUsd : agent.estimatedCostUsd;
+    if (amount === undefined || (!allBilled && agent.pricingStatus === "unpriced")) {
+      incomplete = true;
+      continue;
+    }
+    if (!allBilled && (agent.pricingStatus === "partial" || (agent.unpricedTokens ?? 0) > 0))
+      incomplete = true;
+    total += amount;
+    hasPrice = true;
   }
-  return totalUsd;
+  if (!hasPrice || (incomplete && total === 0)) return "Cost unknown";
+  const amount = total > 0 && total < 0.01 ? "<$0.01" : `$${total.toFixed(2)}`;
+  return `${allBilled ? "Billed" : "Est."} ${amount}${incomplete ? " + unknown" : ""}`;
+}
+
+function agentUsageTitle(agent: ChatSubagentNode): string {
+  return [
+    agent.usage &&
+      `${agent.usage.inputTokens.toLocaleString()} in / ${agent.usage.outputTokens.toLocaleString()} out`,
+    agent.providerId,
+    agent.catalogModelId ?? agent.modelId,
+    formatCostLabel([agent]),
+    agent.pricingVersion,
+    agent.unpricedTokens ? `${agent.unpricedTokens.toLocaleString()} unpriced tokens` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 function statusLabel(status: ChatSubagentStatus, reviewStatus?: ChatSubagentReviewStatus) {
@@ -161,9 +191,11 @@ export function AgentSwarmPanel({
     (sum, agent) => sum + (agent.usage?.totalTokens ?? 0),
     0
   );
-  const totalTokensLabel = formatCompactTokens(totalSwarmTokens);
-  const estimatedCostUsd = estimateSwarmCostUsd(swarm.agents);
-  const costLabel = estimatedCostUsd >= 0.005 ? `~$${estimatedCostUsd.toFixed(2)}` : null;
+  const totalTokensLabel = swarm.agents.some((agent) => agent.usage)
+    ? formatCompactTokens(totalSwarmTokens)
+    : null;
+  const costLabel = formatCostLabel(swarm.agents);
+  const accountingLabel = [totalTokensLabel, costLabel].filter(Boolean).join(" · ");
   const elapsed = Math.floor(elapsedSeconds);
   const completedCount = swarm.agents.filter((agent) => agent.status === "completed").length;
   const idleCount = swarm.agents.filter((agent) => agent.status === "idle").length;
@@ -312,13 +344,19 @@ export function AgentSwarmPanel({
             <span className="shrink-0 rounded-[5px] border-0 bg-white px-2 py-0.5 text-[12px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
               {countLabel}
             </span>
-            {totalTokensLabel && (
+            {accountingLabel && (
               <span
                 data-testid="swarm-total-tokens"
-                title={`Total specialist tokens across ${totalCount} ${totalCount === 1 ? "subagent" : "subagents"}: ${totalSwarmTokens.toLocaleString()}${estimatedCostUsd > 0 ? ` · est. $${estimatedCostUsd.toFixed(4)}` : ""}`}
+                title={[
+                  totalTokensLabel &&
+                    `${totalSwarmTokens.toLocaleString()} reported specialist tokens`,
+                  costLabel,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
                 className="shrink-0 rounded-[5px] border-0 bg-white px-2 py-0.5 text-[11px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
               >
-                {costLabel ? `${totalTokensLabel} · ${costLabel}` : totalTokensLabel}
+                {accountingLabel}
               </span>
             )}
             <ChevronDown
@@ -388,10 +426,10 @@ export function AgentSwarmPanel({
                               {toolSummary.grounded} succeeded
                             </span>
                           ) : null}
-                          {agent.usage?.totalTokens ? (
+                          {agent.usage ? (
                             <span
                               data-testid="chat-agent-token-badge"
-                              title={`${agent.usage.inputTokens.toLocaleString()} in / ${agent.usage.outputTokens.toLocaleString()} out${agent.modelId ? ` · ${agent.modelId}` : ""}`}
+                              title={agentUsageTitle(agent)}
                               className="ml-auto shrink-0 text-[11px] font-[440] tabular-nums text-[var(--text-muted,#808080)]"
                             >
                               {formatCompactTokens(agent.usage.totalTokens)}

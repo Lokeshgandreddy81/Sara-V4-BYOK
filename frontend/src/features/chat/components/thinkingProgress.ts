@@ -12,7 +12,11 @@ import type {
   PlannedDecisionAxis,
   SpecialistEnvelope,
 } from "@charan-interiors/contracts";
-import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "@charan-interiors/contracts";
+import {
+  CHAT_AGENT_ARCHETYPES,
+  CHAT_SWARM_LIMITS,
+  ChatSubagentAccountingSchema,
+} from "@charan-interiors/contracts";
 
 export interface LiveChatActivity {
   id: string;
@@ -266,7 +270,10 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
         };
       }
     }
+    // Invalid optional accounting must not discard the worker's terminal result.
+    const accounting = ChatSubagentAccountingSchema.safeParse(agent);
     agents.push({
+      ...(accounting.success ? accounting.data : {}),
       id: agent.id,
       name: agent.name,
       role: agent.role,

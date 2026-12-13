@@ -1,3 +1,5 @@
+import type { ChatSubagentAccounting } from "../schemas/index.js";
+
 export type ChatTaskStatus = "pending" | "in_progress" | "completed";
 
 export interface ChatProgressTask {
@@ -80,13 +82,9 @@ export type ChatSwarmPhase =
   | "failed"
   | "cancelled";
 
-export interface ChatSubagentUsage {
-  inputTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-}
+export type ChatSubagentUsage = NonNullable<ChatSubagentAccounting["usage"]>;
 
-export interface ChatSubagentNode {
+export interface ChatSubagentNode extends ChatSubagentAccounting {
   id: string;
   name: string;
   role: string;
@@ -105,8 +103,6 @@ export interface ChatSubagentNode {
   reviewStatus?: ChatSubagentReviewStatus;
   recoveryStatus?: "primary_model" | "transient_retry";
   toolSummary?: ChatAgentToolSummary;
-  modelId?: string;
-  usage?: ChatSubagentUsage;
   summary?: string;
   releaseReason?: string;
   durationMs?: number;

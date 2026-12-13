@@ -138,3 +138,27 @@ test("a full projection retains terminal updates for every admitted worker", () 
   assert.equal(state.toolEvents.length, 192);
   assert.equal(state.toolEvents[0]?.id, "tool-2");
 });
+
+test("worker accounting survives later status updates and finalization without retaining mutable input", () => {
+  const projector = createSubagentUiProjector({ swarmId: "accounting" });
+  const worker = { id: "agent-1", name: "Reader", role: "Reviewer", objective: "Read files" };
+  const accounting = {
+    providerId: "anthropic" as const,
+    modelId: "claude-sonnet-5-5",
+    catalogModelId: "claude-sonnet-5.5",
+    usage: { inputTokens: 1_000, outputTokens: 100, totalTokens: 1_100 },
+    pricingStatus: "estimated" as const,
+    pricingVersion: "2026-11-25",
+    estimatedCostUsd: 0.003,
+    unpricedTokens: 0,
+  };
+  projector.upsertAgent({ ...worker, status: "running", ...accounting });
+  accounting.usage.totalTokens = 999;
+  projector.upsertAgent({ ...worker, status: "completed" });
+  assert.deepEqual(projector.finalize()?.agents[0], {
+    ...worker,
+    ...accounting,
+    status: "completed",
+    usage: { ...accounting.usage, totalTokens: 1100 },
+  });
+});

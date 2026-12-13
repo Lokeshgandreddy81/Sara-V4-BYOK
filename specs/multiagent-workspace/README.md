@@ -22,7 +22,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [ ] F12 Route steering to the correct live worker
 - [ ] F13 Deliver steering notes during execution
 - [x] F14 Align multi-wave capacity and archive validation
-- [ ] F15 Preserve per-agent usage and model metadata
+- [x] F15 Preserve per-agent usage and model metadata
 - [x] F16 Generate distinct message IDs after rollover
 - [ ] F17 Restore progress on replay
 - [ ] F18 Persist resumed results and sources
@@ -85,6 +85,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F28 46 credential, daemon and scheduled tests passed. Verified endpoint matching, revocation and no credential copying in both directions.
 - F07 65 session, lead and budget tests passed. Captured 400-token limits through wrap-up and a 175-token remaining allocation.
 - F21 19 artifact and chaos tests passed, including competing processes. Durable revisions use a SQLite sidecar on the same filesystem. Legacy JSON is imported once.
+- F15 13 contracts, 7 projection and 31 frontend tests passed (plus 193 backend and 83 frontend focused tests). Live, done and archive schemas preserve model, provider, usage and pricing status while distinguishing unknown cost from zero.
 
 ## Known issues
 

@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { CHAT_SWARM_LIMITS } from "@charan-interiors/contracts";
+import { CHAT_SWARM_LIMITS, ChatSubagentAccountingSchema } from "@charan-interiors/contracts";
 import type {
   ChatAgentMessage,
   ChatAgentToolEvent,
   ChatProgressEvent,
   ChatSubagentNode,
   ChatSubagentStatus,
-  ChatSubagentUsage,
+  ChatSubagentAccounting,
   ChatSwarmPhase,
   ChatSwarmState,
 } from "@charan-interiors/contracts";
@@ -32,20 +32,20 @@ export interface SubagentUiProjector {
   ensureStarted: (goal?: string) => void;
   setGoal: (goal: string) => void;
   setPhase: (phase: ChatSwarmPhase) => void;
-  upsertAgent: (agent: {
-    id: string;
-    name: string;
-    role: string;
-    objective: string;
-    status: ChatSubagentStatus;
-    handoffFrom?: string[];
-    modelId?: string;
-    usage?: ChatSubagentUsage;
-    startedAt?: number;
-    durationMs?: number;
-    summary?: string;
-    skipPersistence?: boolean;
-  }) => void;
+  upsertAgent: (
+    agent: ChatSubagentAccounting & {
+      id: string;
+      name: string;
+      role: string;
+      objective: string;
+      status: ChatSubagentStatus;
+      handoffFrom?: string[];
+      startedAt?: number;
+      durationMs?: number;
+      summary?: string;
+      skipPersistence?: boolean;
+    }
+  ) => void;
   appendMessage: (message: {
     id?: string;
     from: string;
@@ -181,6 +181,7 @@ export function createSubagentUiProjector(params: {
       return;
     }
 
+    const accounting = ChatSubagentAccountingSchema.safeParse(input);
     const node: ChatSubagentNode = {
       id: input.id.slice(0, 96),
       name: input.name.slice(0, 80),
@@ -190,8 +191,7 @@ export function createSubagentUiProjector(params: {
       ...(input.handoffFrom?.length
         ? { handoffFrom: input.handoffFrom.slice(0, CHAT_SWARM_LIMITS.handoffFrom) }
         : {}),
-      ...(input.modelId ? { modelId: input.modelId } : {}),
-      ...(input.usage ? { usage: input.usage } : {}),
+      ...(accounting.success ? accounting.data : {}),
       ...(input.startedAt !== undefined ? { startedAt: input.startedAt } : {}),
       ...(input.durationMs !== undefined ? { durationMs: input.durationMs } : {}),
       ...(input.summary !== undefined ? { summary: input.summary.slice(0, 4_000) } : {}),

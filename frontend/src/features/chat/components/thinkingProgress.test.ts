@@ -893,3 +893,92 @@ for (const count of [9, 48]) {
     }
   });
 }
+
+test("worker model, provider, usage and pricing survive live updates, completion and reload", () => {
+  const agent = {
+    id: "specialist",
+    name: "Reader",
+    role: "Review",
+    objective: "Read findings",
+    status: "running",
+    modelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    catalogModelId: "claude-sonnet-5.5",
+    pricingStatus: "partial",
+    pricingVersion: "2026-11-25",
+    usage: { inputTokens: 1_000, outputTokens: 500, totalTokens: 1_500 },
+    estimatedCostUsd: 0.004,
+    unpricedTokens: 300,
+    billedCostUsd: 0.008,
+  };
+  const swarmId = "accounting";
+  let progress = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId,
+    goal: "Check prices",
+    agents: [],
+  });
+  progress = applyChatProgressEvent(progress, { type: "swarm_agent_update", swarmId, agent });
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(progress.swarm.agents[0], agent);
+  const completed = { ...agent, status: "completed" };
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId,
+    agent: { id: agent.id, status: "completed" },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(progress.swarm.agents[0], completed);
+  const done = applyChatProgressEvent(progress, {
+    type: "done",
+    swarmState: { ...progress.swarm, phase: "completed" },
+  });
+  assert.ok(done?.mode === "swarm");
+  assert.deepEqual(done.swarm.agents[0], completed);
+  const archived = AppendConversationMessageRequestSchema.parse({
+    role: "assistant",
+    content: "Done",
+    metadata: { swarmState: done.swarm },
+  });
+  assert.deepEqual(normalizeChatSwarmState(archived.metadata?.swarmState)?.agents[0], completed);
+});
+
+test("invalid accounting is rejected at archive time and the client retains the worker summary", () => {
+  const worker = {
+    id: "a",
+    name: "Worker",
+    role: "Reviewer",
+    objective: "Read",
+    status: "failed",
+    summary: "Review failed",
+  };
+  for (const invalid of [
+    { providerId: "unregistered" },
+    { modelId: " " },
+    { catalogModelId: "x".repeat(201) },
+    { pricingStatus: "free" },
+    { pricingVersion: "" },
+    { unpricedTokens: -1 },
+    { estimatedCostUsd: -0.04 },
+    { billedCostUsd: Infinity },
+    { usage: { inputTokens: 2, outputTokens: 1, totalTokens: 3.5 } },
+  ]) {
+    const swarmState = {
+      swarmId: "invalid",
+      goal: "Check pricing",
+      phase: "completed",
+      agents: [{ ...worker, ...invalid }],
+      messages: [],
+      toolEvents: [],
+    };
+    assert.equal(
+      AppendConversationMessageRequestSchema.safeParse({
+        role: "assistant",
+        content: "Done",
+        metadata: { swarmState },
+      }).success,
+      false
+    );
+    assert.deepEqual(normalizeChatSwarmState(swarmState)?.agents[0], worker);
+  }
+});

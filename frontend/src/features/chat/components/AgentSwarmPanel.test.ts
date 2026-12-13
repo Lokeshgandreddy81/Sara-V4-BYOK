@@ -251,3 +251,52 @@ test("large rosters and coordination history are paged without losing the total 
   assert.match(markup, /aria-label="Coordination history pages"/);
   assert.match(markup, /85–96 of 96/);
 });
+
+test("specialist badges distinguish unknown, zero, partial estimates and provider bills", () => {
+  const worker = {
+    id: "agent-1",
+    name: "Reader",
+    role: "Review",
+    objective: "Read",
+    status: "completed" as const,
+  };
+  const swarm: ChatSwarmState = {
+    swarmId: "prices",
+    goal: "Review",
+    phase: "completed",
+    agents: [worker],
+    messages: [],
+    toolEvents: [],
+  };
+  const measured = {
+    ...worker,
+    modelId: "claude-sonnet-5.5",
+    providerId: "custom" as const,
+    usage: { inputTokens: 10_000, outputTokens: 5_000, totalTokens: 15_000 },
+  };
+  assert.doesNotMatch(renderSwarm(swarm), /swarm-total-tokens|Billed|Est\. \$/);
+  const missing = renderSwarm({ ...swarm, agents: [measured] });
+  assert.match(missing, /15.0k tok · Cost unknown/);
+  assert.doesNotMatch(missing, /Billed|Est\. \$/);
+  const free = renderSwarm({
+    ...swarm,
+    agents: [{ ...measured, pricingStatus: "estimated", estimatedCostUsd: 0 }],
+  });
+  assert.match(free, /Est\. \$0.00/);
+  assert.doesNotMatch(free, /Cost unknown|Billed/);
+  const partial = renderSwarm({
+    ...swarm,
+    agents: [
+      { ...measured, pricingStatus: "estimated", estimatedCostUsd: 0.07 },
+      { ...measured, id: "agent-2", pricingStatus: "unpriced", unpricedTokens: 15_000 },
+    ],
+  });
+  assert.match(partial, /30.0k tok · Est\. \$0.07 \+ unknown/);
+  assert.match(partial, /15,000 unpriced tokens/);
+  const billed = renderSwarm({
+    ...swarm,
+    agents: [{ ...measured, estimatedCostUsd: 0.07, billedCostUsd: 0.04 }],
+  });
+  assert.match(billed, /Billed \$0.04/);
+  assert.doesNotMatch(billed, /Est\. \$0.07/);
+});
