@@ -924,7 +924,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.4,
       costPerTaskUsd: 18.534,
     },
-    summary: "Artificial Analysis Intelligence Index 63/100; Terminal-Bench 4.1: 63.6%; output speed 53.8 tokens/s; cost $18.53 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 63/100; Terminal-Bench 4.1: 63.6%; output speed 53.8 tokens/s; cost $18.53 per Intelligence Index task.",
     tags: ["reasoning", "frontier"],
     officialUrl: "https://artificialanalysis.ai/models/gpt-6-3-astra",
   },
@@ -980,7 +981,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.4,
       costPerTaskUsd: 6.1309,
     },
-    summary: "Artificial Analysis Intelligence Index 64/100; Terminal-Bench 4.1: 66.2%; output speed 57.1 tokens/s; cost $6.13 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 64/100; Terminal-Bench 4.1: 66.2%; output speed 57.1 tokens/s; cost $6.13 per Intelligence Index task.",
     tags: ["reasoning", "frontier"],
     officialUrl: "https://artificialanalysis.ai/models/gpt-6-3-astra",
   },
@@ -1036,7 +1038,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.4,
       costPerTaskUsd: 2.7371,
     },
-    summary: "Artificial Analysis Intelligence Index 62/100; Terminal-Bench 4.1: 66.7%; output speed 58.3 tokens/s; cost $2.74 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 62/100; Terminal-Bench 4.1: 66.7%; output speed 58.3 tokens/s; cost $2.74 per Intelligence Index task.",
     tags: ["reasoning", "frontier"],
     officialUrl: "https://artificialanalysis.ai/models/gpt-6-3-astra",
   },
@@ -1092,7 +1095,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.4,
       costPerTaskUsd: 1.951,
     },
-    summary: "Artificial Analysis Intelligence Index 61/100; Terminal-Bench 4.1: 64.1%; output speed 55.8 tokens/s; cost $1.95 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 61/100; Terminal-Bench 4.1: 64.1%; output speed 55.8 tokens/s; cost $1.95 per Intelligence Index task.",
     tags: ["reasoning", "frontier"],
     officialUrl: "https://artificialanalysis.ai/models/gpt-6-3-astra",
   },
@@ -1148,7 +1152,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.4,
       costPerTaskUsd: 1.0136,
     },
-    summary: "Artificial Analysis Intelligence Index 57/100; Terminal-Bench 4.1: 60.6%; output speed 56.7 tokens/s; cost $1.01 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 57/100; Terminal-Bench 4.1: 60.6%; output speed 56.7 tokens/s; cost $1.01 per Intelligence Index task.",
     tags: ["reasoning", "frontier"],
     officialUrl: "https://artificialanalysis.ai/models/gpt-6-3-astra",
   },
@@ -1204,7 +1209,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.4,
       costPerTaskUsd: 0.3854,
     },
-    summary: "Artificial Analysis Intelligence Index 43/100; Terminal-Bench 4.1: 48.5%; output speed 54.4 tokens/s; cost $0.39 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 43/100; Terminal-Bench 4.1: 48.5%; output speed 54.4 tokens/s; cost $0.39 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/gpt-6-3-astra",
   },
@@ -1419,7 +1425,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.002,
       costPerTaskUsd: 0.0773,
     },
-    summary: "Artificial Analysis Intelligence Index 41/100; Terminal-Bench 4.1: 54.0%; output speed 198.2 tokens/s; cost $0.08 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 41/100; Terminal-Bench 4.1: 54.0%; output speed 198.2 tokens/s; cost $0.08 per Intelligence Index task.",
     tags: ["reasoning", "cost-effective"],
     officialUrl: "https://artificialanalysis.ai/models/muse-ember-1-1",
   },
@@ -1475,7 +1482,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.01,
       costPerTaskUsd: 1.0163,
     },
-    summary: "Artificial Analysis Intelligence Index 24/100; Terminal-Bench 4.1: 11.6%; output speed 287.5 tokens/s; cost $1.02 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 24/100; Terminal-Bench 4.1: 11.6%; output speed 287.5 tokens/s; cost $1.02 per Intelligence Index task.",
     tags: ["reasoning", "cost-effective"],
     officialUrl: "https://artificialanalysis.ai/models/solar-mini-4-5",
   },
@@ -1531,7 +1539,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.015,
       costPerTaskUsd: 0.7627,
     },
-    summary: "Artificial Analysis Intelligence Index 33/100; Terminal-Bench 4.1: 35.4%; output speed 110.2 tokens/s; cost $0.76 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 33/100; Terminal-Bench 4.1: 35.4%; output speed 110.2 tokens/s; cost $0.76 per Intelligence Index task.",
     tags: ["reasoning", "open-weights", "cost-effective"],
     officialUrl: "https://artificialanalysis.ai/models/ling-3-2-flash",
   },
@@ -1587,7 +1596,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.003,
       costPerTaskUsd: 0.5523,
     },
-    summary: "Artificial Analysis Intelligence Index 25/100; Terminal-Bench 4.1: 21.2%; output speed 116.3 tokens/s; cost $0.55 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 25/100; Terminal-Bench 4.1: 21.2%; output speed 116.3 tokens/s; cost $0.55 per Intelligence Index task.",
     tags: ["reasoning", "open-weights", "cost-effective"],
     officialUrl: "https://artificialanalysis.ai/models/qwen4-35b-a3b",
   },
@@ -1643,7 +1653,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.003,
       costPerTaskUsd: 0.4118,
     },
-    summary: "Artificial Analysis Intelligence Index 23/100; Terminal-Bench 4.1: 11.1%; output speed 116.6 tokens/s; cost $0.41 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 23/100; Terminal-Bench 4.1: 11.1%; output speed 116.6 tokens/s; cost $0.41 per Intelligence Index task.",
     tags: ["reasoning", "open-weights", "cost-effective"],
     officialUrl: "https://artificialanalysis.ai/models/qwen4-35b-a3b",
   },
@@ -1699,7 +1710,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.003,
       costPerTaskUsd: 0.3864,
     },
-    summary: "Artificial Analysis Intelligence Index 23/100; Terminal-Bench 4.1: 11.6%; output speed 113.7 tokens/s; cost $0.39 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 23/100; Terminal-Bench 4.1: 11.6%; output speed 113.7 tokens/s; cost $0.39 per Intelligence Index task.",
     tags: ["reasoning", "open-weights", "cost-effective"],
     officialUrl: "https://artificialanalysis.ai/models/qwen4-35b-a3b",
   },
@@ -1755,7 +1767,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.003,
       costPerTaskUsd: 0.6499,
     },
-    summary: "Artificial Analysis Intelligence Index 14/100; Terminal-Bench 4.1: 0.5%; output speed 94.0 tokens/s; cost $0.65 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 14/100; Terminal-Bench 4.1: 0.5%; output speed 94.0 tokens/s; cost $0.65 per Intelligence Index task.",
     tags: ["open-weights", "cost-effective"],
     officialUrl: "https://artificialanalysis.ai/models/qwen4-35b-a3b",
   },
@@ -1811,7 +1824,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.05,
       costPerTaskUsd: 1.7373,
     },
-    summary: "Artificial Analysis Intelligence Index 47/100; Terminal-Bench 4.1: 56.1%; output speed 75.6 tokens/s; cost $1.74 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 47/100; Terminal-Bench 4.1: 56.1%; output speed 75.6 tokens/s; cost $1.74 per Intelligence Index task.",
     tags: ["reasoning", "frontier"],
     officialUrl: "https://artificialanalysis.ai/models/minimax-m4",
   },
@@ -1867,7 +1881,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.05,
       costPerTaskUsd: 1.8076,
     },
-    summary: "Artificial Analysis Intelligence Index 42/100; Terminal-Bench 4.1: 44.9%; output speed 80.3 tokens/s; cost $1.81 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 42/100; Terminal-Bench 4.1: 44.9%; output speed 80.3 tokens/s; cost $1.81 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/minimax-m4",
   },
@@ -1923,7 +1938,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.05,
       costPerTaskUsd: 1.5688,
     },
-    summary: "Artificial Analysis Intelligence Index 40/100; Terminal-Bench 4.1: 41.9%; output speed 77.7 tokens/s; cost $1.57 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 40/100; Terminal-Bench 4.1: 41.9%; output speed 77.7 tokens/s; cost $1.57 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/minimax-m4",
   },
@@ -1979,7 +1995,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.05,
       costPerTaskUsd: 1.432,
     },
-    summary: "Artificial Analysis Intelligence Index 41/100; Terminal-Bench 4.1: 48.5%; output speed 76.1 tokens/s; cost $1.43 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 41/100; Terminal-Bench 4.1: 48.5%; output speed 76.1 tokens/s; cost $1.43 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/minimax-m4",
   },
@@ -2035,7 +2052,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.05,
       costPerTaskUsd: 1.3215,
     },
-    summary: "Artificial Analysis Intelligence Index 40/100; Terminal-Bench 4.1: 49.5%; output speed 75.5 tokens/s; cost $1.32 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 40/100; Terminal-Bench 4.1: 49.5%; output speed 75.5 tokens/s; cost $1.32 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/minimax-m4",
   },
@@ -2090,7 +2108,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       costPerTaskUsd: null,
     },
     pricingAvailable: false,
-    summary: "Artificial Analysis Intelligence Index 11/100; Terminal-Bench 4.1: 0%; output speed 112.0 tokens/s.",
+    summary:
+      "Artificial Analysis Intelligence Index 11/100; Terminal-Bench 4.1: 0%; output speed 112.0 tokens/s.",
     tags: ["reasoning", "open-weights"],
     officialUrl: "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
   },
@@ -2146,7 +2165,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.26,
       costPerTaskUsd: 5.0825,
     },
-    summary: "Artificial Analysis Intelligence Index 42/100; Terminal-Bench 4.1: 46.5%; output speed 99.9 tokens/s; cost $5.08 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 42/100; Terminal-Bench 4.1: 46.5%; output speed 99.9 tokens/s; cost $5.08 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/glm-5-4",
   },
@@ -2202,7 +2222,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.26,
       costPerTaskUsd: 3.3018,
     },
-    summary: "Artificial Analysis Intelligence Index 36/100; Terminal-Bench 4.1: 37.4%; output speed 95.4 tokens/s; cost $3.30 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 36/100; Terminal-Bench 4.1: 37.4%; output speed 95.4 tokens/s; cost $3.30 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/glm-5-4",
   },
@@ -2258,7 +2279,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.26,
       costPerTaskUsd: 2.7139,
     },
-    summary: "Artificial Analysis Intelligence Index 31/100; Terminal-Bench 4.1: 33.8%; output speed 83.3 tokens/s; cost $2.71 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 31/100; Terminal-Bench 4.1: 33.8%; output speed 83.3 tokens/s; cost $2.71 per Intelligence Index task.",
     tags: ["reasoning"],
     officialUrl: "https://artificialanalysis.ai/models/glm-5-4",
   },
@@ -2314,7 +2336,8 @@ const DEC_2026_AA_MODELS: AIModelBenchmark[] = [
       cacheHitPricePer1M: 0.03,
       costPerTaskUsd: 1.6746,
     },
-    summary: "Artificial Analysis Intelligence Index 38/100; Terminal-Bench 4.1: 49.0%; output speed 329.8 tokens/s; cost $1.67 per Intelligence Index task.",
+    summary:
+      "Artificial Analysis Intelligence Index 38/100; Terminal-Bench 4.1: 49.0%; output speed 329.8 tokens/s; cost $1.67 per Intelligence Index task.",
     tags: ["reasoning", "open-weights"],
     officialUrl: "https://artificialanalysis.ai/models/amazon-ergo",
   },
