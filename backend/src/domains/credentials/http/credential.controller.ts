@@ -389,6 +389,106 @@ export async function checkProviderModels(req: Request, res: Response): Promise<
   else await probeProviderModels(req, res, uid, provider);
 }
 
+/** Cloud discovery uses the same account, region and credentials as chat. */
+function modelListRequest(provider: ProviderId, baseUrl: string, key: string) {
+  let url = baseUrl + "/models";
+  const headers: Record<string, string> = {};
+  if (provider === "azure") {
+    headers["api-key"] = key;
+    // Both classic deployment bases and v1 bases list offerings on the v1 API.
+    const resource = baseUrl.replace(/\/deployments(?:\/[^/]*)?$/i, "");
+    url = resource.replace(/\/openai$/i, "/openai/v1") + "/models";
+  } else if (provider === "anthropic") {
+    headers["x-api-key"] = key;
+    headers["anthropic-version"] = "2023-06-01";
+  } else {
+    headers["Authorization"] = "Bearer " + key;
+    if (provider === "amazon-bedrock") {
+      // ListFoundationModels is a control-plane operation. Never rewrite a custom gateway.
+      const endpoint = new URL(baseUrl);
+      if (/^bedrock-runtime\.[a-z0-9-]+\.amazonaws\.com(?:\.cn)?$/.test(endpoint.hostname)) {
+        endpoint.hostname = endpoint.hostname.replace("bedrock-runtime.", "bedrock.");
+      }
+      url = endpoint.href.replace(/\/$/, "") + "/foundation-models?byOutputModality=TEXT";
+    } else if (provider === "cloudflare" && baseUrl.endsWith("/ai/v1")) {
+      url = baseUrl.slice(0, -3) + "/models/search?task=Text%20Generation";
+    }
+  }
+  return { url, headers };
+}
+
+type ListEntry = { id?: unknown; name?: unknown; display_name?: unknown };
+
+function modelListEntries(provider: ProviderId, payload: unknown): ListEntry[] | null {
+  const body = payload as {
+    data?: ListEntry[];
+    models?: ListEntry[];
+    result?: ListEntry[];
+    success?: boolean;
+    modelSummaries?: Array<{ modelId?: unknown; modelName?: unknown }>;
+  } | null;
+  if (provider === "amazon-bedrock") {
+    return Array.isArray(body?.modelSummaries)
+      ? body.modelSummaries.map((model) => ({ id: model?.modelId, name: model?.modelName }))
+      : null;
+  }
+  if (provider === "cloudflare") {
+    if (body?.success === false) return null;
+    // Workers AI expects the model name (@cf/...), not the internal UUID, for chat.
+    if (Array.isArray(body?.result)) return body.result.map((model) => ({ id: model?.name }));
+  }
+  if (Array.isArray(body?.data)) return body.data;
+  if (Array.isArray(body?.models)) return body.models;
+  return null;
+}
+
+/** Express mode has no list operation. Check a stable Flash model without generating tokens.
+ * Report only the tested model so unknown availability stays unknown in the UI. */
+async function probeVertexCatalog(res: Response, baseUrl: string, key: string): Promise<void> {
+  const models = Object.values(MODEL_REGISTRY).filter(
+    (model) => model.provider === "google-vertex" && model.isChatModel
+  );
+  const candidate =
+    models.find((model) => /^gemini-[\d.]+-flash(-lite)?$/.test(model.upstreamModelId)) ??
+    models[0];
+  if (!candidate) {
+    res.status(502).json({ error: "No Vertex chat model is configured for verification." });
+    return;
+  }
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (key.startsWith("ya29.")) headers["Authorization"] = "Bearer " + key;
+  else headers["x-goog-api-key"] = key;
+  const response = await fetchProvider(
+    baseUrl + "/models/" + encodeURIComponent(candidate.upstreamModelId) + ":countTokens",
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "OK" }] }] }),
+      signal: AbortSignal.timeout(10_000),
+    }
+  );
+  if (!response.ok) {
+    const rejected = [400, 401, 403, 404].includes(response.status);
+    res.status(rejected ? 422 : 502).json({
+      error: rejected
+        ? "Vertex could not verify this key. Check the endpoint and model access, or test a specific model."
+        : "Vertex could not check model access right now. Try again shortly.",
+    });
+    return;
+  }
+  const payload = (await response.json()) as { totalTokens?: unknown };
+  if (typeof payload?.totalTokens !== "number" || payload.totalTokens < 1) {
+    res.status(502).json({ error: "Vertex returned an unreadable token count." });
+    return;
+  }
+  res.json({
+    valid: true,
+    provider: "google-vertex",
+    models: [{ id: candidate.id, available: true }],
+    discoveredModels: [{ id: candidate.upstreamModelId, name: candidate.name }],
+  });
+}
+
 async function probeProviderModels(
   req: Request,
   res: Response,
@@ -442,14 +542,12 @@ async function probeProviderModels(
   }
 
   const cleanKey = apiKey.replace(/[^\x21-\x7E]/g, "");
-  const headers: Record<string, string> =
-    provider === "anthropic"
-      ? { "x-api-key": cleanKey, "anthropic-version": "2023-06-01" }
-      : { Authorization: `Bearer ${cleanKey}` };
-  const modelsUrl = `${baseUrl.replace(/\/+$/, "")}/models`;
-
   try {
-    const response = await fetchProvider(modelsUrl, {
+    if (provider === "google-vertex") {
+      return await probeVertexCatalog(res, baseUrl, cleanKey);
+    }
+    const { url, headers } = modelListRequest(provider, baseUrl, cleanKey);
+    const response = await fetchProvider(url, {
       headers,
       signal: AbortSignal.timeout(10_000),
     });
@@ -461,21 +559,13 @@ async function probeProviderModels(
         error: rejectedKey
           ? `${providerName} rejected this API key. Check that the key is active and has permissions.`
           : badEndpoint
-            ? `Could not find a /models endpoint at ${PROVIDER_CATALOG[provider].name}. Check the base URL.`
+            ? `Could not find the model catalog at ${PROVIDER_CATALOG[provider].name}. Check the base URL.`
             : `${providerName} could not list models right now (HTTP ${response.status}). Try again shortly.`,
       });
       return;
     }
 
-    const payload = (await response.json().catch(() => null)) as {
-      data?: Array<{ id?: unknown; name?: unknown; display_name?: unknown }>;
-      models?: Array<{ id?: unknown; name?: unknown; display_name?: unknown }>;
-    } | null;
-    const rawEntries = Array.isArray(payload?.data)
-      ? payload.data
-      : Array.isArray(payload?.models)
-        ? payload.models
-        : null;
+    const rawEntries = modelListEntries(provider, await response.json().catch(() => null));
     if (!rawEntries) {
       res.status(502).json({
         error: `${PROVIDER_CATALOG[provider].name} returned an unreadable model catalog.`,

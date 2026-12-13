@@ -724,6 +724,12 @@ test("key checks discover models for new OpenAI-compatible providers and require
   const requests: Array<{ url: string; headers: Headers }> = [];
   t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
     requests.push({ url: String(input), headers: new Headers(init?.headers) });
+    if (String(input).includes("api.cloudflare.com")) {
+      return Response.json({
+        success: true,
+        result: [{ id: "uuid", name: "@cf/openai/gpt-oss-20b" }],
+      });
+    }
     return Response.json({
       data: [{ id: "llama-3.3-70b-versatile" }, { id: "openai/gpt-oss-120b", name: "GPT OSS" }],
     });
@@ -778,9 +784,111 @@ test("key checks discover models for new OpenAI-compatible providers and require
     assert.equal(withEndpoint.statusCode, 200);
     assert.equal(
       requests.at(-1)?.url,
-      "https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1/models"
+      "https://api.cloudflare.com/client/v4/accounts/abc123/ai/models/search?task=Text%20Generation"
     );
+    assert.equal(requests.at(-1)?.headers.get("authorization"), "Bearer cf-token");
+    assert.deepEqual((withEndpoint.body as { discoveredModels: unknown }).discoveredModels, [
+      { id: "@cf/openai/gpt-oss-20b", name: "@cf/openai/gpt-oss-20b" },
+    ]);
   } finally {
     cleanup();
+  }
+});
+
+test("cloud discovery uses account-specific auth, regional endpoints and safe failures", async (t) => {
+  const { cleanup } = setupIsolatedEnv();
+  t.mock.method(dns, "lookup", async () => [{ address: "1.1.1.1", family: 4 }]);
+  syncBuiltinESMExports();
+  t.after(() => {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+    cleanup();
+  });
+  const requests: Array<{ url: string; headers: Headers; method?: string }> = [];
+  let payload: unknown = { data: [{ id: "gpt-5" }] };
+  let status = 200;
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    requests.push({
+      url: String(input),
+      headers: new Headers(init?.headers),
+      method: init?.method ?? "GET",
+    });
+    return Response.json(payload, { status });
+  });
+  const probe = async (provider: string, baseUrl?: string, apiKey = "draft-cloud-token") => {
+    const res = mockResponse();
+    await checkProviderModels(
+      {
+        principal: { uid: "cloud-user" },
+        params: { provider },
+        body: { apiKey, baseUrl },
+      } as unknown as Request,
+      res
+    );
+    return res;
+  };
+  type Listing = {
+    models: { id: string; available: boolean }[];
+    discoveredModels: { id: string; name: string }[];
+  };
+  assert.equal((await probe("azure")).statusCode, 422);
+  assert.equal(requests.length, 0);
+  for (const suffix of ["v1", "deployments/my-deployment"]) {
+    const azure = await probe("azure", "https://resource.openai.azure.com/openai/" + suffix);
+    assert.equal(azure.statusCode, 200);
+    assert.equal(requests.at(-1)?.url, "https://resource.openai.azure.com/openai/v1/models");
+    assert.equal(requests.at(-1)?.headers.get("api-key"), "draft-cloud-token");
+    assert.equal(requests.at(-1)?.headers.has("authorization"), false);
+    assert.ok((azure.body as Listing).models.some((m) => m.available && m.id === "azure/gpt-5"));
+  }
+
+  payload = { modelSummaries: [{ modelId: "amazon.nova-lite-v1:0", modelName: "Nova Lite" }] };
+  const bedrock = await probe("amazon-bedrock", "https://bedrock-runtime.eu-west-1.amazonaws.com");
+  assert.equal(bedrock.statusCode, 200);
+  assert.equal(
+    requests.at(-1)?.url,
+    "https://bedrock.eu-west-1.amazonaws.com/foundation-models?byOutputModality=TEXT"
+  );
+  assert.equal(requests.at(-1)?.headers.get("authorization"), "Bearer draft-cloud-token");
+  assert.deepEqual((bedrock.body as Listing).discoveredModels, [
+    { id: "amazon.nova-lite-v1:0", name: "Nova Lite" },
+  ]);
+  assert.ok((bedrock.body as Listing).models.some((m) => m.available));
+  await probe("amazon-bedrock", "https://bedrock-runtime.gateway.example.com/prefix");
+  assert.equal(
+    requests.at(-1)?.url,
+    "https://bedrock-runtime.gateway.example.com/prefix/foundation-models?byOutputModality=TEXT"
+  );
+
+  payload = { totalTokens: 1 };
+  const vertex = await probe("google-vertex");
+  assert.equal(vertex.statusCode, 200);
+  const listing = vertex.body as Listing;
+  assert.equal(listing.discoveredModels.length, 1);
+  const testedId = listing.discoveredModels[0]?.id;
+  assert.ok(testedId?.startsWith("gemini-"));
+  assert.deepEqual(listing.models, [{ id: "google-vertex/" + testedId, available: true }]);
+  assert.equal(
+    requests.at(-1)?.url,
+    "https://aiplatform.googleapis.com/v1/publishers/google/models/" + testedId + ":countTokens"
+  );
+  assert.equal(requests.at(-1)?.method, "POST");
+  assert.equal(requests.at(-1)?.headers.get("x-goog-api-key"), "draft-cloud-token");
+  assert.equal(requests.at(-1)?.headers.has("authorization"), false);
+  await probe("google-vertex", "https://1.1.1.1/project/publishers/google", "ya29.test-token");
+  assert.equal(requests.at(-1)?.headers.get("authorization"), "Bearer ya29.test-token");
+  assert.equal(requests.at(-1)?.headers.has("x-goog-api-key"), false);
+
+  payload = { error: "secret-provider-details" };
+  for (const provider of ["amazon-bedrock", "google-vertex"]) {
+    status = 200;
+    assert.equal((await probe(provider)).statusCode, 502);
+    status = 403;
+    const rejected = await probe(provider);
+    assert.equal(rejected.statusCode, 422);
+    assert.doesNotMatch(JSON.stringify(rejected.body), /secret-provider-details|draft-cloud-token/);
+    const before: number = requests.length;
+    assert.equal((await probe(provider, "https://127.0.0.1")).statusCode, 502);
+    assert.equal(requests.length, before);
   }
 });
