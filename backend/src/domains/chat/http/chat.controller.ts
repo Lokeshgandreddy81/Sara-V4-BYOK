@@ -9,6 +9,7 @@ import type {
   ChatSwarmState,
   RejectSubagentPatchRequest,
   UpdateChatPreferencesRequest,
+  VerifySubagentPatchRequest,
   WorkspaceRulesRequest,
 } from "@charan-interiors/contracts";
 import {
@@ -23,6 +24,7 @@ import {
   conversationSandboxDirs,
   processChat,
   processChatStream,
+  verifyConversationSubagentPatch,
 } from "../application/chat.service.js";
 import { extractTurnSources } from "../application/turnSources.js";
 import { answerChapterQuestion } from "../application/chapterChat.service.js";
@@ -1848,4 +1850,38 @@ export async function handleRejectSubagentPatch(req: Request, res: Response): Pr
     return;
   }
   res.status(200).json({ patch: result.preview ? summarizePatch(result.preview) : undefined });
+}
+
+/** Runs independent verification for a reviewed patch in a fresh workspace copy. */
+export async function handleVerifySubagentPatch(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const body = req.body as VerifySubagentPatchRequest;
+  const conversationId = req.params["conversationId"]!.trim();
+  const result = await verifyConversationSubagentPatch({
+    conversationId,
+    subagentId: scope.subagentId,
+    expectedDigest: body.digest,
+    ...(body.command !== undefined ? { command: body.command } : {}),
+    userId: req.principal?.uid ?? null,
+    orgId: req.principal?.orgId ?? null,
+  });
+  if (!result.verified) {
+    const message = result.error ?? "The patch could not be verified.";
+    const status = /No exported patch preview/.test(message)
+      ? 404
+      : /No test or verification command/.test(message)
+        ? 400
+        : 409;
+    res.status(status).json({
+      error: status === 404 ? "Patch not found." : message,
+      ...(result.conflicts ? { conflicts: result.conflicts } : {}),
+      requestId: req.id,
+    });
+    return;
+  }
+  res.status(200).json({
+    verification: result.verification,
+    patch: result.preview ? summarizePatch(result.preview) : undefined,
+  });
 }

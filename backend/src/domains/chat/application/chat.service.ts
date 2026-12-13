@@ -40,6 +40,10 @@ import {
   SKILL_TOOL_DEFINITION,
 } from "../../skills/application/skillToolHandler.js";
 import { SUBAGENT_TOOL_DEFINITION, createSubagentToolCoordinator } from "./subagentExecutor.js";
+import {
+  verifySubagentPatchExport,
+  type VerifySubagentPatchResult,
+} from "./subagentPatchPreview.js";
 import type { CrossProviderFallbackCandidate } from "./providerCircuitBreaker.js";
 import { resolveSubagentModel } from "./subagentPrimitives.js";
 import { TODO_WRITE_TOOL_DEFINITION, executeTodoWrite } from "./todoTool.js";
@@ -239,6 +243,48 @@ export function conversationSandboxDirs(conversationId: string): {
 } {
   const sandboxBaseDir = getSandboxBaseDir(conversationId);
   return { sandboxBaseDir, workspaceDir: path.join(sandboxBaseDir, "workspace") };
+}
+
+/**
+ * Re-runs the implementer's verification command in a fresh workspace copy
+ * with the exported patch applied, via the sandbox executor and with no model.
+ */
+export async function verifyConversationSubagentPatch(params: {
+  conversationId: string;
+  subagentId: string;
+  expectedDigest: string;
+  command?: string | undefined;
+  userId?: string | null;
+  orgId?: string | null;
+  signal?: AbortSignal | undefined;
+}): Promise<VerifySubagentPatchResult> {
+  const { sandboxBaseDir, workspaceDir } = conversationSandboxDirs(params.conversationId);
+  const sandboxPaths = initSandbox(params.conversationId);
+  return verifySubagentPatchExport({
+    sandboxBaseDir,
+    parentWorkspaceDir: workspaceDir,
+    subagentConversationId: params.subagentId,
+    expectedDigest: params.expectedDigest,
+    ...(params.command !== undefined ? { command: params.command } : {}),
+    ...(params.signal ? { signal: params.signal } : {}),
+    runCommand: async (command, verifyWorkspaceDir, signal) => {
+      const res = await executeSandboxTool(
+        "Bash",
+        { command },
+        params.conversationId,
+        { ...sandboxPaths, workspaceDir: verifyWorkspaceDir },
+        undefined,
+        params.userId ?? null,
+        params.orgId ?? null,
+        signal
+      );
+      return {
+        exitCode: typeof res.exitCode === "number" ? res.exitCode : res.isError ? 1 : 0,
+        ...(res.timedOut ? { timedOut: true } : {}),
+        output: res.content,
+      };
+    },
+  });
 }
 
 export function isPlanModeToolAllowed(toolName: string): boolean {

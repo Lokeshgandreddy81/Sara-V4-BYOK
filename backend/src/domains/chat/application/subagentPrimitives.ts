@@ -811,7 +811,7 @@ interface SnapshotManifestEntry {
   sha256?: string;
 }
 
-async function copyWorkspaceSnapshot(
+export async function copyWorkspaceSnapshot(
   srcDir: string,
   destDir: string,
   baseDestDir?: string

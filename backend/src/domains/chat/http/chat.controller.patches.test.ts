@@ -727,3 +727,321 @@ test("Express chatRouter enforces auth, schema validation, owner isolation, and 
   assert.equal(getJson.patch.applied, true);
   assert.deepEqual(getJson.patch.appliedFiles, ["route-file.ts"]);
 });
+
+test("POST /patches/:subagentId/verify validates auth/body/state, isolates non-owners, redacts paths, and persists results", async (t) => {
+  const { VerifySubagentPatchRequestSchema } = await import("@charan-interiors/contracts");
+  assert.equal(VerifySubagentPatchRequestSchema.safeParse({ digest: "bad" }).success, false);
+  assert.equal(
+    VerifySubagentPatchRequestSchema.safeParse({ digest: "a".repeat(64), command: "   " }).success,
+    false
+  );
+  assert.equal(
+    VerifySubagentPatchRequestSchema.safeParse({
+      digest: "a".repeat(64),
+      command: "node --test",
+    }).success,
+    true
+  );
+
+  const originalSupabaseUrl = process.env["SUPABASE_URL"];
+  const originalSupabasePublishableKey = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const originalSupabaseSecretKey = process.env["SUPABASE_SECRET_KEY"];
+  const supabaseUrl = "https://openedup-patch-verify-test.supabase.co";
+  process.env["SUPABASE_URL"] = supabaseUrl;
+  process.env["SUPABASE_PUBLISHABLE_KEY"] = "test-supabase-publishable-key";
+  process.env["SUPABASE_SECRET_KEY"] = "test-supabase-secret-key";
+
+  const nativeFetch = globalThis.fetch.bind(globalThis);
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = input instanceof Request ? input.url : String(input);
+    if (url === `${supabaseUrl}/auth/v1/user`) {
+      const auth = new Headers(init?.headers).get("Authorization") ?? "";
+      const uid = auth.match(/^Bearer test-access-token:(.+)$/)?.[1];
+      if (!uid) {
+        return new Response(JSON.stringify({ message: "Invalid token" }), { status: 401 });
+      }
+      return new Response(
+        JSON.stringify({
+          id: uid,
+          email: `${uid}@example.test`,
+          email_confirmed_at: "2026-01-01T00:00:00Z",
+          app_metadata: {},
+        }),
+        { headers: { "Content-Type": "application/json" } }
+      );
+    }
+    return nativeFetch(input, init);
+  });
+
+  const [
+    { createServer },
+    { createApp },
+    { getChatDatabase },
+    { conversationSandboxDirs },
+    { createSubagentToolCoordinator },
+    { createRunPermissionCoordinator },
+    { executeSandboxTool },
+  ] = await Promise.all([
+    import("node:http"),
+    import("../../../app.js"),
+    import("../../../platform/database/chatDatabase.js"),
+    import("../application/chat.service.js"),
+    import("../application/subagentExecutor.js"),
+    import("../application/toolPermissionGate.js"),
+    import("../../skills/application/sandboxTools.js"),
+  ]);
+
+  const convId = "conv-http-patch-verify";
+  getChatDatabase()
+    .prepare(
+      "INSERT INTO conversations (id, user_id, title, model, created_at, updated_at) VALUES (?, 'verify-owner', 'HTTP Verify', 'model', 1, 1)"
+    )
+    .run(convId);
+  const dirs = conversationSandboxDirs(convId);
+  const skillsMount = path.join(dirs.sandboxBaseDir, "skills");
+  const attachmentsDir = path.join(dirs.sandboxBaseDir, "attachments");
+  await fs.mkdir(dirs.workspaceDir, { recursive: true });
+  await fs.mkdir(skillsMount, { recursive: true });
+  await fs.mkdir(attachmentsDir, { recursive: true });
+  await fs.writeFile(
+    path.join(dirs.workspaceDir, "math.mjs"),
+    "export const sum = (a, b) => a + b;\n"
+  );
+  await fs.writeFile(
+    path.join(dirs.workspaceDir, "math.test.mjs"),
+    [
+      'import test from "node:test";',
+      'import assert from "node:assert/strict";',
+      'import { sum } from "./math.mjs";',
+      'test("sum adds numbers", () => assert.equal(sum(2, 3), 5));',
+    ].join("\n")
+  );
+
+  const perm = createRunPermissionCoordinator({
+    runId: "run-http-verify",
+    ownerId: "verify-owner",
+    onAskPermission: (req) => {
+      setImmediate(() => perm.resolvePermissionDecision({ permissionId: req.id, approved: true }));
+    },
+  });
+  let broken = true;
+  const coord = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: convId,
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: dirs.sandboxBaseDir,
+    parentWorkspaceDir: dirs.workspaceDir,
+    baseSubagentTools: [],
+    writeTools: [],
+    permissionCoordinator: perm,
+    executeSandboxTool: (name, input, ctx) =>
+      executeSandboxTool(
+        name,
+        input,
+        ctx?.conversationId ?? convId,
+        {
+          baseDir: dirs.sandboxBaseDir,
+          workspaceDir: ctx?.workspaceDir ?? dirs.workspaceDir,
+          skillsMountDir: skillsMount,
+          attachmentsDir,
+        },
+        undefined,
+        "verify-owner",
+        null,
+        ctx?.signal
+      ),
+    runToolLoop: async ({ executeCustomTool }) => {
+      await executeCustomTool?.("Write", {
+        path: "math.mjs",
+        content: broken
+          ? "export const sum = (a, b) => a - b;\n"
+          : "export const sum = (a, b) => a + b + 0;\n",
+      });
+      return { finalText: "edited math.mjs" };
+    },
+  });
+
+  const server = createServer(createApp());
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+
+  t.after(async () => {
+    await coord.dispose();
+    perm.dispose();
+    await new Promise<void>((resolve, reject) =>
+      server.close((err) => (err ? reject(err) : resolve()))
+    );
+    if (originalSupabaseUrl === undefined) delete process.env["SUPABASE_URL"];
+    else process.env["SUPABASE_URL"] = originalSupabaseUrl;
+    if (originalSupabasePublishableKey === undefined)
+      delete process.env["SUPABASE_PUBLISHABLE_KEY"];
+    else process.env["SUPABASE_PUBLISHABLE_KEY"] = originalSupabasePublishableKey;
+    if (originalSupabaseSecretKey === undefined) delete process.env["SUPABASE_SECRET_KEY"];
+    else process.env["SUPABASE_SECRET_KEY"] = originalSupabaseSecretKey;
+  });
+
+  const spawned = await coord.executeTool("invoke_subagent", {
+    TypeName: "implementer",
+    Role: "Math Implementer",
+    Prompt: "Edit math.mjs",
+  });
+  assert.notEqual(spawned.isError, true);
+  await coord.waitForPendingWakeup();
+  const subId = JSON.parse(spawned.content).conversationId as string;
+
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+  const baseUrl = `http://127.0.0.1:${address.port}/api/chat/conversations/${convId}/patches`;
+
+  const ownerHeaders = {
+    Authorization: "Bearer test-access-token:verify-owner",
+    "Content-Type": "application/json",
+  };
+  const getInitial = await nativeFetch(`${baseUrl}/${subId}`, { headers: ownerHeaders });
+  const digest = ((await getInitial.json()) as { patch: { digest: string } }).patch.digest;
+
+  // Unauthenticated, non-owner, missing patch, bad digest, and missing command all fail closed.
+  assert.equal((await nativeFetch(`${baseUrl}/${subId}/verify`, { method: "POST" })).status, 401);
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${subId}/verify`, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer test-access-token:other-user",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ digest }),
+      })
+    ).status,
+    404
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/nonexistent-patch/verify`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest }),
+      })
+    ).status,
+    404
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${subId}/verify`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest: "bad" }),
+      })
+    ).status,
+    400
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${subId}/verify`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest }),
+      })
+    ).status,
+    400
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${subId}/verify`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest: "f".repeat(64), command: "node --test math.test.mjs" }),
+      })
+    ).status,
+    409
+  );
+
+  // Failing tests succeed at running verification (200) and record passed=false without leaking paths.
+  const failRun = await nativeFetch(`${baseUrl}/${subId}/verify`, {
+    method: "POST",
+    headers: ownerHeaders,
+    body: JSON.stringify({ digest, command: "pwd && node --test math.test.mjs" }),
+  });
+  assert.equal(failRun.status, 200);
+  const failBodyText = await failRun.text();
+  assert.equal(failBodyText.includes(dirs.sandboxBaseDir), false);
+  assert.equal(failBodyText.includes(dirs.workspaceDir), false);
+  const failJson = JSON.parse(failBodyText) as {
+    verification: { passed: boolean; exitCode: number; outputSnippet?: string };
+    patch: { verification?: { passed: boolean } };
+  };
+  assert.equal(failJson.verification.passed, false);
+  assert.equal(failJson.verification.exitCode, 1);
+  assert.match(failJson.verification.outputSnippet ?? "", /\[workspace\]/);
+  assert.equal(failJson.patch.verification?.passed, false);
+
+  // External parent edit returns 409 conflicts without corrupting parent.
+  await fs.writeFile(path.join(dirs.workspaceDir, "math.mjs"), "export const sum = () => 99;\n");
+  const conflictVerify = await nativeFetch(`${baseUrl}/${subId}/verify`, {
+    method: "POST",
+    headers: ownerHeaders,
+    body: JSON.stringify({ digest, command: "node --test math.test.mjs" }),
+  });
+  assert.equal(conflictVerify.status, 409);
+  const conflictJson = (await conflictVerify.json()) as { conflicts?: string[] };
+  assert.deepEqual(conflictJson.conflicts, ["math.mjs"]);
+
+  // Restore parent, reject patch, then verify returns 409.
+  await fs.writeFile(
+    path.join(dirs.workspaceDir, "math.mjs"),
+    "export const sum = (a, b) => a + b;\n"
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${subId}/reject`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest }),
+      })
+    ).status,
+    200
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${subId}/verify`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest, command: "node --test math.test.mjs" }),
+      })
+    ).status,
+    409
+  );
+
+  // Second clean subagent verifies with passed=true and persists verification onto GET preview.
+  broken = false;
+  const spawnedOk = await coord.executeTool("invoke_subagent", {
+    TypeName: "implementer",
+    Role: "Math Fix Implementer",
+    Prompt: "Fix math.mjs",
+  });
+  await coord.waitForPendingWakeup();
+  const okSubId = JSON.parse(spawnedOk.content).conversationId as string;
+  const okInit = (await (
+    await nativeFetch(`${baseUrl}/${okSubId}`, { headers: ownerHeaders })
+  ).json()) as { patch: { digest: string } };
+  const okVerify = await nativeFetch(`${baseUrl}/${okSubId}/verify`, {
+    method: "POST",
+    headers: ownerHeaders,
+    body: JSON.stringify({ digest: okInit.patch.digest, command: "node --test math.test.mjs" }),
+  });
+  assert.equal(okVerify.status, 200);
+  const okJson = (await okVerify.json()) as {
+    verification: { passed: boolean; exitCode: number };
+  };
+  assert.equal(okJson.verification.passed, true);
+  assert.equal(okJson.verification.exitCode, 0);
+
+  const reloaded = (await (
+    await nativeFetch(`${baseUrl}/${okSubId}`, { headers: ownerHeaders })
+  ).json()) as { patch: { verification?: { passed: boolean; exitCode: number } } };
+  assert.equal(reloaded.patch.verification?.passed, true);
+  assert.equal(reloaded.patch.verification?.exitCode, 0);
+});

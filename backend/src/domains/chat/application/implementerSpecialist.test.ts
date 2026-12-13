@@ -797,3 +797,230 @@ test("the implementer is refused where its edits would run in a remote sandbox",
   assert.equal(launched, false);
   await assert.rejects(() => fs.stat(path.join(base, "subagents")));
 });
+
+test("independent verification catches regressions introduced after the implementer's last test pass", async (t) => {
+  let turn = 0;
+  const { coordinator: permissions } = askingUser("run-impl-verify-auto");
+  const { base, parentWorkspace, coordinator } = await createImplementerHarness(t, {
+    permissionCoordinator: permissions,
+    seedFiles: {
+      ".env": "SECRET_KEY=do_not_copy\n",
+      "calc.mjs": "export const add = (a, b) => a + b;\n",
+      "calc.test.mjs": [
+        'import test from "node:test";',
+        'import assert from "node:assert/strict";',
+        'import fs from "node:fs";',
+        'import { add } from "./calc.mjs";',
+        'test("adds two numbers without .env leak", () => {',
+        '  assert.equal(fs.existsSync(".env"), false);',
+        "  assert.equal(add(2, 3), 5);",
+        "});",
+      ].join("\n"),
+    },
+    runScript: async ({ call }) => {
+      turn += 1;
+      if (turn === 1) {
+        const testRes = await call("Bash", { command: "node --test calc.test.mjs" });
+        assert.equal(Boolean(testRes?.isError), false);
+        // Edit after the test ran: implementer's own commandRuns still says exit=0.
+        await call("Write", {
+          path: "calc.mjs",
+          content: "export const add = (a, b) => a - b;\n",
+        });
+        return "All tests passed.";
+      }
+      // Second turn fixes the implementation without re-running Bash; verifier must re-run automatically.
+      await call("Write", {
+        path: "calc.mjs",
+        content: "export const add = (a, b) => a + b;\n",
+      });
+      return "Restored add.";
+    },
+  });
+
+  const started = JSON.parse(
+    (
+      await coordinator.executeTool("invoke_subagent", {
+        TypeName: "implementer",
+        Role: "Calc implementer",
+        Prompt: "Implement calc.mjs cleanly.",
+      })
+    ).content
+  ) as { conversationId: string };
+
+  const wake1 = await coordinator.waitForPendingWakeup();
+  assert.ok(wake1 && wake1.length === 1);
+  assert.doesNotMatch(wake1[0]!, new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.doesNotMatch(
+    wake1[0]!,
+    new RegExp(parentWorkspace.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+  );
+
+  const preview1 = await readSubagentPatchPreview(base, started.conversationId);
+  assert.ok(preview1);
+  assert.equal(preview1.commandRuns[0]?.exitCode, 0);
+  assert.ok(preview1.verification);
+  assert.equal(preview1.verification.passed, false);
+  assert.equal(preview1.verification.exitCode, 1);
+  assert.equal(preview1.verification.patchDigest, preview1.digest);
+  assert.equal(preview1.verification.basis, "parent");
+  await assert.rejects(() => fs.stat(path.join(base, ".verify")));
+
+  // Resuming without a new Bash call re-verifies the new digest automatically in a fresh copy.
+  const resumed = await coordinator.executeTool("send_message", {
+    Recipient: started.conversationId,
+    Message: "Fix the subtraction bug.",
+  });
+  assert.notEqual(resumed.isError, true);
+  await coordinator.waitForPendingWakeup();
+
+  const preview2 = await readSubagentPatchPreview(base, started.conversationId);
+  assert.ok(preview2);
+  assert.notEqual(preview2.digest, preview1.digest);
+  assert.ok(preview2.verification);
+  assert.equal(preview2.verification.passed, true);
+  assert.equal(preview2.verification.exitCode, 0);
+  assert.equal(preview2.verification.patchDigest, preview2.digest);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "calc.mjs"), "utf8"),
+    "export const add = (a, b) => a + b;\n"
+  );
+});
+
+test("verifySubagentPatchExport selects test commands, excludes .env, redacts server paths, and rejects tampered/Vercel/racing runs", async (t) => {
+  const { selectVerificationCommand, verifySubagentPatchExport } =
+    await import("./subagentPatchPreview.js");
+  assert.equal(
+    selectVerificationCommand({
+      commandRuns: [
+        { command: "echo step1", exitCode: 0, ranAt: 1 },
+        { command: "node --test a.test.mjs", exitCode: 0, ranAt: 2 },
+        { command: "git status", exitCode: 0, ranAt: 3 },
+      ],
+    }),
+    "node --test a.test.mjs"
+  );
+  assert.equal(
+    selectVerificationCommand(
+      { commandRuns: [{ command: "git status", exitCode: 0, ranAt: 1 }] },
+      "custom check"
+    ),
+    "custom check"
+  );
+  assert.equal(selectVerificationCommand({ commandRuns: [] }), null);
+
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "impl-verify-edge-"));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const base = path.join(root, "sandbox");
+  const parent = path.join(root, "parent");
+  await fs.mkdir(parent, { recursive: true });
+  await fs.writeFile(path.join(parent, ".env"), "API_KEY=secret_value\n");
+  await fs.writeFile(path.join(parent, "mod.mjs"), "export const ok = false;\n");
+  const newBytes = Buffer.from("export const ok = true;\n");
+  const exportDir = path.join(base, "subagent-exports", "sub-v");
+  await fs.mkdir(path.join(exportDir, "files"), { recursive: true });
+  await fs.writeFile(path.join(exportDir, "files", "mod.mjs"), newBytes);
+
+  const { createHash } = await import("node:crypto");
+  const sha = (buf: Buffer) => createHash("sha256").update(buf).digest("hex");
+  const writePreview = async (digest: string, shaOverride?: string) => {
+    await fs.writeFile(
+      path.join(exportDir, "preview.json"),
+      JSON.stringify({
+        subagentId: "sub-v",
+        role: "Implementer",
+        typeName: "implementer",
+        exportPath: "subagent-exports/sub-v",
+        provenance: { requestedMode: "snapshot", mode: "snapshot", gitRepository: false },
+        changedFiles: [
+          {
+            path: "mod.mjs",
+            status: "modified",
+            diff: "+export const ok = true;",
+            baseSha256: sha(Buffer.from("export const ok = false;\n")),
+            newSha256: shaOverride ?? sha(newBytes),
+          },
+        ],
+        commandRuns: [{ command: "echo hi", exitCode: 0, ranAt: 1 }],
+        digest,
+        exportedAt: 1,
+        applied: false,
+      })
+    );
+  };
+  await writePreview("d1".repeat(32));
+
+  // Runs cleanly in a fresh secret-free directory, redacting server paths.
+  const okRes = await verifySubagentPatchExport({
+    sandboxBaseDir: base,
+    parentWorkspaceDir: parent,
+    subagentConversationId: "sub-v",
+    expectedDigest: "d1".repeat(32),
+    runCommand: async (command, verifyDir) => {
+      assert.equal(command, "echo hi");
+      assert.notEqual(verifyDir, parent);
+      await assert.rejects(() => fs.stat(path.join(verifyDir, ".env")));
+      assert.equal(await fs.readFile(path.join(verifyDir, "mod.mjs"), "utf8"), newBytes.toString());
+      return { exitCode: 0, output: `ran in ${verifyDir} (base ${base})` };
+    },
+  });
+  assert.equal(okRes.verified, true);
+  assert.equal(okRes.verification?.passed, true);
+  assert.equal(okRes.verification?.outputSnippet?.includes(base), false);
+  assert.match(okRes.verification?.outputSnippet ?? "", /\[workspace\]/);
+
+  // Race: if preview changes while verification runs, stale results are not attached.
+  const raceRes = await verifySubagentPatchExport({
+    sandboxBaseDir: base,
+    parentWorkspaceDir: parent,
+    subagentConversationId: "sub-v",
+    expectedDigest: "d1".repeat(32),
+    runCommand: async () => {
+      await writePreview("d2".repeat(32));
+      return { exitCode: 0, output: "stale pass" };
+    },
+  });
+  assert.equal(raceRes.verified, false);
+  assert.match(raceRes.error ?? "", /changed while verification ran/);
+  const latest = await readSubagentPatchPreview(base, "sub-v");
+  assert.notEqual(latest?.verification?.patchDigest, "d2".repeat(32));
+
+  // Tampered export never executes the command.
+  await writePreview("d3".repeat(32), "0".repeat(64));
+  let invokedTampered = false;
+  const tamperedRes = await verifySubagentPatchExport({
+    sandboxBaseDir: base,
+    parentWorkspaceDir: parent,
+    subagentConversationId: "sub-v",
+    expectedDigest: "d3".repeat(32),
+    runCommand: async () => {
+      invokedTampered = true;
+      return { exitCode: 0 };
+    },
+  });
+  assert.equal(tamperedRes.verified, false);
+  assert.match(tamperedRes.error ?? "", /no longer matches the reviewed preview/);
+  assert.equal(invokedTampered, false);
+
+  // Vercel runtime refuses independent local verification before executing.
+  const prevVercel = process.env["VERCEL"];
+  process.env["VERCEL"] = "1";
+  try {
+    let invokedVercel = false;
+    const vercelRes = await verifySubagentPatchExport({
+      sandboxBaseDir: base,
+      parentWorkspaceDir: parent,
+      subagentConversationId: "sub-v",
+      runCommand: async () => {
+        invokedVercel = true;
+        return { exitCode: 0 };
+      },
+    });
+    assert.equal(vercelRes.verified, false);
+    assert.match(vercelRes.error ?? "", /unavailable on Vercel/);
+    assert.equal(invokedVercel, false);
+  } finally {
+    if (prevVercel === undefined) delete process.env["VERCEL"];
+    else process.env["VERCEL"] = prevVercel;
+  }
+});

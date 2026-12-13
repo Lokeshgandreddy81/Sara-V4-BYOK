@@ -73,9 +73,11 @@ import {
   applySubagentWorkspaceExport,
   exportSubagentWorkspacePreview,
   readSubagentPatchPreview,
+  verifySubagentPatchExport,
   type ApplySubagentPatchResult,
   type SubagentCommandRun,
   type SubagentPatchPreview,
+  type VerifySubagentPatchResult,
 } from "./subagentPatchPreview.js";
 import {
   describeDocumentCitationCheck,
@@ -547,6 +549,13 @@ export interface SubagentToolCoordinator {
     outcome?: "completed" | "failed" | "cancelled"
   ) => ChatSwarmState | undefined;
   getPatchPreview: (conversationId: string) => SubagentPatchPreview | undefined;
+  verifySubagentPatch: (
+    conversationId: string,
+    options?: {
+      expectedDigest?: string | undefined;
+      command?: string | undefined;
+    }
+  ) => Promise<VerifySubagentPatchResult>;
   applySubagentPatch: (
     conversationId: string,
     options: {
@@ -1326,6 +1335,74 @@ export function createSubagentToolCoordinator(
     }
   };
 
+  const executeVerifyInSandbox = async (
+    conversationId: string,
+    options: {
+      expectedDigest?: string | undefined;
+      command?: string | undefined;
+      signal?: AbortSignal | undefined;
+    } = {}
+  ): Promise<VerifySubagentPatchResult> => {
+    const inst = instances.get(conversationId);
+    const result = await verifySubagentPatchExport({
+      sandboxBaseDir,
+      parentWorkspaceDir,
+      subagentConversationId: conversationId,
+      ...(options.expectedDigest !== undefined ? { expectedDigest: options.expectedDigest } : {}),
+      ...(options.command !== undefined ? { command: options.command } : {}),
+      ...(options.signal ? { signal: options.signal } : {}),
+      runCommand: async (command, verifyWorkspaceDir, cmdSignal) => {
+        const res = await params.executeSandboxTool(
+          "Bash",
+          { command },
+          {
+            workspaceDir: verifyWorkspaceDir,
+            conversationId,
+            ...(cmdSignal ? { signal: cmdSignal } : {}),
+          }
+        );
+        return {
+          exitCode: typeof res.exitCode === "number" ? res.exitCode : res.isError ? 1 : 0,
+          ...(res.timedOut ? { timedOut: true } : {}),
+          output: res.content,
+        };
+      },
+    });
+    if (inst && result.verified && result.preview) {
+      inst.record.patchPreview = result.preview;
+    }
+    return result;
+  };
+
+  const maybeAutoVerifyPatch = async (
+    inst: ManagedSubagentInstance,
+    signal: AbortSignal
+  ): Promise<void> => {
+    if (
+      disposed ||
+      signal.aborted ||
+      !isImplementerDefinition(inst.definition) ||
+      !canImplementerEditLocally()
+    ) {
+      return;
+    }
+    const preview = inst.record.patchPreview;
+    if (!preview || preview.rejected || preview.commandRuns.length === 0) {
+      return;
+    }
+    if (preview.verification?.patchDigest === preview.digest) {
+      return;
+    }
+    try {
+      await executeVerifyInSandbox(inst.record.conversationId, {
+        expectedDigest: preview.digest,
+        signal,
+      });
+    } catch {
+      // Verification errors never block subagent wakeup; host/HTTP verify stays available.
+    }
+  };
+
   const formatPatchPreviewSuffix = (inst: ManagedSubagentInstance): string => {
     const preview = inst.record.patchPreview;
     if (preview) {
@@ -1345,6 +1422,7 @@ export function createSubagentToolCoordinator(
           exitCode: run.exitCode,
           ...(run.timedOut ? { timedOut: true } : {}),
         })),
+        ...(preview.verification ? { verification: preview.verification } : {}),
         applied: preview.applied,
         note: "Parent workspace is unchanged. Inspect diffs with manage_subagents(Action='preview') and apply only after user approval.",
       })}`;
@@ -2182,6 +2260,7 @@ export function createSubagentToolCoordinator(
 
         if (isImplementerDefinition(inst.definition) || (inst.commandRuns?.length ?? 0) > 0) {
           await refreshPatchPreview(inst);
+          await maybeAutoVerifyPatch(inst, combinedSignal);
         }
 
         if (!inst.suppressParentWakeup) {
@@ -2275,6 +2354,7 @@ export function createSubagentToolCoordinator(
 
         if (isImplementerDefinition(inst.definition) || (inst.commandRuns?.length ?? 0) > 0) {
           await refreshPatchPreview(inst);
+          await maybeAutoVerifyPatch(inst, combinedSignal);
         }
 
         if (!inst.suppressParentWakeup) {
@@ -3056,6 +3136,9 @@ export function createSubagentToolCoordinator(
                     exitCode: run.exitCode,
                     ...(run.timedOut ? { timedOut: true } : {}),
                   })),
+                  ...(inst.record.patchPreview.verification
+                    ? { verification: inst.record.patchPreview.verification }
+                    : {}),
                   digest: inst.record.patchPreview.digest,
                   applied: inst.record.patchPreview.applied,
                 },
@@ -3164,9 +3247,14 @@ export function createSubagentToolCoordinator(
           };
         }
         const lastCmd = preview.commandRuns[preview.commandRuns.length - 1];
-        const testSummary = lastCmd
+        const baseCmdSummary = lastCmd
           ? `last command "${lastCmd.command.slice(0, 60)}" exit=${lastCmd.exitCode ?? "unknown"}`
           : "no test commands run";
+        const ver = preview.verification;
+        const testSummary =
+          ver && ver.patchDigest === preview.digest
+            ? `${baseCmdSummary}; verified ${ver.passed ? "passed" : "failed"} (exit=${ver.exitCode ?? "unknown"})`
+            : `${baseCmdSummary}; not independently verified`;
         // Only the files not yet applied (a partial apply may have taken some).
         const remaining = preview.changedFiles.filter(
           (file) => !(preview.appliedFiles ?? []).includes(file.path)
@@ -3799,6 +3887,27 @@ export function createSubagentToolCoordinator(
     getSwarmStateSnapshot: () => uiProjector.getSnapshot(),
     finalizeUiProjection: (outcome = "completed") => uiProjector.finalize(outcome),
     getPatchPreview: (conversationId) => instances.get(conversationId)?.record.patchPreview,
+    verifySubagentPatch: async (
+      conversationId: string,
+      options: { expectedDigest?: string | undefined; command?: string | undefined } = {}
+    ): Promise<VerifySubagentPatchResult> => {
+      const inst = instances.get(conversationId);
+      if (inst) {
+        if (inst.record.status === "running" || inst.record.status === "queued") {
+          return {
+            verified: false,
+            error: `Subagent '${conversationId}' is still ${inst.record.status}.`,
+          };
+        }
+        if (inst.record.status !== "killed" && isImplementerDefinition(inst.definition)) {
+          await refreshPatchPreview(inst);
+        }
+      }
+      return executeVerifyInSandbox(conversationId, {
+        expectedDigest: options.expectedDigest,
+        command: options.command,
+      });
+    },
     applySubagentPatch: async (conversationId, options) => {
       if (!options.approvedByUser) {
         return {

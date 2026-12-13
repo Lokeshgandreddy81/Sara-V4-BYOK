@@ -5,6 +5,7 @@ import {
   ChatRequestSchema,
   RejectSubagentPatchRequestSchema,
   UpdateChatPreferencesRequestSchema,
+  VerifySubagentPatchRequestSchema,
   WorkspaceRulesRequestSchema,
 } from "@charan-interiors/contracts";
 import {
@@ -23,6 +24,7 @@ import {
   handleGetSubagentPatch,
   handleApplySubagentPatch,
   handleRejectSubagentPatch,
+  handleVerifySubagentPatch,
   handleChapterChat,
   handleChapterChatStream,
   handleGetChatPreferences,
@@ -111,6 +113,13 @@ chatRouter.post(
   chatRateLimiter,
   validateBody(RejectSubagentPatchRequestSchema),
   asyncHandler(handleRejectSubagentPatch)
+);
+chatRouter.post(
+  "/chat/conversations/:conversationId/patches/:subagentId/verify",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(VerifySubagentPatchRequestSchema),
+  asyncHandler(handleVerifySubagentPatch)
 );
 chatRouter.post(
   "/chat/chapter",

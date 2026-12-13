@@ -1,9 +1,10 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import {
+  copyWorkspaceSnapshot,
   describeSubagentWorkspace,
   listSubagentWorkspaceChanges,
   subagentWorkspaceExportDir,
@@ -16,12 +17,16 @@ const execFileAsync = promisify(execFile);
 const MAX_DIFF_FILE_BYTES = 256 * 1024;
 const MAX_DIFF_CHARS = 12_000;
 const MAX_LCS_CELLS = 400_000;
+const MAX_VERIFY_OUTPUT_CHARS = 1_200;
 const PREVIEW_FILE = "preview.json";
 const PROVENANCE_FILE = "workspace.json";
 const BASE_DIR_NAME = "base";
 const FILES_DIR_NAME = "files";
 const DELETED_FILE_NAME = "deleted.txt";
+const VERIFY_DIR_NAME = ".verify";
 const SAFE_SEGMENT_RE = /^[a-zA-Z0-9._-]+$/;
+const VERIFICATION_COMMAND_RE =
+  /(?:^|[;&|\s])(?:npm\s+(?:test|run\s+(?:test|check|lint|typecheck|build)\b)|pnpm\s+(?:test|run\s+(?:test|check|lint|typecheck|build)\b)|yarn\s+(?:test|check|lint|typecheck|build)\b|bun\s+test\b|node\s+--test\b|tsx\s+--test\b|pytest\b|python3?\s+-m\s+(?:unittest|pytest)\b|vitest\b|jest\b|mocha\b|cargo\s+test\b|go\s+test\b|ruff\b|tsc\b)/i;
 
 export interface SubagentCommandRun {
   command: string;
@@ -54,6 +59,8 @@ export interface SubagentPatchPreview {
   commandRuns: SubagentCommandRun[];
   digest: string;
   exportedAt: number;
+  /** Latest independent verification run against a fresh copy of parent + patch. */
+  verification?: SubagentPatchVerification;
   /** True once every changed file has been applied; `appliedFiles` tracks partial applies. */
   applied: boolean;
   appliedAt?: number;
@@ -61,6 +68,37 @@ export interface SubagentPatchPreview {
   /** The user rejected this patch; it can no longer be applied. */
   rejected?: boolean;
   rejectedAt?: number;
+}
+
+export interface SubagentPatchVerification {
+  command: string;
+  exitCode: number | null;
+  passed: boolean;
+  timedOut?: boolean;
+  outputSnippet?: string;
+  verifiedAt: number;
+  /** Digest of the preview verified (matches `preview.digest` while current). */
+  patchDigest: string;
+  /** Workspace basis copied into the scratch directory before applying the patch. */
+  basis: "parent";
+}
+
+export type VerifyCommandRunner = (
+  command: string,
+  workspaceDir: string,
+  signal?: AbortSignal
+) => Promise<{
+  exitCode: number | null;
+  timedOut?: boolean;
+  output?: string;
+}>;
+
+export interface VerifySubagentPatchResult {
+  verified: boolean;
+  verification?: SubagentPatchVerification;
+  preview?: SubagentPatchPreview;
+  conflicts?: string[];
+  error?: string;
 }
 
 export interface ApplySubagentPatchResult {
@@ -464,6 +502,9 @@ export async function exportSubagentWorkspacePreview(params: {
       commandRuns,
       digest,
       exportedAt: Date.now(),
+      ...(sameReview?.verification && sameReview.verification.patchDigest === digest
+        ? { verification: sameReview.verification }
+        : {}),
       applied: sameReview?.applied === true,
       ...(sameReview?.appliedAt !== undefined ? { appliedAt: sameReview.appliedAt } : {}),
       ...(sameReview?.appliedFiles?.length ? { appliedFiles: sameReview.appliedFiles } : {}),
@@ -648,99 +689,24 @@ async function applyUnlocked(
 
   const parentRoot = path.resolve(params.parentWorkspaceDir);
   await fs.mkdir(parentRoot, { recursive: true });
-  const filesDir = path.join(exportDir, FILES_DIR_NAME);
-  const conflicts: string[] = [];
-  // The exact bytes whose hashes were checked; these, not a re-read, are written.
-  const verifiedBytes = new Map<string, Buffer>();
-
-  for (const file of selected) {
-    if (!isSafeRelativePatchPath(file.path)) {
-      return { applied: false, error: `Unsafe patch target path '${file.path}'.` };
-    }
-    const target = path.resolve(parentRoot, file.path);
-    if (
-      !isInsideRoot(parentRoot, target) ||
-      !(await assertRealPathInsideRoot(parentRoot, target))
-    ) {
-      return { applied: false, error: `Target path '${file.path}' escapes the parent workspace.` };
-    }
-
-    const currentLstat = await fs.lstat(target).catch(() => null);
-    if (currentLstat && (currentLstat.isSymbolicLink() || currentLstat.isDirectory())) {
-      conflicts.push(file.path);
-      continue;
-    }
-    const currentBytes = currentLstat ? await fs.readFile(target).catch(() => null) : null;
-    const currentHash = currentBytes ? sha256(currentBytes) : null;
-
-    if (file.status === "added") {
-      if (currentHash !== null && currentHash !== file.newSha256) {
-        conflicts.push(file.path);
-      }
-      const source = path.resolve(filesDir, file.path);
-      const sourceBytes = isInsideRoot(filesDir, source)
-        ? await readFileBytesIfRegular(source)
-        : null;
-      if (!sourceBytes) {
-        return { applied: false, error: `Exported file '${file.path}' is missing.` };
-      }
-      if (sha256(sourceBytes) !== file.newSha256) {
-        return {
-          applied: false,
-          error: `Exported file '${file.path}' no longer matches the reviewed preview.`,
-        };
-      }
-      verifiedBytes.set(file.path, sourceBytes);
-    } else if (file.status === "modified") {
-      if (
-        currentHash === null ||
-        (file.baseSha256 && currentHash !== file.baseSha256 && currentHash !== file.newSha256)
-      ) {
-        conflicts.push(file.path);
-      }
-      const source = path.resolve(filesDir, file.path);
-      const sourceBytes = isInsideRoot(filesDir, source)
-        ? await readFileBytesIfRegular(source)
-        : null;
-      if (!sourceBytes) {
-        return { applied: false, error: `Exported file '${file.path}' is missing.` };
-      }
-      if (sha256(sourceBytes) !== file.newSha256) {
-        return {
-          applied: false,
-          error: `Exported file '${file.path}' no longer matches the reviewed preview.`,
-        };
-      }
-      verifiedBytes.set(file.path, sourceBytes);
-    } else if (file.status === "deleted") {
-      // Without a recorded base, the parent's copy may hold edits the implementer never saw.
-      if (currentHash !== null && currentHash !== file.baseSha256) {
-        conflicts.push(file.path);
-      }
-    }
-  }
-
-  if (conflicts.length > 0) {
+  const staged = await validateAndLoadPatchFiles({
+    parentRoot,
+    exportDir,
+    files: selected,
+  });
+  if (!staged.ok) {
     return {
       applied: false,
-      conflicts,
-      error: `Parent workspace changed since the isolated snapshot/base: ${conflicts.join(", ")}.`,
+      ...(staged.conflicts ? { conflicts: staged.conflicts } : {}),
+      error: staged.error,
     };
   }
 
-  const appliedFiles: string[] = [];
-  const deletedFiles: string[] = [];
-  for (const file of selected) {
-    const target = path.resolve(parentRoot, file.path);
-    if (file.status === "deleted") {
-      await fs.rm(target, { force: true });
-      deletedFiles.push(file.path);
-    } else {
-      await fs.mkdir(path.dirname(target), { recursive: true });
-      await fs.writeFile(target, verifiedBytes.get(file.path)!);
-      appliedFiles.push(file.path);
-    }
-  }
+  const { appliedFiles, deletedFiles } = await writeStagedPatchFiles(
+    parentRoot,
+    selected,
+    staged.verifiedBytes
+  );
 
   const allApplied = [...alreadyApplied, ...appliedFiles, ...deletedFiles];
   const updatedPreview: SubagentPatchPreview = {
@@ -758,4 +724,347 @@ async function applyUnlocked(
     exportPath: preview.exportPath,
     preview: updatedPreview,
   };
+}
+
+/**
+ * Picks an explicit override command or the implementer's latest test/check command
+ * (falling back to the last recorded command) without involving any model.
+ */
+export function selectVerificationCommand(
+  preview: Pick<SubagentPatchPreview, "commandRuns">,
+  requestedCommand?: string
+): string | null {
+  const override = requestedCommand?.trim();
+  if (override) return override.slice(0, 1_000);
+  for (let i = preview.commandRuns.length - 1; i >= 0; i -= 1) {
+    const cmd = preview.commandRuns[i]?.command.trim();
+    if (cmd && VERIFICATION_COMMAND_RE.test(cmd)) return cmd;
+  }
+  for (let i = preview.commandRuns.length - 1; i >= 0; i -= 1) {
+    const cmd = preview.commandRuns[i]?.command.trim();
+    if (cmd) return cmd;
+  }
+  return null;
+}
+
+function sanitizeVerificationOutput(
+  raw: string | undefined,
+  pathsToRedact: readonly string[]
+): string | undefined {
+  if (!raw) return undefined;
+  let cleaned = raw;
+  const replacements = new Map<string, string>();
+  for (const candidate of pathsToRedact) {
+    if (!candidate) continue;
+    const resolved = path.resolve(candidate);
+    replacements.set(candidate, "[workspace]");
+    replacements.set(resolved, "[workspace]");
+    replacements.set(resolved.split(path.sep).join("/"), "[workspace]");
+  }
+  const sorted = [...replacements.keys()].sort((a, b) => b.length - a.length);
+  for (const needle of sorted) {
+    if (needle.length > 1) {
+      cleaned = cleaned.replaceAll(needle, replacements.get(needle)!);
+    }
+  }
+  const trimmed = cleaned.trim();
+  if (!trimmed) return undefined;
+  return trimmed.length > MAX_VERIFY_OUTPUT_CHARS
+    ? trimmed.slice(0, MAX_VERIFY_OUTPUT_CHARS)
+    : trimmed;
+}
+
+async function validateAndLoadPatchFiles(params: {
+  parentRoot: string;
+  exportDir: string;
+  files: readonly SubagentPatchFile[];
+  conflictFreePaths?: ReadonlySet<string>;
+}): Promise<
+  | { ok: true; verifiedBytes: Map<string, Buffer> }
+  | { ok: false; conflicts?: string[]; error: string }
+> {
+  const { parentRoot, exportDir, files, conflictFreePaths } = params;
+  const filesDir = path.join(exportDir, FILES_DIR_NAME);
+  const conflicts: string[] = [];
+  // The exact bytes whose hashes were checked; these, not a re-read, are written.
+  const verifiedBytes = new Map<string, Buffer>();
+
+  for (const file of files) {
+    if (!isSafeRelativePatchPath(file.path)) {
+      return { ok: false, error: `Unsafe patch target path '${file.path}'.` };
+    }
+    const target = path.resolve(parentRoot, file.path);
+    if (
+      !isInsideRoot(parentRoot, target) ||
+      !(await assertRealPathInsideRoot(parentRoot, target))
+    ) {
+      return { ok: false, error: `Target path '${file.path}' escapes the parent workspace.` };
+    }
+
+    const checkConflict = !conflictFreePaths?.has(file.path);
+    const currentLstat = checkConflict ? await fs.lstat(target).catch(() => null) : null;
+    if (currentLstat && (currentLstat.isSymbolicLink() || currentLstat.isDirectory())) {
+      conflicts.push(file.path);
+      continue;
+    }
+    const currentBytes = currentLstat ? await fs.readFile(target).catch(() => null) : null;
+    const currentHash = currentBytes ? sha256(currentBytes) : null;
+
+    if (file.status === "added") {
+      if (checkConflict && currentHash !== null && currentHash !== file.newSha256) {
+        conflicts.push(file.path);
+      }
+      const source = path.resolve(filesDir, file.path);
+      const sourceBytes = isInsideRoot(filesDir, source)
+        ? await readFileBytesIfRegular(source)
+        : null;
+      if (!sourceBytes) {
+        return { ok: false, error: `Exported file '${file.path}' is missing.` };
+      }
+      if (sha256(sourceBytes) !== file.newSha256) {
+        return {
+          ok: false,
+          error: `Exported file '${file.path}' no longer matches the reviewed preview.`,
+        };
+      }
+      verifiedBytes.set(file.path, sourceBytes);
+    } else if (file.status === "modified") {
+      if (
+        checkConflict &&
+        (currentHash === null ||
+          (file.baseSha256 && currentHash !== file.baseSha256 && currentHash !== file.newSha256))
+      ) {
+        conflicts.push(file.path);
+      }
+      const source = path.resolve(filesDir, file.path);
+      const sourceBytes = isInsideRoot(filesDir, source)
+        ? await readFileBytesIfRegular(source)
+        : null;
+      if (!sourceBytes) {
+        return { ok: false, error: `Exported file '${file.path}' is missing.` };
+      }
+      if (sha256(sourceBytes) !== file.newSha256) {
+        return {
+          ok: false,
+          error: `Exported file '${file.path}' no longer matches the reviewed preview.`,
+        };
+      }
+      verifiedBytes.set(file.path, sourceBytes);
+    } else if (file.status === "deleted") {
+      // Without a recorded base, the parent's copy may hold edits the implementer never saw.
+      if (checkConflict && currentHash !== null && currentHash !== file.baseSha256) {
+        conflicts.push(file.path);
+      }
+    }
+  }
+
+  if (conflicts.length > 0) {
+    return {
+      ok: false,
+      conflicts,
+      error: `Parent workspace changed since the isolated snapshot/base: ${conflicts.join(", ")}.`,
+    };
+  }
+
+  return { ok: true, verifiedBytes };
+}
+
+async function writeStagedPatchFiles(
+  targetRootDir: string,
+  files: readonly SubagentPatchFile[],
+  verifiedBytes: ReadonlyMap<string, Buffer>
+): Promise<{ appliedFiles: string[]; deletedFiles: string[] }> {
+  const appliedFiles: string[] = [];
+  const deletedFiles: string[] = [];
+  for (const file of files) {
+    const target = path.resolve(targetRootDir, file.path);
+    if (!isInsideRoot(targetRootDir, target)) {
+      throw new Error(`Target path '${file.path}' escapes workspace root.`);
+    }
+    if (file.status === "deleted") {
+      await fs.rm(target, { force: true });
+      deletedFiles.push(file.path);
+    } else {
+      await fs.mkdir(path.dirname(target), { recursive: true });
+      await fs.writeFile(target, verifiedBytes.get(file.path)!);
+      appliedFiles.push(file.path);
+    }
+  }
+  return { appliedFiles, deletedFiles };
+}
+
+/**
+ * Re-runs the implementer's verification/test command (or an explicit override)
+ * in a fresh copy of `parentWorkspaceDir` with the exported patch applied, and
+ * records the exit status and redacted output onto `preview.json`. No model is used.
+ */
+export async function verifySubagentPatchExport(params: {
+  sandboxBaseDir: string;
+  parentWorkspaceDir: string;
+  subagentConversationId: string;
+  expectedDigest?: string | undefined;
+  command?: string | undefined;
+  signal?: AbortSignal | undefined;
+  runCommand: VerifyCommandRunner;
+}): Promise<VerifySubagentPatchResult> {
+  if (process.env["VERCEL"] === "1") {
+    return {
+      verified: false,
+      error:
+        "Independent verification requires a local or Docker sandbox and is unavailable on Vercel.",
+    };
+  }
+
+  let safeId: string;
+  try {
+    safeId = assertSafeSubagentId(params.subagentConversationId);
+  } catch (err) {
+    return { verified: false, error: err instanceof Error ? err.message : "Invalid subagent ID." };
+  }
+
+  const resolvedSandboxBase = path.resolve(params.sandboxBaseDir);
+  const exportDir = path.join(resolvedSandboxBase, "subagent-exports", safeId);
+  const parentRoot = path.resolve(params.parentWorkspaceDir);
+
+  const stage = await withPatchLock(
+    exportDir,
+    async (): Promise<
+      | {
+          ok: true;
+          preview: SubagentPatchPreview;
+          command: string;
+          verifyDir: string;
+          verifyRoot: string;
+        }
+      | { ok: false; result: VerifySubagentPatchResult }
+    > => {
+      const preview = await readPreviewFile(path.join(exportDir, PREVIEW_FILE));
+      if (!preview) {
+        return {
+          ok: false,
+          result: { verified: false, error: `No exported patch preview found for '${safeId}'.` },
+        };
+      }
+      if (preview.rejected) {
+        return {
+          ok: false,
+          result: { verified: false, error: "This patch was rejected and cannot be verified." },
+        };
+      }
+      if (params.expectedDigest !== undefined && params.expectedDigest !== preview.digest) {
+        return {
+          ok: false,
+          result: {
+            verified: false,
+            error: "The patch changed after it was reviewed. Review the new preview first.",
+          },
+        };
+      }
+
+      const command = selectVerificationCommand(preview, params.command);
+      if (!command) {
+        return {
+          ok: false,
+          result: {
+            verified: false,
+            error:
+              "No test or verification command was recorded for this patch. Provide a command to verify.",
+          },
+        };
+      }
+
+      await fs.mkdir(parentRoot, { recursive: true });
+      const staged = await validateAndLoadPatchFiles({
+        parentRoot,
+        exportDir,
+        files: preview.changedFiles,
+        conflictFreePaths: new Set(preview.appliedFiles ?? []),
+      });
+      if (!staged.ok) {
+        return {
+          ok: false,
+          result: {
+            verified: false,
+            ...(staged.conflicts ? { conflicts: staged.conflicts } : {}),
+            error: staged.error,
+          },
+        };
+      }
+
+      const verifyRoot = path.join(resolvedSandboxBase, VERIFY_DIR_NAME);
+      const verifyDir = path.join(verifyRoot, `${safeId}-${randomUUID()}`);
+      await fs.mkdir(verifyDir, { recursive: true });
+      try {
+        await copyWorkspaceSnapshot(parentRoot, verifyDir);
+        await writeStagedPatchFiles(verifyDir, preview.changedFiles, staged.verifiedBytes);
+      } catch (err) {
+        await fs.rm(verifyDir, { recursive: true, force: true }).catch(() => undefined);
+        return {
+          ok: false,
+          result: {
+            verified: false,
+            error: err instanceof Error ? err.message : "Failed to prepare verification workspace.",
+          },
+        };
+      }
+
+      return { ok: true, preview, command, verifyDir, verifyRoot };
+    }
+  );
+
+  if (!stage.ok) return stage.result;
+
+  let runResult: { exitCode: number | null; timedOut?: boolean; output?: string };
+  try {
+    runResult = await params.runCommand(stage.command, stage.verifyDir, params.signal);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Verification command failed to execute.";
+    runResult = { exitCode: 1, output: message };
+  } finally {
+    await fs.rm(stage.verifyDir, { recursive: true, force: true }).catch(() => undefined);
+    await fs.rmdir(stage.verifyRoot).catch(() => undefined);
+  }
+
+  const exitCode = typeof runResult.exitCode === "number" ? runResult.exitCode : null;
+  const outputSnippet = sanitizeVerificationOutput(runResult.output, [
+    stage.verifyDir,
+    parentRoot,
+    resolvedSandboxBase,
+  ]);
+  const verification: SubagentPatchVerification = {
+    command: stage.command,
+    exitCode,
+    passed: !runResult.timedOut && exitCode === 0,
+    ...(runResult.timedOut ? { timedOut: true } : {}),
+    ...(outputSnippet ? { outputSnippet } : {}),
+    verifiedAt: Date.now(),
+    patchDigest: stage.preview.digest,
+    basis: "parent",
+  };
+
+  return withPatchLock(exportDir, async (): Promise<VerifySubagentPatchResult> => {
+    const latest = await readPreviewFile(path.join(exportDir, PREVIEW_FILE));
+    if (!latest) {
+      return { verified: false, error: `No exported patch preview found for '${safeId}'.` };
+    }
+    if (latest.rejected) {
+      return { verified: false, error: "This patch was rejected while verification ran." };
+    }
+    if (latest.digest !== stage.preview.digest) {
+      return {
+        verified: false,
+        error: "The patch changed while verification ran. Verify the updated preview first.",
+      };
+    }
+    const updatedPreview: SubagentPatchPreview = {
+      ...latest,
+      verification,
+    };
+    await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updatedPreview, null, 2));
+    return {
+      verified: true,
+      verification,
+      preview: updatedPreview,
+    };
+  });
 }

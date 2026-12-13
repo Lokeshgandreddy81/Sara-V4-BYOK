@@ -337,6 +337,12 @@ export const RejectSubagentPatchRequestSchema = z.object({
   digest: SubagentPatchDigestSchema,
 });
 
+/** Re-run a verification command against a fresh copy of the parent workspace plus patch. */
+export const VerifySubagentPatchRequestSchema = z.object({
+  digest: SubagentPatchDigestSchema,
+  command: z.string().trim().min(1).max(1_000).optional(),
+});
+
 export const MAX_CUSTOM_INSTRUCTIONS_LENGTH = 4_000;
 
 export const ChatPreferencesSchema = z.object({
@@ -1012,6 +1018,7 @@ export type ChapterChatRequest = z.infer<typeof ChapterChatRequestSchema>;
 export type WorkspaceRulesRequest = z.infer<typeof WorkspaceRulesRequestSchema>;
 export type ApplySubagentPatchRequest = z.infer<typeof ApplySubagentPatchRequestSchema>;
 export type RejectSubagentPatchRequest = z.infer<typeof RejectSubagentPatchRequestSchema>;
+export type VerifySubagentPatchRequest = z.infer<typeof VerifySubagentPatchRequestSchema>;
 export type ChatPreferences = z.infer<typeof ChatPreferencesSchema>;
 export type UpdateChatPreferencesRequest = z.infer<typeof UpdateChatPreferencesRequestSchema>;
 export type CreateConversationRequest = z.infer<typeof CreateConversationRequestSchema>;
