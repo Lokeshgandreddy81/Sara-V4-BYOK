@@ -1024,3 +1024,163 @@ test("verifySubagentPatchExport selects test commands, excludes .env, redacts se
     else process.env["VERCEL"] = prevVercel;
   }
 });
+
+test("rollback saves pre-apply parent state, supports partial and full restore, and aborts cleanly on post-apply conflict or tampered backup", async (t) => {
+  const { coordinator: permissions } = askingUser("run-impl-rollback");
+  const { base, parentWorkspace, coordinator } = await createImplementerHarness(t, {
+    permissionCoordinator: permissions,
+    seedFiles: {
+      "src/app.ts": "export const v = 1;\n",
+      "obsolete.txt": "keep before apply\n",
+    },
+    runScript: async ({ call }) => {
+      await call("Write", { path: "src/app.ts", content: "export const v = 2;\n" });
+      await call("Write", { path: "src/added.ts", content: "export const added = true;\n" });
+      await call("Bash", { command: "rm obsolete.txt" });
+      return "Edited app.ts, added added.ts, deleted obsolete.txt.";
+    },
+  });
+
+  const started = JSON.parse(
+    (
+      await coordinator.executeTool("invoke_subagent", {
+        TypeName: "implementer",
+        Role: "Rollback Implementer",
+        Prompt: "Modify, add, and delete files.",
+      })
+    ).content
+  ) as { conversationId: string };
+  await coordinator.waitForPendingWakeup();
+
+  const initialPreview = coordinator.getPatchPreview(started.conversationId)!;
+  assert.ok(initialPreview);
+
+  // Partial apply of src/app.ts + src/added.ts saves backups into rollback/ without breaking remaining obsolete.txt.
+  const partialApply = await coordinator.applySubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: initialPreview.digest,
+    files: ["src/app.ts", "src/added.ts"],
+  });
+  assert.equal(partialApply.applied, true);
+  assert.deepEqual(partialApply.preview?.rollbackFiles?.slice().sort(), [
+    "src/added.ts",
+    "src/app.ts",
+  ]);
+  assert.equal(
+    await fs.readFile(
+      path.join(base, initialPreview.exportPath, "rollback", "files", "src", "app.ts"),
+      "utf8"
+    ),
+    "export const v = 1;\n"
+  );
+
+  // Apply the remaining deletion; existing backups are preserved and obsolete.txt backup is added.
+  const restApply = await coordinator.applySubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: initialPreview.digest,
+    files: ["obsolete.txt"],
+  });
+  assert.equal(restApply.applied, true);
+  assert.equal(restApply.preview?.applied, true);
+  assert.deepEqual(restApply.preview?.rollbackFiles?.slice().sort(), [
+    "obsolete.txt",
+    "src/added.ts",
+    "src/app.ts",
+  ]);
+  await assert.rejects(() => fs.stat(path.join(parentWorkspace, "obsolete.txt")));
+
+  // Unapproved or wrong-digest rollback refuses without modifying parent.
+  const unapproved = await coordinator.rollbackSubagentPatch(started.conversationId, {
+    approvedByUser: false,
+    expectedDigest: initialPreview.digest,
+  });
+  assert.equal(unapproved.rolledBack, false);
+  const wrongDigest = await coordinator.rollbackSubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: "e".repeat(64),
+  });
+  assert.equal(wrongDigest.rolledBack, false);
+
+  // Post-apply external edit to src/app.ts triggers conflict on rollback and leaves other files intact.
+  await fs.writeFile(path.join(parentWorkspace, "src", "app.ts"), "export const v = 999;\n");
+  const conflictRb = await coordinator.rollbackSubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: initialPreview.digest,
+  });
+  assert.equal(conflictRb.rolledBack, false);
+  assert.deepEqual(conflictRb.conflicts, ["src/app.ts"]);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src", "app.ts"), "utf8"),
+    "export const v = 999;\n"
+  );
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src", "added.ts"), "utf8"),
+    "export const added = true;\n"
+  );
+
+  // Restore post-apply content, then roll back just obsolete.txt and src/added.ts selectively.
+  await fs.writeFile(path.join(parentWorkspace, "src", "app.ts"), "export const v = 2;\n");
+  const partialRb = await coordinator.rollbackSubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: initialPreview.digest,
+    files: ["src/added.ts", "obsolete.txt"],
+  });
+  assert.equal(partialRb.rolledBack, true);
+  assert.deepEqual(partialRb.restoredFiles, ["obsolete.txt"]);
+  assert.deepEqual(partialRb.removedFiles, ["src/added.ts"]);
+  assert.equal(partialRb.preview?.applied, false);
+  assert.deepEqual(partialRb.preview?.appliedFiles, ["src/app.ts"]);
+  assert.deepEqual(partialRb.preview?.rollbackFiles, ["src/app.ts"]);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "obsolete.txt"), "utf8"),
+    "keep before apply\n"
+  );
+  await assert.rejects(() => fs.stat(path.join(parentWorkspace, "src", "added.ts")));
+
+  // Tampering the saved backup fails closed before overwriting src/app.ts.
+  const backupAppPath = path.join(
+    base,
+    initialPreview.exportPath,
+    "rollback",
+    "files",
+    "src",
+    "app.ts"
+  );
+  await fs.writeFile(backupAppPath, "tampered\n");
+  const tamperedRb = await coordinator.rollbackSubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: initialPreview.digest,
+  });
+  assert.equal(tamperedRb.rolledBack, false);
+  assert.match(tamperedRb.error ?? "", /missing or corrupted/);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src", "app.ts"), "utf8"),
+    "export const v = 2;\n"
+  );
+
+  // Restoring original backup lets final rollback succeed, marks rolledBack=true, and removes rollback/.
+  await fs.writeFile(backupAppPath, "export const v = 1;\n");
+  const finalRb = await coordinator.rollbackSubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: initialPreview.digest,
+  });
+  assert.equal(finalRb.rolledBack, true);
+  assert.deepEqual(finalRb.restoredFiles, ["src/app.ts"]);
+  assert.equal(finalRb.preview?.rolledBack, true);
+  assert.equal(finalRb.preview?.appliedFiles, undefined);
+  assert.equal(finalRb.preview?.rollbackFiles, undefined);
+  await assert.rejects(() => fs.stat(path.join(base, initialPreview.exportPath, "rollback")));
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "src", "app.ts"), "utf8"),
+    "export const v = 1;\n"
+  );
+
+  // Re-applying after full rollback works cleanly and clears rolledBack.
+  const reapply = await coordinator.applySubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: initialPreview.digest,
+  });
+  assert.equal(reapply.applied, true);
+  assert.equal(reapply.preview?.rolledBack, undefined);
+  assert.equal(reapply.preview?.applied, true);
+});

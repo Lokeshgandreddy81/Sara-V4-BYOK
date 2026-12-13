@@ -350,6 +350,12 @@ export const CommentSubagentPatchRequestSchema = z.object({
   filePath: z.string().trim().min(1).max(1_024).optional(),
 });
 
+/** Roll back previously applied files using the saved pre-apply parent snapshot. */
+export const RollbackSubagentPatchRequestSchema = z.object({
+  digest: SubagentPatchDigestSchema,
+  files: z.array(z.string().min(1).max(1_024)).min(1).max(500).optional(),
+});
+
 export const SubagentPatchCommandRunSchema = z.object({
   command: z.string(),
   exitCode: z.number().int().nullable(),
@@ -420,6 +426,9 @@ export const SubagentPatchPreviewSchema = z.object({
   applied: z.boolean(),
   appliedAt: z.number().optional(),
   appliedFiles: z.array(z.string()).optional(),
+  rollbackFiles: z.array(z.string()).optional(),
+  rolledBack: z.boolean().optional(),
+  rolledBackAt: z.number().optional(),
   rejected: z.boolean().optional(),
   rejectedAt: z.number().optional(),
 });
@@ -1101,6 +1110,7 @@ export type ApplySubagentPatchRequest = z.infer<typeof ApplySubagentPatchRequest
 export type RejectSubagentPatchRequest = z.infer<typeof RejectSubagentPatchRequestSchema>;
 export type VerifySubagentPatchRequest = z.infer<typeof VerifySubagentPatchRequestSchema>;
 export type CommentSubagentPatchRequest = z.infer<typeof CommentSubagentPatchRequestSchema>;
+export type RollbackSubagentPatchRequest = z.infer<typeof RollbackSubagentPatchRequestSchema>;
 export type SubagentPatchCommandRun = z.infer<typeof SubagentPatchCommandRunSchema>;
 export type SubagentPatchFileEntry = z.infer<typeof SubagentPatchFileSchema>;
 export type SubagentPatchVerificationRecord = z.infer<typeof SubagentPatchVerificationSchema>;

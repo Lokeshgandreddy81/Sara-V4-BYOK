@@ -91,6 +91,7 @@ import {
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
   resolveActiveRunPermission,
+  rollbackConversationPatch,
   sendSubagentFollowUp,
   verifyConversationPatch,
   type PersistedSubagentRun,
@@ -2385,6 +2386,53 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [activeConversationId, isTemporaryChat, upsertConversationPatch, user?.uid]
   );
 
+  const handleRollbackPatch = useCallback(
+    async (patch: SubagentPatchPreviewRecord, files?: string[]) => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        return;
+      }
+      const key = `${conversationId}:${patch.subagentId}`;
+      setPatchActionStates((prev) => ({
+        ...prev,
+        [key]: {
+          busyAction: "rollback",
+          ...(files?.length === 1 ? { busyFilePath: files[0] } : {}),
+        },
+      }));
+      const result = await rollbackConversationPatch({
+        conversationId,
+        subagentId: patch.subagentId,
+        digest: patch.digest,
+        files,
+        expectedUserId: userId,
+      });
+      if (!result.ok) {
+        setPatchActionStates((prev) => ({
+          ...prev,
+          [key]: {
+            error: result.error,
+            ...(result.conflicts ? { conflicts: result.conflicts } : {}),
+          },
+        }));
+        return;
+      }
+      setPatchActionStates((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      if (result.patch) upsertConversationPatch(conversationId, result.patch);
+      const count = (result.restoredFiles?.length ?? 0) + (result.removedFiles?.length ?? 0);
+      pushToast(
+        files?.length === 1 ? `Rolled back ${files[0]}` : `Rolled back ${count} file change(s)`,
+        "success"
+      );
+    },
+    [activeConversationId, isTemporaryChat, pushToast, upsertConversationPatch, user?.uid]
+  );
+
   const dispatchLegacyAgentFollowUp = useCallback(
     (agent: ChatSubagentNode, prompt: string) => {
       const agentQuote: ChatQuote = {
@@ -4372,6 +4420,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     onApplyPatch={handleApplyPatch}
                     onRejectPatch={handleRejectPatch}
                     onVerifyPatch={handleVerifyPatch}
+                    onRollbackPatch={handleRollbackPatch}
                     onCommentPatch={handleCommentPatch}
                   />
                 )}
@@ -4550,6 +4599,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               onApplyPatch={handleApplyPatch}
               onRejectPatch={handleRejectPatch}
               onVerifyPatch={handleVerifyPatch}
+              onRollbackPatch={handleRollbackPatch}
               onCommentPatch={handleCommentPatch}
               childFollowUps={mergePersistedSubagentFollowUps(
                 openAgentEntries[0]!.agent,
@@ -4675,6 +4725,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onApplyPatch={handleApplyPatch}
                         onRejectPatch={handleRejectPatch}
                         onVerifyPatch={handleVerifyPatch}
+                        onRollbackPatch={handleRollbackPatch}
                         onCommentPatch={handleCommentPatch}
                         childFollowUps={mergePersistedSubagentFollowUps(
                           entry.agent,

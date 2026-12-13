@@ -73,8 +73,10 @@ import {
   applySubagentWorkspaceExport,
   exportSubagentWorkspacePreview,
   readSubagentPatchPreview,
+  rollbackSubagentWorkspaceExport,
   verifySubagentPatchExport,
   type ApplySubagentPatchResult,
+  type RollbackSubagentPatchResult,
   type SubagentCommandRun,
   type SubagentPatchPreview,
   type VerifySubagentPatchResult,
@@ -565,6 +567,14 @@ export interface SubagentToolCoordinator {
       expectedDigest?: string | undefined;
     }
   ) => Promise<ApplySubagentPatchResult>;
+  rollbackSubagentPatch: (
+    conversationId: string,
+    options: {
+      approvedByUser: boolean;
+      files?: readonly string[] | undefined;
+      expectedDigest?: string | undefined;
+    }
+  ) => Promise<RollbackSubagentPatchResult>;
   dispose: () => Promise<void>;
 }
 
@@ -3929,6 +3939,33 @@ export function createSubagentToolCoordinator(
         }
       }
       const result = await applySubagentWorkspaceExport({
+        sandboxBaseDir,
+        parentWorkspaceDir,
+        subagentConversationId: conversationId,
+        approvedByUser: options.approvedByUser,
+        files: options.files,
+        expectedDigest: options.expectedDigest,
+      });
+      if (inst && result.preview) {
+        inst.record.patchPreview = result.preview;
+      }
+      return result;
+    },
+    rollbackSubagentPatch: async (conversationId, options) => {
+      if (!options.approvedByUser) {
+        return {
+          rolledBack: false,
+          error: "Rolling back applied changes requires explicit user confirmation.",
+        };
+      }
+      const inst = instances.get(conversationId);
+      if (inst && (inst.record.status === "running" || inst.record.status === "queued")) {
+        return {
+          rolledBack: false,
+          error: `Subagent '${conversationId}' is still ${inst.record.status}.`,
+        };
+      }
+      const result = await rollbackSubagentWorkspaceExport({
         sandboxBaseDir,
         parentWorkspaceDir,
         subagentConversationId: conversationId,

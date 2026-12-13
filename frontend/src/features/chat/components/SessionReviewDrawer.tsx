@@ -15,6 +15,7 @@ interface SessionReviewDrawerProps {
   onApplyPatch?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
   onRejectPatch?: (patch: SubagentPatchPreviewRecord) => void | Promise<void>;
   onVerifyPatch?: (patch: SubagentPatchPreviewRecord, command?: string) => void | Promise<void>;
+  onRollbackPatch?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
   onCommentPatch?: (
     patch: SubagentPatchPreviewRecord,
     body: string,
@@ -33,6 +34,7 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
   onApplyPatch,
   onRejectPatch,
   onVerifyPatch,
+  onRollbackPatch,
   onCommentPatch,
 }) => {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
@@ -133,6 +135,7 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
                 onApply={onApplyPatch}
                 onReject={onRejectPatch}
                 onVerify={onVerifyPatch}
+                onRollback={onRollbackPatch}
                 onComment={onCommentPatch}
               />
             ))}

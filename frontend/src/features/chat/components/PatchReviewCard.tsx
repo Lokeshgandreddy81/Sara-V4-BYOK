@@ -8,6 +8,7 @@ import {
   LoaderCircle,
   MessageSquare,
   Play,
+  RotateCcw,
   ShieldCheck,
   Terminal,
   XCircle,
@@ -15,7 +16,7 @@ import {
 import type { SubagentPatchComment, SubagentPatchPreviewRecord } from "@charan-interiors/contracts";
 
 export interface PatchReviewActionState {
-  busyAction?: "apply" | "reject" | "verify" | "comment" | "detail";
+  busyAction?: "apply" | "reject" | "verify" | "comment" | "rollback" | "detail";
   busyFilePath?: string;
   error?: string | null;
   conflicts?: string[];
@@ -29,6 +30,7 @@ interface PatchReviewCardProps {
   onApply?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
   onReject?: (patch: SubagentPatchPreviewRecord) => void | Promise<void>;
   onVerify?: (patch: SubagentPatchPreviewRecord, command?: string) => void | Promise<void>;
+  onRollback?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
   onComment?: (
     patch: SubagentPatchPreviewRecord,
     body: string,
@@ -65,6 +67,14 @@ function statusPillInfo(patch: SubagentPatchPreviewRecord): {
   label: string;
   className: string;
 } {
+  if (patch.rolledBack && !patch.applied && (patch.appliedFiles?.length ?? 0) === 0) {
+    return {
+      label: patch.rejected ? "Rejected · rolled back" : "Rolled back",
+      className: patch.rejected
+        ? "border-rose-200 bg-rose-50 text-rose-800"
+        : "border-amber-200 bg-amber-50 text-amber-900",
+    };
+  }
   if (patch.rejected) {
     return {
       label: "Rejected",
@@ -183,6 +193,7 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
   onApply,
   onReject,
   onVerify,
+  onRollback,
   onComment,
 }) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
@@ -208,6 +219,7 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
   }, [hasLoadedDiffs, isExpanded, onLoadDetail, patch.subagentId]);
 
   const appliedSet = new Set(patch.appliedFiles ?? []);
+  const rollbackSet = new Set(patch.rollbackFiles ?? []);
   const remainingFiles = patch.changedFiles.filter(
     (file) => !patch.applied && !appliedSet.has(file.path)
   );
@@ -339,6 +351,25 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
                 <XCircle size={12} />
               )}
               <span>Reject</span>
+            </button>
+          )}
+          {rollbackSet.size > 0 && onRollback && (
+            <button
+              type="button"
+              disabled={isBusy}
+              onClick={() => void onRollback(patch)}
+              className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11.5px] font-medium text-amber-900 transition-colors hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer tabular-nums"
+            >
+              {actionState?.busyAction === "rollback" && !actionState.busyFilePath ? (
+                <LoaderCircle size={12} className="animate-spin" />
+              ) : (
+                <RotateCcw size={12} />
+              )}
+              <span>
+                {rollbackSet.size < patch.changedFiles.length
+                  ? `Rollback (${rollbackSet.size})`
+                  : "Rollback"}
+              </span>
             </button>
           )}
           <button
@@ -587,10 +618,29 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
 
                       <div className="flex shrink-0 items-center gap-1.5">
                         {isApplied ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
-                            <CheckCircle2 size={11} />
-                            <span>Applied</span>
-                          </span>
+                          <>
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
+                              <CheckCircle2 size={11} />
+                              <span>Applied</span>
+                            </span>
+                            {rollbackSet.has(file.path) && onRollback && (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                aria-label={`Rollback ${file.path}`}
+                                onClick={() => void onRollback(patch, [file.path])}
+                                className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+                              >
+                                {actionState?.busyAction === "rollback" &&
+                                actionState.busyFilePath === file.path ? (
+                                  <LoaderCircle size={11} className="animate-spin" />
+                                ) : (
+                                  <RotateCcw size={11} />
+                                )}
+                                <span>Rollback</span>
+                              </button>
+                            )}
+                          </>
                         ) : !patch.rejected && onApply ? (
                           <button
                             type="button"

@@ -10,6 +10,7 @@ import {
   fetchConversationSubagents,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
+  rollbackConversationPatch,
   sendSubagentFollowUp,
   verifyConversationPatch,
 } from "./chatApi";
@@ -708,6 +709,13 @@ test("patch review API helpers call authenticated endpoints, parse payloads, han
         },
       });
     }
+    if (url.endsWith("/rollback")) {
+      return Response.json({
+        restoredFiles: ["src/a.ts"],
+        removedFiles: [],
+        patch: { ...samplePatch, applied: false, rolledBack: true },
+      });
+    }
     return Response.json({ patch: { ...samplePatch, rejected: true } });
   };
 
@@ -773,6 +781,23 @@ test("patch review API helpers call authenticated endpoints, parse payloads, han
     fetcher
   );
   assert.equal(rejected.ok, true);
+
+  const rolledBack = await rollbackConversationPatch(
+    {
+      conversationId: "conv/1",
+      subagentId: "sub-1",
+      digest,
+      files: ["src/a.ts"],
+      expectedUserId: "u1",
+    },
+    token,
+    fetcher
+  );
+  assert.equal(rolledBack.ok, true);
+  if (rolledBack.ok) {
+    assert.deepEqual(rolledBack.restoredFiles, ["src/a.ts"]);
+    assert.equal(rolledBack.patch?.rolledBack, true);
+  }
 
   assert.equal(requests[0]!.headers.get("Authorization"), "Bearer patch-tok");
   assert.equal(requests[0]!.headers.get("X-Expected-User-Id"), "u1");

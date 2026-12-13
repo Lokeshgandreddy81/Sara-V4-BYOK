@@ -9,6 +9,7 @@ import type {
   ChatSwarmState,
   CommentSubagentPatchRequest,
   RejectSubagentPatchRequest,
+  RollbackSubagentPatchRequest,
   UpdateChatPreferencesRequest,
   VerifySubagentPatchRequest,
   WorkspaceRulesRequest,
@@ -19,6 +20,7 @@ import {
   listSubagentPatchPreviews,
   readSubagentPatchPreview,
   rejectSubagentPatch,
+  rollbackSubagentWorkspaceExport,
   type SubagentPatchPreview,
 } from "../application/subagentPatchPreview.js";
 import {
@@ -1915,6 +1917,36 @@ export async function handleCommentSubagentPatch(req: Request, res: Response): P
   }
   res.status(200).json({
     comment: result.comment,
+    patch: result.preview ? summarizePatch(result.preview) : undefined,
+  });
+}
+
+/** Rolls back previously applied files using saved pre-apply backups. */
+export async function handleRollbackSubagentPatch(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const body = req.body as RollbackSubagentPatchRequest;
+  const result = await rollbackSubagentWorkspaceExport({
+    sandboxBaseDir: scope.sandboxBaseDir,
+    parentWorkspaceDir: scope.workspaceDir,
+    subagentConversationId: scope.subagentId,
+    approvedByUser: true,
+    expectedDigest: body.digest,
+    files: body.files,
+  });
+  if (!result.rolledBack) {
+    const message = result.error ?? "The patch could not be rolled back.";
+    const status = /No exported patch preview/.test(message) ? 404 : 409;
+    res.status(status).json({
+      error: status === 404 ? "Patch not found." : message,
+      ...(result.conflicts ? { conflicts: result.conflicts } : {}),
+      requestId: req.id,
+    });
+    return;
+  }
+  res.status(200).json({
+    restoredFiles: result.restoredFiles ?? [],
+    removedFiles: result.removedFiles ?? [],
     patch: result.preview ? summarizePatch(result.preview) : undefined,
   });
 }

@@ -46,6 +46,7 @@ interface AgentInspectorDrawerProps {
   onApplyPatch?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
   onRejectPatch?: (patch: SubagentPatchPreviewRecord) => void | Promise<void>;
   onVerifyPatch?: (patch: SubagentPatchPreviewRecord, command?: string) => void | Promise<void>;
+  onRollbackPatch?: (patch: SubagentPatchPreviewRecord, files?: string[]) => void | Promise<void>;
   onCommentPatch?: (
     patch: SubagentPatchPreviewRecord,
     body: string,
@@ -152,6 +153,7 @@ export function AgentInspectorDrawer({
   onApplyPatch,
   onRejectPatch,
   onVerifyPatch,
+  onRollbackPatch,
   onCommentPatch,
 }: AgentInspectorDrawerProps) {
   const drawerRef = useRef<HTMLElement>(null);
@@ -636,6 +638,7 @@ export function AgentInspectorDrawer({
                 onApply={onApplyPatch}
                 onReject={onRejectPatch}
                 onVerify={onVerifyPatch}
+                onRollback={onRollbackPatch}
                 onComment={onCommentPatch}
               />
             </section>

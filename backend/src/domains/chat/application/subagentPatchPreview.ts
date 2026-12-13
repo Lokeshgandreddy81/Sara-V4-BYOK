@@ -24,6 +24,8 @@ const BASE_DIR_NAME = "base";
 const FILES_DIR_NAME = "files";
 const DELETED_FILE_NAME = "deleted.txt";
 const VERIFY_DIR_NAME = ".verify";
+const ROLLBACK_DIR_NAME = "rollback";
+const ROLLBACK_MANIFEST_FILE = "manifest.json";
 const SAFE_SEGMENT_RE = /^[a-zA-Z0-9._-]+$/;
 const VERIFICATION_COMMAND_RE =
   /(?:^|[;&|\s])(?:npm\s+(?:test|run\s+(?:test|check|lint|typecheck|build)\b)|pnpm\s+(?:test|run\s+(?:test|check|lint|typecheck|build)\b)|yarn\s+(?:test|check|lint|typecheck|build)\b|bun\s+test\b|node\s+--test\b|tsx\s+--test\b|pytest\b|python3?\s+-m\s+(?:unittest|pytest)\b|vitest\b|jest\b|mocha\b|cargo\s+test\b|go\s+test\b|ruff\b|tsc\b)/i;
@@ -67,6 +69,11 @@ export interface SubagentPatchPreview {
   applied: boolean;
   appliedAt?: number;
   appliedFiles?: string[];
+  /** Paths among `appliedFiles` that have saved pre-apply backups under `rollback/`. */
+  rollbackFiles?: string[];
+  /** Set when applied files were restored via rollback and none remain applied. */
+  rolledBack?: boolean;
+  rolledBackAt?: number;
   /** The user rejected this patch; it can no longer be applied. */
   rejected?: boolean;
   rejectedAt?: number;
@@ -118,6 +125,28 @@ export interface ApplySubagentPatchResult {
   preview?: SubagentPatchPreview;
   conflicts?: string[];
   error?: string;
+}
+
+export interface RollbackSubagentPatchResult {
+  rolledBack: boolean;
+  restoredFiles?: string[];
+  removedFiles?: string[];
+  preview?: SubagentPatchPreview;
+  conflicts?: string[];
+  error?: string;
+}
+
+interface RollbackManifestEntry {
+  path: string;
+  hadOriginal: boolean;
+  originalSha256?: string;
+  appliedSha256: string | null;
+  savedAt: number;
+}
+
+interface RollbackManifest {
+  digest: string;
+  entries: Record<string, RollbackManifestEntry>;
 }
 
 function sha256(bytes: Buffer): string {
@@ -518,6 +547,9 @@ export async function exportSubagentWorkspacePreview(params: {
       applied: sameReview?.applied === true,
       ...(sameReview?.appliedAt !== undefined ? { appliedAt: sameReview.appliedAt } : {}),
       ...(sameReview?.appliedFiles?.length ? { appliedFiles: sameReview.appliedFiles } : {}),
+      ...(sameReview?.rollbackFiles?.length ? { rollbackFiles: sameReview.rollbackFiles } : {}),
+      ...(sameReview?.rolledBack ? { rolledBack: true } : {}),
+      ...(sameReview?.rolledBackAt !== undefined ? { rolledBackAt: sameReview.rolledBackAt } : {}),
       ...(sameReview?.rejected ? { rejected: true } : {}),
       ...(sameReview?.rejectedAt !== undefined ? { rejectedAt: sameReview.rejectedAt } : {}),
     };
@@ -776,6 +808,14 @@ async function applyUnlocked(
     };
   }
 
+  const rollbackFiles = await saveRollbackBackups(
+    exportDir,
+    preview.digest,
+    selected,
+    staged.originalBytes,
+    staged.verifiedBytes
+  );
+
   const { appliedFiles, deletedFiles } = await writeStagedPatchFiles(
     parentRoot,
     selected,
@@ -783,11 +823,13 @@ async function applyUnlocked(
   );
 
   const allApplied = [...alreadyApplied, ...appliedFiles, ...deletedFiles];
+  const { rolledBack: _rb, rolledBackAt: _rba, ...basePreview } = preview;
   const updatedPreview: SubagentPatchPreview = {
-    ...preview,
+    ...basePreview,
     applied: allApplied.length >= preview.changedFiles.length,
     appliedAt: Date.now(),
     appliedFiles: allApplied,
+    ...(rollbackFiles.length > 0 ? { rollbackFiles } : {}),
   };
   await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updatedPreview, null, 2));
 
@@ -854,7 +896,11 @@ async function validateAndLoadPatchFiles(params: {
   files: readonly SubagentPatchFile[];
   conflictFreePaths?: ReadonlySet<string>;
 }): Promise<
-  | { ok: true; verifiedBytes: Map<string, Buffer> }
+  | {
+      ok: true;
+      verifiedBytes: Map<string, Buffer>;
+      originalBytes: Map<string, Buffer | null>;
+    }
   | { ok: false; conflicts?: string[]; error: string }
 > {
   const { parentRoot, exportDir, files, conflictFreePaths } = params;
@@ -862,6 +908,7 @@ async function validateAndLoadPatchFiles(params: {
   const conflicts: string[] = [];
   // The exact bytes whose hashes were checked; these, not a re-read, are written.
   const verifiedBytes = new Map<string, Buffer>();
+  const originalBytes = new Map<string, Buffer | null>();
 
   for (const file of files) {
     if (!isSafeRelativePatchPath(file.path)) {
@@ -883,6 +930,9 @@ async function validateAndLoadPatchFiles(params: {
     }
     const currentBytes = currentLstat ? await fs.readFile(target).catch(() => null) : null;
     const currentHash = currentBytes ? sha256(currentBytes) : null;
+    if (checkConflict) {
+      originalBytes.set(file.path, currentBytes);
+    }
 
     if (file.status === "added") {
       if (checkConflict && currentHash !== null && currentHash !== file.newSha256) {
@@ -940,7 +990,285 @@ async function validateAndLoadPatchFiles(params: {
     };
   }
 
-  return { ok: true, verifiedBytes };
+  return { ok: true, verifiedBytes, originalBytes };
+}
+
+async function readRollbackManifest(rollbackDir: string): Promise<RollbackManifest | null> {
+  try {
+    const raw = JSON.parse(
+      await fs.readFile(path.join(rollbackDir, ROLLBACK_MANIFEST_FILE), "utf8")
+    ) as RollbackManifest;
+    if (!raw || typeof raw.digest !== "string" || !raw.entries || typeof raw.entries !== "object") {
+      return null;
+    }
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
+async function saveRollbackBackups(
+  exportDir: string,
+  digest: string,
+  files: readonly SubagentPatchFile[],
+  originalBytes: ReadonlyMap<string, Buffer | null>,
+  verifiedBytes: ReadonlyMap<string, Buffer>
+): Promise<string[]> {
+  const rollbackDir = path.join(exportDir, ROLLBACK_DIR_NAME);
+  const rollbackFilesDir = path.join(rollbackDir, FILES_DIR_NAME);
+  const existing = await readRollbackManifest(rollbackDir);
+  const entries: Record<string, RollbackManifestEntry> =
+    existing && existing.digest === digest ? { ...existing.entries } : {};
+  if (!existing || existing.digest !== digest) {
+    await fs.rm(rollbackFilesDir, { recursive: true, force: true });
+  }
+  await fs.mkdir(rollbackDir, { recursive: true });
+
+  for (const file of files) {
+    if (entries[file.path]) continue;
+    const origBuf = originalBytes.get(file.path) ?? null;
+    const appliedBytes = file.status === "deleted" ? null : verifiedBytes.get(file.path);
+    const appliedSha256 =
+      file.status === "deleted"
+        ? null
+        : (file.newSha256 ?? (appliedBytes ? sha256(appliedBytes) : null));
+    if (origBuf !== null) {
+      const dest = path.resolve(rollbackFilesDir, file.path);
+      if (!isInsideRoot(rollbackFilesDir, dest)) {
+        throw new Error(`Rollback backup path '${file.path}' escapes export root.`);
+      }
+      await fs.mkdir(path.dirname(dest), { recursive: true });
+      await fs.writeFile(dest, origBuf);
+      entries[file.path] = {
+        path: file.path,
+        hadOriginal: true,
+        originalSha256: sha256(origBuf),
+        appliedSha256,
+        savedAt: Date.now(),
+      };
+    } else {
+      entries[file.path] = {
+        path: file.path,
+        hadOriginal: false,
+        appliedSha256,
+        savedAt: Date.now(),
+      };
+    }
+  }
+
+  const manifest: RollbackManifest = { digest, entries };
+  await fs.writeFile(
+    path.join(rollbackDir, ROLLBACK_MANIFEST_FILE),
+    JSON.stringify(manifest, null, 2)
+  );
+  return Object.keys(entries);
+}
+
+/**
+ * Restores pre-apply parent files saved in `subagent-exports/<id>/rollback/`.
+ * Checks parent workspace conflicts and backup SHA-256 integrity before mutating
+ * any file, supporting full or selective rollback across partial applies.
+ */
+export async function rollbackSubagentWorkspaceExport(params: {
+  sandboxBaseDir: string;
+  parentWorkspaceDir: string;
+  subagentConversationId: string;
+  approvedByUser: boolean;
+  files?: readonly string[] | undefined;
+  expectedDigest?: string | undefined;
+}): Promise<RollbackSubagentPatchResult> {
+  if (!params.approvedByUser) {
+    return {
+      rolledBack: false,
+      error: "Rolling back applied changes requires explicit user confirmation.",
+    };
+  }
+
+  let safeId: string;
+  try {
+    safeId = assertSafeSubagentId(params.subagentConversationId);
+  } catch (err) {
+    return {
+      rolledBack: false,
+      error: err instanceof Error ? err.message : "Invalid subagent ID.",
+    };
+  }
+
+  const exportDir = path.join(path.resolve(params.sandboxBaseDir), "subagent-exports", safeId);
+  return withPatchLock(exportDir, async (): Promise<RollbackSubagentPatchResult> => {
+    const preview = await readPreviewFile(path.join(exportDir, PREVIEW_FILE));
+    if (!preview) {
+      return { rolledBack: false, error: `No exported patch preview found for '${safeId}'.` };
+    }
+    if (params.expectedDigest !== undefined && params.expectedDigest !== preview.digest) {
+      return {
+        rolledBack: false,
+        error: "The patch changed after it was reviewed. Review the current preview first.",
+      };
+    }
+
+    const appliedSet = new Set(preview.appliedFiles ?? []);
+    if (appliedSet.size === 0) {
+      return { rolledBack: false, error: "No applied changes remain to roll back." };
+    }
+
+    let targets: string[] = [...appliedSet];
+    if (params.files !== undefined) {
+      if (params.files.length === 0) {
+        return { rolledBack: false, error: "Select at least one file to roll back." };
+      }
+      const wanted = [...new Set(params.files)];
+      if (wanted.some((file) => !appliedSet.has(file))) {
+        return {
+          rolledBack: false,
+          error: "One or more selected files are not currently applied.",
+        };
+      }
+      targets = wanted;
+    }
+
+    const rollbackDir = path.join(exportDir, ROLLBACK_DIR_NAME);
+    const rollbackFilesDir = path.join(rollbackDir, FILES_DIR_NAME);
+    const manifest = await readRollbackManifest(rollbackDir);
+    if (!manifest || manifest.digest !== preview.digest) {
+      return {
+        rolledBack: false,
+        error: "No saved rollback backup exists for this applied patch.",
+      };
+    }
+
+    const targetEntries: RollbackManifestEntry[] = [];
+    for (const filePath of targets) {
+      const entry = manifest.entries[filePath];
+      if (!entry) {
+        return {
+          rolledBack: false,
+          error: `No pre-apply rollback backup was recorded for '${filePath}'.`,
+        };
+      }
+      targetEntries.push(entry);
+    }
+
+    const parentRoot = path.resolve(params.parentWorkspaceDir);
+    await fs.mkdir(parentRoot, { recursive: true });
+    const conflicts: string[] = [];
+    const restoreBytes = new Map<string, Buffer>();
+
+    for (const entry of targetEntries) {
+      if (!isSafeRelativePatchPath(entry.path)) {
+        return { rolledBack: false, error: `Unsafe rollback target path '${entry.path}'.` };
+      }
+      const target = path.resolve(parentRoot, entry.path);
+      if (
+        !isInsideRoot(parentRoot, target) ||
+        !(await assertRealPathInsideRoot(parentRoot, target))
+      ) {
+        return {
+          rolledBack: false,
+          error: `Target path '${entry.path}' escapes the parent workspace.`,
+        };
+      }
+
+      const currentLstat = await fs.lstat(target).catch(() => null);
+      if (currentLstat && (currentLstat.isSymbolicLink() || currentLstat.isDirectory())) {
+        conflicts.push(entry.path);
+        continue;
+      }
+      const currentBytes = currentLstat ? await fs.readFile(target).catch(() => null) : null;
+      const currentHash = currentBytes ? sha256(currentBytes) : null;
+
+      if (entry.appliedSha256 === null) {
+        if (currentLstat !== null) {
+          conflicts.push(entry.path);
+        }
+      } else if (currentHash === null || currentHash !== entry.appliedSha256) {
+        conflicts.push(entry.path);
+      }
+
+      if (entry.hadOriginal) {
+        const backupPath = path.resolve(rollbackFilesDir, entry.path);
+        const backupBytes = isInsideRoot(rollbackFilesDir, backupPath)
+          ? await readFileBytesIfRegular(backupPath)
+          : null;
+        if (!backupBytes || sha256(backupBytes) !== entry.originalSha256) {
+          return {
+            rolledBack: false,
+            error: `Rollback backup for '${entry.path}' is missing or corrupted.`,
+          };
+        }
+        restoreBytes.set(entry.path, backupBytes);
+      }
+    }
+
+    if (conflicts.length > 0) {
+      return {
+        rolledBack: false,
+        conflicts,
+        error: `Parent workspace changed after patch apply: ${conflicts.join(", ")}.`,
+      };
+    }
+
+    const restoredFiles: string[] = [];
+    const removedFiles: string[] = [];
+    for (const entry of targetEntries) {
+      const target = path.resolve(parentRoot, entry.path);
+      if (entry.hadOriginal) {
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.writeFile(target, restoreBytes.get(entry.path)!);
+        restoredFiles.push(entry.path);
+        await fs
+          .rm(path.resolve(rollbackFilesDir, entry.path), { force: true })
+          .catch(() => undefined);
+      } else {
+        await fs.rm(target, { force: true });
+        removedFiles.push(entry.path);
+      }
+      delete manifest.entries[entry.path];
+    }
+
+    const remainingRollbackFiles = Object.keys(manifest.entries);
+    if (remainingRollbackFiles.length === 0) {
+      await fs.rm(rollbackDir, { recursive: true, force: true }).catch(() => undefined);
+    } else {
+      await fs.writeFile(
+        path.join(rollbackDir, ROLLBACK_MANIFEST_FILE),
+        JSON.stringify(manifest, null, 2)
+      );
+    }
+
+    const rolledSet = new Set([...restoredFiles, ...removedFiles]);
+    const remainingApplied = (preview.appliedFiles ?? []).filter((file) => !rolledSet.has(file));
+    const {
+      appliedAt: _oldAppliedAt,
+      appliedFiles: _oldAppliedFiles,
+      rollbackFiles: _oldRollbackFiles,
+      rolledBack: _oldRolledBack,
+      rolledBackAt: _oldRolledBackAt,
+      ...basePreview
+    } = preview;
+    const updatedPreview: SubagentPatchPreview = {
+      ...basePreview,
+      applied: false,
+      ...(remainingApplied.length > 0
+        ? {
+            appliedFiles: remainingApplied,
+            ...(_oldAppliedAt !== undefined ? { appliedAt: _oldAppliedAt } : {}),
+          }
+        : {
+            rolledBack: true,
+            rolledBackAt: Date.now(),
+          }),
+      ...(remainingRollbackFiles.length > 0 ? { rollbackFiles: remainingRollbackFiles } : {}),
+    };
+    await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updatedPreview, null, 2));
+
+    return {
+      rolledBack: true,
+      restoredFiles,
+      removedFiles,
+      preview: updatedPreview,
+    };
+  });
 }
 
 async function writeStagedPatchFiles(

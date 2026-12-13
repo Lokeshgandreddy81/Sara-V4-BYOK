@@ -205,3 +205,34 @@ test("SessionReviewDrawer and AgentInspectorDrawer integrate PatchReviewCard pro
   assert.match(inspectorMarkup, /aria-label="Patch proposal"/);
   assert.match(inspectorMarkup, /Verified · exit 0/);
 });
+
+test("PatchReviewCard renders rollback actions and Rolled back status pill cleanly", () => {
+  const withBackup = renderToStaticMarkup(
+    createElement(PatchReviewCard, {
+      patch: makeSamplePatch({
+        rollbackFiles: ["src/app.ts"],
+      }),
+      defaultExpanded: true,
+      onApply: () => undefined,
+      onRollback: () => undefined,
+    })
+  );
+  assert.match(withBackup, /Rollback \(1\)/);
+  assert.match(withBackup, /aria-label="Rollback src\/app\.ts"/);
+
+  const rolledBack = renderToStaticMarkup(
+    createElement(PatchReviewCard, {
+      patch: makeSamplePatch({
+        applied: false,
+        appliedFiles: [],
+        rolledBack: true,
+        rolledBackAt: 1_700_000_050_000,
+      }),
+      defaultExpanded: true,
+      onApply: () => undefined,
+      onRollback: () => undefined,
+    })
+  );
+  assert.match(rolledBack, />Rolled back</);
+  assert.doesNotMatch(rolledBack, /aria-label="Rollback src\/app\.ts"/);
+});

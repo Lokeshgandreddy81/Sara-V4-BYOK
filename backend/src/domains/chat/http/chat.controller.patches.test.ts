@@ -1132,4 +1132,153 @@ test("POST /patches/:subagentId/verify validates auth/body/state, isolates non-o
       [null, "Ready after tests."],
     ]
   );
+
+  // Apply, check rollback auth/schema/conflicts, then roll back via HTTP route and persist rolledBack state.
+  const { RollbackSubagentPatchRequestSchema } = await import("@charan-interiors/contracts");
+  assert.equal(RollbackSubagentPatchRequestSchema.safeParse({ digest: "bad" }).success, false);
+  assert.equal(
+    RollbackSubagentPatchRequestSchema.safeParse({ digest: okInit.patch.digest, files: [] })
+      .success,
+    false
+  );
+
+  // Before apply: rollback fails with 409 (no applied files).
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/rollback`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest: okInit.patch.digest }),
+      })
+    ).status,
+    409
+  );
+
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/apply`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest: okInit.patch.digest }),
+      })
+    ).status,
+    200
+  );
+  assert.equal(
+    await fs.readFile(path.join(dirs.workspaceDir, "math.mjs"), "utf8"),
+    "export const sum = (a, b) => a + b + 0;\n"
+  );
+
+  assert.equal(
+    (await nativeFetch(`${baseUrl}/${okSubId}/rollback`, { method: "POST" })).status,
+    401
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/rollback`, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer test-access-token:other-user",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ digest: okInit.patch.digest }),
+      })
+    ).status,
+    404
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/rollback`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest: "bad" }),
+      })
+    ).status,
+    400
+  );
+  assert.equal(
+    (
+      await nativeFetch(`${baseUrl}/${okSubId}/rollback`, {
+        method: "POST",
+        headers: ownerHeaders,
+        body: JSON.stringify({ digest: "f".repeat(64) }),
+      })
+    ).status,
+    409
+  );
+
+  // Conflict check on rollback when parent changed after apply.
+  await fs.writeFile(path.join(dirs.workspaceDir, "math.mjs"), "export const sum = () => 7;\n");
+  const rbConflict = await nativeFetch(`${baseUrl}/${okSubId}/rollback`, {
+    method: "POST",
+    headers: ownerHeaders,
+    body: JSON.stringify({ digest: okInit.patch.digest }),
+  });
+  assert.equal(rbConflict.status, 409);
+  assert.deepEqual(((await rbConflict.json()) as { conflicts?: string[] }).conflicts, ["math.mjs"]);
+
+  await fs.writeFile(
+    path.join(dirs.workspaceDir, "math.mjs"),
+    "export const sum = (a, b) => a + b + 0;\n"
+  );
+  const rbOk = await nativeFetch(`${baseUrl}/${okSubId}/rollback`, {
+    method: "POST",
+    headers: ownerHeaders,
+    body: JSON.stringify({ digest: okInit.patch.digest }),
+  });
+  assert.equal(rbOk.status, 200);
+  const rbJson = (await rbOk.json()) as {
+    restoredFiles: string[];
+    patch: { applied: boolean; rolledBack?: boolean };
+  };
+  assert.deepEqual(rbJson.restoredFiles, ["math.mjs"]);
+  assert.equal(rbJson.patch.applied, false);
+  assert.equal(rbJson.patch.rolledBack, true);
+  assert.equal(
+    await fs.readFile(path.join(dirs.workspaceDir, "math.mjs"), "utf8"),
+    "export const sum = (a, b) => a + b;\n"
+  );
+
+  const afterRb = (await (
+    await nativeFetch(`${baseUrl}/${okSubId}`, { headers: ownerHeaders })
+  ).json()) as { patch: { rolledBack?: boolean; rollbackFiles?: string[] } };
+  assert.equal(afterRb.patch.rolledBack, true);
+  assert.equal(afterRb.patch.rollbackFiles, undefined);
+
+  // Even a partially applied patch whose remainder is rejected can still have its applied file rolled back.
+  await fs.writeFile(path.join(workspaceDir, "x1.mjs"), "export const x1 = 1;\n");
+  await fs.writeFile(path.join(workspaceDir, "x2.mjs"), "export const x2 = 1;\n");
+  const { coordinator: pCoord, id: pId } = await implement(async (run) => {
+    await run("Write", { path: "x1.mjs", content: "export const x1 = 2;\n" });
+    await run("Write", { path: "x2.mjs", content: "export const x2 = 2;\n" });
+  });
+  t.after(() => pCoord.dispose());
+  const pDigest = (
+    (await call(handleGetSubagentPatch, { subagentId: pId })).body["patch"] as { digest: string }
+  ).digest;
+  assert.equal(
+    (
+      await call(
+        handleApplySubagentPatch,
+        { subagentId: pId },
+        { digest: pDigest, files: ["x1.mjs"] }
+      )
+    ).statusCode,
+    200
+  );
+  assert.equal(
+    (await call(handleRejectSubagentPatch, { subagentId: pId }, { digest: pDigest })).statusCode,
+    200
+  );
+  const rbAfterReject = await pCoord.rollbackSubagentPatch(pId, {
+    approvedByUser: true,
+    expectedDigest: pDigest,
+  });
+  assert.equal(rbAfterReject.rolledBack, true);
+  assert.equal(rbAfterReject.preview?.rejected, true);
+  assert.equal(rbAfterReject.preview?.rolledBack, true);
+  assert.equal(
+    await fs.readFile(path.join(workspaceDir, "x1.mjs"), "utf8"),
+    "export const x1 = 1;\n"
+  );
 });

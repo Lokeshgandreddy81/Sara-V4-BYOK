@@ -810,6 +810,8 @@ export type PatchMutationResult =
       patch: SubagentPatchPreviewRecord | null;
       appliedFiles?: string[];
       deletedFiles?: string[];
+      restoredFiles?: string[];
+      removedFiles?: string[];
       verification?: SubagentPatchVerificationRecord;
       comment?: SubagentPatchComment;
     }
@@ -869,6 +871,20 @@ async function postPatchAction(
       ...(Array.isArray(payload?.deletedFiles)
         ? {
             deletedFiles: payload.deletedFiles.filter(
+              (item): item is string => typeof item === "string"
+            ),
+          }
+        : {}),
+      ...(Array.isArray(payload?.restoredFiles)
+        ? {
+            restoredFiles: payload.restoredFiles.filter(
+              (item): item is string => typeof item === "string"
+            ),
+          }
+        : {}),
+      ...(Array.isArray(payload?.removedFiles)
+        ? {
+            removedFiles: payload.removedFiles.filter(
               (item): item is string => typeof item === "string"
             ),
           }
@@ -990,6 +1006,34 @@ export function commentConversationPatch(
         ...(trimmedFile ? { filePath: trimmedFile } : {}),
       },
       fallbackError: "Could not save review comment",
+      expectedUserId: params.expectedUserId,
+    },
+    getAccessToken,
+    fetcher
+  );
+}
+
+export function rollbackConversationPatch(
+  params: {
+    conversationId: string;
+    subagentId: string;
+    digest: string;
+    files?: string[];
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<PatchMutationResult> {
+  return postPatchAction(
+    "rollback",
+    {
+      conversationId: params.conversationId,
+      subagentId: params.subagentId,
+      body: {
+        digest: params.digest,
+        ...(params.files?.length ? { files: params.files } : {}),
+      },
+      fallbackError: "Could not roll back patch",
       expectedUserId: params.expectedUserId,
     },
     getAccessToken,
