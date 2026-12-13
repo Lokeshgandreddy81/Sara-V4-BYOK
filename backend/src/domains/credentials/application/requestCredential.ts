@@ -12,7 +12,11 @@ import {
   sanitizeApiKey,
   sanitizeBaseUrl,
 } from "../../../platform/config/index.js";
-import { CredentialDecryptionError, getProviderCredential } from "./credentialVault.js";
+import {
+  CredentialDecryptionError,
+  getProviderCredential,
+  getSiblingOpenRouterKey,
+} from "./credentialVault.js";
 import { logEvent } from "../../../platform/observability/logger.js";
 
 export type ProviderModelRequest = Pick<ChatRequest, "model" | "customModel" | "customProvider">;
@@ -30,52 +34,6 @@ export function providerForModelRequest(payload: ProviderModelRequest): Provider
   return payload.model === "custom-model"
     ? payload.customProvider || "custom"
     : getModelMeta(payload.model).provider;
-}
-
-/**
- * `custom` (Sara's free OpenRouter models and custom IDs) and `openrouter` (the full OpenRouter
- * catalog) both default to OpenRouter, so one saved OpenRouter key serves both.
- */
-const OPENROUTER_KEY_SIBLING: Partial<Record<ProviderId, ProviderId>> = {
-  custom: "openrouter",
-  openrouter: "custom",
-};
-
-function isOpenRouterEndpoint(baseUrl: string | undefined): boolean {
-  if (!baseUrl?.trim()) return true;
-  try {
-    return (
-      normalizeBaseUrl(baseUrl) === normalizeBaseUrl(PROVIDER_CATALOG.openrouter.defaultBaseUrl)
-    );
-  } catch {
-    return false;
-  }
-}
-
-/**
- * The sibling's saved key, only when both the request and the sibling credential point at
- * OpenRouter itself: a key saved for another endpoint must never be sent to OpenRouter, and an
- * OpenRouter key must never follow a caller-chosen endpoint elsewhere.
- */
-async function getSiblingOpenRouterKey(
-  userId: string,
-  provider: ProviderId,
-  requestBaseUrl: string | undefined
-): Promise<string | undefined> {
-  const sibling = OPENROUTER_KEY_SIBLING[provider];
-  if (!sibling || !isOpenRouterEndpoint(requestBaseUrl)) return undefined;
-  try {
-    const credential = await getProviderCredential(userId, sibling);
-    const apiKey = credential?.apiKey?.trim();
-    return apiKey && isOpenRouterEndpoint(credential?.baseUrl) ? apiKey : undefined;
-  } catch (error) {
-    logEvent("WARN sibling OpenRouter credential unreadable", {
-      userId,
-      provider: sibling,
-      error: error instanceof Error ? error.message : "UnknownError",
-    });
-    return undefined;
-  }
 }
 
 export async function resolveRequestProviderCredential(

@@ -49,7 +49,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [ ] F25 Preserve exact scheduled recurrence
 - [ ] F26 Propagate cancellation to durable schedules
 - [x] F27 Preserve the selected catalog model in scheduled runs
-- [ ] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
+- [x] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
 - [ ] F30 Require a usable unattended credential before activation
 - [ ] Reusable teams, mixed-model routing and selective re-execution
 
@@ -82,6 +82,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F14 135 contracts, 38 frontend and 6 projection tests passed. Live and archived views retain 48 agents, 96 messages and 192 events. Pagination covers retained history.
 - F11 35 backend and 23 client tests passed. Two independent SQLite connections verified pending, worker abort, and terminal acknowledgment. Cross-host deployment remains untested.
 - F20 8 mapping and reconciliation tests passed. Inspector uses message sequence, mapped server timestamp and linked historical transcripts.
+- F28 46 credential, daemon and scheduled tests passed. Verified endpoint matching, revocation and no credential copying in both directions.
 
 ## Known issues
 
