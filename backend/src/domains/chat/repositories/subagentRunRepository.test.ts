@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { ConversationRepository } from "../../conversations/repositories/conversationRepository.js";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import {
   MAX_SUBAGENT_TOOL_EVENTS,
@@ -7,14 +11,21 @@ import {
   SubagentRunRepository,
 } from "./subagentRunRepository.js";
 
-test("upsertRun, getRun, listByConversation, and listByParentRun work without a parent conversations row", async () => {
+function parent(db: ReturnType<typeof openChatDatabase>, id: string, user = "user-a") {
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, created_at, updated_at) VALUES (?, ?, 'Title', 'model', 1, 1)"
+  ).run(id, user);
+}
+
+test("upsertRun, getRun, listByConversation, and listByParentRun use an owned conversation", async () => {
   const db = openChatDatabase(":memory:");
   const repo = new SubagentRunRepository(db);
 
   try {
+    parent(db, "conv-1");
     const created = await repo.upsertRun("user-a", {
       id: "run-1",
-      conversationId: "ephemeral-conv-1",
+      conversationId: "conv-1",
       parentRunId: "swarm-1",
       parentAgentId: "lead-1",
       role: "Security Reviewer",
@@ -27,7 +38,7 @@ test("upsertRun, getRun, listByConversation, and listByParentRun work without a 
 
     assert.equal(created.id, "run-1");
     assert.equal(created.userId, "user-a");
-    assert.equal(created.conversationId, "ephemeral-conv-1");
+    assert.equal(created.conversationId, "conv-1");
     assert.equal(created.parentRunId, "swarm-1");
     assert.equal(created.parentAgentId, "lead-1");
     assert.equal(created.role, "Security Reviewer");
@@ -46,7 +57,7 @@ test("upsertRun, getRun, listByConversation, and listByParentRun work without a 
     // Defaults when optional fields are omitted
     const minimal = await repo.upsertRun("user-a", {
       id: "run-2",
-      conversationId: "ephemeral-conv-1",
+      conversationId: "conv-1",
       parentRunId: "swarm-1",
       role: "Code Analyst",
       status: "queued",
@@ -59,7 +70,7 @@ test("upsertRun, getRun, listByConversation, and listByParentRun work without a 
 
     await repo.upsertRun("user-a", {
       id: "run-3",
-      conversationId: "ephemeral-conv-1",
+      conversationId: "conv-1",
       parentRunId: "swarm-2",
       role: "Verifier",
       status: "idle",
@@ -70,7 +81,7 @@ test("upsertRun, getRun, listByConversation, and listByParentRun work without a 
     // Upsert update preserves omitted fields while applying updated fields
     const updated = await repo.upsertRun("user-a", {
       id: "run-1",
-      conversationId: "ephemeral-conv-1",
+      conversationId: "conv-1",
       role: "Security Reviewer",
       status: "completed",
       summary: "All routes enforce tenant scoping.",
@@ -91,13 +102,13 @@ test("upsertRun, getRun, listByConversation, and listByParentRun work without a 
     const fetched = await repo.getRun("user-a", "run-1");
     assert.deepEqual(fetched, updated);
 
-    const byConversation = await repo.listByConversation("user-a", "ephemeral-conv-1");
+    const byConversation = await repo.listByConversation("user-a", "conv-1");
     assert.deepEqual(
       byConversation.map((r) => r.id),
       ["run-1", "run-3", "run-2"]
     );
 
-    const limited = await repo.listByConversation("user-a", "ephemeral-conv-1", 2);
+    const limited = await repo.listByConversation("user-a", "conv-1", 2);
     assert.deepEqual(
       limited.map((r) => r.id),
       ["run-1", "run-3"]
@@ -118,6 +129,7 @@ test("appendToolEvent merges updates by event.id and caps at 50 latest events", 
   const repo = new SubagentRunRepository(db);
 
   try {
+    parent(db, "conv-1");
     await repo.upsertRun("user-a", {
       id: "run-tools",
       conversationId: "conv-1",
@@ -188,6 +200,7 @@ test("appendTranscriptMessage appends bounded user and assistant transcript entr
   const repo = new SubagentRunRepository(db);
 
   try {
+    parent(db, "conv-1");
     await repo.upsertRun("user-a", {
       id: "run-msg",
       conversationId: "conv-1",
@@ -245,6 +258,7 @@ test("requestCancel and isCancelRequested track cancellation durably and preserv
     assert.equal(await repo.isCancelRequested("user-a", "missing-run"), false);
     assert.equal(await repo.requestCancel("user-a", "missing-run"), false);
 
+    parent(db, "conv-1");
     await repo.upsertRun("user-a", {
       id: "run-cancel",
       conversationId: "conv-1",
@@ -278,6 +292,8 @@ test("owner isolation blocks cross-user read, list, append, cancel, and overwrit
   const repo = new SubagentRunRepository(db);
 
   try {
+    parent(db, "conv-shared-id");
+    parent(db, "conv-owner-b", "user-b");
     await repo.upsertRun("user-a", {
       id: "run-secret",
       conversationId: "conv-shared-id",
@@ -310,7 +326,7 @@ test("owner isolation blocks cross-user read, list, append, cancel, and overwrit
       () =>
         repo.upsertRun("user-b", {
           id: "run-secret",
-          conversationId: "conv-shared-id",
+          conversationId: "conv-owner-b",
           role: "Hijacked",
           status: "failed",
         }),
@@ -326,4 +342,75 @@ test("owner isolation blocks cross-user read, list, append, cancel, and overwrit
   } finally {
     db.close();
   }
+});
+
+test("deleting an active conversation removes children and rejects late writes after reload", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "subagent-delete-"));
+  const filename = join(dir, "chat.sqlite");
+  let db = openChatDatabase(filename);
+  t.after(() => {
+    db.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  const conversations = new ConversationRepository(db);
+  const repo = new SubagentRunRepository(db);
+  const conversation = await conversations.create("user-a", "Running", "model");
+  const running = {
+    id: "active",
+    conversationId: conversation.id,
+    role: "Reader",
+    status: "running" as const,
+  };
+  await assert.rejects(repo.upsertRun("user-b", running), /conversation not found/i);
+  await repo.upsertRun("user-a", running);
+  assert.equal(await conversations.delete("user-b", conversation.id), false);
+  assert.ok(await repo.getRun("user-a", running.id));
+  assert.equal(await conversations.delete("user-a", conversation.id), true);
+  assert.deepEqual(await repo.listByConversation("user-a", conversation.id), []);
+  db.close();
+
+  db = openChatDatabase(filename);
+  const reopened = new SubagentRunRepository(db);
+  await assert.rejects(
+    reopened.upsertRun("user-a", { ...running, status: "completed" }),
+    /conversation not found/i
+  );
+  await reopened.appendTranscriptMessage("user-a", running.id, {
+    role: "assistant",
+    content: "late",
+  });
+  assert.equal(await reopened.getRun("user-a", running.id), null);
+  assert.equal(db.prepare("SELECT 1 FROM subagent_runs").get(), undefined);
+});
+
+test("legacy orphans survive schema upgrade but remain invisible to child operations", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "subagent-orphan-"));
+  const filename = join(dir, "chat.sqlite");
+  let db = openChatDatabase(filename);
+  t.after(() => {
+    db.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  parent(db, "old");
+  await new SubagentRunRepository(db).upsertRun("user-a", {
+    id: "orphan",
+    conversationId: "old",
+    role: "Researcher",
+    parentRunId: "run",
+    status: "running",
+  });
+  db.exec("DROP TRIGGER conversations_delete_subagent_runs; DELETE FROM conversations");
+  db.close();
+
+  db = openChatDatabase(filename);
+  const repo = new SubagentRunRepository(db);
+  assert.equal(await repo.getRun("user-a", "orphan"), null);
+  assert.deepEqual(await repo.listByConversation("user-a", "old"), []);
+  assert.deepEqual(await repo.listByParentRun("user-a", "run"), []);
+  assert.equal(await repo.requestCancel("user-a", "orphan"), false);
+  await repo.appendTranscriptMessage("user-a", "orphan", { role: "assistant", content: "late" });
+  assert.deepEqual(
+    db.prepare("SELECT messages_json, cancel_requested FROM subagent_runs WHERE id='orphan'").get(),
+    { messages_json: "[]", cancel_requested: 0 }
+  );
 });

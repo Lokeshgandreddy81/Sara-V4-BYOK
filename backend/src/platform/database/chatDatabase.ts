@@ -78,6 +78,32 @@ CREATE INDEX IF NOT EXISTS idx_subagent_runs_user_conv_updated
 CREATE INDEX IF NOT EXISTS idx_subagent_runs_user_parent_updated
   ON subagent_runs(user_id, parent_run_id, updated_at DESC);
 
+-- Triggers apply to existing SQLite databases without rebuilding the runs table
+-- or removing historical rows whose parent is already missing.
+CREATE TRIGGER IF NOT EXISTS subagent_runs_require_parent_insert
+BEFORE INSERT ON subagent_runs
+WHEN NOT EXISTS (
+  SELECT 1 FROM conversations WHERE id = NEW.conversation_id AND user_id = NEW.user_id
+)
+BEGIN
+  SELECT RAISE(ABORT, 'Subagent conversation not found for this user');
+END;
+
+CREATE TRIGGER IF NOT EXISTS subagent_runs_require_parent_update
+BEFORE UPDATE OF conversation_id, user_id ON subagent_runs
+WHEN NOT EXISTS (
+  SELECT 1 FROM conversations WHERE id = NEW.conversation_id AND user_id = NEW.user_id
+)
+BEGIN
+  SELECT RAISE(ABORT, 'Subagent conversation not found for this user');
+END;
+
+CREATE TRIGGER IF NOT EXISTS conversations_delete_subagent_runs
+AFTER DELETE ON conversations
+BEGIN
+  DELETE FROM subagent_runs WHERE user_id = OLD.user_id AND conversation_id = OLD.id;
+END;
+
 CREATE TABLE IF NOT EXISTS chapter_corrections (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,

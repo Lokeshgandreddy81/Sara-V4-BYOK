@@ -1855,6 +1855,9 @@ test("coordinator disposal preserves settled results and flushes delayed writes 
   const repo = new SubagentRunRepository(db);
   const userId = "dispose-user";
   const conversationId = "dispose-conversation";
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, created_at, updated_at) VALUES (?, ?, 'Title', 'model', 1, 1)"
+  ).run(conversationId, userId);
   const write = repo.upsertRun.bind(repo);
   let release!: () => void;
   const gate = new Promise<void>((resolve) => {

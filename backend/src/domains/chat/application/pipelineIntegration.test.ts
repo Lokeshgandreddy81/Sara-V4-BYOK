@@ -934,6 +934,9 @@ test("dynamicLeadOrchestrator budget limits allow sequential coordination steps 
 test("subagentExecutor forwards subagentPersistence and runToolLoop tool events to SubagentRunRepository on :memory: DB", async () => {
   const db = openChatDatabase(":memory:");
   const repo = new SubagentRunRepository(db);
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, created_at, updated_at) VALUES (?, ?, 'Title', 'model', 1, 1)"
+  ).run("conv-m6a-persist", "persist-owner-a");
   const base = await fs.mkdtemp(path.join(os.tmpdir(), "m6a-subagent-persist-"));
   const parentWorkspaceDir = path.join(base, "workspace");
   await fs.mkdir(parentWorkspaceDir, { recursive: true });

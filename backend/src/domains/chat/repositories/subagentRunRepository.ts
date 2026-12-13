@@ -86,6 +86,13 @@ const SUBAGENT_RUN_COLUMNS = `id, user_id, conversation_id, parent_run_id, paren
   role, type_name, objective, status, cancel_requested, tool_events_json, messages_json,
   summary, error, started_at, updated_at, finished_at`;
 
+// Legacy rows without an owned conversation stay quarantined, including on
+// transcript, tool and cancellation paths that only receive a run ID.
+const HAS_OWNED_PARENT = `EXISTS (
+  SELECT 1 FROM conversations c
+  WHERE c.id = subagent_runs.conversation_id AND c.user_id = subagent_runs.user_id
+)`;
+
 const VALID_TOOL_EVENT_STATUSES = new Set<ChatAgentToolEvent["status"]>([
   "running",
   "completed",
@@ -342,7 +349,7 @@ export class SubagentRunRepository {
       const row = await tx.get<SubagentRunRow>(
         `SELECT ${SUBAGENT_RUN_COLUMNS}
          FROM subagent_runs
-         WHERE user_id = ? AND id = ?`,
+         WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
         [userId, record.id]
       );
       if (!row) {
@@ -357,7 +364,7 @@ export class SubagentRunRepository {
       const row = await tx.get<{ tool_events_json: string }>(
         `SELECT tool_events_json
          FROM subagent_runs
-         WHERE user_id = ? AND id = ?`,
+         WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
         [userId, runId]
       );
       if (!row) return;
@@ -366,7 +373,7 @@ export class SubagentRunRepository {
       await tx.run(
         `UPDATE subagent_runs
          SET tool_events_json = ?, updated_at = ?
-         WHERE user_id = ? AND id = ?`,
+         WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
         [JSON.stringify(updatedEvents), Date.now(), userId, runId]
       );
     })();
@@ -381,7 +388,7 @@ export class SubagentRunRepository {
       const row = await tx.get<{ messages_json: string }>(
         `SELECT messages_json
          FROM subagent_runs
-         WHERE user_id = ? AND id = ?`,
+         WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
         [userId, runId]
       );
       if (!row) return;
@@ -395,7 +402,7 @@ export class SubagentRunRepository {
       await tx.run(
         `UPDATE subagent_runs
          SET messages_json = ?, updated_at = ?
-         WHERE user_id = ? AND id = ?`,
+         WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
         [JSON.stringify(updatedMessages), now, userId, runId]
       );
     })();
@@ -405,7 +412,7 @@ export class SubagentRunRepository {
     const result = await this.db.run(
       `UPDATE subagent_runs
        SET cancel_requested = 1, updated_at = ?
-       WHERE user_id = ? AND id = ?`,
+       WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
       [Date.now(), userId, runId]
     );
     return result.changes > 0;
@@ -415,7 +422,7 @@ export class SubagentRunRepository {
     const row = await this.db.get<{ cancel_requested: number | string | boolean }>(
       `SELECT cancel_requested
        FROM subagent_runs
-       WHERE user_id = ? AND id = ?`,
+       WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
       [userId, runId]
     );
     return row ? Number(row.cancel_requested) !== 0 : false;
@@ -425,7 +432,7 @@ export class SubagentRunRepository {
     const row = await this.db.get<SubagentRunRow>(
       `SELECT ${SUBAGENT_RUN_COLUMNS}
        FROM subagent_runs
-       WHERE user_id = ? AND id = ?`,
+       WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
       [userId, runId]
     );
     return row ? mapSubagentRunRow(row) : null;
@@ -440,7 +447,7 @@ export class SubagentRunRepository {
     const rows = await this.db.all<SubagentRunRow>(
       `SELECT ${SUBAGENT_RUN_COLUMNS}
        FROM subagent_runs
-       WHERE user_id = ? AND conversation_id = ?
+       WHERE user_id = ? AND conversation_id = ? AND ${HAS_OWNED_PARENT}
        ORDER BY updated_at DESC, started_at DESC, id ASC
        LIMIT ?`,
       [userId, conversationId, boundedLimit]
@@ -452,7 +459,7 @@ export class SubagentRunRepository {
     const rows = await this.db.all<SubagentRunRow>(
       `SELECT ${SUBAGENT_RUN_COLUMNS}
        FROM subagent_runs
-       WHERE user_id = ? AND parent_run_id = ?
+       WHERE user_id = ? AND parent_run_id = ? AND ${HAS_OWNED_PARENT}
        ORDER BY updated_at DESC, started_at DESC, id ASC
        LIMIT ?`,
       [userId, parentRunId, MAX_LIST_LIMIT]

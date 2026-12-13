@@ -23,7 +23,7 @@ resetDatabaseClientForTests();
 
 const [
   { createApp },
-  { closeChatDatabase },
+  { closeChatDatabase, getChatDatabase },
   {
     handleCancelSwarmAgent,
     handleListSubagentRuns,
@@ -306,8 +306,17 @@ test("handleResolvePermission validates input, enforces owner and steer-token is
   }
 });
 
+function seedConversation(id: string, userId: string) {
+  getChatDatabase()
+    .prepare(
+      "INSERT INTO conversations (id, user_id, title, model, created_at, updated_at) VALUES (?, ?, 'Title', 'model', 1, 1)"
+    )
+    .run(id, userId);
+}
+
 test("handleCancelSwarmAgent falls back to durable DB cancel and preserves cross-user isolation", async () => {
   const repo = new SubagentRunRepository();
+  seedConversation("conv-cancel-fallback", "owner-a");
   await repo.upsertRun("owner-a", {
     id: "durable-agent-cancel-1",
     conversationId: "conv-cancel-fallback",
@@ -387,6 +396,7 @@ test("handleCancelSwarmAgent falls back to durable DB cancel and preserves cross
 
 test("handleListSubagentRuns enforces auth and owner-scoped conversation listing", async () => {
   const repo = new SubagentRunRepository();
+  seedConversation("conv-list-shared", "owner-a");
   await repo.upsertRun("owner-a", {
     id: "list-run-a1",
     conversationId: "conv-list-shared",
@@ -404,9 +414,10 @@ test("handleListSubagentRuns enforces auth and owner-scoped conversation listing
     startedAt: 2000,
     updatedAt: 2000,
   });
+  seedConversation("conv-list-b", "owner-b");
   await repo.upsertRun("owner-b", {
     id: "list-run-b1",
-    conversationId: "conv-list-shared",
+    conversationId: "conv-list-b",
     role: "Secret Agent",
     status: "running",
     startedAt: 3000,
@@ -438,7 +449,7 @@ test("handleListSubagentRuns enforces auth and owner-scoped conversation listing
   const ownerB = createMockResponse();
   await handleListSubagentRuns(
     createMockRequest({
-      params: { conversationId: "conv-list-shared" },
+      params: { conversationId: "conv-list-b" },
       userId: "owner-b",
     }),
     ownerB.res
@@ -482,6 +493,7 @@ test("HTTP routes wire permission resolution and authenticated subagent listing"
   const baseUrl = `http://127.0.0.1:${address.port}/api`;
 
   const repo = new SubagentRunRepository();
+  seedConversation("conv-http-subagents", "http-owner-a");
   await repo.upsertRun("http-owner-a", {
     id: "http-run-1",
     conversationId: "conv-http-subagents",
@@ -562,6 +574,7 @@ test("HTTP routes wire permission resolution and authenticated subagent listing"
 test("createSubagentUiProjector best-effort persists runs, tool events, and messages without breaking SSE", async () => {
   const repo = new SubagentRunRepository();
   const events: ChatProgressEvent[] = [];
+  seedConversation("conv-proj-1", "proj-owner");
   const projector = createSubagentUiProjector({
     swarmId: "swarm-proj-1",
     defaultGoal: "Persist projector telemetry",
