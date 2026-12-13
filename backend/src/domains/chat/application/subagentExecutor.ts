@@ -171,6 +171,21 @@ export const ORCHESTRATION_SUBAGENT_TOOLS = [
 ] as const;
 
 const WRITE_TOOL_NAMES = new Set(["Write", "Edit", "Bash", "SendUserFile", "write_scratch"]);
+
+/** Tools that start or talk to other agents. Direct mode neither offers nor runs them. */
+export const DELEGATION_TOOL_NAMES: ReadonlySet<string> = new Set([
+  "Subagent",
+  "define_subagent",
+  "invoke_subagent",
+  "send_message",
+  "manage_subagents",
+  "swarm",
+  "swarm_board_post",
+  "swarm_board_read",
+]);
+export const DIRECT_MODE_DELEGATION_ERROR =
+  "Error: Blocked in Direct mode, which never delegates to other agents (including workflow " +
+  "agent() tasks). Do the work yourself, or ask the user to switch to Auto or Swarm mode.";
 const CORE_SUBAGENT_TOOL_NAMES = new Set<string>(CORE_SUBAGENT_TOOLS.map((t) => t.name));
 const MAX_SUBAGENT_DEPTH = 3;
 const MAX_SUBAGENTS_PER_CONVERSATION = 48;
@@ -292,6 +307,8 @@ export interface AnthropicSubagentLoopParams {
 
 export interface CreateAnthropicCustomToolExecutorParams {
   upstreamModelId: string;
+  /** Direct mode: delegation tools are neither declared nor executed. */
+  delegationDisabled?: boolean | undefined;
   parentCatalogModelId?: string | undefined;
   scheduledModel?: ScheduledModel | undefined;
   providerId?: ProviderId | undefined;
@@ -1000,7 +1017,9 @@ export function createSubagentToolCoordinator(
 
   const getToolDefinitions = () => [
     ...ORCHESTRATION_SUBAGENT_TOOLS.filter(
-      (tool) => tool.name !== "run_workflow" || isLocalWorkflowEnabled()
+      (tool) =>
+        (tool.name !== "run_workflow" || isLocalWorkflowEnabled()) &&
+        !(params.delegationDisabled && DELEGATION_TOOL_NAMES.has(tool.name))
     ).map((tool) => (tool.name === "invoke_subagent" ? buildDynamicInvokeDefinition() : tool)),
     ...coordinatorArtifactToolDefs,
   ];
@@ -2109,6 +2128,10 @@ export function createSubagentToolCoordinator(
     callerParentAgentId: string | null,
     callSignal?: AbortSignal
   ): Promise<{ content: string; isError?: boolean }> => {
+    // Workflow agent() tasks also arrive here as invoke_subagent.
+    if (params.delegationDisabled && DELEGATION_TOOL_NAMES.has(name)) {
+      return { content: DIRECT_MODE_DELEGATION_ERROR, isError: true };
+    }
     if (name === "Subagent") {
       return executeLegacySubagent(input);
     }

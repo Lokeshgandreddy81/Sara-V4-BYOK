@@ -1536,7 +1536,7 @@ test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI
       {
         model: "gemini-3.8-flash",
         conversationId: "conv-gemini-multiagent",
-        swarmMode: "off",
+        swarmMode: "auto",
         messages: [{ role: "user", content: "Delegate and summarize." }],
       },
       {
@@ -1626,7 +1626,7 @@ test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI
       {
         model: "gpt-6.2-sol",
         conversationId: "conv-openai-multiagent",
-        swarmMode: "off",
+        swarmMode: "auto",
         messages: [{ role: "user", content: "Delegate and summarize." }],
       },
       {

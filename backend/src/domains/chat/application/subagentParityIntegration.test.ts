@@ -355,7 +355,7 @@ test("compactConversation preserves <subagents> metadata and processChatStream f
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [
         ...storedMessages,
         { role: "user", content: "What should we check next?", sequence: 13 },
@@ -383,7 +383,7 @@ test("compactConversation preserves <subagents> metadata and processChatStream f
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [
         ...storedMessages,
         { role: "user", content: "Verify legacy fallback too.", sequence: 13 },
@@ -463,7 +463,7 @@ test("todowrite inside processChatStream emits plan/task progress events without
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [{ role: "user", content: "Plan and execute two checks." }],
     },
     {
@@ -639,7 +639,7 @@ test("skill specialists stay context-only and receive live steering via send_mes
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [{ role: "user", content: "Review auth.ts using the context-only skill agent." }],
     },
     {
@@ -676,7 +676,7 @@ test("missing approval channels deny writes in non-streaming and background chat
   const payload = {
     model: "claude-sonnet-5.5",
     conversationId: conv.id,
-    swarmMode: "off" as const,
+    swarmMode: "auto" as const,
     messages: [{ role: "user" as const, content: "Write a note." }],
   };
   const options = {
@@ -776,7 +776,7 @@ set_result({"answer": answer})
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [{ role: "user", content: "Run a quick workflow calculation." }],
     },
     {

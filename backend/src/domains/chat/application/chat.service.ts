@@ -254,6 +254,8 @@ async function runAnthropicSkillsToolLoop(params: {
   onDelta?: ((delta: string) => void) | undefined;
   includeLoadUiSchemaTool?: boolean | undefined;
   planMode?: boolean | undefined;
+  /** Direct mode: no delegation tool is offered or run, on any provider. */
+  directMode?: boolean | undefined;
 }) {
   let getLiveHistory: (() => Array<{ role: "user" | "assistant"; content: unknown }>) | undefined;
   const webSearchFn = createDefaultWebSearchFn();
@@ -286,6 +288,7 @@ async function runAnthropicSkillsToolLoop(params: {
 
     coordinator = createSubagentToolCoordinator({
       upstreamModelId: params.upstreamModelId,
+      ...(params.directMode ? { delegationDisabled: true } : {}),
       ...(params.modelId !== "custom-model" ? { parentCatalogModelId: params.modelId } : {}),
       scheduledModel: {
         model: params.modelId,
@@ -463,7 +466,7 @@ async function runAnthropicSkillsToolLoop(params: {
         ]
       : [
           SKILL_TOOL_DEFINITION,
-          SUBAGENT_TOOL_DEFINITION,
+          ...(params.directMode ? [] : [SUBAGENT_TOOL_DEFINITION]),
           ...coordinator.getToolDefinitions(),
           TODO_WRITE_TOOL_DEFINITION,
           ...availableSandboxTools,
@@ -1392,6 +1395,7 @@ export async function processChat(
         options: options ?? {},
         includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
         planMode: isPlanMode,
+        directMode: payload.swarmMode === "off",
       });
       const strippedText = stripChatProgressMetadata(loopResult.finalText);
       const skipPresentationOnClarification =
@@ -1637,6 +1641,7 @@ export async function processChatStream(
         onDelta: progressHandler.push,
         includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
         planMode: isPlanMode,
+        directMode: payload.swarmMode === "off",
       });
       if (!("streamedDelta" in loopResult && loopResult.streamedDelta) && loopResult.finalText) {
         progressHandler.push(loopResult.finalText);

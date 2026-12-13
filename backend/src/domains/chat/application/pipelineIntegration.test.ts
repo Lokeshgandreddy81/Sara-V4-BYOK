@@ -659,7 +659,7 @@ test("interactive permissionMode 'ask' allows orchestration tools, suspends Writ
       {
         model: "claude-sonnet-5.5",
         conversationId,
-        swarmMode: "off",
+        swarmMode: "auto",
         messages: [{ role: "user", content: "Define helper and write notes/m6a.md" }],
       },
       {

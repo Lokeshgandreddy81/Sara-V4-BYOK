@@ -208,22 +208,27 @@ const NO_EFFORT_OPTIONS: EffortOption[] = [];
 const SWARM_MODE_OPTIONS: ReadonlyArray<{
   mode: SwarmMode;
   label: string;
+  description: string;
 }> = [
   {
     mode: "auto",
     label: "Auto",
+    description: "Sara decides when to bring in specialists.",
   },
   {
     mode: "swarm",
     label: "Swarm",
+    description: "Always coordinate a team of specialists.",
   },
   {
     mode: "off",
     label: "Direct",
+    description: "Sara answers alone; no specialists, swarms or workflow agents.",
   },
   {
     mode: "plan",
     label: "Plan",
+    description: "Read-only planning; no file changes and no specialists.",
   },
 ];
 
@@ -2080,6 +2085,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             key={option.mode}
                             type="button"
                             role="menuitem"
+                            title={option.description}
                             onClick={() => {
                               onChangeSwarmMode?.(option.mode);
                               setIsSwarmMenuOpen(false);

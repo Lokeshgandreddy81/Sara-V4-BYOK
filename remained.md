@@ -98,7 +98,7 @@
     - **Required fix:** Expose explicit `inherit` (same directory), `snapshot`/`branch` (copied workspace), and `worktree` (isolated Git worktree) semantics; record base revision/path, dirty/untracked file policy, and any fallback; require review or export before deleting future writable workspaces.
     - **Regression test:** Dirty, untracked, and non-Git directory inputs.
 
-11. **`F23` · P1 · Enforce Direct mode across delegation mechanisms**
+11. ✅ **`F23` · P1 · Enforce Direct mode across delegation mechanisms** _(done)_
     - **Files:** `frontend/src/features/chat/components/ChatInput.tsx`, `backend/src/domains/chat/application/chat.service.ts`, `backend/src/domains/chat/application/subagentExecutor.test.ts`
     - **Required fix:** Enforce zero delegation in Direct (`off`) mode at both tool declaration and dispatch (covering `invoke_subagent`, legacy `Subagent`, `swarm`, `run_workflow` agent tasks, and skill-enabled turns).
     - **Regression test:** All modes (`direct`/`off`, `auto`, `swarm`, `plan`) with and without skills across Gemini and OpenAI/Anthropic endpoints.
