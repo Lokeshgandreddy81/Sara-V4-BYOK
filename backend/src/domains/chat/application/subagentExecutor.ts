@@ -548,7 +548,12 @@ export interface SubagentToolCoordinator {
   getPatchPreview: (conversationId: string) => SubagentPatchPreview | undefined;
   applySubagentPatch: (
     conversationId: string,
-    options: { approvedByUser: boolean; files?: readonly string[] | undefined }
+    options: {
+      approvedByUser: boolean;
+      files?: readonly string[] | undefined;
+      /** Digest of the preview the user reviewed; a changed patch is refused. */
+      expectedDigest?: string | undefined;
+    }
   ) => Promise<ApplySubagentPatchResult>;
   dispose: () => Promise<void>;
 }
@@ -3174,6 +3179,7 @@ export function createSubagentToolCoordinator(
           parentWorkspaceDir,
           subagentConversationId: targetId,
           approvedByUser: true,
+          expectedDigest: preview.digest,
         });
         if (applied.preview) inst.record.patchPreview = applied.preview;
         return {
@@ -3796,6 +3802,7 @@ export function createSubagentToolCoordinator(
         subagentConversationId: conversationId,
         approvedByUser: options.approvedByUser,
         files: options.files,
+        expectedDigest: options.expectedDigest,
       });
       if (inst && result.preview) {
         inst.record.patchPreview = result.preview;

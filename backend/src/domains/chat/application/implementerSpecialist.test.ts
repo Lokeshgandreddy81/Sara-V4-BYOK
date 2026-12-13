@@ -640,3 +640,134 @@ test("formatUnifiedDiff handles added, modified, deleted, and binary files", () 
 function contextCleanup(t: { after: (fn: () => Promise<void>) => void }, fn: () => Promise<void>) {
   t.after(fn);
 }
+
+test("a patch that changes while its approval is pending is refused, not applied", async (t) => {
+  const holder: {
+    permissions?: RunPermissionCoordinator;
+    subagents?: ReturnType<typeof createSubagentToolCoordinator>;
+    id?: string;
+  } = {};
+  let turn = 0;
+  holder.permissions = createRunPermissionCoordinator({
+    runId: "run-impl-race",
+    ownerId: "user-impl",
+    onAskPermission: (request) => {
+      if (request.title !== "Apply previewed patch") {
+        setImmediate(() =>
+          holder.permissions!.resolvePermissionDecision({
+            permissionId: request.id,
+            approved: true,
+          })
+        );
+        return;
+      }
+      // While the user is still looking at v1, the implementer resumes and writes v2.
+      void (async () => {
+        await holder.subagents!.executeTool("send_message", {
+          Recipient: holder.id,
+          Message: "One more change.",
+        });
+        await holder.subagents!.waitForPendingWakeup();
+        holder.permissions!.resolvePermissionDecision({ permissionId: request.id, approved: true });
+      })();
+    },
+  });
+  const { parentWorkspace, coordinator } = await createImplementerHarness(t, {
+    permissionCoordinator: holder.permissions,
+    seedFiles: { "a.ts": "export const v = 0;\n" },
+    runScript: async ({ call }) => {
+      turn += 1;
+      await call("Write", { path: "a.ts", content: `export const v = ${turn};\n` });
+      return `wrote v${turn}`;
+    },
+  });
+  holder.subagents = coordinator;
+  const started = JSON.parse(
+    (
+      await coordinator.executeTool("invoke_subagent", {
+        TypeName: "implementer",
+        Role: "Implementer",
+        Prompt: "Bump v.",
+      })
+    ).content
+  ) as { conversationId: string };
+  holder.id = started.conversationId;
+  await coordinator.waitForPendingWakeup();
+
+  const result = await coordinator.executeTool("manage_subagents", {
+    Action: "apply",
+    ConversationIds: [started.conversationId],
+  });
+  assert.equal(turn, 2);
+  assert.equal(result.isError, true);
+  assert.match(result.content, /changed after it was reviewed/);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "a.ts"), "utf8"),
+    "export const v = 0;\n"
+  );
+
+  // The host API refuses a stale digest too, and applies the current one.
+  const preview = coordinator.getPatchPreview(started.conversationId)!;
+  const stale = await coordinator.applySubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: "0".repeat(64),
+  });
+  assert.equal(stale.applied, false);
+  const fresh = await coordinator.applySubagentPatch(started.conversationId, {
+    approvedByUser: true,
+    expectedDigest: preview.digest,
+  });
+  assert.equal(fresh.applied, true);
+  assert.equal(
+    await fs.readFile(path.join(parentWorkspace, "a.ts"), "utf8"),
+    "export const v = 2;\n"
+  );
+});
+
+test("apply refuses exported bytes that differ from the preview and base-less deletions", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "implementer-apply-"));
+  t.after(() => fs.rm(base, { recursive: true, force: true }));
+  const parent = path.join(base, "workspace");
+  const exportDir = path.join(base, "subagent-exports", "sub-1");
+  await fs.mkdir(path.join(exportDir, "files"), { recursive: true });
+  await fs.mkdir(parent, { recursive: true });
+  await fs.writeFile(path.join(parent, "keep.txt"), "user edits\n");
+  await fs.writeFile(path.join(exportDir, "files", "new.txt"), "tampered\n");
+  const writePreview = (changedFiles: SubagentPatchPreview["changedFiles"]) =>
+    fs.writeFile(
+      path.join(exportDir, "preview.json"),
+      JSON.stringify({
+        subagentId: "sub-1",
+        role: "Implementer",
+        typeName: "implementer",
+        exportPath: "subagent-exports/sub-1",
+        provenance: { requestedMode: "snapshot", mode: "snapshot" },
+        changedFiles,
+        commandRuns: [],
+        digest: "d",
+        exportedAt: 0,
+        applied: false,
+      })
+    );
+  const { applySubagentWorkspaceExport } = await import("./subagentPatchPreview.js");
+  const apply = () =>
+    applySubagentWorkspaceExport({
+      sandboxBaseDir: base,
+      parentWorkspaceDir: parent,
+      subagentConversationId: "sub-1",
+      approvedByUser: true,
+    });
+
+  await writePreview([{ path: "new.txt", status: "added", diff: "", newSha256: "f".repeat(64) }]);
+  const tampered = await apply();
+  assert.equal(tampered.applied, false);
+  assert.match(tampered.error ?? "", /no longer matches the reviewed preview/);
+  await assert.rejects(() => fs.stat(path.join(parent, "new.txt")));
+
+  // No recorded base: the parent's copy may hold edits the implementer never saw.
+  await writePreview([{ path: "keep.txt", status: "deleted", diff: "" }]);
+  const deletion = await apply();
+  assert.equal(deletion.applied, false);
+  assert.deepEqual(deletion.conflicts, ["keep.txt"]);
+  assert.equal(await fs.readFile(path.join(parent, "keep.txt"), "utf8"), "user edits\n");
+});

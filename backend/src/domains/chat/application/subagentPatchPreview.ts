@@ -492,6 +492,12 @@ export async function applySubagentWorkspaceExport(params: {
   subagentConversationId: string;
   approvedByUser: boolean;
   files?: readonly string[] | undefined;
+  /**
+   * The digest of the preview the user approved. The export may be rewritten
+   * while an approval is pending (for example the implementer resumes), so a
+   * different digest is refused rather than applied.
+   */
+  expectedDigest?: string | undefined;
 }): Promise<ApplySubagentPatchResult> {
   if (!params.approvedByUser) {
     return {
@@ -519,6 +525,13 @@ export async function applySubagentWorkspaceExport(params: {
   if (preview.applied) {
     return { applied: false, error: "This patch preview has already been applied." };
   }
+  if (params.expectedDigest !== undefined && params.expectedDigest !== preview.digest) {
+    return {
+      applied: false,
+      error:
+        "The patch changed after it was reviewed. Review the new preview and approve it again.",
+    };
+  }
 
   let selected = preview.changedFiles;
   if (params.files && params.files.length > 0) {
@@ -536,6 +549,8 @@ export async function applySubagentWorkspaceExport(params: {
   await fs.mkdir(parentRoot, { recursive: true });
   const filesDir = path.join(exportDir, FILES_DIR_NAME);
   const conflicts: string[] = [];
+  // The exact bytes whose hashes were checked; these, not a re-read, are written.
+  const verifiedBytes = new Map<string, Buffer>();
 
   for (const file of selected) {
     if (!isSafeRelativePatchPath(file.path)) {
@@ -562,9 +577,19 @@ export async function applySubagentWorkspaceExport(params: {
         conflicts.push(file.path);
       }
       const source = path.resolve(filesDir, file.path);
-      if (!isInsideRoot(filesDir, source) || !(await readFileBytesIfRegular(source))) {
+      const sourceBytes = isInsideRoot(filesDir, source)
+        ? await readFileBytesIfRegular(source)
+        : null;
+      if (!sourceBytes) {
         return { applied: false, error: `Exported file '${file.path}' is missing.` };
       }
+      if (sha256(sourceBytes) !== file.newSha256) {
+        return {
+          applied: false,
+          error: `Exported file '${file.path}' no longer matches the reviewed preview.`,
+        };
+      }
+      verifiedBytes.set(file.path, sourceBytes);
     } else if (file.status === "modified") {
       if (
         currentHash === null ||
@@ -573,11 +598,22 @@ export async function applySubagentWorkspaceExport(params: {
         conflicts.push(file.path);
       }
       const source = path.resolve(filesDir, file.path);
-      if (!isInsideRoot(filesDir, source) || !(await readFileBytesIfRegular(source))) {
+      const sourceBytes = isInsideRoot(filesDir, source)
+        ? await readFileBytesIfRegular(source)
+        : null;
+      if (!sourceBytes) {
         return { applied: false, error: `Exported file '${file.path}' is missing.` };
       }
+      if (sha256(sourceBytes) !== file.newSha256) {
+        return {
+          applied: false,
+          error: `Exported file '${file.path}' no longer matches the reviewed preview.`,
+        };
+      }
+      verifiedBytes.set(file.path, sourceBytes);
     } else if (file.status === "deleted") {
-      if (currentHash !== null && file.baseSha256 && currentHash !== file.baseSha256) {
+      // Without a recorded base, the parent's copy may hold edits the implementer never saw.
+      if (currentHash !== null && currentHash !== file.baseSha256) {
         conflicts.push(file.path);
       }
     }
@@ -599,9 +635,8 @@ export async function applySubagentWorkspaceExport(params: {
       await fs.rm(target, { force: true });
       deletedFiles.push(file.path);
     } else {
-      const source = path.resolve(filesDir, file.path);
       await fs.mkdir(path.dirname(target), { recursive: true });
-      await fs.copyFile(source, target);
+      await fs.writeFile(target, verifiedBytes.get(file.path)!);
       appliedFiles.push(file.path);
     }
   }
