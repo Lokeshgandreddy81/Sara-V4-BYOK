@@ -83,7 +83,6 @@ import {
 } from "./adaptiveUiCatalogTool.js";
 import {
   AUTO_PERMISSION_RULES,
-  DEFAULT_PERMISSION_RULES,
   createRunPermissionCoordinator,
   type RunPermissionCoordinator,
 } from "./toolPermissionGate.js";
@@ -262,21 +261,10 @@ async function runAnthropicSkillsToolLoop(params: {
     ? []
     : await discoverMcpToolBindings(parseMcpServersFromEnv(), params.options.signal);
 
-  const interactiveAskEnabled =
-    params.options.permissionMode === "ask" && Boolean(params.options.onProgress);
-  const permissionCoordinator = createRunPermissionCoordinator({
-    runId: params.options.runId ?? params.conversationId,
-    ownerId: params.options.userId ?? "dev-user",
-    ...(params.options.steerToken ? { steerToken: params.options.steerToken } : {}),
-    rules: interactiveAskEnabled ? DEFAULT_PERMISSION_RULES : AUTO_PERMISSION_RULES,
-    ...(interactiveAskEnabled
-      ? {
-          onAskPermission: (req) => {
-            params.options.onProgress?.({ type: "permission", ...req });
-          },
-        }
-      : {}),
-  });
+  const permissionCoordinator = createChatPermissions(
+    params.options.runId ?? params.conversationId,
+    params.options
+  );
 
   const subagentPersistence: SubagentUiPersistenceConfig | undefined =
     params.options.subagentPersistence ??
@@ -758,6 +746,28 @@ export interface ProcessChatOptions {
   consumeSteeringNotes?: () => string[];
 }
 
+/** Only explicit auto mode grants mutations without an interactive approval. */
+function createChatPermissions(
+  runId: string,
+  options: {
+    userId?: string | null | undefined;
+    steerToken?: string | undefined;
+    permissionMode?: "ask" | "auto" | undefined;
+    onProgress?: ((event: ChatProgressEvent) => void) | undefined;
+  }
+): RunPermissionCoordinator {
+  const { permissionMode, onProgress } = options;
+  return createRunPermissionCoordinator({
+    runId,
+    ownerId: options.userId ?? "dev-user",
+    steerToken: options.steerToken,
+    ...(permissionMode === "auto" ? { rules: AUTO_PERMISSION_RULES } : {}),
+    ...(permissionMode === "ask" && onProgress
+      ? { onAskPermission: (req) => onProgress({ type: "permission", ...req }) }
+      : {}),
+  });
+}
+
 async function createSwarmRuntime(params: {
   payload: ChatRequest;
   requestParams: Omit<LlmGenerateParams, "messages" | "systemInstruction">;
@@ -795,20 +805,10 @@ async function createSwarmRuntime(params: {
   let permissionCoordinator: RunPermissionCoordinator | null = null;
   const ensurePermissionCoordinator = (): RunPermissionCoordinator => {
     if (permissionCoordinator) return permissionCoordinator;
-    const interactiveAskEnabled = params.permissionMode === "ask" && Boolean(params.onProgress);
-    permissionCoordinator = createRunPermissionCoordinator({
-      runId: params.runId ?? params.payload.conversationId ?? `swarm-${randomUUID().slice(0, 8)}`,
-      ownerId: params.userId ?? "dev-user",
-      ...(params.steerToken ? { steerToken: params.steerToken } : {}),
-      rules: interactiveAskEnabled ? DEFAULT_PERMISSION_RULES : AUTO_PERMISSION_RULES,
-      ...(interactiveAskEnabled
-        ? {
-            onAskPermission: (req) => {
-              params.onProgress?.({ type: "permission", ...req });
-            },
-          }
-        : {}),
-    });
+    permissionCoordinator = createChatPermissions(
+      params.runId ?? params.payload.conversationId ?? `swarm-${randomUUID().slice(0, 8)}`,
+      params
+    );
     return permissionCoordinator;
   };
   const dispose = () => {

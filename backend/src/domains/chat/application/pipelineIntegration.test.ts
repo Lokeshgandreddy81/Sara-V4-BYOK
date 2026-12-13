@@ -326,6 +326,7 @@ test("processChatStream streams live tokens during tool execution without duplic
       },
       {
         userId: "m6a-stream-user",
+        permissionMode: "auto",
         injectedApiKey: "sk-ant-fixture",
         injectedBaseUrl: "https://1.1.1.1/v1",
         onProgress: (ev) => progressEvents.push(ev),
@@ -476,6 +477,7 @@ test("Plan mode hides write and orchestration tools and rejects a provider's att
       },
       {
         userId: "plan-mode-readonly-user",
+        permissionMode: "auto",
         injectedApiKey: "sk-ant-plan-fixture",
         injectedBaseUrl: "https://1.1.1.1/v1",
       },

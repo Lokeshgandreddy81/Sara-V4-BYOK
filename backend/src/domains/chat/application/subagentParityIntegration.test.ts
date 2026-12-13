@@ -38,7 +38,7 @@ const [
   { SkillRepository },
   { compactConversation },
   { SubagentRunRepository },
-  { processChatStream },
+  { processChat, processChatStream },
   { createSubagentToolCoordinator },
 ] = await Promise.all([
   import("../../../app.js"),
@@ -664,6 +664,60 @@ test("skill specialists stay context-only and receive live steering via send_mes
   assert.match(result.content, /code inspection was unavailable/);
 });
 
+test("missing approval channels deny writes in non-streaming and background chat", async (t) => {
+  setSkillRepository(new SkillRepository(getChatDatabase()));
+  const userId = "permission-owner";
+  const conv = await new ConversationRepository().create(
+    userId,
+    "Permission checks",
+    "claude-sonnet-5.5"
+  );
+  const { workspaceDir } = initSandbox(conv.id, []);
+  const payload = {
+    model: "claude-sonnet-5.5",
+    conversationId: conv.id,
+    swarmMode: "off" as const,
+    messages: [{ role: "user" as const, content: "Write a note." }],
+  };
+  const options = {
+    userId,
+    injectedApiKey: "sk-ant-fixture",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  };
+  const call = {
+    id: "write_note",
+    name: "Write",
+    input: { path: "permission-check.txt", content: "unauthorized" },
+  };
+  const outcomes: string[] = [];
+  let turns = 0;
+  t.mock.method(globalThis, "fetch", async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body)) as { stream?: boolean; messages: unknown[] };
+    if (++turns % 2 === 1) {
+      return body.stream
+        ? anthropicSseToolTurn([call])
+        : Response.json({
+            id: "msg_write",
+            type: "message",
+            role: "assistant",
+            content: [{ type: "tool_use", ...call }],
+            stop_reason: "tool_use",
+            usage: { input_tokens: 10, output_tokens: 8 },
+          });
+    }
+    outcomes.push(JSON.stringify(body.messages.at(-1)));
+    return body.stream
+      ? anthropicSseTextTurn("Write denied.")
+      : anthropicJsonResponse("Write denied.");
+  });
+  await processChat(payload, options);
+  await processChatStream(payload, { ...options, permissionMode: "ask" }, () => undefined);
+  await processChatStream(payload, { ...options, onProgress: () => undefined }, () => undefined);
+  assert.equal(outcomes.length, 3);
+  for (const outcome of outcomes) assert.match(outcome, /no interactive approval handler/);
+  assert.equal(fs.existsSync(path.join(workspaceDir, call.input.path)), false);
+});
+
 test("run_workflow inside processChatStream executes llm() via runWorkflowLlm and generateMultiProviderChat", async (t) => {
   const db = getChatDatabase();
   const skillRepo = new SkillRepository(db);
@@ -726,6 +780,7 @@ set_result({"answer": answer})
       messages: [{ role: "user", content: "Run a quick workflow calculation." }],
     },
     {
+      permissionMode: "auto",
       userId,
       injectedApiKey: "sk-ant-fixture",
       injectedBaseUrl: "https://1.1.1.1/v1",

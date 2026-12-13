@@ -5,7 +5,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 ## Milestone 1 · Trust and reliability
 
 - [x] F01 Preserve completed and failed outcomes during cleanup
-- [ ] F02 Require explicit permission modes
+- [x] F02 Require explicit permission modes
 - [ ] F03 Gate Python workflows on isolated execution
 - [ ] F04 Require per-request provider and endpoint consent
 - [ ] F05 Enforce budget admission across delegation paths
@@ -70,6 +70,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 ## Verification log
 
 - F01 30 executor and projection tests passed. Original success and failure probes now end with their true terminal statuses.
+- F02 21 permission and integration tests passed. Unattended requests deny actions requiring approval.
 
 ## Known issues
 
