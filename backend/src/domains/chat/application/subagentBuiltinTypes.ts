@@ -7,7 +7,16 @@ import { fetchProvider } from "../providers/llm.service.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 
 export type BuiltinSubagentTypeName =
-  "self" | "research" | "planner" | "ai-architect" | "deployment-expert" | "performance-optimizer";
+  | "self"
+  | "research"
+  | "planner"
+  | "ai-architect"
+  | "deployment-expert"
+  | "performance-optimizer"
+  | "repo-reader";
+
+/** Cites `path:line` or `path:start-end` so every claim can be checked against the workspace. */
+export const REPO_READER_TYPE_NAME = "repo-reader";
 
 export interface BuiltinSubagentSpec {
   name: BuiltinSubagentTypeName;
@@ -92,6 +101,23 @@ export const BUILTIN_SUBAGENT_SPECS: readonly BuiltinSubagentSpec[] = [
     enableSubagentTools: false,
     defaultModelTier: "inherit",
     builtinToolNames: [],
+  },
+  {
+    name: "repo-reader",
+    description:
+      "Opt-in read-only repository reader: lists, searches and reads workspace files and cites " +
+      "path:line for every finding. It cannot write, run commands, browse or delegate. Use it " +
+      "to gather evidence before any write-enabled role.",
+    systemPrompt:
+      "You are a read-only repository reader. Use list_files, search_files and read_file to " +
+      "answer only from the workspace. Every finding must cite its evidence as `path:line` or " +
+      "`path:start-end`, using the L-numbers that read_file shows. Do not state anything you did " +
+      "not read; say what you could not find. You cannot modify files or run commands.",
+    enableWriteTools: false,
+    enableMcpTools: false,
+    enableSubagentTools: false,
+    defaultModelTier: "inherit",
+    builtinToolNames: ["list_files", "read_file", "search_files"],
   },
 ];
 

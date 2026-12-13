@@ -103,7 +103,7 @@
     - **Required fix:** Enforce zero delegation in Direct (`off`) mode at both tool declaration and dispatch (covering `invoke_subagent`, legacy `Subagent`, `swarm`, `run_workflow` agent tasks, and skill-enabled turns).
     - **Regression test:** All modes (`direct`/`off`, `auto`, `swarm`, `plan`) with and without skills across Gemini and OpenAI/Anthropic endpoints.
 
-12. **`F24` · P1 · Validate role selection and expose actual specialist capabilities**
+12. ✅ **`F24` · P1 · Validate role selection and expose actual specialist capabilities** _(done)_
     - **Files:** `backend/src/domains/chat/application/subagentBuiltinTypes.ts`, `subagentToolPolicy.ts`, `subagentExecutor.ts`, `chat.service.ts`
     - **Required fix:** Reject unknown roles with valid alternatives instead of silently falling back to `self`; surface effective per-specialist tools/capabilities before launch; add an opt-in read-only repository specialist with exact citation evidence links before write-enabled roles.
     - **Regression test:** Unknown roles, denied tools, valid aliases, empty workspaces, and unsupported models.

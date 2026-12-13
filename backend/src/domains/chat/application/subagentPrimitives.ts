@@ -256,13 +256,13 @@ export const SEND_MESSAGE_TOOL_DEFINITION = {
 export const MANAGE_SUBAGENTS_TOOL_DEFINITION = {
   name: "manage_subagents",
   description:
-    "Manage direct subagents of this conversation: 'list' active subagents, 'kill' specific ones, or 'kill_all'. Killing deletes branched/shared workspaces while preserving logs.",
+    "Manage direct subagents of this conversation: 'types' lists every specialist type with the tools it would actually get, 'list' shows active subagents, 'kill' stops specific ones, 'kill_all' stops all. Killing exports and removes snapshot/worktree workspaces while preserving logs.",
   input_schema: {
     type: "object",
     properties: {
       Action: {
         type: "string",
-        enum: ["list", "kill", "kill_all"],
+        enum: ["types", "list", "kill", "kill_all"],
         description: "Management action to perform.",
       },
       ConversationIds: {
@@ -342,6 +342,97 @@ export function normalizeSubagentTypeName(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const trimmed = raw.trim();
   return SAFE_TYPE_NAME_RE.test(trimmed) ? trimmed : null;
+}
+
+export function isSubagentModelTier(raw: unknown): raw is SubagentModelTier {
+  return typeof raw === "string" && (SUBAGENT_MODEL_TIERS as readonly string[]).includes(raw);
+}
+
+function editDistance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    let previous = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const current = row[j]!;
+      row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
+      previous = current;
+    }
+  }
+  return row[b.length]!;
+}
+
+/** The closest known type or alias to a mistyped TypeName, if one is near enough. */
+export function suggestSubagentType(raw: string, typeNames: readonly string[]): string | null {
+  const needle = raw.trim().toLowerCase();
+  if (!needle) return null;
+  const candidates = [...typeNames, ...Object.keys(SUBAGENT_TYPE_ALIASES)];
+  let best: { name: string; distance: number } | null = null;
+  for (const candidate of candidates) {
+    const lower = candidate.toLowerCase();
+    const distance =
+      lower.startsWith(needle) || needle.startsWith(lower) ? 1 : editDistance(needle, lower);
+    if (distance <= 2 && (!best || distance < best.distance)) best = { name: candidate, distance };
+  }
+  if (!best) return null;
+  return SUBAGENT_TYPE_ALIASES[best.name.toLowerCase()] ?? best.name;
+}
+
+export interface RepositoryCitationCheck {
+  verified: string[];
+  unverified: string[];
+}
+
+const CITATION_RE = /([A-Za-z0-9_@./-]*[A-Za-z0-9_-]\.[A-Za-z0-9]+):(\d+)(?:-(\d+))?/g;
+
+/**
+ * Checks `path:line` / `path:start-end` citations against the workspace: the
+ * file must exist inside it and every cited line must be within the file.
+ */
+export async function verifyRepositoryCitations(
+  workspaceDir: string,
+  text: string
+): Promise<RepositoryCitationCheck> {
+  const root = path.resolve(workspaceDir);
+  const lineCounts = new Map<string, number | null>();
+  const verified = new Set<string>();
+  const unverified = new Set<string>();
+  for (const match of text.matchAll(CITATION_RE)) {
+    const [citation, rawPath, start, end] = match;
+    const relative = rawPath!.replace(/^\.\//, "");
+    const target = path.resolve(root, relative);
+    let lines = lineCounts.get(relative);
+    if (lines === undefined) {
+      lines = isInsideRoot(root, target)
+        ? await fs
+            .readFile(target, "utf8")
+            .then((content) => content.replace(/\r?\n$/, "").split(/\r?\n/).length)
+            .catch(() => null)
+        : null;
+      lineCounts.set(relative, lines);
+    }
+    const first = Number(start);
+    const last = end ? Number(end) : first;
+    const ok = lines !== null && first >= 1 && last >= first && last <= lines;
+    (ok ? verified : unverified).add(citation);
+  }
+  return { verified: [...verified], unverified: [...unverified] };
+}
+
+/** One line appended to a repo-reader's findings so the lead knows what was checked. */
+export function describeCitationCheck(
+  check: RepositoryCitationCheck,
+  baseRevision?: string
+): string {
+  const at = baseRevision ? ` at ${baseRevision.slice(0, 12)}` : "";
+  if (check.verified.length === 0 && check.unverified.length === 0) {
+    return "[Citation check: no path:line citations found; treat these findings as unverified.]";
+  }
+  const total = check.verified.length + check.unverified.length;
+  const missing = check.unverified.length
+    ? `; not found in the workspace: ${check.unverified.slice(0, 8).join(", ")}`
+    : "";
+  return `[Citation check: ${check.verified.length}/${total} citations verified${at}${missing}.]`;
 }
 
 export function normalizeSubagentModelTier(raw: unknown): SubagentModelTier {

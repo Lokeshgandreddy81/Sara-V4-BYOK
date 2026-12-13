@@ -669,7 +669,15 @@ test("context-only built-in specialists expose no general-purpose tools", async 
     const registry = new SubagentTypeRegistry();
     assert.deepEqual(
       registry.list().map((d) => d.name),
-      ["self", "research", "planner", "ai-architect", "deployment-expert", "performance-optimizer"]
+      [
+        "self",
+        "research",
+        "planner",
+        "ai-architect",
+        "deployment-expert",
+        "performance-optimizer",
+        "repo-reader",
+      ]
     );
     const overwriteAttempt = await coordinator.executeTool("define_subagent", {
       Name: "browser",
