@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PROVIDER_IDS } from "../types/models.js";
-import { CHAT_AGENT_ARCHETYPES } from "../types/chatProgress.js";
+import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "../types/chatProgress.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
 export * from "./chapterCorrections.js";
@@ -135,6 +135,18 @@ export const ChatRequestSchema = z.object({
   effort: z.enum(["Low", "Medium", "High", "Extra", "Max"]).optional(),
   promptTier: z.enum(["full", "voice"]).optional(),
   swarmMode: z.enum(["auto", "swarm", "off", "plan"]).optional(),
+  // Per-request consent. The destination must match the saved credential exactly.
+  approvedFallbacks: z
+    .array(
+      z
+        .object({
+          provider: z.enum(PROVIDER_IDS),
+          baseUrl: z.string().trim().min(1).max(2048),
+        })
+        .strict()
+    )
+    .max(3)
+    .optional(),
   skillIds: z
     .array(z.enum(["document-grounding", "workspace-context", "executive-directness"]))
     .max(3)
@@ -377,6 +389,28 @@ const ChatSwarmSpecialistResultSchema = z.object({
   rawFallbackText: z.string().max(4_000).optional(),
 });
 
+// Token counters and costs are cumulative per worker. A missing estimate is unknown, even
+// when the catalog happens to contain an identically named model on another provider.
+export const ChatSubagentAccountingSchema = z.object({
+  modelId: z.string().trim().min(1).max(200).optional(),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  catalogModelId: z.string().trim().min(1).max(200).optional(),
+  usage: z
+    .object({
+      inputTokens: z.number().int().nonnegative(),
+      outputTokens: z.number().int().nonnegative(),
+      totalTokens: z.number().int().nonnegative(),
+    })
+    .optional(),
+  pricingStatus: z.enum(["estimated", "unpriced", "partial"]).optional(),
+  pricingVersion: z.string().trim().min(1).max(120).optional(),
+  estimatedCostUsd: z.number().finite().nonnegative().optional(),
+  unpricedTokens: z.number().int().nonnegative().optional(),
+  billedCostUsd: z.number().finite().nonnegative().optional(),
+});
+
+export type ChatSubagentAccounting = z.infer<typeof ChatSubagentAccountingSchema>;
+
 const ChatSwarmStateSchema = z.object({
   swarmId: z.string().min(1).max(120),
   goal: z.string().max(1_200),
@@ -400,12 +434,13 @@ const ChatSwarmStateSchema = z.object({
   agents: z
     .array(
       z.object({
+        ...ChatSubagentAccountingSchema.shape,
         id: z.string().min(1).max(120),
         name: z.string().max(120),
         role: z.string().max(120),
         objective: z.string().max(2_000),
         doNotCover: z.array(z.string().max(200)).max(6).optional(),
-        handoffFrom: z.array(z.string().max(120)).max(4).optional(),
+        handoffFrom: z.array(z.string().max(120)).max(CHAT_SWARM_LIMITS.handoffFrom).optional(),
         scratchFiles: z.array(z.string().max(160)).max(8).optional(),
         archetype: z.enum(CHAT_AGENT_ARCHETYPES).optional(),
         allowedCapabilities: z
@@ -442,7 +477,7 @@ const ChatSwarmStateSchema = z.object({
         durationMs: z.number().nonnegative().finite().optional(),
       })
     )
-    .max(8),
+    .max(CHAT_SWARM_LIMITS.agents),
   messages: z
     .array(
       z.object({
@@ -457,7 +492,7 @@ const ChatSwarmStateSchema = z.object({
         status: z.enum(["sent", "completed", "failed"]).optional(),
       })
     )
-    .max(32),
+    .max(CHAT_SWARM_LIMITS.messages),
   toolEvents: z
     .array(
       z.object({
@@ -469,7 +504,7 @@ const ChatSwarmStateSchema = z.object({
         durationMs: z.number().nonnegative().finite().optional(),
       })
     )
-    .max(64),
+    .max(CHAT_SWARM_LIMITS.toolEvents),
   digest: z
     .object({
       agreedDecisions: z
@@ -485,7 +520,7 @@ const ChatSwarmStateSchema = z.object({
             takeaway: z.string().max(400),
           })
         )
-        .max(8),
+        .max(CHAT_SWARM_LIMITS.agents),
       unresolvedCaveats: z.array(z.string().max(300)).max(6),
     })
     .optional(),
@@ -783,27 +818,29 @@ export const ProviderCredentialRequestSchema = z.object({
     .string()
     .trim()
     .min(1)
-    .max(1000)
+    .max(4096)
     .regex(
       /^[\x21-\x7E]+$/,
       "API key must contain only visible ASCII characters without control characters or whitespace."
     ),
+  /** Omit to keep the saved endpoint; `""` or `null` clears it back to the provider default. */
   baseUrl: z
     .string()
     .trim()
     .max(2048)
-    .regex(/^[\x20-\x7E]+$/, "Base URL must not contain newlines or control characters.")
+    .regex(/^[\x20-\x7E]*$/, "Base URL must not contain newlines or control characters.")
+    .nullable()
     .optional(),
 });
 
 export const ProviderEndpointRequestSchema = z.object({
   provider: z.enum(PROVIDER_IDS),
+  /** `""` clears the saved endpoint so the provider's catalog default applies. */
   baseUrl: z
     .string()
     .trim()
-    .min(1)
     .max(2048)
-    .regex(/^[\x20-\x7E]+$/, "Base URL must not contain newlines or control characters."),
+    .regex(/^[\x20-\x7E]*$/, "Base URL must not contain newlines or control characters."),
 });
 
 const ScheduledRecurrenceSchema = z.object({
@@ -828,14 +865,24 @@ export const ScheduledTaskInputSchema = z
     apiKey: z
       .string()
       .trim()
-      .max(1000)
+      .max(4096)
       .regex(
         /^[\x21-\x7E]+$/,
         "API key must contain only visible ASCII characters without control characters or whitespace."
       )
       .optional(),
+    /** Required with `model: "custom-model"`: the provider's own model id and its provider. */
+    customModel: z.string().trim().min(1).max(200).optional(),
+    customProvider: z.enum(PROVIDER_IDS).optional(),
   })
   .superRefine((task, context) => {
+    if (task.model === "custom-model" && (!task.customModel || !task.customProvider)) {
+      context.addIssue({
+        code: "custom",
+        message: "Custom model tasks need both a model ID and a provider.",
+        path: ["customModel"],
+      });
+    }
     if (task.frequency === "weekly" && task.dayOfWeek === undefined) {
       context.addIssue({
         code: "custom",

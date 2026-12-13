@@ -68,7 +68,8 @@ import {
 import { usePrefersReducedMotion } from "../../../app/hooks/usePrefersReducedMotion";
 import { ProofPanel } from "./ProofPanel";
 import { COST_CENTER_OPTIONS } from "./WorkspaceSyncModal";
-import { getChatModels, modelSupportsInput, PROVIDER_CATALOG } from "@charan-interiors/contracts";
+import { useModelCatalog } from "../../customize/publicApi";
+import { modelSupportsInput, PROVIDER_CATALOG } from "@charan-interiors/contracts";
 
 const LazyRoadmapCanvas = lazy(() =>
   import("../../roadmaps").then((feature) => ({ default: feature.RoadmapCanvas }))
@@ -114,9 +115,6 @@ export type SidebarTab = "chapters" | "roadmap" | "chat" | "benchmarks";
 const CATEGORIES: ReceiptCategory[] = ["Meals", "Travel", "Lodging", "Office", "Other"];
 
 const FLAG_CHECK_TILE_ID = "__flagged_to_check__";
-const DUPLICATE_REVIEW_MODELS = getChatModels().filter(
-  (model) => model.catalogStatus === "verified" && modelSupportsInput(model.id, "image")
-);
 
 // Share of the stage width the open-tile sidebar occupies on desktop
 const SIDEBAR_WIDTH_PERCENT = 12.65;
@@ -521,6 +519,14 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
   const failedPdf = photos.find(
     (photo) => isPdfFile(photo.file, photo.name) && photo.status === "error"
+  );
+  const { models } = useModelCatalog(!isPdfDocument || Boolean(failedPdf));
+  const duplicateReviewModels = useMemo(
+    () =>
+      models.filter(
+        (model) => model.catalogStatus === "verified" && modelSupportsInput(model.id, "image")
+      ),
+    [models]
   );
 
   useEffect(() => {
@@ -2364,7 +2370,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                       {failedPdf.errorText || "Chapter extraction failed. Please try again."}
                     </p>
                   </div>
-                  {DUPLICATE_REVIEW_MODELS.length > 0 && (
+                  {duplicateReviewModels.length > 0 && (
                     <label className="flex w-full max-w-xs flex-col gap-1 text-left">
                       <span className="text-[11px] font-medium text-neutral-500">
                         OCR / Vision model
@@ -2372,14 +2378,14 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                       <select
                         aria-label="PDF OCR vision model"
                         value={
-                          DUPLICATE_REVIEW_MODELS.some((m) => m.id === receiptModel)
+                          duplicateReviewModels.some((m) => m.id === receiptModel)
                             ? receiptModel
-                            : (DUPLICATE_REVIEW_MODELS[0]?.id ?? receiptModel)
+                            : (duplicateReviewModels[0]?.id ?? receiptModel)
                         }
                         onChange={(e) => onReceiptModelChange(e.target.value)}
                         className="h-9 w-full rounded-xl border border-neutral-200 bg-white px-3 text-[12px] text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                       >
-                        {DUPLICATE_REVIEW_MODELS.map((model) => (
+                        {duplicateReviewModels.map((model) => (
                           <option key={model.id} value={model.id}>
                             {model.name}
                           </option>
@@ -2680,7 +2686,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   onChange={(event) => onReceiptModelChange(event.target.value)}
                   className="max-w-[190px] rounded-lg border-0 bg-neutral-100 px-2.5 py-1 text-neutral-900 disabled:opacity-50 text-[11px] outline-none"
                 >
-                  {DUPLICATE_REVIEW_MODELS.map((model) => (
+                  {duplicateReviewModels.map((model) => (
                     <option key={model.id} value={model.id}>
                       {`${model.name} (${PROVIDER_CATALOG[model.provider].name})`}
                     </option>

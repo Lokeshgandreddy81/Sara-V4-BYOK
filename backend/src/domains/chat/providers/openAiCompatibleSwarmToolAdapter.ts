@@ -1,4 +1,10 @@
-import { getModelMeta, resolveLiveModelId, type ProviderId } from "@charan-interiors/contracts";
+import {
+  getModelMeta,
+  PROVIDER_CATALOG,
+  PROVIDER_IDS,
+  resolveLiveModelId,
+  type ProviderId,
+} from "@charan-interiors/contracts";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import { redactSecretsString } from "../../../platform/observability/logger.js";
 import {
@@ -23,14 +29,24 @@ import {
   type SwarmToolTurnUsage,
 } from "../application/swarmToolTurnAdapter.js";
 
-const OPENAI_COMPATIBLE_PROVIDERS = new Set<ProviderId>([
-  "openai",
-  "deepseek",
-  "kimi",
-  "qwen",
-  "xai",
-  "custom",
+/**
+ * Providers this adapter serves: catalog opt-in (`supportsSwarmTools`) on a provider whose chat
+ * API is plain OpenAI Chat Completions with Bearer auth. Anthropic and Gemini-family providers
+ * have their own adapters; Azure (api-key auth, deployment URLs) and Bedrock are excluded.
+ */
+const NON_OPENAI_TOOL_APIS = new Set<ProviderId>([
+  "anthropic",
+  "google",
+  "google-vertex",
+  "azure",
+  "amazon-bedrock",
 ]);
+const OPENAI_COMPATIBLE_PROVIDERS = new Set<ProviderId>(
+  PROVIDER_IDS.filter(
+    (provider) =>
+      PROVIDER_CATALOG[provider].supportsSwarmTools === true && !NON_OPENAI_TOOL_APIS.has(provider)
+  )
+);
 
 type OpenAiJsonResponse = {
   choices?: Array<{

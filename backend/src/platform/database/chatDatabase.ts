@@ -78,6 +78,32 @@ CREATE INDEX IF NOT EXISTS idx_subagent_runs_user_conv_updated
 CREATE INDEX IF NOT EXISTS idx_subagent_runs_user_parent_updated
   ON subagent_runs(user_id, parent_run_id, updated_at DESC);
 
+-- Triggers apply to existing SQLite databases without rebuilding the runs table
+-- or removing historical rows whose parent is already missing.
+CREATE TRIGGER IF NOT EXISTS subagent_runs_require_parent_insert
+BEFORE INSERT ON subagent_runs
+WHEN NOT EXISTS (
+  SELECT 1 FROM conversations WHERE id = NEW.conversation_id AND user_id = NEW.user_id
+)
+BEGIN
+  SELECT RAISE(ABORT, 'Subagent conversation not found for this user');
+END;
+
+CREATE TRIGGER IF NOT EXISTS subagent_runs_require_parent_update
+BEFORE UPDATE OF conversation_id, user_id ON subagent_runs
+WHEN NOT EXISTS (
+  SELECT 1 FROM conversations WHERE id = NEW.conversation_id AND user_id = NEW.user_id
+)
+BEGIN
+  SELECT RAISE(ABORT, 'Subagent conversation not found for this user');
+END;
+
+CREATE TRIGGER IF NOT EXISTS conversations_delete_subagent_runs
+AFTER DELETE ON conversations
+BEGIN
+  DELETE FROM subagent_runs WHERE user_id = OLD.user_id AND conversation_id = OLD.id;
+END;
+
 CREATE TABLE IF NOT EXISTS chapter_corrections (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,
@@ -186,6 +212,8 @@ CREATE TABLE IF NOT EXISTS scheduled_tasks (
   day_of_month INTEGER,
   is_active INTEGER NOT NULL DEFAULT 1,
   model_id TEXT NOT NULL,
+  custom_model TEXT,
+  custom_provider TEXT,
   effort TEXT NOT NULL CHECK(effort IN ('Low', 'Medium', 'High')),
   notifications TEXT NOT NULL CHECK(notifications IN ('Important updates', 'Failed runs only')),
   start_in_new_chat INTEGER NOT NULL DEFAULT 0,
@@ -388,6 +416,17 @@ function migrateChatDatabase(database: ChatDatabase): void {
   }
   if (!names.has("tags_json")) {
     database.exec("ALTER TABLE chat_artifacts ADD COLUMN tags_json TEXT NOT NULL DEFAULT '[]'");
+  }
+  const taskColumns = new Set(
+    (database.pragma("table_info(scheduled_tasks)") as Array<{ name: string }>).map(
+      (column) => column.name
+    )
+  );
+  if (taskColumns.size > 0 && !taskColumns.has("custom_model")) {
+    database.exec("ALTER TABLE scheduled_tasks ADD COLUMN custom_model TEXT");
+  }
+  if (taskColumns.size > 0 && !taskColumns.has("custom_provider")) {
+    database.exec("ALTER TABLE scheduled_tasks ADD COLUMN custom_provider TEXT");
   }
   const runColumns = database.pragma("table_info(scheduled_task_runs)") as Array<{ name: string }>;
   const runColumnNames = new Set(runColumns.map((column) => column.name));

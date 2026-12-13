@@ -143,18 +143,24 @@ export async function authenticatedChatFetch(
 export async function cancelSubagent(
   swarmId: string,
   agentId: string,
-  expectedUserId?: string
-): Promise<"cancelled" | "already_settled" | "unavailable"> {
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<"cancelled" | "pending" | "already_settled" | "unavailable"> {
   try {
     const response = await authenticatedChatFetch(
       `/api/chat/swarm/${encodeURIComponent(swarmId)}/agents/${encodeURIComponent(agentId)}/cancel`,
       { method: "POST" },
-      expectedUserId
+      expectedUserId,
+      getAccessToken,
+      fetcher
     );
     if (response.status === 404) return "unavailable";
     if (!response.ok) return "unavailable";
     const payload = (await response.json().catch(() => null)) as { status?: unknown } | null;
-    return payload?.status === "cancelled" || payload?.status === "already_settled"
+    return payload?.status === "pending" ||
+      payload?.status === "cancelled" ||
+      payload?.status === "already_settled"
       ? payload.status
       : "unavailable";
   } catch {

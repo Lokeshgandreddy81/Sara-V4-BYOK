@@ -14,6 +14,7 @@ import {
 import { runAnthropicToolLoop } from "../../skills/application/anthropicToolLoop.js";
 import { SubagentTypeRegistry, resolveSubagentModel } from "./subagentPrimitives.js";
 import { validateBrowserUrl, detectBrowserGate } from "./subagentBuiltinTypes.js";
+import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
 import { cancelActiveSwarmAgent } from "./activeSwarmRegistry.js";
 import {
   computeNextCronFireMs,
@@ -1788,7 +1789,8 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
   setDefaultDaemonSchedulePersister(persister);
 
   const coordinator = createSubagentToolCoordinator({
-    upstreamModelId: "gpt-6.2-sol",
+    upstreamModelId: "anthropic/claude-sonnet-5",
+    scheduledModel: { model: "openrouter/anthropic/claude-sonnet-5" },
     conversationId: "conv-daemon-cron",
     userId: "user-daemon-1",
     apiKey: "sk-test",
@@ -1812,6 +1814,7 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
     assert.equal(parsed.persistedTaskId, "persisted-task-123");
     assert.equal(createdRecords.length, 1);
     assert.equal(createdRecords[0]?.userId, "user-daemon-1");
+    assert.equal(createdRecords[0]?.input.model, "openrouter/anthropic/claude-sonnet-5");
     assert.equal(createdRecords[0]?.input.frequency, "weekdays");
     assert.equal(createdRecords[0]?.input.time, "09:30");
     assert.equal(createdRecords[0]?.input.timezone, "UTC");
@@ -1844,4 +1847,316 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
     setDefaultDaemonSchedulePersister(null);
     await coordinator.dispose();
   }
+});
+
+test("coordinator disposal preserves settled results and flushes delayed writes before reload", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-dispose-"));
+  const parentWorkspaceDir = path.join(base, "workspace");
+  await fs.mkdir(parentWorkspaceDir);
+  const db = openChatDatabase(":memory:");
+  const repo = new SubagentRunRepository(db);
+  const userId = "dispose-user";
+  const conversationId = "dispose-conversation";
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, created_at, updated_at) VALUES (?, ?, 'Title', 'model', 1, 1)"
+  ).run(conversationId, userId);
+  const write = repo.upsertRun.bind(repo);
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  t.mock.method(repo, "upsertRun", async (...args: Parameters<typeof write>) => {
+    await gate;
+    if (args[1].status === "cancelled")
+      await new Promise<void>((resolve) => setTimeout(resolve, 30));
+    return write(...args);
+  });
+
+  let aborted = false;
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId,
+    userId,
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir,
+    subagentPersistence: { userId, conversationId, repository: repo },
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unused" }),
+    runToolLoop: async ({ messages, signal }) => {
+      const prompt = String(messages[0]?.content);
+      if (prompt.includes("fail-worker")) throw new Error("fixture failure");
+      if (prompt.includes("hold-worker")) {
+        await new Promise<void>((resolve) => {
+          signal?.addEventListener(
+            "abort",
+            () => {
+              aborted = true;
+              resolve();
+            },
+            { once: true }
+          );
+        });
+      }
+      return { finalText: "Verified answer" };
+    },
+  });
+  t.after(async () => {
+    release();
+    await coordinator.dispose();
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+  });
+
+  for (const role of ["done", "fail", "hold"]) {
+    const result = await coordinator.executeTool("invoke_subagent", {
+      TypeName: "research",
+      Role: role,
+      Prompt: role + "-worker",
+      Workspace: "branch",
+    });
+    assert.ok(!result.isError, result.content);
+    if (role !== "hold") await coordinator.waitForPendingWakeup();
+  }
+
+  const snapshot = coordinator.finalizeUiProjection("completed");
+  assert.deepEqual(
+    snapshot?.agents.map((a) => a.status),
+    ["completed", "failed", "cancelled"]
+  );
+  const disposing = coordinator.dispose();
+  release();
+  await disposing;
+
+  assert.ok(aborted);
+  assert.deepEqual(coordinator.getSwarmStateSnapshot(), snapshot);
+  assert.deepEqual(
+    coordinator.listDirectRecords().map((a) => a.status),
+    ["completed", "failed", "killed"]
+  );
+  assert.deepEqual(await fs.readdir(path.join(base, "subagents")), []);
+  const runs = await new SubagentRunRepository(db).listByConversation(userId, conversationId);
+  assert.equal(runs.length, 3);
+  for (const agent of snapshot!.agents) {
+    const stored = runs.find((row) => row.id === agent.id);
+    assert.equal(stored?.status, agent.status);
+    assert.equal(stored?.summary, agent.summary);
+    assert.ok(stored?.finishedAt);
+  }
+  assert.equal(
+    runs.find((row) => row.role === "done")?.messages.at(-1)?.content,
+    "Verified answer"
+  );
+  assert.match(runs.find((row) => row.role === "fail")?.error ?? "", /fixture failure/);
+});
+
+test("the coordinator consumes a durable stop and confirms it only after worker abort", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-stop-"));
+  const db = openChatDatabase(path.join(base, "shared.sqlite"));
+  const workerDb = openChatDatabase(path.join(base, "shared.sqlite"));
+  const requester = new SubagentRunRepository(db);
+  const userId = "stop-user",
+    conversationId = "stop-conversation";
+  db.prepare(
+    "INSERT INTO conversations (id,user_id,title,model,created_at,updated_at) VALUES (?,?,'Title','model',1,1)"
+  ).run(conversationId, userId);
+  let aborted = false;
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId,
+    userId,
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "workspace"),
+    subagentPersistence: {
+      userId,
+      conversationId,
+      repository: new SubagentRunRepository(workerDb),
+    },
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unused" }),
+    runToolLoop: async ({ signal }) => {
+      await new Promise<void>((resolve) =>
+        signal?.addEventListener(
+          "abort",
+          () => {
+            aborted = true;
+            resolve();
+          },
+          { once: true }
+        )
+      );
+      return { finalText: "Late completion" };
+    },
+  });
+  t.after(async () => {
+    await coordinator.dispose();
+    workerDb.close();
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+  });
+  await coordinator.executeTool("invoke_subagent", { Role: "Worker", Prompt: "Hold." });
+  const id = coordinator.listDirectRecords()[0]!.conversationId;
+  const until = Date.now() + 5000;
+  while (!(await requester.getRun(userId, id)) && Date.now() < until)
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  const parentRunId = (await requester.getRun(userId, id))!.parentRunId!;
+  assert.equal(await requester.requestCancel(userId, parentRunId, id), "pending");
+  while ((await requester.getRun(userId, id))?.status !== "cancelled" && Date.now() < until)
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  assert.equal(aborted, true);
+  assert.equal(await requester.requestCancel(userId, parentRunId, id), "cancelled");
+  assert.equal(coordinator.getSwarmStateSnapshot()?.agents[0]?.status, "cancelled");
+});
+
+test("coordinator carries provider, catalog ID and price version and enforces hard-dollar bounds", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-pricing-"));
+  t.after(async () => {
+    await fs.rm(base, { recursive: true, force: true });
+  });
+
+  const azureCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "azure",
+    conversationId: "pricing-azure",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "azure"),
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => ({
+      finalText: "Azure check complete.",
+      usage: {
+        inputTokens: 1_000_000,
+        outputTokens: 0,
+        totalTokens: 1_000_000,
+        billedCostUsd: 2.15,
+      },
+    }),
+  });
+  t.after(() => azureCoord.dispose());
+
+  const azureInvoke = await azureCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Azure Analyst",
+    Prompt: "Run check",
+    Model: "inherit",
+  });
+  assert.ok(!azureInvoke.isError, azureInvoke.content);
+  while (azureCoord.hasActiveSubagents()) await azureCoord.waitForPendingWakeup();
+
+  const azureSnap = azureCoord.getSwarmStateSnapshot();
+  const azureAgent = azureSnap?.agents[0];
+  assert.equal(azureAgent?.providerId, "azure");
+  assert.equal(azureAgent?.catalogModelId, "azure/kimi-k3.1-pro");
+  assert.ok(azureAgent?.pricingVersion);
+  assert.equal(azureAgent?.pricingStatus, "estimated");
+  assert.equal(azureAgent?.estimatedCostUsd, 2.3);
+  assert.equal(azureAgent?.unpricedTokens, 0);
+  assert.equal(azureAgent?.billedCostUsd, 2.15);
+  assert.equal(azureCoord.getBudgetSnapshot().costUsd, 2.3);
+  assert.equal(azureCoord.getBudgetSnapshot().billedCostUsd, 2.15);
+  assert.equal(azureCoord.getBudgetSnapshot().unpricedTokens, 0);
+
+  let customCalls = 0;
+  const customStrictCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "custom",
+    conversationId: "pricing-custom-strict",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "custom-strict"),
+    hardDollarMode: true,
+    maxRunCostUsd: 1,
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => {
+      customCalls += 1;
+      return { finalText: "Should not run" };
+    },
+  });
+  t.after(() => customStrictCoord.dispose());
+
+  const denied = await customStrictCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Custom Worker",
+    Prompt: "Should stop before dispatch",
+    Model: "inherit",
+  });
+  assert.equal(denied.isError, true);
+  assert.match(denied.content, /Hard-dollar budget mode stopped/);
+  assert.equal(customCalls, 0);
+
+  const customOpenCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "custom",
+    conversationId: "pricing-custom-open",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "custom-open"),
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => ({
+      finalText: "Unpriced custom complete.",
+      usage: { inputTokens: 600, outputTokens: 400, totalTokens: 1_000 },
+    }),
+  });
+  t.after(() => customOpenCoord.dispose());
+
+  const openInvoke = await customOpenCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Custom Unpriced",
+    Prompt: "Measure unpriced usage",
+    Model: "inherit",
+  });
+  assert.ok(!openInvoke.isError, openInvoke.content);
+  while (customOpenCoord.hasActiveSubagents()) await customOpenCoord.waitForPendingWakeup();
+
+  const customSnap = customOpenCoord.getSwarmStateSnapshot()?.agents[0];
+  assert.equal(customSnap?.providerId, "custom");
+  assert.equal(customSnap?.pricingStatus, "unpriced");
+  assert.equal(customSnap?.estimatedCostUsd, undefined);
+  assert.equal(customSnap?.unpricedTokens, 1_000);
+  assert.equal(customOpenCoord.getBudgetSnapshot().tokensUsed, 1_000);
+  assert.equal(customOpenCoord.getBudgetSnapshot().unpricedTokens, 1_000);
+  assert.equal(customOpenCoord.getBudgetSnapshot().costUsd, 0);
+  assert.equal(customOpenCoord.getBudgetSnapshot().pricingStatus, "unpriced");
+
+  const boundPrompts: string[] = [];
+  const customBoundedCoord = createSubagentToolCoordinator({
+    upstreamModelId: "kimi-k3.1-pro",
+    providerId: "custom",
+    conversationId: "pricing-custom-bounded",
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "custom-bounded"),
+    hardDollarMode: true,
+    maxRunCostUsd: 1,
+    requestUnknownRateBound: ({ providerId, modelId }) => {
+      boundPrompts.push(`${providerId}:${modelId}`);
+      return { inputUsdPerMillion: 1, outputUsdPerMillion: 2 };
+    },
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "" }),
+    runToolLoop: async () => ({
+      finalText: "Bounded custom complete.",
+      usage: { inputTokens: 500_000, outputTokens: 250_000, totalTokens: 750_000 },
+    }),
+  });
+  t.after(() => customBoundedCoord.dispose());
+
+  const boundedInvoke = await customBoundedCoord.executeTool("invoke_subagent", {
+    TypeName: "self",
+    Role: "Bounded Custom",
+    Prompt: "Run with explicit bound",
+    Model: "inherit",
+  });
+  assert.ok(!boundedInvoke.isError, boundedInvoke.content);
+  while (customBoundedCoord.hasActiveSubagents()) await customBoundedCoord.waitForPendingWakeup();
+  assert.deepEqual(boundPrompts, ["custom:kimi-k3.1-pro"]);
+  assert.equal(customBoundedCoord.getBudgetSnapshot().costUsd, 1);
+  assert.equal(customBoundedCoord.getBudgetSnapshot().unpricedTokens, 0);
+  assert.equal(customBoundedCoord.getSwarmStateSnapshot()?.agents[0]?.estimatedCostUsd, 1);
 });

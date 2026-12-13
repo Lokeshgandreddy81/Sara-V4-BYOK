@@ -38,7 +38,7 @@ const [
   { SkillRepository },
   { compactConversation },
   { SubagentRunRepository },
-  { processChatStream },
+  { processChat, processChatStream },
   { createSubagentToolCoordinator },
 ] = await Promise.all([
   import("../../../app.js"),
@@ -664,6 +664,60 @@ test("skill specialists stay context-only and receive live steering via send_mes
   assert.match(result.content, /code inspection was unavailable/);
 });
 
+test("missing approval channels deny writes in non-streaming and background chat", async (t) => {
+  setSkillRepository(new SkillRepository(getChatDatabase()));
+  const userId = "permission-owner";
+  const conv = await new ConversationRepository().create(
+    userId,
+    "Permission checks",
+    "claude-sonnet-5.5"
+  );
+  const { workspaceDir } = initSandbox(conv.id, []);
+  const payload = {
+    model: "claude-sonnet-5.5",
+    conversationId: conv.id,
+    swarmMode: "off" as const,
+    messages: [{ role: "user" as const, content: "Write a note." }],
+  };
+  const options = {
+    userId,
+    injectedApiKey: "sk-ant-fixture",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  };
+  const call = {
+    id: "write_note",
+    name: "Write",
+    input: { path: "permission-check.txt", content: "unauthorized" },
+  };
+  const outcomes: string[] = [];
+  let turns = 0;
+  t.mock.method(globalThis, "fetch", async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body)) as { stream?: boolean; messages: unknown[] };
+    if (++turns % 2 === 1) {
+      return body.stream
+        ? anthropicSseToolTurn([call])
+        : Response.json({
+            id: "msg_write",
+            type: "message",
+            role: "assistant",
+            content: [{ type: "tool_use", ...call }],
+            stop_reason: "tool_use",
+            usage: { input_tokens: 10, output_tokens: 8 },
+          });
+    }
+    outcomes.push(JSON.stringify(body.messages.at(-1)));
+    return body.stream
+      ? anthropicSseTextTurn("Write denied.")
+      : anthropicJsonResponse("Write denied.");
+  });
+  await processChat(payload, options);
+  await processChatStream(payload, { ...options, permissionMode: "ask" }, () => undefined);
+  await processChatStream(payload, { ...options, onProgress: () => undefined }, () => undefined);
+  assert.equal(outcomes.length, 3);
+  for (const outcome of outcomes) assert.match(outcome, /no interactive approval handler/);
+  assert.equal(fs.existsSync(path.join(workspaceDir, call.input.path)), false);
+});
+
 test("run_workflow inside processChatStream executes llm() via runWorkflowLlm and generateMultiProviderChat", async (t) => {
   const db = getChatDatabase();
   const skillRepo = new SkillRepository(db);
@@ -726,6 +780,7 @@ set_result({"answer": answer})
       messages: [{ role: "user", content: "Run a quick workflow calculation." }],
     },
     {
+      permissionMode: "auto",
       userId,
       injectedApiKey: "sk-ant-fixture",
       injectedBaseUrl: "https://1.1.1.1/v1",
@@ -837,6 +892,27 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
     }
   );
   assert.equal(attackerRes.status, 404);
+
+  // Same owner, different conversation. Client context cannot reparent a stored run.
+  const second = await convRepo.create("owner-a", "Second thread", "claude-sonnet-5.5");
+  const original = await subRepo.getRun("owner-a", "sub-hist-1");
+  const mismatch = await nativeFetch(
+    `${apiBase}/chat/conversations/${second.id}/subagents/sub-hist-1/message`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer test-access-token:owner-a",
+        "Content-Type": "application/json",
+        "x-provider-key": "sk-ant-fixture",
+        "x-provider-base-url": "https://1.1.1.1/v1",
+      },
+      body: JSON.stringify({ message: "New task", agentContext: { name: "Code Auditor" } }),
+    }
+  );
+  assert.equal(mismatch.status, 404);
+  assert.equal(capturedProviderCalls.length, 0);
+  assert.deepEqual(await subRepo.getRun("owner-a", "sub-hist-1"), original);
+  assert.deepEqual(await subRepo.listByConversation("owner-a", second.id), []);
 
   // 3. Empty message returns 400
   const emptyRes = await nativeFetch(
@@ -970,7 +1046,7 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
     await coordinator.dispose();
   }
 
-  // 5. Historical subagent follow-up persists messages, invokes provider, and updates summary
+  // 5. Historical replies are linked attempts and leave the settled run intact.
   const histRes = await nativeFetch(
     `${apiBase}/chat/conversations/${ownerConv.id}/subagents/sub-hist-1/message`,
     {
@@ -990,6 +1066,8 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
     status: string;
     reply: string;
     run: {
+      id: string;
+      parentAgentId: string;
       summary: string | null;
       status: string;
       messages: Array<{ role: string; content: string }>;
@@ -1016,10 +1094,30 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
   );
   assert.match(JSON.stringify(capturedProviderCalls[0]!.messages), /Which file had issue #2\?/);
 
-  const persistedAfter = await subRepo.getRun("owner-a", "sub-hist-1");
-  assert.ok(persistedAfter);
-  assert.equal(persistedAfter.messages.length, 3);
-  assert.equal(persistedAfter.summary, "Issue #2 is in chat.routes.ts.");
+  assert.match(histBody.run.id, /^followup-[0-9a-f-]{36}$/);
+  assert.equal(histBody.run.parentAgentId, "sub-hist-1");
+  assert.deepEqual(await subRepo.getRun("owner-a", "sub-hist-1"), original);
+  assert.deepEqual(await subRepo.getRun("owner-a", histBody.run.id), histBody.run);
+  const next = await nativeFetch(
+    `${apiBase}/chat/conversations/${ownerConv.id}/subagents/sub-hist-1/message`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer test-access-token:owner-a",
+        "Content-Type": "application/json",
+        "x-provider-key": "sk-ant-fixture",
+        "x-provider-base-url": "https://1.1.1.1/v1",
+      },
+      body: JSON.stringify({ message: "What about the next issue?" }),
+    }
+  );
+  assert.equal(next.status, 200);
+  const nextBody = (await next.json()) as typeof histBody;
+  assert.notEqual(nextBody.run.id, histBody.run.id);
+  assert.equal(nextBody.run.parentAgentId, "sub-hist-1");
+  assert.deepEqual(nextBody.run.messages.slice(0, 3), histBody.run.messages);
+  assert.equal(nextBody.run.messages.length, 5);
+  assert.deepEqual(await subRepo.getRun("owner-a", histBody.run.id), histBody.run);
 
   // 6. Legacy swarm specialist stored in conversation metadata (not in subagent_runs) can still receive follow-ups
   await convRepo.appendMessage("owner-a", ownerConv.id, {

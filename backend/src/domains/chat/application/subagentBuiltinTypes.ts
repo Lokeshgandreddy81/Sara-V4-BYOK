@@ -1,7 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import net from "node:net";
+import { PROVIDER_CATALOG } from "@charan-interiors/contracts";
 import { createWorkspaceFileTools } from "./swarmWorkspaceTools.js";
+import { fetchProvider } from "../providers/llm.service.js";
+import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 
 export type BuiltinSubagentTypeName =
   "self" | "research" | "planner" | "ai-architect" | "deployment-expert" | "performance-optimizer";
@@ -429,6 +432,20 @@ async function createPlaywrightBrowserDriver(): Promise<BrowserSubagentDriver> {
   };
 }
 
+/** The run's Google BYOK credential used for image generation; never a host-owned key. */
+export interface GoogleImageCredential {
+  apiKey: string;
+  baseUrl?: string | undefined;
+}
+
+type ImagenPredictResponse = {
+  predictions?: Array<{ bytesBase64Encoded?: unknown; mimeType?: unknown }>;
+};
+
+/**
+ * Generates one image with Imagen through the caller's Google BYOK credential. Requests go
+ * through `fetchProvider` so the validated endpoint keeps SSRF and DNS-pinning protection.
+ */
 export async function generateImageWithGemini(params: {
   prompt: string;
   aspectRatio?: string;
@@ -436,39 +453,43 @@ export async function generateImageWithGemini(params: {
   apiKey?: string | undefined;
   baseUrl?: string | undefined;
 }): Promise<{ bytes: Uint8Array; mimeType: string }> {
-  const apiKey = params.apiKey?.trim() || process.env["GEMINI_API_KEY"]?.trim();
-  if (!apiKey) {
+  const apiKey = params.apiKey?.trim();
+  if (!isValidApiKey(apiKey)) {
     throw new Error(
-      "Image generation requires a Google Gemini API key or a configured imageGenerator."
+      "Image generation requires your Google Gemini API key. Connect it in Customize → Providers."
     );
   }
-  const { GoogleGenAI } = await import("@google/genai");
-  const ai = new GoogleGenAI({
-    apiKey,
-    ...(params.baseUrl?.trim()
-      ? { httpOptions: { baseUrl: params.baseUrl.trim(), apiVersion: "" } }
-      : {}),
-  });
+  const baseUrl = normalizeBaseUrl(
+    params.baseUrl?.trim() || PROVIDER_CATALOG.google.defaultBaseUrl
+  );
   const model = process.env["SUBAGENT_IMAGE_MODEL"]?.trim() || "imagen-3.0-generate-002";
-  const response = await ai.models.generateImages({
-    model,
-    prompt: params.prompt,
-    config: {
-      numberOfImages: 1,
-      outputMimeType: "image/png",
-      ...(params.aspectRatio ? { aspectRatio: params.aspectRatio } : {}),
-    },
+  const response = await fetchProvider(`${baseUrl}/models/${encodeURIComponent(model)}:predict`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+    body: JSON.stringify({
+      instances: [{ prompt: params.prompt }],
+      parameters: {
+        sampleCount: 1,
+        outputOptions: { mimeType: "image/png" },
+        ...(params.aspectRatio ? { aspectRatio: params.aspectRatio } : {}),
+      },
+    }),
+    signal: params.signal,
   });
-  if (params.signal.aborted) {
-    throw new DOMException("Aborted", "AbortError");
+  if (!response.ok) {
+    // Never reflect the upstream body: it can echo request details.
+    throw new Error(`Google image generation failed (${response.status}).`);
   }
-  const b64 = response.generatedImages?.[0]?.image?.imageBytes;
+  const payload = (await response.json()) as ImagenPredictResponse;
+  const prediction = payload.predictions?.[0];
+  const b64 =
+    typeof prediction?.bytesBase64Encoded === "string" ? prediction.bytesBase64Encoded : "";
   if (!b64) {
     throw new Error("Image generation returned no image bytes.");
   }
   return {
     bytes: Buffer.from(b64, "base64"),
-    mimeType: "image/png",
+    mimeType: typeof prediction?.mimeType === "string" ? prediction.mimeType : "image/png",
   };
 }
 
@@ -531,6 +552,7 @@ export function createBuiltinSubagentToolkit(params: {
   webSearchFn?: WebSearchFn | undefined;
   browserDriverFactory?: (() => Promise<BrowserSubagentDriver>) | undefined;
   imageGeneratorFn?: ImageGeneratorFn | undefined;
+  googleImageCredential?: GoogleImageCredential | undefined;
 }): BuiltinSubagentToolkit {
   const allowed = new Set(params.authorizedToolNames);
   const isBrowserCapable = [...allowed].some((name) => name.startsWith("browser_"));
@@ -778,6 +800,8 @@ export function createBuiltinSubagentToolkit(params: {
                 prompt,
                 ...(aspectRatio ? { aspectRatio } : {}),
                 signal,
+                apiKey: params.googleImageCredential?.apiKey,
+                baseUrl: params.googleImageCredential?.baseUrl,
               });
           await fs.mkdir(path.dirname(fullPath), { recursive: true });
           await fs.writeFile(fullPath, generated.bytes);

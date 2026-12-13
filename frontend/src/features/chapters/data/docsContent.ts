@@ -1,3 +1,5 @@
+import { PROVIDER_CATALOG, PROVIDER_IDS } from "@charan-interiors/contracts";
+
 export const gettingStartedSteps = [
   {
     id: "install",
@@ -15,7 +17,7 @@ export const gettingStartedSteps = [
     id: "chat",
     number: "03",
     title: "Start a chat",
-    description: "Open Chat or call POST /api/chat with a model and message.",
+    description: "Open Chat or call POST /api/chat/stream with a model and message.",
   },
   {
     id: "document",
@@ -49,13 +51,18 @@ export const docConcepts = [
   },
 ];
 
-export const docProviders = ["Anthropic", "OpenAI", "Google Gemini", "DeepSeek"];
+export const docProviders = PROVIDER_IDS.map((id) => PROVIDER_CATALOG[id].name);
 
 export const docApiEndpoints = [
   {
     method: "POST",
+    path: "/api/chat/stream",
+    summary: "Streaming multi-provider chat (server-sent events)",
+  },
+  {
+    method: "POST",
     path: "/api/chat",
-    summary: "Multi-provider conversational chat",
+    summary: "Multi-provider chat, single JSON response",
   },
   {
     method: "POST",
@@ -72,6 +79,7 @@ export const docApiEndpoints = [
 export const docEnvVars = [
   { name: "PORT", defaultValue: "3000" },
   { name: "BYOK_ENCRYPTION_KEY", defaultValue: "None" },
+  { name: "OPENROUTER_FREE_API_KEY", defaultValue: "None" },
   { name: "SANDBOX_MODE", defaultValue: "docker" },
 ];
 
@@ -80,7 +88,7 @@ export const docFaqs = [
     id: "faq-byok-model",
     question: "How do I connect a model provider?",
     answer:
-      "Save your key in Customize or send it with x-provider-key. Saved keys are encrypted at rest and decrypted only for the request.",
+      "Save your key in Customize or send it with x-provider-key. Signed in, saved keys are encrypted at rest in your account vault and decrypted only for the request. Signed out, keys stay in this tab's memory and are never written to browser storage.",
   },
   {
     id: "faq-scanned-pdfs",

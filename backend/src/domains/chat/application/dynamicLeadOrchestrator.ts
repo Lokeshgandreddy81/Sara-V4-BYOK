@@ -1,3 +1,4 @@
+import { createSpecialistBudget, type SpecialistBudgetOptions } from "./specialistBudget.js";
 import { CHAT_AGENT_ARCHETYPES } from "@charan-interiors/contracts";
 import type {
   ChatAgentMessage,
@@ -22,9 +23,13 @@ import { formatEnvelopeForPrompt, parseSpecialistEnvelope } from "./specialistEn
 import { EvidenceLedger } from "./evidenceLedger.js";
 import { SwarmBudgetClock } from "./swarmBudgetClock.js";
 import {
+  accumulateSubagentAccounting,
+  calculateCallCostAccounting,
   estimateRunCostUsd,
+  resolveCatalogModelPricing,
   resolveSameProviderFallbackModel,
   resolveSwarmModelTier,
+  type ModelPricingRates,
 } from "./swarmModelTier.js";
 import { SharedArtifactStore, createSharedArtifactTools } from "./sharedArtifactStore.js";
 import { registerActiveSwarm } from "./activeSwarmRegistry.js";
@@ -805,6 +810,8 @@ export interface DynamicLeadLimits {
   maxFollowupsPerAgent?: number;
   maxTotalTokens?: number;
   maxCostUsd?: number;
+  hardDollarMode?: boolean;
+  requestUnknownRateBound?: SpecialistBudgetOptions["requestUnknownRateBound"];
 }
 
 export interface DynamicLeadOrchestratorParams {
@@ -836,6 +843,7 @@ export interface DynamicLeadOrchestratorParams {
     signal: AbortSignal;
     remainingBudgetMs: () => number;
     budgetLimits?: SwarmToolSessionBudgetLimits | undefined;
+    reserveModelCall?: import("./specialistBudget.js").ReserveModelCall | undefined;
     onModelCall?: (usage: NonNullable<LlmGenerateResult["usage"]> | null) => void;
     onToolEvent?: (event: {
       toolCallId: string;
@@ -886,12 +894,36 @@ export async function runDynamicLeadOrchestrator(
   );
   const maxTotalTokens = Math.max(1_000, params.limits?.maxTotalTokens ?? DEFAULT_MAX_RUN_TOKENS);
   const maxCostUsd = Math.max(0.01, params.limits?.maxCostUsd ?? DEFAULT_MAX_RUN_COST_USD);
-  const isCostBudgetExceeded = () =>
+  const hardDollarMode =
+    params.limits?.hardDollarMode ??
+    process.env["SWARM_HARD_DOLLAR_MODE"]?.trim().toLowerCase() === "true";
+  const baseCatalogModelId =
+    params.baseParams.modelId === "custom-model" ? undefined : params.baseParams.modelId;
+  const baseAccountingModelId =
+    params.baseParams.modelId === "custom-model" && params.baseParams.customModel
+      ? params.baseParams.customModel
+      : params.baseParams.modelId;
+  const estimatedCost = () =>
     estimateRunCostUsd({
-      modelId: params.baseParams.modelId,
+      modelId: baseAccountingModelId,
+      catalogModelId: baseCatalogModelId,
+      providerId: params.adapter.providerId,
       inputTokens: params.telemetry.usage.inputTokens,
       outputTokens: params.telemetry.usage.outputTokens,
-    }) >= maxCostUsd;
+    });
+  const isCostBudgetExceeded = () => estimatedCost() >= maxCostUsd;
+  const runBudgeted = createSpecialistBudget(
+    () => ({
+      tokens: maxTotalTokens - params.telemetry.usage.totalTokens,
+      usd: maxCostUsd - estimatedCost(),
+    }),
+    {
+      hardDollarMode,
+      ...(params.limits?.requestUnknownRateBound
+        ? { requestUnknownRateBound: params.limits.requestUnknownRateBound }
+        : {}),
+    }
+  );
   const sharedArtifactStore = new SharedArtifactStore();
   const evidenceLedger = new EvidenceLedger(performance.now());
   const agents: ChatSubagentNode[] = [];
@@ -1390,63 +1422,127 @@ export async function runDynamicLeadOrchestrator(
         const allowedCapabilities: Array<"workspace_files"> = [];
         const recordAgentUsage = (
           usage:
-            { inputTokens?: number; outputTokens?: number; totalTokens?: number } | null | undefined
+            | {
+                inputTokens?: number;
+                outputTokens?: number;
+                totalTokens?: number;
+                billedCostUsd?: number;
+              }
+            | null
+            | undefined,
+          callTarget: {
+            modelId: string;
+            catalogModelId?: string | undefined;
+            providerId: typeof params.adapter.providerId;
+          },
+          rateBound?: ModelPricingRates
         ) => {
           if (!usage) return;
-          const inputTokens = usage.inputTokens ?? 0;
-          const outputTokens = usage.outputTokens ?? 0;
-          const totalTokens = usage.totalTokens ?? inputTokens + outputTokens;
-          const prev = thread.node.usage;
-          thread.node.usage = {
-            inputTokens: (prev?.inputTokens ?? 0) + inputTokens,
-            outputTokens: (prev?.outputTokens ?? 0) + outputTokens,
-            totalTokens: (prev?.totalTokens ?? 0) + totalTokens,
-          };
-        };
-        const executeSpecialist = async (callParams: LlmGenerateParams) => {
-          if (callParams.modelId) {
-            thread.node.modelId = callParams.modelId;
-          }
-          if (!params.runAgentSession) {
-            params.telemetry.totalModelCalls += 1;
-            const res = await params.generateChat(callParams);
-            recordUsage(params.telemetry, res.usage ?? null);
-            recordAgentUsage(res.usage ?? null);
-            return res;
-          }
-          let sessionModelCallsRecorded = 0;
-          const res = await params.runAgentSession({
-            runId: params.swarmId,
-            slotIndex: thread.slotIndex,
-            agentId,
-            sessionId: `${params.swarmId}-${agentId}`,
-            allowedCapabilities,
-            extraTools,
-            evidenceLedger,
-            params: callParams,
-            signal: thread.controller.signal,
-            remainingBudgetMs: () => params.budgetClock.remainingPreSynthesisMs(),
-            budgetLimits: deriveSpecialistBudgetLimits(
-              params.budgetClock.remainingPreSynthesisMs()
-            ),
-            onModelCall: (usage) => {
-              sessionModelCallsRecorded += 1;
-              params.telemetry.totalModelCalls += 1;
-              recordUsage(params.telemetry, usage);
-              recordAgentUsage(usage);
-            },
-            onToolEvent: (event) => emitToolEvent(thread.node, event),
-            onWrapUp: () => {
-              params.telemetry.tools.forcedWrapUpSlots =
-                (params.telemetry.tools.forcedWrapUpSlots ?? 0) + 1;
-            },
+          const callAccounting = calculateCallCostAccounting({
+            modelId: callTarget.modelId,
+            catalogModelId: callTarget.catalogModelId,
+            providerId: callTarget.providerId,
+            inputTokens: usage.inputTokens,
+            outputTokens: usage.outputTokens,
+            totalTokens: usage.totalTokens,
+            billedCostUsd: usage.billedCostUsd,
+            rateBound,
           });
-          if (sessionModelCallsRecorded === 0) {
-            params.telemetry.totalModelCalls += 1;
-            recordUsage(params.telemetry, res.usage ?? null);
-            recordAgentUsage(res.usage ?? null);
+          const merged = accumulateSubagentAccounting(thread.node, callAccounting);
+          if (merged.modelId) thread.node.modelId = merged.modelId;
+          if (merged.providerId) thread.node.providerId = merged.providerId;
+          if (merged.catalogModelId) thread.node.catalogModelId = merged.catalogModelId;
+          if (merged.usage) thread.node.usage = merged.usage;
+          if (merged.pricingStatus) thread.node.pricingStatus = merged.pricingStatus;
+          if (merged.pricingVersion) thread.node.pricingVersion = merged.pricingVersion;
+          if (merged.estimatedCostUsd !== undefined) {
+            thread.node.estimatedCostUsd = merged.estimatedCostUsd;
           }
-          return res;
+          if (merged.unpricedTokens !== undefined) {
+            thread.node.unpricedTokens = merged.unpricedTokens;
+          }
+          if (merged.billedCostUsd !== undefined) {
+            thread.node.billedCostUsd = merged.billedCostUsd;
+          } else {
+            delete thread.node.billedCostUsd;
+          }
+        };
+        const executeSpecialist = (requested: LlmGenerateParams) => {
+          const accountingModelId =
+            requested.modelId === "custom-model" && requested.customModel
+              ? requested.customModel
+              : requested.modelId;
+          const catalogModelId =
+            requested.modelId === "custom-model" ? undefined : requested.modelId;
+          const callTarget = {
+            modelId: accountingModelId,
+            catalogModelId,
+            providerId: params.adapter.providerId,
+          };
+          const pricingMeta = resolveCatalogModelPricing(callTarget);
+          thread.node.providerId = pricingMeta.providerId ?? params.adapter.providerId;
+          if (pricingMeta.catalogModelId) {
+            thread.node.catalogModelId = pricingMeta.catalogModelId;
+          }
+          if (pricingMeta.pricingVersion) {
+            thread.node.pricingVersion = pricingMeta.pricingVersion;
+          }
+          if (!thread.node.usage) {
+            thread.node.pricingStatus = pricingMeta.pricingStatus;
+          }
+          return runBudgeted(
+            callTarget,
+            requested.maxOutputTokens ?? 2048,
+            // Both generation paths already publish usage through telemetry.
+            () => {},
+            async (maxOutputTokens, reserveModelCall, resolvedBound) => {
+              const callParams = { ...requested, maxOutputTokens };
+              if (accountingModelId) {
+                thread.node.modelId = accountingModelId;
+              }
+              if (!params.runAgentSession) {
+                params.telemetry.totalModelCalls += 1;
+                const res = await params.generateChat(callParams);
+                recordUsage(params.telemetry, res.usage ?? null);
+                recordAgentUsage(res.usage ?? null, callTarget, resolvedBound);
+                return res;
+              }
+              let sessionModelCallsRecorded = 0;
+              const res = await params.runAgentSession({
+                runId: params.swarmId,
+                slotIndex: thread.slotIndex,
+                agentId,
+                sessionId: `${params.swarmId}-${agentId}`,
+                allowedCapabilities,
+                extraTools,
+                evidenceLedger,
+                params: callParams,
+                reserveModelCall,
+                signal: thread.controller.signal,
+                remainingBudgetMs: () => params.budgetClock.remainingPreSynthesisMs(),
+                budgetLimits: deriveSpecialistBudgetLimits(
+                  params.budgetClock.remainingPreSynthesisMs()
+                ),
+                onModelCall: (usage) => {
+                  sessionModelCallsRecorded += 1;
+                  params.telemetry.totalModelCalls += 1;
+                  recordUsage(params.telemetry, usage);
+                  recordAgentUsage(usage, callTarget, resolvedBound);
+                },
+                onToolEvent: (event) => emitToolEvent(thread.node, event),
+                onWrapUp: () => {
+                  params.telemetry.tools.forcedWrapUpSlots =
+                    (params.telemetry.tools.forcedWrapUpSlots ?? 0) + 1;
+                },
+              });
+              if (sessionModelCallsRecorded === 0) {
+                params.telemetry.totalModelCalls += 1;
+                recordUsage(params.telemetry, res.usage ?? null);
+                recordAgentUsage(res.usage ?? null, callTarget, resolvedBound);
+              }
+              return res;
+            }
+          );
         };
         let transientRetryUsed = false;
         const executeWithTransientRetry = async (callParams: LlmGenerateParams) => {
@@ -1856,6 +1952,10 @@ export async function runDynamicLeadOrchestrator(
           setAgentStatus(thread, "timed_out", "Queued specialist reached the synthesis deadline.");
           return;
         }
+      }
+      if (params.telemetry.usage.totalTokens >= maxTotalTokens || isCostBudgetExceeded()) {
+        setAgentStatus(thread, "failed", "Specialist budget exhausted while queued.");
+        return;
       }
       const resolvedContext = handoffContext(handoffIds, agentId, allowPartialHandoff);
       if (resolvedContext === null || circuitBreakerTripped) {

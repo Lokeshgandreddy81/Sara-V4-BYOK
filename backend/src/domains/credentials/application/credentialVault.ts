@@ -2,9 +2,15 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { ProviderId } from "@charan-interiors/contracts";
+import { PROVIDER_CATALOG, type ProviderId } from "@charan-interiors/contracts";
+import { normalizeBaseUrl } from "../../../platform/config/index.js";
+import { logEvent } from "../../../platform/observability/logger.js";
 import { getDatabaseClient } from "../../../platform/database/databaseClient.js";
 import { AppError } from "../../../platform/errors/errors.js";
+import {
+  BYOK_ENCRYPTION_KEY_PATTERN,
+  isProductionRuntime,
+} from "../../../platform/config/startupCheck.js";
 
 export class CredentialDecryptionError extends AppError {
   public override readonly cause?: unknown;
@@ -40,7 +46,7 @@ export function secureWipeBuffer(buf: Buffer | Uint8Array | null | undefined): v
 export function getEncryptionKey(): Buffer {
   const configured = process.env["BYOK_ENCRYPTION_KEY"]?.trim();
   if (configured) {
-    if (!/^[A-Za-z0-9+/]{43}=$/.test(configured)) {
+    if (!BYOK_ENCRYPTION_KEY_PATTERN.test(configured)) {
       throw new Error("BYOK_ENCRYPTION_KEY must be a base64-encoded 32-byte key.");
     }
     const key = Buffer.from(configured, "base64");
@@ -49,7 +55,7 @@ export function getEncryptionKey(): Buffer {
     }
     return key;
   }
-  if (process.env["NODE_ENV"] === "production") {
+  if (isProductionRuntime()) {
     throw new Error("BYOK_ENCRYPTION_KEY is required in production.");
   }
   const dir =
@@ -145,133 +151,6 @@ export function getFallbackEncryptionKeys(): Buffer[] {
 }
 
 /**
- * Agent 3 & 4: Cryptographic Envelope & Hierarchical Key Derivation (HKDF - RFC 5869).
- * Derives tenant- or user-scoped 32-byte Data Encryption Keys (DEKs) deterministically from
- * the root master key without repeated KMS roundtrips.
- */
-export function deriveTenantDek(masterKey: Buffer, tenantId: string, salt?: Buffer): Buffer {
-  const effectiveSalt = salt ?? Buffer.alloc(32, 0);
-  const info = Buffer.from(`openedup-byok-dek:${tenantId}`, "utf8");
-  return Buffer.from(crypto.hkdfSync("sha256", masterKey, effectiveSalt, info, 32));
-}
-
-/**
- * Agent 3: In-Memory Cryptographic Materials Cache (CMC).
- * Caches derived cryptographic keys with a strictly enforced TTL and max-operation counter,
- * reducing latency by 99% and preventing KMS API throttling.
- */
-interface CachedDekEntry {
-  dek: Buffer;
-  expiresAt: number;
-  operationsRemaining: number;
-}
-
-export class CryptographicMaterialsCache {
-  private static cache = new Map<string, CachedDekEntry>();
-  private static readonly DEFAULT_TTL_MS = 5 * 60 * 1000; // 5 minutes
-  private static readonly DEFAULT_MAX_OPS = 5000;
-  private static readonly MAX_ENTRIES = 10000;
-
-  public static get(cacheKey: string): Buffer | null {
-    const entry = this.cache.get(cacheKey);
-    if (!entry) return null;
-
-    if (Date.now() > entry.expiresAt || entry.operationsRemaining <= 0) {
-      secureWipeBuffer(entry.dek);
-      this.cache.delete(cacheKey);
-      return null;
-    }
-
-    entry.operationsRemaining -= 1;
-    // Defensive copy prevents caller buffer operations from corrupting cached secret
-    return Buffer.from(entry.dek);
-  }
-
-  public static set(
-    cacheKey: string,
-    dek: Buffer,
-    ttlMs: number = this.DEFAULT_TTL_MS,
-    maxOps: number = this.DEFAULT_MAX_OPS
-  ): void {
-    const existing = this.cache.get(cacheKey);
-    if (existing) {
-      secureWipeBuffer(existing.dek);
-      this.cache.delete(cacheKey);
-    } else if (this.cache.size >= this.MAX_ENTRIES) {
-      // LRU eviction: prune oldest entry to prevent memory exhaustion
-      const oldestKey = this.cache.keys().next().value;
-      if (oldestKey) {
-        const oldestEntry = this.cache.get(oldestKey);
-        if (oldestEntry) secureWipeBuffer(oldestEntry.dek);
-        this.cache.delete(oldestKey);
-      }
-    }
-
-    this.cache.set(cacheKey, {
-      dek: Buffer.from(dek),
-      expiresAt: Date.now() + ttlMs,
-      operationsRemaining: maxOps,
-    });
-  }
-
-  public static invalidate(cacheKey?: string): void {
-    if (cacheKey) {
-      const entry = this.cache.get(cacheKey);
-      if (entry) {
-        secureWipeBuffer(entry.dek);
-        this.cache.delete(cacheKey);
-      }
-    } else {
-      for (const entry of this.cache.values()) {
-        secureWipeBuffer(entry.dek);
-      }
-      this.cache.clear();
-    }
-  }
-
-  public static clear(): void {
-    this.invalidate();
-  }
-}
-
-/**
- * Agent 5: Blind Indexing for Zero-Knowledge Queries.
- * Computes deterministic HMAC-SHA256 blind indices of sensitive strings (e.g. usernames, tokens, metadata)
- * allowing database searching and uniqueness checks without storing unencrypted metadata.
- */
-export function generateBlindIndex(plaintext: string, saltOrKey?: Buffer | string): string {
-  let keyToWipe: Buffer | null = null;
-  const key = saltOrKey
-    ? typeof saltOrKey === "string"
-      ? Buffer.from(saltOrKey, "utf8")
-      : saltOrKey
-    : (keyToWipe = getEncryptionKey());
-  try {
-    const hmac = crypto.createHmac("sha256", key);
-    hmac.update(plaintext.trim().toLowerCase());
-    return hmac.digest("hex");
-  } finally {
-    if (keyToWipe) secureWipeBuffer(keyToWipe);
-  }
-}
-
-/**
- * Agent 5: Constant-Time Comparison Defense.
- * Prevents side-channel timing attacks when validating cryptographic tokens,
- * blind index digests, or signatures.
- */
-export function constantTimeEqual(a: string | Buffer, b: string | Buffer): boolean {
-  const bufA = typeof a === "string" ? Buffer.from(a, "utf8") : a;
-  const bufB = typeof b === "string" ? Buffer.from(b, "utf8") : b;
-
-  const hashA = crypto.createHash("sha256").update(bufA).digest();
-  const hashB = crypto.createHash("sha256").update(bufB).digest();
-
-  const isMatch = crypto.timingSafeEqual(hashA, hashB);
-  return isMatch && bufA.length === bufB.length;
-}
-
-/**
  * Agent 6: Remote Attestation & Runtime Integrity Fingerprint.
  * Produces non-reversible cryptographic digests of loaded vault keys, enabling external auditors,
  * remote enclaves, or health monitors to verify key configuration integrity without leaking the secret.
@@ -299,7 +178,7 @@ export function getVaultAttestationFingerprint(): {
     );
 
     return {
-      algorithm: "AES-256-GCM+HKDF",
+      algorithm: "AES-256-GCM",
       primaryKeyFingerprint: primaryFingerprint,
       fallbackCount: fallbacks.length,
       fallbackFingerprints,
@@ -307,7 +186,7 @@ export function getVaultAttestationFingerprint(): {
     };
   } catch {
     return {
-      algorithm: "AES-256-GCM+HKDF",
+      algorithm: "AES-256-GCM",
       primaryKeyFingerprint: "uninitialized",
       fallbackCount: 0,
       fallbackFingerprints: [],
@@ -362,24 +241,6 @@ export function verifyVaultHealth(): { healthy: boolean; latencyMs: number; erro
   }
 }
 
-/**
- * Zero-leak audit sanitizer.
- */
-export function sanitizeCredentialForAudit(cred: ProviderCredential): {
-  keyPreview: string;
-  baseUrl?: string | undefined;
-} {
-  const rawKey = cred.apiKey || "";
-  let keyPreview = "[REDACTED]";
-  if (rawKey.length > 8) {
-    keyPreview = `${rawKey.slice(0, 3)}...${rawKey.slice(-4)}`;
-  }
-  return {
-    keyPreview,
-    baseUrl: cred.baseUrl,
-  };
-}
-
 export interface ProviderCredential {
   apiKey: string;
   baseUrl?: string;
@@ -419,9 +280,6 @@ export async function saveProviderCredential(
         )
         .run(userId, provider, nonce, authTag, ciphertext, Date.now());
     })();
-
-    // Invalidate any cached material for this user
-    CryptographicMaterialsCache.invalidate(`${userId}:${provider}`);
   } finally {
     secureWipeBuffer(key);
     if (plaintextBuffer) secureWipeBuffer(plaintextBuffer);
@@ -535,26 +393,60 @@ export async function getProviderCredential(
 }
 
 /**
- * Scoped executor that provides decrypted credential access and automatically cleans up memory.
+ * `custom` (Sara's free OpenRouter models and custom IDs) and `openrouter` (the full OpenRouter
+ * catalog) both default to OpenRouter, so one saved OpenRouter key serves both.
  */
-export async function withDecryptedCredential<T>(
+const OPENROUTER_KEY_SIBLING: Partial<Record<ProviderId, ProviderId>> = {
+  custom: "openrouter",
+  openrouter: "custom",
+};
+
+function isOpenRouterEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl?.trim()) return true;
+  try {
+    return (
+      normalizeBaseUrl(baseUrl) === normalizeBaseUrl(PROVIDER_CATALOG.openrouter.defaultBaseUrl)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The sibling's saved key, only when both the request and the sibling credential point at
+ * OpenRouter itself: a key saved for another endpoint must never be sent to OpenRouter, and an
+ * OpenRouter key must never follow a caller-chosen endpoint elsewhere.
+ */
+export async function getSiblingOpenRouterKey(
   userId: string,
   provider: ProviderId,
-  fn: (credential: ProviderCredential) => T
-): Promise<T | null> {
-  const cred = await getProviderCredential(userId, provider);
-  if (!cred) return null;
-  return fn(cred);
+  requestBaseUrl: string | undefined,
+  loadCredential: typeof getProviderCredential = getProviderCredential
+): Promise<string | undefined> {
+  const sibling = OPENROUTER_KEY_SIBLING[provider];
+  if (!sibling || !isOpenRouterEndpoint(requestBaseUrl)) return undefined;
+  try {
+    const credential = await loadCredential(userId, sibling);
+    const apiKey = credential?.apiKey?.trim();
+    return apiKey && isOpenRouterEndpoint(credential?.baseUrl) ? apiKey : undefined;
+  } catch (error) {
+    logEvent("WARN sibling OpenRouter credential unreadable", {
+      userId,
+      provider: sibling,
+      error: error instanceof Error ? error.message : "UnknownError",
+    });
+    return undefined;
+  }
 }
 
 export async function updateProviderEndpoint(
   userId: string,
   provider: ProviderId,
-  baseUrl: string
+  baseUrl: string | undefined
 ): Promise<ProviderCredential | null> {
   const existing = await getProviderCredential(userId, provider);
   if (!existing) return null;
-  const updated: ProviderCredential = { ...existing, baseUrl };
+  const updated: ProviderCredential = { apiKey: existing.apiKey, ...(baseUrl ? { baseUrl } : {}) };
   await saveProviderCredential(userId, provider, updated);
   return updated;
 }
@@ -604,98 +496,6 @@ export async function deleteProviderCredential(
       .prepare("DELETE FROM provider_credentials WHERE user_id = ? AND provider_id = ?")
       .run(userId, provider);
 
-    CryptographicMaterialsCache.invalidate(`${userId}:${provider}`);
     return result.changes > 0;
   })();
-}
-
-/**
- * Agent 2: Bulk Zero-Downtime Key Migration.
- * Proactively sweeps all credentials in the database to re-encrypt records currently
- * encrypted under fallback keys into the active primary key, without requiring user logins.
- */
-export async function reencryptAllCredentialsWithPrimaryKey(userId?: string): Promise<{
-  total: number;
-  reencrypted: number;
-  skipped: number;
-  failed: number;
-}> {
-  const db = getDatabaseClient();
-  const query = userId
-    ? "SELECT user_id, provider_id, nonce, auth_tag, ciphertext FROM provider_credentials WHERE user_id = ?"
-    : "SELECT user_id, provider_id, nonce, auth_tag, ciphertext FROM provider_credentials";
-
-  const rows = (
-    userId ? await db.prepare(query).all(userId) : await db.prepare(query).all()
-  ) as Array<{
-    user_id: string;
-    provider_id: ProviderId;
-    nonce: Buffer;
-    auth_tag: Buffer;
-    ciphertext: Buffer;
-  }>;
-
-  const primaryKey = getEncryptionKey();
-  const fallbackKeys = getFallbackEncryptionKeys();
-
-  let reencrypted = 0;
-  let skipped = 0;
-  let failed = 0;
-
-  try {
-    for (const row of rows) {
-      try {
-        // If primary key decrypts successfully, no re-encryption needed
-        attemptDecrypt(primaryKey, row, row.user_id, row.provider_id);
-        skipped += 1;
-      } catch {
-        // Test fallback keys
-        let migrated = false;
-        for (const fallbackKey of fallbackKeys) {
-          try {
-            const cred = attemptDecrypt(fallbackKey, row, row.user_id, row.provider_id);
-            await saveProviderCredential(row.user_id, row.provider_id, cred);
-            reencrypted += 1;
-            migrated = true;
-            break;
-          } catch {
-            // continue to next candidate
-          }
-        }
-        if (!migrated) {
-          failed += 1;
-        }
-      }
-    }
-  } finally {
-    secureWipeBuffer(primaryKey);
-    for (const fbKey of fallbackKeys) {
-      secureWipeBuffer(fbKey);
-    }
-  }
-
-  return {
-    total: rows.length,
-    reencrypted,
-    skipped,
-    failed,
-  };
-}
-
-/**
- * Agent 2: Soft-Delete Quarantine & Shredding Safeguard.
- * Safely coordinates cryptographic shredding with optional quarantine audit status.
- */
-export async function purgeOrQuarantineCredential(
-  userId: string,
-  provider: ProviderId,
-  options?: { quarantineOnly?: boolean }
-): Promise<{ quarantined: boolean; shredded: boolean }> {
-  if (options?.quarantineOnly) {
-    // Invalidate memory cache immediately to cease active utilization
-    CryptographicMaterialsCache.invalidate(`${userId}:${provider}`);
-    return { quarantined: true, shredded: false };
-  }
-  const shredded = await deleteProviderCredential(userId, provider);
-  return { quarantined: false, shredded };
 }

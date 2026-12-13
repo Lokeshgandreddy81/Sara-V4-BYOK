@@ -13,7 +13,7 @@ Pricing references: [OpenAI image cost calculator](https://developers.openai.com
 - [x] [Bounded PDF rendering](slices/01-bounded-pdf-rendering.md) — implemented; five Python tests pass.
 - [x] [Scanned PDF BYOK dispatch](slices/02-scanned-pdf-byok-dispatch.md) — implemented; TypeScript checks, backend tests, and Python renderer tests pass.
 - [ ] Run image probes with provider test accounts — credentials and results pending.
-- [ ] Set provider-aware image cost limits — pricing references reviewed; live usage measurements and account/regional rates still needed.
+- [ ] Set provider-aware image cost limits — measurement tooling ready (`BYOK_LIVE_IMAGE_SIZE=ocr-page` plus `npm run byok-live:summary`); live usage and account/regional rates still needed. See [Image cost measurement runbook](#image-cost-measurement-runbook).
 
 Before ending a pass, update this handoff section with the current slice status, verification results, and the next pickup point.
 
@@ -36,7 +36,7 @@ Keep the selectable model catalog traceable to current provider documentation an
 
 1. **Sourced catalog and adapter contract** (complete): verify every registry entry; add source, review date, lifecycle/restriction status, upstream modalities and documented features; correct stale claims; add catalog invariants and request-boundary coverage for every selectable entry and protocol branch.
 2. **Capability-aware model selection** (complete with defined limits): block unsupported image input in the composer and backend, show app-supported inputs and documented provider limits/features in the picker, and conservatively preflight text-only requests for fixed catalog models. Image and user-configured model context remains provider-validated.
-3. **Failure and stream lifecycle** (complete): bound chat requests, reject malformed provider streams, preserve partial output on failure, and keep fallback retries limited to a safe pre-output Gemini model-unavailable case.
+3. **Failure and stream lifecycle** (complete): bound chat requests, reject malformed provider streams, preserve partial output on failure, retry a provider request at most once on a transient pre-dispatch network error or an upstream `500/502/503/504/529`, and limit model fallback to a safe pre-output Gemini model-unavailable case.
 4. **Cross-feature parity** (implemented; live validation pending): interactive chat, chapter chat, scheduled tasks, duplicate review, receipt image extraction, and scanned-PDF OCR use the shared provider dispatcher. Searchable-PDF extraction remains local.
 5. **Privacy and operations** (complete): prevent payload and credential logging and add provider/model/failure-category diagnostics without raw upstream errors.
 6. **Opt-in live matrix** (runner ready; live results pending): document provider test-account setup and store per-provider/model smoke outcomes separately from deterministic unit tests. Each run checks one provider/model, one text or image probe, and one streaming mode; live calls have not been run.
@@ -63,7 +63,8 @@ Sources were reviewed on 2026-10-26 and are recorded on the corresponding model 
 ## Failure and stream lifecycle status
 
 - Ordinary chat requests, chat streams, and chapter streams use a 90-second server-side generation deadline. Disconnect cancellation remains separate from timeout handling.
-- Model fallback is limited to Gemini 404 responses that identify the selected model as unavailable, and only before output is emitted. Provider HTTP responses, including 5xx, are never replayed; only connection failures known to occur before dispatch may be retried, avoiding duplicate billable generations.
+- Model fallback is limited to Gemini 404 responses that identify the selected model as unavailable, and only before output is emitted.
+- `fetchProvider` (`llm.service.ts`) retries a request once, after a short wait, when the connection fails transiently or the provider answers `500`, `502`, `503`, `504`, or `529`. The retry is skipped for non-replayable bodies and cancelled requests. Any other status is returned to the caller unchanged. Because a 5xx can arrive after the provider has started billable work, one duplicate generation is possible in that case.
 - Invalid JSON inside a provider SSE event now fails the generation with safe, actionable guidance instead of being silently dropped.
 - If generation fails after tokens reached the client, chat and project surfaces retain those tokens and append the interruption reason. A retry remains an explicit user action.
 - Provider tests cover malformed streams, upstream SSE errors, cancellation, partial-output failures, and the allowed Gemini fallback behavior. No live provider credentials are needed.
@@ -73,7 +74,7 @@ Sources were reviewed on 2026-10-26 and are recorded on the corresponding model 
 - Interactive chat, chapter chat, and scheduled tasks use the shared chat generation service, so they share provider dispatch and model capability admission. Scheduled runs now receive the same 90-second generation deadline as interactive chat.
 - Duplicate review now uses the model selected in the receipt workflow and the shared multi-provider text dispatcher. Its API requires a model ID (hard cutover), sends request/vault credentials using the same BYOK resolution rules, and validates model-returned row references before applying suggestions. Providers receive a JSON-only prompt rather than a provider-specific structured-output option, preserving compatibility across adapters. Deterministic reconciliation remains active if model review fails; the workflow surfaces the failure.
 - Receipt extraction and duplicate review now share one selected image-capable catalog model. Receipt requests require an explicit model (hard cutover), resolve credentials using the same BYOK request/vault path, reject models the app marks text-only, validate the model's JSON response, and cap batches at ten images / 50 MB encoded image data. Provider generations are not automatically retried because timeout outcomes may already be billable.
-- Searchable PDF parsing runs through local extraction first. When OCR is needed, rendered pages go to the selected verified image-capable model through the shared dispatcher and the request/vault credential path. The original PDF is not sent to the provider. Renderer or provider failure preserves available local recovery and marks OCR recommended; there is no implicit server Gemini-key fallback. OCR currently accepts at most eight pages, each encoded image is capped at 1.5 MB, and aggregate encoded images at 8 MB.
+- Searchable PDF parsing runs through local extraction first. When OCR is needed, rendered pages go to the selected verified image-capable model through the shared dispatcher and the request/vault credential path. The original PDF is not sent to the provider. A scanned PDF without a BYOK key fails with `401 MISSING_API_KEY` before any provider call. Renderer-limit, malformed-output, out-of-range page, and provider failures fail the request rather than substituting local recovery chapters. Chapter Engine V2 reports a PDF with fewer than 25 words and embedded images as scanned (the same rule as the legacy extractor), so it takes this OCR path too. There is no implicit server Gemini-key fallback. OCR currently accepts at most eight pages, each encoded image is capped at 1.5 MB, and aggregate encoded images at 8 MB.
 - Remaining parity validation: opt-in live image/OCR checks and provider-specific image cost ceilings. These require test accounts and current provider pricing; deterministic adapter tests do not prove live account/model access.
 
 ## Privacy and operations status
@@ -90,3 +91,21 @@ Sources were reviewed on 2026-10-26 and are recorded on the corresponding model 
 - A run prints one credential-free JSON record containing UTC time, provider, catalog/upstream model IDs, mode, outcome, bounded failure category, duration, and provider-reported input/output/total token counts when available. Set `BYOK_LIVE_RESULTS_FILE` to append the same JSONL record with restrictive file permissions. Token counts are raw provider usage, not an estimated dollar amount; streamed responses may omit them.
 - Run it from `backend/` with `npm run test:byok-live`. Set `BYOK_LIVE_CONFIRM=I_UNDERSTAND_THIS_MAY_COST`, `BYOK_LIVE_PROVIDER`, `BYOK_LIVE_MODEL_ID`, `BYOK_LIVE_API_KEY`, `BYOK_LIVE_PROBE=text|image`, and `BYOK_LIVE_MODE=stream|non-stream`. Use provider test credentials and a model with a low-cost quota. Custom model examples also set `BYOK_LIVE_CUSTOM_MODEL`; custom gateways may set `BYOK_LIVE_BASE_URL`. Image mode requires a verified fixed catalog model that advertises app-supported image input.
 - The runner is intentionally one-entry-per-invocation. It never reads the app's normal provider-key environment variables and does not emit request text, output text, raw upstream errors, or credentials. The image probe sends a tiny synthetic red-square PNG through the selected adapter. Live calls were not executed while building this runner; the provider/model support matrix has no attested results yet.
+
+## Image cost measurement runbook
+
+The default image probe is a 2×2 PNG. It proves an adapter can send an image, but its token usage says nothing about OCR cost, because providers bill images by pixel dimensions. `BYOK_LIVE_IMAGE_SIZE=ocr-page` sends a 1236×1600 PNG instead: a US-Letter page at the scanned-PDF renderer's 1600-pixel maximum edge. Each record stores `imageSize` and `image` (width, height, bytes) beside the provider-reported `usage`.
+
+For each verified, image-capable catalog model, run two non-streaming probes into the same results file:
+
+```sh
+cd backend
+export BYOK_LIVE_CONFIRM=I_UNDERSTAND_THIS_MAY_COST BYOK_LIVE_MODE=non-stream
+export BYOK_LIVE_RESULTS_FILE=/secure/path/byok-live.jsonl   # created with 0600 permissions
+export BYOK_LIVE_PROVIDER=<provider> BYOK_LIVE_MODEL_ID=<model> BYOK_LIVE_API_KEY=<test key>
+BYOK_LIVE_PROBE=text npm run test:byok-live
+BYOK_LIVE_PROBE=image BYOK_LIVE_IMAGE_SIZE=ocr-page npm run test:byok-live
+npm run byok-live:summary -- "$BYOK_LIVE_RESULTS_FILE"
+```
+
+The summary reports, per model, the largest observed `ocrPageInputTokens`, the text-probe baseline, `imageTokensPerPage` (the difference), and `maxOcrRequestImageTokens` for a full eight-page OCR request. Choose a provider-aware ceiling from those measured values and current account or regional prices, then enforce it before dispatch in the scanned-PDF and receipt image paths. Until real runs exist, no ceiling is set: the page, pixel, and byte caps above remain the only cost bounds.

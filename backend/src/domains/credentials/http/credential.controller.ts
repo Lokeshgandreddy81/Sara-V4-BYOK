@@ -152,21 +152,101 @@ export async function listCredentials(req: Request, res: Response): Promise<void
   if (!uid) return;
   const unavailableProviders: ProviderId[] = [];
   const providers = await listProviderCredentials(uid, unavailableProviders);
-  res.json({ providers, unavailableProviders });
+  // Saved endpoint overrides sync across devices. API keys are never returned.
+  const baseUrls: Partial<Record<ProviderId, string>> = {};
+  for (const provider of providers) {
+    const baseUrl = (await getProviderCredential(uid, provider))?.baseUrl?.trim();
+    if (baseUrl) baseUrls[provider] = baseUrl;
+  }
+  res.json({ providers, unavailableProviders, baseUrls });
 }
 
 /** Check which catalogued Gemini chat models this key's Google project exposes. */
+/**
+ * Resolves the key and endpoint for a live model probe. Signed-in callers may fall back to
+ * their vault key and saved endpoint. Signed-out callers (`uid` null) may only probe their
+ * own draft key against the provider's catalog endpoint, so the public probe can never read
+ * a vault or relay requests to an arbitrary host. Nothing is persisted either way.
+ */
+async function resolveProbeCredential(
+  req: Request,
+  res: Response,
+  uid: string | null,
+  provider: ProviderId
+): Promise<{ apiKey: string; baseUrl: string } | null> {
+  const body = req.body as { apiKey?: unknown; baseUrl?: unknown } | undefined;
+  const draftKey = typeof body?.apiKey === "string" ? body.apiKey.trim() : "";
+  const draftBaseUrl = typeof body?.baseUrl === "string" ? body.baseUrl.trim() : "";
+  const { name: providerName, defaultBaseUrl, requiresBaseUrl } = PROVIDER_CATALOG[provider];
+  let saved: Awaited<ReturnType<typeof getProviderCredential>> = null;
+  if (uid) {
+    try {
+      saved = await getProviderCredential(uid, provider);
+    } catch (err) {
+      if (!(err instanceof CredentialDecryptionError)) throw err;
+      if (!draftKey) {
+        res.status(422).json({
+          error: `Your saved ${providerName} key could not be read. Re-enter it to continue.`,
+          requestId: req.id,
+        });
+        return null;
+      }
+    }
+  }
+  const apiKey = draftKey || saved?.apiKey;
+  if (!isValidApiKey(apiKey)) {
+    res.status(400).json({ error: `Enter a valid ${providerName} API key.` });
+    return null;
+  }
+
+  let baseUrl: string;
+  try {
+    baseUrl = normalizeBaseUrl(draftBaseUrl || saved?.baseUrl || defaultBaseUrl);
+  } catch (err) {
+    res.status(400).json({
+      error: err instanceof Error ? err.message : "Provider base URL is invalid.",
+    });
+    return null;
+  }
+  const usesCatalogEndpoint = baseUrl === normalizeBaseUrl(defaultBaseUrl);
+  // Account-scoped providers publish only a URL template; probing it would always fail.
+  if (requiresBaseUrl && usesCatalogEndpoint) {
+    res.status(422).json({
+      error: uid
+        ? `${providerName} needs your account endpoint. Add it before verifying the key.`
+        : `${providerName} needs your account endpoint, which requires signing in.`,
+    });
+    return null;
+  }
+  if (!uid && !usesCatalogEndpoint) {
+    res.status(403).json({ error: "Sign in to verify a key against a custom endpoint." });
+    return null;
+  }
+  return { apiKey, baseUrl };
+}
+
 export async function checkGoogleModelAccess(req: Request, res: Response): Promise<void> {
   const uid = getAuthenticatedUid(req, res);
   if (!uid) return;
-  const body = req.body as { apiKey?: unknown; modelId?: unknown } | undefined;
-  const hasDraftKey = typeof body?.apiKey === "string" && body.apiKey.trim().length > 0;
-  const apiKey = hasDraftKey ? body!.apiKey : (await getProviderCredential(uid, "google"))?.apiKey;
-  if (!isValidApiKey(apiKey)) {
-    res.status(400).json({ error: "Enter a valid Google AI Studio API key." });
+  await probeGoogleModels(req, res, uid);
+}
+
+/** Unauthenticated draft-key probe for signed-out users; see `resolveProbeCredential`. */
+export async function checkSignedOutProviderModels(req: Request, res: Response): Promise<void> {
+  const provider = req.params["provider"] as ProviderId;
+  if (!PROVIDER_IDS.includes(provider)) {
+    res.status(400).json({ error: "Invalid provider specified.", requestId: req.id });
     return;
   }
+  if (provider === "google") await probeGoogleModels(req, res, null);
+  else await probeProviderModels(req, res, null, provider);
+}
 
+async function probeGoogleModels(req: Request, res: Response, uid: string | null): Promise<void> {
+  const credential = await resolveProbeCredential(req, res, uid, "google");
+  if (!credential) return;
+  const { apiKey, baseUrl } = credential;
+  const body = req.body as { modelId?: unknown } | undefined;
   const modelId = typeof body?.modelId === "string" ? body.modelId : undefined;
   if (modelId) {
     const model = MODEL_REGISTRY[modelId];
@@ -177,7 +257,7 @@ export async function checkGoogleModelAccess(req: Request, res: Response): Promi
 
     try {
       const response = await fetchProvider(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model.upstreamModelId)}:generateContent`,
+        `${baseUrl}/models/${encodeURIComponent(model.upstreamModelId)}:generateContent`,
         {
           method: "POST",
           headers: {
@@ -237,7 +317,7 @@ export async function checkGoogleModelAccess(req: Request, res: Response): Promi
   try {
     // Google paginates the model catalog. Bound pagination to protect this user-facing check.
     for (let page = 0; page < 3; page += 1) {
-      const url = new URL("https://generativelanguage.googleapis.com/v1beta/models");
+      const url = new URL(`${baseUrl}/models`);
       url.searchParams.set("pageSize", "1000");
       if (pageToken) url.searchParams.set("pageToken", pageToken);
       const response = await fetchProvider(url.toString(), {
@@ -305,40 +385,120 @@ export async function checkProviderModels(req: Request, res: Response): Promise<
     res.status(400).json({ error: "Invalid provider specified.", requestId: req.id });
     return;
   }
-  if (provider === "google") {
-    await checkGoogleModelAccess(req, res);
+  if (provider === "google") await probeGoogleModels(req, res, uid);
+  else await probeProviderModels(req, res, uid, provider);
+}
+
+/** Cloud discovery uses the same account, region and credentials as chat. */
+function modelListRequest(provider: ProviderId, baseUrl: string, key: string) {
+  let url = baseUrl + "/models";
+  const headers: Record<string, string> = {};
+  if (provider === "azure") {
+    headers["api-key"] = key;
+    // Both classic deployment bases and v1 bases list offerings on the v1 API.
+    const resource = baseUrl.replace(/\/deployments(?:\/[^/]*)?$/i, "");
+    url = resource.replace(/\/openai$/i, "/openai/v1") + "/models";
+  } else if (provider === "anthropic") {
+    headers["x-api-key"] = key;
+    headers["anthropic-version"] = "2023-06-01";
+  } else {
+    headers["Authorization"] = "Bearer " + key;
+    if (provider === "amazon-bedrock") {
+      // ListFoundationModels is a control-plane operation. Never rewrite a custom gateway.
+      const endpoint = new URL(baseUrl);
+      if (/^bedrock-runtime\.[a-z0-9-]+\.amazonaws\.com(?:\.cn)?$/.test(endpoint.hostname)) {
+        endpoint.hostname = endpoint.hostname.replace("bedrock-runtime.", "bedrock.");
+      }
+      url = endpoint.href.replace(/\/$/, "") + "/foundation-models?byOutputModality=TEXT";
+    } else if (provider === "cloudflare" && baseUrl.endsWith("/ai/v1")) {
+      url = baseUrl.slice(0, -3) + "/models/search?task=Text%20Generation";
+    }
+  }
+  return { url, headers };
+}
+
+type ListEntry = { id?: unknown; name?: unknown; display_name?: unknown };
+
+function modelListEntries(provider: ProviderId, payload: unknown): ListEntry[] | null {
+  const body = payload as {
+    data?: ListEntry[];
+    models?: ListEntry[];
+    result?: ListEntry[];
+    success?: boolean;
+    modelSummaries?: Array<{ modelId?: unknown; modelName?: unknown }>;
+  } | null;
+  if (provider === "amazon-bedrock") {
+    return Array.isArray(body?.modelSummaries)
+      ? body.modelSummaries.map((model) => ({ id: model?.modelId, name: model?.modelName }))
+      : null;
+  }
+  if (provider === "cloudflare") {
+    if (body?.success === false) return null;
+    // Workers AI expects the model name (@cf/...), not the internal UUID, for chat.
+    if (Array.isArray(body?.result)) return body.result.map((model) => ({ id: model?.name }));
+  }
+  if (Array.isArray(body?.data)) return body.data;
+  if (Array.isArray(body?.models)) return body.models;
+  return null;
+}
+
+/** Express mode has no list operation. Check a stable Flash model without generating tokens.
+ * Report only the tested model so unknown availability stays unknown in the UI. */
+async function probeVertexCatalog(res: Response, baseUrl: string, key: string): Promise<void> {
+  const models = Object.values(MODEL_REGISTRY).filter(
+    (model) => model.provider === "google-vertex" && model.isChatModel
+  );
+  const candidate =
+    models.find((model) => /^gemini-[\d.]+-flash(-lite)?$/.test(model.upstreamModelId)) ??
+    models[0];
+  if (!candidate) {
+    res.status(502).json({ error: "No Vertex chat model is configured for verification." });
     return;
   }
-
-  const body = req.body as { apiKey?: unknown; baseUrl?: unknown; modelId?: unknown } | undefined;
-  const hasDraftKey = typeof body?.apiKey === "string" && body.apiKey.trim().length > 0;
-  let savedCredential = null;
-  try {
-    savedCredential = await getProviderCredential(uid, provider);
-  } catch (err) {
-    if (!(err instanceof CredentialDecryptionError)) throw err;
-  }
-
-  const apiKey = hasDraftKey ? String(body!.apiKey).trim() : savedCredential?.apiKey;
-  if (!isValidApiKey(apiKey)) {
-    res.status(400).json({ error: `Enter a valid ${PROVIDER_CATALOG[provider].name} API key.` });
-    return;
-  }
-
-  let baseUrl: string;
-  try {
-    const rawBase =
-      typeof body?.baseUrl === "string" && body.baseUrl.trim().length > 0
-        ? body.baseUrl
-        : (savedCredential?.baseUrl ?? PROVIDER_CATALOG[provider].defaultBaseUrl);
-    baseUrl = normalizeBaseUrl(rawBase);
-  } catch (err) {
-    res.status(400).json({
-      error: err instanceof Error ? err.message : "Provider base URL is invalid.",
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (key.startsWith("ya29.")) headers["Authorization"] = "Bearer " + key;
+  else headers["x-goog-api-key"] = key;
+  const response = await fetchProvider(
+    baseUrl + "/models/" + encodeURIComponent(candidate.upstreamModelId) + ":countTokens",
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "OK" }] }] }),
+      signal: AbortSignal.timeout(10_000),
+    }
+  );
+  if (!response.ok) {
+    const rejected = [400, 401, 403, 404].includes(response.status);
+    res.status(rejected ? 422 : 502).json({
+      error: rejected
+        ? "Vertex could not verify this key. Check the endpoint and model access, or test a specific model."
+        : "Vertex could not check model access right now. Try again shortly.",
     });
     return;
   }
+  const payload = (await response.json()) as { totalTokens?: unknown };
+  if (typeof payload?.totalTokens !== "number" || payload.totalTokens < 1) {
+    res.status(502).json({ error: "Vertex returned an unreadable token count." });
+    return;
+  }
+  res.json({
+    valid: true,
+    provider: "google-vertex",
+    models: [{ id: candidate.id, available: true }],
+    discoveredModels: [{ id: candidate.upstreamModelId, name: candidate.name }],
+  });
+}
 
+async function probeProviderModels(
+  req: Request,
+  res: Response,
+  uid: string | null,
+  provider: Exclude<ProviderId, "google">
+): Promise<void> {
+  const credential = await resolveProbeCredential(req, res, uid, provider);
+  if (!credential) return;
+  const { apiKey, baseUrl } = credential;
+  const body = req.body as { modelId?: unknown } | undefined;
   const modelId = typeof body?.modelId === "string" ? body.modelId.trim() : undefined;
   if (modelId) {
     const registered = MODEL_REGISTRY[modelId];
@@ -382,14 +542,12 @@ export async function checkProviderModels(req: Request, res: Response): Promise<
   }
 
   const cleanKey = apiKey.replace(/[^\x21-\x7E]/g, "");
-  const headers: Record<string, string> =
-    provider === "anthropic"
-      ? { "x-api-key": cleanKey, "anthropic-version": "2023-06-01" }
-      : { Authorization: `Bearer ${cleanKey}` };
-  const modelsUrl = `${baseUrl.replace(/\/+$/, "")}/models`;
-
   try {
-    const response = await fetchProvider(modelsUrl, {
+    if (provider === "google-vertex") {
+      return await probeVertexCatalog(res, baseUrl, cleanKey);
+    }
+    const { url, headers } = modelListRequest(provider, baseUrl, cleanKey);
+    const response = await fetchProvider(url, {
       headers,
       signal: AbortSignal.timeout(10_000),
     });
@@ -401,21 +559,13 @@ export async function checkProviderModels(req: Request, res: Response): Promise<
         error: rejectedKey
           ? `${providerName} rejected this API key. Check that the key is active and has permissions.`
           : badEndpoint
-            ? `Could not find a /models endpoint at ${PROVIDER_CATALOG[provider].name}. Check the base URL.`
+            ? `Could not find the model catalog at ${PROVIDER_CATALOG[provider].name}. Check the base URL.`
             : `${providerName} could not list models right now (HTTP ${response.status}). Try again shortly.`,
       });
       return;
     }
 
-    const payload = (await response.json().catch(() => null)) as {
-      data?: Array<{ id?: unknown; name?: unknown; display_name?: unknown }>;
-      models?: Array<{ id?: unknown; name?: unknown; display_name?: unknown }>;
-    } | null;
-    const rawEntries = Array.isArray(payload?.data)
-      ? payload.data
-      : Array.isArray(payload?.models)
-        ? payload.models
-        : null;
+    const rawEntries = modelListEntries(provider, await response.json().catch(() => null));
     if (!rawEntries) {
       res.status(502).json({
         error: `${PROVIDER_CATALOG[provider].name} returned an unreadable model catalog.`,
@@ -462,8 +612,17 @@ export async function putCredential(req: Request, res: Response): Promise<void> 
   const uid = getAuthenticatedUid(req, res);
   if (!uid) return;
   const body = req.body as ProviderCredentialRequest;
+  const apiKey = body.apiKey.trim();
+  if (!isValidApiKey(apiKey)) {
+    res.status(400).json({
+      error: `Enter a valid ${PROVIDER_CATALOG[body.provider].name} API key.`,
+      requestId: req.id,
+    });
+    return;
+  }
+  const clearBaseUrl = body.baseUrl === null || body.baseUrl?.trim() === "";
   let baseUrl: string | undefined;
-  if (body.baseUrl !== undefined) {
+  if (typeof body.baseUrl === "string" && !clearBaseUrl) {
     try {
       baseUrl = normalizeBaseUrl(body.baseUrl);
     } catch (err) {
@@ -473,7 +632,7 @@ export async function putCredential(req: Request, res: Response): Promise<void> 
       return;
     }
   }
-  if (baseUrl === undefined) {
+  if (baseUrl === undefined && !clearBaseUrl) {
     try {
       baseUrl = (await getProviderCredential(uid, body.provider))?.baseUrl;
     } catch (err) {
@@ -482,7 +641,7 @@ export async function putCredential(req: Request, res: Response): Promise<void> 
     }
   }
   await saveProviderCredential(uid, body.provider, {
-    apiKey: body.apiKey,
+    apiKey,
     ...(baseUrl ? { baseUrl } : {}),
   });
   res.status(204).end();
@@ -492,9 +651,9 @@ export async function updateCredentialEndpoint(req: Request, res: Response): Pro
   const uid = getAuthenticatedUid(req, res);
   if (!uid) return;
   const body = req.body as ProviderEndpointRequest;
-  let baseUrl: string;
+  let baseUrl: string | undefined;
   try {
-    baseUrl = normalizeBaseUrl(body.baseUrl);
+    baseUrl = body.baseUrl ? normalizeBaseUrl(body.baseUrl) : undefined;
   } catch (err) {
     res.status(400).json({
       error: err instanceof Error ? err.message : "Provider base URL is invalid.",

@@ -1,3 +1,4 @@
+import { useModelCatalog } from "../services/modelCatalog";
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import {
   Search,
@@ -12,14 +13,14 @@ import {
 } from "lucide-react";
 import {
   PROVIDER_CATALOG,
-  getChatModelsForProvider,
+  PROVIDER_IDS,
   resolveLiveModelId,
   DEFAULT_MODEL_ID,
   type ProviderId,
   type ModelMetadata,
 } from "@charan-interiors/contracts";
 import { CreatorLogo } from "../../benchmarks/publicApi";
-import { fetchAccountCredentialRequest, useProviderKeys } from "../services/keyStore";
+import { useProviderKeys } from "../services/keyStore";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 
 import { CustomizeSkillsTab } from "../../skills";
@@ -57,16 +58,8 @@ const SlidersFilterIcon: React.FC<{ size?: number; className?: string }> = ({
   </svg>
 );
 
-const PROVIDER_ORDER: ProviderId[] = [
-  "anthropic",
-  "openai",
-  "google",
-  "deepseek",
-  "kimi",
-  "qwen",
-  "xai",
-  "custom",
-];
+// Catalog order is the display order, so every provider added to the contracts appears here.
+const PROVIDER_ORDER: readonly ProviderId[] = PROVIDER_IDS;
 
 const PROVIDER_LOGO_CREATOR: Record<ProviderId, string> = {
   anthropic: "anthropic",
@@ -76,6 +69,22 @@ const PROVIDER_LOGO_CREATOR: Record<ProviderId, string> = {
   kimi: "kimi",
   qwen: "qwen",
   xai: "xai",
+  openrouter: "openrouter",
+  groq: "groq",
+  mistral: "mistral",
+  together: "together",
+  fireworks: "fireworks",
+  perplexity: "perplexity",
+  cohere: "cohere",
+  nebius: "nebius",
+  novita: "novita",
+  nvidia: "nvidia",
+  cloudflare: "cloudflare",
+  ollama: "ollama",
+  "github-models": "github",
+  azure: "microsoft",
+  "google-vertex": "google",
+  "amazon-bedrock": "amazon",
   custom: "openrouter",
 };
 
@@ -247,7 +256,8 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     if (currentUserIdRef.current !== userId || draftOwnerId !== requestUserId) return;
     const rawKey = visibleDraftKeys[providerId] ?? keys[providerId] ?? "";
     const rawUrl = visibleDraftUrls[providerId] ?? baseUrls[providerId];
-    const endpointOnlyUpdate = !rawKey.trim() && hasKey(providerId) && Boolean(rawUrl);
+    // An emptied endpoint field is an explicit clear (`""`), not a no-op.
+    const endpointOnlyUpdate = !rawKey.trim() && hasKey(providerId) && rawUrl !== undefined;
     if (!rawKey.trim() && !endpointOnlyUpdate) return;
 
     setIsSavingMap((prev) =>
@@ -255,7 +265,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     );
     try {
       if (rawKey.trim()) await setProviderKey(providerId, rawKey.trim(), rawUrl);
-      else await setProviderEndpoint(providerId, rawUrl!);
+      else await setProviderEndpoint(providerId, rawUrl ?? "");
       if (currentUserIdRef.current !== userId) return;
 
       setSaveErrorMap((prev) => {
@@ -301,7 +311,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   };
 
   const handleTestProviderModel = async (providerId: ProviderId, modelId: string) => {
-    if (!userId || currentUserIdRef.current !== userId || !modelId.trim()) return;
+    if (currentUserIdRef.current !== userId || !modelId.trim()) return;
     const requestUserId = userId;
     const draftKey = visibleDraftKeys[providerId]?.trim();
     const draftUrl = visibleDraftUrls[providerId]?.trim() || baseUrls[providerId]?.trim();
@@ -337,17 +347,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
       await handleCheckGoogleModelAccess();
       return;
     }
-    if (!userId || currentUserIdRef.current !== userId) {
-      setProviderVerifyState((prev) => ({
-        ...prev,
-        [providerId]: {
-          loading: false,
-          valid: false,
-          error: "Sign in to verify the provider key against upstream APIs.",
-        },
-      }));
-      return;
-    }
+    if (currentUserIdRef.current !== userId) return;
     const requestUserId = userId;
     const draftKey = visibleDraftKeys[providerId]?.trim();
     const draftUrl = visibleDraftUrls[providerId]?.trim() || baseUrls[providerId]?.trim();
@@ -382,16 +382,10 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   };
 
   const handleCheckGoogleModelAccess = async (modelId?: string) => {
-    if (!userId || currentUserIdRef.current !== userId) {
-      setGoogleModelAccess({
-        loading: false,
-        available: null,
-        error: "Sign in to check the Google key saved to your account.",
-      });
-      return;
-    }
+    if (currentUserIdRef.current !== userId) return;
     const requestUserId = userId;
     const draftKey = visibleDraftKeys.google?.trim();
+    const keyOption = draftKey ? { apiKey: draftKey } : {};
     if (modelId) {
       setGoogleModelTests((previous) => ({
         ...previous,
@@ -404,49 +398,18 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         : { loading: true, available: null, error: null }
     );
     try {
-      const response = await fetchAccountCredentialRequest(
-        requestUserId,
-        "/api/credentials/google/models/check",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...(draftKey ? { apiKey: draftKey } : {}),
-            ...(modelId ? { modelId } : {}),
-          }),
-        }
-      );
-      const payload = (await response.json().catch(() => null)) as {
-        error?: unknown;
-        models?: Array<{ id?: unknown; available?: unknown }>;
-        test?: unknown;
-      } | null;
-      if (!response.ok) {
-        throw new Error(
-          typeof payload?.error === "string"
-            ? payload.error
-            : "Could not check Google model access."
-        );
-      }
-      if (currentUserIdRef.current !== requestUserId) return;
-      if (modelId && payload?.test && typeof payload.test === "object") {
-        const result = payload.test as { ok?: unknown; message?: unknown };
+      if (modelId) {
+        const result = await testProviderModel("google", modelId, keyOption);
+        if (currentUserIdRef.current !== requestUserId) return;
         setGoogleModelTests((previous) => ({
           ...previous,
-          [modelId]: {
-            loading: false,
-            ok: result.ok === true,
-            message: typeof result.message === "string" ? result.message : "Model test completed.",
-          },
+          [modelId]: { loading: false, ok: result.ok, message: result.message },
         }));
         setGoogleModelAccess((previous) => ({ ...previous, loading: false }));
         return;
       }
-      const available = Object.fromEntries(
-        (payload?.models ?? [])
-          .filter((model) => typeof model.id === "string")
-          .map((model) => [model.id as string, model.available === true])
-      );
+      const { available } = await verifyAndFetchModels("google", keyOption);
+      if (currentUserIdRef.current !== requestUserId) return;
       setGoogleModelAccess({ loading: false, available, error: null });
     } catch (error) {
       if (currentUserIdRef.current !== requestUserId) return;
@@ -544,6 +507,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     });
   };
 
+  const { models: catalogModels, failed: catalogFailed } = useModelCatalog();
   const filteredProviders = useMemo(() => {
     return PROVIDER_ORDER.map((id) => PROVIDER_CATALOG[id]).filter((provider) => {
       if (subTab === "Yours" && !hasKey(provider.id)) {
@@ -557,7 +521,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
       }
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
-      const models = getChatModelsForProvider(provider.id);
+      const models = catalogModels.filter((model) => model.provider === provider.id);
       return (
         provider.name.toLowerCase().includes(q) ||
         provider.tagline.toLowerCase().includes(q) ||
@@ -574,7 +538,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         )
       );
     });
-  }, [subTab, hasKey, searchQuery, customModelId, providerStatusFilter]);
+  }, [catalogModels, subTab, hasKey, searchQuery, customModelId, providerStatusFilter]);
 
   // Handle switching tabs smoothly
   useEffect(() => {
@@ -652,7 +616,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                 : "bg-neutral-200 text-neutral-700"
                           }`}
                         >
-                          {connectedCount > 0 ? connectedCount : 8}
+                          {connectedCount > 0 ? connectedCount : PROVIDER_ORDER.length}
                         </span>
                       )}
                       {cat === "Plugins" && pluginsInstalledCount > 0 && (
@@ -688,7 +652,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                           : directoryCount
                         : tab === "Yours"
                           ? connectedCount
-                          : 8;
+                          : PROVIDER_ORDER.length;
                     return (
                       <button
                         key={tab}
@@ -993,26 +957,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                         >
                           Connect API key
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAddMenuOpen(false);
-                            setActiveCategory("Connectors");
-                          }}
-                          className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
-                        >
-                          Add connector
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsAddMenuOpen(false);
-                            setActiveCategory("Plugins");
-                          }}
-                          className="flex min-h-[40px] w-full items-center rounded-xl px-3.5 text-left transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:bg-neutral-100"
-                        >
-                          Add plugin
-                        </button>
                       </>
                     )}
                   </div>
@@ -1110,7 +1054,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   onClick={() => setSubTab("Discover")}
                   className="mt-5 px-4 py-1.5 rounded-full bg-neutral-900 text-white text-[11px] font-medium hover:bg-neutral-800 transition-colors cursor-pointer border-0"
                 >
-                  Explore 8 available providers
+                  Explore {PROVIDER_ORDER.length} available providers
                 </button>
               </div>
             )}
@@ -1138,6 +1082,11 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
               </div>
             )}
 
+            {catalogFailed && (
+              <p role="status">
+                Showing curated models. Reopen Customize to retry loading all models.
+              </p>
+            )}
             {/* Flat provider list */}
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
               {filteredProviders.map((provider) => {
@@ -1166,7 +1115,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   currentInput.trim() || (isConnected && endpointChanged)
                 );
                 const saveError = visibleSaveErrorMap[provider.id];
-                const models = getChatModelsForProvider(provider.id);
+                const models = catalogModels.filter((model) => model.provider === provider.id);
 
                 return (
                   <section
@@ -1565,7 +1514,9 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                 )}
                               </div>
                             )}
+                            {/* Google lists and tests each model above, so it has no picker here. */}
                             {provider.id !== "custom" &&
+                              provider.id !== "google" &&
                               models.length > 0 &&
                               (() => {
                                 const selectedModelId = resolveLiveModelId(
@@ -1638,11 +1589,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                                   </span>
                                                   {(() => {
                                                     const avail =
-                                                      provider.id === "google"
-                                                        ? googleModelAccess.available
-                                                        : providerAvailabilityByProvider[
-                                                            provider.id
-                                                          ];
+                                                      providerAvailabilityByProvider[provider.id];
                                                     if (!avail) return null;
                                                     return (
                                                       <span
@@ -1759,10 +1706,18 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                               </div>
                             )}
 
-                            {/* Minimal Endpoint Override */}
-                            <details className="group pt-0.5">
+                            {/* Endpoint override; account-scoped providers start open because it is required */}
+                            <details
+                              className="group pt-0.5"
+                              open={provider.requiresBaseUrl || undefined}
+                            >
                               <summary className="flex items-center gap-1 text-[12px] font-medium text-neutral-600 hover:text-neutral-900 cursor-pointer select-none [&::-webkit-details-marker]:hidden">
                                 <span>API endpoint</span>
+                                {provider.requiresBaseUrl && (
+                                  <span className="rounded-full border-[0.5px] border-neutral-300 px-1.5 text-[10px] font-medium text-neutral-600">
+                                    Required
+                                  </span>
+                                )}
                                 <ChevronDown
                                   size={11}
                                   className="transition-transform group-open:rotate-180"
@@ -1806,6 +1761,9 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                 )}
                               </div>
                               <p className="pt-1.5 text-[11px] text-neutral-400">
+                                {provider.requiresBaseUrl
+                                  ? `${provider.name} endpoints are per account: replace ACCOUNT_ID with your own before saving. `
+                                  : ""}
                                 Use a public HTTPS endpoint. Local and private network endpoints are
                                 blocked.
                               </p>

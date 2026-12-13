@@ -83,7 +83,6 @@ import {
 } from "./adaptiveUiCatalogTool.js";
 import {
   AUTO_PERMISSION_RULES,
-  DEFAULT_PERMISSION_RULES,
   createRunPermissionCoordinator,
   type RunPermissionCoordinator,
 } from "./toolPermissionGate.js";
@@ -262,21 +261,10 @@ async function runAnthropicSkillsToolLoop(params: {
     ? []
     : await discoverMcpToolBindings(parseMcpServersFromEnv(), params.options.signal);
 
-  const interactiveAskEnabled =
-    params.options.permissionMode === "ask" && Boolean(params.options.onProgress);
-  const permissionCoordinator = createRunPermissionCoordinator({
-    runId: params.options.runId ?? params.conversationId,
-    ownerId: params.options.userId ?? "dev-user",
-    ...(params.options.steerToken ? { steerToken: params.options.steerToken } : {}),
-    rules: interactiveAskEnabled ? DEFAULT_PERMISSION_RULES : AUTO_PERMISSION_RULES,
-    ...(interactiveAskEnabled
-      ? {
-          onAskPermission: (req) => {
-            params.options.onProgress?.({ type: "permission", ...req });
-          },
-        }
-      : {}),
-  });
+  const permissionCoordinator = createChatPermissions(
+    params.options.runId ?? params.conversationId,
+    params.options
+  );
 
   const subagentPersistence: SubagentUiPersistenceConfig | undefined =
     params.options.subagentPersistence ??
@@ -298,6 +286,13 @@ async function runAnthropicSkillsToolLoop(params: {
 
     coordinator = createSubagentToolCoordinator({
       upstreamModelId: params.upstreamModelId,
+      ...(params.modelId !== "custom-model" ? { parentCatalogModelId: params.modelId } : {}),
+      scheduledModel: {
+        model: params.modelId,
+        ...(params.modelId === "custom-model"
+          ? { customModel: params.customModel, customProvider: params.effectiveProvider }
+          : {}),
+      },
       providerId: params.effectiveProvider,
       conversationId: params.conversationId,
       apiKey: params.options.injectedApiKey,
@@ -331,8 +326,19 @@ async function runAnthropicSkillsToolLoop(params: {
               .map(({ role, content }) => ({ role, content })),
       runToolLoop: (loopParams) => {
         const loopProvider = loopParams.provider ?? params.effectiveProvider;
+        const switchingProvider = loopProvider !== params.effectiveProvider;
+        if (switchingProvider && (!loopParams.apiKey || !loopParams.baseUrl)) {
+          throw new Error("Fallback provider requires its own credential and endpoint.");
+        }
+        const requestedCatalogId = loopParams.catalogModelId?.trim();
         const requestedModel = loopParams.model?.trim();
-        const registeredModel = requestedModel ? MODEL_REGISTRY[requestedModel] : undefined;
+        const catalogEntry = requestedCatalogId ? MODEL_REGISTRY[requestedCatalogId] : undefined;
+        const registeredModel =
+          catalogEntry && catalogEntry.provider === loopProvider
+            ? catalogEntry
+            : requestedModel
+              ? MODEL_REGISTRY[requestedModel]
+              : undefined;
         const useRegisteredModel =
           Boolean(registeredModel) && registeredModel?.provider === loopProvider;
         const subAdapter =
@@ -347,19 +353,15 @@ async function runAnthropicSkillsToolLoop(params: {
             injectedApiKey: loopParams.apiKey || params.options.injectedApiKey,
             injectedBaseUrl: loopParams.baseUrl || params.options.injectedBaseUrl,
             allowLocalHttpForTests: params.options.allowLocalHttpForTests,
-          }) ?? primaryAdapter;
+          }) ?? (switchingProvider ? null : primaryAdapter);
         if (!subAdapter) {
-          if (params.effectiveProvider === "anthropic") {
-            return runAnthropicToolLoop({
-              ...loopParams,
-              repo: params.skillRepo,
-            });
-          }
           throw new Error(`No tool adapter available for provider '${params.effectiveProvider}'.`);
         }
         const subWorkspaceDir = loopParams.workspaceDir ?? params.sandboxPaths?.workspaceDir;
         return runProviderToolLoop({
           adapter: subAdapter,
+          ...(loopParams.maxTokens ? { maxTokens: loopParams.maxTokens } : {}),
+          ...(loopParams.reserveModelCall ? { reserveModelCall: loopParams.reserveModelCall } : {}),
           messages: loopParams.messages,
           systemInstruction: loopParams.systemInstruction,
           conversationId: loopParams.conversationId,
@@ -389,7 +391,7 @@ async function runAnthropicSkillsToolLoop(params: {
             })),
         });
       },
-      runWorkflowLlm: async ({ prompt, system, model, signal }) => {
+      runWorkflowLlm: async ({ prompt, system, model, signal, maxOutputTokens }) => {
         const modelParams = resolveWorkflowLlmModelParams(model, {
           modelId: params.modelId,
           customModel: params.customModel,
@@ -400,6 +402,7 @@ async function runAnthropicSkillsToolLoop(params: {
         try {
           const res = await generateMultiProviderChat({
             ...modelParams,
+            ...(maxOutputTokens ? { maxOutputTokens } : {}),
             injectedApiKey: params.options.injectedApiKey,
             injectedBaseUrl: params.options.injectedBaseUrl,
             allowLocalHttpForTests: params.options.allowLocalHttpForTests,
@@ -407,7 +410,7 @@ async function runAnthropicSkillsToolLoop(params: {
             systemInstruction: system?.trim() || "Respond clearly and concisely.",
             signal,
           });
-          return { ok: true, text: res.text };
+          return { ok: true, text: res.text, usage: res.usage };
         } catch (error) {
           const errorMessage = error instanceof Error ? error.message : String(error);
           const failureKind = classifyProviderFailure(error, signal.aborted);
@@ -758,6 +761,28 @@ export interface ProcessChatOptions {
   consumeSteeringNotes?: () => string[];
 }
 
+/** Only explicit auto mode grants mutations without an interactive approval. */
+function createChatPermissions(
+  runId: string,
+  options: {
+    userId?: string | null | undefined;
+    steerToken?: string | undefined;
+    permissionMode?: "ask" | "auto" | undefined;
+    onProgress?: ((event: ChatProgressEvent) => void) | undefined;
+  }
+): RunPermissionCoordinator {
+  const { permissionMode, onProgress } = options;
+  return createRunPermissionCoordinator({
+    runId,
+    ownerId: options.userId ?? "dev-user",
+    steerToken: options.steerToken,
+    ...(permissionMode === "auto" ? { rules: AUTO_PERMISSION_RULES } : {}),
+    ...(permissionMode === "ask" && onProgress
+      ? { onAskPermission: (req) => onProgress({ type: "permission", ...req }) }
+      : {}),
+  });
+}
+
 async function createSwarmRuntime(params: {
   payload: ChatRequest;
   requestParams: Omit<LlmGenerateParams, "messages" | "systemInstruction">;
@@ -795,20 +820,10 @@ async function createSwarmRuntime(params: {
   let permissionCoordinator: RunPermissionCoordinator | null = null;
   const ensurePermissionCoordinator = (): RunPermissionCoordinator => {
     if (permissionCoordinator) return permissionCoordinator;
-    const interactiveAskEnabled = params.permissionMode === "ask" && Boolean(params.onProgress);
-    permissionCoordinator = createRunPermissionCoordinator({
-      runId: params.runId ?? params.payload.conversationId ?? `swarm-${randomUUID().slice(0, 8)}`,
-      ownerId: params.userId ?? "dev-user",
-      ...(params.steerToken ? { steerToken: params.steerToken } : {}),
-      rules: interactiveAskEnabled ? DEFAULT_PERMISSION_RULES : AUTO_PERMISSION_RULES,
-      ...(interactiveAskEnabled
-        ? {
-            onAskPermission: (req) => {
-              params.onProgress?.({ type: "permission", ...req });
-            },
-          }
-        : {}),
-    });
+    permissionCoordinator = createChatPermissions(
+      params.runId ?? params.payload.conversationId ?? `swarm-${randomUUID().slice(0, 8)}`,
+      params
+    );
     return permissionCoordinator;
   };
   const dispose = () => {
@@ -816,6 +831,15 @@ async function createSwarmRuntime(params: {
     permissionCoordinator = null;
   };
 
+  // Lets per-request routing (fast tier, same-provider fallback) switch catalog models while
+  // reusing the same provider credential.
+  const adapterForModel = (modelId: string) =>
+    createSwarmToolTurnAdapter({
+      modelId,
+      injectedApiKey: params.requestParams.injectedApiKey,
+      injectedBaseUrl: params.requestParams.injectedBaseUrl,
+      allowLocalHttpForTests: params.requestParams.allowLocalHttpForTests,
+    });
   const wrapSession =
     (
       session: ReturnType<typeof createSwarmToolSession>,
@@ -823,7 +847,10 @@ async function createSwarmRuntime(params: {
     ): NonNullable<SwarmLlmDeps["runAgentSession"]> =>
     async (request) =>
       session.run({
-        params: { modelId: request.params.modelId },
+        params: {
+          modelId: request.params.modelId,
+          maxOutputTokens: request.params.maxOutputTokens,
+        },
         runId: request.runId,
         slotIndex: request.slotIndex,
         evidenceLedger: request.evidenceLedger,
@@ -836,12 +863,15 @@ async function createSwarmRuntime(params: {
         ...(request.budgetLimits ? { budgetLimits: request.budgetLimits } : {}),
         ...(workspaceDir ? { workspaceDir } : {}),
         permissionCoordinator: ensurePermissionCoordinator(),
+        ...(request.reserveModelCall ? { reserveModelCall: request.reserveModelCall } : {}),
         ...(request.onModelCall ? { onModelCall: request.onModelCall } : {}),
         ...(request.onToolEvent ? { onToolEvent: request.onToolEvent } : {}),
         ...(request.onWrapUp ? { onWrapUp: request.onWrapUp } : {}),
       });
   const coordinationRunner = leadAdapter
-    ? wrapSession(createSwarmToolSession({ adapter: leadAdapter, tools: [], coalescer }))
+    ? wrapSession(
+        createSwarmToolSession({ adapter: leadAdapter, adapterForModel, tools: [], coalescer })
+      )
     : undefined;
   const emptyRuntime = {
     deps,
@@ -869,6 +899,7 @@ async function createSwarmRuntime(params: {
     const workspaceDir = path.join(getSandboxBaseDir(params.payload.conversationId), "workspace");
     const session = createSwarmToolSession({
       adapter: leadAdapter,
+      adapterForModel,
       tools: workspace.tools,
       coalescer,
     });

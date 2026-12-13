@@ -27,7 +27,11 @@ import {
   buildArtifactChangeRequestPrompt,
 } from "../state/artifactReview";
 import { collectConversationTurnDiffs } from "../state/turnDiffs";
-import { reconcileSubagentSnapshotStatus } from "../state/subagentStatusReconciliation";
+import {
+  mergePersistedSubagentRuns,
+  latestSwarmSnapshot,
+  reconcileSubagentSnapshotStatus,
+} from "../state/subagentStatusReconciliation";
 import { ChatInput, type ChatInputContextUsage } from "./ChatInput";
 import { InThreadFindBar } from "./InThreadFindBar";
 import { ContextCompactionControls } from "./ContextCompactionControls";
@@ -71,6 +75,7 @@ import {
 import {
   getKeyForModel,
   getProviderChatRequestConfig,
+  useModelCatalog,
   useProviderKeys,
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
@@ -179,20 +184,6 @@ function isDraftConversationId(id: string): boolean {
   return id.startsWith("draft:") || id.startsWith("chat-");
 }
 
-function mergePersistedSubagentRuns(
-  existingById: Record<string, PersistedSubagentRun>,
-  incomingRuns: readonly PersistedSubagentRun[]
-): Record<string, PersistedSubagentRun> {
-  const nextById: Record<string, PersistedSubagentRun> = { ...existingById };
-  for (const run of incomingRuns) {
-    const current = nextById[run.id];
-    if (!current || run.updatedAt >= current.updatedAt) {
-      nextById[run.id] = run;
-    }
-  }
-  return nextById;
-}
-
 function applySubagentFollowUpOutcome(
   existing: PersistedSubagentRun | undefined,
   conversationId: string,
@@ -223,7 +214,7 @@ function applySubagentFollowUpOutcome(
     return {
       ...outcome.run,
       messages,
-      updatedAt: Math.max(outcome.run.updatedAt, now),
+      updatedAt: outcome.run.updatedAt,
     };
   }
 
@@ -451,6 +442,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [selectedModel, setSelectedModel] = useState<AiModelId>(
     "openrouter-nemotron-3.5-lightning-free"
   );
+  useModelCatalog(selectedModel.includes("/"));
   const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
   const [swarmMode, setSwarmMode] = useState<SwarmMode>("auto");
   const [sandboxPolicy, setSandboxPolicy] = useState<SandboxPolicyMode>("ask");
@@ -1790,7 +1782,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleCancelAgent = useCallback(
     async (swarmId: string, agentId: string) => {
       const result = await cancelSubagent(swarmId, agentId, currentUserId ?? undefined);
-      return result === "cancelled";
+      // The live projection confirms the terminal state. Until then the dock shows Stopping.
+      return result === "cancelled" || result === "pending";
     },
     [currentUserId]
   );
@@ -1822,20 +1815,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setIsCompacting(true);
     setCheckpointStatus("Compacting conversation…");
     try {
+      // Compaction calls the selected model, so it needs the same BYOK key and endpoint
+      // headers as a chat turn (signed-out keys exist only in browser memory).
+      const providerConfig = getProviderChatRequestConfig(selectedModel, currentUserId ?? null);
       const response = await authenticatedChatFetch(
         `/api/conversations/${encodeURIComponent(activeConversationId)}/compact`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: providerConfig.headers,
           signal: controller.signal,
           body: JSON.stringify({
             model: selectedModel,
-            ...(selectedModel === "custom-model" && customModelId
-              ? { customModel: customModelId }
-              : {}),
-            ...(selectedModel === "custom-model" && customModelProvider
-              ? { customProvider: customModelProvider }
-              : {}),
+            ...providerConfig.customModelFields,
             messages: currentMessages.map(({ role, content, sequence }) => ({
               role,
               content,
@@ -1887,8 +1878,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     activeConversationId,
     currentUserId,
     currentMessages,
-    customModelId,
-    customModelProvider,
     isCompacting,
     isTemporaryChat,
     isThinking,
@@ -2050,12 +2039,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         thinkingProgress?.mode === "swarm" && thinkingProgress.swarm.swarmId === item.swarmId
           ? thinkingProgress.swarm
           : null;
-      const snapshotMessage = [...currentMessages]
-        .reverse()
-        .find((message) => message.swarmState?.swarmId === item.swarmId);
-      const snapshotUpdatedAt =
-        (snapshotMessage as (typeof snapshotMessage & { createdAt?: number }) | undefined)
-          ?.createdAt ?? 0;
+      const { message: snapshotMessage, updatedAt: snapshotUpdatedAt } = latestSwarmSnapshot(
+        currentMessages,
+        item.swarmId
+      );
       const swarm = liveSwarm ?? snapshotMessage?.swarmState ?? null;
       const snapshotAgent =
         swarm?.agents.find((candidate) => candidate.id === item.agentId) ?? null;

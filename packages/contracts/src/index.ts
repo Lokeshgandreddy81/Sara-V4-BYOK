@@ -1,14 +1,6 @@
-export * from "./types/index.js";
-export * from "./types/models.js";
-export * from "./types/intelligentUi.js";
-export * from "./types/chatProgress.js";
-export * from "./schemas/index.js";
-export * from "./utils/chapterSorting.js";
-export * from "./utils/compositePresentation.js";
-export * from "./utils/a2uiSaraSurface.js";
-export * from "./utils/openUiSaraSurface.js";
-export * from "./utils/rippleSaraCalculator.js";
-export * from "./utils/intelligentUiResolution.js";
-export * from "./utils/visualValidation.js";
-export * from "./utils/displayTitle.js";
-export * from "./utils/ganttSchedule.js";
+// Node callers resolve even saved models synchronously, before handling requests.
+import snapshot from "./types/modelsDevCatalog.generated.json" with { type: "json" };
+import { installModelCatalog } from "./types/models.js";
+
+installModelCatalog(snapshot.models);
+export * from "./browser.js";

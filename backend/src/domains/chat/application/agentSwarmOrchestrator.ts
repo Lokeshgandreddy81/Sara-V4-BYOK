@@ -45,7 +45,10 @@ import {
 import { buildSwarmDigest, formatSpecialistProjectFiles } from "./priorSwarmDigest.js";
 import { registerActiveSwarm } from "./activeSwarmRegistry.js";
 import {
+  accumulateSubagentAccounting,
+  calculateCallCostAccounting,
   isUnsupportedSwarmTierModelError,
+  resolveCatalogModelPricing,
   resolveSwarmModelTier,
   type SwarmModelTierPhase,
 } from "./swarmModelTier.js";
@@ -297,6 +300,7 @@ export interface AgentSessionRequest {
   signal?: AbortSignal | undefined;
   remainingBudgetMs: () => number;
   budgetLimits?: SwarmToolSessionBudgetLimits | undefined;
+  reserveModelCall?: import("./specialistBudget.js").ReserveModelCall | undefined;
   onModelCall?: ((usage: NonNullable<LlmGenerateResult["usage"]> | null) => void) | undefined;
   onDelta?: ((delta: string) => void) | undefined;
   onToolEvent?: ((event: AgentSessionToolActivity) => void) | undefined;
@@ -1308,6 +1312,57 @@ async function runAgentSwarmOrchestrationInternal(
               else if (toolEvents.length < 64) toolEvents.push(toolEvent);
               params.onProgress?.({ type: "swarm_tool_update", swarmId, toolEvent });
             };
+            const specialistProvider =
+              specialistParams.modelId === "custom-model"
+                ? (specialistParams.customProvider ?? "custom")
+                : getModelMeta(specialistParams.modelId).provider;
+            const specialistModelId =
+              specialistParams.modelId === "custom-model" && specialistParams.customModel
+                ? specialistParams.customModel
+                : specialistParams.modelId;
+            const specialistCatalogId =
+              specialistParams.modelId === "custom-model" ? undefined : specialistParams.modelId;
+            const specialistPricing = resolveCatalogModelPricing({
+              modelId: specialistModelId,
+              catalogModelId: specialistCatalogId,
+              providerId: specialistProvider,
+            });
+            agent.modelId = specialistModelId;
+            agent.providerId = specialistPricing.providerId ?? specialistProvider;
+            if (specialistPricing.catalogModelId) {
+              agent.catalogModelId = specialistPricing.catalogModelId;
+            }
+            if (specialistPricing.pricingVersion) {
+              agent.pricingVersion = specialistPricing.pricingVersion;
+            }
+            if (!agent.usage) {
+              agent.pricingStatus = specialistPricing.pricingStatus;
+            }
+            const recordSpecialistAccounting = (
+              usage: NonNullable<LlmGenerateResult["usage"]> | null | undefined
+            ) => {
+              if (!hasReportedUsage(usage ?? undefined)) return;
+              const merged = accumulateSubagentAccounting(
+                agent,
+                calculateCallCostAccounting({
+                  modelId: specialistModelId,
+                  catalogModelId: specialistCatalogId,
+                  providerId: specialistProvider,
+                  inputTokens: usage?.inputTokens,
+                  outputTokens: usage?.outputTokens,
+                  totalTokens: usage?.totalTokens,
+                })
+              );
+              if (merged.usage) agent.usage = merged.usage;
+              if (merged.pricingStatus) agent.pricingStatus = merged.pricingStatus;
+              if (merged.pricingVersion) agent.pricingVersion = merged.pricingVersion;
+              if (merged.estimatedCostUsd !== undefined) {
+                agent.estimatedCostUsd = merged.estimatedCostUsd;
+              }
+              if (merged.unpricedTokens !== undefined) {
+                agent.unpricedTokens = merged.unpricedTokens;
+              }
+            };
             const onModelCall = (usage: NonNullable<LlmGenerateResult["usage"]> | null) => {
               modelCallsRecorded += 1;
               telemetry.totalModelCalls += 1;
@@ -1318,6 +1373,7 @@ async function runAgentSwarmOrchestrationInternal(
                   (specialistTelemetry.inputTokens ?? 0) + (usage?.inputTokens ?? 0);
                 specialistTelemetry.outputTokens =
                   (specialistTelemetry.outputTokens ?? 0) + (usage?.outputTokens ?? 0);
+                recordSpecialistAccounting(usage);
               }
             };
             if (!deps.runAgentSession) telemetry.totalModelCalls += 1;
@@ -1386,14 +1442,17 @@ async function runAgentSwarmOrchestrationInternal(
                 specialistTelemetry.usageReported = true;
                 specialistTelemetry.inputTokens = res.usage?.inputTokens ?? 0;
                 specialistTelemetry.outputTokens = res.usage?.outputTokens ?? 0;
+                recordSpecialistAccounting(res.usage);
               }
             } else if (!deps.runAgentSession) {
               recordCallUsage(telemetry, "general", res.usage);
+              recordSpecialistAccounting(res.usage);
             }
             if (hasReportedUsage(res.usage) && modelCallsRecorded === 0) {
               specialistTelemetry.usageReported = true;
               specialistTelemetry.inputTokens = res.usage?.inputTokens ?? 0;
               specialistTelemetry.outputTokens = res.usage?.outputTokens ?? 0;
+              if (deps.runAgentSession) recordSpecialistAccounting(res.usage);
             }
             if (releaseReasons.has(agent.id)) {
               specialistTelemetry.outcome = "released_abort_ignored";

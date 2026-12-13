@@ -26,7 +26,7 @@ import {
   MoreHorizontal,
 } from "lucide-react";
 import { type ScheduledTaskRunRecord } from "@charan-interiors/contracts";
-import { getKeyForModel, getProviderChatRequestConfig } from "../../customize/publicApi";
+import { getProviderChatRequestConfig, useModelCatalog } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { CreatorLogo } from "../../benchmarks/publicApi";
 import { ClockIcon } from "./ClockIcon";
@@ -49,10 +49,33 @@ import {
   runScheduledTask,
   scheduledModelName,
   scheduledRunMessage,
-  SCHEDULED_MODEL_IDS,
   taskInput,
   updateScheduledTask,
 } from "../services/scheduledTasksApi";
+
+/**
+ * Provider request config for a scheduled task. A custom-model task stays bound to the
+ * provider it was saved with; when the browser's current custom provider differs, the
+ * browser key and endpoint are withheld so another provider's key is never sent under it.
+ */
+function scheduledTaskProviderConfig(
+  task: Pick<ScheduledTask, "model" | "customModel" | "customProvider">,
+  userId: string | null
+) {
+  const model = task.model || "gpt-6-astra";
+  const config = getProviderChatRequestConfig(model, userId);
+  if (model !== "custom-model" || !task.customProvider) return config;
+  const headers = { ...config.headers };
+  if (task.customProvider !== config.customModelFields.customProvider) {
+    delete headers["x-provider-key"];
+    delete headers["x-provider-base-url"];
+  }
+  return {
+    ...config,
+    headers,
+    customModelFields: { customModel: task.customModel, customProvider: task.customProvider },
+  };
+}
 
 export interface ScheduledTasksViewProps {
   isOpen: boolean;
@@ -194,6 +217,11 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
   const [isNotificationsDropdownOpen, setIsNotificationsDropdownOpen] = useState(false);
   const [startInNewChat, setStartInNewChat] = useState(false);
   const [selectedModel, setSelectedModel] = useState("gpt-6-astra");
+  const { models } = useModelCatalog(isOpen);
+  const scheduledModelIds = useMemo(
+    () => models.filter((model) => model.id !== "custom-model").map((model) => model.id),
+    [models]
+  );
   const [isModelDropdownOpen, setIsModelDropdownOpen] = useState(false);
   const [selectedEffort, setSelectedEffort] = useState<"Low" | "Medium" | "High">("Medium");
   const [isEffortDropdownOpen, setIsEffortDropdownOpen] = useState(false);
@@ -633,8 +661,15 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
       modalTitle.trim() || (promptText.length > 32 ? promptText.slice(0, 32) + "..." : promptText);
 
     const existingTask = tasks.find((task) => task.id === editingTaskId);
-    const { apiKey } = getKeyForModel(selectedModel, user?.uid ?? null);
-    const resolvedKey = modalApiKey.trim() || apiKey;
+    const providerConfig =
+      existingTask?.model === "custom-model" && selectedModel === "custom-model"
+        ? scheduledTaskProviderConfig(existingTask, user?.uid ?? null)
+        : getProviderChatRequestConfig(selectedModel, user?.uid ?? null);
+    if (selectedModel === "custom-model" && !providerConfig.customModelFields.customModel) {
+      showToast("Set a custom model ID in Customize → Providers before scheduling it.");
+      return;
+    }
+    const resolvedKey = modalApiKey.trim() || providerConfig.headers["x-provider-key"];
 
     const draft: ScheduledTask = {
       id: existingTask?.id || "pending",
@@ -653,12 +688,12 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
       notifications: notificationsMode,
       startInNewChat,
       model: selectedModel,
+      ...providerConfig.customModelFields,
       effort: selectedEffort,
       runOnThisComputer,
       ...(resolvedKey ? { apiKey: resolvedKey } : {}),
     };
 
-    const providerConfig = getProviderChatRequestConfig(selectedModel, user?.uid ?? null);
     setIsSavingTask(true);
     try {
       const saved = existingTask
@@ -691,10 +726,12 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     const task = tasks.find((item) => item.id === id);
     if (!task) return;
     try {
-      const updated = await updateScheduledTask(userId, id, {
-        ...task,
-        isActive: !task.isActive,
-      });
+      const updated = await updateScheduledTask(
+        userId,
+        id,
+        { ...task, isActive: !task.isActive },
+        scheduledTaskProviderConfig(task, userId).headers
+      );
       if (currentUserIdRef.current !== userId) return;
       setTasks((prev) => prev.map((item) => (item.id === id ? updated : item)));
       showToast(updated.isActive ? `"${task.title}" resumed` : `"${task.title}" paused`);
@@ -748,8 +785,7 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     setExecutionRunRecord(null);
 
     try {
-      const modelId = task.model || "gpt-6-astra";
-      const providerConfig = getProviderChatRequestConfig(modelId, userId);
+      const providerConfig = scheduledTaskProviderConfig(task, userId);
       const effectiveKey = task.apiKey || providerConfig.headers["x-provider-key"];
       const effectiveBaseUrl = providerConfig.headers["x-provider-base-url"];
       // Account-backed keys are intentionally never returned to the browser. Let the API
@@ -2114,7 +2150,7 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                           <div className="px-3 pt-1 pb-1.5 text-[10px] font-medium text-neutral-400 select-none uppercase tracking-wider">
                             Available Models
                           </div>
-                          {SCHEDULED_MODEL_IDS.map((modelId) => {
+                          {scheduledModelIds.map((modelId) => {
                             const isSelected = selectedModel === modelId;
                             return (
                               <button

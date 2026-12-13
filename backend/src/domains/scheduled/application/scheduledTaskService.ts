@@ -18,16 +18,34 @@ import { ConversationRepository } from "../../conversations/repositories/convers
 import {
   CredentialDecryptionError,
   getProviderCredential,
-  saveProviderCredential,
+  getSiblingOpenRouterKey,
+  type ProviderCredential,
 } from "../../credentials/application/credentialVault.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
+import { AppError } from "../../../platform/errors/errors.js";
 import {
   ScheduledTaskRepository,
   type ClaimedScheduledRun,
 } from "../repositories/scheduledTaskRepository.js";
 
 type ChatGenerator = typeof processChat;
+
+type TaskModel = Pick<ScheduledTaskInput, "model" | "customModel" | "customProvider">;
+
+/** Custom-model tasks run on their `customProvider`; catalog tasks on the model's provider. */
+function taskProvider(task: TaskModel): ProviderId {
+  return task.model === "custom-model"
+    ? task.customProvider || "custom"
+    : getModelMeta(task.model).provider;
+}
+
+/** Reject placeholder or malformed keys before comparing a request with the saved credential. */
+function assertValidSuppliedApiKey(apiKey: string): void {
+  if (!isValidApiKey(apiKey)) {
+    throw new AppError("Enter a valid provider API key, not a placeholder value.", 400);
+  }
+}
 type CredentialLoader = typeof getProviderCredential;
 
 export class ScheduledTaskService {
@@ -42,25 +60,36 @@ export class ScheduledTaskService {
     return await this.tasks.list(userId);
   }
 
-  private async resolveAndPersistCredential(
+  private async resolveScheduledCredential(
     userId: string,
-    modelId: string,
+    task: TaskModel,
     rawApiKey?: string,
     rawBaseUrl?: string
-  ): Promise<string | undefined> {
-    const provider = getModelMeta(modelId).provider as ProviderId;
+  ): Promise<ProviderCredential | null> {
+    const provider = taskProvider(task);
     const validatedBaseUrl =
       rawBaseUrl && rawBaseUrl.trim().length > 0 ? normalizeBaseUrl(rawBaseUrl) : undefined;
+    const suppliedKey = rawApiKey?.trim();
+    if (suppliedKey) assertValidSuppliedApiKey(suppliedKey);
     const existing = await this.loadCredential(userId, provider);
-    const apiKey = rawApiKey?.trim() || existing?.apiKey;
-    const baseUrl = validatedBaseUrl || existing?.baseUrl;
-    if (apiKey) {
-      await saveProviderCredential(userId, provider, {
-        apiKey,
-        ...(baseUrl ? { baseUrl } : {}),
-      });
+    // A queued job can only use the saved credential. Legacy clients may echo
+    // it, but scheduling never grants permission to change account settings.
+    const effectiveBaseUrl = existing?.baseUrl || PROVIDER_CATALOG[provider].defaultBaseUrl;
+    const mismatch =
+      "Save your provider key and endpoint in Customize → Providers before scheduling a task.";
+    if (validatedBaseUrl && validatedBaseUrl !== effectiveBaseUrl.replace(/\/+$/, "")) {
+      throw new AppError(mismatch, 400);
     }
-    return apiKey;
+    const siblingKey = existing?.apiKey
+      ? undefined
+      : await getSiblingOpenRouterKey(userId, provider, effectiveBaseUrl, this.loadCredential);
+    const credential = siblingKey
+      ? { apiKey: siblingKey, baseUrl: PROVIDER_CATALOG.openrouter.defaultBaseUrl }
+      : existing;
+    if (suppliedKey && suppliedKey !== credential?.apiKey) {
+      throw new AppError(mismatch, 400);
+    }
+    return credential;
   }
 
   async create(
@@ -69,8 +98,11 @@ export class ScheduledTaskService {
     headerBaseUrl?: string
   ): Promise<ScheduledTaskRecord> {
     this.assertModel(input.model);
-    await this.resolveAndPersistCredential(userId, input.model, input.apiKey, headerBaseUrl);
-    return await this.tasks.create(userId, input);
+    const { apiKey, ...task } = input;
+    if (apiKey || headerBaseUrl) {
+      await this.resolveScheduledCredential(userId, task, apiKey, headerBaseUrl);
+    }
+    return await this.tasks.create(userId, task);
   }
 
   async update(
@@ -80,8 +112,12 @@ export class ScheduledTaskService {
     headerBaseUrl?: string
   ): Promise<ScheduledTaskRecord | null> {
     this.assertModel(input.model);
-    await this.resolveAndPersistCredential(userId, input.model, input.apiKey, headerBaseUrl);
-    return await this.tasks.update(userId, id, input);
+    if (!(await this.tasks.get(userId, id))) return null;
+    const { apiKey, ...task } = input;
+    if (apiKey || headerBaseUrl) {
+      await this.resolveScheduledCredential(userId, task, apiKey, headerBaseUrl);
+    }
+    return await this.tasks.update(userId, id, task);
   }
 
   async delete(userId: string, id: string): Promise<boolean> {
@@ -89,18 +125,13 @@ export class ScheduledTaskService {
   }
 
   async import(userId: string, input: ImportScheduledTasksRequest) {
-    for (const task of input.tasks) {
+    const tasks: ImportScheduledTasksRequest["tasks"] = [];
+    for (const { apiKey, ...task } of input.tasks) {
       this.assertModel(task.model);
-      if (task.apiKey?.trim()) {
-        const provider = getModelMeta(task.model).provider as ProviderId;
-        const existing = await this.loadCredential(userId, provider);
-        await saveProviderCredential(userId, provider, {
-          apiKey: task.apiKey.trim(),
-          ...(existing?.baseUrl ? { baseUrl: existing.baseUrl } : {}),
-        });
-      }
+      if (apiKey) await this.resolveScheduledCredential(userId, task, apiKey);
+      tasks.push(task);
     }
-    return await this.tasks.import(userId, input);
+    return await this.tasks.import(userId, { tasks });
   }
 
   async runNow(
@@ -110,14 +141,14 @@ export class ScheduledTaskService {
   ): Promise<ScheduledTaskRunRecord | null> {
     const task = await this.tasks.get(userId, taskId);
     if (!task) return null;
-    const provider = getModelMeta(task.model).provider as ProviderId;
-    const apiKey = await this.resolveAndPersistCredential(
+    const provider = taskProvider(task);
+    const saved = await this.resolveScheduledCredential(
       userId,
-      task.model,
+      task,
       credential?.apiKey,
       credential?.baseUrl
     );
-    if (!apiKey || !isValidApiKey(apiKey)) {
+    if (!saved || !isValidApiKey(saved.apiKey)) {
       throw new Error(
         `MISSING_API_KEY:${provider}:Connect your ${PROVIDER_CATALOG[provider].name} key in Customize → Providers to run this task.`
       );
@@ -184,8 +215,8 @@ export class ScheduledTaskService {
     try {
       const model = MODEL_REGISTRY[task.model];
       if (!model?.isChatModel) throw new Error("The selected model is no longer available.");
-      const provider = getModelMeta(task.model).provider as ProviderId;
-      const credential = await this.loadCredential(task.userId, provider);
+      const provider = taskProvider(task);
+      const credential = await this.resolveScheduledCredential(task.userId, task);
       if (!credential || !isValidApiKey(credential.apiKey)) {
         throw new Error(
           `MISSING_API_KEY:${provider}:Connect your ${PROVIDER_CATALOG[provider].name} key in Customize → Providers to run this task.`
@@ -196,6 +227,8 @@ export class ScheduledTaskService {
         {
           messages: [{ role: "user", content: task.prompt }],
           model: task.model,
+          ...(task.customModel ? { customModel: task.customModel } : {}),
+          ...(task.customProvider ? { customProvider: task.customProvider } : {}),
           effort: task.effort,
         },
         {
@@ -224,7 +257,7 @@ export class ScheduledTaskService {
       logEvent("Scheduled task run failed", {
         taskId: task.id,
         runId: run.id,
-        provider: MODEL_REGISTRY[task.model]?.provider,
+        provider: taskProvider(task),
         model: task.model,
         failureCategory,
         errorType: error instanceof Error ? error.name : "UnknownError",

@@ -284,3 +284,55 @@ test("taskInput transforms scheduled task draft into valid API payload", () => {
   assert.equal(payload.effort, "High");
   assert.equal(payload.startInNewChat, true);
 });
+
+test("custom-model tasks keep their model id and provider through a pause/resume round trip", async () => {
+  await withBrowserStorage(async () => {
+    const previousFetch = globalThis.fetch;
+    const customRecord: ScheduledTaskRecord = {
+      ...taskRecord,
+      model: "custom-model",
+      customModel: "deepseek/deepseek-v4",
+      customProvider: "deepseek",
+    };
+    const bodies: unknown[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.body) bodies.push(JSON.parse(String(init.body)));
+      return (init?.method ?? "GET") === "GET"
+        ? Response.json({ tasks: [customRecord] })
+        : Response.json({ task: customRecord });
+    }) as typeof fetch;
+    try {
+      const [loaded] = await listScheduledTasks("scheduled-account-a");
+      assert.equal(loaded?.customModel, "deepseek/deepseek-v4");
+      assert.equal(loaded?.customProvider, "deepseek");
+      await updateScheduledTask("scheduled-account-a", loaded!.id, { ...loaded!, isActive: false });
+      assert.deepEqual(
+        bodies.map((body) => {
+          const { model, customModel, customProvider, isActive } = body as Record<string, unknown>;
+          return { model, customModel, customProvider, isActive };
+        }),
+        [
+          {
+            model: "custom-model",
+            customModel: "deepseek/deepseek-v4",
+            customProvider: "deepseek",
+            isActive: false,
+          },
+        ]
+      );
+    } finally {
+      globalThis.fetch = previousFetch;
+    }
+  });
+});
+
+test("catalog-model tasks never send stale custom model fields", () => {
+  const payload = taskInput({
+    ...task,
+    model: "gpt-6-astra",
+    customModel: "leftover/model",
+    customProvider: "deepseek",
+  });
+  assert.equal("customModel" in payload, false);
+  assert.equal("customProvider" in payload, false);
+});

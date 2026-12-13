@@ -11,7 +11,10 @@ import {
   MODEL_REGISTRY,
   DEFAULT_MODEL_ID,
   resolveLiveModelId,
-} from "./models.js";
+  CURATED_MODEL_IDS,
+  type ProviderId,
+} from "../index.js";
+import modelsDevSnapshot from "./modelsDevCatalog.generated.json" with { type: "json" };
 import { CreateConversationRequestSchema } from "../schemas/index.js";
 
 test("PROVIDER_CATALOG: validates completeness and consistency across all provider IDs", () => {
@@ -30,6 +33,39 @@ test("PROVIDER_CATALOG: validates completeness and consistency across all provid
       provider.defaultBaseUrl.startsWith("https://"),
       `Provider ${id} must have a secure defaultBaseUrl`
     );
+  }
+});
+
+test("PROVIDER_IDS: keeps Milestone 1 providers stable and the custom endpoint last", () => {
+  const original: Record<string, string> = {
+    anthropic: "https://api.anthropic.com/v1",
+    openai: "https://api.openai.com/v1",
+    google: "https://generativelanguage.googleapis.com/v1beta",
+    deepseek: "https://api.deepseek.com",
+    kimi: "https://api.moonshot.ai/v1",
+    qwen: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    xai: "https://api.x.ai/v1",
+    custom: "https://openrouter.ai/api/v1",
+  };
+  for (const [id, baseUrl] of Object.entries(original)) {
+    assert.ok((PROVIDER_IDS as readonly string[]).includes(id), `${id} must stay a provider`);
+    assert.equal(PROVIDER_CATALOG[id as ProviderId].defaultBaseUrl, baseUrl);
+  }
+  assert.equal(PROVIDER_IDS[PROVIDER_IDS.length - 1], "custom");
+  assert.equal(new Set(PROVIDER_IDS).size, PROVIDER_IDS.length);
+  assert.ok(PROVIDER_IDS.length >= 20, "Expected OpenCode-scale provider coverage");
+  const names = PROVIDER_IDS.map((id) => PROVIDER_CATALOG[id].name);
+  assert.equal(new Set(names).size, names.length, "Provider names must be distinguishable");
+});
+
+test("PROVIDER_CATALOG: account-specific endpoints are flagged instead of silently used", () => {
+  assert.equal(PROVIDER_CATALOG.cloudflare.requiresBaseUrl, true);
+  for (const id of PROVIDER_IDS) {
+    const { defaultBaseUrl, requiresBaseUrl } = PROVIDER_CATALOG[id];
+    assert.doesNotThrow(() => new URL(defaultBaseUrl), `${id} default endpoint must parse`);
+    if (/ACCOUNT_ID|\{|\$/.test(defaultBaseUrl)) {
+      assert.equal(requiresBaseUrl, true, `${id} has a placeholder endpoint`);
+    }
   }
 });
 
@@ -126,4 +162,70 @@ test("modelSupportsInput & getUnsupportedInputMessage: validates input modalitie
   // Unsupported video feedback
   const videoError = getUnsupportedInputMessage("claude-opus-5.5", "video");
   assert.ok(videoError.includes("does not support video input"));
+});
+
+test("MODEL_REGISTRY: merges the models.dev snapshot at OpenCode scale", () => {
+  const chatModels = getChatModels();
+  assert.ok(chatModels.length >= 150, `Expected 150+ chat models, got ${chatModels.length}`);
+  for (const model of Object.values(MODEL_REGISTRY)) {
+    assert.ok(
+      (PROVIDER_IDS as readonly string[]).includes(model.provider),
+      `${model.id} references unknown provider ${model.provider}`
+    );
+  }
+  const providersWithModels = new Set(chatModels.map((model) => model.provider));
+  assert.ok(providersWithModels.size >= 15, "Most providers should ship catalog models");
+});
+
+test("MODEL_REGISTRY: curated Sara entries are never replaced or duplicated by generated data", () => {
+  assert.ok(CURATED_MODEL_IDS.includes(DEFAULT_MODEL_ID));
+  for (const id of ["claude-opus-5.5", "gpt-6-astra", "gemini-3.8-flash", "custom-model"]) {
+    assert.ok(CURATED_MODEL_IDS.includes(id), `${id} must stay curated`);
+    assert.notEqual(MODEL_REGISTRY[id]?.sourceUrl, "https://models.dev");
+  }
+  const curatedUpstream = new Set(
+    CURATED_MODEL_IDS.map(
+      (id) => `${MODEL_REGISTRY[id]!.provider}/${MODEL_REGISTRY[id]!.upstreamModelId}`
+    )
+  );
+  for (const model of Object.values(MODEL_REGISTRY)) {
+    if (model.sourceUrl !== "https://models.dev") continue;
+    assert.ok(!CURATED_MODEL_IDS.includes(model.id), `${model.id} overrode a curated entry`);
+    assert.ok(
+      !curatedUpstream.has(`${model.provider}/${model.upstreamModelId}`),
+      `${model.id} duplicates a curated upstream model`
+    );
+  }
+  // Sonnet's curated price and modalities survive a snapshot entry for the same upstream ID.
+  const sonnet = MODEL_REGISTRY["claude-sonnet-5.5"]!;
+  assert.deepEqual(sonnet.pricing, { inputUsdPerMillion: 2, outputUsdPerMillion: 10 });
+  assert.deepEqual(sonnet.inputModalities, ["text", "image"]);
+});
+
+test("MODEL_REGISTRY: generated models can never unlock the host free-tier key", () => {
+  const generated = Object.values(MODEL_REGISTRY).filter(
+    (model) => model.sourceUrl === "https://models.dev"
+  );
+  assert.ok(generated.length > 0);
+  for (const model of generated) {
+    assert.notEqual(model.isFree, true, `${model.id} must not be treated as a free model`);
+    assert.notEqual(model.provider, "custom");
+    assert.notEqual(model.apiProtocol, "user-configured-provider-native");
+    if (model.maxOutputTokens && model.contextWindowTokens) {
+      assert.ok(
+        model.maxOutputTokens <= model.contextWindowTokens / 2,
+        `${model.id} must leave room for the prompt after reserving output`
+      );
+    }
+  }
+  // Snapshot entries with $0 pricing (for example OpenRouter ":free" routes) stay BYOK-only.
+  const zeroPriced = (modelsDevSnapshot.models as Array<Record<string, unknown>>).filter(
+    (raw) =>
+      (raw["pricing"] as { inputUsdPerMillion?: number } | undefined)?.inputUsdPerMillion === 0
+  );
+  assert.ok(zeroPriced.length > 0, "Fixture expectation: the snapshot has $0 routes");
+  for (const raw of zeroPriced) {
+    const model = MODEL_REGISTRY[raw["id"] as string];
+    if (model) assert.notEqual(model.isFree, true);
+  }
 });

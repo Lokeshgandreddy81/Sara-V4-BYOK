@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { AppendConversationMessageRequestSchema } from "@charan-interiors/contracts";
 import {
   applyChatProgressEvent,
   isComparisonWorkspaceStage,
@@ -602,7 +603,7 @@ test("live swarm_message and swarm_tool_update streams enforce array bounds, scr
     },
   });
 
-  for (let i = 0; i < 40; i += 1) {
+  for (let i = 0; i < 104; i += 1) {
     progress = applyChatProgressEvent(progress, {
       type: "swarm_message",
       swarmId: "swarm-bounds",
@@ -617,7 +618,7 @@ test("live swarm_message and swarm_tool_update streams enforce array bounds, scr
     });
   }
 
-  for (let i = 0; i < 75; i += 1) {
+  for (let i = 0; i < 203; i += 1) {
     progress = applyChatProgressEvent(progress, {
       type: "swarm_tool_update",
       swarmId: "swarm-bounds",
@@ -633,13 +634,13 @@ test("live swarm_message and swarm_tool_update streams enforce array bounds, scr
 
   assert.equal(progress?.mode, "swarm");
   if (progress?.mode === "swarm") {
-    assert.equal(progress.swarm.messages.length, 32);
+    assert.equal(progress.swarm.messages.length, 96);
     const decision = progress.swarm.messages.find((m) => m.id === "critical-decision");
     assert.ok(decision, "critical decision message should survive update eviction");
     assert.equal(decision.content, "Keep edge routing locked.");
-    assert.equal(progress.swarm.toolEvents.length, 64);
+    assert.equal(progress.swarm.toolEvents.length, 192);
     assert.equal(progress.swarm.toolEvents[0]?.id, "tool-11");
-    assert.equal(progress.swarm.toolEvents[63]?.id, "tool-74");
+    assert.equal(progress.swarm.toolEvents[191]?.id, "tool-202");
   }
 });
 
@@ -779,4 +780,205 @@ test("parseChatClarificationRequest accepts valid concise question prompts", () 
     ],
   });
   assert.equal(parsed?.questions[0]?.prompt, "Depth?");
+});
+
+test("swarm replay deduplicates one ID and preserves distinct post-rollover messages", () => {
+  const swarmId = "projection";
+  let progress = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId,
+    goal: "Track updates",
+    agents: [],
+  });
+  for (const n of [97, 98, 99, 100, 97]) {
+    progress = applyChatProgressEvent(progress, {
+      type: "swarm_message",
+      swarmId,
+      message: {
+        id: `${swarmId}-msg-${n}`,
+        from: "worker",
+        to: "Sara",
+        round: 1,
+        content: String(n),
+      },
+    });
+  }
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(
+    progress.swarm.messages.map((message) => message.content),
+    ["97", "98", "99", "100"]
+  );
+});
+
+for (const count of [9, 48]) {
+  test(`live, terminal and archived progress retain ${count} workers and a failed ninth`, () => {
+    const swarmId = "multi-wave";
+    let progress = applyChatProgressEvent(null, {
+      type: "swarm_started",
+      swarmId,
+      goal: "Check multi-wave history",
+      agents: [],
+      toolsAvailable: true,
+    });
+    for (let n = 1; n <= count; n++) {
+      progress = applyChatProgressEvent(progress, {
+        type: "swarm_agent_update",
+        swarmId,
+        agent: {
+          id: `agent-${n}`,
+          name: `Worker ${n}`,
+          role: "reviewer",
+          objective: "Review findings",
+          status: n === 9 ? "failed" : "completed",
+          summary: n === 9 ? "Review failed" : `Finished ${n}`,
+          ...(n === 9
+            ? { handoffFrom: Array.from({ length: 8 }, (_, i) => `agent-${i + 1}`) }
+            : {}),
+        },
+      });
+    }
+    for (let n = 1; n <= 96; n++) {
+      progress = applyChatProgressEvent(progress, {
+        type: "swarm_message",
+        swarmId,
+        message: { id: `msg-${n}`, from: "agent-9", to: "Sara", round: 1, content: `Note ${n}` },
+      });
+    }
+    for (let n = 1; n <= 192; n++) {
+      progress = applyChatProgressEvent(progress, {
+        type: "swarm_tool_update",
+        swarmId,
+        toolEvent: {
+          id: `tool-${n}`,
+          agentId: "agent-9",
+          toolName: "read_file",
+          status: "completed",
+          summary: `Read ${n}`,
+        },
+      });
+    }
+    assert.ok(progress?.mode === "swarm");
+    const live = progress.swarm;
+    assert.equal(live.agents.length, count);
+    assert.equal(live.agents[8]?.status, "failed");
+    assert.equal(live.agents[8]?.summary, "Review failed");
+    assert.equal(live.agents[8]?.handoffFrom?.length, 8);
+    assert.equal(live.messages.length, 96);
+    assert.equal(live.toolEvents.length, 192);
+    const swarmState = { ...live, phase: "completed" };
+    const terminal = applyChatProgressEvent(progress, { type: "done", swarmState });
+    assert.ok(terminal?.mode === "swarm");
+    assert.deepEqual(terminal.swarm, swarmState);
+    const archive = AppendConversationMessageRequestSchema.parse({
+      role: "assistant",
+      content: "Finished",
+      metadata: { swarmState: terminal.swarm },
+    });
+    assert.deepEqual(
+      normalizeChatSwarmState(JSON.parse(JSON.stringify(archive)).metadata.swarmState),
+      swarmState
+    );
+    if (count === 48) {
+      for (const key of ["agents", "messages", "toolEvents"] as const) {
+        const oversized = { ...swarmState, [key]: [...live[key], live[key][0]] };
+        assert.equal(normalizeChatSwarmState(oversized), null);
+        assert.equal(
+          AppendConversationMessageRequestSchema.safeParse({
+            ...archive,
+            metadata: { swarmState: oversized },
+          }).success,
+          false
+        );
+      }
+    }
+  });
+}
+
+test("worker model, provider, usage and pricing survive live updates, completion and reload", () => {
+  const agent = {
+    id: "specialist",
+    name: "Reader",
+    role: "Review",
+    objective: "Read findings",
+    status: "running",
+    modelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    catalogModelId: "claude-sonnet-5.5",
+    pricingStatus: "partial",
+    pricingVersion: "2026-11-25",
+    usage: { inputTokens: 1_000, outputTokens: 500, totalTokens: 1_500 },
+    estimatedCostUsd: 0.004,
+    unpricedTokens: 300,
+    billedCostUsd: 0.008,
+  };
+  const swarmId = "accounting";
+  let progress = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId,
+    goal: "Check prices",
+    agents: [],
+  });
+  progress = applyChatProgressEvent(progress, { type: "swarm_agent_update", swarmId, agent });
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(progress.swarm.agents[0], agent);
+  const completed = { ...agent, status: "completed" };
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId,
+    agent: { id: agent.id, status: "completed" },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(progress.swarm.agents[0], completed);
+  const done = applyChatProgressEvent(progress, {
+    type: "done",
+    swarmState: { ...progress.swarm, phase: "completed" },
+  });
+  assert.ok(done?.mode === "swarm");
+  assert.deepEqual(done.swarm.agents[0], completed);
+  const archived = AppendConversationMessageRequestSchema.parse({
+    role: "assistant",
+    content: "Done",
+    metadata: { swarmState: done.swarm },
+  });
+  assert.deepEqual(normalizeChatSwarmState(archived.metadata?.swarmState)?.agents[0], completed);
+});
+
+test("invalid accounting is rejected at archive time and the client retains the worker summary", () => {
+  const worker = {
+    id: "a",
+    name: "Worker",
+    role: "Reviewer",
+    objective: "Read",
+    status: "failed",
+    summary: "Review failed",
+  };
+  for (const invalid of [
+    { providerId: "unregistered" },
+    { modelId: " " },
+    { catalogModelId: "x".repeat(201) },
+    { pricingStatus: "free" },
+    { pricingVersion: "" },
+    { unpricedTokens: -1 },
+    { estimatedCostUsd: -0.04 },
+    { billedCostUsd: Infinity },
+    { usage: { inputTokens: 2, outputTokens: 1, totalTokens: 3.5 } },
+  ]) {
+    const swarmState = {
+      swarmId: "invalid",
+      goal: "Check pricing",
+      phase: "completed",
+      agents: [{ ...worker, ...invalid }],
+      messages: [],
+      toolEvents: [],
+    };
+    assert.equal(
+      AppendConversationMessageRequestSchema.safeParse({
+        role: "assistant",
+        content: "Done",
+        metadata: { swarmState },
+      }).success,
+      false
+    );
+    assert.deepEqual(normalizeChatSwarmState(swarmState)?.agents[0], worker);
+  }
 });

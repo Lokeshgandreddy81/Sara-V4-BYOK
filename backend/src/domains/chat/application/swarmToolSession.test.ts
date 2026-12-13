@@ -109,7 +109,12 @@ test("multi-step findings wrap in a stateless envelope turn and aggregate usage"
     tools: [tool],
   });
   const modelUsage: Array<SwarmToolTurnResult["usage"]> = [];
-  const result = await session.run(request({ onModelCall: (usage) => modelUsage.push(usage) }));
+  const result = await session.run(
+    request({
+      params: { modelId: "claude-sonnet-5", maxOutputTokens: 400 },
+      onModelCall: (usage) => modelUsage.push(usage),
+    })
+  );
 
   assert.equal(result.text, envelope);
   assert.deepEqual(result.usage, { inputTokens: 34, outputTokens: 6, totalTokens: 40 });
@@ -120,6 +125,10 @@ test("multi-step findings wrap in a stateless envelope turn and aggregate usage"
   assert.equal(executeCount, 2);
   assert.equal(maxConcurrent, 2, "parallel tool calls should execute concurrently");
   assert.equal(calls.length, 3);
+  assert.deepEqual(
+    calls.map((call) => call.maxOutputTokens),
+    [400, 400, 400]
+  );
   assert.match(JSON.stringify(calls[1]?.messages), /evidenceId.*ev_s0_1/);
   assert.deepEqual(calls[2]?.tools, [], "final envelope turn must have no tool schemas");
   assert.equal(calls[2]?.messages.length, 1);
@@ -451,6 +460,23 @@ test("providers expose swarm tool support only through implemented adapters", ()
   assert.equal(supportsSwarmTools("anthropic"), true);
   assert.equal(supportsSwarmTools("openai"), true);
   assert.equal(supportsSwarmTools("google"), true);
+  // OpenAI-compatible providers enabled through the catalog flag share the Chat Completions adapter.
+  for (const provider of [
+    "openrouter",
+    "groq",
+    "mistral",
+    "together",
+    "fireworks",
+    "deepseek",
+    "qwen",
+    "xai",
+    "kimi",
+  ] as const) {
+    assert.equal(supportsSwarmTools(provider), true, provider);
+  }
+  for (const provider of ["azure", "amazon-bedrock", "google-vertex", "perplexity"] as const) {
+    assert.equal(supportsSwarmTools(provider), false, provider);
+  }
   assert.equal(
     createAnthropicSwarmToolTurnAdapter({
       modelId: "gemini-3.8-flash",
@@ -568,4 +594,30 @@ test("session works without workspace_files capability and forwards extraTool no
   assert.deepEqual(seenToolNames, ["read_board"]);
   assert.equal(wrapUpPromptText.includes("Focus on latency."), true);
   assert.equal(result.text, envelope);
+});
+
+test("specialist output respects the remaining budget below the explorer and caller limits", async () => {
+  const captured: number[] = [];
+  const session = createSwarmToolSession({
+    adapter: adapter(async (params) => {
+      captured.push(params.maxOutputTokens!);
+      return turn({ text: envelope });
+    }),
+    tools: [],
+  });
+  await session.run(
+    request({
+      params: { modelId: "claude-sonnet-5", maxOutputTokens: Math.min(900, 400) },
+      reserveModelCall: (requested) => {
+        assert.equal(requested, 400);
+        return { maxOutputTokens: 175, finish: () => {} };
+      },
+    })
+  );
+  assert.deepEqual(captured, [175]);
+  await assert.rejects(
+    session.run(request({ params: { modelId: "claude-sonnet-5", maxOutputTokens: 0 } })),
+    /allocation/
+  );
+  assert.deepEqual(captured, [175]);
 });

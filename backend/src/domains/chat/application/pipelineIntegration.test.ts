@@ -326,6 +326,7 @@ test("processChatStream streams live tokens during tool execution without duplic
       },
       {
         userId: "m6a-stream-user",
+        permissionMode: "auto",
         injectedApiKey: "sk-ant-fixture",
         injectedBaseUrl: "https://1.1.1.1/v1",
         onProgress: (ev) => progressEvents.push(ev),
@@ -476,6 +477,7 @@ test("Plan mode hides write and orchestration tools and rejects a provider's att
       },
       {
         userId: "plan-mode-readonly-user",
+        permissionMode: "auto",
         injectedApiKey: "sk-ant-plan-fixture",
         injectedBaseUrl: "https://1.1.1.1/v1",
       },
@@ -932,6 +934,9 @@ test("dynamicLeadOrchestrator budget limits allow sequential coordination steps 
 test("subagentExecutor forwards subagentPersistence and runToolLoop tool events to SubagentRunRepository on :memory: DB", async () => {
   const db = openChatDatabase(":memory:");
   const repo = new SubagentRunRepository(db);
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, created_at, updated_at) VALUES (?, ?, 'Title', 'model', 1, 1)"
+  ).run("conv-m6a-persist", "persist-owner-a");
   const base = await fs.mkdtemp(path.join(os.tmpdir(), "m6a-subagent-persist-"));
   const parentWorkspaceDir = path.join(base, "workspace");
   await fs.mkdir(parentWorkspaceDir, { recursive: true });

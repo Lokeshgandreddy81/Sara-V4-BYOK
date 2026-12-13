@@ -1,3 +1,5 @@
+import type { ChatSubagentAccounting } from "../schemas/index.js";
+
 export type ChatTaskStatus = "pending" | "in_progress" | "completed";
 
 export interface ChatProgressTask {
@@ -18,6 +20,14 @@ export type ChatSubagentStatus =
   | "timed_out"
   | "cancelled"
   | "unknown";
+/** Bounded history shared by the live projection, client and conversation archive. */
+export const CHAT_SWARM_LIMITS = {
+  agents: 48,
+  messages: 96,
+  toolEvents: 192,
+  handoffFrom: 8,
+} as const;
+
 export const CHAT_AGENT_ARCHETYPES = ["explorer", "analyst", "critic", "planner"] as const;
 export type ChatAgentArchetype = (typeof CHAT_AGENT_ARCHETYPES)[number];
 export type ChatSubagentReviewStatus = "pending" | "completed" | "failed" | "not_required";
@@ -72,13 +82,9 @@ export type ChatSwarmPhase =
   | "failed"
   | "cancelled";
 
-export interface ChatSubagentUsage {
-  inputTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-}
+export type ChatSubagentUsage = NonNullable<ChatSubagentAccounting["usage"]>;
 
-export interface ChatSubagentNode {
+export interface ChatSubagentNode extends ChatSubagentAccounting {
   id: string;
   name: string;
   role: string;
@@ -97,8 +103,6 @@ export interface ChatSubagentNode {
   reviewStatus?: ChatSubagentReviewStatus;
   recoveryStatus?: "primary_model" | "transient_retry";
   toolSummary?: ChatAgentToolSummary;
-  modelId?: string;
-  usage?: ChatSubagentUsage;
   summary?: string;
   releaseReason?: string;
   durationMs?: number;

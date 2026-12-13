@@ -18,8 +18,7 @@ import { AssistantResponse } from "./AssistantResponse";
 import { OPENCODE_QUESTION_NEUTRAL_BTN } from "./intelligent-ui/OpenCodeQuestionCard";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 import { formatSubagentDuration } from "./subagentDuration";
-
-const MAX_VISIBLE_TOOL_EVENTS = 12;
+import { useSwarmHistory } from "./useSwarmHistory";
 
 interface AgentInspectorDrawerProps {
   swarm: ChatSwarmState;
@@ -93,10 +92,7 @@ function mergeAgentToolEvents(
       byId.set(event.id, event);
     }
   }
-  const deduped = Array.from(byId.values());
-  return deduped.length > MAX_VISIBLE_TOOL_EVENTS
-    ? deduped.slice(-MAX_VISIBLE_TOOL_EVENTS)
-    : deduped;
+  return Array.from(byId.values());
 }
 
 function statusLabel(agent: ChatSubagentNode) {
@@ -150,6 +146,9 @@ export function AgentInspectorDrawer({
   const result = agent.specialistResult;
   const hasStructuredResult = result && result.parseStatus !== "prose_fallback";
   const displayedToolEvents = mergeAgentToolEvents(swarm.toolEvents, agent.id, toolEvents);
+  const scope = JSON.stringify([swarm.swarmId, agent.id]);
+  const activity = useSwarmHistory(scope, "Agent activity pages", displayedToolEvents, 12);
+  const followUps = useSwarmHistory(scope, "Follow-up pages", childFollowUps, 12);
   const activeToolEvent = displayedToolEvents.find((event) => event.status === "running");
   const agentArchetypeCount = agent.archetype
     ? swarm.agents.filter((candidate) => candidate.archetype === agent.archetype).length
@@ -167,20 +166,19 @@ export function AgentInspectorDrawer({
             ))
       )
       .slice(0, 3) ?? [];
-  const coordinationNotes = swarm.messages
-    .filter((message) => {
-      if (message.from === agent.id && message.to === "coordinator" && message.round === 1) {
-        return false;
-      }
-      return (
-        message.from === agent.id ||
-        message.from === agent.name ||
-        message.to === agent.id ||
-        message.to === agent.name ||
-        message.kind === "decision"
-      );
-    })
-    .slice(0, 8);
+  const coordinationNotes = swarm.messages.filter((message) => {
+    if (message.from === agent.id && message.to === "coordinator" && message.round === 1) {
+      return false;
+    }
+    return (
+      message.from === agent.id ||
+      message.from === agent.name ||
+      message.to === agent.id ||
+      message.to === agent.name ||
+      message.kind === "decision"
+    );
+  });
+  const notes = useSwarmHistory(scope, "Coordination note pages", coordinationNotes, 8);
   const resolveAgreedDecisions = (): Array<{ topic: string; decision: string }> => {
     if (swarm.digest?.agreedDecisions.length) {
       return swarm.digest.agreedDecisions.slice(0, 6);
@@ -497,7 +495,7 @@ export function AgentInspectorDrawer({
                 Handoff lineage
               </h3>
               <ul className="mt-1 list-disc pl-5">
-                {agent.handoffFrom.slice(0, 4).map((agentId) => (
+                {agent.handoffFrom.map((agentId) => (
                   <li key={agentId}>{resolveAgentDisplayName(agentId)}</li>
                 ))}
               </ul>
@@ -614,7 +612,7 @@ export function AgentInspectorDrawer({
                 Recent activity
               </h3>
               <ul className="divide-y divide-neutral-100 border-y border-neutral-100">
-                {displayedToolEvents.map((event) => {
+                {activity.items.map((event) => {
                   const durationLabel = formatToolDuration(event.durationMs);
                   const statusLabel = event.status === "completed" ? "Done" : event.status;
                   return (
@@ -651,6 +649,7 @@ export function AgentInspectorDrawer({
                   );
                 })}
               </ul>
+              {activity.controls}
             </section>
           )}
           {coordinationNotes.length > 0 && (
@@ -659,7 +658,7 @@ export function AgentInspectorDrawer({
                 Peer &amp; coordination notes
               </h3>
               <ul className="space-y-1.5">
-                {coordinationNotes.map((note) => (
+                {notes.items.map((note) => (
                   <li
                     key={note.id}
                     className="rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-1.5 text-[13px] leading-5 text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
@@ -676,6 +675,7 @@ export function AgentInspectorDrawer({
                   </li>
                 ))}
               </ul>
+              {notes.controls}
             </section>
           )}
           {agreedDecisions.length > 0 && (
@@ -700,7 +700,7 @@ export function AgentInspectorDrawer({
               aria-label="Child session follow-ups"
               className="space-y-2.5 pt-2 border-t border-neutral-100"
             >
-              {childFollowUps.map((item) => (
+              {followUps.items.map((item) => (
                 <div
                   key={item.id}
                   className={
@@ -724,6 +724,7 @@ export function AgentInspectorDrawer({
                   )}
                 </div>
               ))}
+              {followUps.controls}
             </section>
           )}
         </div>

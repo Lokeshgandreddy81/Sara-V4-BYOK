@@ -6,6 +6,22 @@ export const PROVIDER_IDS = [
   "kimi",
   "qwen",
   "xai",
+  "openrouter",
+  "groq",
+  "mistral",
+  "together",
+  "fireworks",
+  "perplexity",
+  "cohere",
+  "nebius",
+  "novita",
+  "nvidia",
+  "cloudflare",
+  "ollama",
+  "github-models",
+  "azure",
+  "google-vertex",
+  "amazon-bedrock",
   "custom",
 ] as const;
 
@@ -21,8 +37,16 @@ export interface ProviderMetadata {
   keyPlaceholder: string;
   docsUrl: string;
   defaultBaseUrl: string;
-  /** App-side single-turn swarm tool support, separate from upstream tool availability. */
+  /**
+   * App-side single-turn swarm tool support, separate from upstream tool availability. Only set
+   * it where a backend swarm tool adapter speaks the provider's tool-calling API.
+   */
   supportsSwarmTools?: boolean;
+  /**
+   * The default endpoint is account-specific (for example a Cloudflare account ID), so a
+   * request needs the user's saved endpoint; `defaultBaseUrl` only shows its shape.
+   */
+  requiresBaseUrl?: boolean;
 }
 
 export type InputModality = "text" | "image" | "video" | "audio";
@@ -30,6 +54,7 @@ export type ModelApiProtocol =
   | "openai-chat-completions"
   | "anthropic-messages"
   | "gemini-generate-content"
+  | "bedrock-converse"
   | "user-configured-provider-native";
 
 export interface ModelMetadata {
@@ -85,6 +110,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "sk-proj-...",
     docsUrl: "https://platform.openai.com/api-keys",
     defaultBaseUrl: "https://api.openai.com/v1",
+    supportsSwarmTools: true,
   },
   google: {
     id: "google",
@@ -105,6 +131,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "DeepSeek key · sk-...",
     docsUrl: "https://platform.deepseek.com/api_keys",
     defaultBaseUrl: "https://api.deepseek.com",
+    supportsSwarmTools: true,
   },
   kimi: {
     id: "kimi",
@@ -115,6 +142,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "Moonshot key · sk-...",
     docsUrl: "https://platform.kimi.ai/docs/api/chat",
     defaultBaseUrl: "https://api.moonshot.ai/v1",
+    supportsSwarmTools: true,
   },
   qwen: {
     id: "qwen",
@@ -125,6 +153,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "DashScope key · sk-...",
     docsUrl: "https://help.aliyun.com/en/model-studio/get-api-key",
     defaultBaseUrl: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    supportsSwarmTools: true,
   },
   xai: {
     id: "xai",
@@ -135,6 +164,176 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "xai-...",
     docsUrl: "https://console.x.ai/",
     defaultBaseUrl: "https://api.x.ai/v1",
+    supportsSwarmTools: true,
+  },
+  openrouter: {
+    id: "openrouter",
+    name: "OpenRouter (all models)",
+    tagline: "Hundreds of hosted models through one OpenRouter key",
+    envKeyName: "OPENROUTER_API_KEY",
+    keySample: "sk-or-",
+    keyPlaceholder: "sk-or-v1-...",
+    docsUrl: "https://openrouter.ai/keys",
+    defaultBaseUrl: "https://openrouter.ai/api/v1",
+    supportsSwarmTools: true,
+  },
+  groq: {
+    id: "groq",
+    name: "Groq",
+    tagline: "Very low-latency inference for open-weights models",
+    envKeyName: "GROQ_API_KEY",
+    keySample: "gsk_",
+    keyPlaceholder: "gsk_...",
+    docsUrl: "https://console.groq.com/keys",
+    defaultBaseUrl: "https://api.groq.com/openai/v1",
+    supportsSwarmTools: true,
+  },
+  mistral: {
+    id: "mistral",
+    name: "Mistral AI",
+    tagline: "Mistral, Magistral, and Codestral models",
+    envKeyName: "MISTRAL_API_KEY",
+    keySample: "",
+    keyPlaceholder: "Mistral API key",
+    docsUrl: "https://console.mistral.ai/api-keys",
+    defaultBaseUrl: "https://api.mistral.ai/v1",
+    supportsSwarmTools: true,
+  },
+  together: {
+    id: "together",
+    name: "Together AI",
+    tagline: "Serverless open-weights models at scale",
+    envKeyName: "TOGETHER_API_KEY",
+    keySample: "",
+    keyPlaceholder: "Together API key",
+    docsUrl: "https://api.together.ai/settings/api-keys",
+    defaultBaseUrl: "https://api.together.xyz/v1",
+    supportsSwarmTools: true,
+  },
+  fireworks: {
+    id: "fireworks",
+    name: "Fireworks AI",
+    tagline: "Fast serverless inference for open models",
+    envKeyName: "FIREWORKS_API_KEY",
+    keySample: "fw_",
+    keyPlaceholder: "fw_...",
+    docsUrl: "https://fireworks.ai/account/api-keys",
+    defaultBaseUrl: "https://api.fireworks.ai/inference/v1",
+    supportsSwarmTools: true,
+  },
+  perplexity: {
+    id: "perplexity",
+    name: "Perplexity",
+    tagline: "Search-grounded Sonar models",
+    envKeyName: "PERPLEXITY_API_KEY",
+    keySample: "pplx-",
+    keyPlaceholder: "pplx-...",
+    docsUrl: "https://www.perplexity.ai/settings/api",
+    defaultBaseUrl: "https://api.perplexity.ai",
+  },
+  cohere: {
+    id: "cohere",
+    name: "Cohere",
+    tagline: "Command models for retrieval and enterprise workloads",
+    envKeyName: "COHERE_API_KEY",
+    keySample: "",
+    keyPlaceholder: "Cohere API key",
+    docsUrl: "https://dashboard.cohere.com/api-keys",
+    defaultBaseUrl: "https://api.cohere.ai/compatibility/v1",
+  },
+  nebius: {
+    id: "nebius",
+    name: "Nebius Token Factory",
+    tagline: "Open-weights models hosted in Nebius AI Cloud",
+    envKeyName: "NEBIUS_API_KEY",
+    keySample: "",
+    keyPlaceholder: "Nebius API key",
+    docsUrl: "https://tokenfactory.nebius.com/",
+    defaultBaseUrl: "https://api.tokenfactory.nebius.com/v1",
+  },
+  novita: {
+    id: "novita",
+    name: "Novita AI",
+    tagline: "Low-cost hosted open-weights models",
+    envKeyName: "NOVITA_API_KEY",
+    keySample: "sk_",
+    keyPlaceholder: "sk_...",
+    docsUrl: "https://novita.ai/settings/key-management",
+    defaultBaseUrl: "https://api.novita.ai/openai",
+  },
+  nvidia: {
+    id: "nvidia",
+    name: "NVIDIA NIM",
+    tagline: "NVIDIA-hosted NIM endpoints for open models",
+    envKeyName: "NVIDIA_API_KEY",
+    keySample: "nvapi-",
+    keyPlaceholder: "nvapi-...",
+    docsUrl: "https://build.nvidia.com/",
+    defaultBaseUrl: "https://integrate.api.nvidia.com/v1",
+  },
+  cloudflare: {
+    id: "cloudflare",
+    name: "Cloudflare Workers AI",
+    tagline: "Models served on Cloudflare's global network",
+    envKeyName: "CLOUDFLARE_API_TOKEN",
+    keySample: "",
+    keyPlaceholder: "Cloudflare API token",
+    docsUrl: "https://dash.cloudflare.com/profile/api-tokens",
+    defaultBaseUrl: "https://api.cloudflare.com/client/v4/accounts/ACCOUNT_ID/ai/v1",
+    requiresBaseUrl: true,
+  },
+  ollama: {
+    id: "ollama",
+    name: "Ollama Cloud",
+    tagline: "Open models hosted by Ollama",
+    envKeyName: "OLLAMA_API_KEY",
+    keySample: "",
+    keyPlaceholder: "Ollama API key",
+    docsUrl: "https://ollama.com/settings/keys",
+    defaultBaseUrl: "https://ollama.com/v1",
+  },
+  "github-models": {
+    id: "github-models",
+    name: "GitHub Models",
+    tagline: "Models from the GitHub Models catalog with a GitHub token",
+    envKeyName: "GITHUB_TOKEN",
+    keySample: "github_pat_",
+    keyPlaceholder: "github_pat_...",
+    docsUrl: "https://github.com/settings/personal-access-tokens",
+    defaultBaseUrl: "https://models.github.ai/inference",
+  },
+  azure: {
+    id: "azure",
+    name: "Azure OpenAI",
+    tagline: "OpenAI models deployed in your Azure subscription",
+    envKeyName: "AZURE_OPENAI_API_KEY",
+    keySample: "",
+    keyPlaceholder: "Azure OpenAI key",
+    docsUrl: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/reference",
+    defaultBaseUrl: "https://RESOURCE_NAME.openai.azure.com/openai/v1",
+    requiresBaseUrl: true,
+  },
+  "google-vertex": {
+    id: "google-vertex",
+    name: "Google Vertex AI",
+    tagline: "Gemini models through your Google Cloud project",
+    envKeyName: "GOOGLE_VERTEX_API_KEY",
+    keySample: "AIza",
+    keyPlaceholder: "Vertex API key (AIza...) or access token (ya29...)",
+    docsUrl: "https://cloud.google.com/vertex-ai/generative-ai/docs/start/api-keys",
+    // Vertex express mode: global, key-authenticated. Project endpoints work as an override.
+    defaultBaseUrl: "https://aiplatform.googleapis.com/v1/publishers/google",
+  },
+  "amazon-bedrock": {
+    id: "amazon-bedrock",
+    name: "Amazon Bedrock",
+    tagline: "Foundation models in your AWS account through the Converse API",
+    envKeyName: "AWS_BEARER_TOKEN_BEDROCK",
+    keySample: "ABSK",
+    keyPlaceholder: "Bedrock API key (ABSK...)",
+    docsUrl: "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html",
+    // Region-specific; the endpoint override selects another region.
+    defaultBaseUrl: "https://bedrock-runtime.us-east-1.amazonaws.com",
   },
   custom: {
     id: "custom",
@@ -145,10 +344,12 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderMetadata> = {
     keyPlaceholder: "sk-or-v1-...",
     docsUrl: "https://openrouter.ai/keys",
     defaultBaseUrl: "https://openrouter.ai/api/v1",
+    supportsSwarmTools: true,
   },
 };
 
-export const MODEL_REGISTRY: Record<string, ModelMetadata> = {
+/** Sara-reviewed models. These always win over the generated models.dev snapshot. */
+const CURATED_MODEL_REGISTRY: Record<string, ModelMetadata> = {
   "claude-sonnet-5.5": {
     id: "claude-sonnet-5.5",
     name: "Claude Sonnet 5.5",
@@ -753,6 +954,120 @@ export const MODEL_REGISTRY: Record<string, ModelMetadata> = {
     reviewedAt: "2026-10-26",
   },
 };
+
+const MODEL_API_PROTOCOLS: readonly ModelApiProtocol[] = [
+  "openai-chat-completions",
+  "anthropic-messages",
+  "gemini-generate-content",
+  "bedrock-converse",
+  "user-configured-provider-native",
+];
+const SNAPSHOT_INPUT_MODALITIES: readonly InputModality[] = ["text", "image", "video", "audio"];
+
+function isProviderId(value: unknown): value is ProviderId {
+  return typeof value === "string" && (PROVIDER_IDS as readonly string[]).includes(value);
+}
+
+function snapshotModalities(value: unknown): InputModality[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  return value.every((item) => SNAPSHOT_INPUT_MODALITIES.includes(item as InputModality))
+    ? (value as InputModality[])
+    : undefined;
+}
+
+/**
+ * Turns one generated models.dev entry into catalog metadata, or drops it. Entries for
+ * providers or protocols Sara does not serve are skipped, and generated models are never
+ * marked free: that flag unlocks the host-owned free-tier key.
+ */
+function fromModelsDevSnapshot(raw: Record<string, unknown>): ModelMetadata | undefined {
+  const { id, name, provider, upstreamModelId, envKeyName, apiProtocol } = raw;
+  if (
+    typeof id !== "string" ||
+    typeof name !== "string" ||
+    typeof upstreamModelId !== "string" ||
+    typeof envKeyName !== "string" ||
+    !isProviderId(provider) ||
+    provider === "custom" ||
+    !MODEL_API_PROTOCOLS.includes(apiProtocol as ModelApiProtocol) ||
+    typeof raw["contextWindowTokens"] !== "number"
+  ) {
+    return undefined;
+  }
+  const pricing = raw["pricing"] as ModelMetadata["pricing"] | undefined;
+  const description = raw["description"];
+  const maxOutputTokens = raw["maxOutputTokens"];
+  const inputModalities = snapshotModalities(raw["inputModalities"]) ?? ["text"];
+  return {
+    id,
+    name,
+    provider,
+    upstreamModelId,
+    envKeyName,
+    ...(typeof description === "string" ? { description } : {}),
+    isChatModel: true,
+    apiProtocol: apiProtocol as ModelApiProtocol,
+    contextWindowTokens: raw["contextWindowTokens"],
+    maxOutputTokens: typeof maxOutputTokens === "number" ? maxOutputTokens : null,
+    upstreamInputModalities: snapshotModalities(raw["upstreamInputModalities"]) ?? inputModalities,
+    inputModalities,
+    supportsReasoning: raw["supportsReasoning"] === true,
+    supportsVision: inputModalities.includes("image"),
+    supportsTools: raw["supportsTools"] === true,
+    ...(pricing &&
+    Number.isFinite(pricing.inputUsdPerMillion) &&
+    Number.isFinite(pricing.outputUsdPerMillion)
+      ? { pricing: { ...pricing } }
+      : {}),
+    catalogStatus: "verified",
+    sourceUrl: "https://models.dev",
+    ...(typeof raw["reviewedAt"] === "string" ? { reviewedAt: raw["reviewedAt"] } : {}),
+  };
+}
+
+function mergeModelsDevSnapshot(
+  curated: Record<string, ModelMetadata>,
+  snapshot: readonly Record<string, unknown>[]
+): Record<string, ModelMetadata> {
+  const curatedUpstream = new Set(
+    Object.values(curated).map((model) => `${model.provider}\u0000${model.upstreamModelId}`)
+  );
+  const merged: Record<string, ModelMetadata> = { ...curated };
+  for (const raw of snapshot) {
+    const model = fromModelsDevSnapshot(raw);
+    // A curated entry for the same upstream model already carries Sara's reviewed facts.
+    if (
+      !model ||
+      merged[model.id] ||
+      curatedUpstream.has(`${model.provider}\u0000${model.upstreamModelId}`)
+    ) {
+      continue;
+    }
+    merged[model.id] = model;
+  }
+  return merged;
+}
+
+export const MODEL_REGISTRY: Record<string, ModelMetadata> = { ...CURATED_MODEL_REGISTRY };
+
+let catalogLoaded = false;
+
+export function installModelCatalog(models: readonly Record<string, unknown>[]): void {
+  if (catalogLoaded) return;
+  Object.assign(MODEL_REGISTRY, mergeModelsDevSnapshot(CURATED_MODEL_REGISTRY, models));
+  catalogLoaded = true;
+}
+
+export async function loadModelCatalog(): Promise<void> {
+  if (catalogLoaded) return;
+  const { default: snapshot } = await import("./modelsDevCatalog.generated.json", {
+    with: { type: "json" },
+  });
+  installModelCatalog(snapshot.models);
+}
+
+/** IDs of the hand-reviewed Sara catalog, which the generated snapshot can never replace. */
+export const CURATED_MODEL_IDS: readonly string[] = Object.keys(CURATED_MODEL_REGISTRY);
 
 export const DEFAULT_MODEL_ID = "gemini-3.8-flash";
 

@@ -523,7 +523,15 @@ export async function parsePdfChapters(
             Boolean(v2Output["ocr_recommended"]) &&
             rawChapters.length === 0;
 
-          if (v2ScannedNeedsOcr && params.apiKey) {
+          // A scanned PDF needs vision OCR through the user's provider; never return an empty
+          // local result in its place.
+          if (v2ScannedNeedsOcr && !params.apiKey) {
+            throw new AppError(
+              "MISSING_API_KEY:Connect your selected provider API key to analyze this PDF.",
+              401
+            );
+          }
+          if (v2ScannedNeedsOcr) {
             logEvent(
               "INFO chapter_engine_v2 scanned PDF without local OCR, falling through to vision OCR",
               {
@@ -784,7 +792,13 @@ export async function parsePdfChapters(
     throw new AppError("The selected model returned invalid PDF chapter data.", 502);
   }
   const parsedResult = PdfModelResponseSchema.safeParse(decoded);
-  if (!parsedResult.success) {
+  // OCR saw exactly `totalPages` rendered pages; any range outside them is fabricated.
+  const pageRangeInvalid = (chapter: { start_page?: unknown; end_page?: unknown }) => {
+    const start = Number(chapter.start_page);
+    const end = Number(chapter.end_page ?? chapter.start_page);
+    return !(start >= 1 && end >= start && end <= totalPages);
+  };
+  if (!parsedResult.success || parsedResult.data.chapters.some(pageRangeInvalid)) {
     throw new AppError("The selected model returned invalid PDF chapter data.", 502);
   }
 

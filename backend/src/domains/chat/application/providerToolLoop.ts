@@ -33,6 +33,7 @@ export interface ProviderToolLoopOptions {
   conversationId: string;
   tools: readonly unknown[];
   maxTokens?: number;
+  reserveModelCall?: import("./specialistBudget.js").ReserveModelCall;
   maxIterations?: number;
   signal?: AbortSignal;
   preloadSkills?: Array<{ name: string; body: string }>;
@@ -406,65 +407,71 @@ export async function runProviderToolLoop(
         dispatchedInAttempt = [];
         startedToolIdsInAttempt = new Set<string>();
 
-        const turnParams = {
-          messages: [...conversationHistory],
-          systemPrompt: options.systemInstruction,
-          tools: turnTools,
-          signal: options.signal ?? new AbortController().signal,
-          maxOutputTokens,
-        };
+        const reservation = options.reserveModelCall?.(maxOutputTokens);
+        let result: SwarmToolTurnResult | undefined;
+        try {
+          const turnParams = {
+            messages: [...conversationHistory],
+            systemPrompt: options.systemInstruction,
+            tools: turnTools,
+            signal: options.signal ?? new AbortController().signal,
+            maxOutputTokens: reservation?.maxOutputTokens ?? maxOutputTokens,
+          };
 
-        const shouldStream = Boolean(
-          options.adapter.streamToolTurn &&
-          options.stream !== false &&
-          (options.stream === true || options.onDelta || options.onToolEvent)
-        );
-        if (shouldStream && options.adapter.streamToolTurn) {
-          try {
-            return await options.adapter.streamToolTurn(
-              turnParams,
-              (event: SwarmToolStreamEvent) => {
-                if (event.type === "text_delta") {
-                  if (event.delta.length > 0) {
-                    attemptEmittedOutput = true;
-                    attemptStreamedText = true;
-                    didStreamDelta = true;
-                    options.onDelta?.(event.delta);
+          const shouldStream = Boolean(
+            options.adapter.streamToolTurn &&
+            options.stream !== false &&
+            (options.stream === true || options.onDelta || options.onToolEvent)
+          );
+          if (shouldStream && options.adapter.streamToolTurn) {
+            try {
+              return (result = await options.adapter.streamToolTurn(
+                turnParams,
+                (event: SwarmToolStreamEvent) => {
+                  if (event.type === "text_delta") {
+                    if (event.delta.length > 0) {
+                      attemptEmittedOutput = true;
+                      attemptStreamedText = true;
+                      didStreamDelta = true;
+                      options.onDelta?.(event.delta);
+                    }
+                  } else if (event.type === "tool_call_start") {
+                    startedToolIdsInAttempt.add(event.id);
+                    options.onToolEvent?.({
+                      id: event.id,
+                      agentId,
+                      toolName: event.name,
+                      status: "running",
+                      summary: `Running ${event.name}`,
+                    });
+                  } else if (event.type === "tool_call_ready") {
+                    const promise = executeSingleToolCall(event.toolCall, startedToolIdsInAttempt);
+                    dispatchedInAttempt.push({ callId: event.toolCall.id, promise });
                   }
-                } else if (event.type === "tool_call_start") {
-                  startedToolIdsInAttempt.add(event.id);
-                  options.onToolEvent?.({
-                    id: event.id,
-                    agentId,
-                    toolName: event.name,
-                    status: "running",
-                    summary: `Running ${event.name}`,
-                  });
-                } else if (event.type === "tool_call_ready") {
-                  const promise = executeSingleToolCall(event.toolCall, startedToolIdsInAttempt);
-                  dispatchedInAttempt.push({ callId: event.toolCall.id, promise });
+                }
+              ));
+            } catch (err) {
+              if (dispatchedInAttempt.length > 0) {
+                const settleTools = Promise.allSettled(
+                  dispatchedInAttempt.map((entry) => entry.promise)
+                );
+                if (options.signal?.aborted) {
+                  await Promise.race([
+                    settleTools,
+                    new Promise<void>((resolve) => setTimeout(resolve, 250)),
+                  ]);
+                } else {
+                  await settleTools;
                 }
               }
-            );
-          } catch (err) {
-            if (dispatchedInAttempt.length > 0) {
-              const settleTools = Promise.allSettled(
-                dispatchedInAttempt.map((entry) => entry.promise)
-              );
-              if (options.signal?.aborted) {
-                await Promise.race([
-                  settleTools,
-                  new Promise<void>((resolve) => setTimeout(resolve, 250)),
-                ]);
-              } else {
-                await settleTools;
-              }
+              throw err;
             }
-            throw err;
           }
-        }
 
-        return options.adapter.runToolTurn(turnParams);
+          return (result = await options.adapter.runToolTurn(turnParams));
+        } finally {
+          reservation?.finish(result?.usage);
+        }
       },
     });
 

@@ -19,6 +19,7 @@ import {
 import {
   getKeyForModel,
   getProviderChatRequestConfig,
+  useModelCatalog,
   useProviderKeys,
 } from "../../customize/publicApi";
 import { prepareChapterEvidence, retrieveChapterPassages } from "../services/chapterRetrieval";
@@ -235,6 +236,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   useEffect(() => {
     setSelectedModel(readSavedChapterModel(userId));
   }, [userId]);
+  useModelCatalog(selectedModel.includes("/"));
   const supportsVision = getModelMeta(selectedModel).inputModalities?.includes("image") === true;
   const [source, setSource] = useState<ChapterSource | null>(null);
   const [sourceError, setSourceError] = useState("");
@@ -812,7 +814,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           typeof error.error === "string" &&
           error.error.startsWith("MISSING_API_KEY:")
         ) {
-          const providerName = PROVIDER_CATALOG[getModelMeta(model).provider]?.name ?? "Provider";
+          const providerName = provider.providerName;
           publishRequestHistory([
             ...updatedHistory,
             {

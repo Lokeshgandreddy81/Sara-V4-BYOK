@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import type {
   ChapterChatRequest,
@@ -1072,22 +1073,24 @@ export async function handleCancelSwarmAgent(req: Request, res: Response): Promi
   const swarmId = req.params["swarmId"] ?? "";
   const agentId = req.params["agentId"] ?? "";
   const result = cancelActiveSwarmAgent(userId, swarmId, agentId);
-  if (result === null || result === "not_found") {
-    if (agentId) {
-      try {
-        const cancelledDurably = await new SubagentRunRepository().requestCancel(userId, agentId);
-        if (cancelledDurably) {
-          res.status(200).json({ status: "cancelled" });
-          return;
-        }
-      } catch {
-        // Best-effort durable fallback when DB is unavailable or uninitialized.
-      }
-    }
-    res.status(404).json({ error: "Active subagent not found." });
+  if (result === "cancelled" || result === "not_running") {
+    res.status(200).json({ status: result === "cancelled" ? "cancelled" : "already_settled" });
     return;
   }
-  res.status(200).json({ status: result === "cancelled" ? "cancelled" : "already_settled" });
+  if (result === "pending") {
+    res.status(202).json({ status: "pending" });
+    return;
+  }
+  try {
+    const status = await new SubagentRunRepository().requestCancel(userId, swarmId, agentId);
+    if (status === "not_found") {
+      res.status(404).json({ error: "Active subagent not found." });
+      return;
+    }
+    res.status(status === "pending" ? 202 : 200).json({ status });
+  } catch {
+    res.status(503).json({ error: "Could not request a subagent stop. Try again shortly." });
+  }
 }
 
 function buildSummaryFromSwarmAgent(agent: ChatSubagentNode): string | null {
@@ -1311,6 +1314,13 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
   }
 
   const repo = new SubagentRunRepository();
+  // Check ownership before either live steering or reconstructing historical
+  // context. A database error must not be interpreted as a missing run.
+  const persistedRun = await repo.getRun(userId, subagentId);
+  if (persistedRun && persistedRun.conversationId !== conversationId) {
+    res.status(404).json({ error: "Subagent run not found.", requestId: req.id });
+    return;
+  }
   const liveResult = messageActiveSwarmAgent(userId, conversationId, subagentId, message);
   if (liveResult === "steered" || liveResult === "queued") {
     await repo
@@ -1332,20 +1342,10 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     return;
   }
 
-  const persistedRun = await repo.getRun(userId, subagentId).catch((error) => {
-    logEvent(
-      "WARN /api/chat/conversations/:conversationId/subagents/:subagentId/message getRun failed",
-      {
-        requestId: req.id,
-        errorType: error instanceof Error ? error.name : "UnknownError",
-      }
-    );
-    return null;
-  });
-  const scopedPersistedRun =
-    persistedRun && persistedRun.conversationId === conversationId ? persistedRun : null;
+  // The UI may keep addressing the original agent after multiple replies.
   const run =
-    scopedPersistedRun ??
+    (await repo.latestFollowUp(userId, conversationId, subagentId)) ??
+    persistedRun ??
     findSwarmAgentSnapshotInMessages(owned.messages, userId, conversationId, subagentId) ??
     parseSubagentFallbackContext(body["agentContext"], userId, conversationId, subagentId);
   if (!run) {
@@ -1373,36 +1373,6 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     if (!requireUserCredential(req, res, credentialPayload, credential.apiKey)) return;
 
     const userTs = Date.now();
-    if (scopedPersistedRun) {
-      await repo
-        .appendTranscriptMessage(userId, subagentId, {
-          role: "user",
-          content: message,
-          createdAt: userTs,
-        })
-        .catch(() => undefined);
-    } else {
-      await repo
-        .upsertRun(userId, {
-          id: run.id,
-          conversationId: run.conversationId,
-          parentRunId: run.parentRunId,
-          parentAgentId: run.parentAgentId,
-          role: run.role,
-          typeName: run.typeName,
-          objective: run.objective,
-          status: run.status,
-          toolEvents: run.toolEvents,
-          messages: [...run.messages, { role: "user", content: message, createdAt: userTs }],
-          summary: run.summary,
-          error: run.error,
-          startedAt: run.startedAt,
-          updatedAt: userTs,
-          finishedAt: run.finishedAt,
-        })
-        .catch(() => undefined);
-    }
-
     const continuationMessages: ChatRequest["messages"] = [
       ...(run.summary &&
       !run.messages.some((m) => m.role === "assistant" && m.content === run.summary)
@@ -1439,39 +1409,27 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     if (abortController.signal.aborted || res.writableEnded) return;
 
     const assistantTs = Date.now();
-    await repo
-      .appendTranscriptMessage(userId, subagentId, {
-        role: "assistant",
-        content: reply.text,
-        createdAt: assistantTs,
-      })
-      .catch(() => undefined);
-    const updatedRun = await repo
-      .upsertRun(userId, {
-        id: run.id,
-        conversationId: run.conversationId,
-        role: run.role,
-        typeName: run.typeName,
-        objective: run.objective,
-        status: "completed",
-        summary: reply.text.slice(0, 2_000),
-        error: null,
-        updatedAt: assistantTs,
-        finishedAt: assistantTs,
-      })
-      .catch((): StoredSubagentRun => ({
-        ...run,
-        status: "completed",
-        summary: reply.text.slice(0, 2_000),
-        error: null,
-        updatedAt: assistantTs,
-        finishedAt: assistantTs,
-        messages: [
-          ...run.messages,
-          { role: "user" as const, content: message, createdAt: userTs },
-          { role: "assistant" as const, content: reply.text, createdAt: assistantTs },
-        ].slice(-50),
-      }));
+    // Persist the turn atomically under a fresh ID. Historical snapshots and
+    // client-supplied labels must never become writable primary keys.
+    const updatedRun = await repo.upsertRun(userId, {
+      id: `followup-${randomUUID()}`,
+      conversationId,
+      parentRunId: run.parentRunId,
+      parentAgentId: subagentId,
+      role: run.role,
+      typeName: run.typeName,
+      objective: run.objective,
+      status: "completed",
+      summary: reply.text.slice(0, 2_000),
+      startedAt: userTs,
+      updatedAt: assistantTs,
+      finishedAt: assistantTs,
+      messages: [
+        ...run.messages,
+        { role: "user", content: message, createdAt: userTs },
+        { role: "assistant", content: reply.text, createdAt: assistantTs },
+      ],
+    });
     res.status(200).json({
       ok: true,
       status: "replied",

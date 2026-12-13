@@ -8,6 +8,7 @@ import {
 } from "../integrations/supabaseAuth";
 import { ChatAuthContext, type ChatIdentity } from "./chatAuthState";
 import { chatRunStore, chatConversationStore, chatRunUiStore } from "../../features/chat/publicApi";
+import { endChatSession } from "./chatSignOut";
 
 // A development-only identity for UI audits. Vite replaces DEV with false in
 // production builds, so this path cannot be enabled by production env values.
@@ -82,12 +83,14 @@ export const ChatAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const signOut = useCallback(async () => {
     setSignInError(null);
     if (isMockAuthEnabled) {
-      window.localStorage.setItem("sara-e2e-signed-out", "true");
+      await endChatSession(async () => {
+        window.localStorage.setItem("sara-e2e-signed-out", "true");
+      });
       setUser(null);
       return;
     }
     try {
-      await logout();
+      await endChatSession(logout);
     } catch (error) {
       setSignInError(error instanceof Error ? error.message : "Sign-out failed. Please try again.");
     } finally {

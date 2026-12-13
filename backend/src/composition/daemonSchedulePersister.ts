@@ -1,10 +1,11 @@
-import type { ScheduledTaskInput } from "@charan-interiors/contracts";
+import { ScheduledTaskInputSchema, type ScheduledTaskInput } from "@charan-interiors/contracts";
 import {
   parseCronExpression,
   type DaemonSchedulePersister,
   type ScheduleRecord,
+  type ScheduledModel,
 } from "../domains/chat/application/subagentScheduleTools.js";
-import { ScheduledTaskRepository } from "../domains/scheduled/repositories/scheduledTaskRepository.js";
+import { ScheduledTaskService } from "../domains/scheduled/application/scheduledTaskService.js";
 
 function deriveRecurrenceFromCron(
   cronExpression: string
@@ -54,36 +55,43 @@ function deriveRecurrenceFromCron(
  */
 export function cronScheduleToTaskInput(
   schedule: ScheduleRecord,
-  modelId?: string
+  selection?: ScheduledModel
 ): ScheduledTaskInput {
   const recurrence = deriveRecurrenceFromCron(schedule.cronExpression ?? "0 9 * * *");
   const singleLineTitle = schedule.prompt.replace(/\s+/g, " ").trim().slice(0, 80);
-  return {
+  const result = ScheduledTaskInputSchema.safeParse({
     title: singleLineTitle || "Daemon schedule",
     prompt: schedule.prompt,
     icon: "⏱️",
     ...recurrence,
     isActive: true,
-    model: modelId?.trim() || "gpt-5.2",
+    model: selection?.model,
+    ...(selection?.model === "custom-model"
+      ? { customModel: selection.customModel, customProvider: selection.customProvider }
+      : {}),
     effort: "Medium",
     notifications: "Important updates",
     startInNewChat: true,
-  };
+  });
+  if (!result.success) {
+    throw new Error("Cannot save this schedule. Check the selected model and schedule settings.");
+  }
+  return result.data;
 }
 
 /**
  * Composition-layer adapter that bridges `schedule({ CronExpression, IsDaemon: true })`
- * to `ScheduledTaskRepository` so recurring daemon jobs survive past chat request disposal.
+ * to `ScheduledTaskService` so recurring daemon jobs survive past chat request disposal.
  */
 export function createDaemonSchedulePersister(
-  getRepo: () => Pick<ScheduledTaskRepository, "create"> = () => new ScheduledTaskRepository()
+  getService: () => Pick<ScheduledTaskService, "create"> = () => new ScheduledTaskService()
 ): DaemonSchedulePersister {
   return async (schedule, context) => {
     if (!schedule.isDaemon || schedule.kind !== "cron" || !context.userId) {
       return null;
     }
-    const input = cronScheduleToTaskInput(schedule, context.modelId);
-    const created = await getRepo().create(context.userId, input);
+    const input = cronScheduleToTaskInput(schedule, context.scheduledModel);
+    const created = await getService().create(context.userId, input);
     return { taskId: created.id };
   };
 }

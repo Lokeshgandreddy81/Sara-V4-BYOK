@@ -86,8 +86,15 @@ export interface CreateWorkflowToolExecutorParams {
         prompt: string;
         system?: string;
         model?: string;
+        maxOutputTokens?: number;
         signal: AbortSignal;
-      }) => Promise<{ ok: boolean; text: string; error?: string; limit?: boolean }>)
+      }) => Promise<{
+        ok: boolean;
+        text: string;
+        error?: string;
+        limit?: boolean;
+        usage?: import("./specialistBudget.js").SpecialistUsage | null | undefined;
+      }>)
     | undefined;
   callWorkflowTool: (
     toolName: string,
@@ -507,6 +514,14 @@ async function readJsonBody(req: http.IncomingMessage): Promise<Record<string, u
   return JSON.parse(Buffer.concat(chunks).toString("utf8")) as Record<string, unknown>;
 }
 
+// This bridge spawns a host process and cannot provide hosted sandbox isolation.
+export function isLocalWorkflowEnabled(): boolean {
+  const env = process.env["NODE_ENV"];
+  return (
+    process.env["SANDBOX_MODE"] === "unsafe-local" && (env === "development" || env === "test")
+  );
+}
+
 export function createWorkflowToolExecutor(
   params: CreateWorkflowToolExecutorParams
 ): WorkflowToolExecutor {
@@ -519,6 +534,12 @@ export function createWorkflowToolExecutor(
   const executeRunWorkflow = async (
     input: Record<string, unknown>
   ): Promise<{ content: string; isError?: boolean }> => {
+    if (!isLocalWorkflowEnabled()) {
+      return {
+        content: "Python workflows are unavailable without an isolated runner.",
+        isError: true,
+      };
+    }
     if (disposed) {
       return { content: "Error: Workflow executor is disposed.", isError: true };
     }

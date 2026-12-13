@@ -42,9 +42,15 @@ export async function handleParsePdfChapters(req: Request, res: Response): Promi
       }
       downloadedBuffer = await downloadUserUpload(req.principal.uid, uploadedPath, "pdf");
     }
-    const selectableModel = getChatModels().some(
-      (model) => model.id === payload.model && model.catalogStatus === "verified"
-    );
+    const isConfiguredCustomModel =
+      payload.model === "custom-model" &&
+      Boolean(payload.customModel?.trim()) &&
+      Boolean(payload.customProvider);
+    const selectableModel =
+      isConfiguredCustomModel ||
+      getChatModels().some(
+        (model) => model.id === payload.model && model.catalogStatus === "verified"
+      );
     if (!selectableModel) {
       res.status(400).json({
         error: `Model "${payload.model}" is not a verified catalog model.`,

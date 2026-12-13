@@ -3716,3 +3716,65 @@ test("dynamic lead escapes prompt injections, caps UI messages at 32, and tracks
   assert.equal(runTelemetry.totalModelCalls, 12);
   assert.equal(result.text, "Bounded synthesis complete.");
 });
+
+test("queued handoff cannot spend a budget exhausted by its upstream", async () => {
+  let turnIndex = 0;
+  let starts = 0;
+  const result = await setup({
+    limits: { maxTotalTokens: 1000 },
+    adapter: {
+      providerId: "google",
+      modelUsed: "gemini-3.8-flash",
+      async runToolTurn() {
+        if (++turnIndex === 1)
+          return turn({
+            toolCalls: [
+              {
+                id: "a",
+                name: "spawn_agent",
+                input: {
+                  title: "Upstream Explorer",
+                  archetype: "explorer",
+                  objective: "Gather primary constraints.",
+                },
+              },
+              {
+                id: "b",
+                name: "spawn_agent",
+                input: {
+                  title: "Dependent Analyst",
+                  archetype: "analyst",
+                  objective: "Use primary constraints.",
+                  handoffFrom: ["swarm-test-dynamic-1"],
+                },
+              },
+            ],
+          });
+        if (turnIndex === 2)
+          return turn({
+            toolCalls: [
+              {
+                id: "wait",
+                name: "wait_agent",
+                input: { mode: "all", agentIds: ["swarm-test-dynamic-2"] },
+              },
+            ],
+          });
+        return turn({ text: "Complete.", stopReason: "end_turn" });
+      },
+    },
+    generateChat: async () => {
+      starts++;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      return {
+        text: "The primary constraint is time.",
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+        usage: { inputTokens: 800, outputTokens: 200, totalTokens: 1000 },
+      };
+    },
+  });
+  assert.equal(starts, 1);
+  assert.equal(result.swarmState.agents[1]?.status, "failed");
+  assert.match(result.swarmState.agents[1]?.summary ?? "", /budget exhausted/i);
+});

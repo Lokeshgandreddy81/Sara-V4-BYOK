@@ -21,7 +21,10 @@ import { createArtifactHandlers } from "./domains/artifacts/http/artifact.contro
 import { createArtifactRouter } from "./domains/artifacts/http/artifact.routes.js";
 import { ArtifactRepository } from "./domains/artifacts/repositories/artifactRepository.js";
 import { getDatabaseClient, getDatabaseDriverName } from "./platform/database/databaseClient.js";
-import { credentialRouter } from "./domains/credentials/http/credential.routes.js";
+import {
+  credentialRouter,
+  publicCredentialRouter,
+} from "./domains/credentials/http/credential.routes.js";
 import { projectRouter } from "./domains/projects/http/project.routes.js";
 import { scheduledTaskRouter } from "./domains/scheduled/http/scheduledTask.routes.js";
 import { skillRouter } from "./domains/skills/http/skill.routes.js";
@@ -126,6 +129,7 @@ export function createApp(): Express {
     requireSupabaseUser,
     createArtifactRouter(createArtifactHandlers(artifacts))
   );
+  app.use("/api/public/credentials", publicCredentialRouter);
   app.use("/api/credentials", requireSupabaseUser, credentialRouter);
   app.use("/api/projects", requireSupabaseUser, projectRouter);
 

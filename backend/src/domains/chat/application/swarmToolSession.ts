@@ -1,4 +1,4 @@
-import type { CapabilityId, ChatMessage } from "@charan-interiors/contracts";
+import { MODEL_REGISTRY, type CapabilityId, type ChatMessage } from "@charan-interiors/contracts";
 import type { LlmGenerateParams, LlmGenerateResult } from "../providers/llm.service.js";
 import {
   workspaceToolActivityLabel,
@@ -50,7 +50,7 @@ export interface SwarmSessionExtraTool {
 }
 
 export interface SwarmToolSessionRequest {
-  params: Pick<LlmGenerateParams, "modelId">;
+  params: Pick<LlmGenerateParams, "modelId" | "maxOutputTokens">;
   runId: string;
   slotIndex: number;
   messages: ChatMessage[];
@@ -64,6 +64,7 @@ export interface SwarmToolSessionRequest {
   workspaceDir?: string | undefined;
   permissionCoordinator?: RunPermissionCoordinator | undefined;
   sleep?: ((ms: number, signal?: AbortSignal) => Promise<void>) | undefined;
+  reserveModelCall?: import("./specialistBudget.js").ReserveModelCall | undefined;
   onModelCall?: (usage: SwarmToolTurnResult["usage"]) => void;
   consumeSteeringNotes?: () => string[];
   onToolEvent?: (event: {
@@ -143,11 +144,28 @@ function wrapUpSystemPrompt(
 
 export function createSwarmToolSession(params: {
   adapter: SwarmToolTurnAdapter;
+  /**
+   * Builds an adapter for a different catalog model on the same provider (and credential),
+   * so per-request routing such as the fast tier or a same-provider fallback takes effect.
+   */
+  adapterForModel?: ((modelId: string) => SwarmToolTurnAdapter | null) | undefined;
   tools: SwarmToolDefinition[];
   coalescer?: SwarmToolCoalescer;
   now?: () => number;
 }): SwarmToolSession {
   const coalescer = params.coalescer ?? new SwarmToolCoalescer(params.now);
+  const adapterForRequest = (modelId: string | undefined): SwarmToolTurnAdapter => {
+    const requested = modelId ? MODEL_REGISTRY[modelId] : undefined;
+    if (
+      !requested ||
+      requested.id === "custom-model" ||
+      requested.provider !== params.adapter.providerId ||
+      requested.upstreamModelId === params.adapter.modelUsed
+    ) {
+      return params.adapter;
+    }
+    return params.adapterForModel?.(requested.id) ?? params.adapter;
+  };
   const toolByName = new Map<string, SwarmToolDefinition>(
     params.tools.map((tool) => [tool.name, tool])
   );
@@ -155,6 +173,15 @@ export function createSwarmToolSession(params: {
   return {
     coalescer,
     async run(request) {
+      const adapter = adapterForRequest(request.params.modelId);
+      const outputLimit = Math.floor(
+        Math.min(
+          2048,
+          request.params.maxOutputTokens ?? Infinity,
+          MODEL_REGISTRY[request.params.modelId]?.maxOutputTokens ?? Infinity
+        )
+      );
+      if (!(outputLimit > 0)) throw new Error("No specialist output allocation remains.");
       const limits = {
         maxToolSteps: request.budgetLimits?.maxToolSteps ?? SWARM_TOOL_SESSION_LIMITS.maxToolSteps,
         maxToolCallsTotal:
@@ -196,6 +223,7 @@ export function createSwarmToolSession(params: {
       ): Promise<SwarmToolTurnResult> => {
         if (request.signal.aborted) throw toAbortError(request.signal, "Specialist aborted");
         let result: SwarmToolTurnResult | undefined;
+        let allocation: ReturnType<NonNullable<typeof request.reserveModelCall>> | undefined;
         try {
           result = await runTurnWithResilience({
             signal: request.signal,
@@ -214,21 +242,36 @@ export function createSwarmToolSession(params: {
                   },
                 }
               : {}),
-            invoke: () =>
-              params.adapter.runToolTurn({
-                messages: allowOverflowRecovery ? [...conversation] : turn.messages,
-                systemPrompt: turn.systemPrompt,
-                tools: turn.tools,
-                signal: request.signal,
-                maxOutputTokens: 2_048,
-              }),
+            invoke: async () => {
+              allocation = request.reserveModelCall?.(outputLimit);
+              try {
+                const response = await adapter.runToolTurn({
+                  messages: allowOverflowRecovery ? [...conversation] : turn.messages,
+                  systemPrompt: turn.systemPrompt,
+                  tools: turn.tools,
+                  signal: request.signal,
+                  maxOutputTokens: Math.min(
+                    outputLimit,
+                    allocation?.maxOutputTokens ?? outputLimit
+                  ),
+                });
+                return response;
+              } catch (error) {
+                allocation?.finish();
+                throw error;
+              }
+            },
           });
           finalText = result.text || finalText;
           finalStopReason = result.stopReason;
           return result;
         } finally {
           turnUsages.push(result?.usage ?? null);
-          request.onModelCall?.(result?.usage ?? null);
+          try {
+            request.onModelCall?.(result?.usage ?? null);
+          } finally {
+            allocation?.finish();
+          }
         }
       };
 
@@ -264,8 +307,8 @@ export function createSwarmToolSession(params: {
           if (!requestedTools) {
             return {
               text: turn.text,
-              modelUsed: params.adapter.modelUsed,
-              providerUsed: params.adapter.providerId,
+              modelUsed: adapter.modelUsed,
+              providerUsed: adapter.providerId,
               usage: accumulateToolTurnUsage(turnUsages),
               finishReason: turn.stopReason,
             };
@@ -611,8 +654,8 @@ export function createSwarmToolSession(params: {
       ) {
         return {
           text: finalText,
-          modelUsed: params.adapter.modelUsed,
-          providerUsed: params.adapter.providerId,
+          modelUsed: adapter.modelUsed,
+          providerUsed: adapter.providerId,
           usage: accumulateToolTurnUsage(turnUsages),
           finishReason: finalStopReason,
         };
@@ -634,8 +677,8 @@ export function createSwarmToolSession(params: {
       );
       return {
         text: wrapUp.text,
-        modelUsed: params.adapter.modelUsed,
-        providerUsed: params.adapter.providerId,
+        modelUsed: adapter.modelUsed,
+        providerUsed: adapter.providerId,
         usage: accumulateToolTurnUsage(turnUsages),
         finishReason: wrapUp.stopReason,
       };

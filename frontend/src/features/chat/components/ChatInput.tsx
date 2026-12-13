@@ -32,14 +32,14 @@ import {
 } from "lucide-react";
 import type { SandboxPolicyMode } from "../state/permissionGate";
 import {
-  getChatModels,
+  CURATED_MODEL_IDS,
   getModelMeta,
   modelSupportsInput,
   PROVIDER_CATALOG,
+  type ProviderId,
 } from "@charan-interiors/contracts";
-import { useProviderKeys } from "../../customize/publicApi";
+import { useModelCatalog, useProviderKeys } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
-import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { useSpeechInput } from "../../../app/hooks/useSpeechInput";
 import {
   readChatAttachments,
@@ -171,13 +171,6 @@ interface ChatInputProps {
   onChangeSandboxPolicy?: (policy: SandboxPolicyMode) => void;
 }
 
-const AVAILABLE_MODELS: AiModelOption[] = getChatModels().map((model) => ({
-  id: model.id,
-  name: model.name,
-  ...(model.tag ? { tag: model.tag } : {}),
-  ...(model.description ? { description: model.description } : {}),
-}));
-
 interface EffortOption {
   level: EffortLevel;
   badge?: string;
@@ -239,7 +232,13 @@ function renderSwarmModeIcon(mode: SwarmMode, size = 13, className = "shrink-0")
   return <Lock size={size} strokeWidth={1.85} className={className} aria-hidden="true" />;
 }
 
+/** Effort levels are reviewed per curated model; models.dev snapshot models use provider defaults. */
+const CURATED_MODELS = new Set<string>(CURATED_MODEL_IDS);
+/** Snapshot models shown per connected provider in the quick picker; the catalog lists the rest. */
+const QUICK_PICK_SNAPSHOT_LIMIT = 4;
+
 function getEffortOptions(provider: string, modelId: AiModelId): EffortOption[] {
+  if (!CURATED_MODELS.has(modelId)) return NO_EFFORT_OPTIONS;
   if (provider === "google") return GOOGLE_EFFORT_OPTIONS;
   if (provider === "openai" || provider === "anthropic") return EFFORT_OPTIONS;
   if (provider === "deepseek" || provider === "kimi") return COMPACT_REASONING_OPTIONS;
@@ -353,45 +352,44 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     setCustomProvider,
     hasKey,
   } = useProviderKeys();
+  const { models: availableModels } = useModelCatalog(
+    isModelDropdownOpen || !CURATED_MODELS.has(selectedModel)
+  );
   const freeModels = useMemo(
-    () => AVAILABLE_MODELS.filter((model) => getModelMeta(model.id).isFree),
-    []
+    () => availableModels.filter((model) => getModelMeta(model.id).isFree),
+    [availableModels]
   );
-  const connectedProviderModels = useMemo(
-    () =>
-      AVAILABLE_MODELS.filter((model) => {
-        const metadata = getModelMeta(model.id);
-        return !metadata.isFree && model.id !== "custom-model" && hasKey(metadata.provider);
-      }),
-    [hasKey]
-  );
+  // Large providers (OpenRouter lists hundreds of models) keep the quick picker short: curated
+  // models, the current selection, and a few snapshot models; "More models" opens the rest.
+  const connectedProviderModels = useMemo(() => {
+    const snapshotShown = new Map<ProviderId, number>();
+    return availableModels.filter((model) => {
+      const metadata = getModelMeta(model.id);
+      if (metadata.isFree || model.id === "custom-model" || !hasKey(metadata.provider)) {
+        return false;
+      }
+      if (CURATED_MODELS.has(model.id) || model.id === selectedModel) return true;
+      const shown = snapshotShown.get(metadata.provider) ?? 0;
+      if (shown >= QUICK_PICK_SNAPSHOT_LIMIT) return false;
+      snapshotShown.set(metadata.provider, shown + 1);
+      return true;
+    });
+  }, [availableModels, hasKey, selectedModel]);
   const hasGoogleKey = hasKey("google");
 
+  // Signed-out keys are checked through the public probe, so discovery works in both states.
   useEffect(() => {
-    if (!userId || !hasGoogleKey) {
+    if (!hasGoogleKey) {
       setGoogleModelAvailability(null);
       return;
     }
     if (!isModelDropdownOpen && !isModelCatalogOpen) return;
     let active = true;
     setIsCheckingGoogleModels(true);
-    void authenticatedChatFetch(
-      "/api/credentials/google/models/check",
-      { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" },
-      userId
-    )
-      .then(async (response) => {
-        const payload = (await response.json().catch(() => null)) as {
-          models?: Array<{ id?: unknown; available?: unknown }>;
-        } | null;
-        if (!response.ok) throw new Error("Could not check Google model access.");
-        const availability = Object.fromEntries(
-          (payload?.models ?? [])
-            .filter((model) => typeof model.id === "string")
-            .map((model) => [model.id as string, model.available === true])
-        );
+    void verifyAndFetchModels("google")
+      .then(({ available }) => {
         if (active) {
-          setGoogleModelAvailability(Object.keys(availability).length > 0 ? availability : null);
+          setGoogleModelAvailability(Object.keys(available).length > 0 ? available : null);
         }
       })
       .catch(() => {
@@ -403,9 +401,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     return () => {
       active = false;
     };
-  }, [isModelDropdownOpen, isModelCatalogOpen, userId, hasGoogleKey]);
+  }, [isModelDropdownOpen, isModelCatalogOpen, userId, hasGoogleKey, verifyAndFetchModels]);
   useEffect(() => {
-    if (!userId || (!isModelDropdownOpen && !isModelCatalogOpen)) return;
+    if (!isModelDropdownOpen && !isModelCatalogOpen) return;
     const otherProviders = (
       ["anthropic", "openai", "deepseek", "kimi", "qwen", "xai", "custom"] as const
     ).filter((provider) => hasKey(provider) && !(provider in discoveredModelsByProvider));
@@ -1403,9 +1401,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const currentModelName =
     selectedModel === "custom-model" && customModelId
       ? customModelId
-      : AVAILABLE_MODELS.find((m) => m.id === selectedModel)?.name || AVAILABLE_MODELS[0].name;
+      : (availableModels.find((m) => m.id === selectedModel)?.name ?? selectedModel);
 
-  const selectedModelMeta = useMemo(() => getModelMeta(selectedModel), [selectedModel]);
+  const selectedModelMeta = getModelMeta(selectedModel);
 
   const selectedModelSupportsImages = modelSupportsInput(selectedModel, "image");
   const hasImageAttachments = visibleAttachments.some((a) => Boolean(a.base64Data));
@@ -1414,11 +1412,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     !selectedModelMeta.isFree &&
     selectedModel !== "custom-model" &&
     !hasKey(selectedModelMeta.provider)
-      ? AVAILABLE_MODELS.find((m) => m.id === selectedModel)
+      ? availableModels.find((m) => m.id === selectedModel)
       : undefined;
+  // A configured custom model is selectable under its provider once that provider is connected.
+  const configuredCustomModelId =
+    customModelId.trim() && hasKey(customModelProvider) ? customModelId.trim() : "";
   const connectedProviderIds = useMemo(
-    () => [...new Set(connectedProviderModels.map((model) => getModelMeta(model.id).provider))],
-    [connectedProviderModels]
+    () => [
+      ...new Set([
+        ...connectedProviderModels.map((model) => getModelMeta(model.id).provider),
+        ...(configuredCustomModelId ? [customModelProvider] : []),
+      ]),
+    ],
+    [configuredCustomModelId, connectedProviderModels, customModelProvider]
   );
 
   const showEffortSubmenu = (trigger: HTMLElement) => {
@@ -2419,7 +2425,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                   })}
                                 </div>
 
-                                {connectedProviderModels.length > 0 && (
+                                {connectedProviderIds.length > 0 && (
                                   <>
                                     <div className="my-2 border-t border-neutral-100" />
                                     {connectedProviderIds.map((providerId) => (
@@ -2509,6 +2515,34 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                 </button>
                                               );
                                             })}
+                                          {providerId === customModelProvider &&
+                                            configuredCustomModelId && (
+                                              <button
+                                                type="button"
+                                                onClick={() => handleModelSelection("custom-model")}
+                                                aria-label={`${configuredCustomModelId}, custom model`}
+                                                className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                                  selectedModel === "custom-model"
+                                                    ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                                    : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                                                }`}
+                                              >
+                                                <span className="min-w-0">
+                                                  <span className="block truncate font-mono text-[12.5px] font-semibold leading-snug text-neutral-950">
+                                                    {configuredCustomModelId}
+                                                  </span>
+                                                  <span className="mt-0.5 block truncate text-[10px] font-normal text-neutral-500">
+                                                    Your custom model
+                                                  </span>
+                                                </span>
+                                                {selectedModel === "custom-model" && (
+                                                  <Check
+                                                    size={14}
+                                                    className="shrink-0 text-neutral-900"
+                                                  />
+                                                )}
+                                              </button>
+                                            )}
                                         </div>
                                       </section>
                                     ))}
@@ -2963,6 +2997,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             setCustomModel(upstreamModelId);
             handleModelSelection("custom-model");
           }}
+          {...(onOpenProviders
+            ? {
+                onConnectProvider: () => {
+                  setIsModelCatalogOpen(false);
+                  onOpenProviders();
+                },
+              }
+            : {})}
           onClose={() => setIsModelCatalogOpen(false)}
         />
       )}

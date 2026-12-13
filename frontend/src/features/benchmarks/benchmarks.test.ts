@@ -431,3 +431,37 @@ test("SPEECH_MODELS_DATA includes latest Gemini Live, Transcribe, and TTS snapsh
   }
   assert.equal(sts.find((m) => m.name.includes("Gemini 4 Live"))?.value, 83.4);
 });
+
+test("BENCHMARK_MODELS includes December 2026 Artificial Analysis releases with valid pricing flags", () => {
+  const byId = new Map(BENCHMARK_MODELS.map((m) => [m.id, m]));
+
+  const gpt63 = byId.get("gpt-6-3-astra-max");
+  assert.ok(gpt63, "GPT-6.3 Astra (Max) must exist");
+  assert.equal(gpt63.quality.intelligenceIndex, 64);
+  assert.equal(gpt63.releaseDate, "2026-12-11");
+  assert.ok(CREATOR_METADATA[gpt63.creator]);
+
+  const minimaxM4 = byId.get("minimax-m4-max");
+  assert.ok(minimaxM4, "MiniMax-M4 (Max) must exist");
+  assert.equal(minimaxM4.quality.intelligenceIndex, 47);
+
+  const museEmber = byId.get("muse-ember-1-1-max");
+  assert.ok(museEmber, "Muse Ember 1.1 (Max) must exist");
+  assert.equal(museEmber.quality.intelligenceIndex, 41);
+
+  const glm54 = byId.get("glm-5-4-max");
+  assert.ok(glm54, "GLM-5.4 (Max) must exist");
+  assert.equal(glm54.quality.intelligenceIndex, 42);
+
+  for (const unpricedId of [
+    "beam-2-0-pre-rl-checkpoint",
+    "nex-n3-flash-preview-max",
+    "nanbeige4-3-3b",
+    "minicpm5-15b-a2-5b",
+  ]) {
+    const model = byId.get(unpricedId);
+    assert.ok(model, `${unpricedId} must exist`);
+    assert.equal(model.pricingAvailable, false);
+    assert.equal(estimateWorkloadCost(model, 100_000, 25_000), null);
+  }
+});

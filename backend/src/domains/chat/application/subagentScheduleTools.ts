@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import type { ScheduledTaskInput } from "@charan-interiors/contracts";
 
 export const SCHEDULE_TOOL_DEFINITION = {
   name: "schedule",
@@ -81,9 +82,12 @@ export interface ScheduleRecord {
   nextFireAt?: number;
 }
 
+/** The catalog selection, never a provider's possibly ambiguous upstream name. */
+export type ScheduledModel = Pick<ScheduledTaskInput, "model" | "customModel" | "customProvider">;
+
 export interface DaemonCronPersistContext {
   userId?: string | undefined;
-  modelId?: string | undefined;
+  scheduledModel?: ScheduledModel | undefined;
   conversationId: string;
 }
 

@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { consumeChatStream, fetchConversationSubagents, sendSubagentFollowUp } from "./chatApi";
+import {
+  cancelSubagent,
+  consumeChatStream,
+  fetchConversationSubagents,
+  sendSubagentFollowUp,
+} from "./chatApi";
 
 function sseResponse(events: string[], headers?: HeadersInit): Response {
   const body = new ReadableStream<Uint8Array>({
@@ -602,4 +607,19 @@ test("consumeChatStream aborts immediately on AbortSignal even when reader.cance
     (err: unknown) => err instanceof Error && err.name === "AbortError"
   );
   assert.ok(Date.now() - startedAt < 1_000, "abort should not hang on stalled stream/cancel");
+});
+
+test("cancelSubagent distinguishes a pending stop from worker confirmation", async () => {
+  for (const status of ["pending", "cancelled", "already_settled"] as const) {
+    assert.equal(
+      await cancelSubagent(
+        "swarm",
+        "agent",
+        "owner",
+        async () => "token",
+        async () => Response.json({ status }, { status: status === "pending" ? 202 : 200 })
+      ),
+      status
+    );
+  }
 });

@@ -1,4 +1,5 @@
 import { MODEL_REGISTRY, PROVIDER_CATALOG, type ProviderId } from "@charan-interiors/contracts";
+import type { ProviderFailureCategory } from "../providers/providerErrors.js";
 
 export interface CrossProviderFallbackCandidate {
   provider: ProviderId;
@@ -29,15 +30,22 @@ const DEFAULT_FAILURE_THRESHOLD = 2;
 const DEFAULT_WINDOW_MS = 60_000;
 const DEFAULT_COOLDOWN_MS = 45_000;
 
+export interface ProviderCircuitBreakerScope {
+  /** Owner of the credential; failures are isolated per `(userId, providerId)`. */
+  userId?: string | null | undefined;
+  now?: number | undefined;
+}
+
 /**
- * Short-lived per-provider circuit breaker that opens after sustained 429/5xx failures
- * so a swarm can immediately route around an unhealthy provider instead of stalling.
+ * Short-lived circuit breaker that opens after sustained 429/5xx failures so a swarm can
+ * immediately route around an unhealthy provider instead of stalling. State is keyed per
+ * `(userId, providerId)` so one tenant's failing BYOK key never reroutes another tenant.
  */
 export class ProviderCircuitBreaker {
   private readonly failureThreshold: number;
   private readonly windowMs: number;
   private readonly cooldownMs: number;
-  private readonly entries = new Map<ProviderId, InternalBreakerEntry>();
+  private readonly entries = new Map<string, InternalBreakerEntry>();
 
   constructor(options?: {
     failureThreshold?: number | undefined;
@@ -58,11 +66,25 @@ export class ProviderCircuitBreaker {
         : DEFAULT_COOLDOWN_MS;
   }
 
+  /**
+   * Authentication failures (401/403) describe a single credential, not provider health,
+   * so they are never counted toward opening the breaker.
+   */
   recordFailure(
     provider: ProviderId,
-    now = Date.now()
+    scope: ProviderCircuitBreakerScope & { category?: ProviderFailureCategory | undefined } = {}
   ): { opened: boolean; failureCount: number; openUntilMs?: number } {
-    const entry = this.entries.get(provider) ?? { failureTimestamps: [], openUntilMs: 0 };
+    const now = scope.now ?? Date.now();
+    if (scope.category === "authentication") {
+      const state = this.getState(provider, { userId: scope.userId, now });
+      return {
+        opened: false,
+        failureCount: state.failureCount,
+        ...(state.openUntilMs ? { openUntilMs: state.openUntilMs } : {}),
+      };
+    }
+    const key = breakerKey(provider, scope.userId);
+    const entry = this.entries.get(key) ?? { failureTimestamps: [], openUntilMs: 0 };
     const cutoff = now - this.windowMs;
     entry.failureTimestamps = entry.failureTimestamps.filter((ts) => ts >= cutoff);
     entry.failureTimestamps.push(now);
@@ -72,7 +94,7 @@ export class ProviderCircuitBreaker {
       entry.openUntilMs = Math.max(entry.openUntilMs, now + this.cooldownMs);
       opened = true;
     }
-    this.entries.set(provider, entry);
+    this.entries.set(key, entry);
     return {
       opened,
       failureCount: entry.failureTimestamps.length,
@@ -80,12 +102,13 @@ export class ProviderCircuitBreaker {
     };
   }
 
-  recordSuccess(provider: ProviderId): void {
-    this.entries.delete(provider);
+  recordSuccess(provider: ProviderId, scope: ProviderCircuitBreakerScope = {}): void {
+    this.entries.delete(breakerKey(provider, scope.userId));
   }
 
-  isOpen(provider: ProviderId, now = Date.now()): boolean {
-    const entry = this.entries.get(provider);
+  isOpen(provider: ProviderId, scope: ProviderCircuitBreakerScope = {}): boolean {
+    const now = scope.now ?? Date.now();
+    const entry = this.entries.get(breakerKey(provider, scope.userId));
     if (!entry) return false;
     if (entry.openUntilMs > now) return true;
     if (entry.openUntilMs > 0 && entry.openUntilMs <= now) {
@@ -96,10 +119,14 @@ export class ProviderCircuitBreaker {
     return false;
   }
 
-  getState(provider: ProviderId, now = Date.now()): ProviderCircuitBreakerState {
-    const entry = this.entries.get(provider);
+  getState(
+    provider: ProviderId,
+    scope: ProviderCircuitBreakerScope = {}
+  ): ProviderCircuitBreakerState {
+    const now = scope.now ?? Date.now();
+    const entry = this.entries.get(breakerKey(provider, scope.userId));
     if (!entry) return { open: false, failureCount: 0 };
-    const open = this.isOpen(provider, now);
+    const open = this.isOpen(provider, { userId: scope.userId, now });
     const cutoff = now - this.windowMs;
     const recentFailures = entry.failureTimestamps.filter((ts) => ts >= cutoff).length;
     return {
@@ -112,6 +139,10 @@ export class ProviderCircuitBreaker {
   reset(): void {
     this.entries.clear();
   }
+}
+
+function breakerKey(provider: ProviderId, userId: string | null | undefined): string {
+  return `${userId || "anon"}:${provider}`;
 }
 
 export const defaultProviderCircuitBreaker = new ProviderCircuitBreaker();
@@ -161,6 +192,7 @@ export function resolveCrossProviderFallbackTarget(params: {
   primaryProvider: ProviderId;
   candidates: readonly CrossProviderFallbackCandidate[];
   circuitBreaker?: ProviderCircuitBreaker | undefined;
+  userId?: string | null | undefined;
   now?: number | undefined;
 }): ResolvedCrossProviderTarget | null {
   const breaker = params.circuitBreaker ?? defaultProviderCircuitBreaker;
@@ -169,7 +201,7 @@ export function resolveCrossProviderFallbackTarget(params: {
   for (const candidate of params.candidates) {
     if (!candidate.apiKey?.trim()) continue;
     if (candidate.provider === params.primaryProvider) continue;
-    if (breaker.isOpen(candidate.provider, now)) continue;
+    if (breaker.isOpen(candidate.provider, { userId: params.userId, now })) continue;
     const modelId = selectDefaultModelForProvider(candidate.provider, candidate.modelId);
     if (!modelId) continue;
     const defaultBaseUrl =

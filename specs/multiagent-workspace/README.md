@@ -1,0 +1,93 @@
+# Multiagent workspace implementation
+
+Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit/findings.md) records the original behavior, paths and acceptance tests for each ID. This checklist tracks implementation. Each change requires a focused regression check, independent review and a local commit before the next integration. Final gates run from the root.
+
+## Milestone 1 · Trust and reliability
+
+- [x] F01 Preserve completed and failed outcomes during cleanup
+- [x] F02 Require explicit permission modes
+- [x] F03 Gate Python workflows on isolated execution
+- [x] F04 Require per-request provider and endpoint consent
+- [x] F05 Enforce budget admission across delegation paths
+- [x] F08 Delete child records and reject late persistence
+- [x] F09 Make conversation ownership immutable
+- [x] F11 Distinguish cancellation requests from worker acknowledgment
+- [x] F29 Prevent failed schedule edits from mutating credentials
+
+## Milestone 2 · Durable execution and spend
+
+- [x] F06 Account for unpriced and ambiguous models
+- [x] F07 Respect specialist output caps
+- [ ] F10 Uniquely identify runs and reconcile interruptions
+- [ ] F12 Route steering to the correct live worker
+- [ ] F13 Deliver steering notes during execution
+- [x] F14 Align multi-wave capacity and archive validation
+- [x] F15 Preserve per-agent usage and model metadata
+- [x] F16 Generate distinct message IDs after rollover
+- [ ] F17 Restore progress on replay
+- [ ] F18 Persist resumed results and sources
+- [ ] F19 Drain queued follow-ups on resume
+- [x] F20 Compare snapshot and durable timestamps correctly
+- [x] F21 Prevent artifact conflicts between writers
+
+## Milestone 3 · Specialist and workspace controls
+
+- [ ] F22 Make workspace mode semantics explicit
+- [ ] F23 Enforce Direct mode across delegation mechanisms
+- [ ] F24 Validate role selection and expose actual specialist capabilities
+- [ ] Scoped repository, document, browser and implementation specialists
+- [ ] Isolated edits, independent verification and patch review
+
+## Milestone 4 · Workspace
+
+- [ ] Dedicated workspace navigation, child sessions and activity history
+- [ ] Interactive dependency graph and versioned artifact center
+- [ ] Approval inbox, live budget dashboard and responsive controls
+
+## Milestone 5 · Advanced orchestration
+
+- [ ] F25 Preserve exact scheduled recurrence
+- [ ] F26 Propagate cancellation to durable schedules
+- [x] F27 Preserve the selected catalog model in scheduled runs
+- [x] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
+- [ ] F30 Require a usable unattended credential before activation
+- [ ] Reusable teams, mixed-model routing and selective re-execution
+
+## Milestone 6 · Competitive validation
+
+- [ ] Direct, Auto and Swarm workload benchmarks and authorized live provider evaluation
+- [ ] Failure, recovery, concurrency, spending and browser acceptance matrix
+
+## Assignments
+
+Owners work on independent scopes. Shared-file work waits for handoff. Each owner may edit their named modules and matching tests. Refer to the linked audit for detailed triggers and expected outcomes. Escalate conflicts to the coordinator.
+
+- listing owns F01 in subagentExecutor and subagentUiProjection, followed by runtime budget work.
+- stream owns F02 then F03 in chat.service, toolPermissionGate and subagentWorkflowTool.
+- catalog owns F08 then F09 in conversation and subagent repositories, persistence schemas, migrations and child history handlers.
+- Coordinator owns the shared contracts, provider boundary, integration checks, documentation and commits.
+
+## Verification log
+
+- F01 30 executor and projection tests passed. Original success and failure probes now end with their true terminal statuses.
+- F02 21 permission and integration tests passed. Unattended requests deny actions requiring approval.
+- F03 29 workflow and coordinator tests passed. Host Python is disabled outside explicitly opted-in local development and tests. No hosted runner is provisioned.
+- F04 32 BYOK, routing and chaos tests passed. Secondary destinations require a matching per-request provider and endpoint. Browser defaults to no secondary destinations.
+- F08 37 focused tests passed. SQLite triggers and a PostgreSQL parent constraint reject late writes. Existing orphan rows stay hidden pending retention review.
+- F09 20 repository, route and integration tests passed. Mismatched conversations fail before model calls. Historical turns use fresh linked IDs.
+- F16 5 backend and 19 client tests passed. All 100 generated IDs are distinct and the latest 96 remain accessible.
+- F29 24 scheduled tests passed, including the 11 independently rerun service and API tests. Failed edits leave the encrypted vault unchanged. Scheduling only accepts matching saved settings.
+- F05 96 focused tests passed. One-slot probe launches A only and stops at 10 tokens. Output reservations cover attempts and reconcile reported usage. Unreported input and provider charges cannot be bounded exactly.
+- F27 45 focused tests passed across scheduling, executor and composition. Daemons retain exact catalog or custom provider selection.
+- F14 135 contracts, 38 frontend and 6 projection tests passed. Live and archived views retain 48 agents, 96 messages and 192 events. Pagination covers retained history.
+- F11 35 backend and 23 client tests passed. Two independent SQLite connections verified pending, worker abort, and terminal acknowledgment. Cross-host deployment remains untested.
+- F20 8 mapping and reconciliation tests passed. Inspector uses message sequence, mapped server timestamp and linked historical transcripts.
+- F28 46 credential, daemon and scheduled tests passed. Verified endpoint matching, revocation and no credential copying in both directions.
+- F07 65 session, lead and budget tests passed. Captured 400-token limits through wrap-up and a 175-token remaining allocation.
+- F21 19 artifact and chaos tests passed, including competing processes. Durable revisions use a SQLite sidecar on the same filesystem. Legacy JSON is imported once.
+- F15 13 contracts, 7 projection and 31 frontend tests passed (plus 193 backend and 83 frontend focused tests). Live, done and archive schemas preserve model, provider, usage and pricing status while distinguishing unknown cost from zero.
+- F06 129 pricing, budget, routing and orchestration tests passed. Provider and catalog IDs stay bound per call; unpriced custom/ambiguous models separate unpriced tokens from estimated and billed dollars and stop unless bounded in hard-dollar mode.
+
+## Known issues
+
+Unchecked items remain open. No live provider credentials are assumed.

@@ -478,6 +478,7 @@ test("ScheduledTaskService - Autonomous background execution with credential vau
             createCalled = true;
             return {};
           },
+          get: () => baseInput,
           update: () => null,
         } as unknown as TaskRepositoryDouble,
         {} as unknown as ConversationRepositoryDouble,
@@ -596,5 +597,116 @@ test("ScheduledTaskService - Autonomous background execution with credential vau
       assert.equal(settledThrow.length, 1);
       assert.equal(settledThrow[0]?.status, "failed");
     }
+  );
+});
+
+test("ScheduledTaskService rejects placeholder API keys before touching the vault", async () => {
+  let credentialLoads = 0;
+  let creates = 0;
+  const service = new ScheduledTaskService(
+    { create: async () => (creates += 1) } as unknown as TaskRepositoryDouble,
+    {} as unknown as ConversationRepositoryDouble,
+    (async () => {
+      throw new Error("generator must not run");
+    }) as unknown as GeneratorDouble,
+    (async () => {
+      credentialLoads += 1;
+      return null;
+    }) as unknown as CredentialLoaderDouble
+  );
+
+  await assert.rejects(
+    service.create("user-1", {
+      title: "Digest",
+      prompt: "Summarize",
+      icon: "⏱️",
+      frequency: "daily",
+      time: "09:00",
+      timezone: "UTC",
+      isActive: true,
+      model: "claude-sonnet-5.5",
+      effort: "Medium",
+      notifications: "Important updates",
+      startInNewChat: false,
+      apiKey: "YOUR_API_KEY",
+    } as never),
+    (error: unknown) => (error as { statusCode?: number }).statusCode === 400
+  );
+  assert.equal(credentialLoads, 0);
+  assert.equal(creates, 0);
+});
+
+test("custom-model tasks persist customModel/customProvider and run on that provider's key", async () => {
+  const { openChatDatabase } = await import("../../../platform/database/chatDatabase.js");
+  const { ScheduledTaskRepository } = await import("../repositories/scheduledTaskRepository.js");
+  const db = openChatDatabase(":memory:");
+  try {
+    const tasks = new ScheduledTaskRepository(db);
+    const loadedProviders: string[] = [];
+    let generatedPayload: ChatRequest | undefined;
+    let generatedKey: string | undefined;
+    const service = new ScheduledTaskService(
+      tasks,
+      {} as unknown as ConversationRepositoryDouble,
+      (async (payload: ChatRequest, options?: ProcessChatOptions) => {
+        generatedPayload = payload;
+        generatedKey = options?.injectedApiKey;
+        return { content: "ok", modelUsed: "deepseek-chat", providerUsed: "deepseek" };
+      }) as unknown as GeneratorDouble,
+      (async (_userId: string, provider: string) => {
+        loadedProviders.push(provider);
+        return provider === "deepseek" ? { apiKey: "sk-deepseek-user-key" } : null;
+      }) as unknown as CredentialLoaderDouble
+    );
+
+    const created = await service.create("user-custom", {
+      title: "Custom digest",
+      prompt: "Summarize",
+      icon: "⏱️",
+      frequency: "daily",
+      time: "09:00",
+      timezone: "UTC",
+      isActive: true,
+      model: "custom-model",
+      customModel: "deepseek-chat",
+      customProvider: "deepseek",
+      effort: "Medium",
+      notifications: "Failed runs only",
+      startInNewChat: false,
+    });
+    assert.equal(created.customModel, "deepseek-chat");
+    assert.equal(created.customProvider, "deepseek");
+
+    const listed = await service.list("user-custom");
+    assert.equal(listed[0]?.customProvider, "deepseek");
+
+    await service.runNow("user-custom", created.id);
+    assert.equal(await service.executeNext(), true);
+    assert.ok(loadedProviders.length > 0);
+    assert.ok(loadedProviders.every((provider) => provider === "deepseek"));
+    assert.equal(generatedKey, "sk-deepseek-user-key");
+    assert.equal(generatedPayload?.model, "custom-model");
+    assert.equal(generatedPayload?.customModel, "deepseek-chat");
+    assert.equal(generatedPayload?.customProvider, "deepseek");
+  } finally {
+    db.close();
+  }
+});
+
+test("ScheduledTaskInputSchema requires customModel and customProvider for custom-model", async () => {
+  const { ScheduledTaskInputSchema } = await import("@charan-interiors/contracts");
+  const base = {
+    title: "t",
+    prompt: "p",
+    frequency: "daily",
+    time: "09:00",
+    timezone: "UTC",
+    model: "custom-model",
+  };
+  assert.equal(ScheduledTaskInputSchema.safeParse(base).success, false);
+  assert.equal(
+    ScheduledTaskInputSchema.safeParse({ ...base, customModel: "x", customProvider: "openai" })
+      .success,
+    true
   );
 });

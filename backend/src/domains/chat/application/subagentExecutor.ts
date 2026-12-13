@@ -1,3 +1,9 @@
+import {
+  createSpecialistBudget,
+  normalizeSpecialistUsage,
+  type ReserveModelCall,
+  type SpecialistUsage,
+} from "./specialistBudget.js";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import {
@@ -20,6 +26,7 @@ import {
   createSwarmStallMonitor,
   getDefaultDaemonSchedulePersister,
   type DaemonSchedulePersister,
+  type ScheduledModel,
   type ScheduleRecord,
 } from "./subagentScheduleTools.js";
 import {
@@ -33,7 +40,7 @@ import {
   normalizeSubagentWorkspaceMode,
   prepareSubagentWorkspace,
   resolveDefaultSubagentTier,
-  resolveSubagentModel,
+  resolveSubagentModelTarget,
   type SkillSubagentSpecInput,
   type SubagentDecisionAxis,
   type SubagentDefinition,
@@ -48,6 +55,7 @@ import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import {
   createBuiltinSubagentToolkit,
   type BrowserSubagentDriver,
+  type GoogleImageCredential,
   type ImageGeneratorFn,
   type WebSearchFn,
 } from "./subagentBuiltinTypes.js";
@@ -62,6 +70,7 @@ import {
 import {
   RUN_WORKFLOW_TOOL_DEFINITION,
   createWorkflowToolExecutor,
+  isLocalWorkflowEnabled,
   type CreateWorkflowToolExecutorParams,
   type WorkflowRunRecord,
 } from "./subagentWorkflowTool.js";
@@ -76,7 +85,13 @@ import {
   normalizeHandoffIds,
   type BatchDecisionDiagnostics,
 } from "./unifiedHandoffBridge.js";
-import { estimateRunCostUsd, resolveSameProviderFallbackModel } from "./swarmModelTier.js";
+import {
+  accumulateSubagentAccounting,
+  calculateCallCostAccounting,
+  resolveCatalogModelPricing,
+  resolveSameProviderFallbackModel,
+  type ModelPricingRates,
+} from "./swarmModelTier.js";
 import {
   defaultProviderCircuitBreaker,
   resolveCrossProviderFallbackTarget,
@@ -241,9 +256,12 @@ export interface SubagentToolExecutionContext {
 }
 
 export interface AnthropicSubagentLoopParams {
+  maxTokens?: number;
+  reserveModelCall?: ReserveModelCall;
   apiKey: string;
   baseUrl: string;
   model: string;
+  catalogModelId?: string | undefined;
   provider?: ProviderId | undefined;
   messages: Array<{ role: "user" | "assistant"; content: unknown }>;
   systemInstruction: string;
@@ -269,6 +287,8 @@ export interface AnthropicSubagentLoopParams {
 
 export interface CreateAnthropicCustomToolExecutorParams {
   upstreamModelId: string;
+  parentCatalogModelId?: string | undefined;
+  scheduledModel?: ScheduledModel | undefined;
   providerId?: ProviderId | undefined;
   conversationId: string;
   apiKey?: string | undefined;
@@ -290,6 +310,14 @@ export interface CreateAnthropicCustomToolExecutorParams {
   maxConcurrentSubagents?: number | undefined;
   maxRunTokens?: number | undefined;
   maxRunCostUsd?: number | undefined;
+  hardDollarMode?: boolean | undefined;
+  requestUnknownRateBound?:
+    | ((target: {
+        modelId: string;
+        catalogModelId?: string;
+        providerId?: ProviderId;
+      }) => Promise<ModelPricingRates | null> | ModelPricingRates | null)
+    | undefined;
   crossProviderFallbacks?: readonly CrossProviderFallbackCandidate[] | undefined;
   providerCircuitBreaker?: ProviderCircuitBreaker | undefined;
   skillAgents?: ReadonlyArray<SkillSubagentSpecInput> | undefined;
@@ -312,6 +340,7 @@ export interface CreateAnthropicCustomToolExecutorParams {
           inputTokens?: number | undefined;
           outputTokens?: number | undefined;
           totalTokens?: number | undefined;
+          billedCostUsd?: number | undefined;
         }
       | undefined;
   }>;
@@ -393,6 +422,10 @@ export interface SubagentRunBudgetSnapshot {
   maxTokens: number;
   costUsd: number;
   maxCostUsd: number;
+  unpricedTokens?: number | undefined;
+  pricingStatus?: "estimated" | "unpriced" | "partial" | undefined;
+  billedCostUsd?: number | undefined;
+  hardDollarMode?: boolean | undefined;
   exhausted: boolean;
   reason?: string;
 }
@@ -452,6 +485,14 @@ export function createSubagentToolCoordinator(
 ): SubagentToolCoordinator {
   const timeoutMs = params.timeoutMs ?? 90_000;
   const providerCircuitBreaker = params.providerCircuitBreaker ?? defaultProviderCircuitBreaker;
+  // Breaker state is isolated per (userId, providerId) so tenants never trip each other.
+  const breakerScope = { userId: params.userId };
+  // Image generation only ever uses the user's own Google key: the active one, else a saved one.
+  const googleImageCredential: GoogleImageCredential | undefined =
+    (params.providerId ?? inferProviderFromModel(params.upstreamModelId)) === "google" &&
+    params.apiKey
+      ? { apiKey: params.apiKey, baseUrl: params.baseUrl }
+      : params.crossProviderFallbacks?.find((candidate) => candidate.provider === "google");
   const maxDepth = params.maxSubagentDepth ?? MAX_SUBAGENT_DEPTH;
   const maxConcurrentSubagents =
     typeof params.maxConcurrentSubagents === "number" &&
@@ -468,6 +509,54 @@ export function createSubagentToolCoordinator(
       : Number.isFinite(envMaxRunTokens) && envMaxRunTokens > 0
         ? Math.floor(envMaxRunTokens)
         : DEFAULT_MAX_RUN_TOKENS;
+  const parentCatalogModelId =
+    params.parentCatalogModelId ??
+    (params.scheduledModel?.model && params.scheduledModel.model !== "custom-model"
+      ? params.scheduledModel.model
+      : undefined);
+  const parentProviderId =
+    params.providerId ??
+    params.scheduledModel?.customProvider ??
+    inferProviderFromModel(parentCatalogModelId ?? params.upstreamModelId);
+  const hardDollarMode =
+    params.hardDollarMode ??
+    (process.env["SWARM_HARD_DOLLAR_MODE"]?.trim().toLowerCase() === "true" ||
+      (typeof params.maxRunCostUsd === "number" &&
+        Number.isFinite(params.maxRunCostUsd) &&
+        params.maxRunCostUsd > 0 &&
+        params.maxRunTokens === undefined));
+  const approvedRateBounds = new Map<string, ModelPricingRates>();
+  const rateBoundKey = (target: {
+    modelId: string;
+    catalogModelId?: string | undefined;
+    providerId?: ProviderId | undefined;
+  }) => `${target.providerId ?? ""}:${target.catalogModelId ?? target.modelId}`;
+  const resolveOrRequestRateBound = async (target: {
+    modelId: string;
+    catalogModelId?: string | undefined;
+    providerId?: ProviderId | undefined;
+  }): Promise<ModelPricingRates | null> => {
+    const key = rateBoundKey(target);
+    const cached = approvedRateBounds.get(key);
+    if (cached) return cached;
+    if (!params.requestUnknownRateBound) return null;
+    const bound = await params.requestUnknownRateBound({
+      modelId: target.modelId,
+      ...(target.catalogModelId ? { catalogModelId: target.catalogModelId } : {}),
+      ...(target.providerId ? { providerId: target.providerId } : {}),
+    });
+    if (
+      bound &&
+      Number.isFinite(bound.inputUsdPerMillion) &&
+      bound.inputUsdPerMillion >= 0 &&
+      Number.isFinite(bound.outputUsdPerMillion) &&
+      bound.outputUsdPerMillion >= 0
+    ) {
+      approvedRateBounds.set(key, bound);
+      return bound;
+    }
+    return null;
+  };
   const envMaxRunCostUsd = Number(process.env["SWARM_MAX_RUN_COST_USD"]);
   const maxRunCostUsd =
     typeof params.maxRunCostUsd === "number" &&
@@ -479,6 +568,11 @@ export function createSubagentToolCoordinator(
         : DEFAULT_MAX_RUN_COST_USD;
   let cumulativeRunTokens = 0;
   let cumulativeRunCostUsd = 0;
+  let hasEstimatedCost = false;
+  let cumulativeUnpricedTokens = 0;
+  let cumulativeBilledCostUsd = 0;
+  let allCallsHaveBilledCost = true;
+  let callsMeasured = 0;
   let budgetNoticeEmitted = false;
   const getBudgetSnapshot = (): SubagentRunBudgetSnapshot => {
     const tokenExceeded = cumulativeRunTokens >= maxRunTokens;
@@ -489,36 +583,98 @@ export function createSubagentToolCoordinator(
       : costExceeded
         ? `Cost cap reached ($${cumulativeRunCostUsd.toFixed(4)} / $${maxRunCostUsd.toFixed(2)} USD).`
         : undefined;
+    const pricingStatus =
+      callsMeasured === 0
+        ? undefined
+        : cumulativeUnpricedTokens > 0 && hasEstimatedCost
+          ? ("partial" as const)
+          : cumulativeUnpricedTokens > 0
+            ? ("unpriced" as const)
+            : ("estimated" as const);
     return {
       tokensUsed: cumulativeRunTokens,
       maxTokens: maxRunTokens,
       costUsd: Number(cumulativeRunCostUsd.toFixed(6)),
       maxCostUsd: maxRunCostUsd,
+      ...(callsMeasured > 0
+        ? {
+            unpricedTokens: cumulativeUnpricedTokens,
+            pricingStatus,
+            ...(allCallsHaveBilledCost
+              ? { billedCostUsd: Number(cumulativeBilledCostUsd.toFixed(6)) }
+              : {}),
+          }
+        : {}),
+      ...(hardDollarMode ? { hardDollarMode: true } : {}),
       exhausted,
       ...(reason ? { reason } : {}),
     };
   };
-  const recordTurnUsage = (
-    modelId: string,
-    usage?: {
-      inputTokens?: number | undefined;
-      outputTokens?: number | undefined;
-      totalTokens?: number | undefined;
+  const runBudgeted = createSpecialistBudget(
+    () => ({
+      tokens: maxRunTokens - cumulativeRunTokens,
+      usd: maxRunCostUsd - cumulativeRunCostUsd,
+    }),
+    {
+      hardDollarMode,
+      ...(hardDollarMode ? { requestUnknownRateBound: resolveOrRequestRateBound } : {}),
     }
-  ): { inputTokens: number; outputTokens: number; totalTokens: number } | null => {
-    if (!usage) return null;
-    const inTok = Math.max(0, usage.inputTokens ?? 0);
-    const outTok = Math.max(0, usage.outputTokens ?? 0);
-    const totTok = Math.max(inTok + outTok, usage.totalTokens ?? 0);
-    if (totTok <= 0) return null;
-    cumulativeRunTokens += totTok;
-    cumulativeRunCostUsd += estimateRunCostUsd({
-      modelId,
-      inputTokens: inTok,
-      outputTokens: outTok,
+  );
+  const recordTurnUsage = (
+    target: {
+      modelId: string;
+      catalogModelId?: string | undefined;
+      providerId?: ProviderId | undefined;
+    },
+    usage: SpecialistUsage,
+    rateBound?: ModelPricingRates
+  ) => {
+    const measured = normalizeSpecialistUsage(usage);
+    if (!measured) return;
+    const accounting = calculateCallCostAccounting({
+      modelId: target.modelId,
+      catalogModelId: target.catalogModelId,
+      providerId: target.providerId,
+      inputTokens: measured.inputTokens,
+      outputTokens: measured.outputTokens,
+      totalTokens: measured.totalTokens,
+      billedCostUsd: measured.billedCostUsd,
+      rateBound: rateBound ?? approvedRateBounds.get(rateBoundKey(target)),
     });
-    return { inputTokens: inTok, outputTokens: outTok, totalTokens: totTok };
+    callsMeasured += 1;
+    cumulativeRunTokens += accounting.usage.totalTokens;
+    if (accounting.estimatedCostUsd !== undefined) {
+      hasEstimatedCost = true;
+      cumulativeRunCostUsd += accounting.estimatedCostUsd;
+    }
+    cumulativeUnpricedTokens += accounting.unpricedTokens;
+    if (accounting.billedCostUsd !== undefined && allCallsHaveBilledCost) {
+      cumulativeBilledCostUsd += accounting.billedCostUsd;
+    } else {
+      allCallsHaveBilledCost = false;
+    }
   };
+  const runToolLoop = (options: AnthropicSubagentLoopParams) =>
+    runBudgeted(
+      {
+        modelId: options.model,
+        ...(options.catalogModelId ? { catalogModelId: options.catalogModelId } : {}),
+        ...(options.provider ? { providerId: options.provider } : {}),
+      },
+      options.maxTokens ?? 4096,
+      (usage, resolvedBound) =>
+        recordTurnUsage(
+          {
+            modelId: options.model,
+            ...(options.catalogModelId ? { catalogModelId: options.catalogModelId } : {}),
+            ...(options.provider ? { providerId: options.provider } : {}),
+          },
+          usage,
+          resolvedBound
+        ),
+      (maxTokens, reserveModelCall) =>
+        params.runToolLoop({ ...options, maxTokens, reserveModelCall })
+    );
   let activeSubagentTurns = 0;
   const subagentSlotWaiters: Array<() => void> = [];
   const acquireSubagentSlot = async (signal: AbortSignal): Promise<void> => {
@@ -662,7 +818,7 @@ export function createSubagentToolCoordinator(
     if (visited.has(agentId)) return false;
     visited.add(agentId);
     for (const child of getDirectChildren(agentId)) {
-      if (child.record.status === "running") return true;
+      if (child.record.status === "running" || child.record.status === "queued") return true;
       if (
         child.record.status !== "killed" &&
         hasActiveDescendant(child.record.conversationId, visited)
@@ -679,6 +835,7 @@ export function createSubagentToolCoordinator(
         getDirectChildren(null).some(
           (inst) =>
             inst.record.status === "running" ||
+            inst.record.status === "queued" ||
             (inst.record.status !== "killed" &&
               !inst.suppressParentWakeup &&
               hasActiveDescendant(inst.record.conversationId))
@@ -831,9 +988,9 @@ export function createSubagentToolCoordinator(
   };
 
   const getToolDefinitions = () => [
-    ...ORCHESTRATION_SUBAGENT_TOOLS.map((tool) =>
-      tool.name === "invoke_subagent" ? buildDynamicInvokeDefinition() : tool
-    ),
+    ...ORCHESTRATION_SUBAGENT_TOOLS.filter(
+      (tool) => tool.name !== "run_workflow" || isLocalWorkflowEnabled()
+    ).map((tool) => (tool.name === "invoke_subagent" ? buildDynamicInvokeDefinition() : tool)),
     ...coordinatorArtifactToolDefs,
   ];
 
@@ -924,6 +1081,50 @@ export function createSubagentToolCoordinator(
     return allowed;
   };
 
+  const releaseInstanceResources = async (inst: ManagedSubagentInstance): Promise<boolean> => {
+    if (inst.persistentToolkit) {
+      const toolkitToClose = inst.persistentToolkit;
+      inst.persistentToolkit = null;
+      await toolkitToClose.dispose().catch(() => undefined);
+    }
+    let deletedWorkspace = false;
+    if (inst.record.workspaceMode !== "inherit" && inst.record.isolatedRootDir) {
+      await cleanupSubagentWorkspace(
+        {
+          mode: inst.record.workspaceMode,
+          workspaceDir: inst.record.workspaceDir,
+          isolatedRootDir: inst.record.isolatedRootDir,
+          ...(inst.record.isGitWorktree !== undefined
+            ? { isGitWorktree: inst.record.isGitWorktree }
+            : {}),
+        },
+        parentWorkspaceDir
+      );
+      deletedWorkspace = true;
+    }
+
+    return deletedWorkspace;
+  };
+
+  const stopInstance = (inst: ManagedSubagentInstance) => {
+    inst.controller?.abort("subagent_killed");
+    inst.pendingMessages.length = 0;
+    inst.steeringQueue.length = 0;
+    inst.record.status = "killed";
+    inst.record.updatedAt = Date.now();
+    inst.record.finishedAt = inst.record.updatedAt;
+    inst.record.logs.push({
+      timestamp: inst.record.updatedAt,
+      event: "killed",
+      detail: `Subagent ${inst.record.role} killed.`,
+    });
+
+    for (const wake of inst.wakeupWaiters) wake();
+    inst.wakeupWaiters.clear();
+    for (const wait of inst.completionWaiters) wait(inst.record);
+    inst.completionWaiters.clear();
+  };
+
   const killSubtree = async (
     targetId: string,
     callerParentAgentId: string | null,
@@ -942,43 +1143,8 @@ export function createSubagentToolCoordinator(
       await killSubtree(childId, inst.record.conversationId, true);
     }
 
-    inst.controller?.abort("subagent_killed");
-    inst.pendingMessages.length = 0;
-    inst.steeringQueue.length = 0;
-    if (inst.persistentToolkit) {
-      const toolkitToClose = inst.persistentToolkit;
-      inst.persistentToolkit = null;
-      await toolkitToClose.dispose().catch(() => undefined);
-    }
-    inst.record.status = "killed";
-    inst.record.updatedAt = Date.now();
-    inst.record.finishedAt = inst.record.updatedAt;
-    inst.record.logs.push({
-      timestamp: inst.record.updatedAt,
-      event: "killed",
-      detail: `Subagent ${inst.record.role} killed.`,
-    });
-
-    for (const wake of inst.wakeupWaiters) wake();
-    inst.wakeupWaiters.clear();
-    for (const wait of inst.completionWaiters) wait(inst.record);
-    inst.completionWaiters.clear();
-
-    let deletedWorkspace = false;
-    if (inst.record.workspaceMode !== "inherit" && inst.record.isolatedRootDir) {
-      await cleanupSubagentWorkspace(
-        {
-          mode: inst.record.workspaceMode,
-          workspaceDir: inst.record.workspaceDir,
-          isolatedRootDir: inst.record.isolatedRootDir,
-          ...(inst.record.isGitWorktree !== undefined
-            ? { isGitWorktree: inst.record.isGitWorktree }
-            : {}),
-        },
-        parentWorkspaceDir
-      );
-      deletedWorkspace = true;
-    }
+    stopInstance(inst);
+    const deletedWorkspace = await releaseInstanceResources(inst);
 
     params.onProgress?.({
       type: "activity",
@@ -994,6 +1160,7 @@ export function createSubagentToolCoordinator(
         role: inst.record.typeName,
         objective: inst.record.role,
         status: "cancelled",
+        ...agentAccountingPayload(inst.record),
         startedAt: inst.record.startedAt,
         durationMs: Math.max(0, inst.record.updatedAt - inst.record.startedAt),
         summary: "Killed by coordinator",
@@ -1003,12 +1170,25 @@ export function createSubagentToolCoordinator(
     return { killed: true, deletedWorkspace };
   };
 
+  const agentAccountingPayload = (record: SubagentRecord) => ({
+    modelId: record.resolvedModel,
+    ...(record.providerId ? { providerId: record.providerId } : {}),
+    ...(record.catalogModelId ? { catalogModelId: record.catalogModelId } : {}),
+    ...(record.usage ? { usage: record.usage } : {}),
+    ...(record.pricingStatus ? { pricingStatus: record.pricingStatus } : {}),
+    ...(record.pricingVersion ? { pricingVersion: record.pricingVersion } : {}),
+    ...(record.estimatedCostUsd !== undefined ? { estimatedCostUsd: record.estimatedCostUsd } : {}),
+    ...(record.unpricedTokens !== undefined ? { unpricedTokens: record.unpricedTokens } : {}),
+    ...(record.billedCostUsd !== undefined ? { billedCostUsd: record.billedCostUsd } : {}),
+  });
+
   const runInstanceTurn = (inst: ManagedSubagentInstance): void => {
     if (inst.activeRunPromise || inst.record.status === "killed" || disposed) return;
 
     const controller = new AbortController();
     inst.controller = controller;
-    inst.record.status = "running";
+    const queued = activeSubagentTurns >= maxConcurrentSubagents;
+    inst.record.status = queued ? "queued" : "running";
     inst.record.updatedAt = Date.now();
 
     const timeoutSignal = AbortSignal.timeout(timeoutMs);
@@ -1027,7 +1207,7 @@ export function createSubagentToolCoordinator(
       type: "activity",
       id: activityId,
       kind: "agent",
-      summary: `Running ${inst.record.role}`,
+      summary: `${queued ? "Queued" : "Running"} ${inst.record.role}`,
       status: "active",
     });
     if (inst.record.parentAgentId === null && !inst.suppressParentWakeup) {
@@ -1037,9 +1217,9 @@ export function createSubagentToolCoordinator(
         name: inst.record.role,
         role: inst.record.typeName,
         objective: String(inst.pendingMessages[0] ?? inst.steeringQueue[0] ?? inst.record.role),
-        status: "running",
+        status: inst.record.status,
         ...(inst.record.handoffFrom?.length ? { handoffFrom: inst.record.handoffFrom } : {}),
-        modelId: inst.record.resolvedModel,
+        ...agentAccountingPayload(inst.record),
         startedAt: inst.record.startedAt,
       });
     }
@@ -1078,6 +1258,7 @@ export function createSubagentToolCoordinator(
         webSearchFn: params.webSearchFn,
         browserDriverFactory: params.browserDriverFactory,
         imageGeneratorFn: params.imageGeneratorFn,
+        googleImageCredential,
       });
     if (keepPersistentToolkit && !inst.persistentToolkit) {
       inst.persistentToolkit = builtinToolkit;
@@ -1099,6 +1280,24 @@ export function createSubagentToolCoordinator(
       try {
         await acquireSubagentSlot(combinedSignal);
         slotAcquired = true;
+        combinedSignal.throwIfAborted();
+        if (disposed) return;
+        if (getBudgetSnapshot().exhausted)
+          throw new Error("Run budget limit reached while waiting for a slot.");
+        if (queued) {
+          inst.record.status = "running";
+          inst.record.startedAt = inst.record.updatedAt = Date.now();
+          if (inst.record.parentAgentId === null && !inst.suppressParentWakeup)
+            uiProjector.upsertAgent({
+              id: inst.record.conversationId,
+              name: inst.record.role,
+              role: inst.record.typeName,
+              objective: String(inst.pendingMessages[0] ?? inst.record.role),
+              status: "running",
+              ...agentAccountingPayload(inst.record),
+              startedAt: inst.record.startedAt,
+            });
+        }
         while (inst.pendingMessages.length > 0 || inst.steeringQueue.length > 0) {
           if (combinedSignal.aborted || inst.record.status === "killed" || disposed) break;
           const nextUserPrompt =
@@ -1132,7 +1331,7 @@ export function createSubagentToolCoordinator(
               role: inst.record.typeName,
               objective: inst.record.role,
               status: "running",
-              modelId: inst.record.resolvedModel,
+              ...agentAccountingPayload(inst.record),
               startedAt: inst.record.startedAt,
               summary: liveStreamBuffer,
               skipPersistence: true,
@@ -1140,6 +1339,7 @@ export function createSubagentToolCoordinator(
           };
           const invokeLoopForTarget = (target: {
             model: string;
+            catalogModelId?: string | undefined;
             provider: ProviderId;
             apiKey: string;
             baseUrl: string;
@@ -1148,10 +1348,11 @@ export function createSubagentToolCoordinator(
               signal: combinedSignal,
               maxTransientRetries: 2,
               invoke: () =>
-                params.runToolLoop({
+                runToolLoop({
                   apiKey: target.apiKey,
                   baseUrl: target.baseUrl,
                   model: target.model,
+                  ...(target.catalogModelId ? { catalogModelId: target.catalogModelId } : {}),
                   provider: target.provider,
                   messages: [...inst.messages],
                   systemInstruction: buildSubagentSystemInstruction(
@@ -1313,23 +1514,56 @@ export function createSubagentToolCoordinator(
                   inputTokens?: number | undefined;
                   outputTokens?: number | undefined;
                   totalTokens?: number | undefined;
+                  billedCostUsd?: number | undefined;
                 }
               | undefined;
           };
-          const primaryProvider =
-            params.providerId ?? inferProviderFromModel(inst.record.resolvedModel);
+          const primaryProvider = inst.record.providerId ?? parentProviderId;
           const primaryBaseUrl =
             params.baseUrl ||
             PROVIDER_CATALOG[primaryProvider]?.defaultBaseUrl ||
             PROVIDER_CATALOG.anthropic.defaultBaseUrl;
+          let activeTarget: {
+            modelId: string;
+            catalogModelId?: string | undefined;
+            providerId: ProviderId;
+          } = {
+            modelId: inst.record.resolvedModel,
+            catalogModelId: inst.record.catalogModelId,
+            providerId: primaryProvider,
+          };
           const tryCrossProvider = (reason: string) => {
             const cross = resolveCrossProviderFallbackTarget({
               primaryProvider,
               candidates: params.crossProviderFallbacks ?? [],
               circuitBreaker: providerCircuitBreaker,
+              userId: params.userId,
             });
             if (!cross) return null;
+            const crossPricing = resolveCatalogModelPricing({
+              modelId: cross.modelId,
+              providerId: cross.provider,
+            });
             inst.record.resolvedModel = cross.modelId;
+            inst.record.providerId = cross.provider;
+            if (crossPricing.catalogModelId) {
+              inst.record.catalogModelId = crossPricing.catalogModelId;
+            } else {
+              delete inst.record.catalogModelId;
+            }
+            if (crossPricing.pricingVersion) {
+              inst.record.pricingVersion = crossPricing.pricingVersion;
+            } else {
+              delete inst.record.pricingVersion;
+            }
+            if (!inst.record.usage) {
+              inst.record.pricingStatus = crossPricing.pricingStatus;
+            }
+            activeTarget = {
+              modelId: cross.modelId,
+              catalogModelId: crossPricing.catalogModelId,
+              providerId: cross.provider,
+            };
             inst.record.logs.push({
               timestamp: Date.now(),
               event: "invoked",
@@ -1345,7 +1579,7 @@ export function createSubagentToolCoordinator(
                 ...(inst.record.handoffFrom?.length
                   ? { handoffFrom: inst.record.handoffFrom }
                   : {}),
-                modelId: cross.modelId,
+                ...agentAccountingPayload(inst.record),
                 startedAt: inst.record.startedAt,
               });
               uiProjector.appendMessage({
@@ -1359,26 +1593,28 @@ export function createSubagentToolCoordinator(
             return cross;
           };
 
-          const preRoutedCross = providerCircuitBreaker.isOpen(primaryProvider)
+          const preRoutedCross = providerCircuitBreaker.isOpen(primaryProvider, breakerScope)
             ? tryCrossProvider("open_circuit_breaker")
             : null;
           if (preRoutedCross) {
             subResult = await invokeLoopForTarget({
               model: preRoutedCross.modelId,
+              catalogModelId: activeTarget.catalogModelId,
               provider: preRoutedCross.provider,
               apiKey: preRoutedCross.apiKey,
               baseUrl: preRoutedCross.baseUrl,
             });
-            providerCircuitBreaker.recordSuccess(preRoutedCross.provider);
+            providerCircuitBreaker.recordSuccess(preRoutedCross.provider, breakerScope);
           } else {
             try {
               subResult = await invokeLoopForTarget({
                 model: inst.record.resolvedModel,
+                catalogModelId: inst.record.catalogModelId,
                 provider: primaryProvider,
                 apiKey: params.apiKey!,
                 baseUrl: primaryBaseUrl,
               });
-              providerCircuitBreaker.recordSuccess(primaryProvider);
+              providerCircuitBreaker.recordSuccess(primaryProvider, breakerScope);
             } catch (primaryErr) {
               const category = classifyProviderFailure(primaryErr);
               const isSameProviderFailoverCategory =
@@ -1393,7 +1629,10 @@ export function createSubagentToolCoordinator(
               const canFailover = !combinedSignal.aborted && isCrossProviderFailoverCategory;
               if (!canFailover) throw primaryErr;
 
-              const breakerStatus = providerCircuitBreaker.recordFailure(primaryProvider);
+              const breakerStatus = providerCircuitBreaker.recordFailure(primaryProvider, {
+                ...breakerScope,
+                category,
+              });
               const fallbackModel =
                 !breakerStatus.opened && isSameProviderFailoverCategory
                   ? resolveSameProviderFallbackModel({
@@ -1403,7 +1642,27 @@ export function createSubagentToolCoordinator(
                   : null;
 
               if (fallbackModel) {
+                const fallbackPricing = resolveCatalogModelPricing({
+                  modelId: fallbackModel,
+                  catalogModelId: fallbackModel,
+                  providerId: primaryProvider,
+                });
                 inst.record.resolvedModel = fallbackModel;
+                inst.record.providerId = primaryProvider;
+                if (fallbackPricing.catalogModelId) {
+                  inst.record.catalogModelId = fallbackPricing.catalogModelId;
+                }
+                if (fallbackPricing.pricingVersion) {
+                  inst.record.pricingVersion = fallbackPricing.pricingVersion;
+                }
+                if (!inst.record.usage) {
+                  inst.record.pricingStatus = fallbackPricing.pricingStatus;
+                }
+                activeTarget = {
+                  modelId: fallbackModel,
+                  catalogModelId: fallbackPricing.catalogModelId,
+                  providerId: primaryProvider,
+                };
                 inst.record.logs.push({
                   timestamp: Date.now(),
                   event: "invoked",
@@ -1419,52 +1678,79 @@ export function createSubagentToolCoordinator(
                     ...(inst.record.handoffFrom?.length
                       ? { handoffFrom: inst.record.handoffFrom }
                       : {}),
-                    modelId: fallbackModel,
+                    ...agentAccountingPayload(inst.record),
                     startedAt: inst.record.startedAt,
                   });
                 }
                 try {
                   subResult = await invokeLoopForTarget({
                     model: fallbackModel,
+                    catalogModelId: fallbackPricing.catalogModelId,
                     provider: primaryProvider,
                     apiKey: params.apiKey!,
                     baseUrl: primaryBaseUrl,
                   });
-                  providerCircuitBreaker.recordSuccess(primaryProvider);
+                  providerCircuitBreaker.recordSuccess(primaryProvider, breakerScope);
                 } catch (sameProviderErr) {
-                  providerCircuitBreaker.recordFailure(primaryProvider);
+                  providerCircuitBreaker.recordFailure(primaryProvider, {
+                    ...breakerScope,
+                    category: classifyProviderFailure(sameProviderErr),
+                  });
                   const cross = tryCrossProvider(category);
                   if (!cross) throw sameProviderErr;
                   subResult = await invokeLoopForTarget({
                     model: cross.modelId,
+                    catalogModelId: activeTarget.catalogModelId,
                     provider: cross.provider,
                     apiKey: cross.apiKey,
                     baseUrl: cross.baseUrl,
                   });
-                  providerCircuitBreaker.recordSuccess(cross.provider);
+                  providerCircuitBreaker.recordSuccess(cross.provider, breakerScope);
                 }
               } else {
                 const cross = tryCrossProvider(category);
                 if (!cross) throw primaryErr;
                 subResult = await invokeLoopForTarget({
                   model: cross.modelId,
+                  catalogModelId: activeTarget.catalogModelId,
                   provider: cross.provider,
                   apiKey: cross.apiKey,
                   baseUrl: cross.baseUrl,
                 });
-                providerCircuitBreaker.recordSuccess(cross.provider);
+                providerCircuitBreaker.recordSuccess(cross.provider, breakerScope);
               }
             }
           }
 
-          const turnUsage = recordTurnUsage(inst.record.resolvedModel, subResult.usage);
+          if (disposed) return;
+          combinedSignal.throwIfAborted();
+          const turnUsage = normalizeSpecialistUsage(subResult.usage);
           if (turnUsage) {
-            const prev = inst.record.usage;
-            inst.record.usage = {
-              inputTokens: (prev?.inputTokens ?? 0) + turnUsage.inputTokens,
-              outputTokens: (prev?.outputTokens ?? 0) + turnUsage.outputTokens,
-              totalTokens: (prev?.totalTokens ?? 0) + turnUsage.totalTokens,
-            };
+            const callAccounting = calculateCallCostAccounting({
+              modelId: activeTarget.modelId,
+              catalogModelId: activeTarget.catalogModelId,
+              providerId: activeTarget.providerId,
+              inputTokens: turnUsage.inputTokens,
+              outputTokens: turnUsage.outputTokens,
+              totalTokens: turnUsage.totalTokens,
+              billedCostUsd: turnUsage.billedCostUsd,
+              rateBound: approvedRateBounds.get(rateBoundKey(activeTarget)),
+            });
+            const merged = accumulateSubagentAccounting(inst.record, callAccounting);
+            if (merged.usage) inst.record.usage = merged.usage;
+            if (merged.pricingStatus) inst.record.pricingStatus = merged.pricingStatus;
+            if (merged.pricingVersion) inst.record.pricingVersion = merged.pricingVersion;
+            if (merged.estimatedCostUsd !== undefined) {
+              inst.record.estimatedCostUsd = merged.estimatedCostUsd;
+            }
+            if (merged.unpricedTokens !== undefined) {
+              inst.record.unpricedTokens = merged.unpricedTokens;
+            }
+            if (merged.billedCostUsd !== undefined) {
+              inst.record.billedCostUsd = merged.billedCostUsd;
+            } else {
+              delete inst.record.billedCostUsd;
+            }
           }
           inst.messages.push({ role: "assistant", content: subResult.finalText });
           inst.record.summary = subResult.finalText.slice(0, 2_000);
@@ -1475,7 +1761,8 @@ export function createSubagentToolCoordinator(
           inst.record.updatedAt = Date.now();
         }
 
-        if (inst.record.status === "killed") return;
+        if (disposed || inst.record.status === "killed") return;
+        combinedSignal.throwIfAborted();
         const subtreeStillRunning = hasActiveChildren(inst.record.conversationId);
         if (subtreeStillRunning) {
           inst.record.subtreeStillRunning = true;
@@ -1506,8 +1793,7 @@ export function createSubagentToolCoordinator(
             role: inst.record.typeName,
             objective: inst.record.role,
             status: "completed",
-            modelId: inst.record.resolvedModel,
-            ...(inst.record.usage ? { usage: inst.record.usage } : {}),
+            ...agentAccountingPayload(inst.record),
             startedAt: inst.record.startedAt,
             durationMs: Math.max(0, inst.record.finishedAt - inst.record.startedAt),
             ...(inst.record.summary ? { summary: inst.record.summary } : {}),
@@ -1604,8 +1890,7 @@ export function createSubagentToolCoordinator(
             role: inst.record.typeName,
             objective: inst.record.role,
             status: uiTerminalStatus,
-            modelId: inst.record.resolvedModel,
-            ...(inst.record.usage ? { usage: inst.record.usage } : {}),
+            ...agentAccountingPayload(inst.record),
             startedAt: inst.record.startedAt,
             durationMs: Math.max(0, inst.record.finishedAt - inst.record.startedAt),
             summary: message,
@@ -1641,6 +1926,8 @@ export function createSubagentToolCoordinator(
         inst.activeRunPromise = null;
         if (
           !disposed &&
+          !combinedSignal.aborted &&
+          !getBudgetSnapshot().exhausted &&
           inst.record.status !== "killed" &&
           (inst.pendingMessages.length > 0 || inst.steeringQueue.length > 0)
         ) {
@@ -1708,10 +1995,12 @@ export function createSubagentToolCoordinator(
 
     try {
       const doomLoopGuard = createDoomLoopGuard();
-      const subResult = await params.runToolLoop({
+      const subResult = await runToolLoop({
         apiKey: params.apiKey,
-        baseUrl: params.baseUrl || PROVIDER_CATALOG.anthropic.defaultBaseUrl,
+        baseUrl: params.baseUrl || PROVIDER_CATALOG[parentProviderId].defaultBaseUrl,
         model: params.upstreamModelId,
+        ...(parentCatalogModelId ? { catalogModelId: parentCatalogModelId } : {}),
+        provider: parentProviderId,
         messages: [{ role: "user", content: promptWithHandoff }],
         systemInstruction: buildSubagentSystemInstruction(role),
         conversationId: params.conversationId,
@@ -1771,7 +2060,6 @@ export function createSubagentToolCoordinator(
           );
         },
       });
-      recordTurnUsage(params.upstreamModelId, subResult.usage);
       params.onProgress?.({
         type: "activity",
         id: activityId,
@@ -1923,11 +2211,27 @@ export function createSubagentToolCoordinator(
               definitionDefaultTier: definition.defaultModelTier,
             })
           : normalizeSubagentModelTier(input["Model"]);
-      const resolvedModel = resolveSubagentModel({
+      const resolvedTargetProvider = parentInstance?.record.providerId ?? params.providerId;
+      const modelResolution = resolveSubagentModelTarget({
         tier: modelTier,
         parentUpstreamModelId: parentInstance?.record.resolvedModel ?? params.upstreamModelId,
-        ...(params.providerId ? { provider: params.providerId } : {}),
+        parentCatalogModelId: parentInstance?.record.catalogModelId ?? parentCatalogModelId,
+        ...(resolvedTargetProvider ? { provider: resolvedTargetProvider } : {}),
       });
+      const resolvedModel = modelResolution.upstreamModelId;
+      if (hardDollarMode && modelResolution.pricingStatus === "unpriced") {
+        const bound = await resolveOrRequestRateBound({
+          modelId: resolvedModel,
+          catalogModelId: modelResolution.catalogModelId,
+          providerId: modelResolution.providerId,
+        });
+        if (!bound) {
+          return {
+            content: `Error: Hard-dollar budget mode stopped: rate for unpriced model '${modelResolution.providerId}/${resolvedModel}' is unknown and no bound was provided.`,
+            isError: true,
+          };
+        }
+      }
       const workspaceMode = normalizeSubagentWorkspaceMode(input["Workspace"]);
       const handoffIds = normalizeHandoffIds(input["HandoffFrom"]);
       const allowPartialHandoff = input["AllowPartialHandoff"] !== false;
@@ -1980,6 +2284,14 @@ export function createSubagentToolCoordinator(
         role,
         modelTier,
         resolvedModel,
+        providerId: modelResolution.providerId,
+        ...(modelResolution.catalogModelId
+          ? { catalogModelId: modelResolution.catalogModelId }
+          : {}),
+        pricingStatus: modelResolution.pricingStatus,
+        ...(modelResolution.pricingVersion
+          ? { pricingVersion: modelResolution.pricingVersion }
+          : {}),
         workspaceMode,
         workspaceDir: workspaceHandle.workspaceDir,
         ...(workspaceHandle.isolatedRootDir
@@ -2040,13 +2352,16 @@ export function createSubagentToolCoordinator(
       return {
         content: JSON.stringify({
           conversationId: subagentConvId,
-          status: "running",
+          status: instance.record.status,
           typeName: definition.name,
           role,
           modelTier,
           resolvedModel,
           workspace: workspaceMode,
-          note: "Subagent is running in the background; you will be notified automatically when it finishes or replies (do not poll).",
+          note:
+            instance.record.status === "queued"
+              ? "Subagent queued for a concurrency slot."
+              : "Subagent is running in the background; you will be notified automatically when it finishes or replies (do not poll).",
         }),
       };
     }
@@ -2157,13 +2472,42 @@ export function createSubagentToolCoordinator(
           (requestedTypeSwitch
             ? (target.definition.defaultModelTier ?? "inherit")
             : target.record.modelTier);
-        const nextResolvedModel = resolveSubagentModel({
+        const nextTargetProvider = parentInst?.record.providerId ?? params.providerId;
+        const nextResolution = resolveSubagentModelTarget({
           tier: nextTier,
           parentUpstreamModelId: parentInst?.record.resolvedModel ?? params.upstreamModelId,
-          ...(params.providerId ? { provider: params.providerId } : {}),
+          parentCatalogModelId: parentInst?.record.catalogModelId ?? parentCatalogModelId,
+          ...(nextTargetProvider ? { provider: nextTargetProvider } : {}),
         });
+        if (hardDollarMode && nextResolution.pricingStatus === "unpriced") {
+          const bound = await resolveOrRequestRateBound({
+            modelId: nextResolution.upstreamModelId,
+            catalogModelId: nextResolution.catalogModelId,
+            providerId: nextResolution.providerId,
+          });
+          if (!bound) {
+            return {
+              content: `Error: Hard-dollar budget mode stopped: rate for unpriced model '${nextResolution.providerId}/${nextResolution.upstreamModelId}' is unknown and no bound was provided.`,
+              isError: true,
+            };
+          }
+        }
         target.record.modelTier = nextTier;
-        target.record.resolvedModel = nextResolvedModel;
+        target.record.resolvedModel = nextResolution.upstreamModelId;
+        target.record.providerId = nextResolution.providerId;
+        if (nextResolution.catalogModelId) {
+          target.record.catalogModelId = nextResolution.catalogModelId;
+        } else {
+          delete target.record.catalogModelId;
+        }
+        if (nextResolution.pricingVersion) {
+          target.record.pricingVersion = nextResolution.pricingVersion;
+        } else {
+          delete target.record.pricingVersion;
+        }
+        if (!target.record.usage) {
+          target.record.pricingStatus = nextResolution.pricingStatus;
+        }
       }
 
       const deliveryStatus = sendMessageToInstance({
@@ -2330,7 +2674,7 @@ export function createSubagentToolCoordinator(
         if (scheduleRecord) {
           const persisted = await persister(scheduleRecord, {
             ...(params.userId ? { userId: params.userId } : {}),
-            modelId: params.upstreamModelId,
+            scheduledModel: params.scheduledModel,
             conversationId: params.conversationId,
           });
           if (persisted?.taskId) {
@@ -2549,10 +2893,17 @@ export function createSubagentToolCoordinator(
         ...swarmToolsForWorker,
       ]);
       const doomLoopGuard = createDoomLoopGuard();
-      const res = await params.runToolLoop({
+      const workerProvider = params.providerId ?? inferProviderFromModel(member.model);
+      const workerPricing = resolveCatalogModelPricing({
+        modelId: member.model,
+        providerId: workerProvider,
+      });
+      const res = await runToolLoop({
         apiKey: params.apiKey,
-        baseUrl: params.baseUrl || PROVIDER_CATALOG.anthropic.defaultBaseUrl,
+        baseUrl: params.baseUrl || PROVIDER_CATALOG[workerProvider].defaultBaseUrl,
         model: member.model,
+        ...(workerPricing.catalogModelId ? { catalogModelId: workerPricing.catalogModelId } : {}),
+        provider: workerProvider,
         messages,
         systemInstruction,
         conversationId: member.conversationId,
@@ -2609,7 +2960,24 @@ export function createSubagentToolCoordinator(
     signal: params.signal,
     onProgress: params.onProgress,
     onWakeupNotification: (notification) => notifyParent(null, notification, "workflow"),
-    ...(params.runWorkflowLlm ? { runLlmTask: params.runWorkflowLlm } : {}),
+    runLlmTask: params.runWorkflowLlm
+      ? async (options) => {
+          const model = options.model?.trim() || params.upstreamModelId;
+          const workflowTarget = {
+            modelId: model,
+            ...(model === params.upstreamModelId && parentCatalogModelId
+              ? { catalogModelId: parentCatalogModelId }
+              : {}),
+            providerId: parentProviderId,
+          };
+          return runBudgeted(
+            workflowTarget,
+            4096,
+            (usage, resolvedBound) => recordTurnUsage(workflowTarget, usage, resolvedBound),
+            (maxOutputTokens) => params.runWorkflowLlm!({ ...options, maxOutputTokens })
+          );
+        }
+      : undefined,
     runAgentTask: async ({ prompt, role, typeName, model, workspace, signal }) => {
       const invokeResult = await executeScopedTool(
         "invoke_subagent",
@@ -2632,7 +3000,7 @@ export function createSubagentToolCoordinator(
         return { ok: false, text: "", error: "Workflow subagent instance disappeared." };
       }
       const settledRecord = await new Promise<SubagentRecord>((resolve) => {
-        if (inst.record.status !== "running") {
+        if (inst.record.status !== "running" && inst.record.status !== "queued") {
           resolve(inst.record);
           return;
         }
@@ -2717,12 +3085,14 @@ export function createSubagentToolCoordinator(
     ? registerActiveSwarm({
         swarmId: params.conversationId,
         userId: params.userId,
+        persistence: params.subagentPersistence,
         cancelAgent: (agentId) => {
           const inst = instances.get(agentId);
           if (inst) {
-            if (inst.record.status !== "running") return "not_running";
+            if (inst.record.status !== "running" && inst.record.status !== "queued")
+              return "not_running";
             void killSubtree(agentId, inst.record.parentAgentId, true);
-            return "cancelled";
+            return inst.controller?.signal.aborted ? "cancelled" : "pending";
           }
           const member = swarmManager
             .listMembers()
@@ -2733,7 +3103,7 @@ export function createSubagentToolCoordinator(
             { action: "kill", name: member.name },
             { callerName: "coordinator" }
           );
-          return "cancelled";
+          return swarmManager.getMember(member.name)?.state === "killed" ? "cancelled" : "pending";
         },
         messageAgent: (agentId, message) => {
           const inst = instances.get(agentId);
@@ -2777,20 +3147,25 @@ export function createSubagentToolCoordinator(
       scheduleCoordinator.dispose();
       for (const wake of rootWakeupWaiters) wake();
       rootWakeupWaiters.clear();
-      await workflowExecutor.dispose();
-      await workflowReadToolkit.dispose();
-      await swarmManager.dispose();
-      const topLevel = getDirectChildren(null);
-      for (const child of topLevel) {
-        if (child.record.status !== "killed") {
-          await killSubtree(child.record.conversationId, null, true);
-        } else if (child.persistentToolkit) {
-          const toolkitToClose = child.persistentToolkit;
-          child.persistentToolkit = null;
-          await toolkitToClose.dispose().catch(() => undefined);
+      // A parent exception can bypass normal finalization. Seal the projection before
+      // aborting unfinished turns so their late callbacks cannot rewrite history.
+      uiProjector.finalize("cancelled");
+      try {
+        await workflowExecutor.dispose();
+        await workflowReadToolkit.dispose();
+        await swarmManager.dispose();
+        // Children are inserted after parents. Release nested workspaces first,
+        // including descendants of workers that have already settled.
+        for (const child of [...instances.values()].reverse()) {
+          if (child.record.status === "killed") continue;
+          if (child.record.status === "running" || child.record.status === "queued")
+            stopInstance(child);
+          await releaseInstanceResources(child);
         }
+        await closeMcpBindings(params.mcpBindings);
+      } finally {
+        await uiProjector.flushPersistence();
       }
-      await closeMcpBindings(params.mcpBindings);
     },
   };
 }
