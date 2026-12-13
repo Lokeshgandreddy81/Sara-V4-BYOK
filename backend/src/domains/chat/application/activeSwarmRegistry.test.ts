@@ -113,15 +113,47 @@ test("overlapping runs in one conversation stay separate by run ID", () => {
   // A run ID only reaches that run's children.
   assert.equal(cancelActiveSwarmAgent("owner", "run-a", "run-b-agent"), "not_found");
   assert.equal(cancelActiveSwarmAgent("owner", "run-b", "run-b-agent"), "cancelled");
-  // Conversation-scoped routes still find a child in any active run there.
-  assert.equal(messageActiveSwarmAgent("owner", "conv-shared", "run-a-agent", "hi"), "steered");
-  assert.equal(messageActiveSwarmAgent("other", "conv-shared", "run-a-agent", "hi"), null);
+  // Without a run ID, any active run in the conversation can take the message.
+  const conv = { conversationId: "conv-shared" };
+  assert.equal(messageActiveSwarmAgent("owner", conv, "run-a-agent", "hi"), "steered");
+  assert.equal(messageActiveSwarmAgent("other", conv, "run-a-agent", "hi"), null);
+  // A run ID addresses only that run, and only inside its own conversation.
+  assert.equal(
+    messageActiveSwarmAgent("owner", { ...conv, runId: "run-b" }, "run-a-agent", "hi"),
+    "not_found"
+  );
+  assert.equal(
+    messageActiveSwarmAgent(
+      "owner",
+      { conversationId: "conv-other", runId: "run-a" },
+      "run-a-agent",
+      "hi"
+    ),
+    null
+  );
   assert.deepEqual(calls, ["cancel:run-b-agent", "message:run-a-agent"]);
 
   unregisterA();
-  assert.equal(messageActiveSwarmAgent("owner", "conv-shared", "run-a-agent", "hi"), "not_found");
+  assert.equal(messageActiveSwarmAgent("owner", conv, "run-a-agent", "hi"), "not_found");
   unregisterB();
-  assert.equal(messageActiveSwarmAgent("owner", "conv-shared", "run-b-agent", "hi"), null);
+  assert.equal(messageActiveSwarmAgent("owner", conv, "run-b-agent", "hi"), null);
+});
+
+test("a live run that owns a child but takes no messages reports not_steerable", () => {
+  const unregister = registerActiveSwarm({
+    swarmId: "fixed-run",
+    userId: "owner",
+    conversationId: "conv-fixed",
+    hasAgent: (agentId) => agentId === "fixed-agent",
+    cancelAgent: () => "not_found",
+  });
+  try {
+    const target = { conversationId: "conv-fixed", runId: "fixed-run" };
+    assert.equal(messageActiveSwarmAgent("owner", target, "fixed-agent", "hi"), "not_steerable");
+    assert.equal(messageActiveSwarmAgent("owner", target, "someone-else", "hi"), "not_found");
+  } finally {
+    unregister();
+  }
 });
 
 test("an active registration renews its worker lease while it runs", async (t) => {

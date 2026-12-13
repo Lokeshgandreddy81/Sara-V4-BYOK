@@ -212,6 +212,10 @@ export async function sendSubagentFollowUp(
     conversationId: string;
     subagentId: string;
     message: string;
+    /** Parent run (swarm) that owns the child; routes a live steer to that run only. */
+    runId?: string;
+    /** `steer` delivers to a live worker only; `continue` may start a new reply from history. */
+    mode: "steer" | "continue";
     model?: string;
     customModel?: string;
     customProvider?: string;
@@ -247,6 +251,8 @@ export async function sendSubagentFollowUp(
         headers,
         body: JSON.stringify({
           message: params.message,
+          mode: params.mode,
+          ...(params.runId ? { runId: params.runId } : {}),
           ...(params.model ? { model: params.model } : {}),
           ...(params.customModel ? { customModel: params.customModel } : {}),
           ...(params.customProvider ? { customProvider: params.customProvider } : {}),

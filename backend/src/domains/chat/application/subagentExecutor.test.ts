@@ -1089,9 +1089,13 @@ test("UI projection bridge emits swarm_started/agent/message/phase and supports 
     const addedId = (JSON.parse(swarmAdd.content) as { added: Array<{ conversationId: string }> })
       .added[0]!.conversationId;
 
-    // Cancel via activeSwarmRegistry (verifying user ownership check too)
-    assert.equal(cancelActiveSwarmAgent("wrong-user", "conv-ui-bridge", addedId), null);
-    assert.equal(cancelActiveSwarmAgent("user-ui-1", "conv-ui-bridge", addedId), "cancelled");
+    // Cancel via activeSwarmRegistry by the run's own swarm ID (verifying user ownership too)
+    const started = progressEvents.find((ev) => ev.type === "swarm_started");
+    const swarmId = started && "swarmId" in started ? started.swarmId : "";
+    assert.notEqual(swarmId, "conv-ui-bridge");
+    assert.equal(cancelActiveSwarmAgent("user-ui-1", "conv-ui-bridge", addedId), null);
+    assert.equal(cancelActiveSwarmAgent("wrong-user", swarmId, addedId), null);
+    assert.equal(cancelActiveSwarmAgent("user-ui-1", swarmId, addedId), "cancelled");
 
     const snapshot = coordinator.finalizeUiProjection("completed");
     assert.ok(snapshot);

@@ -2294,6 +2294,7 @@ export async function runDynamicLeadOrchestrator(
       unregisterSwarm = registerActiveSwarm({
         swarmId: state.swarmId,
         userId: params.userId,
+        conversationId: params.conversationId,
         cancelAgent,
         messageAgent: (targetAgentId, message) => {
           const thread = threads.get(targetAgentId);

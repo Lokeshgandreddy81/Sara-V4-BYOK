@@ -1222,6 +1222,9 @@ async function runAgentSwarmOrchestrationInternal(
       ? registerActiveSwarm({
           swarmId,
           userId: params.userId,
+          conversationId: params.payload.conversationId,
+          // Fixed-mode specialists run one prompt each and cannot take messages.
+          hasAgent: (agentId) => agents.some((candidate) => candidate.id === agentId),
           cancelAgent: (agentId) => {
             const agent = agents.find((candidate) => candidate.id === agentId);
             if (!agent) return "not_found";

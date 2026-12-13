@@ -1311,6 +1311,11 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     return;
   }
   const customProvider = rawCustomProvider as ProviderId | undefined;
+  const runId =
+    typeof body["runId"] === "string" && body["runId"].trim() ? body["runId"].trim() : undefined;
+  // Replying from a settled child's history starts a new model generation, so
+  // the client must ask for it; a steer must never silently become one.
+  const continueHistorical = body["mode"] === "continue";
 
   const owned = await new ConversationRepository().get(userId, conversationId);
   if (!owned) {
@@ -1326,7 +1331,12 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     res.status(404).json({ error: "Subagent run not found.", requestId: req.id });
     return;
   }
-  const liveResult = messageActiveSwarmAgent(userId, conversationId, subagentId, message);
+  const liveResult = messageActiveSwarmAgent(
+    userId,
+    { conversationId, ...(runId ? { runId } : {}) },
+    subagentId,
+    message
+  );
   if (liveResult === "steered" || liveResult === "queued") {
     await repo
       .appendTranscriptMessage(userId, subagentId, {
@@ -1341,7 +1351,33 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
   }
   if (liveResult === "killed") {
     res.status(409).json({
+      status: "killed",
       error: "Subagent was stopped and cannot receive follow-up messages.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (liveResult === "not_steerable") {
+    res.status(409).json({
+      status: "not_steerable",
+      error: "This specialist is running a single task and cannot take messages until it finishes.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (persistedRun && (persistedRun.status === "running" || persistedRun.status === "queued")) {
+    // Its worker is on another process or gone; answering here would race it.
+    res.status(409).json({
+      status: "worker_unavailable",
+      error: "This specialist's worker is not reachable from here. Try again shortly.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (!continueHistorical) {
+    res.status(409).json({
+      status: "continuation_required",
+      error: "This specialist has finished. Send it as a continuation to start a new reply.",
       requestId: req.id,
     });
     return;

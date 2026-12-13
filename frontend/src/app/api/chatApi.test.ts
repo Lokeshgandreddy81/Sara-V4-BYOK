@@ -474,6 +474,8 @@ test("sendSubagentFollowUp posts BYOK headers, model config, and parses steered/
       conversationId: "conv-1",
       subagentId: "agent/1",
       message: "Check CORS",
+      mode: "continue",
+      runId: "run-abc",
       model: "custom-model",
       customModel: "gpt-4.1",
       customProvider: "openai",
@@ -495,6 +497,8 @@ test("sendSubagentFollowUp posts BYOK headers, model config, and parses steered/
   assert.equal(capturedHeaders.get("Content-Type"), "application/json");
   assert.deepEqual(capturedBody, {
     message: "Check CORS",
+    mode: "continue",
+    runId: "run-abc",
     model: "custom-model",
     customModel: "gpt-4.1",
     customProvider: "openai",
@@ -511,7 +515,7 @@ test("sendSubagentFollowUp distinguishes unavailable (404/501) from non-fallback
   const token = async () => "tok-1";
 
   const notFound = await sendSubagentFollowUp(
-    { conversationId: "conv-1", subagentId: "legacy-node", message: "hi" },
+    { conversationId: "conv-1", subagentId: "legacy-node", message: "hi", mode: "steer" },
     token,
     async () => new Response(JSON.stringify({ error: "Subagent run not found." }), { status: 404 })
   );
@@ -522,7 +526,7 @@ test("sendSubagentFollowUp distinguishes unavailable (404/501) from non-fallback
   });
 
   const serverError = await sendSubagentFollowUp(
-    { conversationId: "conv-1", subagentId: "agent-1", message: "hi" },
+    { conversationId: "conv-1", subagentId: "agent-1", message: "hi", mode: "steer" },
     token,
     async () => new Response(JSON.stringify({ error: "Provider rate limited." }), { status: 429 })
   );
@@ -533,7 +537,7 @@ test("sendSubagentFollowUp distinguishes unavailable (404/501) from non-fallback
   });
 
   const networkError = await sendSubagentFollowUp(
-    { conversationId: "conv-1", subagentId: "agent-1", message: "hi" },
+    { conversationId: "conv-1", subagentId: "agent-1", message: "hi", mode: "steer" },
     token,
     async () => {
       throw new Error("Network down");
@@ -553,6 +557,7 @@ test("sendSubagentFollowUp forwards agentContext when provided for legacy or unp
       conversationId: "conv-legacy",
       subagentId: "researcher-1",
       message: "Check queue churn",
+      mode: "continue",
       agentContext: {
         name: "Researcher",
         role: "Explorer",

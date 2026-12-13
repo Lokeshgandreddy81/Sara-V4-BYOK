@@ -37,7 +37,7 @@
    - **Required fix:** Use the real parent `runId` (and distinct child attempt ID), record worker heartbeat and expiring worker lease, and reconcile stale active child rows on interruption recovery without modifying already-settled children.
    - **Regression test:** One crashed attempt and one healthy attempt in the same conversation; verify stale active children reconcile while settled rows and healthy attempts stay intact.
 
-2. **`F12` · P1 · Route steering to the correct live worker** _(after `F10`)_
+2. ✅ **`F12` · P1 · Route steering to the correct live worker** _(done)_
    - **Problem:** `handleMessageSubagentRun` looks up `conversationId` in `activeSwarmRegistry` while `dynamicLeadOrchestrator` registers a generated `swarmId`, fixed mode registers cancellation only, and a live steer can fall through to a separate model reply that overwrites status as `completed`.
    - **Files:** `backend/src/domains/chat/http/chat.controller.ts`, `backend/src/domains/chat/application/activeSwarmRegistry.ts`, `backend/src/domains/chat/application/agentSwarmOrchestrator.ts`, `backend/src/domains/chat/application/dynamicLeadOrchestrator.ts`
    - **Required fix:** Route steering by authenticated parent run ID and child ID; explicitly report when a live worker cannot accept messages instead of falling through to a fresh model generation; require explicit continuation for historical work.

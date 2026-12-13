@@ -8,6 +8,8 @@ import {
 
 export type CancelAgentResult = "cancelled" | "pending" | "not_running" | "not_found";
 export type MessageAgentResult = "steered" | "queued" | "not_found" | "killed";
+/** `not_steerable`: a live run owns this child but cannot accept messages. */
+export type LiveMessageResult = MessageAgentResult | "not_steerable";
 
 export interface ActiveSwarmRegistration {
   /** Unique parent run ID; child rows persist it as `parent_run_id`. */
@@ -18,6 +20,8 @@ export interface ActiveSwarmRegistration {
   persistence?: SubagentUiPersistenceConfig | undefined;
   cancelAgent: (agentId: string) => CancelAgentResult;
   messageAgent?: ((agentId: string, message: string) => MessageAgentResult) | undefined;
+  /** Lets runs without `messageAgent` report that they own a child. */
+  hasAgent?: ((agentId: string) => boolean) | undefined;
 }
 
 const activeSwarms = new Map<string, Set<ActiveSwarmRegistration>>();
@@ -93,7 +97,7 @@ export function registerActiveSwarm(registration: ActiveSwarmRegistration): () =
     key(registration.userId, registration.swarmId),
     registration
   );
-  const conversationId = registration.conversationId ?? registration.persistence?.conversationId;
+  const conversationId = conversationOf(registration);
   const removeConversation = conversationId
     ? addTo(activeByConversation, key(registration.userId, conversationId), registration)
     : () => {};
@@ -105,20 +109,12 @@ export function registerActiveSwarm(registration: ActiveSwarmRegistration): () =
   };
 }
 
-/** Matches a run ID first, then any active run in a conversation with that ID. */
-function lookup(userId: string, id: string): ActiveSwarmRegistration[] | null {
-  const byRun = activeSwarms.get(key(userId, id));
-  const byConversation = activeByConversation.get(key(userId, id));
-  if (!byRun && !byConversation) return null;
-  return [...new Set([...(byRun ?? []), ...(byConversation ?? [])])];
-}
-
 export function cancelActiveSwarmAgent(
   userId: string,
   swarmId: string,
   agentId: string
 ): CancelAgentResult | null {
-  const registrations = lookup(userId, swarmId);
+  const registrations = activeSwarms.get(key(userId, swarmId));
   if (!registrations) return null;
   for (const registration of registrations) {
     const result = registration.cancelAgent(agentId);
@@ -127,17 +123,38 @@ export function cancelActiveSwarmAgent(
   return "not_found";
 }
 
+function conversationOf(registration: ActiveSwarmRegistration): string | undefined {
+  return registration.conversationId ?? registration.persistence?.conversationId;
+}
+
+/**
+ * Deliver a message to a live child. With `runId` only that run in the given
+ * conversation is addressed; otherwise any active run in the conversation.
+ * Returns null when no live run matches, so callers never confuse a missing
+ * worker with a delivered message.
+ */
 export function messageActiveSwarmAgent(
   userId: string,
-  swarmId: string,
+  target: { conversationId: string; runId?: string | undefined },
   agentId: string,
   message: string
-): MessageAgentResult | null {
-  const registrations = lookup(userId, swarmId);
-  if (!registrations) return null;
+): LiveMessageResult | null {
+  const candidates = target.runId
+    ? (activeSwarms.get(key(userId, target.runId)) ?? new Set<ActiveSwarmRegistration>())
+    : (activeByConversation.get(key(userId, target.conversationId)) ??
+      new Set<ActiveSwarmRegistration>());
+  const registrations = [...candidates].filter(
+    (registration) => conversationOf(registration) === target.conversationId
+  );
+  if (registrations.length === 0) return null;
+  let ownedButNotSteerable = false;
   for (const registration of registrations) {
-    const result = registration.messageAgent?.(agentId, message);
-    if (result && result !== "not_found") return result;
+    if (registration.messageAgent) {
+      const result = registration.messageAgent(agentId, message);
+      if (result !== "not_found") return result;
+    } else if (registration.hasAgent?.(agentId)) {
+      ownedButNotSteerable = true;
+    }
   }
-  return "not_found";
+  return ownedButNotSteerable ? "not_steerable" : "not_found";
 }

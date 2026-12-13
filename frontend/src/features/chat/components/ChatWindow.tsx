@@ -2181,10 +2181,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       const fallbackSummary =
         agent.specialistResult?.conclusion || agent.specialistResult?.headline || agent.summary;
 
+      const isLive = agent.status === "running" || agent.status === "queued";
       void sendSubagentFollowUp({
         conversationId,
         subagentId: agent.id,
         message: prompt,
+        mode: isLive ? "steer" : "continue",
+        ...(inspectedSwarm?.swarmId ? { runId: inspectedSwarm.swarmId } : {}),
         model: selectedModel,
         ...(customModel ? { customModel } : {}),
         ...(customProvider ? { customProvider } : {}),
