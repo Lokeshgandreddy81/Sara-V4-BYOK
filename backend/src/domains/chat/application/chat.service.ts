@@ -839,7 +839,10 @@ async function createSwarmRuntime(params: {
     ): NonNullable<SwarmLlmDeps["runAgentSession"]> =>
     async (request) =>
       session.run({
-        params: { modelId: request.params.modelId },
+        params: {
+          modelId: request.params.modelId,
+          maxOutputTokens: request.params.maxOutputTokens,
+        },
         runId: request.runId,
         slotIndex: request.slotIndex,
         evidenceLedger: request.evidenceLedger,

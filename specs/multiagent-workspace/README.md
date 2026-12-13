@@ -17,7 +17,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 ## Milestone 2 · Durable execution and spend
 
 - [ ] F06 Account for unpriced and ambiguous models
-- [ ] F07 Respect specialist output caps
+- [x] F07 Respect specialist output caps
 - [ ] F10 Uniquely identify runs and reconcile interruptions
 - [ ] F12 Route steering to the correct live worker
 - [ ] F13 Deliver steering notes during execution
@@ -83,6 +83,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F11 35 backend and 23 client tests passed. Two independent SQLite connections verified pending, worker abort, and terminal acknowledgment. Cross-host deployment remains untested.
 - F20 8 mapping and reconciliation tests passed. Inspector uses message sequence, mapped server timestamp and linked historical transcripts.
 - F28 46 credential, daemon and scheduled tests passed. Verified endpoint matching, revocation and no credential copying in both directions.
+- F07 65 session, lead and budget tests passed. Captured 400-token limits through wrap-up and a 175-token remaining allocation.
 
 ## Known issues
 

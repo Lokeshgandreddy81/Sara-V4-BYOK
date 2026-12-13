@@ -50,7 +50,7 @@ export interface SwarmSessionExtraTool {
 }
 
 export interface SwarmToolSessionRequest {
-  params: Pick<LlmGenerateParams, "modelId">;
+  params: Pick<LlmGenerateParams, "modelId" | "maxOutputTokens">;
   runId: string;
   slotIndex: number;
   messages: ChatMessage[];
@@ -174,6 +174,14 @@ export function createSwarmToolSession(params: {
     coalescer,
     async run(request) {
       const adapter = adapterForRequest(request.params.modelId);
+      const outputLimit = Math.floor(
+        Math.min(
+          2048,
+          request.params.maxOutputTokens ?? Infinity,
+          MODEL_REGISTRY[request.params.modelId]?.maxOutputTokens ?? Infinity
+        )
+      );
+      if (!(outputLimit > 0)) throw new Error("No specialist output allocation remains.");
       const limits = {
         maxToolSteps: request.budgetLimits?.maxToolSteps ?? SWARM_TOOL_SESSION_LIMITS.maxToolSteps,
         maxToolCallsTotal:
@@ -235,14 +243,17 @@ export function createSwarmToolSession(params: {
                 }
               : {}),
             invoke: async () => {
-              allocation = request.reserveModelCall?.(2048);
+              allocation = request.reserveModelCall?.(outputLimit);
               try {
                 const response = await adapter.runToolTurn({
                   messages: allowOverflowRecovery ? [...conversation] : turn.messages,
                   systemPrompt: turn.systemPrompt,
                   tools: turn.tools,
                   signal: request.signal,
-                  maxOutputTokens: allocation?.maxOutputTokens ?? 2048,
+                  maxOutputTokens: Math.min(
+                    outputLimit,
+                    allocation?.maxOutputTokens ?? outputLimit
+                  ),
                 });
                 return response;
               } catch (error) {
