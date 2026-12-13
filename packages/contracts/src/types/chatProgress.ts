@@ -18,6 +18,14 @@ export type ChatSubagentStatus =
   | "timed_out"
   | "cancelled"
   | "unknown";
+/** Bounded history shared by the live projection, client and conversation archive. */
+export const CHAT_SWARM_LIMITS = {
+  agents: 48,
+  messages: 96,
+  toolEvents: 192,
+  handoffFrom: 8,
+} as const;
+
 export const CHAT_AGENT_ARCHETYPES = ["explorer", "analyst", "critic", "planner"] as const;
 export type ChatAgentArchetype = (typeof CHAT_AGENT_ARCHETYPES)[number];
 export type ChatSubagentReviewStatus = "pending" | "completed" | "failed" | "not_required";

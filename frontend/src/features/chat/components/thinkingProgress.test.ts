@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { AppendConversationMessageRequestSchema } from "@charan-interiors/contracts";
 import {
   applyChatProgressEvent,
   isComparisonWorkspaceStage,
@@ -602,7 +603,7 @@ test("live swarm_message and swarm_tool_update streams enforce array bounds, scr
     },
   });
 
-  for (let i = 0; i < 40; i += 1) {
+  for (let i = 0; i < 104; i += 1) {
     progress = applyChatProgressEvent(progress, {
       type: "swarm_message",
       swarmId: "swarm-bounds",
@@ -617,7 +618,7 @@ test("live swarm_message and swarm_tool_update streams enforce array bounds, scr
     });
   }
 
-  for (let i = 0; i < 75; i += 1) {
+  for (let i = 0; i < 203; i += 1) {
     progress = applyChatProgressEvent(progress, {
       type: "swarm_tool_update",
       swarmId: "swarm-bounds",
@@ -633,13 +634,13 @@ test("live swarm_message and swarm_tool_update streams enforce array bounds, scr
 
   assert.equal(progress?.mode, "swarm");
   if (progress?.mode === "swarm") {
-    assert.equal(progress.swarm.messages.length, 32);
+    assert.equal(progress.swarm.messages.length, 96);
     const decision = progress.swarm.messages.find((m) => m.id === "critical-decision");
     assert.ok(decision, "critical decision message should survive update eviction");
     assert.equal(decision.content, "Keep edge routing locked.");
-    assert.equal(progress.swarm.toolEvents.length, 64);
+    assert.equal(progress.swarm.toolEvents.length, 192);
     assert.equal(progress.swarm.toolEvents[0]?.id, "tool-11");
-    assert.equal(progress.swarm.toolEvents[63]?.id, "tool-74");
+    assert.equal(progress.swarm.toolEvents[191]?.id, "tool-202");
   }
 });
 
@@ -808,3 +809,87 @@ test("swarm replay deduplicates one ID and preserves distinct post-rollover mess
     ["97", "98", "99", "100"]
   );
 });
+
+for (const count of [9, 48]) {
+  test(`live, terminal and archived progress retain ${count} workers and a failed ninth`, () => {
+    const swarmId = "multi-wave";
+    let progress = applyChatProgressEvent(null, {
+      type: "swarm_started",
+      swarmId,
+      goal: "Check multi-wave history",
+      agents: [],
+      toolsAvailable: true,
+    });
+    for (let n = 1; n <= count; n++) {
+      progress = applyChatProgressEvent(progress, {
+        type: "swarm_agent_update",
+        swarmId,
+        agent: {
+          id: `agent-${n}`,
+          name: `Worker ${n}`,
+          role: "reviewer",
+          objective: "Review findings",
+          status: n === 9 ? "failed" : "completed",
+          summary: n === 9 ? "Review failed" : `Finished ${n}`,
+          ...(n === 9
+            ? { handoffFrom: Array.from({ length: 8 }, (_, i) => `agent-${i + 1}`) }
+            : {}),
+        },
+      });
+    }
+    for (let n = 1; n <= 96; n++) {
+      progress = applyChatProgressEvent(progress, {
+        type: "swarm_message",
+        swarmId,
+        message: { id: `msg-${n}`, from: "agent-9", to: "Sara", round: 1, content: `Note ${n}` },
+      });
+    }
+    for (let n = 1; n <= 192; n++) {
+      progress = applyChatProgressEvent(progress, {
+        type: "swarm_tool_update",
+        swarmId,
+        toolEvent: {
+          id: `tool-${n}`,
+          agentId: "agent-9",
+          toolName: "read_file",
+          status: "completed",
+          summary: `Read ${n}`,
+        },
+      });
+    }
+    assert.ok(progress?.mode === "swarm");
+    const live = progress.swarm;
+    assert.equal(live.agents.length, count);
+    assert.equal(live.agents[8]?.status, "failed");
+    assert.equal(live.agents[8]?.summary, "Review failed");
+    assert.equal(live.agents[8]?.handoffFrom?.length, 8);
+    assert.equal(live.messages.length, 96);
+    assert.equal(live.toolEvents.length, 192);
+    const swarmState = { ...live, phase: "completed" };
+    const terminal = applyChatProgressEvent(progress, { type: "done", swarmState });
+    assert.ok(terminal?.mode === "swarm");
+    assert.deepEqual(terminal.swarm, swarmState);
+    const archive = AppendConversationMessageRequestSchema.parse({
+      role: "assistant",
+      content: "Finished",
+      metadata: { swarmState: terminal.swarm },
+    });
+    assert.deepEqual(
+      normalizeChatSwarmState(JSON.parse(JSON.stringify(archive)).metadata.swarmState),
+      swarmState
+    );
+    if (count === 48) {
+      for (const key of ["agents", "messages", "toolEvents"] as const) {
+        const oversized = { ...swarmState, [key]: [...live[key], live[key][0]] };
+        assert.equal(normalizeChatSwarmState(oversized), null);
+        assert.equal(
+          AppendConversationMessageRequestSchema.safeParse({
+            ...archive,
+            metadata: { swarmState: oversized },
+          }).success,
+          false
+        );
+      }
+    }
+  });
+}

@@ -428,7 +428,10 @@ test("recent activity deduplicates events, caps at 12, and uses a compact status
   assert.match(markup, /Recent activity/);
   assert.doesNotMatch(markup, /rounded-full border/);
   assert.doesNotMatch(markup, /OTHER_AGENT_ONLY_EVENT/);
-  // Latest 12 of 15 unique events => evt-4 through evt-15 (Tool1..Tool3 trimmed)
+  // Older events stay reachable on a separate page.
+  assert.match(markup, /aria-label="Agent activity pages"/);
+  assert.match(markup, /4–15 of 15/);
+  assert.match(markup, />Older</);
   assert.doesNotMatch(markup, />Tool1</);
   assert.doesNotMatch(markup, />Tool3</);
   assert.match(markup, />Tool4</);

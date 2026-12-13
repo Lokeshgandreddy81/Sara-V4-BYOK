@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { CHAT_SWARM_LIMITS } from "@charan-interiors/contracts";
 import type {
   ChatAgentMessage,
   ChatAgentToolEvent,
@@ -11,9 +12,6 @@ import type {
 } from "@charan-interiors/contracts";
 import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
 
-const MAX_UI_AGENTS = 48;
-const MAX_UI_MESSAGES = 96;
-const MAX_UI_TOOL_EVENTS = 192;
 const TERMINAL_SUBAGENT_STATUSES = new Set<ChatSubagentStatus>([
   "completed",
   "failed",
@@ -179,7 +177,7 @@ export function createSubagentUiProjector(params: {
     if (finalized) return;
     if (!started) ensureStarted();
     const existingIndex = state.agents.findIndex((a) => a.id === input.id);
-    if (existingIndex < 0 && state.agents.length >= MAX_UI_AGENTS) {
+    if (existingIndex < 0 && state.agents.length >= CHAT_SWARM_LIMITS.agents) {
       return;
     }
 
@@ -189,7 +187,9 @@ export function createSubagentUiProjector(params: {
       role: input.role.slice(0, 100),
       objective: input.objective.slice(0, 320),
       status: input.status,
-      ...(input.handoffFrom?.length ? { handoffFrom: input.handoffFrom.slice(0, 8) } : {}),
+      ...(input.handoffFrom?.length
+        ? { handoffFrom: input.handoffFrom.slice(0, CHAT_SWARM_LIMITS.handoffFrom) }
+        : {}),
       ...(input.modelId ? { modelId: input.modelId } : {}),
       ...(input.usage ? { usage: input.usage } : {}),
       ...(input.startedAt !== undefined ? { startedAt: input.startedAt } : {}),
@@ -236,7 +236,7 @@ export function createSubagentUiProjector(params: {
       ...(input.kind ? { kind: input.kind } : { kind: "update" }),
       ...(input.status ? { status: input.status } : { status: "completed" }),
     };
-    if (state.messages.length >= MAX_UI_MESSAGES) {
+    if (state.messages.length >= CHAT_SWARM_LIMITS.messages) {
       state.messages.shift();
     }
     state.messages.push(message);
@@ -286,7 +286,7 @@ export function createSubagentUiProjector(params: {
     if (existingIndex >= 0) {
       state.toolEvents[existingIndex] = toolEvent;
     } else {
-      if (state.toolEvents.length >= MAX_UI_TOOL_EVENTS) {
+      if (state.toolEvents.length >= CHAT_SWARM_LIMITS.toolEvents) {
         state.toolEvents.shift();
       }
       state.toolEvents.push(toolEvent);

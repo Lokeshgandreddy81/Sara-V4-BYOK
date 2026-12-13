@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PROVIDER_IDS } from "../types/models.js";
-import { CHAT_AGENT_ARCHETYPES } from "../types/chatProgress.js";
+import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "../types/chatProgress.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
 export * from "./chapterCorrections.js";
@@ -417,7 +417,7 @@ const ChatSwarmStateSchema = z.object({
         role: z.string().max(120),
         objective: z.string().max(2_000),
         doNotCover: z.array(z.string().max(200)).max(6).optional(),
-        handoffFrom: z.array(z.string().max(120)).max(4).optional(),
+        handoffFrom: z.array(z.string().max(120)).max(CHAT_SWARM_LIMITS.handoffFrom).optional(),
         scratchFiles: z.array(z.string().max(160)).max(8).optional(),
         archetype: z.enum(CHAT_AGENT_ARCHETYPES).optional(),
         allowedCapabilities: z
@@ -454,7 +454,7 @@ const ChatSwarmStateSchema = z.object({
         durationMs: z.number().nonnegative().finite().optional(),
       })
     )
-    .max(8),
+    .max(CHAT_SWARM_LIMITS.agents),
   messages: z
     .array(
       z.object({
@@ -469,7 +469,7 @@ const ChatSwarmStateSchema = z.object({
         status: z.enum(["sent", "completed", "failed"]).optional(),
       })
     )
-    .max(32),
+    .max(CHAT_SWARM_LIMITS.messages),
   toolEvents: z
     .array(
       z.object({
@@ -481,7 +481,7 @@ const ChatSwarmStateSchema = z.object({
         durationMs: z.number().nonnegative().finite().optional(),
       })
     )
-    .max(64),
+    .max(CHAT_SWARM_LIMITS.toolEvents),
   digest: z
     .object({
       agreedDecisions: z
@@ -497,7 +497,7 @@ const ChatSwarmStateSchema = z.object({
             takeaway: z.string().max(400),
           })
         )
-        .max(8),
+        .max(CHAT_SWARM_LIMITS.agents),
       unresolvedCaveats: z.array(z.string().max(300)).max(6),
     })
     .optional(),

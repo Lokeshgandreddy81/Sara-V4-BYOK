@@ -21,7 +21,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [ ] F10 Uniquely identify runs and reconcile interruptions
 - [ ] F12 Route steering to the correct live worker
 - [ ] F13 Deliver steering notes during execution
-- [ ] F14 Align multi-wave capacity and archive validation
+- [x] F14 Align multi-wave capacity and archive validation
 - [ ] F15 Preserve per-agent usage and model metadata
 - [x] F16 Generate distinct message IDs after rollover
 - [ ] F17 Restore progress on replay
@@ -79,6 +79,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F29 24 scheduled tests passed, including the 11 independently rerun service and API tests. Failed edits leave the encrypted vault unchanged. Scheduling only accepts matching saved settings.
 - F05 96 focused tests passed. One-slot probe launches A only and stops at 10 tokens. Output reservations cover attempts and reconcile reported usage. Unreported input and provider charges cannot be bounded exactly.
 - F27 45 focused tests passed across scheduling, executor and composition. Daemons retain exact catalog or custom provider selection.
+- F14 135 contracts, 38 frontend and 6 projection tests passed. Live and archived views retain 48 agents, 96 messages and 192 events. Pagination covers retained history.
 
 ## Known issues
 

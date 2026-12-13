@@ -103,3 +103,38 @@ test("message IDs stay distinct when the projection drops older messages", () =>
     assert.match(retained[95]!, /-msg-100$/);
   }
 });
+
+test("a full projection retains terminal updates for every admitted worker", () => {
+  const projector = createSubagentUiProjector({ swarmId: "multi-wave" });
+  const worker = (id: number) => ({
+    id: `agent-${id}`,
+    name: `Worker ${id}`,
+    role: "Research",
+    objective: "Collect evidence",
+  });
+  for (let n = 1; n <= 49; n++) {
+    projector.upsertAgent({ ...worker(n), status: "running" });
+  }
+  for (let n = 1; n <= 48; n++) {
+    projector.upsertAgent({
+      ...worker(n),
+      status: n === 9 ? "failed" : "completed",
+      summary: `Result ${n}`,
+    });
+  }
+  for (let n = 1; n <= 193; n++) {
+    projector.recordToolEvent({
+      id: `tool-${n}`,
+      agentId: "agent-9",
+      toolName: "read_file",
+      status: "completed",
+      summary: `Read ${n}`,
+    });
+  }
+  const state = projector.finalize()!;
+  assert.equal(state.agents.length, 48);
+  assert.equal(state.agents[8]?.status, "failed");
+  assert.ok(state.agents.every((agent, i) => agent.summary === `Result ${i + 1}`));
+  assert.equal(state.toolEvents.length, 192);
+  assert.equal(state.toolEvents[0]?.id, "tool-2");
+});

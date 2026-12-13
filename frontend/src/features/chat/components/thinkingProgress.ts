@@ -12,7 +12,7 @@ import type {
   PlannedDecisionAxis,
   SpecialistEnvelope,
 } from "@charan-interiors/contracts";
-import { CHAT_AGENT_ARCHETYPES } from "@charan-interiors/contracts";
+import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "@charan-interiors/contracts";
 
 export interface LiveChatActivity {
   id: string;
@@ -213,7 +213,7 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
     !SWARM_PHASES.has(candidate.phase as ChatSwarmPhase) ||
     (candidate.planningFallback !== undefined && typeof candidate.planningFallback !== "boolean") ||
     !Array.isArray(candidate.agents) ||
-    candidate.agents.length > 8
+    candidate.agents.length > CHAT_SWARM_LIMITS.agents
   ) {
     return null;
   }
@@ -283,7 +283,7 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
         ? {
             handoffFrom: agent.handoffFrom
               .filter((item): item is string => typeof item === "string")
-              .slice(0, 4)
+              .slice(0, CHAT_SWARM_LIMITS.handoffFrom)
               .map((item) => item.trim().slice(0, 96))
               .filter(Boolean),
           }
@@ -353,7 +353,8 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
   if (candidate.toolsAvailable !== undefined && typeof candidate.toolsAvailable !== "boolean")
     return null;
 
-  if (!Array.isArray(candidate.messages) || candidate.messages.length > 32) return null;
+  if (!Array.isArray(candidate.messages) || candidate.messages.length > CHAT_SWARM_LIMITS.messages)
+    return null;
   const messages: ChatAgentMessage[] = [];
   for (const rawMessage of candidate.messages) {
     if (!rawMessage || typeof rawMessage !== "object" || Array.isArray(rawMessage)) return null;
@@ -395,7 +396,11 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
 
   const toolEvents: ChatAgentToolEvent[] = [];
   if (candidate.toolEvents !== undefined) {
-    if (!Array.isArray(candidate.toolEvents) || candidate.toolEvents.length > 64) return null;
+    if (
+      !Array.isArray(candidate.toolEvents) ||
+      candidate.toolEvents.length > CHAT_SWARM_LIMITS.toolEvents
+    )
+      return null;
     for (const rawToolEvent of candidate.toolEvents) {
       if (!rawToolEvent || typeof rawToolEvent !== "object" || Array.isArray(rawToolEvent))
         return null;
@@ -478,7 +483,7 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
                       },
                     ];
                   })
-                  .slice(0, 8)
+                  .slice(0, CHAT_SWARM_LIMITS.agents)
               : [];
           return agreedDecisions.length || unresolvedCaveats.length || agentTakeaways.length
             ? { agreedDecisions, agentTakeaways, unresolvedCaveats }
@@ -630,13 +635,16 @@ export function applyChatProgressEvent(
     const existing = current.swarm.agents.find((a) => a.id === rawId);
     const candidate = existing ? { ...existing, ...rawAgent, id: rawId } : rawAgent;
     const normalized = normalizeChatSwarmState({
-      ...current.swarm,
+      swarmId: current.swarm.swarmId,
+      goal: current.swarm.goal,
+      phase: current.swarm.phase,
       agents: [candidate],
+      messages: [],
     });
     const updated = normalized?.agents[0];
     if (!updated?.id) return current;
     const exists = Boolean(existing);
-    if (!exists && current.swarm.agents.length >= 8) return current;
+    if (!exists && current.swarm.agents.length >= CHAT_SWARM_LIMITS.agents) return current;
     const agents = exists
       ? current.swarm.agents.map((a) => {
           if (a.id !== updated.id) return a;
@@ -708,7 +716,7 @@ export function applyChatProgressEvent(
       );
     } else {
       nextMessages = [...current.swarm.messages];
-      if (nextMessages.length >= 32) {
+      if (nextMessages.length >= CHAT_SWARM_LIMITS.messages) {
         const evictIndex = nextMessages.findIndex(
           (message) => !message.kind || message.kind === "update"
         );
@@ -720,7 +728,7 @@ export function applyChatProgressEvent(
       mode: "swarm",
       swarm: {
         ...current.swarm,
-        messages: nextMessages.slice(-32),
+        messages: nextMessages,
       },
     });
   }
@@ -775,7 +783,7 @@ export function applyChatProgressEvent(
           ? current.swarm.toolEvents.map((toolEvent) =>
               toolEvent.id === boundedEvent.id ? { ...toolEvent, ...boundedEvent } : toolEvent
             )
-          : [...current.swarm.toolEvents, boundedEvent].slice(-64),
+          : [...current.swarm.toolEvents, boundedEvent].slice(-CHAT_SWARM_LIMITS.toolEvents),
       },
     });
   }

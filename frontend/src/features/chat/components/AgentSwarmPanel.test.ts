@@ -220,3 +220,34 @@ test("swarm activity and coordination history remain available without exposing 
   assert.match(markup, /Cold-start behavior still needs measurement/);
   assert.doesNotMatch(markup, /SECRET_BODY/);
 });
+
+test("large rosters and coordination history are paged without losing the total count", () => {
+  const markup = renderSwarm({
+    swarmId: "multi-wave",
+    goal: "Review findings",
+    phase: "completed",
+    agents: Array.from({ length: 48 }, (_, index) => ({
+      id: `worker-${index + 1}`,
+      name: `Worker ${index + 1}`,
+      role: "Reviewer",
+      objective: "Check reports",
+      status: index === 8 ? "failed" : "completed",
+    })),
+    messages: Array.from({ length: 96 }, (_, index) => ({
+      id: `update-${index + 1}`,
+      from: "worker-1",
+      to: "Sara",
+      round: 1,
+      kind: "update",
+      content: "Update",
+    })),
+    toolEvents: [],
+  });
+  assert.match(markup, /48 subagents/);
+  assert.match(markup, /aria-label="Open Worker 9 preview/);
+  assert.doesNotMatch(markup, /aria-label="Open Worker 13 preview/);
+  assert.match(markup, /aria-label="Subagent pages"/);
+  assert.match(markup, /1–12 of 48/);
+  assert.match(markup, /aria-label="Coordination history pages"/);
+  assert.match(markup, /85–96 of 96/);
+});

@@ -9,6 +9,7 @@ import {
 } from "@charan-interiors/contracts";
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
+import { useSwarmHistory } from "./useSwarmHistory";
 import { ActivityTimeline } from "./ActivityTimeline";
 import type { LiveChatActivity } from "./thinkingProgress";
 
@@ -187,6 +188,14 @@ export function AgentSwarmPanel({
       )
   );
 
+  const roster = useSwarmHistory(swarm.swarmId, "Subagent pages", swarm.agents, 12, false);
+  const coordination = useSwarmHistory(
+    swarm.swarmId,
+    "Coordination history pages",
+    coordinationMessages,
+    12
+  );
+
   const activeInspectorAgentId =
     controlledInspectorAgentId !== undefined
       ? controlledInspectorSwarmId === undefined || controlledInspectorSwarmId === swarm.swarmId
@@ -321,7 +330,7 @@ export function AgentSwarmPanel({
           <div className="chat-activity-collapse" data-open={isExpanded} aria-hidden={!isExpanded}>
             <div>
               <ul className="space-y-1.5 pt-1.5" aria-label="Subagents">
-                {swarm.agents.map((agent) => {
+                {roster.items.map((agent) => {
                   const stateLabel = statusLabel(agent.status, agent.reviewStatus);
                   const runningToolEvents = swarm.toolEvents.filter(
                     (event) => event.agentId === agent.id && event.status === "running"
@@ -400,6 +409,7 @@ export function AgentSwarmPanel({
                   );
                 })}
               </ul>
+              {roster.controls}
               <ActivityTimeline activities={activities} />
               {coordinationMessages.length > 0 && (
                 <section
@@ -410,7 +420,7 @@ export function AgentSwarmPanel({
                     Coordination history
                   </h3>
                   <ol className="space-y-1.5">
-                    {coordinationMessages.map((message) => {
+                    {coordination.items.map((message) => {
                       const from =
                         message.from === "coordinator"
                           ? "Coordinator"
@@ -465,6 +475,7 @@ export function AgentSwarmPanel({
                       );
                     })}
                   </ol>
+                  {coordination.controls}
                 </section>
               )}
               <CoordinationSummary swarm={swarm} />
