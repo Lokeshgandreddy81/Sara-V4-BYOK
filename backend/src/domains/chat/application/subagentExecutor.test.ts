@@ -1789,7 +1789,8 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
   setDefaultDaemonSchedulePersister(persister);
 
   const coordinator = createSubagentToolCoordinator({
-    upstreamModelId: "gpt-6.2-sol",
+    upstreamModelId: "anthropic/claude-sonnet-5",
+    scheduledModel: { model: "openrouter/anthropic/claude-sonnet-5" },
     conversationId: "conv-daemon-cron",
     userId: "user-daemon-1",
     apiKey: "sk-test",
@@ -1813,6 +1814,7 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
     assert.equal(parsed.persistedTaskId, "persisted-task-123");
     assert.equal(createdRecords.length, 1);
     assert.equal(createdRecords[0]?.userId, "user-daemon-1");
+    assert.equal(createdRecords[0]?.input.model, "openrouter/anthropic/claude-sonnet-5");
     assert.equal(createdRecords[0]?.input.frequency, "weekdays");
     assert.equal(createdRecords[0]?.input.time, "09:30");
     assert.equal(createdRecords[0]?.input.timezone, "UTC");

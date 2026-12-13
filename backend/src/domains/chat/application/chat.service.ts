@@ -286,6 +286,12 @@ async function runAnthropicSkillsToolLoop(params: {
 
     coordinator = createSubagentToolCoordinator({
       upstreamModelId: params.upstreamModelId,
+      scheduledModel: {
+        model: params.modelId,
+        ...(params.modelId === "custom-model"
+          ? { customModel: params.customModel, customProvider: params.effectiveProvider }
+          : {}),
+      },
       providerId: params.effectiveProvider,
       conversationId: params.conversationId,
       apiKey: params.options.injectedApiKey,

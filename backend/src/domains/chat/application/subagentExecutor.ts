@@ -26,6 +26,7 @@ import {
   createSwarmStallMonitor,
   getDefaultDaemonSchedulePersister,
   type DaemonSchedulePersister,
+  type ScheduledModel,
   type ScheduleRecord,
 } from "./subagentScheduleTools.js";
 import {
@@ -279,6 +280,7 @@ export interface AnthropicSubagentLoopParams {
 
 export interface CreateAnthropicCustomToolExecutorParams {
   upstreamModelId: string;
+  scheduledModel?: ScheduledModel | undefined;
   providerId?: ProviderId | undefined;
   conversationId: string;
   apiKey?: string | undefined;
@@ -2392,7 +2394,7 @@ export function createSubagentToolCoordinator(
         if (scheduleRecord) {
           const persisted = await persister(scheduleRecord, {
             ...(params.userId ? { userId: params.userId } : {}),
-            modelId: params.upstreamModelId,
+            scheduledModel: params.scheduledModel,
             conversationId: params.conversationId,
           });
           if (persisted?.taskId) {

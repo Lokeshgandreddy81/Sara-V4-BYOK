@@ -48,7 +48,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 
 - [ ] F25 Preserve exact scheduled recurrence
 - [ ] F26 Propagate cancellation to durable schedules
-- [ ] F27 Preserve the selected catalog model in scheduled runs
+- [x] F27 Preserve the selected catalog model in scheduled runs
 - [ ] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
 - [ ] F30 Require a usable unattended credential before activation
 - [ ] Reusable teams, mixed-model routing and selective re-execution
@@ -78,6 +78,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F16 5 backend and 19 client tests passed. All 100 generated IDs are distinct and the latest 96 remain accessible.
 - F29 24 scheduled tests passed, including the 11 independently rerun service and API tests. Failed edits leave the encrypted vault unchanged. Scheduling only accepts matching saved settings.
 - F05 96 focused tests passed. One-slot probe launches A only and stops at 10 tokens. Output reservations cover attempts and reconcile reported usage. Unreported input and provider charges cannot be bounded exactly.
+- F27 45 focused tests passed across scheduling, executor and composition. Daemons retain exact catalog or custom provider selection.
 
 ## Known issues
 
