@@ -648,6 +648,15 @@ export function isBrowserRuntimeAvailable(
   );
 }
 
+/**
+ * The implementer's Write/Edit/Bash must land in its local isolated workspace
+ * to be previewed and applied. On Vercel those tools run in a remote sandbox
+ * instead, so its changes could never be reviewed.
+ */
+export function canImplementerEditLocally(): boolean {
+  return process.env["VERCEL"] !== "1";
+}
+
 export interface BuiltinSubagentToolkit {
   toolDefinitions: Array<{
     name: string;

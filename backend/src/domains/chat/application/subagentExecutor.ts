@@ -89,6 +89,7 @@ import {
 } from "./toolPermissionGate.js";
 import {
   BROWSER_TYPE_NAME,
+  canImplementerEditLocally,
   createBuiltinSubagentToolkit,
   DOC_ANALYST_TYPE_NAME,
   IMPLEMENTER_TYPE_NAME,
@@ -564,6 +565,9 @@ export interface SubagentToolCoordinator {
  * - legacy synchronous Subagent tool
  * - reactive wakeup notifications without polling
  */
+const IMPLEMENTER_UNAVAILABLE_ERROR = (name: string) =>
+  `Error: '${name}' is unavailable on this server: its commands run in a remote sandbox, so its changes could not be previewed or reviewed. Make the change directly after the user approves it.`;
+
 const BLOCKED_LEGACY_SUBAGENT_TYPES = new Set([
   "computer",
   "bash",
@@ -2704,6 +2708,12 @@ export function createSubagentToolCoordinator(
           };
         }
       }
+      if (isPreviewImplementer && !canImplementerEditLocally()) {
+        return {
+          content: IMPLEMENTER_UNAVAILABLE_ERROR(definition.name),
+          isError: true,
+        };
+      }
       const capabilities = await describeSpecialistCapabilities(definition, depth);
       const workspaceHandle = await prepareSubagentWorkspace({
         mode: workspaceMode,
@@ -2874,6 +2884,12 @@ export function createSubagentToolCoordinator(
       }
 
       if (!wasRunning && requestedTypeSwitch && nextDefinition) {
+        if (isImplementerDefinition(nextDefinition) && !canImplementerEditLocally()) {
+          return {
+            content: IMPLEMENTER_UNAVAILABLE_ERROR(nextDefinition.name),
+            isError: true,
+          };
+        }
         if (isImplementerDefinition(nextDefinition) && target.record.workspaceMode === "inherit") {
           return {
             content: `Error: Cannot switch an 'inherit' subagent to '${nextDefinition.name}'; it writes only in an isolated ('snapshot' or 'worktree') workspace.`,

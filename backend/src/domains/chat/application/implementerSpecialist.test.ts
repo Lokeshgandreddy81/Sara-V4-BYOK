@@ -771,3 +771,29 @@ test("apply refuses exported bytes that differ from the preview and base-less de
   assert.deepEqual(deletion.conflicts, ["keep.txt"]);
   assert.equal(await fs.readFile(path.join(parent, "keep.txt"), "utf8"), "user edits\n");
 });
+
+test("the implementer is refused where its edits would run in a remote sandbox", async (t) => {
+  const previous = process.env["VERCEL"];
+  process.env["VERCEL"] = "1";
+  t.after(() => {
+    if (previous === undefined) delete process.env["VERCEL"];
+    else process.env["VERCEL"] = previous;
+  });
+  let launched = false;
+  const { base, coordinator } = await createImplementerHarness(t, {
+    seedFiles: { "a.ts": "export const v = 0;\n" },
+    runScript: async () => {
+      launched = true;
+      return "unexpected";
+    },
+  });
+  const result = await coordinator.executeTool("invoke_subagent", {
+    TypeName: "implementer",
+    Role: "Implementer",
+    Prompt: "Bump v.",
+  });
+  assert.equal(result.isError, true);
+  assert.match(result.content, /could not be previewed or reviewed/);
+  assert.equal(launched, false);
+  await assert.rejects(() => fs.stat(path.join(base, "subagents")));
+});
