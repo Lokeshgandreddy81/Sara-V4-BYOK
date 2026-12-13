@@ -11,8 +11,13 @@ import {
   resolveCodingAgentToModelIds,
   ZERO_SAFETY_REFUSALS,
 } from "./components/data/codingAgentBenchmarks.js";
-import { ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD } from "./components/data/aaCodingAgentLeaderboard.js";
 import {
+  ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD,
+  buildAaCodingAgentSummaryCardDatasets,
+  type ArtificialAnalysisCodingAgentLeaderboardRow,
+} from "./components/data/aaCodingAgentLeaderboard.js";
+import {
+  buildAaCodingAgentFullChartItems,
   CODING_AGENT_TOKEN_USAGE_MODELS,
   DEFAULT_CODING_AGENT_TOKEN_USAGE_MODEL_IDS,
   filterCodingAgentTokenUsageModels,
@@ -311,6 +316,102 @@ test("coding-agent token usage maps published source rows and filters selected c
     selected.map((model) => model.id),
     selectedIds
   );
+});
+
+test("coding-agent top summary cards and full index chart derive all AA v2.1 metrics accurately", () => {
+  // Synthetic fixture verifying top-10 selection, raw tie-breaking, unit formatting, and null-cost filtering.
+  const syntheticRows: ArtificialAnalysisCodingAgentLeaderboardRow[] = Array.from(
+    { length: 12 },
+    (_, i) => ({
+      id: `row-${i}`,
+      agent: i === 0 ? "GitHub Copilot" : "Codex",
+      label: `${i === 0 ? "GitHub Copilot" : "Codex"} - Model ${i}`,
+      index: 0.6 - i * 0.01,
+      frontierCode: 0.5,
+      terminalBench: 0.5,
+      sweAtlas: 0.5,
+      costUsd: i === 1 ? null : i === 2 ? 0.0042 : 1 + i,
+      wallTimeSeconds: i === 0 ? 3900 : 300 + i * 60,
+      totalTokens: 1_000_000,
+    })
+  );
+  // Swap two rows with identical rounded integer index (58) to confirm exact score orders them.
+  syntheticRows[3] = {
+    ...syntheticRows[3]!,
+    id: "tie-low",
+    label: "Codex - Tie Low",
+    index: 0.581,
+  };
+  syntheticRows[4] = {
+    ...syntheticRows[4]!,
+    id: "tie-high",
+    label: "Codex - Tie High",
+    index: 0.584,
+  };
+
+  const syntheticCards = buildAaCodingAgentSummaryCardDatasets(syntheticRows);
+  assert.equal(syntheticCards.index.items.length, 10);
+  assert.equal(syntheticCards.index.allItems.length, 12);
+  assert.equal(syntheticCards.index.items[0]?.label, "60");
+  assert.ok(
+    syntheticCards.index.items.findIndex((item) => item.name.includes("Tie High")) <
+      syntheticCards.index.items.findIndex((item) => item.name.includes("Tie Low")),
+    "Exact index should break rounded integer ties"
+  );
+  assert.equal(syntheticCards.time.items[0]?.label, "6.0m");
+  assert.equal(syntheticCards.time.items.at(-1)?.label, "1.1h");
+  assert.equal(
+    syntheticCards.cost.items.length,
+    9,
+    "Null-cost top-10 row should be excluded from cost chart"
+  );
+  assert.equal(syntheticCards.cost.allItems.length, 11);
+  assert.equal(syntheticCards.cost.items[0]?.label, "$0.004");
+  assert.ok((syntheticCards.cost.items[0]?.value ?? 0) > 0);
+
+  // Live published AA snapshot coverage for top 3 summary cards & full 48-row chart.
+  const cards = buildAaCodingAgentSummaryCardDatasets();
+  assert.equal(cards.index.items.length, 10);
+  assert.equal(cards.time.items.length, 10);
+  assert.equal(cards.cost.items.length, 10);
+  assert.equal(cards.index.allItems.length, 48);
+  assert.equal(cards.index.items[0]?.name, "GitHub Copilot\nCopilot Fusion (max)");
+  assert.equal(cards.index.items[0]?.label, "60");
+  assert.equal(cards.index.items[0]?.creator, "github");
+  assert.equal(cards.cost.items[0]?.label, "$4.13");
+  assert.equal(cards.time.items[0]?.label, "22.7m");
+
+  const uniqueNames = new Set(cards.index.allItems.map((item) => item.name));
+  assert.equal(uniqueNames.size, 48, "Card item names must stay unique for filter selection");
+  for (const item of cards.index.allItems) {
+    assert.ok(CREATOR_METADATA[item.creator], `Missing CREATOR_METADATA for "${item.creator}"`);
+    assert.ok(item.color.startsWith("#"), `Invalid bar color on "${item.name}"`);
+  }
+
+  const fullChartItems = buildAaCodingAgentFullChartItems();
+  assert.equal(fullChartItems.length, 48, "Full index chart must include uncataloged AA rows");
+  const topFullBar = [...fullChartItems].sort((a, b) => b.exactIndexPct - a.exactIndexPct)[0];
+  assert.equal(topFullBar?.name, "Copilot Fusion (max)");
+  assert.equal(topFullBar?.agentName, "GitHub Copilot");
+  assert.equal(topFullBar?.creatorId, "github");
+  assert.equal(topFullBar?.indexScore, 60);
+  assert.equal(topFullBar?.costDisplay, "$4.13");
+  assert.equal(topFullBar?.timeDisplay, "29.8m");
+
+  const devinFullBar = fullChartItems.find((item) => item.agentName === "Devin Fusion CLI");
+  assert.equal(devinFullBar?.creatorId, "cognition");
+  assert.equal(devinFullBar?.modelColor, "#2200FF");
+  assert.ok(devinFullBar?.modelLines.join(" ").includes("+ GPT-6 Luna High"));
+
+  const sonnetFullBar = fullChartItems.find(
+    (item) => item.id === "4d278d53a18fbdcb5138d11466ea0b1b"
+  );
+  assert.ok(sonnetFullBar?.modelLines.join(" ").includes("Default Fallback"));
+
+  const qwenTokenRow = CODING_AGENT_TOKEN_USAGE_MODELS.find(
+    (model) => model.id === "6e872dc3aa0bc90635d8ae831e28f074"
+  );
+  assert.deepEqual(qwenTokenRow?.catalogModelIds, ["qwen3-8-max-0902"]);
 });
 
 test("BENCHMARK_MODELS & CREATOR_METADATA: calibration, pricing, and metadata consistency", () => {

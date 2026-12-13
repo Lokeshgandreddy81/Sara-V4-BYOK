@@ -597,3 +597,225 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD: ArtificialAnalysisCod
       totalTokens: 15223140.0042088,
     },
   ];
+
+export interface AaCodingAgentBranding {
+  creatorId: string;
+  creatorName: string;
+  color: string;
+  providerDisplay: string;
+}
+
+const AA_AGENT_BRANDING_MAP: Record<string, AaCodingAgentBranding> = {
+  "GitHub Copilot": {
+    creatorId: "github",
+    creatorName: "GitHub",
+    color: "#181717",
+    providerDisplay: "[GitHub]",
+  },
+  "Antigravity CLI": {
+    creatorId: "google",
+    creatorName: "Google",
+    color: "#34A853",
+    providerDisplay: "(Google)",
+  },
+  "Claude Code": {
+    creatorId: "anthropic",
+    creatorName: "Anthropic",
+    color: "#CC785C",
+    providerDisplay: "[Anthropic]",
+  },
+  "Devin Fusion CLI": {
+    creatorId: "cognition",
+    creatorName: "Cognition",
+    color: "#2200FF",
+    providerDisplay: "[Cognition]",
+  },
+  Codex: {
+    creatorId: "openai",
+    creatorName: "OpenAI",
+    color: "#10A37F",
+    providerDisplay: "[OpenAI]",
+  },
+  "Muse Code": {
+    creatorId: "meta",
+    creatorName: "Meta",
+    color: "#0084FF",
+    providerDisplay: "[Meta]",
+  },
+  "Kimi Code CLI": {
+    creatorId: "kimi",
+    creatorName: "Moonshot AI",
+    color: "#047AFE",
+    providerDisplay: "(Moonshot AI)",
+  },
+  "Grok Build": {
+    creatorId: "spacexai",
+    creatorName: "SpaceXAI",
+    color: "#736CD3",
+    providerDisplay: "(SpaceXAI)",
+  },
+  OpenCode: {
+    creatorId: "zai",
+    creatorName: "Z.ai",
+    color: "#1C7FF8",
+    providerDisplay: "(Z.ai)",
+  },
+  ZCode: {
+    creatorId: "zai",
+    creatorName: "Z AI",
+    color: "#1C7FF8",
+    providerDisplay: "(Z.ai)",
+  },
+  "Mistral Vibe": {
+    creatorId: "mistral",
+    creatorName: "Mistral AI",
+    color: "#F32E02",
+    providerDisplay: "(Mistral)",
+  },
+  "DeepSeek Harness": {
+    creatorId: "deepseek",
+    creatorName: "DeepSeek",
+    color: "#2243E6",
+    providerDisplay: "(DeepSeek)",
+  },
+  Mirror: {
+    creatorId: "reflection",
+    creatorName: "Reflection",
+    color: "#1A5428",
+    providerDisplay: "(reflection)",
+  },
+};
+
+export function resolveAaCodingAgentBranding(
+  row: Pick<ArtificialAnalysisCodingAgentLeaderboardRow, "agent" | "label">
+): AaCodingAgentBranding {
+  if (row.label.includes("Qwen3.8")) {
+    return {
+      creatorId: "alibaba",
+      creatorName: "Alibaba",
+      color: "#FF7018",
+      providerDisplay: "[Alibaba]",
+    };
+  }
+  if (row.label.includes("Step 5")) {
+    return {
+      creatorId: "stepfun",
+      creatorName: "StepFun",
+      color: "#00F5E7",
+      providerDisplay: "(StepFun)",
+    };
+  }
+  return (
+    AA_AGENT_BRANDING_MAP[row.agent] ?? {
+      creatorId: row.agent.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      creatorName: row.agent,
+      color: "#64748B",
+      providerDisplay: `(${row.agent})`,
+    }
+  );
+}
+
+export function formatAaWallTimeDisplay(wallTimeSeconds: number): string {
+  const minutes = wallTimeSeconds / 60;
+  return minutes >= 60 ? `${(minutes / 60).toFixed(1)}h` : `${minutes.toFixed(1)}m`;
+}
+
+export function formatAaCostUsdDisplay(costUsd: number | null): string | undefined {
+  if (costUsd == null) return undefined;
+  return costUsd < 0.01 ? `$${costUsd.toFixed(3)}` : `$${costUsd.toFixed(2)}`;
+}
+
+export interface AaCodingAgentChartEntry {
+  name: string;
+  creator: string;
+  value: number;
+  label: string;
+  color: string;
+}
+
+export interface AaCodingAgentSummaryCardData {
+  items: AaCodingAgentChartEntry[];
+  allItems: AaCodingAgentChartEntry[];
+}
+
+function configurationForRow(
+  row: Pick<ArtificialAnalysisCodingAgentLeaderboardRow, "agent" | "label">
+) {
+  const prefix = `${row.agent} - `;
+  return row.label.startsWith(prefix) ? row.label.slice(prefix.length) : row.label;
+}
+
+/**
+ * Builds the 3 top coding-agent summary datasets (Coding Agent Index, Time per Task, Cost per Task)
+ * directly from the published AA v2.1 leaderboard rows. Default `items` spotlight the Top 10
+ * overall Index leaders while `allItems` exposes all available measured configurations in filters.
+ */
+export function buildAaCodingAgentSummaryCardDatasets(
+  rows: readonly ArtificialAnalysisCodingAgentLeaderboardRow[] = ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD
+): {
+  index: AaCodingAgentSummaryCardData;
+  time: AaCodingAgentSummaryCardData;
+  cost: AaCodingAgentSummaryCardData;
+} {
+  const rankedByIndex = [...rows].sort((a, b) => b.index - a.index);
+  const top10Ids = new Set(rankedByIndex.slice(0, 10).map((row) => row.id));
+
+  const toEntry = (
+    row: ArtificialAnalysisCodingAgentLeaderboardRow,
+    value: number,
+    label: string
+  ): AaCodingAgentChartEntry => {
+    const branding = resolveAaCodingAgentBranding(row);
+    return {
+      name: `${row.agent}\n${configurationForRow(row)}`,
+      creator: branding.creatorId,
+      value,
+      label,
+      color: branding.color,
+    };
+  };
+
+  const indexAll = rankedByIndex.map((row) =>
+    toEntry(row, Number((row.index * 100).toFixed(2)), `${Math.round(row.index * 100)}`)
+  );
+
+  const rankedByTime = [...rows].sort((a, b) => a.wallTimeSeconds - b.wallTimeSeconds);
+  const timeAll = rankedByTime.map((row) =>
+    toEntry(
+      row,
+      Number((row.wallTimeSeconds / 60).toFixed(2)),
+      formatAaWallTimeDisplay(row.wallTimeSeconds)
+    )
+  );
+
+  const rankedByCost = rows
+    .filter(
+      (row): row is ArtificialAnalysisCodingAgentLeaderboardRow & { costUsd: number } =>
+        row.costUsd !== null
+    )
+    .sort((a, b) => a.costUsd - b.costUsd);
+  const costAll = rankedByCost.map((row) =>
+    toEntry(row, Number(row.costUsd.toFixed(4)), formatAaCostUsdDisplay(row.costUsd) ?? "")
+  );
+
+  const isTop10Name = new Set(
+    rankedByIndex
+      .filter((row) => top10Ids.has(row.id))
+      .map((row) => `${row.agent}\n${configurationForRow(row)}`)
+  );
+
+  return {
+    index: {
+      items: indexAll.filter((entry) => isTop10Name.has(entry.name)),
+      allItems: indexAll,
+    },
+    time: {
+      items: timeAll.filter((entry) => isTop10Name.has(entry.name)),
+      allItems: timeAll,
+    },
+    cost: {
+      items: costAll.filter((entry) => isTop10Name.has(entry.name)),
+      allItems: costAll,
+    },
+  };
+}

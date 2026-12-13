@@ -650,19 +650,19 @@ export const BenchmarkBarCard: React.FC<{
                 ratio = 0.8;
               } else if (isLowerBetter) {
                 ratio = (item.value - minVal) / (maxVal - minVal);
-                ratio = 0.16 + ratio * 0.84;
+                ratio = 0.18 + ratio * 0.82;
               } else {
                 ratio = (item.value - minVal * 0.7) / (maxVal - minVal * 0.7);
                 ratio = Math.max(0.2, Math.min(1.0, ratio));
               }
-              const barHeightPx = Math.max(48, Math.round(ratio * (CHART_HEIGHT - 48)));
+              const barHeightPx = Math.max(28, Math.round(ratio * (CHART_HEIGHT - 48)));
 
               return (
                 <div
                   key={idx}
                   className="flex flex-col items-center justify-end relative h-full"
                   role="img"
-                  aria-label={`${item.name}, ${item.value}${metricLabel === "Lower is better" ? " US dollars per task" : ""}`}
+                  aria-label={`${item.name}, ${item.label}`}
                 >
                   {/* Value text above bar */}
                   <span className="max-w-full text-center text-[10.5px] font-mono font-medium leading-tight text-neutral-600 mb-2 select-none max-lg:whitespace-normal max-lg:break-words lg:text-[11px] lg:truncate">

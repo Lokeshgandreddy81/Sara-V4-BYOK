@@ -6,9 +6,7 @@ import {
   resolveCodingAgentToModelIds,
   type CodingAgentModelItem,
 } from "../data/codingAgentBenchmarks";
-import { ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD } from "../data/aaCodingAgentLeaderboard";
-import { CODING_AGENT_TOKEN_USAGE_MODELS } from "../data/codingAgentTokenUsage";
-import { BENCHMARK_MODELS, CREATOR_METADATA } from "../data/benchmarkModels";
+import { buildAaCodingAgentFullChartItems } from "../data/codingAgentTokenUsage";
 import { BENCHMARK_CATALOG_FILTER_ITEMS } from "../ui/ChartCardControls";
 import { BenchmarkModelsFilterDropdown } from "../ui/BenchmarkModelsFilterDropdown";
 import { SaraLogoMark } from "../ui/SaraLogoMark";
@@ -40,45 +38,11 @@ const DEFAULT_CATALOG_MODEL_IDS = Array.from(
 );
 
 type CodingAgentChartItem = Omit<CodingAgentModelItem, "turnsPerTask" | "isDefault15"> & {
+  exactIndexPct?: number;
   catalogModelIds?: string[];
 };
 
-const AA_CODING_AGENT_MODELS: CodingAgentChartItem[] =
-  ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD.flatMap((row) => {
-    const sourceModel = CODING_AGENT_TOKEN_USAGE_MODELS.find((model) => model.id === row.id);
-    if (!sourceModel?.catalogModelIds.length) return [];
-
-    const configuration = row.label.replace(`${row.agent} - `, "");
-    const catalogModel = BENCHMARK_MODELS.find((model) =>
-      sourceModel.catalogModelIds.includes(model.id)
-    );
-    const creator = catalogModel?.creator ?? "openai";
-    const creatorName = CREATOR_METADATA[creator]?.name ?? sourceModel.creatorName;
-    const minutes = row.wallTimeSeconds / 60;
-
-    return [
-      {
-        id: row.id,
-        name: configuration,
-        modelLines: sourceModel.modelLines,
-        agentName: row.agent,
-        creatorId: creator,
-        creatorName,
-        modelColor: CREATOR_METADATA[creator]?.accentColor ?? sourceModel.modelColor,
-        agentColor: sourceModel.modelColor,
-        providerDisplay: sourceModel.providerDisplay,
-        indexScore: Math.round(row.index * 100),
-        costUsd: row.costUsd,
-        costDisplay: row.costUsd == null ? undefined : `$${row.costUsd.toFixed(2)}`,
-        executionTimeMinutes: minutes,
-        timeDisplay: minutes >= 60 ? `${(minutes / 60).toFixed(1)}h` : `${minutes.toFixed(1)}m`,
-        deepSweRate: row.frontierCode * 100,
-        terminalBenchRate: row.terminalBench * 100,
-        sweAtlasRate: row.sweAtlas * 100,
-        catalogModelIds: sourceModel.catalogModelIds,
-      },
-    ];
-  });
+const AA_CODING_AGENT_MODELS: CodingAgentChartItem[] = buildAaCodingAgentFullChartItems();
 
 const metricValueFor = (item: CodingAgentChartItem, tab: MetricTab): number => {
   switch (tab) {
@@ -190,18 +154,25 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
   const header = getHeaderInfo();
   const isGrouped = metricTab === "scoreByBenchmark";
 
-  // Show every measured coding-agent configuration tied to a selected catalog model.
+  // Show every measured coding-agent configuration tied to a selected catalog model
+  // (plus uncataloged AA configurations when the full catalog filter is active).
   const activeModels = useMemo(() => {
-    const measuredModels: CodingAgentChartItem[] =
-      isPerformance && metricTab === "index" ? AA_CODING_AGENT_MODELS : ALL_CODING_AGENT_MODELS;
+    const useAaLeaderboard = metricTab === "index" || metricTab === "cost" || metricTab === "time";
+    const measuredModels: CodingAgentChartItem[] = useAaLeaderboard
+      ? AA_CODING_AGENT_MODELS
+      : ALL_CODING_AGENT_MODELS;
+    const allCatalogSelected = selectedCatalogIds.length === BENCHMARK_CATALOG_FILTER_ITEMS.length;
     const selected = measuredModels.filter((model) => {
       const catalogIds = model.catalogModelIds ?? resolveCodingAgentToModelIds(model.id);
+      if (catalogIds.length === 0) return allCatalogSelected;
       return catalogIds.some((id) => selectedCatalogIds.includes(id));
     });
 
     switch (metricTab) {
       case "index":
-        return [...selected].sort((a, b) => b.indexScore - a.indexScore);
+        return [...selected].sort(
+          (a, b) => (b.exactIndexPct ?? b.indexScore) - (a.exactIndexPct ?? a.indexScore)
+        );
       case "cost":
         return [...selected]
           .filter((m) => m.costUsd !== null)
@@ -225,26 +196,26 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
           .filter((m) => m.sweAtlasRate !== undefined)
           .sort((a, b) => (b.sweAtlasRate ?? 0) - (a.sweAtlasRate ?? 0));
     }
-  }, [isPerformance, metricTab, selectedCatalogIds]);
+  }, [metricTab, selectedCatalogIds]);
 
   const catalogOptions = useMemo(() => {
-    const sourceDrivenIndex = isPerformance && metricTab === "index";
-    const measuredModels: CodingAgentChartItem[] = sourceDrivenIndex
+    const useAaLeaderboard = metricTab === "index" || metricTab === "cost" || metricTab === "time";
+    const measuredModels: CodingAgentChartItem[] = useAaLeaderboard
       ? AA_CODING_AGENT_MODELS
       : ALL_CODING_AGENT_MODELS;
     const availableModelIds = new Set(
       measuredModels.flatMap((model) => {
-        const hasMetric = sourceDrivenIndex
-          ? true
-          : metricTab === "cost"
+        const hasMetric = useAaLeaderboard
+          ? metricTab === "cost"
             ? model.costUsd !== null
-            : metricTab === "scoreByBenchmark" || metricTab === "deepSwe"
-              ? model.deepSweRate !== undefined
-              : metricTab === "terminalBench"
-                ? model.terminalBenchRate !== undefined
-                : metricTab === "sweAtlas"
-                  ? model.sweAtlasRate !== undefined
-                  : true;
+            : true
+          : metricTab === "scoreByBenchmark" || metricTab === "deepSwe"
+            ? model.deepSweRate !== undefined
+            : metricTab === "terminalBench"
+              ? model.terminalBenchRate !== undefined
+              : metricTab === "sweAtlas"
+                ? model.sweAtlasRate !== undefined
+                : true;
         return hasMetric ? (model.catalogModelIds ?? resolveCodingAgentToModelIds(model.id)) : [];
       })
     );
@@ -252,23 +223,23 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
       ...item,
       badge: availableModelIds.has(item.id) ? "Has data" : "Not benchmarked",
     }));
-  }, [isPerformance, metricTab]);
+  }, [metricTab]);
 
   const maxMetricValue = useMemo(() => {
     switch (metricTab) {
       case "index":
         return 75;
       case "cost":
-        return 16.0;
+        return Math.max(16.0, ...activeModels.map((model) => model.costUsd ?? 0));
       case "time":
-        return 100;
+        return Math.max(100, ...activeModels.map((model) => model.executionTimeMinutes));
       case "scoreByBenchmark":
       case "deepSwe":
       case "terminalBench":
       case "sweAtlas":
         return BENCHMARK_MAX;
     }
-  }, [metricTab]);
+  }, [activeModels, metricTab]);
 
   // ── Chart Geometry ──
   const [page, setPage] = useState(0);
@@ -606,7 +577,7 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
                     metricTab === "cost" || metricTab === "time" ? (item.providerDisplay ?? "") : ""
                   }`.trim()}
                 >
-                  <span className="line-clamp-none break-words lg:line-clamp-4">
+                  <span className="break-words">
                     {item.agentName} {item.modelLines.join(" ")}
                     {(metricTab === "cost" || metricTab === "time") && item.providerDisplay
                       ? ` ${item.providerDisplay}`
@@ -719,11 +690,11 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
               </button>
               {isMetricInfoOpen && (
                 <p className="text-[12.5px] text-neutral-500 leading-relaxed mt-3 animate-in fade-in duration-150">
-                  The Sara Analysis Coding Agent Index is a composite score built from DeepSWE v1.1,
-                  Terminal-Bench 4.0, and SWE-Atlas-QnA. It is useful for quick comparison, but it
-                  should be read alongside the per-eval breakdowns. Each benchmark score averages
-                  pass@1 across three attempts per task, and the Index gives equal weight to its 3
-                  benchmark components.
+                  The Index tab reports Artificial Analysis Coding Agent Index v2.1 (an equal-weight
+                  composite across FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA),
+                  while the per-benchmark drilldown tabs preserve the 303-task DeepSWE v1.1,
+                  Terminal-Bench 4.0, and SWE-Atlas-QnA evaluation breakdown. Each component
+                  averages pass@1 across three attempts per task.
                 </p>
               )}
             </div>

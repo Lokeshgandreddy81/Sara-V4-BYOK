@@ -476,7 +476,7 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_RESULTS: ArtificialAnalysisCodingA
     frontierCodeAa20: 18,
     terminalBench41: 30,
     sweAtlasQnaAa: 59,
-    costUsd: 3.55,
+    costUsd: 5.99,
     timeDisplay: "59.5m",
     tokensMillions: 24.5,
   },

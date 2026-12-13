@@ -91,6 +91,18 @@ export const CREATOR_METADATA: Record<
     accentColor: "#0078D5",
     website: "https://azure.microsoft.com",
   },
+  github: {
+    name: "GitHub",
+    shortName: "GitHub",
+    accentColor: "#181717",
+    website: "https://github.com/features/copilot",
+  },
+  cognition: {
+    name: "Cognition",
+    shortName: "Cognition",
+    accentColor: "#1F1F1F",
+    website: "https://cognition.ai",
+  },
   nvidia: {
     name: "NVIDIA",
     shortName: "NVIDIA",
