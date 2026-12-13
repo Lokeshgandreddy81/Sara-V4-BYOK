@@ -478,6 +478,7 @@ test("ScheduledTaskService - Autonomous background execution with credential vau
             createCalled = true;
             return {};
           },
+          get: () => baseInput,
           update: () => null,
         } as unknown as TaskRepositoryDouble,
         {} as unknown as ConversationRepositoryDouble,

@@ -6,6 +6,8 @@ import test from "node:test";
 
 test("scheduled task HTTP lifecycle validates, persists, runs safely, and deletes", async () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "scheduled-task-api-"));
+  const originalKeyDir = process.env["KEY_STORAGE_DIR"];
+  process.env["KEY_STORAGE_DIR"] = directory;
   const originalDatabasePath = process.env["CHAT_DB_PATH"];
   const originalSupabaseUrl = process.env["SUPABASE_URL"];
   const originalSupabaseKey = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -128,8 +130,59 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
     assert.equal(historyResponse.status, 200);
     assert.deepEqual((await historyResponse.json()).runs, []);
 
+    const { saveProviderCredential, getProviderCredential } =
+      await import("../../credentials/application/credentialVault.js");
+    const userId = "scheduled-api-user";
+    const saved = { apiKey: "test-saved-provider-key", baseUrl: "https://saved.example.com/v1" };
+    await saveProviderCredential(userId, "openai", saved);
+    const vaultRow = () =>
+      database
+        .getChatDatabase()
+        .prepare(
+          "SELECT nonce, auth_tag, ciphertext, updated_at FROM provider_credentials WHERE user_id = ? AND provider_id = ?"
+        )
+        .get(userId, "openai");
+    const before = vaultRow();
+    assert.ok(before);
+    const edit = (apiKey: string, url: string) =>
+      authed(`${baseUrl}/${created.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "x-provider-base-url": url },
+        body: JSON.stringify({ ...input, apiKey, isActive: false }),
+      });
+    const replacement = "test-replacement-provider-key";
+    const otherEndpoint = "https://other.example.com/v1";
+    const post = (url: string, body: unknown) =>
+      authed(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    assert.equal((await post(baseUrl, { ...input, apiKey: replacement })).status, 400);
+    const rejectedImport = await post(`${baseUrl}/import`, {
+      tasks: [
+        { ...input, legacyId: "1", createdAt: 1, apiKey: saved.apiKey },
+        { ...input, legacyId: "2", createdAt: 2, apiKey: replacement },
+      ],
+    });
+    assert.equal(rejectedImport.status, 400);
+    const rejectedRun = await authed(`${baseUrl}/${created.id}/run`, {
+      method: "POST",
+      headers: { "x-provider-key": replacement },
+    });
+    assert.equal(rejectedRun.status, 400);
+    assert.equal((await edit(replacement, saved.baseUrl)).status, 400);
+    assert.equal((await edit(saved.apiKey, otherEndpoint)).status, 400);
+    const matched = await edit(saved.apiKey, saved.baseUrl + "/");
+    assert.equal(matched.status, 200);
+    assert.equal("apiKey" in (await matched.json()).task, false);
+    assert.deepEqual(vaultRow(), before);
+
     const deletedResponse = await authed(`${baseUrl}/${created.id}`, { method: "DELETE" });
     assert.equal(deletedResponse.status, 204);
+    assert.equal((await edit(replacement, otherEndpoint)).status, 404);
+    assert.deepEqual(vaultRow(), before);
+    assert.deepEqual(await getProviderCredential(userId, "openai"), saved);
     assert.deepEqual((await (await authed(baseUrl)).json()).tasks, []);
     assert.equal((await authed(`${baseUrl}/${created.id}`)).status, 404);
   } finally {
@@ -140,6 +193,8 @@ test("scheduled task HTTP lifecycle validates, persists, runs safely, and delete
     }
     closeDatabase?.();
     globalThis.fetch = nativeFetch;
+    if (originalKeyDir === undefined) delete process.env["KEY_STORAGE_DIR"];
+    else process.env["KEY_STORAGE_DIR"] = originalKeyDir;
     if (originalDatabasePath === undefined) delete process.env["CHAT_DB_PATH"];
     else process.env["CHAT_DB_PATH"] = originalDatabasePath;
     if (originalSupabaseUrl === undefined) delete process.env["SUPABASE_URL"];

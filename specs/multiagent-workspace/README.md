@@ -12,7 +12,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F08 Delete child records and reject late persistence
 - [x] F09 Make conversation ownership immutable
 - [ ] F11 Distinguish cancellation requests from worker acknowledgment
-- [ ] F29 Prevent failed schedule edits from mutating credentials
+- [x] F29 Prevent failed schedule edits from mutating credentials
 
 ## Milestone 2 · Durable execution and spend
 
@@ -76,6 +76,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F08 37 focused tests passed. SQLite triggers and a PostgreSQL parent constraint reject late writes. Existing orphan rows stay hidden pending retention review.
 - F09 20 repository, route and integration tests passed. Mismatched conversations fail before model calls. Historical turns use fresh linked IDs.
 - F16 5 backend and 19 client tests passed. All 100 generated IDs are distinct and the latest 96 remain accessible.
+- F29 24 scheduled tests passed, including the 11 independently rerun service and API tests. Failed edits leave the encrypted vault unchanged. Scheduling only accepts matching saved settings.
 
 ## Known issues
 
