@@ -27,7 +27,11 @@ import {
   buildArtifactChangeRequestPrompt,
 } from "../state/artifactReview";
 import { collectConversationTurnDiffs } from "../state/turnDiffs";
-import { reconcileSubagentSnapshotStatus } from "../state/subagentStatusReconciliation";
+import {
+  mergePersistedSubagentRuns,
+  latestSwarmSnapshot,
+  reconcileSubagentSnapshotStatus,
+} from "../state/subagentStatusReconciliation";
 import { ChatInput, type ChatInputContextUsage } from "./ChatInput";
 import { InThreadFindBar } from "./InThreadFindBar";
 import { ContextCompactionControls } from "./ContextCompactionControls";
@@ -180,20 +184,6 @@ function isDraftConversationId(id: string): boolean {
   return id.startsWith("draft:") || id.startsWith("chat-");
 }
 
-function mergePersistedSubagentRuns(
-  existingById: Record<string, PersistedSubagentRun>,
-  incomingRuns: readonly PersistedSubagentRun[]
-): Record<string, PersistedSubagentRun> {
-  const nextById: Record<string, PersistedSubagentRun> = { ...existingById };
-  for (const run of incomingRuns) {
-    const current = nextById[run.id];
-    if (!current || run.updatedAt >= current.updatedAt) {
-      nextById[run.id] = run;
-    }
-  }
-  return nextById;
-}
-
 function applySubagentFollowUpOutcome(
   existing: PersistedSubagentRun | undefined,
   conversationId: string,
@@ -224,7 +214,7 @@ function applySubagentFollowUpOutcome(
     return {
       ...outcome.run,
       messages,
-      updatedAt: Math.max(outcome.run.updatedAt, now),
+      updatedAt: outcome.run.updatedAt,
     };
   }
 
@@ -2049,12 +2039,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         thinkingProgress?.mode === "swarm" && thinkingProgress.swarm.swarmId === item.swarmId
           ? thinkingProgress.swarm
           : null;
-      const snapshotMessage = [...currentMessages]
-        .reverse()
-        .find((message) => message.swarmState?.swarmId === item.swarmId);
-      const snapshotUpdatedAt =
-        (snapshotMessage as (typeof snapshotMessage & { createdAt?: number }) | undefined)
-          ?.createdAt ?? 0;
+      const { message: snapshotMessage, updatedAt: snapshotUpdatedAt } = latestSwarmSnapshot(
+        currentMessages,
+        item.swarmId
+      );
       const swarm = liveSwarm ?? snapshotMessage?.swarmState ?? null;
       const snapshotAgent =
         swarm?.agents.find((candidate) => candidate.id === item.agentId) ?? null;
