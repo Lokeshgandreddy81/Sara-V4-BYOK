@@ -92,6 +92,34 @@ export class ScheduledTaskService {
     return credential;
   }
 
+  /**
+   * An active task runs unattended, so it needs a key saved in the vault. A key
+   * sent only for this session is never stored, so it cannot activate a task.
+   */
+  private async checkCredentialForTask(
+    userId: string,
+    task: TaskModel & { isActive: boolean },
+    apiKey?: string,
+    headerBaseUrl?: string
+  ): Promise<void> {
+    if (!task.isActive) {
+      if (apiKey || headerBaseUrl) {
+        await this.resolveScheduledCredential(userId, task, apiKey, headerBaseUrl);
+      }
+      return;
+    }
+    const saved = await this.resolveScheduledCredential(userId, task, apiKey, headerBaseUrl);
+    if (!saved || !isValidApiKey(saved.apiKey)) {
+      const provider = taskProvider(task);
+      throw new AppError(
+        `MISSING_API_KEY:${provider}:Save your ${PROVIDER_CATALOG[provider].name} key in ` +
+          "Customize → Providers before turning on a scheduled task. Scheduled runs only use " +
+          "saved keys, and a key used just for this session is never saved for them.",
+        409
+      );
+    }
+  }
+
   async create(
     userId: string,
     input: ScheduledTaskInput,
@@ -99,9 +127,7 @@ export class ScheduledTaskService {
   ): Promise<ScheduledTaskRecord> {
     this.assertModel(input.model);
     const { apiKey, ...task } = input;
-    if (apiKey || headerBaseUrl) {
-      await this.resolveScheduledCredential(userId, task, apiKey, headerBaseUrl);
-    }
+    await this.checkCredentialForTask(userId, task, apiKey, headerBaseUrl);
     return await this.tasks.create(userId, task);
   }
 
@@ -114,10 +140,28 @@ export class ScheduledTaskService {
     this.assertModel(input.model);
     if (!(await this.tasks.get(userId, id))) return null;
     const { apiKey, ...task } = input;
-    if (apiKey || headerBaseUrl) {
-      await this.resolveScheduledCredential(userId, task, apiKey, headerBaseUrl);
-    }
+    await this.checkCredentialForTask(userId, task, apiKey, headerBaseUrl);
     return await this.tasks.update(userId, id, task);
+  }
+
+  async get(userId: string, id: string): Promise<ScheduledTaskRecord | null> {
+    return await this.tasks.get(userId, id);
+  }
+
+  /** Stops future runs while keeping the task, so the user can resume it later. */
+  async pause(userId: string, id: string): Promise<ScheduledTaskRecord | null> {
+    const current = await this.tasks.get(userId, id);
+    if (!current) return null;
+    if (!current.isActive) return current;
+    const {
+      id: _id,
+      createdAt: _c,
+      updatedAt: _u,
+      lastRunAt: _l,
+      nextRunAt: _n,
+      ...input
+    } = current;
+    return await this.tasks.update(userId, id, { ...input, isActive: false });
   }
 
   async delete(userId: string, id: string): Promise<boolean> {

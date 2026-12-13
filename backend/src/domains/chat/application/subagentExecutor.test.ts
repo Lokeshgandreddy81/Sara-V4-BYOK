@@ -239,7 +239,15 @@ test("define_subagent, invoke_subagent, send_message, manage_subagents, and mode
     };
     assert.equal(branchMeta.status, "running");
     assert.equal(branchMeta.resolvedModel, "claude-haiku-5-5");
-    assert.equal(branchMeta.workspace, "branch");
+    assert.equal(branchMeta.workspace, "snapshot");
+    const branchDetails = (
+      JSON.parse(invBranch.content) as {
+        workspaceDetails: Record<string, unknown>;
+      }
+    ).workspaceDetails;
+    assert.equal(branchDetails["requestedMode"], "snapshot");
+    assert.equal(branchDetails["uncommittedChanges"], "copied");
+    assert.equal("basePath" in branchDetails, false);
 
     // Wait reactively (no polling!)
     const wake1 = await coordinator.waitForPendingWakeup();
@@ -661,15 +669,26 @@ test("context-only built-in specialists expose no general-purpose tools", async 
     const registry = new SubagentTypeRegistry();
     assert.deepEqual(
       registry.list().map((d) => d.name),
-      ["self", "research", "planner", "ai-architect", "deployment-expert", "performance-optimizer"]
+      [
+        "self",
+        "research",
+        "planner",
+        "ai-architect",
+        "deployment-expert",
+        "performance-optimizer",
+        "repo-reader",
+        "doc-analyst",
+        "browser",
+      ]
     );
     const overwriteAttempt = await coordinator.executeTool("define_subagent", {
       Name: "browser",
       Description: "Override",
       SystemPrompt: "Override",
     });
-    assert.equal(overwriteAttempt.isError, undefined);
-    assert.deepEqual(registry.get("browser"), undefined);
+    assert.match(overwriteAttempt.content, /Cannot overwrite built-in subagent type 'browser'/);
+    assert.equal(registry.get("browser")?.isBuiltin, true);
+    assert.notEqual(registry.get("browser")?.description, "Override");
 
     // URL validation checks
     assert.equal(validateBrowserUrl("file:///etc/passwd").ok, false);
@@ -986,6 +1005,7 @@ test("run_workflow call_tool routes through the permission coordinator and doom-
   const permissionCoordinator = {
     runId: "run-perm-test",
     ownerId: "user-perm",
+    interactive: false,
     evaluateToolCall: async (toolName: string, toolInput: Record<string, unknown>) => {
       evaluated.push({ toolName, toolInput });
       if (toolName === "Read") {
@@ -1089,9 +1109,13 @@ test("UI projection bridge emits swarm_started/agent/message/phase and supports 
     const addedId = (JSON.parse(swarmAdd.content) as { added: Array<{ conversationId: string }> })
       .added[0]!.conversationId;
 
-    // Cancel via activeSwarmRegistry (verifying user ownership check too)
-    assert.equal(cancelActiveSwarmAgent("wrong-user", "conv-ui-bridge", addedId), null);
-    assert.equal(cancelActiveSwarmAgent("user-ui-1", "conv-ui-bridge", addedId), "cancelled");
+    // Cancel via activeSwarmRegistry by the run's own swarm ID (verifying user ownership too)
+    const started = progressEvents.find((ev) => ev.type === "swarm_started");
+    const swarmId = started && "swarmId" in started ? started.swarmId : "";
+    assert.notEqual(swarmId, "conv-ui-bridge");
+    assert.equal(cancelActiveSwarmAgent("user-ui-1", "conv-ui-bridge", addedId), null);
+    assert.equal(cancelActiveSwarmAgent("wrong-user", swarmId, addedId), null);
+    assert.equal(cancelActiveSwarmAgent("user-ui-1", swarmId, addedId), "cancelled");
 
     const snapshot = coordinator.finalizeUiProjection("completed");
     assert.ok(snapshot);
@@ -1291,7 +1315,7 @@ test("schedule timers, TimerCondition early cancellation, cron parser, stall mon
   }
 });
 
-test("browser specialist capability is unavailable in this release", async () => {
+test("browser specialist is refused when no one can approve the sites it opens", async () => {
   let browserCreated = false;
   const coordinator = createSubagentToolCoordinator({
     upstreamModelId: "claude-sonnet-5-5",
@@ -1313,6 +1337,7 @@ test("browser specialist capability is unavailable in this release", async () =>
       Prompt: "Open a page",
     });
     assert.equal(result.isError, true);
+    assert.match(result.content, /needs Ask permission mode/);
     assert.equal(browserCreated, false);
   } finally {
     await coordinator.dispose();
@@ -1524,7 +1549,7 @@ test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI
       {
         model: "gemini-3.8-flash",
         conversationId: "conv-gemini-multiagent",
-        swarmMode: "off",
+        swarmMode: "auto",
         messages: [{ role: "user", content: "Delegate and summarize." }],
       },
       {
@@ -1614,7 +1639,7 @@ test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI
       {
         model: "gpt-6.2-sol",
         conversationId: "conv-openai-multiagent",
-        swarmMode: "off",
+        swarmMode: "auto",
         messages: [{ role: "user", content: "Delegate and summarize." }],
       },
       {
@@ -1743,8 +1768,10 @@ test("ask_question emits ChatClarificationRequest progress event and validates o
   }
 });
 
-test("browser gate workflow is unreachable when browser specialists are removed", async () => {
-  let browserCreated = false;
+test("browser specialist is refused when the browser runtime is not enabled", async () => {
+  const previous = process.env["SUBAGENT_BROWSER_ENABLED"];
+  delete process.env["SUBAGENT_BROWSER_ENABLED"];
+  let launched = false;
   const coordinator = createSubagentToolCoordinator({
     upstreamModelId: "claude-sonnet-5-5",
     providerId: "anthropic",
@@ -1752,11 +1779,10 @@ test("browser gate workflow is unreachable when browser specialists are removed"
     apiKey: "sk-ant-test",
     baseSubagentTools: [],
     executeSandboxTool: async () => ({ content: "unexpected" }),
-    browserDriverFactory: async () => {
-      browserCreated = true;
-      throw new Error("browser must not start");
+    runToolLoop: async () => {
+      launched = true;
+      return { finalText: "unexpected" };
     },
-    runToolLoop: async () => ({ finalText: "unexpected" }),
   });
   try {
     const result = await coordinator.executeTool("invoke_subagent", {
@@ -1765,27 +1791,34 @@ test("browser gate workflow is unreachable when browser specialists are removed"
       Prompt: "Open a page.",
     });
     assert.equal(result.isError, true);
-    assert.equal(browserCreated, false);
+    assert.match(result.content, /browsing is not enabled on this server/);
+    assert.equal(launched, false);
   } finally {
+    if (previous === undefined) delete process.env["SUBAGENT_BROWSER_ENABLED"];
+    else process.env["SUBAGENT_BROWSER_ENABLED"] = previous;
     await coordinator.dispose();
   }
 });
 
 test("IsDaemon cron persists via composition persister and /swarm forces swarm route", async () => {
   const createdRecords: Array<{ userId: string; input: ScheduledTaskInput }> = [];
-  const persister = createDaemonSchedulePersister(() => ({
-    create: async (userId, input) => {
-      createdRecords.push({ userId, input });
-      return {
-        id: "persisted-task-123",
-        ...input,
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-        lastRunAt: null,
-        nextRunAt: Date.now() + 60_000,
-      };
-    },
-  }));
+  const persister = createDaemonSchedulePersister(
+    () => ({
+      create: async (userId, input) => {
+        createdRecords.push({ userId, input });
+        return {
+          id: "persisted-task-123",
+          ...input,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          lastRunAt: null,
+          nextRunAt: Date.now() + 60_000,
+        };
+      },
+      delete: async () => true,
+    }),
+    () => ({ link: async () => undefined })
+  );
   setDefaultDaemonSchedulePersister(persister);
 
   const coordinator = createSubagentToolCoordinator({
@@ -1812,12 +1845,17 @@ test("IsDaemon cron persists via composition persister and /swarm forces swarm r
     };
     assert.equal(parsed.isDaemon, true);
     assert.equal(parsed.persistedTaskId, "persisted-task-123");
+    assert.equal(coordinator.listSchedules()[0]?.persistedTaskId, "persisted-task-123");
     assert.equal(createdRecords.length, 1);
     assert.equal(createdRecords[0]?.userId, "user-daemon-1");
     assert.equal(createdRecords[0]?.input.model, "openrouter/anthropic/claude-sonnet-5");
     assert.equal(createdRecords[0]?.input.frequency, "weekdays");
     assert.equal(createdRecords[0]?.input.time, "09:30");
-    assert.equal(createdRecords[0]?.input.timezone, "UTC");
+    // Persisted in the zone the in-chat cron runs on, so the cadence is unchanged.
+    assert.equal(
+      createdRecords[0]?.input.timezone,
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
+    );
 
     const route = await resolveAgentSwarmRoute({
       payload: {

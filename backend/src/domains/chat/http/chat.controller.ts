@@ -807,11 +807,16 @@ export async function handleBuildInterruptedRunResume(req: Request, res: Respons
   let settledSubagents: Array<{ role: string; status: string; summary?: string | null }> = [];
   if (outcome.checkpoint.conversationId && req.principal?.uid) {
     try {
-      const runs = await new SubagentRunRepository().listByConversation(
-        req.principal.uid,
-        outcome.checkpoint.conversationId,
-        20
-      );
+      const repository = new SubagentRunRepository();
+      const uid = req.principal.uid;
+      // The parent run is interrupted, so none of its children can still be
+      // running. Settle them before building the prompt; settled rows are kept.
+      await repository.reconcileStaleActiveRuns({ userId: uid, parentRunId: runId });
+      let runs = await repository.listByParentRun(uid, runId);
+      if (runs.length === 0) {
+        // Rows written before runs had unique IDs used the conversation ID.
+        runs = await repository.listByConversation(uid, outcome.checkpoint.conversationId, 20);
+      }
       settledSubagents = runs.map((r) => ({
         role: r.role,
         status: r.status,
@@ -861,6 +866,7 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
     ownerId: identity.userId,
     ...(steerToken ? { steerToken } : {}),
     lastEventId,
+    rehydrateProgress: readHeaderValue(req, "x-rehydrate-progress") === "1",
     onEvent: (event) => {
       if (event === null) {
         if (pingRef.timer) clearInterval(pingRef.timer);
@@ -1306,6 +1312,11 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     return;
   }
   const customProvider = rawCustomProvider as ProviderId | undefined;
+  const runId =
+    typeof body["runId"] === "string" && body["runId"].trim() ? body["runId"].trim() : undefined;
+  // Replying from a settled child's history starts a new model generation, so
+  // the client must ask for it; a steer must never silently become one.
+  const continueHistorical = body["mode"] === "continue";
 
   const owned = await new ConversationRepository().get(userId, conversationId);
   if (!owned) {
@@ -1321,7 +1332,12 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     res.status(404).json({ error: "Subagent run not found.", requestId: req.id });
     return;
   }
-  const liveResult = messageActiveSwarmAgent(userId, conversationId, subagentId, message);
+  const liveResult = messageActiveSwarmAgent(
+    userId,
+    { conversationId, ...(runId ? { runId } : {}) },
+    subagentId,
+    message
+  );
   if (liveResult === "steered" || liveResult === "queued") {
     await repo
       .appendTranscriptMessage(userId, subagentId, {
@@ -1336,7 +1352,33 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
   }
   if (liveResult === "killed") {
     res.status(409).json({
+      status: "killed",
       error: "Subagent was stopped and cannot receive follow-up messages.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (liveResult === "not_steerable") {
+    res.status(409).json({
+      status: "not_steerable",
+      error: "This specialist is running a single task and cannot take messages until it finishes.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (persistedRun && (persistedRun.status === "running" || persistedRun.status === "queued")) {
+    // Its worker is on another process or gone; answering here would race it.
+    res.status(409).json({
+      status: "worker_unavailable",
+      error: "This specialist's worker is not reachable from here. Try again shortly.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (!continueHistorical) {
+    res.status(409).json({
+      status: "continuation_required",
+      error: "This specialist has finished. Send it as a continuation to start a new reply.",
       requestId: req.id,
     });
     return;

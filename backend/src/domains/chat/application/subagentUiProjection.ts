@@ -11,6 +11,7 @@ import type {
   ChatSwarmState,
 } from "@charan-interiors/contracts";
 import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
+import { SUBAGENT_WORKER_ID, subagentLeaseExpiry } from "./subagentWorkerLease.js";
 
 const TERMINAL_SUBAGENT_STATUSES = new Set<ChatSubagentStatus>([
   "completed",
@@ -119,6 +120,9 @@ export function createSubagentUiProjector(params: {
         typeName: node.role,
         objective: node.objective,
         status: node.status,
+        ...(node.status === "running" || node.status === "queued"
+          ? { workerId: SUBAGENT_WORKER_ID, leaseExpiresAt: subagentLeaseExpiry(now) }
+          : {}),
         ...(node.startedAt !== undefined ? { startedAt: node.startedAt } : {}),
         updatedAt: now,
         finishedAt,

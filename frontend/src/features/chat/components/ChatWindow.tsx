@@ -1575,6 +1575,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       user?.uid,
     ]
   );
+  // Lets a resumed run read the latest page context when it settles.
+  const executionContextRef = useRef(executionContext);
+  executionContextRef.current = executionContext;
   const queuedMessages = currentRun?.queuedMessages ?? [];
   const isQueueFull =
     queuedMessages.length >= MAX_QUEUED_FOLLOW_UPS || Boolean(currentRun?.pendingDispatch);
@@ -2094,6 +2097,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       conversationId,
       user: { uid: userId },
       model: selectedModel,
+      getExecutionContext: () => executionContextRef.current(),
     });
     let cancelled = false;
     void fetchConversationSubagents(conversationId, userId).then((runs) => {
@@ -2181,10 +2185,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       const fallbackSummary =
         agent.specialistResult?.conclusion || agent.specialistResult?.headline || agent.summary;
 
+      const isLive = agent.status === "running" || agent.status === "queued";
       void sendSubagentFollowUp({
         conversationId,
         subagentId: agent.id,
         message: prompt,
+        mode: isLive ? "steer" : "continue",
+        ...(inspectedSwarm?.swarmId ? { runId: inspectedSwarm.swarmId } : {}),
         model: selectedModel,
         ...(customModel ? { customModel } : {}),
         ...(customProvider ? { customProvider } : {}),

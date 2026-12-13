@@ -166,3 +166,32 @@ test("enforces 0700/0600 permissions, prunes expired jsonl files, and shares run
     fs.rmSync(persistDir, { recursive: true, force: true });
   }
 });
+
+test("progress rehydration resends retained progress before the cursor but never earlier tokens", () => {
+  const runId = `replay-rehydrate-${Date.now()}`;
+  const handle = createChatStreamReplay({ runId, ownerId: "user-1" });
+  handle.record("progress", { type: "swarm_started", swarmId: "s" });
+  handle.record("token", { delta: "Hello " });
+  handle.record("progress", { type: "swarm_agent_update", swarmId: "s" });
+  handle.record("token", { delta: "world" });
+  handle.record("progress", { type: "swarm_tool_update", swarmId: "s" });
+
+  const ids = (rehydrateProgress: boolean) => {
+    const sub = subscribeChatStreamReplay({
+      runId,
+      ownerId: "user-1",
+      lastEventId: 3,
+      rehydrateProgress,
+      onEvent: () => undefined,
+    });
+    assert.equal(sub.status, "ok");
+    if (sub.status !== "ok") return [];
+    sub.unsubscribe();
+    return sub.replayed.map((event) => `${event.id}:${event.event}`);
+  };
+
+  assert.deepEqual(ids(false), ["4:token", "5:progress"]);
+  assert.deepEqual(ids(true), ["1:progress", "3:progress", "4:token", "5:progress"]);
+  handle.finish();
+  clearInMemoryReplaysForTest();
+});

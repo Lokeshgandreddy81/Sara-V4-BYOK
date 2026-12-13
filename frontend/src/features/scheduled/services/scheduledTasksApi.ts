@@ -218,13 +218,31 @@ function legacyInput(raw: unknown, timezone: string) {
   };
 }
 
+/** The task needs a provider key saved in Customize → Providers before it can run. */
+export class ScheduledCredentialRequiredError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ScheduledCredentialRequiredError";
+  }
+}
+
+/**
+ * Saving or activating a task never sends the browser's session key: scheduled
+ * runs only use keys saved in the vault, and the server never stores a header key.
+ */
+function withoutSessionKey(headers?: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(headers ?? {}).filter(([name]) => name.toLowerCase() !== "x-provider-key")
+  );
+}
+
 async function parseResponse<T>(response: Response): Promise<T> {
   const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
   if (!response.ok) {
     const rawError =
       typeof body.error === "string" ? body.error : "Scheduled tasks request failed.";
     if (rawError.startsWith("MISSING_API_KEY:")) {
-      throw new Error(rawError.split(":").slice(2).join(":"));
+      throw new ScheduledCredentialRequiredError(rawError.split(":").slice(2).join(":"));
     }
     throw new Error(rawError);
   }
@@ -301,7 +319,7 @@ export async function createScheduledTask(
     "/api/scheduled-tasks",
     {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...extraHeaders },
+      headers: { "Content-Type": "application/json", ...withoutSessionKey(extraHeaders) },
       body: JSON.stringify(input),
     },
     userId
@@ -320,7 +338,7 @@ export async function updateScheduledTask(
     `/api/scheduled-tasks/${encodeURIComponent(id)}`,
     {
       method: "PUT",
-      headers: { "Content-Type": "application/json", ...extraHeaders },
+      headers: { "Content-Type": "application/json", ...withoutSessionKey(extraHeaders) },
       body: JSON.stringify(toApiTask(task)),
     },
     userId

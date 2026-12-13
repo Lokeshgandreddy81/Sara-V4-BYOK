@@ -355,7 +355,7 @@ test("compactConversation preserves <subagents> metadata and processChatStream f
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [
         ...storedMessages,
         { role: "user", content: "What should we check next?", sequence: 13 },
@@ -383,7 +383,7 @@ test("compactConversation preserves <subagents> metadata and processChatStream f
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [
         ...storedMessages,
         { role: "user", content: "Verify legacy fallback too.", sequence: 13 },
@@ -463,7 +463,7 @@ test("todowrite inside processChatStream emits plan/task progress events without
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [{ role: "user", content: "Plan and execute two checks." }],
     },
     {
@@ -639,7 +639,7 @@ test("skill specialists stay context-only and receive live steering via send_mes
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [{ role: "user", content: "Review auth.ts using the context-only skill agent." }],
     },
     {
@@ -676,7 +676,7 @@ test("missing approval channels deny writes in non-streaming and background chat
   const payload = {
     model: "claude-sonnet-5.5",
     conversationId: conv.id,
-    swarmMode: "off" as const,
+    swarmMode: "auto" as const,
     messages: [{ role: "user" as const, content: "Write a note." }],
   };
   const options = {
@@ -776,7 +776,7 @@ set_result({"answer": answer})
     {
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
-      swarmMode: "off",
+      swarmMode: "auto",
       messages: [{ role: "user", content: "Run a quick workflow calculation." }],
     },
     {
@@ -1057,7 +1057,7 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
         "x-provider-key": "sk-ant-fixture",
         "x-provider-base-url": "https://1.1.1.1/v1",
       },
-      body: JSON.stringify({ message: "Which file had issue #2?" }),
+      body: JSON.stringify({ message: "Which file had issue #2?", mode: "continue" }),
     }
   );
   assert.equal(histRes.status, 200);
@@ -1108,7 +1108,7 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
         "x-provider-key": "sk-ant-fixture",
         "x-provider-base-url": "https://1.1.1.1/v1",
       },
-      body: JSON.stringify({ message: "What about the next issue?" }),
+      body: JSON.stringify({ message: "What about the next issue?", mode: "continue" }),
     }
   );
   assert.equal(next.status, 200);
@@ -1176,7 +1176,7 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
         "x-provider-key": "sk-ant-fixture",
         "x-provider-base-url": "https://1.1.1.1/v1",
       },
-      body: JSON.stringify({ message: "Expand on connection churn." }),
+      body: JSON.stringify({ message: "Expand on connection churn.", mode: "continue" }),
     }
   );
   assert.equal(legacyFollowUpRes.status, 200);
@@ -1210,6 +1210,7 @@ test("POST /api/chat/conversations/:conversationId/subagents/:subagentId/message
       },
       body: JSON.stringify({
         message: "Summarize risk #1",
+        mode: "continue",
         agentContext: {
           name: "Reviewer",
           role: "Critic",

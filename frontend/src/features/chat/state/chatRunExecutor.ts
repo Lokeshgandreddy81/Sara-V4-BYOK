@@ -123,6 +123,128 @@ function clearResumableChatRun(conversationId: string): void {
   }
 }
 
+/** Stable stored ID for a run's reply, so retried or resumed saves never duplicate it. */
+export function assistantMessageIdForRun(runId: string): string {
+  return `assistant-${runId}`.slice(0, 100);
+}
+
+function parseStreamSources(raw: unknown): ChatSource[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((item): item is { title: string; url?: unknown; snippet?: unknown } =>
+      Boolean(item && typeof item === "object" && typeof item.title === "string")
+    )
+    .map((item) => ({
+      title: item.title,
+      ...(typeof item.url === "string" ? { url: item.url } : {}),
+      ...(typeof item.snippet === "string" ? { snippet: item.snippet } : {}),
+    }));
+}
+
+/**
+ * Saves a finished assistant reply (answer, sources, usage, trace, task plan
+ * and swarm state with its child references) under the run's stable ID, then
+ * adopts the stored ID locally. Saving the same run twice returns the first
+ * copy. Returns false when the reply is not in chat history.
+ */
+async function persistAssistantCompletion(params: {
+  conversationId: string;
+  userUid: string;
+  ownerUserId: string | null;
+  runId: string;
+  localMessageId: string;
+  message: ChatMessage;
+  fallbackModel: AiModelId;
+  getAccessToken?: Parameters<typeof authenticatedChatFetch>[3];
+  fetcher?: typeof fetch;
+}): Promise<boolean> {
+  const { message } = params;
+  if (!message.content) return false;
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/conversations/${encodeURIComponent(params.conversationId)}/messages`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: assistantMessageIdForRun(params.runId),
+          role: "assistant",
+          content: message.content,
+          metadata: {
+            model: message.model ?? params.fallbackModel,
+            ...(message.reasoning ? { reasoning: message.reasoning } : {}),
+            ...(message.thinkingTime ? { thinkingTime: message.thinkingTime } : {}),
+            ...(message.actionChips ? { actionChips: message.actionChips } : {}),
+            ...(message.sources?.length ? { sources: message.sources } : {}),
+            ...(message.usage ? { usage: message.usage } : {}),
+            ...(message.executionTrace ? { executionTrace: message.executionTrace } : {}),
+            ...(message.swarmState ? { swarmState: message.swarmState } : {}),
+            ...(message.taskPlan ? { taskPlan: message.taskPlan } : {}),
+          },
+        }),
+        signal: chatRunStore.getIdentitySignal(params.ownerUserId),
+      },
+      params.userUid,
+      params.getAccessToken,
+      params.fetcher
+    );
+    if (!response.ok) return false;
+    const saved = (await response.json().catch(() => null)) as {
+      message?: { id?: string; sequence?: number };
+    } | null;
+    const savedId = saved?.message?.id;
+    const savedSequence = saved?.message?.sequence;
+    if (savedId && chatRunStore.isCurrentIdentity(params.ownerUserId)) {
+      chatConversationStore.setConversations((prev) =>
+        prev.map((conv) =>
+          conv.id === params.conversationId
+            ? {
+                ...conv,
+                messages: conv.messages.map((m) =>
+                  m.id === params.localMessageId
+                    ? {
+                        ...m,
+                        id: savedId,
+                        ...(typeof savedSequence === "number" ? { sequence: savedSequence } : {}),
+                      }
+                    : m
+                ),
+              }
+            : conv
+        )
+      );
+    }
+    return true;
+  } catch (error: unknown) {
+    console.warn("Assistant response could not be saved to conversation history:", error);
+    return false;
+  }
+}
+
+/**
+ * Settles a run and dispatches at most one queued follow-up: a "Send now"
+ * dispatch first, otherwise the next queued message after a completed run.
+ * Without an execution context the message is restored to the composer as
+ * an explicit draft instead of being dropped.
+ */
+export function settleRunAndDispatchQueued(
+  runKey: string,
+  base: ChatRunExecutionContext | null | undefined
+): void {
+  chatRunStore.settleRun(runKey);
+  const queued =
+    chatRunStore.takePendingDispatch(runKey) ?? chatRunStore.takeNextCompletedMessage(runKey);
+  if (!queued) return;
+  const nextRequest = base ? createQueuedRunRequest(base, runKey, queued) : null;
+  if (nextRequest) {
+    void chatRunStore.executeRun(nextRequest);
+    return;
+  }
+  chatRunUiStore.dispatch({ type: "restore_composer", prompt: queued.text });
+}
+
+const UNSAVED_REPLY_WARNING = "Your reply is visible here, but could not be saved to chat history.";
+
 export function getResumableChatRun(conversationId: string): ResumableChatRunPointer | null {
   try {
     if (typeof window === "undefined" || !window.sessionStorage) return null;
@@ -947,15 +1069,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           streamExecutionTrace =
             parseExecutionTrace(event.data.executionTrace) ?? streamExecutionTrace;
           if (Array.isArray(event.data.sources)) {
-            streamSources = event.data.sources
-              .filter((item): item is { title: string; url?: string; snippet?: string } =>
-                Boolean(item && typeof item === "object" && typeof item.title === "string")
-              )
-              .map((item) => ({
-                title: item.title,
-                ...(typeof item.url === "string" ? { url: item.url } : {}),
-                ...(typeof item.snippet === "string" ? { snippet: item.snippet } : {}),
-              }));
+            streamSources = parseStreamSources(event.data.sources);
           }
           requestProgress =
             applyChatProgressEvent(requestProgress, {
@@ -1176,72 +1290,17 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         !isDraftConversationId(targetId) &&
         assistantMessage.content
       ) {
-        try {
-          const saveResponse = await authenticatedChatFetch(
-            `/api/conversations/${encodeURIComponent(targetId)}/messages`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                role: "assistant",
-                content: assistantMessage.content,
-                metadata: {
-                  model: assistantMessage.model ?? model,
-                  ...(assistantMessage.reasoning ? { reasoning: assistantMessage.reasoning } : {}),
-                  thinkingTime: assistantMessage.thinkingTime,
-                  actionChips: assistantMessage.actionChips,
-                  ...(streamUsage ? { usage: streamUsage } : {}),
-                  ...(streamExecutionTrace ? { executionTrace: streamExecutionTrace } : {}),
-                  ...(requestProgress.mode === "swarm"
-                    ? { swarmState: requestProgress.swarm }
-                    : {}),
-                  ...(assistantMessage.taskPlan ? { taskPlan: assistantMessage.taskPlan } : {}),
-                },
-              }),
-              signal: chatRunStore.getIdentitySignal(ownerUserId),
-            },
-            user.uid
-          );
-          if (!saveResponse.ok) {
-            chatRunStore.setSaveMessageWarning(
-              runKey,
-              "Your reply is visible here, but could not be saved to chat history."
-            );
-          } else if (chatRunStore.isCurrentIdentity(ownerUserId)) {
-            const savedData = (await saveResponse.json().catch(() => null)) as {
-              message?: { id?: string; sequence?: number };
-            } | null;
-            const savedId = savedData?.message?.id;
-            const savedSequence = savedData?.message?.sequence;
-            if (savedId && chatRunStore.isCurrentIdentity(ownerUserId)) {
-              chatConversationStore.setConversations((prev) =>
-                prev.map((conv) =>
-                  conv.id === targetId
-                    ? {
-                        ...conv,
-                        messages: conv.messages.map((m) =>
-                          m.id === msgId
-                            ? {
-                                ...m,
-                                id: savedId,
-                                ...(typeof savedSequence === "number"
-                                  ? { sequence: savedSequence }
-                                  : {}),
-                              }
-                            : m
-                        ),
-                      }
-                    : conv
-                )
-              );
-            }
-          }
-        } catch (error: unknown) {
-          chatRunStore.setSaveMessageWarning(
-            runKey,
-            "Your reply is visible here, but could not be saved to chat history."
-          );
-          console.warn("Assistant response could not be saved to conversation history:", error);
+        const saved = await persistAssistantCompletion({
+          conversationId: targetId,
+          userUid: user.uid,
+          ownerUserId,
+          runId: backendRunId,
+          localMessageId: msgId,
+          message: assistantMessage,
+          fallbackModel: model,
+        });
+        if (!saved && chatRunStore.isCurrentIdentity(ownerUserId)) {
+          chatRunStore.setSaveMessageWarning(runKey, UNSAVED_REPLY_WARNING);
         }
       }
     } else {
@@ -1519,13 +1578,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       if (run?.status === "streaming") {
         chatRunStore.failRun(runKey, run.error ?? "The chat stream ended before completion.");
       }
-      chatRunStore.settleRun(runKey);
-      const queued =
-        chatRunStore.takePendingDispatch(runKey) ?? chatRunStore.takeNextCompletedMessage(runKey);
-      if (queued) {
-        const nextRequest = createQueuedRunRequest(request, runKey, queued);
-        if (nextRequest) void chatRunStore.executeRun(nextRequest);
-      }
+      settleRunAndDispatchQueued(runKey, request);
     }
   }
 }
@@ -1539,8 +1592,13 @@ export async function resumeActiveChatRun(params: {
   user: { uid: string } | null;
   model: AiModelId;
   fetcher?: typeof fetch;
+  getAccessToken?: Parameters<typeof authenticatedChatFetch>[3];
+  /** Current page context, read at settlement, for dispatching queued follow-ups. */
+  getExecutionContext?: () => ChatRunExecutionContext;
 }): Promise<boolean> {
-  const { conversationId, user, model, fetcher = fetch } = params;
+  const { conversationId, user, model, fetcher = fetch, getAccessToken } = params;
+  const settleAndDispatch = () =>
+    settleRunAndDispatchQueued(conversationId, params.getExecutionContext?.() ?? null);
   if (!conversationId || isDraftConversationId(conversationId)) return false;
   const existingRun = chatRunStore.getRun(conversationId);
   if (existingRun && !existingRun.streamSettled) return false;
@@ -1559,7 +1617,13 @@ export async function resumeActiveChatRun(params: {
   const resumeHeaders = new Headers({
     "Last-Event-ID": pointer.lastEventId,
     "X-Chat-Run-Token": pointer.steerToken,
+    // Progress lives only in memory, so a reload asks for the retained
+    // progress events up to the cursor as well (never earlier tokens).
+    "X-Rehydrate-Progress": "1",
   });
+  const resumeCursor = Number(pointer.lastEventId) || 0;
+  let savedCursor = resumeCursor;
+  let currentEventId = Number.POSITIVE_INFINITY;
 
   try {
     let response: Response;
@@ -1570,7 +1634,7 @@ export async function resumeActiveChatRun(params: {
         signal: controller.signal,
       };
       response = user
-        ? await authenticatedChatFetch(resumeUrl, init, user.uid, undefined, fetcher)
+        ? await authenticatedChatFetch(resumeUrl, init, user.uid, getAccessToken, fetcher)
         : await fetcher(resumeUrl, init);
     } catch {
       return false;
@@ -1586,7 +1650,7 @@ export async function resumeActiveChatRun(params: {
             signal: controller.signal,
           };
           const planRes = user
-            ? await authenticatedChatFetch(planUrl, planInit, user.uid, undefined, fetcher)
+            ? await authenticatedChatFetch(planUrl, planInit, user.uid, getAccessToken, fetcher)
             : await fetcher(planUrl, planInit);
           if (planRes.ok) {
             const planData = (await planRes.json()) as {
@@ -1714,6 +1778,8 @@ export async function resumeActiveChatRun(params: {
     let requestProgress: LiveChatProgress = getInitialChatProgress();
     let streamUsage: TokenUsage | undefined;
     let streamExecutionTrace: ChatExecutionTrace | undefined;
+    let streamSources: ChatSource[] = [];
+    let doneEventId: number | null = null;
     let clarificationReceived = false;
     let clarificationRequestCaptured: ChatClarificationRequest | null = null;
 
@@ -1729,9 +1795,13 @@ export async function resumeActiveChatRun(params: {
           resetResumeTimeout();
           if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
           if (event.type === "done") {
+            if (Number.isFinite(currentEventId)) doneEventId = currentEventId;
             streamUsage = parseTokenUsage(event.data.usage) ?? streamUsage;
             streamExecutionTrace =
               parseExecutionTrace(event.data.executionTrace) ?? streamExecutionTrace;
+            if (Array.isArray(event.data.sources)) {
+              streamSources = parseStreamSources(event.data.sources);
+            }
             requestProgress =
               applyChatProgressEvent(requestProgress, {
                 type: "done",
@@ -1746,6 +1816,19 @@ export async function resumeActiveChatRun(params: {
             return;
           }
           if (event.type !== "progress") return;
+          if (currentEventId <= resumeCursor) {
+            // Rehydration: rebuild progress only. Prompts and repair notices
+            // from before the disconnect were already handled or expired.
+            if (parseChatClarificationRequest(event.data) || parseChatPermissionRequest(event.data))
+              return;
+            requestProgress =
+              applyChatProgressEvent(requestProgress, event.data) ?? requestProgress;
+            chatRunStore.updateRun(conversationId, (run) => ({
+              ...run,
+              thinkingProgress: requestProgress,
+            }));
+            return;
+          }
           const repairStatus = extractVisualRepairStatus(event);
           if (repairStatus) {
             chatRunStore.updateRun(conversationId, (run) => ({
@@ -1790,6 +1873,11 @@ export async function resumeActiveChatRun(params: {
         },
         {
           onEventId: (id) => {
+            const numericId = Number(id);
+            currentEventId = Number.isFinite(numericId) ? numericId : Number.POSITIVE_INFINITY;
+            // Rehydrated events sit at or before the cursor; never move it back.
+            if (currentEventId <= savedCursor) return;
+            if (Number.isFinite(numericId)) savedCursor = numericId;
             saveResumableChatRun({ ...pointer, lastEventId: id });
           },
           signal: controller.signal,
@@ -1806,6 +1894,7 @@ export async function resumeActiveChatRun(params: {
         isStreaming: false,
         timestamp: new Date().toISOString(),
         thinkingTime: `${elapsedSec}s`,
+        ...(streamSources.length > 0 ? { sources: streamSources } : {}),
         ...(streamUsage ? { usage: streamUsage } : {}),
         ...(streamExecutionTrace ? { executionTrace: streamExecutionTrace } : {}),
         ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
@@ -1823,8 +1912,33 @@ export async function resumeActiveChatRun(params: {
         ? snapshot.temporaryRunKey
         : snapshot.activeConversationId;
       chatRunStore.completeRun(conversationId, viewedRunKey);
-      clearResumableChatRun(conversationId);
-      chatRunStore.settleRun(conversationId);
+      // Save before dropping the recovery pointer: once it is gone, a reload
+      // can no longer recover this reply.
+      const saved =
+        !user || !assistantMessage.content
+          ? true
+          : await persistAssistantCompletion({
+              conversationId,
+              userUid: user.uid,
+              ownerUserId,
+              runId: pointer.runId,
+              localMessageId: msgId,
+              message: assistantMessage,
+              fallbackModel: model,
+              getAccessToken,
+              fetcher,
+            });
+      if (saved) {
+        clearResumableChatRun(conversationId);
+      } else {
+        chatRunStore.setSaveMessageWarning(conversationId, UNSAVED_REPLY_WARNING);
+        // Rewind to just before `done` so the next reload replays the final
+        // answer and retries the (idempotent) save.
+        if (doneEventId !== null) {
+          saveResumableChatRun({ ...pointer, lastEventId: String(Math.max(0, doneEventId - 1)) });
+        }
+      }
+      settleAndDispatch();
       return true;
     } catch (err) {
       if (chatRunStore.getRun(conversationId)?.status === "stopped") {
@@ -1833,7 +1947,7 @@ export async function resumeActiveChatRun(params: {
           isStreaming: false,
           generationStatus: "stopped",
         });
-        chatRunStore.settleRun(conversationId);
+        settleAndDispatch();
         return false;
       }
       const message = err instanceof Error ? err.message : "Resumed stream interrupted.";
@@ -1851,7 +1965,7 @@ export async function resumeActiveChatRun(params: {
         visualRepairStatus: null,
       }));
       chatRunStore.failRun(conversationId, message);
-      chatRunStore.settleRun(conversationId);
+      settleAndDispatch();
       // Keep the resumable pointer so a transient failure can be retried on next load.
       return false;
     }

@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { CalendarClock, Check, X } from "lucide-react";
 import { getProviderChatRequestConfig } from "../../customize/publicApi";
-import { createScheduledTask, type TaskFrequency } from "../../scheduled";
+import {
+  createScheduledTask,
+  ScheduledCredentialRequiredError,
+  type TaskFrequency,
+} from "../../scheduled";
 import { useModalFocusTrap } from "../hooks/useModalFocusTrap";
 
 interface QuickScheduleModalProps {
@@ -26,8 +30,10 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
   const [frequency, setFrequency] = useState<TaskFrequency>("daily");
   const [time, setTime] = useState("09:00");
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<"active" | "paused" | null>(null);
   const [error, setError] = useState("");
+  // Set when no saved key exists: the task can only be saved paused.
+  const [needsSavedKey, setNeedsSavedKey] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   useModalFocusTrap(isOpen, dialogRef, onClose);
 
@@ -37,14 +43,14 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
     const derivedTitle = initialPrompt.trim().slice(0, 48) || "Scheduled chat run";
     setTitle(derivedTitle);
     setSaving(false);
-    setSaved(false);
+    setSaved(null);
     setError("");
+    setNeedsSavedKey(false);
   }, [isOpen, initialPrompt]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const saveTask = async (isActive: boolean) => {
     if (!userId) {
       setError("Sign in to save a recurring schedule.");
       return;
@@ -75,7 +81,7 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
           timezone,
           ...(frequency === "weekly" ? { dayOfWeek: new Date().getDay() } : {}),
           ...(frequency === "monthly" ? { dayOfMonth: new Date().getDate() } : {}),
-          isActive: true,
+          isActive,
           model: selectedModel,
           ...providerConfig.customModelFields,
           effort: "Medium",
@@ -84,12 +90,19 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
         },
         providerConfig.headers
       );
-      setSaved(true);
+      setSaved(isActive ? "active" : "paused");
+      setNeedsSavedKey(false);
     } catch (err) {
+      setNeedsSavedKey(isActive && err instanceof ScheduledCredentialRequiredError);
       setError(err instanceof Error ? err.message : "Could not create scheduled task.");
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void saveTask(true);
   };
 
   return (
@@ -125,7 +138,7 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
           </button>
         </div>
 
-        <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3 text-xs">
+        <form onSubmit={handleSubmit} className="mt-4 space-y-3 text-xs">
           <label className="block space-y-1">
             <span className="font-medium text-[var(--text-weak,#5c5c5c)]">Name</span>
             <input
@@ -181,7 +194,11 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
               role="status"
             >
               <Check size={13} />
-              <span>Scheduled run created.</span>
+              <span>
+                {saved === "paused"
+                  ? "Saved paused. Save your key in Customize → Providers, then turn it on in Scheduled."
+                  : "Scheduled run created."}
+              </span>
             </p>
           )}
           <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]">
@@ -207,12 +224,28 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
               >
                 Close
               </button>
+              {needsSavedKey && !saved && (
+                <button
+                  type="button"
+                  onClick={() => void saveTask(false)}
+                  disabled={saving}
+                  className="rounded-[6px] border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)] disabled:opacity-50"
+                >
+                  Save paused
+                </button>
+              )}
               <button
                 type="submit"
-                disabled={saving || saved}
+                disabled={saving || Boolean(saved)}
                 className="rounded-[6px] bg-[var(--text-strong,#161616)] px-4 py-1.5 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-50 border-0"
               >
-                {saving ? "Saving…" : saved ? "Scheduled" : "Create schedule"}
+                {saving
+                  ? "Saving…"
+                  : saved === "paused"
+                    ? "Saved"
+                    : saved
+                      ? "Scheduled"
+                      : "Create schedule"}
               </button>
             </div>
           </div>

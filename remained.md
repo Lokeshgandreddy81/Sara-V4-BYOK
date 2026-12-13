@@ -31,37 +31,37 @@
 
 ### A. Multiagent Workspace — Milestone 2 Remaining (Durable execution, steering & client replay)
 
-1. **`F10` · P1 · Uniquely identify runs and reconcile interruptions** _(must land before `F12` and `F13`)_
+1. ✅ **`F10` · P1 · Uniquely identify runs and reconcile interruptions** _(done; unblocks `F12` and `F13`)_
    - **Problem:** Unified orchestration reuses `conversationId` as `swarmId` / `parentRunId`, so overlapping runs overwrite registrations, and crash recovery inspects parent checkpoint files without a reliable child-attempt join.
    - **Files:** `backend/src/domains/chat/application/subagentExecutor.ts`, `backend/src/domains/chat/application/activeSwarmRegistry.ts`, `backend/src/domains/chat/application/subagentUiProjection.ts`, `backend/src/domains/chat/application/backgroundChatRunManager.ts`, `backend/src/domains/chat/repositories/subagentRunRepository.ts`, `backend/src/domains/chat/application/chat.service.ts`
    - **Required fix:** Use the real parent `runId` (and distinct child attempt ID), record worker heartbeat and expiring worker lease, and reconcile stale active child rows on interruption recovery without modifying already-settled children.
    - **Regression test:** One crashed attempt and one healthy attempt in the same conversation; verify stale active children reconcile while settled rows and healthy attempts stay intact.
 
-2. **`F12` · P1 · Route steering to the correct live worker** _(after `F10`)_
+2. ✅ **`F12` · P1 · Route steering to the correct live worker** _(done)_
    - **Problem:** `handleMessageSubagentRun` looks up `conversationId` in `activeSwarmRegistry` while `dynamicLeadOrchestrator` registers a generated `swarmId`, fixed mode registers cancellation only, and a live steer can fall through to a separate model reply that overwrites status as `completed`.
    - **Files:** `backend/src/domains/chat/http/chat.controller.ts`, `backend/src/domains/chat/application/activeSwarmRegistry.ts`, `backend/src/domains/chat/application/agentSwarmOrchestrator.ts`, `backend/src/domains/chat/application/dynamicLeadOrchestrator.ts`
    - **Required fix:** Route steering by authenticated parent run ID and child ID; explicitly report when a live worker cannot accept messages instead of falling through to a fresh model generation; require explicit continuation for historical work.
    - **Regression test:** Differing `conversationId` vs `runId`/`swarmId`, fixed mode non-steerable worker error/status, and zero extra provider generations during a live steer.
 
-3. **`F13` · P1 · Deliver steering notes during execution** _(after `F10`, `F12`)_
+3. ✅ **`F13` · P1 · Deliver steering notes during execution** _(done)_
    - **Problem:** `dynamicLeadOrchestrator` appends steering text to `thread.messages` after a worker has already copied inputs, and `wrapSession` in `chat.service.ts` omits live-note consumption in `swarmToolSession`.
    - **Files:** `backend/src/domains/chat/application/dynamicLeadOrchestrator.ts`, `backend/src/domains/chat/application/chat.service.ts`, `backend/src/domains/chat/application/swarmToolSession.ts`
    - **Required fix:** Queue steering messages with unique IDs; wire `consumeSteeringNotes` through `wrapSession` / `swarmToolSession` so notes are consumed once before the next model call, or launch an authorized bounded follow-up when a note arrives immediately before finalization; distinguish `accepted`, `delivered`, and `applied`.
    - **Regression test:** Mid-tool steering note applied before the next tool/model turn, and a note arriving immediately before finalization.
 
-4. **`F17` · P1 · Restore progress on replay**
+4. ✅ **`F17` · P1 · Restore progress on replay** _(done)_
    - **Problem:** Resuming an active run requests events only after the saved SSE cursor and starts with empty `thinkingProgress`, so `swarm_agent_update` events arriving without `swarm_started` are dropped and controls can disappear until `done`.
    - **Files:** `frontend/src/features/chat/state/chatRunExecutor.ts`, `frontend/src/features/chat/components/thinkingProgress.ts`, `backend/src/domains/chat/application/chatStreamReplay.ts` (if snapshot/replay metadata is needed)
    - **Required fix:** Rehydrate the cursor's progress snapshot or replay from start so live swarm progress and controls remain visible across reconnects.
    - **Regression test:** Disconnect immediately after `swarm_started`, reconnect, and verify subsequent `swarm_agent_update` and `swarm_tool_update` events render before `done`.
 
-5. **`F18` · P1 · Persist resumed results and sources** _(pairs with `F17`)_
+5. ✅ **`F18` · P1 · Persist resumed results and sources** _(done)_
    - **Problem:** The resumed `done` branch omits `sources` and clears recovery state after updating memory without running the normal assistant-message persistence path.
    - **Files:** `frontend/src/features/chat/state/chatRunExecutor.ts`, `backend/src/domains/chat/http/chat.controller.ts`
    - **Required fix:** Share one idempotent completion persistence routine keyed by `runId`; save answer, sources, usage, `executionTrace`, `swarmState`/`taskPlan`, and child references before clearing recovery pointers.
    - **Regression test:** Verify a second reload retains answer + sources + swarmState, and test failed-save retention/warning behavior.
 
-6. **`F19` · P1 · Drain queued follow-ups on resume** _(after `F17`–`F18`)_
+6. ✅ **`F19` · P1 · Drain queued follow-ups on resume** _(done)_
    - **Problem:** Follow-ups queued while resuming a run can stay stuck in the queue because `resumeActiveChatRun` skips the normal settlement queue drain.
    - **Files:** `frontend/src/features/chat/state/chatRunExecutor.ts`, `frontend/src/features/chat/state/chatRunStore.ts`, `frontend/src/features/chat/components/ChatWindow.tsx`
    - **Required fix:** Unify settlement and queue dispatch across live completion and resume.
@@ -71,19 +71,19 @@
 
 ### B. Multiagent Workspace — Milestone 5 Scheduled & Credential Hardening (Can run independently)
 
-7. **`F25` · P1 · Preserve exact scheduled recurrence**
+7. ✅ **`F25` · P1 · Preserve exact scheduled recurrence** _(done)_
    - **Problem:** `cronScheduleToTaskInput` can silently alter recurrence (e.g., converting `*/15 * * * *` to daily at `09:00 UTC`).
    - **Files:** `backend/src/composition/daemonSchedulePersister.ts`, `backend/src/domains/chat/application/subagentScheduleTools.ts`, `backend/src/domains/scheduled/...`
    - **Required fix:** Persist exact validated cron expression and IANA timezone, or reject unrepresentable expressions rather than silently rewriting cadence.
    - **Regression test:** Compare the next 10 occurrences before and after persistence, including month and daylight-saving boundaries.
 
-8. **`F26` · P1 · Propagate cancellation to durable schedules**
+8. ✅ **`F26` · P1 · Propagate cancellation to durable schedules** _(done)_
    - **Problem:** Daemon persistence writes a task ID to a copied record while `manage_schedules` cancels only local timers, leaving durable background jobs active.
    - **Files:** `backend/src/domains/chat/application/subagentExecutor.ts`, `backend/src/domains/chat/application/subagentScheduleTools.ts`, `backend/src/composition/daemonSchedulePersister.ts`
    - **Required fix:** Retain a durable schedule-to-task ID mapping, propagate pause, delete, and cancel-all to durable storage, and return durable acknowledgment.
    - **Regression test:** Cancel a persisted daemon schedule, simulate restart, and assert zero subsequent executions.
 
-9. **`F30` · P1 · Require a usable unattended credential before activation**
+9. ✅ **`F30` · P1 · Require a usable unattended credential before activation** _(done)_
    - **Problem:** Quick Schedule can pass a temporary header key without ensuring a saved vault credential exists for unattended runs.
    - **Files:** `frontend/src/features/chat/components/QuickScheduleModal.tsx`, `frontend/src/features/scheduled/services/scheduledTasksApi.ts`, `backend/src/domains/scheduled/http/scheduledTask.controller.ts`
    - **Required fix:** Require a saved vault credential or explicit user-confirmed credential save before activating a scheduled task; never silently persist a temporary header key.
@@ -93,23 +93,24 @@
 
 ### C. Multiagent Workspace — Milestone 3 (Specialist & Workspace Controls)
 
-10. **`F22` · P2 · Make workspace mode semantics explicit**
+10. ✅ **`F22` · P2 · Make workspace mode semantics explicit** _(done)_
     - **Files:** `backend/src/domains/chat/application/subagentPrimitives.ts`, `subagentExecutor.ts`
     - **Required fix:** Expose explicit `inherit` (same directory), `snapshot`/`branch` (copied workspace), and `worktree` (isolated Git worktree) semantics; record base revision/path, dirty/untracked file policy, and any fallback; require review or export before deleting future writable workspaces.
     - **Regression test:** Dirty, untracked, and non-Git directory inputs.
 
-11. **`F23` · P1 · Enforce Direct mode across delegation mechanisms**
+11. ✅ **`F23` · P1 · Enforce Direct mode across delegation mechanisms** _(done)_
     - **Files:** `frontend/src/features/chat/components/ChatInput.tsx`, `backend/src/domains/chat/application/chat.service.ts`, `backend/src/domains/chat/application/subagentExecutor.test.ts`
     - **Required fix:** Enforce zero delegation in Direct (`off`) mode at both tool declaration and dispatch (covering `invoke_subagent`, legacy `Subagent`, `swarm`, `run_workflow` agent tasks, and skill-enabled turns).
     - **Regression test:** All modes (`direct`/`off`, `auto`, `swarm`, `plan`) with and without skills across Gemini and OpenAI/Anthropic endpoints.
 
-12. **`F24` · P1 · Validate role selection and expose actual specialist capabilities**
+12. ✅ **`F24` · P1 · Validate role selection and expose actual specialist capabilities** _(done)_
     - **Files:** `backend/src/domains/chat/application/subagentBuiltinTypes.ts`, `subagentToolPolicy.ts`, `subagentExecutor.ts`, `chat.service.ts`
     - **Required fix:** Reject unknown roles with valid alternatives instead of silently falling back to `self`; surface effective per-specialist tools/capabilities before launch; add an opt-in read-only repository specialist with exact citation evidence links before write-enabled roles.
     - **Regression test:** Unknown roles, denied tools, valid aliases, empty workspaces, and unsupported models.
 
 13. **Scoped repository, document, browser and implementation specialists** _(Milestone 3 feature)_
     - Implement bounded, per-role read-only repository reader (file/line revision citations), document analyst (page citations), gated browser specialist, and preview-gated implementation specialist.
+    - Split into S1–S4 in the spec. ✅ S1 repository reader, ✅ S2 document analyst and ✅ S3 gated browser done; S4 preview-gated implementer remains.
 
 14. **Isolated edits, independent verification and patch review** _(Milestone 3 feature)_
     - Implement isolated patch proposals for preview-enabled implementers: show base revision, changed files/diffs, test command + exit status, independent verification, comments, selective acceptance, and rollback.

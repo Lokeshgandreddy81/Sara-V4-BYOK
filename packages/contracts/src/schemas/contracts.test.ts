@@ -560,3 +560,23 @@ test("Chat preferences schemas bound custom instruction length", () => {
     false
   );
 });
+
+test("assistant message metadata keeps bounded turn sources", () => {
+  const parsed = AppendConversationMessageRequestSchema.parse({
+    id: "assistant-run-1",
+    role: "assistant",
+    content: "Answer.",
+    metadata: { sources: [{ title: "Doc", url: "https://example.com", snippet: "Hi" }] },
+  });
+  assert.deepEqual(parsed.metadata?.sources, [
+    { title: "Doc", url: "https://example.com", snippet: "Hi" },
+  ]);
+  assert.equal(
+    AppendConversationMessageRequestSchema.safeParse({
+      role: "assistant",
+      content: "Answer.",
+      metadata: { sources: Array.from({ length: 25 }, () => ({ title: "x" })) },
+    }).success,
+    false
+  );
+});

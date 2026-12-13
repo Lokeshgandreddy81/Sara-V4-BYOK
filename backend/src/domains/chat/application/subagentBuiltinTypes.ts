@@ -3,11 +3,27 @@ import path from "node:path";
 import net from "node:net";
 import { PROVIDER_CATALOG } from "@charan-interiors/contracts";
 import { createWorkspaceFileTools } from "./swarmWorkspaceTools.js";
+import { createDocumentTools, type ChatDocument } from "./documentTools.js";
 import { fetchProvider } from "../providers/llm.service.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 
 export type BuiltinSubagentTypeName =
-  "self" | "research" | "planner" | "ai-architect" | "deployment-expert" | "performance-optimizer";
+  | "self"
+  | "research"
+  | "planner"
+  | "ai-architect"
+  | "deployment-expert"
+  | "performance-optimizer"
+  | "repo-reader"
+  | "doc-analyst"
+  | "browser";
+
+/** Cites `path:line` or `path:start-end` so every claim can be checked against the workspace. */
+export const REPO_READER_TYPE_NAME = "repo-reader";
+/** Cites `name#page=N` against the documents attached to the chat turn. */
+export const DOC_ANALYST_TYPE_NAME = "doc-analyst";
+/** Browses only origins the user approves, one origin at a time. */
+export const BROWSER_TYPE_NAME = "browser";
 
 export interface BuiltinSubagentSpec {
   name: BuiltinSubagentTypeName;
@@ -92,6 +108,60 @@ export const BUILTIN_SUBAGENT_SPECS: readonly BuiltinSubagentSpec[] = [
     enableSubagentTools: false,
     defaultModelTier: "inherit",
     builtinToolNames: [],
+  },
+  {
+    name: "repo-reader",
+    description:
+      "Opt-in read-only repository reader: lists, searches and reads workspace files and cites " +
+      "path:line for every finding. It cannot write, run commands, browse or delegate. Use it " +
+      "to gather evidence before any write-enabled role.",
+    systemPrompt:
+      "You are a read-only repository reader. Use list_files, search_files and read_file to " +
+      "answer only from the workspace. Every finding must cite its evidence as `path:line` or " +
+      "`path:start-end`, using the L-numbers that read_file shows. Do not state anything you did " +
+      "not read; say what you could not find. You cannot modify files or run commands.",
+    enableWriteTools: false,
+    enableMcpTools: false,
+    enableSubagentTools: false,
+    defaultModelTier: "inherit",
+    builtinToolNames: ["list_files", "read_file", "search_files"],
+  },
+  {
+    name: "doc-analyst",
+    description:
+      "Opt-in read-only document analyst: reads the documents attached to this turn page by page " +
+      "and cites `name#page=N` for every finding. It cannot read the workspace, write, browse or " +
+      "delegate.",
+    systemPrompt:
+      "You are a read-only document analyst. Use list_documents and read_document_pages to answer " +
+      "only from the attached documents. Cite every finding as `<exact document name>#page=N` " +
+      "(or `#page=N-M`) using the page numbers the tool returns. Do not state anything you did " +
+      "not read; say which pages you could not check.",
+    enableWriteTools: false,
+    enableMcpTools: false,
+    enableSubagentTools: false,
+    defaultModelTier: "inherit",
+    builtinToolNames: ["list_documents", "read_document_pages"],
+  },
+  {
+    name: "browser",
+    description:
+      "Opt-in gated browser: opens public http(s) pages in a sandboxed tab, but only on sites " +
+      "the user approves (one approval per origin, per run). It can read, click and type on " +
+      "approved sites; it cannot upload files, take screenshots, read the workspace, write or " +
+      "delegate. Needs Ask permission mode.",
+    systemPrompt:
+      "You are a gated browser specialist. Use browser_navigate, browser_snapshot, browser_click " +
+      "and browser_type only for the assigned task. The user approves each new site (origin) " +
+      "before you can open or read it; if a site is refused, do not retry it or look for a " +
+      "mirror - report what you could not check. Report findings with the exact URL you read " +
+      "them on. Never enter passwords, payment details or personal data, and never bypass " +
+      "login, CAPTCHA or payment walls: stop and say the user must complete that step.",
+    enableWriteTools: false,
+    enableMcpTools: false,
+    enableSubagentTools: false,
+    defaultModelTier: "inherit",
+    builtinToolNames: ["browser_navigate", "browser_snapshot", "browser_click", "browser_type"],
   },
 ];
 
@@ -221,6 +291,7 @@ export const BUILTIN_TOOL_DEFINITIONS_BY_NAME: Record<
 };
 
 export interface BrowserHostFacts {
+  approvedOrigins?: string[];
   visitedOrigins: string[];
   blockedOrigins: Array<{ origin: string; reason: string }>;
   latestScreenshotPath?: string;
@@ -493,6 +564,21 @@ export async function generateImageWithGemini(params: {
   };
 }
 
+export type BrowserOriginApprover = (
+  request: { origin: string; url: string },
+  signal: AbortSignal
+) => Promise<{ approved: true } | { approved: false; reason: string }>;
+
+/** True when a browser specialist could actually start a browser in this runtime. */
+export function isBrowserRuntimeAvailable(
+  browserDriverFactory: (() => Promise<BrowserSubagentDriver>) | undefined
+): boolean {
+  return (
+    browserDriverFactory !== undefined ||
+    process.env["SUBAGENT_BROWSER_ENABLED"]?.trim().toLowerCase() === "true"
+  );
+}
+
 export interface BuiltinSubagentToolkit {
   toolDefinitions: Array<{
     name: string;
@@ -553,15 +639,31 @@ export function createBuiltinSubagentToolkit(params: {
   browserDriverFactory?: (() => Promise<BrowserSubagentDriver>) | undefined;
   imageGeneratorFn?: ImageGeneratorFn | undefined;
   googleImageCredential?: GoogleImageCredential | undefined;
+  documents?: readonly ChatDocument[] | undefined;
+  /**
+   * Asks the user before the browser opens or reads a new origin. Without it,
+   * every navigation is refused: browsing never proceeds unapproved.
+   */
+  approveBrowserOrigin?: BrowserOriginApprover | undefined;
 }): BuiltinSubagentToolkit {
   const allowed = new Set(params.authorizedToolNames);
+  const documentTools =
+    allowed.has("list_documents") || allowed.has("read_document_pages")
+      ? createDocumentTools(params.documents ?? [])
+      : null;
   const isBrowserCapable = [...allowed].some((name) => name.startsWith("browser_"));
   const browserSandboxDir = path.join(params.workspaceDir, "browser_sandbox");
   const uploadsDir = path.join(browserSandboxDir, "uploads");
   const referencesDir = path.join(browserSandboxDir, "references");
+  const canUpload = allowed.has("browser_upload");
   const visitedOrigins = new Set<string>();
+  const approvedOrigins = new Set<string>();
   const blockedOrigins: Array<{ origin: string; reason: string }> = [];
   let lastOrigin: string | null = null;
+  // Click, type, upload and screenshot act on the current page, so it must be approved.
+  let currentPageApproved = false;
+  const NOT_ON_APPROVED_PAGE =
+    "Error: The browser is not on a page the user approved. Navigate to an approved site first.";
   let latestScreenshotPath: string | undefined;
   let uploadsWipedOnCrossOrigin = 0;
   let gateStatus: BrowserGateReason | undefined;
@@ -581,6 +683,62 @@ export function createBuiltinSubagentToolkit(params: {
       .filter((tool) => allowed.has(tool.name))
       .map((tool) => [tool.name, tool])
   );
+
+  const ensureOriginApproved = async (
+    origin: string,
+    url: string,
+    signal: AbortSignal
+  ): Promise<{ approved: true } | { approved: false; reason: string }> => {
+    if (approvedOrigins.has(origin)) return { approved: true };
+    if (!params.approveBrowserOrigin) {
+      return {
+        approved: false,
+        reason:
+          "Browsing needs the user's approval for each site, and no approval channel is available in this run.",
+      };
+    }
+    const decision = await params.approveBrowserOrigin({ origin, url }, signal);
+    if (decision.approved) approvedOrigins.add(origin);
+    return decision;
+  };
+
+  const refuseOrigin = (origin: string, reason: string) => {
+    blockedOrigins.push({ origin, reason });
+    return {
+      content: JSON.stringify({
+        status: "blocked",
+        origin,
+        error: reason,
+        actionRequired:
+          "Do not retry this site or a mirror of it. Report what you could not check because it was not approved.",
+      }),
+      isError: true,
+    };
+  };
+
+  /** Admits the page the browser actually shows (after redirects or clicks) or refuses it. */
+  const admitPage = async (
+    pageUrl: string,
+    signal: AbortSignal
+  ): Promise<
+    { ok: true; origin: string } | { ok: false; refusal: ReturnType<typeof refuseOrigin> }
+  > => {
+    const check = validateBrowserUrl(pageUrl);
+    const origin = safeOriginOf(pageUrl);
+    if (!check.ok) {
+      currentPageApproved = false;
+      return { ok: false, refusal: refuseOrigin(origin, check.error) };
+    }
+    const approval = await ensureOriginApproved(origin, check.url, signal);
+    if (!approval.approved) {
+      currentPageApproved = false;
+      return { ok: false, refusal: refuseOrigin(origin, approval.reason) };
+    }
+    currentPageApproved = true;
+    visitedOrigins.add(origin);
+    lastOrigin = origin;
+    return { ok: true, origin };
+  };
 
   let activeBrowserDriver: BrowserSubagentDriver | null = null;
   const getBrowserDriver = async (): Promise<BrowserSubagentDriver> => {
@@ -604,11 +762,16 @@ export function createBuiltinSubagentToolkit(params: {
     const def = BUILTIN_TOOL_DEFINITIONS_BY_NAME[name];
     if (def) toolDefinitions.push(def);
   }
+  for (const def of documentTools?.definitions ?? []) {
+    if (allowed.has(def.name)) toolDefinitions.push(def);
+  }
 
   return {
     toolDefinitions,
     async execute(toolName, input, signal) {
       if (!allowed.has(toolName)) return null;
+      const documentResult = documentTools?.execute(toolName, input) ?? null;
+      if (documentResult) return documentResult;
       try {
         const wsTool = workspaceByName.get(toolName as "list_files" | "read_file" | "search_files");
         if (wsTool) {
@@ -648,8 +811,6 @@ export function createBuiltinSubagentToolkit(params: {
         }
 
         if (toolName === "browser_navigate") {
-          await fs.mkdir(uploadsDir, { recursive: true });
-          await fs.mkdir(referencesDir, { recursive: true });
           const rawUrl = String(input["url"] ?? "");
           const check = validateBrowserUrl(rawUrl);
           if (!check.ok) {
@@ -660,15 +821,23 @@ export function createBuiltinSubagentToolkit(params: {
             };
           }
           const nextOrigin = safeOriginOf(check.url);
-          if (lastOrigin && lastOrigin !== nextOrigin) {
-            await wipeUploadsDir();
-            uploadsWipedOnCrossOrigin += 1;
+          // Ask before the browser touches the site, not after.
+          const approval = await ensureOriginApproved(nextOrigin, check.url, signal);
+          if (!approval.approved) return refuseOrigin(nextOrigin, approval.reason);
+          if (canUpload) {
+            await fs.mkdir(uploadsDir, { recursive: true });
+            await fs.mkdir(referencesDir, { recursive: true });
+            if (lastOrigin && lastOrigin !== nextOrigin) {
+              await wipeUploadsDir();
+              uploadsWipedOnCrossOrigin += 1;
+            }
           }
           const driver = await getBrowserDriver();
           const result = await driver.navigate(check.url, signal);
-          const finalOrigin = safeOriginOf(result.url);
-          visitedOrigins.add(finalOrigin);
-          lastOrigin = finalOrigin;
+          // A redirect may land elsewhere: that origin needs its own approval.
+          const landed = await admitPage(result.url, signal);
+          if (!landed.ok) return landed.refusal;
+          const finalOrigin = landed.origin;
           const gate = detectBrowserGate(result.url, result.title, "");
           if (gate) {
             gateStatus = gate.status;
@@ -685,6 +854,16 @@ export function createBuiltinSubagentToolkit(params: {
             };
           }
           return { content: JSON.stringify({ status: "ok", ...result }) };
+        }
+
+        if (
+          (toolName === "browser_upload" ||
+            toolName === "browser_click" ||
+            toolName === "browser_type" ||
+            toolName === "browser_screenshot") &&
+          !currentPageApproved
+        ) {
+          return { content: NOT_ON_APPROVED_PAGE, isError: true };
         }
 
         if (toolName === "browser_upload") {
@@ -727,10 +906,13 @@ export function createBuiltinSubagentToolkit(params: {
         }
 
         if (toolName === "browser_snapshot") {
+          if (!currentPageApproved) return { content: NOT_ON_APPROVED_PAGE, isError: true };
           const driver = await getBrowserDriver();
           const snap = await driver.snapshot(signal);
+          // A click may have moved the tab to another origin; never return its content unapproved.
           if (snap.url) {
-            visitedOrigins.add(safeOriginOf(snap.url));
+            const landed = await admitPage(snap.url, signal);
+            if (!landed.ok) return landed.refusal;
           }
           const gate = detectBrowserGate(snap.url, snap.title, snap.text);
           if (gate) {
@@ -827,6 +1009,7 @@ export function createBuiltinSubagentToolkit(params: {
     getBrowserHostFacts: () =>
       isBrowserCapable
         ? {
+            approvedOrigins: [...approvedOrigins],
             visitedOrigins: [...visitedOrigins],
             blockedOrigins: [...blockedOrigins],
             ...(latestScreenshotPath ? { latestScreenshotPath } : {}),
@@ -835,7 +1018,7 @@ export function createBuiltinSubagentToolkit(params: {
           }
         : null,
     async dispose() {
-      if (isBrowserCapable) {
+      if (canUpload) {
         await fs.rm(uploadsDir, { recursive: true, force: true }).catch(() => undefined);
       }
       if (activeBrowserDriver) {

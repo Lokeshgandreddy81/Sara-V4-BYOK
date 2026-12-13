@@ -1,3 +1,4 @@
+import fs from "node:fs/promises";
 import {
   createSpecialistBudget,
   normalizeSpecialistUsage,
@@ -24,7 +25,10 @@ import {
   SCHEDULE_TOOL_DEFINITION,
   createScheduleCoordinator,
   createSwarmStallMonitor,
+  executeManageSchedulesWithDurable,
+  getDefaultDaemonScheduleDirectory,
   getDefaultDaemonSchedulePersister,
+  type DaemonScheduleDirectory,
   type DaemonSchedulePersister,
   type ScheduledModel,
   type ScheduleRecord,
@@ -34,6 +38,8 @@ import {
   INVOKE_SUBAGENT_TOOL_DEFINITION,
   SubagentTypeRegistry,
   cleanupSubagentWorkspace,
+  describeSubagentWorkspace,
+  describeSubagentWorkspaceCleanup,
   normalizeSubagentModelTier,
   normalizeSubagentTypeName,
   inferProviderFromModel,
@@ -42,6 +48,11 @@ import {
   resolveDefaultSubagentTier,
   resolveSubagentModelTarget,
   type SkillSubagentSpecInput,
+  describeCitationCheck,
+  isSubagentModelTier,
+  suggestSubagentType,
+  verifyRepositoryCitations,
+  SUBAGENT_MODEL_TIERS,
   type SubagentDecisionAxis,
   type SubagentDefinition,
   type SubagentRecord,
@@ -49,11 +60,31 @@ import {
 import { createDoomLoopGuard, type DoomLoopGuard } from "./doomLoopGuard.js";
 import {
   filterSpecialistCoordinationTools,
+  filterSpecialistTools,
+  GATED_BROWSER_TOOL_NAMES,
+  isBudgetedReadTool,
   isSpecialistCoordinationTool,
+  isSpecialistToolAllowed,
+  READ_ONLY_DOCUMENT_TOOL_NAMES,
+  READ_ONLY_WORKSPACE_TOOL_NAMES,
 } from "./subagentToolPolicy.js";
-import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import {
+  describeDocumentCitationCheck,
+  usableDocuments,
+  verifyDocumentCitations,
+  type ChatDocument,
+} from "./documentTools.js";
+import {
+  BROWSER_ORIGIN_APPROVAL_KEY,
+  type RunPermissionCoordinator,
+} from "./toolPermissionGate.js";
+import {
+  BROWSER_TYPE_NAME,
   createBuiltinSubagentToolkit,
+  DOC_ANALYST_TYPE_NAME,
+  isBrowserRuntimeAvailable,
+  type BrowserOriginApprover,
+  REPO_READER_TYPE_NAME,
   type BrowserSubagentDriver,
   type GoogleImageCredential,
   type ImageGeneratorFn,
@@ -166,6 +197,21 @@ export const ORCHESTRATION_SUBAGENT_TOOLS = [
 ] as const;
 
 const WRITE_TOOL_NAMES = new Set(["Write", "Edit", "Bash", "SendUserFile", "write_scratch"]);
+
+/** Tools that start or talk to other agents. Direct mode neither offers nor runs them. */
+export const DELEGATION_TOOL_NAMES: ReadonlySet<string> = new Set([
+  "Subagent",
+  "define_subagent",
+  "invoke_subagent",
+  "send_message",
+  "manage_subagents",
+  "swarm",
+  "swarm_board_post",
+  "swarm_board_read",
+]);
+export const DIRECT_MODE_DELEGATION_ERROR =
+  "Error: Blocked in Direct mode, which never delegates to other agents (including workflow " +
+  "agent() tasks). Do the work yourself, or ask the user to switch to Auto or Swarm mode.";
 const CORE_SUBAGENT_TOOL_NAMES = new Set<string>(CORE_SUBAGENT_TOOLS.map((t) => t.name));
 const MAX_SUBAGENT_DEPTH = 3;
 const MAX_SUBAGENTS_PER_CONVERSATION = 48;
@@ -238,6 +284,20 @@ function isAbortError(err: unknown): boolean {
   return err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError");
 }
 
+/** True when the directory holds at least one non-hidden file (bounded walk). */
+async function hasVisibleFile(dir: string, budget = { entries: 2_000 }): Promise<boolean> {
+  const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+  for (const entry of entries) {
+    if (--budget.entries < 0) return false;
+    if (entry.name.startsWith(".") || entry.isSymbolicLink()) continue;
+    if (entry.isFile()) return true;
+    if (entry.isDirectory() && (await hasVisibleFile(path.join(dir, entry.name), budget))) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function getToolName(tool: unknown): string {
   if (!tool || typeof tool !== "object" || !("name" in tool)) return "";
   return typeof (tool as { name?: unknown }).name === "string"
@@ -287,10 +347,16 @@ export interface AnthropicSubagentLoopParams {
 
 export interface CreateAnthropicCustomToolExecutorParams {
   upstreamModelId: string;
+  /** Documents attached to this chat turn; readable only by types granted document tools. */
+  documents?: readonly ChatDocument[] | undefined;
+  /** Direct mode: delegation tools are neither declared nor executed. */
+  delegationDisabled?: boolean | undefined;
   parentCatalogModelId?: string | undefined;
   scheduledModel?: ScheduledModel | undefined;
   providerId?: ProviderId | undefined;
   conversationId: string;
+  /** The parent chat run; children persist it as `parent_run_id`. A unique ID is generated when absent. */
+  runId?: string | undefined;
   apiKey?: string | undefined;
   baseUrl?: string | undefined;
   userId?: string | null | undefined;
@@ -332,6 +398,7 @@ export interface CreateAnthropicCustomToolExecutorParams {
   stallCheckIntervalMs?: number | undefined;
   stallThresholdMs?: number | undefined;
   persistDaemonCron?: DaemonSchedulePersister | undefined;
+  daemonScheduleDirectory?: DaemonScheduleDirectory | undefined;
   runWorkflowLlm?: CreateWorkflowToolExecutorParams["runLlmTask"] | undefined;
   runToolLoop: (params: AnthropicSubagentLoopParams) => Promise<{
     finalText: string;
@@ -415,7 +482,12 @@ interface ManagedSubagentInstance extends SteerableSubagentInstance {
   completionWaiters: Set<(record: SubagentRecord) => void>;
   persistentToolkit?: ReturnType<typeof createBuiltinSubagentToolkit> | null;
   suppressParentWakeup?: boolean;
+  /** Workspace reads so far, bounded by SPECIALIST_READ_BUDGET. */
+  workspaceReads?: { calls: number; chars: number };
 }
+
+/** Per-specialist ceiling on workspace reads, so a reader cannot walk the whole repository. */
+export const SPECIALIST_READ_BUDGET = { calls: 40, chars: 300_000 } as const;
 
 export interface SubagentRunBudgetSnapshot {
   tokensUsed: number;
@@ -471,7 +543,6 @@ export interface SubagentToolCoordinator {
  * - reactive wakeup notifications without polling
  */
 const BLOCKED_LEGACY_SUBAGENT_TYPES = new Set([
-  "browser",
   "computer",
   "bash",
   "shell",
@@ -484,6 +555,9 @@ export function createSubagentToolCoordinator(
   params: CreateAnthropicCustomToolExecutorParams
 ): SubagentToolCoordinator {
   const timeoutMs = params.timeoutMs ?? 90_000;
+  // Each attempt gets its own parent ID so overlapping or retried runs in one
+  // conversation never share child rows, stop requests or recovery joins.
+  const parentRunId = params.runId?.trim() || `run-${randomUUID()}`;
   const providerCircuitBreaker = params.providerCircuitBreaker ?? defaultProviderCircuitBreaker;
   // Breaker state is isolated per (userId, providerId) so tenants never trip each other.
   const breakerScope = { userId: params.userId };
@@ -849,7 +923,7 @@ export function createSubagentToolCoordinator(
   };
 
   const uiProjector = createSubagentUiProjector({
-    swarmId: params.conversationId,
+    swarmId: parentRunId,
     onProgress: params.onProgress,
     ...(params.subagentPersistence ? { persistence: params.subagentPersistence } : {}),
   });
@@ -989,7 +1063,9 @@ export function createSubagentToolCoordinator(
 
   const getToolDefinitions = () => [
     ...ORCHESTRATION_SUBAGENT_TOOLS.filter(
-      (tool) => tool.name !== "run_workflow" || isLocalWorkflowEnabled()
+      (tool) =>
+        (tool.name !== "run_workflow" || isLocalWorkflowEnabled()) &&
+        !(params.delegationDisabled && DELEGATION_TOOL_NAMES.has(tool.name))
     ).map((tool) => (tool.name === "invoke_subagent" ? buildDynamicInvokeDefinition() : tool)),
     ...coordinatorArtifactToolDefs,
   ];
@@ -999,7 +1075,8 @@ export function createSubagentToolCoordinator(
     toolName: string,
     toolInput: Record<string, unknown>,
     signal: AbortSignal,
-    run: () => Promise<{ content: string; isError?: boolean }>
+    run: () => Promise<{ content: string; isError?: boolean }>,
+    options: { originGated?: boolean } = {}
   ): Promise<{ content: string; isError?: boolean }> => {
     const loopCheck = doomLoopGuard.checkBeforeExecute(toolName, toolInput);
     if (loopCheck.blocked) {
@@ -1009,7 +1086,8 @@ export function createSubagentToolCoordinator(
       };
     }
 
-    if (params.permissionCoordinator) {
+    // Origin-gated browser tools ask once per site inside the toolkit instead of per call.
+    if (params.permissionCoordinator && !options.originGated) {
       const permDecision = await params.permissionCoordinator.evaluateToolCall(
         toolName,
         toolInput,
@@ -1046,7 +1124,13 @@ export function createSubagentToolCoordinator(
     const explicitlyAllowedWriteNames = new Set(definition.builtinToolNames ?? []);
     const addTool = (tool: unknown) => {
       const name = getToolName(tool);
-      if (!name || !isSpecialistCoordinationTool(name) || seenNames.has(name)) return;
+      if (
+        !name ||
+        !isSpecialistToolAllowed(name, definition.builtinToolNames ?? []) ||
+        seenNames.has(name)
+      ) {
+        return;
+      }
       if (
         WRITE_TOOL_NAMES.has(name) &&
         !definition.enableWriteTools &&
@@ -1081,15 +1165,99 @@ export function createSubagentToolCoordinator(
     return allowed;
   };
 
-  const releaseInstanceResources = async (inst: ManagedSubagentInstance): Promise<boolean> => {
+  // One decision per origin per run, shared by every browser specialist in it.
+  const browserOriginDecisions = new Map<
+    string,
+    { approved: true } | { approved: false; reason: string }
+  >();
+  const approveBrowserOrigin: BrowserOriginApprover = async ({ origin }, signal) => {
+    const known = browserOriginDecisions.get(origin);
+    if (known) return known;
+    if (!params.permissionCoordinator?.interactive) {
+      return {
+        approved: false,
+        reason:
+          "Browsing needs the user's approval for each site, which requires Ask permission mode.",
+      };
+    }
+    const decision = await params.permissionCoordinator.evaluateToolCall(
+      "browser_navigate",
+      { [BROWSER_ORIGIN_APPROVAL_KEY]: origin },
+      { signal, alwaysAsk: true }
+    );
+    const result =
+      decision.decision === "allow"
+        ? ({ approved: true } as const)
+        : ({ approved: false, reason: decision.reason } as const);
+    // An aborted wait is not the user's answer, so it can be asked again.
+    if (!signal.aborted) browserOriginDecisions.set(origin, result);
+    return result;
+  };
+
+  /**
+   * The tools a specialist of this type would actually receive at this depth,
+   * built the same way as a launch, so the lead sees real capabilities first.
+   */
+  const describeSpecialistCapabilities = async (definition: SubagentDefinition, depth: number) => {
+    const toolkit = createBuiltinSubagentToolkit({
+      authorizedToolNames: definition.builtinToolNames ?? [],
+      conversationId: params.conversationId,
+      workspaceDir: parentWorkspaceDir,
+      webSearchFn: params.webSearchFn,
+      browserDriverFactory: params.browserDriverFactory,
+      imageGeneratorFn: params.imageGeneratorFn,
+      documents: params.documents,
+    });
+    try {
+      const scratch = createAgentScratchTools({
+        conversationId: params.conversationId,
+        agentId: "capability-preview",
+      }).filter((tool) => definition.enableWriteTools || tool.name !== "write_scratch");
+      const artifacts = createSharedArtifactTools({
+        store: sharedArtifactStore,
+        author: "preview",
+      });
+      const tools = filterSpecialistTools(
+        [
+          ...buildToolsForSubagent(definition, depth, toolkit.toolDefinitions),
+          ...scratch.map((tool) => ({ name: tool.name })),
+          ...artifacts.map((tool) => ({ name: tool.name })),
+        ],
+        definition.builtinToolNames ?? []
+      );
+      const names = tools.map((tool) => getToolName(tool)).filter((name): name is string => !!name);
+      return {
+        tools: names,
+        workspace: names.some((name) => READ_ONLY_WORKSPACE_TOOL_NAMES.has(name))
+          ? ("read-only" as const)
+          : ("none" as const),
+        documents: names.some((name) => READ_ONLY_DOCUMENT_TOOL_NAMES.has(name))
+          ? ("read-only" as const)
+          : ("none" as const),
+        canWriteFiles: names.some((name) => WRITE_TOOL_NAMES.has(name) && name !== "write_scratch"),
+        canSearchWeb: names.includes("web_search"),
+        canBrowse: names.some((name) => name.startsWith("browser_")),
+        browsing: names.some((name) => GATED_BROWSER_TOOL_NAMES.has(name))
+          ? ("approval-per-origin" as const)
+          : ("none" as const),
+        canUseMcp: names.some((name) => isMcpToolName(name)),
+        canDelegate: names.includes("invoke_subagent"),
+      };
+    } finally {
+      await toolkit.dispose().catch(() => undefined);
+    }
+  };
+
+  const releaseInstanceResources = async (
+    inst: ManagedSubagentInstance
+  ): Promise<ReturnType<typeof describeSubagentWorkspaceCleanup>> => {
     if (inst.persistentToolkit) {
       const toolkitToClose = inst.persistentToolkit;
       inst.persistentToolkit = null;
       await toolkitToClose.dispose().catch(() => undefined);
     }
-    let deletedWorkspace = false;
     if (inst.record.workspaceMode !== "inherit" && inst.record.isolatedRootDir) {
-      await cleanupSubagentWorkspace(
+      const cleanup = await cleanupSubagentWorkspace(
         {
           mode: inst.record.workspaceMode,
           workspaceDir: inst.record.workspaceDir,
@@ -1100,10 +1268,9 @@ export function createSubagentToolCoordinator(
         },
         parentWorkspaceDir
       );
-      deletedWorkspace = true;
+      return describeSubagentWorkspaceCleanup(cleanup, sandboxBaseDir);
     }
-
-    return deletedWorkspace;
+    return { deletedWorkspace: false };
   };
 
   const stopInstance = (inst: ManagedSubagentInstance) => {
@@ -1129,7 +1296,11 @@ export function createSubagentToolCoordinator(
     targetId: string,
     callerParentAgentId: string | null,
     forceAll = false
-  ): Promise<{ killed: boolean; reason?: string; deletedWorkspace?: boolean }> => {
+  ): Promise<
+    { killed: boolean; reason?: string } & Partial<
+      ReturnType<typeof describeSubagentWorkspaceCleanup>
+    >
+  > => {
     const inst = instances.get(targetId);
     if (!inst) return { killed: false, reason: "not_found" };
     if (!forceAll && inst.record.parentAgentId !== callerParentAgentId) {
@@ -1144,7 +1315,7 @@ export function createSubagentToolCoordinator(
     }
 
     stopInstance(inst);
-    const deletedWorkspace = await releaseInstanceResources(inst);
+    const workspaceCleanup = await releaseInstanceResources(inst);
 
     params.onProgress?.({
       type: "activity",
@@ -1167,7 +1338,7 @@ export function createSubagentToolCoordinator(
       });
     }
 
-    return { killed: true, deletedWorkspace };
+    return { killed: true, ...workspaceCleanup };
   };
 
   const agentAccountingPayload = (record: SubagentRecord) => ({
@@ -1248,7 +1419,7 @@ export function createSubagentToolCoordinator(
       input_schema: tool.inputSchema,
     }));
 
-    const keepPersistentToolkit = inst.definition.name === "browser";
+    const keepPersistentToolkit = inst.definition.name === BROWSER_TYPE_NAME;
     const builtinToolkit =
       (keepPersistentToolkit ? inst.persistentToolkit : null) ??
       createBuiltinSubagentToolkit({
@@ -1259,6 +1430,8 @@ export function createSubagentToolCoordinator(
         browserDriverFactory: params.browserDriverFactory,
         imageGeneratorFn: params.imageGeneratorFn,
         googleImageCredential,
+        documents: params.documents,
+        approveBrowserOrigin,
       });
     if (keepPersistentToolkit && !inst.persistentToolkit) {
       inst.persistentToolkit = builtinToolkit;
@@ -1269,11 +1442,10 @@ export function createSubagentToolCoordinator(
       inst.record.depth,
       builtinToolkit.toolDefinitions
     );
-    const tools = filterSpecialistCoordinationTools([
-      ...baseTools,
-      ...scratchToolDefinitions,
-      ...subagentArtifactToolDefinitions,
-    ]);
+    const tools = filterSpecialistTools(
+      [...baseTools, ...scratchToolDefinitions, ...subagentArtifactToolDefinitions],
+      inst.definition.builtinToolNames ?? []
+    );
 
     const runPromise = (async () => {
       let slotAcquired = false;
@@ -1382,7 +1554,9 @@ export function createSubagentToolCoordinator(
                   consumePendingNotifications: () => drainNotifications(inst.record.conversationId),
                   waitForPendingWakeup: (sig) => waitForWakeup(inst.record.conversationId, sig),
                   executeCustomTool: async (toolName, toolInput) => {
-                    if (!isSpecialistCoordinationTool(toolName)) {
+                    if (
+                      !isSpecialistToolAllowed(toolName, inst.definition.builtinToolNames ?? [])
+                    ) {
                       return {
                         content: `Tool '${toolName}' is unavailable to specialists in this release.`,
                         isError: true,
@@ -1415,6 +1589,20 @@ export function createSubagentToolCoordinator(
                         isError: true,
                       };
                     }
+                    const isWorkspaceRead = isBudgetedReadTool(toolName);
+                    if (isWorkspaceRead) {
+                      const reads = (inst.workspaceReads ??= { calls: 0, chars: 0 });
+                      if (
+                        reads.calls >= SPECIALIST_READ_BUDGET.calls ||
+                        reads.chars >= SPECIALIST_READ_BUDGET.chars
+                      ) {
+                        return {
+                          content: `Error: Read budget reached (${SPECIALIST_READ_BUDGET.calls} workspace reads or ${SPECIALIST_READ_BUDGET.chars} characters). Answer from what you have read and say what you could not check.`,
+                          isError: true,
+                        };
+                      }
+                      reads.calls += 1;
+                    }
                     return executeGuardedChildTool(
                       doomLoopGuard,
                       toolName,
@@ -1427,6 +1615,9 @@ export function createSubagentToolCoordinator(
                           combinedSignal
                         );
                         if (builtinResult !== null) {
+                          if (isWorkspaceRead && inst.workspaceReads) {
+                            inst.workspaceReads.chars += builtinResult.content.length;
+                          }
                           return builtinResult;
                         }
                         const mcpBinding = mcpByName.get(toolName);
@@ -1502,6 +1693,11 @@ export function createSubagentToolCoordinator(
                           conversationId: inst.record.conversationId,
                           signal: combinedSignal,
                         });
+                      },
+                      {
+                        originGated:
+                          GATED_BROWSER_TOOL_NAMES.has(toolName) &&
+                          (inst.definition.builtinToolNames ?? []).includes(toolName),
                       }
                     );
                   },
@@ -1754,6 +1950,31 @@ export function createSubagentToolCoordinator(
           }
           inst.messages.push({ role: "assistant", content: subResult.finalText });
           inst.record.summary = subResult.finalText.slice(0, 2_000);
+          if (inst.definition.name === REPO_READER_TYPE_NAME) {
+            // Evidence the lead can rely on: each cited path:line is checked
+            // against the workspace the reader actually read.
+            // A revision pins a citation only when the read files match that commit.
+            const provenance = inst.record.workspaceProvenance;
+            const cleanAtRevision =
+              provenance?.uncommittedChanges === "excluded" ||
+              (provenance?.parentModifiedFiles === 0 && provenance.parentUntrackedFiles === 0);
+            const check = await verifyRepositoryCitations(
+              inst.record.workspaceDir,
+              subResult.finalText,
+              cleanAtRevision ? provenance?.baseRevision : undefined
+            );
+            inst.record.evidence = check.evidence;
+            const note = describeCitationCheck(
+              check,
+              cleanAtRevision ? provenance?.baseRevision : undefined
+            );
+            inst.record.summary = `${inst.record.summary}\n\n${note}`;
+          }
+          if (inst.definition.name === DOC_ANALYST_TYPE_NAME) {
+            const citations = verifyDocumentCitations(params.documents ?? [], subResult.finalText);
+            inst.record.documentEvidence = citations;
+            inst.record.summary = `${inst.record.summary}\n\n${describeDocumentCitationCheck(citations)}`;
+          }
           inst.record.assessment = extractSubagentAssessment(
             subResult.finalText,
             inst.record.decisionAxis
@@ -2094,6 +2315,10 @@ export function createSubagentToolCoordinator(
     callerParentAgentId: string | null,
     callSignal?: AbortSignal
   ): Promise<{ content: string; isError?: boolean }> => {
+    // Workflow agent() tasks also arrive here as invoke_subagent.
+    if (params.delegationDisabled && DELEGATION_TOOL_NAMES.has(name)) {
+      return { content: DIRECT_MODE_DELEGATION_ERROR, isError: true };
+    }
     if (name === "Subagent") {
       return executeLegacySubagent(input);
     }
@@ -2151,21 +2376,28 @@ export function createSubagentToolCoordinator(
       }
 
       const rawTypeInput = typeof input["TypeName"] === "string" ? input["TypeName"].trim() : "";
+      // An omitted TypeName means the general "self" specialist; a named one must exist.
       const typeName = rawTypeInput ? normalizeSubagentTypeName(rawTypeInput) : "self";
-      let definition = typeName ? typeRegistry.get(typeName) : undefined;
-      if (
-        !definition &&
-        (!rawTypeInput || !BLOCKED_LEGACY_SUBAGENT_TYPES.has(rawTypeInput.toLowerCase()))
-      ) {
-        definition = typeRegistry.get("self");
-      }
+      const definition = typeName ? typeRegistry.get(typeName) : undefined;
       if (!definition) {
-        const available = typeRegistry
-          .list()
-          .map((d) => d.name)
-          .join(", ");
+        const names = typeRegistry.list().map((d) => d.name);
+        const suggestion = suggestSubagentType(rawTypeInput, names);
+        const blocked = BLOCKED_LEGACY_SUBAGENT_TYPES.has(rawTypeInput.toLowerCase())
+          ? " That capability is not available to specialists."
+          : "";
         return {
-          content: `Error: Unknown subagent TypeName '${String(input["TypeName"] ?? "")}'. Available types: ${available}.`,
+          content:
+            `Error: Unknown subagent TypeName '${rawTypeInput.slice(0, 64)}'.${blocked}` +
+            `${suggestion ? ` Did you mean '${suggestion}'?` : ""} Available types: ${names.join(", ")}. ` +
+            "Call manage_subagents with Action='types' to see each type's tools before launching.",
+          isError: true,
+        };
+      }
+      if (input["Model"] !== undefined && !isSubagentModelTier(input["Model"])) {
+        return {
+          content:
+            `Error: Unsupported Model '${String(input["Model"]).slice(0, 64)}'. ` +
+            `Use one of: ${SUBAGENT_MODEL_TIERS.join(", ")}.`,
           isError: true,
         };
       }
@@ -2268,6 +2500,42 @@ export function createSubagentToolCoordinator(
       asyncSubagentCounter += 1;
       const subagentConvId = `sub-${asyncSubagentCounter}-${randomUUID().slice(0, 8)}`;
       const callerWorkspaceDir = parentInstance?.record.workspaceDir ?? parentWorkspaceDir;
+      if (
+        (definition.builtinToolNames ?? []).some((name) => READ_ONLY_WORKSPACE_TOOL_NAMES.has(name))
+      ) {
+        if (!(await hasVisibleFile(callerWorkspaceDir))) {
+          return {
+            content: `Error: '${definition.name}' reads the workspace, but the workspace is empty. Add or upload files first, or use a context-only type.`,
+            isError: true,
+          };
+        }
+      }
+      if (
+        (definition.builtinToolNames ?? []).some((name) =>
+          READ_ONLY_DOCUMENT_TOOL_NAMES.has(name)
+        ) &&
+        usableDocuments(params.documents ?? []).length === 0
+      ) {
+        return {
+          content: `Error: '${definition.name}' reads attached documents, but none are attached to this turn. Ask the user to attach the document, or use a context-only type.`,
+          isError: true,
+        };
+      }
+      if ((definition.builtinToolNames ?? []).some((name) => GATED_BROWSER_TOOL_NAMES.has(name))) {
+        if (!isBrowserRuntimeAvailable(params.browserDriverFactory)) {
+          return {
+            content: `Error: '${definition.name}' needs a browser, and browsing is not enabled on this server.`,
+            isError: true,
+          };
+        }
+        if (!params.permissionCoordinator?.interactive) {
+          return {
+            content: `Error: '${definition.name}' asks the user to approve each site, which needs Ask permission mode. Ask the user to switch to Ask mode, or answer without browsing.`,
+            isError: true,
+          };
+        }
+      }
+      const capabilities = await describeSpecialistCapabilities(definition, depth);
       const workspaceHandle = await prepareSubagentWorkspace({
         mode: workspaceMode,
         parentBaseDir: sandboxBaseDir,
@@ -2292,8 +2560,9 @@ export function createSubagentToolCoordinator(
         ...(modelResolution.pricingVersion
           ? { pricingVersion: modelResolution.pricingVersion }
           : {}),
-        workspaceMode,
+        workspaceMode: workspaceHandle.mode,
         workspaceDir: workspaceHandle.workspaceDir,
+        workspaceProvenance: workspaceHandle.provenance,
         ...(workspaceHandle.isolatedRootDir
           ? { isolatedRootDir: workspaceHandle.isolatedRootDir }
           : {}),
@@ -2311,7 +2580,7 @@ export function createSubagentToolCoordinator(
           {
             timestamp: now,
             event: "invoked",
-            detail: `Invoked ${definition.name} (${role}) with model=${modelTier} workspace=${workspaceMode}.`,
+            detail: `Invoked ${definition.name} (${role}) with model=${modelTier} workspace=${workspaceHandle.mode}${workspaceHandle.provenance.fallback ? ` (fallback from worktree: ${workspaceHandle.provenance.fallback.reason})` : ""}.`,
           },
         ],
       };
@@ -2357,7 +2626,9 @@ export function createSubagentToolCoordinator(
           role,
           modelTier,
           resolvedModel,
-          workspace: workspaceMode,
+          workspace: workspaceHandle.mode,
+          workspaceDetails: describeSubagentWorkspace(workspaceHandle.provenance),
+          capabilities,
           note:
             instance.record.status === "queued"
               ? "Subagent queued for a concurrency slot."
@@ -2542,6 +2813,23 @@ export function createSubagentToolCoordinator(
 
     if (name === "manage_subagents") {
       const action = input["Action"];
+      if (action === "types") {
+        const parentDepth = callerParentAgentId
+          ? (instances.get(callerParentAgentId)?.record.depth ?? 0)
+          : 0;
+        const types = [];
+        for (const definition of typeRegistry.list()) {
+          types.push({
+            typeName: definition.name,
+            description: definition.description,
+            ...(definition.isSkillAgent && definition.skillName
+              ? { skill: definition.skillName }
+              : {}),
+            capabilities: await describeSpecialistCapabilities(definition, parentDepth + 1),
+          });
+        }
+        return { content: JSON.stringify({ types }) };
+      }
       if (action === "list") {
         const direct = getDirectChildren(callerParentAgentId).map((inst) => ({
           conversationId: inst.record.conversationId,
@@ -2556,6 +2844,10 @@ export function createSubagentToolCoordinator(
           ...(inst.record.summary ? { summary: inst.record.summary } : {}),
           ...(inst.record.error ? { error: inst.record.error } : {}),
           ...(inst.record.subtreeStillRunning ? { subtreeStillRunning: true } : {}),
+          ...(inst.record.evidence?.length ? { evidence: inst.record.evidence } : {}),
+          ...(inst.record.documentEvidence?.length
+            ? { documentEvidence: inst.record.documentEvidence }
+            : {}),
         }));
         return { content: JSON.stringify({ subagents: direct }) };
       }
@@ -2678,7 +2970,7 @@ export function createSubagentToolCoordinator(
             conversationId: params.conversationId,
           });
           if (persisted?.taskId) {
-            scheduleRecord.persistedTaskId = persisted.taskId;
+            scheduleCoordinator.markPersisted(scheduleRecord.scheduleId, persisted.taskId);
             return {
               content: JSON.stringify({
                 ...parsed,
@@ -2706,7 +2998,13 @@ export function createSubagentToolCoordinator(
           isError: true,
         };
       }
-      return scheduleCoordinator.executeManageSchedulesTool(input);
+      return await executeManageSchedulesWithDurable({
+        coordinator: scheduleCoordinator,
+        directory: params.daemonScheduleDirectory ?? getDefaultDaemonScheduleDirectory(),
+        userId: params.userId ?? undefined,
+        conversationId: params.conversationId,
+        input,
+      });
     }
 
     if (name === "ask_question") {
@@ -3083,8 +3381,9 @@ export function createSubagentToolCoordinator(
 
   const unregisterActiveSwarm = params.userId
     ? registerActiveSwarm({
-        swarmId: params.conversationId,
+        swarmId: parentRunId,
         userId: params.userId,
+        conversationId: params.conversationId,
         persistence: params.subagentPersistence,
         cancelAgent: (agentId) => {
           const inst = instances.get(agentId);

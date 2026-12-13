@@ -305,6 +305,8 @@ export interface AgentSessionRequest {
   onDelta?: ((delta: string) => void) | undefined;
   onToolEvent?: ((event: AgentSessionToolActivity) => void) | undefined;
   onWrapUp?: ((reason: "step_limit" | "call_limit" | "wrap_up_reserve") => void) | undefined;
+  /** Drains user steering for this agent; called before each model call. */
+  consumeSteeringNotes?: (() => string[]) | undefined;
 }
 
 interface AgentReleaseDecision {
@@ -1222,6 +1224,9 @@ async function runAgentSwarmOrchestrationInternal(
       ? registerActiveSwarm({
           swarmId,
           userId: params.userId,
+          conversationId: params.payload.conversationId,
+          // Fixed-mode specialists run one prompt each and cannot take messages.
+          hasAgent: (agentId) => agents.some((candidate) => candidate.id === agentId),
           cancelAgent: (agentId) => {
             const agent = agents.find((candidate) => candidate.id === agentId);
             if (!agent) return "not_found";

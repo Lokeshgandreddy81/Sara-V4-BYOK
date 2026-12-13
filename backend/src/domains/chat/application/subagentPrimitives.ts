@@ -11,8 +11,37 @@ const execFileAsync = promisify(execFile);
 export const SUBAGENT_MODEL_TIERS = ["inherit", "flash_lite", "flash", "pro"] as const;
 export type SubagentModelTier = (typeof SUBAGENT_MODEL_TIERS)[number];
 
-export const SUBAGENT_WORKSPACE_MODES = ["inherit", "branch", "share"] as const;
+export const SUBAGENT_WORKSPACE_MODES = ["inherit", "snapshot", "worktree"] as const;
 export type SubagentWorkspaceMode = (typeof SUBAGENT_WORKSPACE_MODES)[number];
+/** Earlier names, still accepted: "branch" was a copy, "share" a Git worktree. */
+const LEGACY_WORKSPACE_MODES: Record<string, SubagentWorkspaceMode> = {
+  branch: "snapshot",
+  share: "worktree",
+};
+export const SUBAGENT_WORKSPACE_DESCRIPTION =
+  "Workspace mode: inherit (default; works directly in your directory), snapshot (a copy of " +
+  "your files including uncommitted ones), or worktree (a Git worktree at your HEAD; " +
+  "uncommitted files are not included; falls back to snapshot outside a Git repository). " +
+  "Changes in snapshot/worktree workspaces are exported for review when the worker is removed.";
+
+export interface SubagentWorkspaceProvenance {
+  requestedMode: SubagentWorkspaceMode;
+  /** The mode actually used; differs from requestedMode only after a fallback. */
+  mode: SubagentWorkspaceMode;
+  basePath: string;
+  gitRepository: boolean;
+  baseRevision?: string;
+  /** How the parent's uncommitted (modified or untracked) files reach this workspace. */
+  uncommittedChanges: "shared" | "copied" | "excluded";
+  parentModifiedFiles?: number;
+  parentUntrackedFiles?: number;
+  /** Snapshot only: files left out by the copy limits. */
+  skippedFiles?: number;
+  fallback?: {
+    from: "worktree";
+    reason: "not_a_git_repository" | "no_commits" | "worktree_failed";
+  };
+}
 
 export type SubagentStatus = "queued" | "running" | "idle" | "completed" | "failed" | "killed";
 
@@ -43,6 +72,7 @@ export interface SubagentWorkspaceHandle {
   workspaceDir: string;
   isolatedRootDir?: string;
   isGitWorktree?: boolean;
+  provenance: SubagentWorkspaceProvenance;
 }
 
 export interface SubagentLogEntry {
@@ -82,6 +112,7 @@ export interface SubagentRecord {
   billedCostUsd?: number;
   workspaceMode: SubagentWorkspaceMode;
   workspaceDir: string;
+  workspaceProvenance?: SubagentWorkspaceProvenance;
   isolatedRootDir?: string;
   isGitWorktree?: boolean;
   status: SubagentStatus;
@@ -94,6 +125,16 @@ export interface SubagentRecord {
   handoffFrom?: string[];
   decisionAxis?: SubagentDecisionAxis;
   assessment?: SubagentAssessment;
+  /** Workspace reader types: each cited span, checked against the workspace at a revision. */
+  evidence?: RepositoryCitation[];
+  /** Document analysts: each cited page, checked against the attached documents. */
+  documentEvidence?: Array<{
+    citation: string;
+    document: string;
+    startPage: number;
+    endPage: number;
+    verified: boolean;
+  }>;
   usage?: {
     inputTokens: number;
     outputTokens: number;
@@ -162,8 +203,7 @@ export const INVOKE_SUBAGENT_TOOL_DEFINITION = {
       Workspace: {
         type: "string",
         enum: [...SUBAGENT_WORKSPACE_MODES],
-        description:
-          "Workspace mode: inherit (default), branch (isolated clone), or share (shared working copy).",
+        description: SUBAGENT_WORKSPACE_DESCRIPTION,
       },
       HandoffFrom: {
         type: "array",
@@ -226,13 +266,13 @@ export const SEND_MESSAGE_TOOL_DEFINITION = {
 export const MANAGE_SUBAGENTS_TOOL_DEFINITION = {
   name: "manage_subagents",
   description:
-    "Manage direct subagents of this conversation: 'list' active subagents, 'kill' specific ones, or 'kill_all'. Killing deletes branched/shared workspaces while preserving logs.",
+    "Manage direct subagents of this conversation: 'types' lists every specialist type with the tools it would actually get, 'list' shows active subagents, 'kill' stops specific ones, 'kill_all' stops all. Killing exports and removes snapshot/worktree workspaces while preserving logs.",
   input_schema: {
     type: "object",
     properties: {
       Action: {
         type: "string",
-        enum: ["list", "kill", "kill_all"],
+        enum: ["types", "list", "kill", "kill_all"],
         description: "Management action to perform.",
       },
       ConversationIds: {
@@ -314,6 +354,120 @@ export function normalizeSubagentTypeName(raw: unknown): string | null {
   return SAFE_TYPE_NAME_RE.test(trimmed) ? trimmed : null;
 }
 
+export function isSubagentModelTier(raw: unknown): raw is SubagentModelTier {
+  return typeof raw === "string" && (SUBAGENT_MODEL_TIERS as readonly string[]).includes(raw);
+}
+
+function editDistance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    let previous = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const current = row[j]!;
+      row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
+      previous = current;
+    }
+  }
+  return row[b.length]!;
+}
+
+/** The closest known type or alias to a mistyped TypeName, if one is near enough. */
+export function suggestSubagentType(raw: string, typeNames: readonly string[]): string | null {
+  const needle = raw.trim().toLowerCase();
+  if (!needle) return null;
+  const candidates = [...typeNames, ...Object.keys(SUBAGENT_TYPE_ALIASES)];
+  let best: { name: string; distance: number } | null = null;
+  for (const candidate of candidates) {
+    const lower = candidate.toLowerCase();
+    const distance =
+      lower.startsWith(needle) || needle.startsWith(lower) ? 1 : editDistance(needle, lower);
+    if (distance <= 2 && (!best || distance < best.distance)) best = { name: candidate, distance };
+  }
+  if (!best) return null;
+  return SUBAGENT_TYPE_ALIASES[best.name.toLowerCase()] ?? best.name;
+}
+
+export interface RepositoryCitation {
+  citation: string;
+  path: string;
+  startLine: number;
+  endLine: number;
+  verified: boolean;
+  /** The workspace's base commit, when it is a Git checkout. */
+  revision?: string;
+}
+
+export interface RepositoryCitationCheck {
+  verified: string[];
+  unverified: string[];
+  evidence: RepositoryCitation[];
+}
+
+const CITATION_RE = /([A-Za-z0-9_@./-]*[A-Za-z0-9_-]\.[A-Za-z0-9]+):(\d+)(?:-(\d+))?/g;
+
+/**
+ * Checks `path:line` / `path:start-end` citations against the workspace: the
+ * file must exist inside it and every cited line must be within the file.
+ */
+export async function verifyRepositoryCitations(
+  workspaceDir: string,
+  text: string,
+  revision?: string
+): Promise<RepositoryCitationCheck> {
+  const root = path.resolve(workspaceDir);
+  const lineCounts = new Map<string, number | null>();
+  const verified = new Set<string>();
+  const unverified = new Set<string>();
+  const evidence: RepositoryCitation[] = [];
+  for (const match of text.matchAll(CITATION_RE)) {
+    const [citation, rawPath, start, end] = match;
+    const relative = rawPath!.replace(/^\.\//, "");
+    const target = path.resolve(root, relative);
+    let lines = lineCounts.get(relative);
+    if (lines === undefined) {
+      lines = isInsideRoot(root, target)
+        ? await fs
+            .readFile(target, "utf8")
+            .then((content) => content.replace(/\r?\n$/, "").split(/\r?\n/).length)
+            .catch(() => null)
+        : null;
+      lineCounts.set(relative, lines);
+    }
+    const first = Number(start);
+    const last = end ? Number(end) : first;
+    const ok = lines !== null && first >= 1 && last >= first && last <= lines;
+    if (!verified.has(citation) && !unverified.has(citation)) {
+      evidence.push({
+        citation,
+        path: relative,
+        startLine: first,
+        endLine: last,
+        verified: ok,
+        ...(ok && revision ? { revision } : {}),
+      });
+    }
+    (ok ? verified : unverified).add(citation);
+  }
+  return { verified: [...verified], unverified: [...unverified], evidence: evidence.slice(0, 50) };
+}
+
+/** One line appended to a repo-reader's findings so the lead knows what was checked. */
+export function describeCitationCheck(
+  check: RepositoryCitationCheck,
+  baseRevision?: string
+): string {
+  const at = baseRevision ? ` at ${baseRevision.slice(0, 12)}` : "";
+  if (check.verified.length === 0 && check.unverified.length === 0) {
+    return "[Citation check: no path:line citations found; treat these findings as unverified.]";
+  }
+  const total = check.verified.length + check.unverified.length;
+  const missing = check.unverified.length
+    ? `; not found in the workspace: ${check.unverified.slice(0, 8).join(", ")}`
+    : "";
+  return `[Citation check: ${check.verified.length}/${total} citations verified${at}${missing}.]`;
+}
+
 export function normalizeSubagentModelTier(raw: unknown): SubagentModelTier {
   if (raw === "flash_lite" || raw === "flash" || raw === "pro" || raw === "inherit") {
     return raw;
@@ -345,10 +499,11 @@ export function resolveDefaultSubagentTier(params: {
 }
 
 export function normalizeSubagentWorkspaceMode(raw: unknown): SubagentWorkspaceMode {
-  if (raw === "branch" || raw === "share" || raw === "inherit") {
-    return raw;
+  if (typeof raw !== "string") return "inherit";
+  if ((SUBAGENT_WORKSPACE_MODES as readonly string[]).includes(raw)) {
+    return raw as SubagentWorkspaceMode;
   }
-  return "inherit";
+  return LEGACY_WORKSPACE_MODES[raw] ?? "inherit";
 }
 
 export function inferProviderFromModel(upstreamOrId: string): ProviderId {
@@ -644,9 +799,19 @@ function isInsideRoot(root: string, target: string): boolean {
   return rel === "" || (!rel.startsWith(`..${path.sep}`) && rel !== ".." && !path.isAbsolute(rel));
 }
 
-async function copyWorkspaceSnapshot(srcDir: string, destDir: string): Promise<void> {
+interface SnapshotManifestEntry {
+  size: number;
+  mtimeMs: number;
+}
+
+async function copyWorkspaceSnapshot(
+  srcDir: string,
+  destDir: string
+): Promise<{ manifest: Record<string, SnapshotManifestEntry>; skippedFiles: number }> {
   let fileCount = 0;
   let totalBytes = 0;
+  let skippedFiles = 0;
+  const manifest: Record<string, SnapshotManifestEntry> = {};
 
   const walk = async (src: string, dest: string): Promise<void> => {
     let entries;
@@ -666,16 +831,23 @@ async function copyWorkspaceSnapshot(srcDir: string, destDir: string): Promise<v
       } else if (entry.isFile()) {
         const stat = await fs.stat(srcPath);
         if (fileCount >= MAX_BRANCH_COPY_FILES || totalBytes + stat.size > MAX_BRANCH_COPY_BYTES) {
+          skippedFiles += 1;
           continue;
         }
         fileCount += 1;
         totalBytes += stat.size;
         await fs.copyFile(srcPath, destPath);
+        const copied = await fs.stat(destPath);
+        manifest[path.relative(destDir, destPath).split(path.sep).join("/")] = {
+          size: copied.size,
+          mtimeMs: copied.mtimeMs,
+        };
       }
     }
   };
 
   await walk(srcDir, destDir);
+  return { manifest, skippedFiles };
 }
 
 async function hasGitRepo(dir: string): Promise<boolean> {
@@ -687,12 +859,90 @@ async function hasGitRepo(dir: string): Promise<boolean> {
   }
 }
 
+async function git(dir: string, args: string[]): Promise<string> {
+  const { stdout } = await execFileAsync("git", ["-C", dir, ...args], {
+    timeout: 10_000,
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  return stdout;
+}
+
+/** Paths named by `git status --porcelain=v1 -z`, with untracked ones flagged. */
+function parsePorcelain(output: string): Array<{ path: string; untracked: boolean }> {
+  const tokens = output.split("\0");
+  const entries: Array<{ path: string; untracked: boolean }> = [];
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index]!;
+    if (token.length < 4) continue;
+    const status = token.slice(0, 2);
+    entries.push({ path: token.slice(3), untracked: status === "??" });
+    if (status.includes("R") || status.includes("C")) {
+      const original = tokens[index + 1];
+      if (original) entries.push({ path: original, untracked: false });
+      index += 1;
+    }
+  }
+  return entries;
+}
+
+async function readGitState(dir: string): Promise<{
+  gitRepository: boolean;
+  baseRevision?: string;
+  modifiedFiles?: number;
+  untrackedFiles?: number;
+}> {
+  if (!(await hasGitRepo(dir))) return { gitRepository: false };
+  let baseRevision: string | undefined;
+  try {
+    baseRevision = (await git(dir, ["rev-parse", "--verify", "HEAD"])).trim() || undefined;
+  } catch {
+    baseRevision = undefined;
+  }
+  try {
+    const entries = parsePorcelain(await git(dir, ["status", "--porcelain=v1", "-z", "-uall"]));
+    return {
+      gitRepository: true,
+      ...(baseRevision ? { baseRevision } : {}),
+      modifiedFiles: entries.filter((entry) => !entry.untracked).length,
+      untrackedFiles: entries.filter((entry) => entry.untracked).length,
+    };
+  } catch {
+    return { gitRepository: true, ...(baseRevision ? { baseRevision } : {}) };
+  }
+}
+
+const PROVENANCE_FILE = "workspace.json";
+const SNAPSHOT_MANIFEST_FILE = "snapshot-manifest.json";
+
+/** Where a removed workspace's changed files are exported for review. */
+export function subagentWorkspaceExportDir(isolatedRootDir: string): string {
+  return path.join(
+    path.dirname(path.dirname(isolatedRootDir)),
+    "subagent-exports",
+    path.basename(isolatedRootDir)
+  );
+}
+
+/** The provenance without server paths, for tool results and the model. */
+export function describeSubagentWorkspace(
+  provenance: SubagentWorkspaceProvenance
+): Omit<SubagentWorkspaceProvenance, "basePath"> {
+  const { basePath: _basePath, ...rest } = provenance;
+  return rest;
+}
+
 /**
- * Provisions a workspace directory for a subagent according to Workspace mode:
- * - "inherit": shares parentWorkspaceDir directly (not deleted on kill).
- * - "branch": isolated workspace copy seeded from parentWorkspaceDir (deleted on kill).
- * - "share": isolated working copy via git worktree when parent is a git repo,
- *   or seeded working copy when not (deleted on kill).
+ * Provisions a subagent workspace. Every mode records where it came from and
+ * how the parent's uncommitted files were treated:
+ * - "inherit": the parent's directory itself; edits land there directly.
+ * - "snapshot": a copy of the parent's files, uncommitted ones included
+ *   (`.git`, `node_modules`, `.next`, `dist`, `.env*` and symlinks are not
+ *   copied; files past the copy limits are counted as skipped).
+ * - "worktree": a detached Git worktree at the parent's HEAD. Uncommitted and
+ *   untracked parent files are excluded. A non-Git parent, a repository with
+ *   no commits, or a failed `git worktree add` falls back to "snapshot" and
+ *   records why.
+ * Isolated workspaces are removed on kill only after their changes are exported.
  */
 export async function prepareSubagentWorkspace(params: {
   mode: SubagentWorkspaceMode;
@@ -700,11 +950,25 @@ export async function prepareSubagentWorkspace(params: {
   parentWorkspaceDir: string;
   subagentConversationId: string;
 }): Promise<SubagentWorkspaceHandle> {
+  const basePath = path.resolve(params.parentWorkspaceDir);
   if (params.mode === "inherit") {
     await fs.mkdir(params.parentWorkspaceDir, { recursive: true });
+    const state = await readGitState(params.parentWorkspaceDir);
     return {
       mode: "inherit",
       workspaceDir: params.parentWorkspaceDir,
+      provenance: {
+        requestedMode: "inherit",
+        mode: "inherit",
+        basePath,
+        gitRepository: state.gitRepository,
+        ...(state.baseRevision ? { baseRevision: state.baseRevision } : {}),
+        uncommittedChanges: "shared",
+        ...(state.modifiedFiles !== undefined ? { parentModifiedFiles: state.modifiedFiles } : {}),
+        ...(state.untrackedFiles !== undefined
+          ? { parentUntrackedFiles: state.untrackedFiles }
+          : {}),
+      },
     };
   }
 
@@ -717,38 +981,203 @@ export async function prepareSubagentWorkspace(params: {
 
   const workspaceDir = path.join(isolatedRootDir, "workspace");
   await fs.mkdir(isolatedRootDir, { recursive: true });
+  const state = await readGitState(params.parentWorkspaceDir);
+  const parentCounts = {
+    ...(state.modifiedFiles !== undefined ? { parentModifiedFiles: state.modifiedFiles } : {}),
+    ...(state.untrackedFiles !== undefined ? { parentUntrackedFiles: state.untrackedFiles } : {}),
+  };
+  const save = async (handle: SubagentWorkspaceHandle) => {
+    await fs.writeFile(
+      path.join(isolatedRootDir, PROVENANCE_FILE),
+      JSON.stringify(handle.provenance, null, 2)
+    );
+    return handle;
+  };
 
-  if (params.mode === "share" && (await hasGitRepo(params.parentWorkspaceDir))) {
-    try {
-      await execFileAsync(
-        "git",
-        ["-C", params.parentWorkspaceDir, "worktree", "add", "--detach", workspaceDir],
-        { timeout: 10_000 }
-      );
-      return {
-        mode: "share",
-        workspaceDir,
-        isolatedRootDir,
-        isGitWorktree: true,
-      };
-    } catch {
-      // Fall back to snapshot copy when repo has no commits or worktree fails
+  let fallback: SubagentWorkspaceProvenance["fallback"];
+  if (params.mode === "worktree") {
+    if (!state.gitRepository) {
+      fallback = { from: "worktree", reason: "not_a_git_repository" };
+    } else if (!state.baseRevision) {
+      fallback = { from: "worktree", reason: "no_commits" };
+    } else {
+      try {
+        await git(params.parentWorkspaceDir, [
+          "worktree",
+          "add",
+          "--detach",
+          workspaceDir,
+          state.baseRevision,
+        ]);
+        return await save({
+          mode: "worktree",
+          workspaceDir,
+          isolatedRootDir,
+          isGitWorktree: true,
+          provenance: {
+            requestedMode: "worktree",
+            mode: "worktree",
+            basePath,
+            gitRepository: true,
+            baseRevision: state.baseRevision,
+            uncommittedChanges: "excluded",
+            ...parentCounts,
+          },
+        });
+      } catch {
+        fallback = { from: "worktree", reason: "worktree_failed" };
+      }
     }
   }
 
   await fs.mkdir(workspaceDir, { recursive: true });
-  await copyWorkspaceSnapshot(params.parentWorkspaceDir, workspaceDir);
-  return {
-    mode: params.mode,
+  const { manifest, skippedFiles } = await copyWorkspaceSnapshot(
+    params.parentWorkspaceDir,
+    workspaceDir
+  );
+  await fs.writeFile(path.join(isolatedRootDir, SNAPSHOT_MANIFEST_FILE), JSON.stringify(manifest));
+  return await save({
+    mode: "snapshot",
     workspaceDir,
     isolatedRootDir,
     isGitWorktree: false,
+    provenance: {
+      requestedMode: params.mode,
+      mode: "snapshot",
+      basePath,
+      gitRepository: state.gitRepository,
+      ...(state.baseRevision ? { baseRevision: state.baseRevision } : {}),
+      uncommittedChanges: "copied",
+      ...parentCounts,
+      skippedFiles,
+      ...(fallback ? { fallback } : {}),
+    },
+  });
+}
+
+async function readJson<T>(file: string): Promise<T | null> {
+  try {
+    return JSON.parse(await fs.readFile(file, "utf8")) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function exists(file: string): Promise<boolean> {
+  return await fs.stat(file).then(
+    (stat) => stat.isFile(),
+    () => false
+  );
+}
+
+/** Files the subagent added, changed or deleted relative to its starting point. */
+export async function listSubagentWorkspaceChanges(
+  handle: Pick<SubagentWorkspaceHandle, "workspaceDir" | "isolatedRootDir" | "isGitWorktree">
+): Promise<{ changed: string[]; deleted: string[] }> {
+  const changed = new Set<string>();
+  const deleted = new Set<string>();
+  if (handle.isGitWorktree) {
+    const provenance = handle.isolatedRootDir
+      ? await readJson<SubagentWorkspaceProvenance>(
+          path.join(handle.isolatedRootDir, PROVENANCE_FILE)
+        )
+      : null;
+    const paths = parsePorcelain(
+      await git(handle.workspaceDir, ["status", "--porcelain=v1", "-z", "-uall"])
+    ).map((entry) => entry.path);
+    if (provenance?.baseRevision) {
+      const committed = await git(handle.workspaceDir, [
+        "diff",
+        "--name-only",
+        "-z",
+        provenance.baseRevision,
+        "HEAD",
+      ]);
+      paths.push(...committed.split("\0").filter(Boolean));
+    }
+    for (const relative of paths) {
+      if (await exists(path.join(handle.workspaceDir, relative))) changed.add(relative);
+      else deleted.add(relative);
+    }
+  } else {
+    const manifest =
+      (handle.isolatedRootDir
+        ? await readJson<Record<string, SnapshotManifestEntry>>(
+            path.join(handle.isolatedRootDir, SNAPSHOT_MANIFEST_FILE)
+          )
+        : null) ?? {};
+    const seen = new Set<string>();
+    const walk = async (dir: string): Promise<void> => {
+      let entries;
+      try {
+        entries = await fs.readdir(dir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const entry of entries) {
+        if (entry.isSymbolicLink() || IGNORED_COPY_NAMES.has(entry.name)) continue;
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          await walk(full);
+        } else if (entry.isFile()) {
+          const relative = path.relative(handle.workspaceDir, full).split(path.sep).join("/");
+          seen.add(relative);
+          const stat = await fs.stat(full);
+          const before = manifest[relative];
+          if (!before || before.size !== stat.size || before.mtimeMs !== stat.mtimeMs) {
+            changed.add(relative);
+          }
+        }
+      }
+    };
+    await walk(handle.workspaceDir);
+    for (const relative of Object.keys(manifest)) {
+      if (!seen.has(relative)) deleted.add(relative);
+    }
+  }
+  return { changed: [...changed].sort(), deleted: [...deleted].sort() };
+}
+
+export interface SubagentWorkspaceCleanup {
+  /** True once the isolated workspace has been deleted. */
+  removed: boolean;
+  exportedFiles: number;
+  deletedFiles: number;
+  /** Set when changes were exported before removal. */
+  exportDir?: string;
+  /** Set when the workspace was kept because its changes could not be exported. */
+  retainedReason?: string;
+}
+
+/** Kill-result fields for a cleanup, with the export path relative to the sandbox. */
+export function describeSubagentWorkspaceCleanup(
+  cleanup: SubagentWorkspaceCleanup,
+  sandboxBaseDir: string
+): {
+  deletedWorkspace: boolean;
+  exportedChanges?: { path: string; changedFiles: number; deletedFiles: number };
+  workspaceRetained?: string;
+} {
+  return {
+    deletedWorkspace: cleanup.removed,
+    ...(cleanup.exportDir
+      ? {
+          exportedChanges: {
+            path: path.relative(sandboxBaseDir, cleanup.exportDir).split(path.sep).join("/"),
+            changedFiles: cleanup.exportedFiles,
+            deletedFiles: cleanup.deletedFiles,
+          },
+        }
+      : {}),
+    ...(cleanup.retainedReason ? { workspaceRetained: cleanup.retainedReason } : {}),
   };
 }
 
 /**
- * Cleans up an isolated ("branch" or "share") subagent workspace on kill.
- * Never deletes a shared "inherit" workspace.
+ * Removes an isolated ("snapshot" or "worktree") workspace on kill. Changes are
+ * exported first to `subagent-exports/<id>` (changed files, `deleted.txt`,
+ * `workspace.json`); if they cannot be read or exported the workspace is kept.
+ * A shared "inherit" workspace is never touched.
  */
 export async function cleanupSubagentWorkspace(
   handle: Pick<
@@ -756,20 +1185,54 @@ export async function cleanupSubagentWorkspace(
     "mode" | "workspaceDir" | "isolatedRootDir" | "isGitWorktree"
   >,
   parentWorkspaceDir?: string
-): Promise<void> {
+): Promise<SubagentWorkspaceCleanup> {
+  const kept = { removed: false, exportedFiles: 0, deletedFiles: 0 };
   if (handle.mode === "inherit" || !handle.isolatedRootDir) {
-    return;
+    return kept;
+  }
+  const isolatedRootDir = handle.isolatedRootDir;
+  let result: SubagentWorkspaceCleanup = { ...kept, removed: true };
+  try {
+    const changes = await listSubagentWorkspaceChanges(handle);
+    if (changes.changed.length > 0 || changes.deleted.length > 0) {
+      const exportDir = subagentWorkspaceExportDir(isolatedRootDir);
+      await fs.rm(exportDir, { recursive: true, force: true });
+      const filesDir = path.join(exportDir, "files");
+      for (const relative of changes.changed) {
+        const target = path.resolve(filesDir, relative);
+        if (!isInsideRoot(filesDir, target)) throw new Error("Changed path escapes export root.");
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.copyFile(path.join(handle.workspaceDir, relative), target);
+      }
+      if (changes.deleted.length > 0) {
+        await fs.writeFile(path.join(exportDir, "deleted.txt"), `${changes.deleted.join("\n")}\n`);
+      }
+      const provenance = path.join(isolatedRootDir, PROVENANCE_FILE);
+      if (await exists(provenance)) {
+        await fs.copyFile(provenance, path.join(exportDir, PROVENANCE_FILE));
+      }
+      result = {
+        removed: true,
+        exportedFiles: changes.changed.length,
+        deletedFiles: changes.deleted.length,
+        exportDir,
+      };
+    }
+  } catch (error) {
+    return {
+      ...kept,
+      retainedReason: `Changes could not be exported, so the workspace was kept: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
+    };
   }
   if (handle.isGitWorktree && parentWorkspaceDir) {
     try {
-      await execFileAsync(
-        "git",
-        ["-C", parentWorkspaceDir, "worktree", "remove", "--force", handle.workspaceDir],
-        { timeout: 10_000 }
-      );
+      await git(parentWorkspaceDir, ["worktree", "remove", "--force", handle.workspaceDir]);
     } catch {
       // Proceed to filesystem cleanup
     }
   }
-  await fs.rm(handle.isolatedRootDir, { recursive: true, force: true });
+  await fs.rm(isolatedRootDir, { recursive: true, force: true });
+  return result;
 }

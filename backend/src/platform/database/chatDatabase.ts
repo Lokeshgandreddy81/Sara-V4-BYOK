@@ -71,7 +71,10 @@ CREATE TABLE IF NOT EXISTS subagent_runs (
   error TEXT,
   started_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
-  finished_at INTEGER
+  finished_at INTEGER,
+  worker_id TEXT,
+  heartbeat_at INTEGER,
+  lease_expires_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_subagent_runs_user_conv_updated
   ON subagent_runs(user_id, conversation_id, updated_at DESC);
@@ -226,6 +229,17 @@ CREATE TABLE IF NOT EXISTS scheduled_tasks (
 );
 CREATE INDEX IF NOT EXISTS scheduled_tasks_due
   ON scheduled_tasks(is_active, next_run_at);
+CREATE TABLE IF NOT EXISTS daemon_schedule_links (
+  user_id TEXT NOT NULL,
+  schedule_id TEXT NOT NULL,
+  conversation_id TEXT NOT NULL,
+  task_id TEXT NOT NULL,
+  prompt TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY(user_id, schedule_id)
+);
+CREATE INDEX IF NOT EXISTS daemon_schedule_links_conversation
+  ON daemon_schedule_links(user_id, conversation_id, created_at);
 CREATE INDEX IF NOT EXISTS scheduled_tasks_owner_updated
   ON scheduled_tasks(user_id, updated_at DESC);
 
@@ -433,6 +447,25 @@ function migrateChatDatabase(database: ChatDatabase): void {
   if (runColumns.length > 0 && !runColumnNames.has("conversation_id")) {
     database.exec(
       "ALTER TABLE scheduled_task_runs ADD COLUMN conversation_id TEXT REFERENCES conversations(id) ON DELETE SET NULL"
+    );
+  }
+  const subagentColumns = new Set(
+    (database.pragma("table_info(subagent_runs)") as Array<{ name: string }>).map(
+      (column) => column.name
+    )
+  );
+  if (subagentColumns.size > 0) {
+    if (!subagentColumns.has("worker_id")) {
+      database.exec("ALTER TABLE subagent_runs ADD COLUMN worker_id TEXT");
+    }
+    if (!subagentColumns.has("heartbeat_at")) {
+      database.exec("ALTER TABLE subagent_runs ADD COLUMN heartbeat_at INTEGER");
+    }
+    if (!subagentColumns.has("lease_expires_at")) {
+      database.exec("ALTER TABLE subagent_runs ADD COLUMN lease_expires_at INTEGER");
+    }
+    database.exec(
+      "CREATE INDEX IF NOT EXISTS idx_subagent_runs_active_lease ON subagent_runs(status, lease_expires_at)"
     );
   }
 

@@ -49,18 +49,21 @@ export const SCHEDULE_TOOL_DEFINITION = {
 
 export const MANAGE_SCHEDULES_TOOL_DEFINITION = {
   name: "manage_schedules",
-  description: "List or cancel active timers and cron schedules in the current conversation.",
+  description:
+    "List, pause or cancel timers and cron schedules in the current conversation, including " +
+    "recurring tasks saved from it (IsDaemon). Cancel deletes the saved task; pause stops it " +
+    "until the user resumes it from Scheduled tasks.",
   input_schema: {
     type: "object",
     properties: {
       Action: {
         type: "string",
-        enum: ["list", "cancel", "cancel_all"],
+        enum: ["list", "cancel", "pause", "cancel_all"],
         description: "Action to perform.",
       },
       ScheduleId: {
         type: "string",
-        description: "Target scheduleId when Action='cancel'.",
+        description: "Target scheduleId when Action is 'cancel' or 'pause'.",
       },
     },
     required: ["Action"],
@@ -108,6 +111,43 @@ export function setDefaultDaemonSchedulePersister(persister: DaemonSchedulePersi
 
 export function getDefaultDaemonSchedulePersister(): DaemonSchedulePersister | null {
   return defaultDaemonSchedulePersister;
+}
+
+/** A recurring task saved from a daemon schedule in this conversation. */
+export interface DurableScheduleEntry {
+  scheduleId: string;
+  taskId: string;
+  prompt: string;
+  status: "active" | "paused";
+}
+
+/**
+ * Durable side of `manage_schedules`: survives the chat turn and server
+ * restarts. `cancel`/`pause` return null when the conversation has no saved
+ * task for that schedule.
+ */
+export interface DaemonScheduleDirectory {
+  list(userId: string, conversationId: string): Promise<DurableScheduleEntry[]>;
+  cancel(
+    userId: string,
+    conversationId: string,
+    scheduleId: string
+  ): Promise<{ taskId: string } | null>;
+  pause(
+    userId: string,
+    conversationId: string,
+    scheduleId: string
+  ): Promise<{ taskId: string } | null>;
+}
+
+let defaultDaemonScheduleDirectory: DaemonScheduleDirectory | null = null;
+
+export function setDefaultDaemonScheduleDirectory(directory: DaemonScheduleDirectory | null): void {
+  defaultDaemonScheduleDirectory = directory;
+}
+
+export function getDefaultDaemonScheduleDirectory(): DaemonScheduleDirectory | null {
+  return defaultDaemonScheduleDirectory;
 }
 
 interface InternalScheduleEntry {
@@ -212,6 +252,8 @@ export interface ScheduleCoordinator {
   onIncomingSenderMessage: (senderId: string) => void;
   hasActiveSchedules: () => boolean;
   listSchedules: () => ScheduleRecord[];
+  /** Records the saved task on the live entry (listSchedules returns copies). */
+  markPersisted: (scheduleId: string, taskId: string) => void;
   dispose: () => void;
 }
 
@@ -391,7 +433,8 @@ export function createScheduleCoordinator(params: {
         }),
       };
     }
-    if (action === "cancel") {
+    if (action === "cancel" || action === "pause") {
+      // In-chat timers cannot be suspended, so pausing stops the local timer.
       const id = typeof input["ScheduleId"] === "string" ? input["ScheduleId"].trim() : "";
       const entry = id ? entries.get(id) : undefined;
       if (!entry) {
@@ -434,6 +477,10 @@ export function createScheduleCoordinator(params: {
     onIncomingSenderMessage,
     hasActiveSchedules: () => [...entries.values()].some((e) => e.record.status === "active"),
     listSchedules: () => [...entries.values()].map((e) => ({ ...e.record })),
+    markPersisted: (scheduleId, taskId) => {
+      const entry = entries.get(scheduleId);
+      if (entry) entry.record.persistedTaskId = taskId;
+    },
     dispose: () => {
       disposed = true;
       for (const entry of entries.values()) {
@@ -507,4 +554,126 @@ export function createSwarmStallMonitor(params: {
       reportedUpdatedAt.clear();
     },
   };
+}
+
+type ToolResult = { content: string; isError?: boolean };
+
+interface DurableAck {
+  scheduleId: string;
+  taskId?: string;
+  status: "deleted" | "paused" | "failed";
+  error?: string;
+}
+
+const durableError = (err: unknown) =>
+  err instanceof Error ? err.message : "The saved recurring task could not be updated.";
+
+/**
+ * `manage_schedules` with cancellation propagated to recurring tasks saved
+ * from this conversation, so stopping a daemon schedule also stops its durable
+ * job — including ones created in earlier turns or before a restart.
+ */
+export async function executeManageSchedulesWithDurable(params: {
+  coordinator: ScheduleCoordinator;
+  directory: DaemonScheduleDirectory | null;
+  userId?: string | undefined;
+  conversationId: string;
+  input: Record<string, unknown>;
+}): Promise<ToolResult> {
+  const { coordinator, directory, userId, conversationId, input } = params;
+  if (!directory || !userId) return coordinator.executeManageSchedulesTool(input);
+  const action = input["Action"];
+
+  if (action === "list") {
+    const local = coordinator.listSchedules();
+    try {
+      const durable = await directory.list(userId, conversationId);
+      return { content: JSON.stringify({ schedules: local, savedTasks: durable }) };
+    } catch (err) {
+      return {
+        content: JSON.stringify({ schedules: local, savedTasksError: durableError(err) }),
+      };
+    }
+  }
+
+  if (action === "cancel" || action === "pause") {
+    const id = typeof input["ScheduleId"] === "string" ? input["ScheduleId"].trim() : "";
+    const hasLocal = Boolean(id) && coordinator.listSchedules().some((s) => s.scheduleId === id);
+    const local = hasLocal
+      ? coordinator.executeManageSchedulesTool({ Action: action, ScheduleId: id })
+      : null;
+    let ack: DurableAck | null = null;
+    if (id) {
+      try {
+        const done = await directory[action](userId, conversationId, id);
+        if (done) {
+          ack = {
+            scheduleId: id,
+            taskId: done.taskId,
+            status: action === "cancel" ? "deleted" : "paused",
+          };
+        }
+      } catch (err) {
+        ack = { scheduleId: id, status: "failed", error: durableError(err) };
+      }
+    }
+    if (!local && !ack) {
+      return { content: `Error: Schedule '${id}' not found.`, isError: true };
+    }
+    const localStatus =
+      local && !local.isError
+        ? (JSON.parse(local.content) as { status?: string }).status
+        : undefined;
+    const failed = ack?.status === "failed";
+    return {
+      content: JSON.stringify({
+        ok: !failed,
+        scheduleId: id,
+        ...(localStatus ? { status: localStatus } : {}),
+        ...(ack ? { savedTask: ack } : {}),
+      }),
+      ...(failed ? { isError: true } : {}),
+    };
+  }
+
+  if (action === "cancel_all") {
+    const local = JSON.parse(coordinator.executeManageSchedulesTool(input).content) as {
+      cancelledIds: string[];
+    };
+    const savedTasks: DurableAck[] = [];
+    let listError: string | undefined;
+    try {
+      for (const entry of await directory.list(userId, conversationId)) {
+        try {
+          const done = await directory.cancel(userId, conversationId, entry.scheduleId);
+          if (done)
+            savedTasks.push({
+              scheduleId: entry.scheduleId,
+              taskId: done.taskId,
+              status: "deleted",
+            });
+        } catch (err) {
+          savedTasks.push({
+            scheduleId: entry.scheduleId,
+            status: "failed",
+            error: durableError(err),
+          });
+        }
+      }
+    } catch (err) {
+      listError = durableError(err);
+    }
+    const failed = Boolean(listError) || savedTasks.some((ack) => ack.status === "failed");
+    return {
+      content: JSON.stringify({
+        ok: !failed,
+        cancelledIds: local.cancelledIds,
+        savedTasks,
+        ...(listError ? { savedTasksError: listError } : {}),
+      }),
+      ...(failed ? { isError: true } : {}),
+    };
+  }
+
+  return coordinator.executeManageSchedulesTool(input);
 }
