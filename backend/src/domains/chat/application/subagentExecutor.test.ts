@@ -1950,3 +1950,63 @@ test("coordinator disposal preserves settled results and flushes delayed writes 
   );
   assert.match(runs.find((row) => row.role === "fail")?.error ?? "", /fixture failure/);
 });
+
+test("the coordinator consumes a durable stop and confirms it only after worker abort", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-stop-"));
+  const db = openChatDatabase(path.join(base, "shared.sqlite"));
+  const workerDb = openChatDatabase(path.join(base, "shared.sqlite"));
+  const requester = new SubagentRunRepository(db);
+  const userId = "stop-user",
+    conversationId = "stop-conversation";
+  db.prepare(
+    "INSERT INTO conversations (id,user_id,title,model,created_at,updated_at) VALUES (?,?,'Title','model',1,1)"
+  ).run(conversationId, userId);
+  let aborted = false;
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId,
+    userId,
+    apiKey: "fixture",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: path.join(base, "workspace"),
+    subagentPersistence: {
+      userId,
+      conversationId,
+      repository: new SubagentRunRepository(workerDb),
+    },
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unused" }),
+    runToolLoop: async ({ signal }) => {
+      await new Promise<void>((resolve) =>
+        signal?.addEventListener(
+          "abort",
+          () => {
+            aborted = true;
+            resolve();
+          },
+          { once: true }
+        )
+      );
+      return { finalText: "Late completion" };
+    },
+  });
+  t.after(async () => {
+    await coordinator.dispose();
+    workerDb.close();
+    db.close();
+    await fs.rm(base, { recursive: true, force: true });
+  });
+  await coordinator.executeTool("invoke_subagent", { Role: "Worker", Prompt: "Hold." });
+  const id = coordinator.listDirectRecords()[0]!.conversationId;
+  const until = Date.now() + 5000;
+  while (!(await requester.getRun(userId, id)) && Date.now() < until)
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  const parentRunId = (await requester.getRun(userId, id))!.parentRunId!;
+  assert.equal(await requester.requestCancel(userId, parentRunId, id), "pending");
+  while ((await requester.getRun(userId, id))?.status !== "cancelled" && Date.now() < until)
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  assert.equal(aborted, true);
+  assert.equal(await requester.requestCancel(userId, parentRunId, id), "cancelled");
+  assert.equal(coordinator.getSwarmStateSnapshot()?.agents[0]?.status, "cancelled");
+});

@@ -1792,7 +1792,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleCancelAgent = useCallback(
     async (swarmId: string, agentId: string) => {
       const result = await cancelSubagent(swarmId, agentId, currentUserId ?? undefined);
-      return result === "cancelled";
+      // The live projection confirms the terminal state. Until then the dock shows Stopping.
+      return result === "cancelled" || result === "pending";
     },
     [currentUserId]
   );

@@ -256,23 +256,29 @@ test("requestCancel and isCancelRequested track cancellation durably and preserv
 
   try {
     assert.equal(await repo.isCancelRequested("user-a", "missing-run"), false);
-    assert.equal(await repo.requestCancel("user-a", "missing-run"), false);
+    assert.equal(await repo.requestCancel("user-a", "swarm", "missing-run"), "not_found");
 
     parent(db, "conv-1");
     await repo.upsertRun("user-a", {
       id: "run-cancel",
+      parentRunId: "swarm",
       conversationId: "conv-1",
       role: "Analyst",
       status: "running",
     });
 
     assert.equal(await repo.isCancelRequested("user-a", "run-cancel"), false);
-    assert.equal(await repo.requestCancel("user-a", "run-cancel"), true);
+    assert.equal(await repo.requestCancel("user-a", "wrong", "run-cancel"), "not_found");
+    assert.equal(await repo.requestCancel("user-a", "swarm", "run-cancel"), "pending");
+    const pending = await repo.getRun("user-a", "run-cancel");
+    assert.equal(await repo.requestCancel("user-a", "swarm", "run-cancel"), "pending");
+    assert.deepEqual(await repo.getRun("user-a", "run-cancel"), pending);
     assert.equal(await repo.isCancelRequested("user-a", "run-cancel"), true);
 
     // Subsequent status update without cancelRequested must preserve durable cancel flag
     const updated = await repo.upsertRun("user-a", {
       id: "run-cancel",
+      parentRunId: "swarm",
       conversationId: "conv-1",
       role: "Analyst",
       status: "cancelled",
@@ -281,6 +287,15 @@ test("requestCancel and isCancelRequested track cancellation durably and preserv
     });
 
     assert.equal(updated.cancelRequested, true);
+    assert.equal(await repo.requestCancel("user-a", "swarm", "run-cancel"), "cancelled");
+    const late = await repo.upsertRun("user-a", {
+      id: "run-cancel",
+      conversationId: "conv-1",
+      role: "Analyst",
+      status: "completed",
+      summary: "Late result",
+    });
+    assert.deepEqual(late, updated);
     assert.equal(await repo.isCancelRequested("user-a", "run-cancel"), true);
   } finally {
     db.close();
@@ -308,7 +323,7 @@ test("owner isolation blocks cross-user read, list, append, cancel, and overwrit
     assert.deepEqual(await repo.listByConversation("user-b", "conv-shared-id"), []);
     assert.deepEqual(await repo.listByParentRun("user-b", "swarm-shared-id"), []);
     assert.equal(await repo.isCancelRequested("user-b", "run-secret"), false);
-    assert.equal(await repo.requestCancel("user-b", "run-secret"), false);
+    assert.equal(await repo.requestCancel("user-b", "swarm-shared-id", "run-secret"), "not_found");
 
     await repo.appendToolEvent("user-b", "run-secret", {
       id: "hijack-tool",
@@ -407,7 +422,7 @@ test("legacy orphans survive schema upgrade but remain invisible to child operat
   assert.equal(await repo.getRun("user-a", "orphan"), null);
   assert.deepEqual(await repo.listByConversation("user-a", "old"), []);
   assert.deepEqual(await repo.listByParentRun("user-a", "run"), []);
-  assert.equal(await repo.requestCancel("user-a", "orphan"), false);
+  assert.equal(await repo.requestCancel("user-a", "run", "orphan"), "not_found");
   await repo.appendTranscriptMessage("user-a", "orphan", { role: "assistant", content: "late" });
   assert.deepEqual(
     db.prepare("SELECT messages_json, cancel_requested FROM subagent_runs WHERE id='orphan'").get(),

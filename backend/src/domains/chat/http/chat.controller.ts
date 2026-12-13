@@ -1073,22 +1073,24 @@ export async function handleCancelSwarmAgent(req: Request, res: Response): Promi
   const swarmId = req.params["swarmId"] ?? "";
   const agentId = req.params["agentId"] ?? "";
   const result = cancelActiveSwarmAgent(userId, swarmId, agentId);
-  if (result === null || result === "not_found") {
-    if (agentId) {
-      try {
-        const cancelledDurably = await new SubagentRunRepository().requestCancel(userId, agentId);
-        if (cancelledDurably) {
-          res.status(200).json({ status: "cancelled" });
-          return;
-        }
-      } catch {
-        // Best-effort durable fallback when DB is unavailable or uninitialized.
-      }
-    }
-    res.status(404).json({ error: "Active subagent not found." });
+  if (result === "cancelled" || result === "not_running") {
+    res.status(200).json({ status: result === "cancelled" ? "cancelled" : "already_settled" });
     return;
   }
-  res.status(200).json({ status: result === "cancelled" ? "cancelled" : "already_settled" });
+  if (result === "pending") {
+    res.status(202).json({ status: "pending" });
+    return;
+  }
+  try {
+    const status = await new SubagentRunRepository().requestCancel(userId, swarmId, agentId);
+    if (status === "not_found") {
+      res.status(404).json({ error: "Active subagent not found." });
+      return;
+    }
+    res.status(status === "pending" ? 202 : 200).json({ status });
+  } catch {
+    res.status(503).json({ error: "Could not request a subagent stop. Try again shortly." });
+  }
 }
 
 function buildSummaryFromSwarmAgent(agent: ChatSubagentNode): string | null {

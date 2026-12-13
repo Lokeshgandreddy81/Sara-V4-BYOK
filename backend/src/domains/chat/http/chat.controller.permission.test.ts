@@ -359,7 +359,21 @@ test("handleCancelSwarmAgent falls back to durable DB cancel and preserves cross
   );
   assert.equal(unknownAgent.result.statusCode, 404);
 
-  // Owner durable cancel returns 200 and persists cancel_requested=1
+  const stop = async (swarmId: string) => {
+    const reply = createMockResponse();
+    await handleCancelSwarmAgent(
+      createMockRequest({
+        params: { swarmId, agentId: "durable-agent-cancel-1" },
+        userId: "owner-a",
+      }),
+      reply.res
+    );
+    return reply.result;
+  };
+  assert.equal((await stop("wrong-swarm")).statusCode, 404);
+  assert.equal(await repo.isCancelRequested("owner-a", "durable-agent-cancel-1"), false);
+
+  // A durable request is pending until a worker confirms the stop.
   const ownerCancel = createMockResponse();
   await handleCancelSwarmAgent(
     createMockRequest({
@@ -368,9 +382,22 @@ test("handleCancelSwarmAgent falls back to durable DB cancel and preserves cross
     }),
     ownerCancel.res
   );
-  assert.equal(ownerCancel.result.statusCode, 200);
-  assert.deepEqual(ownerCancel.result.body, { status: "cancelled" });
+  assert.equal(ownerCancel.result.statusCode, 202);
+  assert.deepEqual(ownerCancel.result.body, { status: "pending" });
+  assert.equal((await stop("swarm-finished")).statusCode, 202);
   assert.equal(await repo.isCancelRequested("owner-a", "durable-agent-cancel-1"), true);
+
+  // Completion won before worker dispatch. A repeat must not change the outcome.
+  const completed = await repo.upsertRun("owner-a", {
+    id: "durable-agent-cancel-1",
+    conversationId: "conv-cancel-fallback",
+    role: "Researcher",
+    status: "completed",
+    summary: "Already finished",
+  });
+  assert.equal(completed.cancelRequested, false);
+  assert.deepEqual((await stop("swarm-finished")).body, { status: "already_settled" });
+  assert.deepEqual(await repo.getRun("owner-a", completed.id), completed);
 
   // In-memory already_settled stays authoritative without invoking DB fallback
   const unregister = registerActiveSwarm({

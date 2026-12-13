@@ -2794,13 +2794,14 @@ export function createSubagentToolCoordinator(
     ? registerActiveSwarm({
         swarmId: params.conversationId,
         userId: params.userId,
+        persistence: params.subagentPersistence,
         cancelAgent: (agentId) => {
           const inst = instances.get(agentId);
           if (inst) {
             if (inst.record.status !== "running" && inst.record.status !== "queued")
               return "not_running";
             void killSubtree(agentId, inst.record.parentAgentId, true);
-            return "cancelled";
+            return inst.controller?.signal.aborted ? "cancelled" : "pending";
           }
           const member = swarmManager
             .listMembers()
@@ -2811,7 +2812,7 @@ export function createSubagentToolCoordinator(
             { action: "kill", name: member.name },
             { callerName: "coordinator" }
           );
-          return "cancelled";
+          return swarmManager.getMember(member.name)?.state === "killed" ? "cancelled" : "pending";
         },
         messageAgent: (agentId, message) => {
           const inst = instances.get(agentId);

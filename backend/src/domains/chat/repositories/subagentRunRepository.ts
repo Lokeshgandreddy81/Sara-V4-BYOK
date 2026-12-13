@@ -282,6 +282,14 @@ export class SubagentRunRepository {
     }
     if (record.cancelRequested !== undefined) {
       updateAssignments.push("cancel_requested = excluded.cancel_requested");
+    } else if (
+      record.status !== "running" &&
+      record.status !== "queued" &&
+      record.status !== "cancelled"
+    ) {
+      // A worker may finish before the stop reaches it. Do not carry that
+      // unconsumed request into a later follow-up.
+      updateAssignments.push("cancel_requested = 0");
     }
     if (record.toolEvents !== undefined) {
       updateAssignments.push("tool_events_json = excluded.tool_events_json");
@@ -320,7 +328,8 @@ export class SubagentRunRepository {
         ON CONFLICT(id) DO UPDATE SET
           ${updateAssignments.join(",\n          ")}
         WHERE subagent_runs.user_id = excluded.user_id
-          AND subagent_runs.conversation_id = excluded.conversation_id`,
+          AND subagent_runs.conversation_id = excluded.conversation_id
+          AND (subagent_runs.status <> 'cancelled' OR excluded.status = 'cancelled')`,
         [
           record.id,
           userId,
@@ -342,16 +351,16 @@ export class SubagentRunRepository {
         ]
       );
 
-      if (result.changes === 0) {
-        throw new Error(`Subagent run "${record.id}" is owned by another user or conversation.`);
-      }
-
       const row = await tx.get<SubagentRunRow>(
         `SELECT ${SUBAGENT_RUN_COLUMNS}
          FROM subagent_runs
          WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
         [userId, record.id]
       );
+      // A late completion cannot overwrite a confirmed stop.
+      if (result.changes === 0 && (!row || row.conversation_id !== record.conversationId)) {
+        throw new Error(`Subagent run "${record.id}" is owned by another user or conversation.`);
+      }
       if (!row) {
         throw new Error(`Subagent run "${record.id}" could not be loaded after upsert.`);
       }
@@ -408,14 +417,44 @@ export class SubagentRunRepository {
     })();
   }
 
-  async requestCancel(userId: string, runId: string): Promise<boolean> {
+  async requestCancel(
+    userId: string,
+    parentRunId: string,
+    runId: string
+  ): Promise<"pending" | "cancelled" | "already_settled" | "not_found"> {
     const result = await this.db.run(
       `UPDATE subagent_runs
        SET cancel_requested = 1, updated_at = ?
-       WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
-      [Date.now(), userId, runId]
+       WHERE user_id = ? AND parent_run_id = ? AND id = ? AND ${HAS_OWNED_PARENT}
+         AND status IN ('queued', 'running') AND cancel_requested = 0`,
+      [Date.now(), userId, parentRunId, runId]
     );
-    return result.changes > 0;
+    if (result.changes > 0) return "pending";
+    const row = await this.db.get<{ status: string; cancel_requested: number }>(
+      `SELECT status, cancel_requested FROM subagent_runs
+       WHERE user_id = ? AND parent_run_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
+      [userId, parentRunId, runId]
+    );
+    if (!row) return "not_found";
+    if (row.status === "cancelled") return "cancelled";
+    if (row.status === "queued" || row.status === "running") {
+      return Number(row.cancel_requested) ? "pending" : "not_found";
+    }
+    return "already_settled";
+  }
+
+  async pendingCancellations(
+    userId: string,
+    parentRunId: string,
+    conversationId: string
+  ): Promise<string[]> {
+    const rows = await this.db.all<{ id: string }>(
+      `SELECT id FROM subagent_runs
+       WHERE user_id = ? AND parent_run_id = ? AND conversation_id = ?
+         AND status IN ('queued', 'running') AND cancel_requested = 1 AND ${HAS_OWNED_PARENT}`,
+      [userId, parentRunId, conversationId]
+    );
+    return rows.map((row) => row.id);
   }
 
   async isCancelRequested(userId: string, runId: string): Promise<boolean> {
