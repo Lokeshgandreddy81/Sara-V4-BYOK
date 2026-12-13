@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { createSubagentToolCoordinator } from "./subagentExecutor.js";
+import { SPECIALIST_READ_BUDGET, createSubagentToolCoordinator } from "./subagentExecutor.js";
 import { suggestSubagentType, verifyRepositoryCitations } from "./subagentPrimitives.js";
 
 type Capabilities = {
@@ -180,13 +181,133 @@ test("citation and suggestion helpers handle edge cases", async (t) => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "citations-"));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   await fs.writeFile(path.join(dir, "a.md"), "one\ntwo\n");
-  assert.deepEqual(
-    await verifyRepositoryCitations(dir, "a.md:2 a.md:3 ../etc/passwd.txt:1 a.md:0"),
-    {
-      verified: ["a.md:2"],
-      unverified: ["a.md:3", "../etc/passwd.txt:1", "a.md:0"],
-    }
+  const check = await verifyRepositoryCitations(
+    dir,
+    "a.md:2 a.md:3 ../etc/passwd.txt:1 a.md:0",
+    "abc123"
   );
+  assert.deepEqual(check.verified, ["a.md:2"]);
+  assert.deepEqual(check.unverified, ["a.md:3", "../etc/passwd.txt:1", "a.md:0"]);
+  assert.deepEqual(check.evidence[0], {
+    citation: "a.md:2",
+    path: "a.md",
+    startLine: 2,
+    endLine: 2,
+    verified: true,
+    revision: "abc123",
+  });
+  assert.equal(check.evidence[1]?.verified, false);
+  assert.equal("revision" in check.evidence[1]!, false);
   assert.equal(suggestSubagentType("plannr", ["planner"]), "planner");
   assert.equal(suggestSubagentType("devop", ["deployment-expert"]), "deployment-expert");
+});
+
+const gitEnv = {
+  ...process.env,
+  GIT_AUTHOR_NAME: "Test",
+  GIT_AUTHOR_EMAIL: "test@example.com",
+  GIT_COMMITTER_NAME: "Test",
+  GIT_COMMITTER_EMAIL: "test@example.com",
+  GIT_CONFIG_GLOBAL: "/dev/null",
+  GIT_CONFIG_NOSYSTEM: "1",
+};
+
+test("repo-reader evidence is pinned to the revision only when the files match it", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "repo-reader-evidence-"));
+  t.after(() => fs.rm(base, { recursive: true, force: true }));
+  const workspace = path.join(base, "workspace");
+  await fs.mkdir(workspace, { recursive: true });
+  await fs.writeFile(path.join(workspace, "app.ts"), "line one\nline two\n");
+  const git = (...args: string[]) =>
+    execFileSync("git", ["-C", workspace, ...args], { env: gitEnv, encoding: "utf8" }).trim();
+  git("init", "-q");
+  git("add", ".");
+  git("commit", "-q", "-m", "base");
+  const head = git("rev-parse", "HEAD");
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-evidence",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: workspace,
+    baseSubagentTools: [],
+    executeSandboxTool: async (name) => ({ content: `sandbox:${name}` }),
+    runToolLoop: async () => ({ finalText: "Defined at app.ts:2." }),
+  });
+  t.after(() => coordinator.dispose());
+
+  const evidenceFor = async (workspaceMode: string) => {
+    const started = JSON.parse(
+      (
+        await invoke(coordinator, {
+          TypeName: "repo-reader",
+          Workspace: workspaceMode,
+          Prompt: `read ${workspaceMode}`,
+        })
+      ).content
+    ) as { conversationId: string };
+    await coordinator.waitForPendingWakeup();
+    const listed = JSON.parse(
+      (await coordinator.executeTool("manage_subagents", { Action: "list" })).content
+    ) as { subagents: Array<{ conversationId: string; evidence?: unknown[] }> };
+    return listed.subagents.find((agent) => agent.conversationId === started.conversationId)
+      ?.evidence;
+  };
+
+  // Clean checkout: the citation is pinned to HEAD.
+  assert.deepEqual(await evidenceFor("inherit"), [
+    {
+      citation: "app.ts:2",
+      path: "app.ts",
+      startLine: 2,
+      endLine: 2,
+      verified: true,
+      revision: head,
+    },
+  ]);
+  // Uncommitted edits: the citation is verified against the files but not pinned.
+  await fs.writeFile(path.join(workspace, "app.ts"), "line one\nline two changed\n");
+  const dirty = (await evidenceFor("inherit")) as Array<Record<string, unknown>>;
+  assert.equal(dirty[0]?.["verified"], true);
+  assert.equal("revision" in dirty[0]!, false);
+  // A worktree reads exactly HEAD, so it is pinned even while the parent is dirty.
+  const worktree = (await evidenceFor("worktree")) as Array<Record<string, unknown>>;
+  assert.equal(worktree[0]?.["revision"], head);
+});
+
+test("a reader stops at its read budget", async (t) => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "repo-reader-budget-"));
+  t.after(() => fs.rm(base, { recursive: true, force: true }));
+  const workspace = path.join(base, "workspace");
+  await fs.mkdir(workspace, { recursive: true });
+  await fs.writeFile(path.join(workspace, "notes.md"), "hello\n");
+  const outcomes: boolean[] = [];
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-budget",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: workspace,
+    baseSubagentTools: [],
+    executeSandboxTool: async (name) => ({ content: `sandbox:${name}` }),
+    runToolLoop: async ({ executeCustomTool }) => {
+      for (let index = 0; index < SPECIALIST_READ_BUDGET.calls + 3; index += 1) {
+        const result = await executeCustomTool?.("read_file", {
+          path: "notes.md",
+          startLine: index + 1,
+        });
+        outcomes.push(
+          Boolean(result?.isError) && /Read budget reached/.test(result?.content ?? "")
+        );
+      }
+      return { finalText: "done" };
+    },
+  });
+  t.after(() => coordinator.dispose());
+  await invoke(coordinator, { TypeName: "repo-reader" });
+  await coordinator.waitForPendingWakeup();
+  assert.equal(outcomes.filter((blocked) => !blocked).length, SPECIALIST_READ_BUDGET.calls);
+  assert.deepEqual(outcomes.slice(-3), [true, true, true]);
 });

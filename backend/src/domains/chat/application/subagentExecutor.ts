@@ -464,7 +464,12 @@ interface ManagedSubagentInstance extends SteerableSubagentInstance {
   completionWaiters: Set<(record: SubagentRecord) => void>;
   persistentToolkit?: ReturnType<typeof createBuiltinSubagentToolkit> | null;
   suppressParentWakeup?: boolean;
+  /** Workspace reads so far, bounded by SPECIALIST_READ_BUDGET. */
+  workspaceReads?: { calls: number; chars: number };
 }
+
+/** Per-specialist ceiling on workspace reads, so a reader cannot walk the whole repository. */
+export const SPECIALIST_READ_BUDGET = { calls: 40, chars: 300_000 } as const;
 
 export interface SubagentRunBudgetSnapshot {
   tokensUsed: number;
@@ -1527,6 +1532,20 @@ export function createSubagentToolCoordinator(
                         isError: true,
                       };
                     }
+                    const isWorkspaceRead = READ_ONLY_WORKSPACE_TOOL_NAMES.has(toolName);
+                    if (isWorkspaceRead) {
+                      const reads = (inst.workspaceReads ??= { calls: 0, chars: 0 });
+                      if (
+                        reads.calls >= SPECIALIST_READ_BUDGET.calls ||
+                        reads.chars >= SPECIALIST_READ_BUDGET.chars
+                      ) {
+                        return {
+                          content: `Error: Read budget reached (${SPECIALIST_READ_BUDGET.calls} workspace reads or ${SPECIALIST_READ_BUDGET.chars} characters). Answer from what you have read and say what you could not check.`,
+                          isError: true,
+                        };
+                      }
+                      reads.calls += 1;
+                    }
                     return executeGuardedChildTool(
                       doomLoopGuard,
                       toolName,
@@ -1539,6 +1558,9 @@ export function createSubagentToolCoordinator(
                           combinedSignal
                         );
                         if (builtinResult !== null) {
+                          if (isWorkspaceRead && inst.workspaceReads) {
+                            inst.workspaceReads.chars += builtinResult.content.length;
+                          }
                           return builtinResult;
                         }
                         const mcpBinding = mcpByName.get(toolName);
@@ -1869,13 +1891,20 @@ export function createSubagentToolCoordinator(
           if (inst.definition.name === REPO_READER_TYPE_NAME) {
             // Evidence the lead can rely on: each cited path:line is checked
             // against the workspace the reader actually read.
+            // A revision pins a citation only when the read files match that commit.
+            const provenance = inst.record.workspaceProvenance;
+            const cleanAtRevision =
+              provenance?.uncommittedChanges === "excluded" ||
+              (provenance?.parentModifiedFiles === 0 && provenance.parentUntrackedFiles === 0);
             const check = await verifyRepositoryCitations(
               inst.record.workspaceDir,
-              subResult.finalText
+              subResult.finalText,
+              cleanAtRevision ? provenance?.baseRevision : undefined
             );
+            inst.record.evidence = check.evidence;
             const note = describeCitationCheck(
               check,
-              inst.record.workspaceProvenance?.baseRevision
+              cleanAtRevision ? provenance?.baseRevision : undefined
             );
             inst.record.summary = `${inst.record.summary}\n\n${note}`;
           }
@@ -2723,6 +2752,7 @@ export function createSubagentToolCoordinator(
           ...(inst.record.summary ? { summary: inst.record.summary } : {}),
           ...(inst.record.error ? { error: inst.record.error } : {}),
           ...(inst.record.subtreeStillRunning ? { subtreeStillRunning: true } : {}),
+          ...(inst.record.evidence?.length ? { evidence: inst.record.evidence } : {}),
         }));
         return { content: JSON.stringify({ subagents: direct }) };
       }

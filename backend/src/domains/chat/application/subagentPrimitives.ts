@@ -125,6 +125,8 @@ export interface SubagentRecord {
   handoffFrom?: string[];
   decisionAxis?: SubagentDecisionAxis;
   assessment?: SubagentAssessment;
+  /** Workspace reader types: each cited span, checked against the workspace at a revision. */
+  evidence?: RepositoryCitation[];
   usage?: {
     inputTokens: number;
     outputTokens: number;
@@ -378,9 +380,20 @@ export function suggestSubagentType(raw: string, typeNames: readonly string[]): 
   return SUBAGENT_TYPE_ALIASES[best.name.toLowerCase()] ?? best.name;
 }
 
+export interface RepositoryCitation {
+  citation: string;
+  path: string;
+  startLine: number;
+  endLine: number;
+  verified: boolean;
+  /** The workspace's base commit, when it is a Git checkout. */
+  revision?: string;
+}
+
 export interface RepositoryCitationCheck {
   verified: string[];
   unverified: string[];
+  evidence: RepositoryCitation[];
 }
 
 const CITATION_RE = /([A-Za-z0-9_@./-]*[A-Za-z0-9_-]\.[A-Za-z0-9]+):(\d+)(?:-(\d+))?/g;
@@ -391,12 +404,14 @@ const CITATION_RE = /([A-Za-z0-9_@./-]*[A-Za-z0-9_-]\.[A-Za-z0-9]+):(\d+)(?:-(\d
  */
 export async function verifyRepositoryCitations(
   workspaceDir: string,
-  text: string
+  text: string,
+  revision?: string
 ): Promise<RepositoryCitationCheck> {
   const root = path.resolve(workspaceDir);
   const lineCounts = new Map<string, number | null>();
   const verified = new Set<string>();
   const unverified = new Set<string>();
+  const evidence: RepositoryCitation[] = [];
   for (const match of text.matchAll(CITATION_RE)) {
     const [citation, rawPath, start, end] = match;
     const relative = rawPath!.replace(/^\.\//, "");
@@ -414,9 +429,19 @@ export async function verifyRepositoryCitations(
     const first = Number(start);
     const last = end ? Number(end) : first;
     const ok = lines !== null && first >= 1 && last >= first && last <= lines;
+    if (!verified.has(citation) && !unverified.has(citation)) {
+      evidence.push({
+        citation,
+        path: relative,
+        startLine: first,
+        endLine: last,
+        verified: ok,
+        ...(ok && revision ? { revision } : {}),
+      });
+    }
     (ok ? verified : unverified).add(citation);
   }
-  return { verified: [...verified], unverified: [...unverified] };
+  return { verified: [...verified], unverified: [...unverified], evidence: evidence.slice(0, 50) };
 }
 
 /** One line appended to a repo-reader's findings so the lead knows what was checked. */
@@ -931,6 +956,10 @@ export async function prepareSubagentWorkspace(params: {
         gitRepository: state.gitRepository,
         ...(state.baseRevision ? { baseRevision: state.baseRevision } : {}),
         uncommittedChanges: "shared",
+        ...(state.modifiedFiles !== undefined ? { parentModifiedFiles: state.modifiedFiles } : {}),
+        ...(state.untrackedFiles !== undefined
+          ? { parentUntrackedFiles: state.untrackedFiles }
+          : {}),
       },
     };
   }
