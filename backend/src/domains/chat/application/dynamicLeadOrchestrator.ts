@@ -194,8 +194,27 @@ export function parseHandoffSources(
   return { sources: allSources.slice(0, maxSources), exceedsLimit: allSources.length > maxSources };
 }
 
+/**
+ * A user steering note for one live specialist.
+ * accepted: queued for the worker. delivered: placed in the model input.
+ * applied: a model result was produced after delivery. failed: never applied.
+ */
+export type SteeringNoteState = "accepted" | "delivered" | "applied" | "failed";
+
+interface SteeringNote {
+  id: string;
+  text: string;
+  state: SteeringNoteState;
+}
+
+/** Follow-up turns a specialist may run to apply notes that missed its last turn. */
+const MAX_STEERING_FOLLOWUPS_PER_AGENT = 2;
+const MIN_STEERING_FOLLOWUP_BUDGET_MS = 15_000;
+
 interface StatefulAgentThread {
   node: ChatSubagentNode;
+  steering?: SteeringNote[];
+  steeringFollowups?: number;
   messages: ChatMessage[];
   latestEnvelope: SpecialistEnvelope | null;
   followupCount: number;
@@ -766,6 +785,7 @@ export interface DynamicLeadTelemetry {
   priorDigestReused?: boolean;
   resumedThreads?: number;
   subagentRetries?: number;
+  steering?: Record<SteeringNoteState | "followUps", number>;
   circuitBreakerTripped?: boolean;
   directBypass?: boolean;
   totalModelCalls: number;
@@ -853,6 +873,7 @@ export interface DynamicLeadOrchestratorParams {
       durationMs?: number;
     }) => void;
     onWrapUp?: (reason: "step_limit" | "call_limit" | "wrap_up_reserve") => void;
+    consumeSteeringNotes?: () => string[];
   }) => Promise<LlmGenerateResult>;
   generateChat: (params: LlmGenerateParams) => Promise<LlmGenerateResult>;
   generateChatStream: (
@@ -1144,6 +1165,67 @@ export async function runDynamicLeadOrchestrator(
       thread.messages.splice(0, thread.messages.length - MAX_AGENT_MESSAGES);
   };
 
+  let steeringSeq = 0;
+  const countSteering = (key: SteeringNoteState | "followUps") => {
+    const counts = (params.telemetry.steering ??= {
+      accepted: 0,
+      delivered: 0,
+      applied: 0,
+      failed: 0,
+      followUps: 0,
+    });
+    counts[key] += 1;
+  };
+  const publishSteeringStatus = (note: SteeringNote, status: "completed" | "failed") => {
+    const index = state.messages.findIndex((message) => message.id === note.id);
+    if (index < 0) return;
+    const message = { ...state.messages[index]!, status };
+    state.messages[index] = message;
+    params.onProgress?.({ type: "swarm_message", swarmId: state.swarmId, message });
+  };
+  const acceptSteering = (thread: StatefulAgentThread, text: string) => {
+    const note: SteeringNote = {
+      id: `${state.swarmId}-steer-${++steeringSeq}`,
+      text,
+      state: "accepted",
+    };
+    (thread.steering ??= []).push(note);
+    countSteering("accepted");
+    appendSwarmMessage({
+      id: note.id,
+      from: "You",
+      to: thread.node.name,
+      round: 1,
+      content: text,
+      kind: "followup",
+      status: "sent",
+    });
+  };
+  /** Moves accepted notes into the specialist's input exactly once. */
+  const deliverSteering = (thread: StatefulAgentThread): string[] => {
+    const pending = (thread.steering ?? []).filter((note) => note.state === "accepted");
+    for (const note of pending) {
+      note.state = "delivered";
+      countSteering("delivered");
+      appendThreadMessage(thread, { role: "user", content: `[User steering]: ${note.text}` });
+    }
+    return pending.map((note) => note.text);
+  };
+  const settleSteering = (thread: StatefulAgentThread, outcome: "applied" | "failed") => {
+    const remaining: SteeringNote[] = [];
+    for (const note of thread.steering ?? []) {
+      const settles = outcome === "applied" ? note.state === "delivered" : note.state !== "applied";
+      if (!settles) {
+        if (note.state === "accepted") remaining.push(note);
+        continue;
+      }
+      note.state = outcome;
+      countSteering(outcome);
+      publishSteeringStatus(note, outcome === "applied" ? "completed" : "failed");
+    }
+    thread.steering = remaining;
+  };
+
   const handoffContext = (
     agentIds: string[],
     targetId?: string,
@@ -1354,6 +1436,7 @@ export async function runDynamicLeadOrchestrator(
               .slice(0, 800)
           : "";
         thread.lastSeenBoardSeq = boardSeq;
+        deliverSteering(thread);
         const specialistParams: LlmGenerateParams = {
           ...params.baseParams,
           messages: thread.messages.slice(-MAX_AGENT_MESSAGES),
@@ -1534,6 +1617,7 @@ export async function runDynamicLeadOrchestrator(
                   params.telemetry.tools.forcedWrapUpSlots =
                     (params.telemetry.tools.forcedWrapUpSlots ?? 0) + 1;
                 },
+                consumeSteeringNotes: () => deliverSteering(thread),
               });
               if (sessionModelCallsRecorded === 0) {
                 params.telemetry.totalModelCalls += 1;
@@ -1652,10 +1736,12 @@ export async function runDynamicLeadOrchestrator(
         thread.node.summary = envelope.headline;
         appendThreadMessage(thread, { role: "assistant", content: result.text.slice(0, 4_000) });
         settleCoordinationMessages(thread, "completed");
+        settleSteering(thread, "applied");
         if (thread.node.status !== "closed") setAgentStatus(thread, "idle");
       } catch (error) {
         recordHardProviderFailure(thread, error);
         settleCoordinationMessages(thread, "failed");
+        settleSteering(thread, "failed");
         if (thread.node.status !== "closed" && thread.node.status !== "cancelled") {
           const status: AgentLifecycle = thread.controller.signal.aborted
             ? params.budgetClock.remainingPreSynthesisMs() <= 0
@@ -1677,6 +1763,26 @@ export async function runDynamicLeadOrchestrator(
         threads.set(agentId, thread);
         updateAgent(thread.node);
       }
+      // Notes that arrived after the last model call (or during a single
+      // tool-free call) would otherwise be lost as the worker finalizes.
+      // The user's note authorizes one bounded follow-up, chained into this
+      // worker so the lead still waits for it before synthesis.
+      if (!thread.steering?.some((note) => note.state === "accepted")) return;
+      const canFollowUp =
+        thread.node.status === "idle" &&
+        !thread.controller.signal.aborted &&
+        (thread.steeringFollowups ?? 0) < MAX_STEERING_FOLLOWUPS_PER_AGENT &&
+        params.budgetClock.remainingPreSynthesisMs() >= MIN_STEERING_FOLLOWUP_BUDGET_MS;
+      if (!canFollowUp) {
+        settleSteering(thread, "failed");
+        return;
+      }
+      thread.steeringFollowups = (thread.steeringFollowups ?? 0) + 1;
+      countSteering("followUps");
+      thread.startedAt = performance.now();
+      thread.node.startedAt = Date.now();
+      setAgentStatus(thread, "running", "Applying your latest guidance.");
+      await runAgentTurn(thread);
     })();
     thread.worker = worker;
     childPromises.set(agentId, worker);
@@ -2303,7 +2409,7 @@ export async function runDynamicLeadOrchestrator(
           const text = safeCoordinationText(message, 600);
           if (!text) return "not_found";
           if (thread.node.status === "running" || thread.node.status === "queued") {
-            appendThreadMessage(thread, { role: "user", content: `[User steering]: ${text}` });
+            acceptSteering(thread, text);
             return "steered";
           }
           const controller = new AbortController();

@@ -25,7 +25,7 @@ import type {
   SwarmToolTurnResult,
 } from "./swarmToolTurnAdapter.js";
 import { SwarmToolCoalescer, type SwarmToolDefinition } from "./swarmWorkspaceTools.js";
-import { cancelActiveSwarmAgent } from "./activeSwarmRegistry.js";
+import { cancelActiveSwarmAgent, messageActiveSwarmAgent } from "./activeSwarmRegistry.js";
 import { createGeminiSwarmToolTurnAdapter } from "../providers/geminiSwarmToolAdapter.js";
 import { createOpenAiCompatibleSwarmToolTurnAdapter } from "../providers/openAiCompatibleSwarmToolAdapter.js";
 
@@ -3777,4 +3777,132 @@ test("queued handoff cannot spend a budget exhausted by its upstream", async () 
   assert.equal(starts, 1);
   assert.equal(result.swarmState.agents[1]?.status, "failed");
   assert.match(result.swarmState.agents[1]?.summary ?? "", /budget exhausted/i);
+});
+
+function steeringFixture() {
+  let leadCalls = 0;
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "google",
+    modelUsed: "gemini-3.8-flash",
+    runToolTurn: async () => {
+      leadCalls += 1;
+      if (leadCalls === 1)
+        return turn({
+          toolCalls: [
+            {
+              id: "spawn-steer",
+              name: "spawn_agent",
+              input: { title: "Rollout review", objective: "Assess rollout steps." },
+            },
+          ],
+        });
+      if (leadCalls === 2)
+        return turn({ toolCalls: [{ id: "wait", name: "wait_agent", input: { mode: "all" } }] });
+      return turn({ text: "Rollout reviewed.", stopReason: "end_turn" });
+    },
+  };
+  const envelope = (headline: string) => ({
+    text: JSON.stringify({
+      confidence: "medium",
+      hasBlockingGap: false,
+      headline,
+      conclusion: headline,
+      keyPoints: [],
+      assumptions: [],
+      gaps: [],
+    }),
+    modelUsed: "gemini-3.8-flash",
+    providerUsed: "google" as const,
+  });
+  // Steers the way the HTTP route does: by run ID within the conversation.
+  const steer = (agentId: string, text: string) =>
+    messageActiveSwarmAgent(
+      "steer-owner",
+      { conversationId: "conv-steer", runId: "swarm-test" },
+      agentId,
+      text
+    );
+  return { adapter, envelope, steer };
+}
+
+test("a steering note sent mid-tool is delivered once before the next model call and applied", async () => {
+  const fixture = steeringFixture();
+  const events: ChatProgressEvent[] = [];
+  const stats = telemetry();
+  const delivered: string[][] = [];
+  let sessions = 0;
+  const result = await setup({
+    adapter: fixture.adapter,
+    events,
+    telemetry: stats,
+    userId: "steer-owner",
+    conversationId: "conv-steer",
+    runAgentSession: async ({ agentId, consumeSteeringNotes }) => {
+      sessions += 1;
+      // First model call: nothing queued yet.
+      delivered.push(consumeSteeringNotes?.() ?? []);
+      // A tool is running when the user steers.
+      assert.equal(fixture.steer(agentId, "Prioritize rate limiting"), "steered");
+      // Next model call boundary consumes the note; a second drain is empty.
+      delivered.push(consumeSteeringNotes?.() ?? []);
+      delivered.push(consumeSteeringNotes?.() ?? []);
+      return fixture.envelope("Rate limiting reviewed.");
+    },
+  });
+
+  assert.equal(result.text, "Rollout reviewed.");
+  assert.equal(sessions, 1);
+  assert.deepEqual(delivered, [[], ["Prioritize rate limiting"], []]);
+  assert.deepEqual(stats.steering, {
+    accepted: 1,
+    delivered: 1,
+    applied: 1,
+    failed: 0,
+    followUps: 0,
+  });
+  const steerMessages = events.flatMap((event) =>
+    event.type === "swarm_message" && event.message.kind === "followup" ? [event.message] : []
+  );
+  assert.deepEqual(
+    steerMessages.map((message) => message.status),
+    ["sent", "completed"]
+  );
+  assert.equal(new Set(steerMessages.map((message) => message.id)).size, 1);
+});
+
+test("a steering note arriving just before finalization runs one bounded follow-up", async () => {
+  const fixture = steeringFixture();
+  const stats = telemetry();
+  const inputs: string[] = [];
+  let sessions = 0;
+  const result = await setup({
+    adapter: fixture.adapter,
+    telemetry: stats,
+    userId: "steer-owner",
+    conversationId: "conv-steer",
+    runAgentSession: async ({ agentId, params, consumeSteeringNotes }) => {
+      sessions += 1;
+      inputs.push(JSON.stringify(params.messages));
+      consumeSteeringNotes?.();
+      if (sessions === 1) {
+        // The final model call has started; the note misses it.
+        assert.equal(fixture.steer(agentId, "Also check the rollback owner"), "steered");
+        return fixture.envelope("Rollout steps reviewed.");
+      }
+      return fixture.envelope("Rollback owner confirmed.");
+    },
+  });
+
+  assert.equal(result.text, "Rollout reviewed.");
+  assert.equal(sessions, 2);
+  assert.doesNotMatch(inputs[0]!, /Also check the rollback owner/);
+  assert.match(inputs[1]!, /\[User steering\]: Also check the rollback owner/);
+  assert.equal(result.swarmState.agents[0]?.summary, "Rollback owner confirmed.");
+  assert.deepEqual(stats.steering, {
+    accepted: 1,
+    delivered: 1,
+    applied: 1,
+    failed: 0,
+    followUps: 1,
+  });
 });

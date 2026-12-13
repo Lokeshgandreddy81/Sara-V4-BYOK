@@ -20,7 +20,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F07 Respect specialist output caps
 - [x] F10 Uniquely identify runs and reconcile interruptions
 - [x] F12 Route steering to the correct live worker
-- [ ] F13 Deliver steering notes during execution
+- [x] F13 Deliver steering notes during execution
 - [x] F14 Align multi-wave capacity and archive validation
 - [x] F15 Preserve per-agent usage and model metadata
 - [x] F16 Generate distinct message IDs after rollover
@@ -89,6 +89,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F06 129 pricing, budget, routing and orchestration tests passed. Provider and catalog IDs stay bound per call; unpriced custom/ambiguous models separate unpriced tokens from estimated and billed dollars and stop unless bounded in hard-dollar mode.
 - F10 209 focused backend tests passed, including a crashed and a healthy attempt in one conversation. Children carry the real parent run ID; active rows hold a 30 s worker lease renewed every 10 s; recovery aborts only expired or interrupted-parent active rows and never edits settled ones. Message steering still resolves by conversation until F12.
 - F12 Message route addresses a live child by run ID (or any run in the conversation) and never crosses conversations. Fixed-mode workers answer not_steerable; active rows with no reachable worker answer worker_unavailable; settled work needs an explicit continue. Tests assert zero provider calls for live steers and refusals.
+- F13 Dynamic-lead steering is queued per specialist with unique IDs and drained once before each model call through the session wrapper. Notes that miss the final call run one chained follow-up (max 2 per specialist, 15 s budget floor) or fail visibly. Notes move accepted → delivered → applied/failed, with telemetry counts and a sent → completed/failed board message.
 
 ## Known issues
 

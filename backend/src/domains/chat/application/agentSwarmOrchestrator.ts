@@ -305,6 +305,8 @@ export interface AgentSessionRequest {
   onDelta?: ((delta: string) => void) | undefined;
   onToolEvent?: ((event: AgentSessionToolActivity) => void) | undefined;
   onWrapUp?: ((reason: "step_limit" | "call_limit" | "wrap_up_reserve") => void) | undefined;
+  /** Drains user steering for this agent; called before each model call. */
+  consumeSteeringNotes?: (() => string[]) | undefined;
 }
 
 interface AgentReleaseDecision {

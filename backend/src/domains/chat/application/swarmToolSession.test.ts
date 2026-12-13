@@ -621,3 +621,34 @@ test("specialist output respects the remaining budget below the explorer and cal
   );
   assert.deepEqual(captured, [175]);
 });
+
+test("a steering note queued during a tool call reaches the next model call exactly once", async () => {
+  const queue: string[] = [];
+  const calls: Array<Parameters<SwarmToolTurnAdapter["runToolTurn"]>[0]> = [];
+  const tool = readTool(async () => {
+    queue.push("Focus on the rollback limit.");
+    return { status: "ok", sourceLabel: "plan.md", excerpt: "Rollback limit: 5 minutes." };
+  });
+  const session = createSwarmToolSession({
+    adapter: adapter(async (input) => {
+      calls.push({ ...input, messages: [...input.messages] });
+      if (calls.length === 1)
+        return turn({
+          stopReason: "tool_use",
+          toolCalls: [{ id: "read-1", name: "read_file", input: { path: "plan.md" } }],
+        });
+      return turn({ text: envelope });
+    }),
+    tools: [tool],
+    coalescer: new SwarmToolCoalescer(),
+  });
+
+  await session.run(request({ consumeSteeringNotes: () => queue.splice(0, queue.length) }));
+
+  const guidance = (index: number) =>
+    JSON.stringify(calls[index]?.messages ?? []).split("Focus on the rollback limit.").length - 1;
+  assert.equal(guidance(0), 0);
+  assert.equal(guidance(1), 1);
+  assert.ok(calls.slice(2).every((_, offset) => guidance(offset + 2) <= 1));
+  assert.deepEqual(queue, []);
+});

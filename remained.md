@@ -43,7 +43,7 @@
    - **Required fix:** Route steering by authenticated parent run ID and child ID; explicitly report when a live worker cannot accept messages instead of falling through to a fresh model generation; require explicit continuation for historical work.
    - **Regression test:** Differing `conversationId` vs `runId`/`swarmId`, fixed mode non-steerable worker error/status, and zero extra provider generations during a live steer.
 
-3. **`F13` · P1 · Deliver steering notes during execution** _(after `F10`, `F12`)_
+3. ✅ **`F13` · P1 · Deliver steering notes during execution** _(done)_
    - **Problem:** `dynamicLeadOrchestrator` appends steering text to `thread.messages` after a worker has already copied inputs, and `wrapSession` in `chat.service.ts` omits live-note consumption in `swarmToolSession`.
    - **Files:** `backend/src/domains/chat/application/dynamicLeadOrchestrator.ts`, `backend/src/domains/chat/application/chat.service.ts`, `backend/src/domains/chat/application/swarmToolSession.ts`
    - **Required fix:** Queue steering messages with unique IDs; wire `consumeSteeringNotes` through `wrapSession` / `swarmToolSession` so notes are consumed once before the next model call, or launch an authorized bounded follow-up when a note arrives immediately before finalization; distinguish `accepted`, `delivered`, and `applied`.

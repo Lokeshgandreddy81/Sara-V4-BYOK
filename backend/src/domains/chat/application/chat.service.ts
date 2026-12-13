@@ -868,6 +868,9 @@ async function createSwarmRuntime(params: {
         ...(request.onModelCall ? { onModelCall: request.onModelCall } : {}),
         ...(request.onToolEvent ? { onToolEvent: request.onToolEvent } : {}),
         ...(request.onWrapUp ? { onWrapUp: request.onWrapUp } : {}),
+        ...(request.consumeSteeringNotes
+          ? { consumeSteeringNotes: request.consumeSteeringNotes }
+          : {}),
       });
   const coordinationRunner = leadAdapter
     ? wrapSession(
