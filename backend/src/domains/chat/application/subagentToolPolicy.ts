@@ -33,9 +33,22 @@ export const READ_ONLY_WORKSPACE_TOOL_NAMES: ReadonlySet<string> = new Set([
   "search_files",
 ]);
 
+/** Read-only tools over the documents attached to the chat turn. */
+export const READ_ONLY_DOCUMENT_TOOL_NAMES: ReadonlySet<string> = new Set([
+  "list_documents",
+  "read_document_pages",
+]);
+
+/** Reads that count against a specialist's read budget. */
+export function isBudgetedReadTool(toolName: string): boolean {
+  return (
+    READ_ONLY_WORKSPACE_TOOL_NAMES.has(toolName) || READ_ONLY_DOCUMENT_TOOL_NAMES.has(toolName)
+  );
+}
+
 /**
- * Specialists get coordination tools, plus read-only workspace tools only when
- * their type grants them (for example `repo-reader`).
+ * Specialists get coordination tools, plus read-only workspace or document
+ * tools only when their type grants them (`repo-reader`, `doc-analyst`).
  */
 export function isSpecialistToolAllowed(
   toolName: string,
@@ -43,7 +56,7 @@ export function isSpecialistToolAllowed(
 ): boolean {
   return (
     isSpecialistCoordinationTool(toolName) ||
-    (READ_ONLY_WORKSPACE_TOOL_NAMES.has(toolName) && grantedToolNames.includes(toolName))
+    (isBudgetedReadTool(toolName) && grantedToolNames.includes(toolName))
   );
 }
 

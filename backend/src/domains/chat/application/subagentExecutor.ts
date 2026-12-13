@@ -61,13 +61,22 @@ import { createDoomLoopGuard, type DoomLoopGuard } from "./doomLoopGuard.js";
 import {
   filterSpecialistCoordinationTools,
   filterSpecialistTools,
+  isBudgetedReadTool,
   isSpecialistCoordinationTool,
   isSpecialistToolAllowed,
+  READ_ONLY_DOCUMENT_TOOL_NAMES,
   READ_ONLY_WORKSPACE_TOOL_NAMES,
 } from "./subagentToolPolicy.js";
+import {
+  describeDocumentCitationCheck,
+  usableDocuments,
+  verifyDocumentCitations,
+  type ChatDocument,
+} from "./documentTools.js";
 import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import {
   createBuiltinSubagentToolkit,
+  DOC_ANALYST_TYPE_NAME,
   REPO_READER_TYPE_NAME,
   type BrowserSubagentDriver,
   type GoogleImageCredential,
@@ -331,6 +340,8 @@ export interface AnthropicSubagentLoopParams {
 
 export interface CreateAnthropicCustomToolExecutorParams {
   upstreamModelId: string;
+  /** Documents attached to this chat turn; readable only by types granted document tools. */
+  documents?: readonly ChatDocument[] | undefined;
   /** Direct mode: delegation tools are neither declared nor executed. */
   delegationDisabled?: boolean | undefined;
   parentCatalogModelId?: string | undefined;
@@ -1158,6 +1169,7 @@ export function createSubagentToolCoordinator(
       webSearchFn: params.webSearchFn,
       browserDriverFactory: params.browserDriverFactory,
       imageGeneratorFn: params.imageGeneratorFn,
+      documents: params.documents,
     });
     try {
       const scratch = createAgentScratchTools({
@@ -1180,6 +1192,9 @@ export function createSubagentToolCoordinator(
       return {
         tools: names,
         workspace: names.some((name) => READ_ONLY_WORKSPACE_TOOL_NAMES.has(name))
+          ? ("read-only" as const)
+          : ("none" as const),
+        documents: names.some((name) => READ_ONLY_DOCUMENT_TOOL_NAMES.has(name))
           ? ("read-only" as const)
           : ("none" as const),
         canWriteFiles: names.some((name) => WRITE_TOOL_NAMES.has(name) && name !== "write_scratch"),
@@ -1375,6 +1390,7 @@ export function createSubagentToolCoordinator(
         browserDriverFactory: params.browserDriverFactory,
         imageGeneratorFn: params.imageGeneratorFn,
         googleImageCredential,
+        documents: params.documents,
       });
     if (keepPersistentToolkit && !inst.persistentToolkit) {
       inst.persistentToolkit = builtinToolkit;
@@ -1532,7 +1548,7 @@ export function createSubagentToolCoordinator(
                         isError: true,
                       };
                     }
-                    const isWorkspaceRead = READ_ONLY_WORKSPACE_TOOL_NAMES.has(toolName);
+                    const isWorkspaceRead = isBudgetedReadTool(toolName);
                     if (isWorkspaceRead) {
                       const reads = (inst.workspaceReads ??= { calls: 0, chars: 0 });
                       if (
@@ -1907,6 +1923,11 @@ export function createSubagentToolCoordinator(
               cleanAtRevision ? provenance?.baseRevision : undefined
             );
             inst.record.summary = `${inst.record.summary}\n\n${note}`;
+          }
+          if (inst.definition.name === DOC_ANALYST_TYPE_NAME) {
+            const citations = verifyDocumentCitations(params.documents ?? [], subResult.finalText);
+            inst.record.documentEvidence = citations;
+            inst.record.summary = `${inst.record.summary}\n\n${describeDocumentCitationCheck(citations)}`;
           }
           inst.record.assessment = extractSubagentAssessment(
             subResult.finalText,
@@ -2443,6 +2464,17 @@ export function createSubagentToolCoordinator(
           };
         }
       }
+      if (
+        (definition.builtinToolNames ?? []).some((name) =>
+          READ_ONLY_DOCUMENT_TOOL_NAMES.has(name)
+        ) &&
+        usableDocuments(params.documents ?? []).length === 0
+      ) {
+        return {
+          content: `Error: '${definition.name}' reads attached documents, but none are attached to this turn. Ask the user to attach the document, or use a context-only type.`,
+          isError: true,
+        };
+      }
       const capabilities = await describeSpecialistCapabilities(definition, depth);
       const workspaceHandle = await prepareSubagentWorkspace({
         mode: workspaceMode,
@@ -2753,6 +2785,9 @@ export function createSubagentToolCoordinator(
           ...(inst.record.error ? { error: inst.record.error } : {}),
           ...(inst.record.subtreeStillRunning ? { subtreeStillRunning: true } : {}),
           ...(inst.record.evidence?.length ? { evidence: inst.record.evidence } : {}),
+          ...(inst.record.documentEvidence?.length
+            ? { documentEvidence: inst.record.documentEvidence }
+            : {}),
         }));
         return { content: JSON.stringify({ subagents: direct }) };
       }

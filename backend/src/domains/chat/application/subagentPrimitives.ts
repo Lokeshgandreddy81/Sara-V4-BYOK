@@ -127,6 +127,14 @@ export interface SubagentRecord {
   assessment?: SubagentAssessment;
   /** Workspace reader types: each cited span, checked against the workspace at a revision. */
   evidence?: RepositoryCitation[];
+  /** Document analysts: each cited page, checked against the attached documents. */
+  documentEvidence?: Array<{
+    citation: string;
+    document: string;
+    startPage: number;
+    endPage: number;
+    verified: boolean;
+  }>;
   usage?: {
     inputTokens: number;
     outputTokens: number;

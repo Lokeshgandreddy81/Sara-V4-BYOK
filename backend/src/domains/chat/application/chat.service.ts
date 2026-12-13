@@ -118,6 +118,14 @@ async function buildDynamicLeadOptions(params: {
   };
 }
 
+/** Attached file text sent with the turn (PDFs carry `--- Page N ---` markers). */
+function attachedDocuments(payload: ChatRequest): Array<{ name: string; content: string }> {
+  return (payload.context?.projectFiles ?? []).filter(
+    (file): file is { name: string; content: string } =>
+      typeof file !== "string" && Boolean(file.content.trim())
+  );
+}
+
 function isMultiagentToolsEnabled(): boolean {
   return process.env["SARA_MULTIAGENT_TOOLS_ENABLED"]?.trim().toLowerCase() !== "false";
 }
@@ -256,6 +264,8 @@ async function runAnthropicSkillsToolLoop(params: {
   planMode?: boolean | undefined;
   /** Direct mode: no delegation tool is offered or run, on any provider. */
   directMode?: boolean | undefined;
+  /** Text of the documents attached to this turn, for document-reading specialists. */
+  documents?: Array<{ name: string; content: string }> | undefined;
 }) {
   let getLiveHistory: (() => Array<{ role: "user" | "assistant"; content: unknown }>) | undefined;
   const webSearchFn = createDefaultWebSearchFn();
@@ -289,6 +299,7 @@ async function runAnthropicSkillsToolLoop(params: {
     coordinator = createSubagentToolCoordinator({
       upstreamModelId: params.upstreamModelId,
       ...(params.directMode ? { delegationDisabled: true } : {}),
+      ...(params.documents?.length ? { documents: params.documents } : {}),
       ...(params.modelId !== "custom-model" ? { parentCatalogModelId: params.modelId } : {}),
       scheduledModel: {
         model: params.modelId,
@@ -1396,6 +1407,7 @@ export async function processChat(
         includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
         planMode: isPlanMode,
         directMode: payload.swarmMode === "off",
+        documents: attachedDocuments(payload),
       });
       const strippedText = stripChatProgressMetadata(loopResult.finalText);
       const skipPresentationOnClarification =
@@ -1642,6 +1654,7 @@ export async function processChatStream(
         includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
         planMode: isPlanMode,
         directMode: payload.swarmMode === "off",
+        documents: attachedDocuments(payload),
       });
       if (!("streamedDelta" in loopResult && loopResult.streamedDelta) && loopResult.finalText) {
         progressHandler.push(loopResult.finalText);

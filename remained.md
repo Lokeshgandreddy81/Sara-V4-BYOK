@@ -110,7 +110,7 @@
 
 13. **Scoped repository, document, browser and implementation specialists** _(Milestone 3 feature)_
     - Implement bounded, per-role read-only repository reader (file/line revision citations), document analyst (page citations), gated browser specialist, and preview-gated implementation specialist.
-    - Split into S1–S4 in the spec. ✅ S1 repository reader done; S2 document analyst, S3 gated browser, S4 preview-gated implementer remain.
+    - Split into S1–S4 in the spec. ✅ S1 repository reader and ✅ S2 document analyst done; S3 gated browser and S4 preview-gated implementer remain.
 
 14. **Isolated edits, independent verification and patch review** _(Milestone 3 feature)_
     - Implement isolated patch proposals for preview-enabled implementers: show base revision, changed files/diffs, test command + exit status, independent verification, comments, selective acceptance, and rollback.

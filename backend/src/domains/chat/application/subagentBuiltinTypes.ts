@@ -3,6 +3,7 @@ import path from "node:path";
 import net from "node:net";
 import { PROVIDER_CATALOG } from "@charan-interiors/contracts";
 import { createWorkspaceFileTools } from "./swarmWorkspaceTools.js";
+import { createDocumentTools, type ChatDocument } from "./documentTools.js";
 import { fetchProvider } from "../providers/llm.service.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 
@@ -13,10 +14,13 @@ export type BuiltinSubagentTypeName =
   | "ai-architect"
   | "deployment-expert"
   | "performance-optimizer"
-  | "repo-reader";
+  | "repo-reader"
+  | "doc-analyst";
 
 /** Cites `path:line` or `path:start-end` so every claim can be checked against the workspace. */
 export const REPO_READER_TYPE_NAME = "repo-reader";
+/** Cites `name#page=N` against the documents attached to the chat turn. */
+export const DOC_ANALYST_TYPE_NAME = "doc-analyst";
 
 export interface BuiltinSubagentSpec {
   name: BuiltinSubagentTypeName;
@@ -118,6 +122,23 @@ export const BUILTIN_SUBAGENT_SPECS: readonly BuiltinSubagentSpec[] = [
     enableSubagentTools: false,
     defaultModelTier: "inherit",
     builtinToolNames: ["list_files", "read_file", "search_files"],
+  },
+  {
+    name: "doc-analyst",
+    description:
+      "Opt-in read-only document analyst: reads the documents attached to this turn page by page " +
+      "and cites `name#page=N` for every finding. It cannot read the workspace, write, browse or " +
+      "delegate.",
+    systemPrompt:
+      "You are a read-only document analyst. Use list_documents and read_document_pages to answer " +
+      "only from the attached documents. Cite every finding as `<exact document name>#page=N` " +
+      "(or `#page=N-M`) using the page numbers the tool returns. Do not state anything you did " +
+      "not read; say which pages you could not check.",
+    enableWriteTools: false,
+    enableMcpTools: false,
+    enableSubagentTools: false,
+    defaultModelTier: "inherit",
+    builtinToolNames: ["list_documents", "read_document_pages"],
   },
 ];
 
@@ -579,8 +600,13 @@ export function createBuiltinSubagentToolkit(params: {
   browserDriverFactory?: (() => Promise<BrowserSubagentDriver>) | undefined;
   imageGeneratorFn?: ImageGeneratorFn | undefined;
   googleImageCredential?: GoogleImageCredential | undefined;
+  documents?: readonly ChatDocument[] | undefined;
 }): BuiltinSubagentToolkit {
   const allowed = new Set(params.authorizedToolNames);
+  const documentTools =
+    allowed.has("list_documents") || allowed.has("read_document_pages")
+      ? createDocumentTools(params.documents ?? [])
+      : null;
   const isBrowserCapable = [...allowed].some((name) => name.startsWith("browser_"));
   const browserSandboxDir = path.join(params.workspaceDir, "browser_sandbox");
   const uploadsDir = path.join(browserSandboxDir, "uploads");
@@ -630,11 +656,16 @@ export function createBuiltinSubagentToolkit(params: {
     const def = BUILTIN_TOOL_DEFINITIONS_BY_NAME[name];
     if (def) toolDefinitions.push(def);
   }
+  for (const def of documentTools?.definitions ?? []) {
+    if (allowed.has(def.name)) toolDefinitions.push(def);
+  }
 
   return {
     toolDefinitions,
     async execute(toolName, input, signal) {
       if (!allowed.has(toolName)) return null;
+      const documentResult = documentTools?.execute(toolName, input) ?? null;
+      if (documentResult) return documentResult;
       try {
         const wsTool = workspaceByName.get(toolName as "list_files" | "read_file" | "search_files");
         if (wsTool) {
