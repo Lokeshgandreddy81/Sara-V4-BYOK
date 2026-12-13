@@ -577,6 +577,16 @@ export const ConversationMessageMetadataSchema = z.object({
   usage: TokenUsageSchema.optional(),
   executionTrace: ChatExecutionTraceSchema.optional(),
   swarmState: ChatSwarmStateSchema.optional(),
+  sources: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(500),
+        url: z.string().max(2_048).optional(),
+        snippet: z.string().max(500).optional(),
+      })
+    )
+    .max(24)
+    .optional(),
 });
 
 export const AppendConversationMessageRequestSchema = z.object({

@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { chatRunStore, ChatRunStore, MAX_CONCURRENT_CLIENT_STREAMS } from "./chatRunStore";
 import type { QueuedChatMessage } from "./chatRunStore";
-import { createQueuedRunRequest, resumeActiveChatRun } from "./chatRunExecutor";
+import {
+  assistantMessageIdForRun,
+  createQueuedRunRequest,
+  resumeActiveChatRun,
+} from "./chatRunExecutor";
+import { mapStoredConversationToChatConversation } from "./conversationFork";
 import { chatConversationStore } from "./chatConversationStore";
 import type { SwarmMode } from "../components/chatTypes";
 
@@ -766,5 +771,239 @@ test("resumeActiveChatRun rehydrates swarm progress so post-cursor updates rende
     } else {
       (globalThis as Record<string, unknown>).window = previousWindow;
     }
+  }
+});
+
+function installSessionStorage() {
+  const storage = new Map<string, string>();
+  const previousWindow = (globalThis as Record<string, unknown>).window;
+  (globalThis as Record<string, unknown>).window = {
+    sessionStorage: {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        storage.set(key, value);
+      },
+      removeItem: (key: string) => {
+        storage.delete(key);
+      },
+    },
+  };
+  return {
+    storage,
+    restore: () => {
+      if (previousWindow === undefined) delete (globalThis as Record<string, unknown>).window;
+      else (globalThis as Record<string, unknown>).window = previousWindow;
+    },
+  };
+}
+
+function sseResponse(frames: string[]) {
+  const encoder = new TextEncoder();
+  return new Response(
+    new ReadableStream({
+      start(controller) {
+        for (const frame of frames) controller.enqueue(encoder.encode(frame));
+        controller.close();
+      },
+    }),
+    { status: 200, headers: { "Content-Type": "text/event-stream" } }
+  );
+}
+
+const resumedSwarmFrames = [
+  `id: 1\nevent: progress\ndata: ${JSON.stringify({
+    type: "swarm_started",
+    swarmId: "swarm-save",
+    goal: "Audit",
+    agents: [
+      { id: "auditor", name: "Auditor", role: "Security", objective: "Audit", status: "running" },
+    ],
+  })}\n\n`,
+  `id: 2\nevent: token\ndata: ${JSON.stringify({ delta: "Partial" })}\n\n`,
+  `id: 3\nevent: done\ndata: ${JSON.stringify({
+    content: "Final audited answer.",
+    sources: [{ title: "Auth guide", url: "https://example.com/auth", snippet: "Guards." }],
+  })}\n\n`,
+];
+
+test("a resumed reply is saved with sources and swarm state under its run ID before the pointer clears", async () => {
+  const { storage, restore } = installSessionStorage();
+  const convId = "conv-resume-save";
+  const storageKey = `sara:active-stream:${convId}`;
+  chatRunStore.setIdentity("user-a");
+  chatConversationStore.setConversations([
+    {
+      id: convId,
+      title: "Save",
+      model: "gemini-3.5-flash-lite",
+      messages: [{ id: "u1", role: "user", content: "Audit", timestamp: "2026-12-13T00:00:00Z" }],
+    },
+  ]);
+  chatConversationStore.setActiveConversationId(convId);
+  storage.set(
+    storageKey,
+    JSON.stringify({
+      runId: "run-save-1",
+      steerToken: "tok",
+      lastEventId: "0",
+      conversationId: convId,
+      startedAt: Date.now(),
+    })
+  );
+  const saves: Array<Record<string, unknown>> = [];
+  let pointerAtSave: string | undefined;
+  try {
+    const ok = await resumeActiveChatRun({
+      conversationId: convId,
+      user: { uid: "user-a" },
+      model: "gemini-3.5-flash-lite",
+      getAccessToken: async () => "tok-a",
+      fetcher: async (url, init) => {
+        if (String(url).endsWith("/messages")) {
+          pointerAtSave = storage.get(storageKey);
+          const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+          saves.push(body);
+          return new Response(JSON.stringify({ message: { id: body["id"], sequence: 1 } }), {
+            status: 201,
+          });
+        }
+        return sseResponse(resumedSwarmFrames);
+      },
+    });
+    assert.equal(ok, true);
+    assert.equal(saves.length, 1);
+    assert.ok(pointerAtSave, "pointer must survive until the save finishes");
+    assert.equal(storage.has(storageKey), false);
+
+    const body = saves[0]!;
+    assert.equal(body["id"], assistantMessageIdForRun("run-save-1"));
+    assert.equal(body["content"], "Final audited answer.");
+    const metadata = body["metadata"] as Record<string, unknown>;
+    assert.deepEqual(metadata["sources"], [
+      { title: "Auth guide", url: "https://example.com/auth", snippet: "Guards." },
+    ]);
+    assert.equal((metadata["swarmState"] as { swarmId?: string })?.swarmId, "swarm-save");
+
+    // A second reload loads the stored message; answer, sources and swarm survive.
+    const reloaded = mapStoredConversationToChatConversation(
+      {
+        id: convId,
+        title: "Save",
+        model: "gemini-3.5-flash-lite",
+        messages: [
+          {
+            id: String(body["id"]),
+            role: "assistant",
+            content: String(body["content"]),
+            metadata,
+            createdAt: Date.now(),
+            sequence: 1,
+          },
+        ],
+      },
+      (model) => model as never
+    );
+    const message = reloaded.messages[0]!;
+    assert.equal(message.content, "Final audited answer.");
+    assert.equal(message.sources?.[0]?.title, "Auth guide");
+    assert.equal(message.swarmState?.agents[0]?.name, "Auditor");
+    const local = chatConversationStore
+      .getSnapshot()
+      .conversations.find((conv) => conv.id === convId)
+      ?.messages.at(-1);
+    assert.equal(local?.id, assistantMessageIdForRun("run-save-1"));
+    assert.equal(local?.sources?.[0]?.url, "https://example.com/auth");
+  } finally {
+    chatRunStore.setIdentity(null);
+    restore();
+  }
+});
+
+test("a failed resumed save warns, keeps a pointer before done, and the next reload saves once", async () => {
+  const { storage, restore } = installSessionStorage();
+  const convId = "conv-resume-save-fail";
+  const storageKey = `sara:active-stream:${convId}`;
+  const resetConversation = () =>
+    chatConversationStore.setConversations([
+      {
+        id: convId,
+        title: "Save",
+        model: "gemini-3.5-flash-lite",
+        messages: [{ id: "u1", role: "user", content: "Audit", timestamp: "2026-12-13T00:00:00Z" }],
+      },
+    ]);
+  chatRunStore.setIdentity("user-a");
+  resetConversation();
+  chatConversationStore.setActiveConversationId(convId);
+  storage.set(
+    storageKey,
+    JSON.stringify({
+      runId: "run-save-2",
+      steerToken: "tok",
+      lastEventId: "0",
+      conversationId: convId,
+      startedAt: Date.now(),
+    })
+  );
+  const saveIds: unknown[] = [];
+  const cursorsRequested: Array<string | null> = [];
+  let failSave = true;
+  const fetcher: typeof fetch = async (url, init) => {
+    if (String(url).endsWith("/messages")) {
+      const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+      saveIds.push(body["id"]);
+      if (failSave) return new Response("{}", { status: 500 });
+      return new Response(JSON.stringify({ message: { id: body["id"], sequence: 1 } }), {
+        status: 201,
+      });
+    }
+    const cursor = new Headers(init?.headers).get("Last-Event-ID");
+    cursorsRequested.push(cursor);
+    return sseResponse(
+      resumedSwarmFrames.filter((frame) => Number(/^id: (\d+)/.exec(frame)?.[1]) > Number(cursor))
+    );
+  };
+  try {
+    assert.equal(
+      await resumeActiveChatRun({
+        conversationId: convId,
+        user: { uid: "user-a" },
+        model: "gemini-3.5-flash-lite",
+        getAccessToken: async () => "tok-a",
+        fetcher,
+      }),
+      true
+    );
+    assert.match(chatRunStore.getRun(convId)?.saveMessageWarning ?? "", /could not be saved/);
+    const kept = JSON.parse(storage.get(storageKey) ?? "null") as { lastEventId: string } | null;
+    assert.equal(kept?.lastEventId, "2");
+
+    // Reload: history has no reply yet, so the resume replays `done` and retries.
+    failSave = false;
+    resetConversation();
+    assert.equal(
+      await resumeActiveChatRun({
+        conversationId: convId,
+        user: { uid: "user-a" },
+        model: "gemini-3.5-flash-lite",
+        getAccessToken: async () => "tok-a",
+        fetcher,
+      }),
+      true
+    );
+    assert.deepEqual(cursorsRequested, ["0", "2"]);
+    assert.deepEqual(saveIds, [
+      assistantMessageIdForRun("run-save-2"),
+      assistantMessageIdForRun("run-save-2"),
+    ]);
+    assert.equal(storage.has(storageKey), false);
+    const local = chatConversationStore
+      .getSnapshot()
+      .conversations.find((conv) => conv.id === convId)
+      ?.messages.at(-1);
+    assert.equal(local?.content, "Final audited answer.");
+  } finally {
+    chatRunStore.setIdentity(null);
+    restore();
   }
 });

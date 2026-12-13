@@ -55,7 +55,7 @@
    - **Required fix:** Rehydrate the cursor's progress snapshot or replay from start so live swarm progress and controls remain visible across reconnects.
    - **Regression test:** Disconnect immediately after `swarm_started`, reconnect, and verify subsequent `swarm_agent_update` and `swarm_tool_update` events render before `done`.
 
-5. **`F18` · P1 · Persist resumed results and sources** _(pairs with `F17`)_
+5. ✅ **`F18` · P1 · Persist resumed results and sources** _(done)_
    - **Problem:** The resumed `done` branch omits `sources` and clears recovery state after updating memory without running the normal assistant-message persistence path.
    - **Files:** `frontend/src/features/chat/state/chatRunExecutor.ts`, `backend/src/domains/chat/http/chat.controller.ts`
    - **Required fix:** Share one idempotent completion persistence routine keyed by `runId`; save answer, sources, usage, `executionTrace`, `swarmState`/`taskPlan`, and child references before clearing recovery pointers.

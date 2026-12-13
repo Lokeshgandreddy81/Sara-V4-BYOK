@@ -25,7 +25,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F15 Preserve per-agent usage and model metadata
 - [x] F16 Generate distinct message IDs after rollover
 - [x] F17 Restore progress on replay
-- [ ] F18 Persist resumed results and sources
+- [x] F18 Persist resumed results and sources
 - [ ] F19 Drain queued follow-ups on resume
 - [x] F20 Compare snapshot and durable timestamps correctly
 - [x] F21 Prevent artifact conflicts between writers
@@ -91,6 +91,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - F12 Message route addresses a live child by run ID (or any run in the conversation) and never crosses conversations. Fixed-mode workers answer not_steerable; active rows with no reachable worker answer worker_unavailable; settled work needs an explicit continue. Tests assert zero provider calls for live steers and refusals.
 - F13 Dynamic-lead steering is queued per specialist with unique IDs and drained once before each model call through the session wrapper. Notes that miss the final call run one chained follow-up (max 2 per specialist, 15 s budget floor) or fail visibly. Notes move accepted → delivered → applied/failed, with telemetry counts and a sent → completed/failed board message.
 - F17 A reload resume asks the replay for retained progress events at or before its cursor (never earlier tokens), rebuilds progress from them without re-showing old permission or clarification prompts, and never moves the saved cursor back. Test disconnects after swarm_started and sees later agent and tool updates before done; it fails without the fix.
+- F18 Normal and resumed completions share one save routine keyed by run ID (`assistant-<runId>`, deduplicated by the existing message-ID idempotency). It stores answer, sources, usage, trace, task plan and swarm state; sources are now allowed in message metadata. A resumed reply clears its recovery pointer only after the save succeeds; on failure it warns and rewinds the pointer to just before done so the next reload retries the same ID.
 
 ## Known issues
 
