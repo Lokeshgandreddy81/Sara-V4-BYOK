@@ -72,3 +72,11 @@
 - Keep commits local to `halfdev`. No release or remote push.
 - Removed untracked `.cache/` and `backend/.cache/` after testing. No `python/*.egg-info/` directories were present.
 - All seven requested gates exited 0. See [verification details](specs/byok-continuation/README.md#verification).
+
+---
+
+## Multiagent Workspace Continuation (Active Queue)
+
+- Tracked in full in [remained.md](remained.md) and [specs/multiagent-workspace/README.md](specs/multiagent-workspace/README.md).
+- Completed through `da28101e` on `halfdev`: Milestone 1 (`F01`–`F05`, `F08`–`F09`, `F11`, `F29`), Milestone 2 (`F06`, `F07`, `F14`, `F15`, `F16`, `F20`, `F21`), and Milestone 5 (`F27`, `F28`).
+- Remaining queue in [remained.md](remained.md): Milestone 2 (`F10`, `F12`, `F13`, `F17`, `F18`, `F19`), Milestone 5 (`F25`, `F26`, `F30`, reusable teams/selective re-execution), Milestone 3 (`F22`–`F24`, scoped specialists, isolated patch review), Milestone 4 (workspace UI), Milestone 6 (benchmarks & acceptance matrix), and BYOK `R1` (`T24`).
