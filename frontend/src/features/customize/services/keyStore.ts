@@ -1,5 +1,11 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { PROVIDER_CATALOG, getModelMeta, type ProviderId } from "@charan-interiors/contracts";
+import {
+  MODEL_REGISTRY,
+  PROVIDER_IDS,
+  PROVIDER_CATALOG,
+  getModelMeta,
+  type ProviderId,
+} from "@charan-interiors/contracts";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 
@@ -679,6 +685,18 @@ export function getKeyForModel(
   modelName: string;
   providerName: string;
 } {
+  // A saved provider/model ID can arrive before its chunk. Display the provider
+  // without exposing any credentials until the exact catalog entry is available.
+  if (!Object.hasOwn(MODEL_REGISTRY, modelId)) {
+    const provider = PROVIDER_IDS.find((id) => modelId.startsWith(id + "/")) ?? "custom";
+    return {
+      provider,
+      apiKey: "",
+      baseUrl: "",
+      modelName: modelId,
+      providerName: PROVIDER_CATALOG[provider].name,
+    };
+  }
   const provider =
     modelId === "custom-model" ? getCustomModelProvider(userId) : getModelMeta(modelId).provider;
   const storedKeys = getStoredKeys();
@@ -713,6 +731,11 @@ export function getProviderChatRequestConfig(
   modelName: string;
   customModelFields: { customModel?: string; customProvider?: ProviderId };
 } {
+  // A restored selection may still be waiting for the generated catalog. Never send
+  // the generic Google fallback's credentials for an unresolved catalog model.
+  if (!Object.hasOwn(MODEL_REGISTRY, modelId)) {
+    throw new Error("Model unavailable. Open the model catalog and select a model.");
+  }
   const { apiKey, baseUrl, provider, providerName, modelName } = getKeyForModel(modelId, userId);
   const baseUrls = getStoredBaseUrls(userId);
   const headers: Record<string, string> = { "Content-Type": "application/json" };

@@ -71,6 +71,7 @@ import {
 import {
   getKeyForModel,
   getProviderChatRequestConfig,
+  useModelCatalog,
   useProviderKeys,
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
@@ -451,6 +452,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [selectedModel, setSelectedModel] = useState<AiModelId>(
     "openrouter-nemotron-3.5-lightning-free"
   );
+  useModelCatalog(selectedModel.includes("/"));
   const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
   const [swarmMode, setSwarmMode] = useState<SwarmMode>("auto");
   const [sandboxPolicy, setSandboxPolicy] = useState<SandboxPolicyMode>("ask");

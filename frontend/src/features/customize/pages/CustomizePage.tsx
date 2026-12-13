@@ -1,3 +1,4 @@
+import { useModelCatalog } from "../services/modelCatalog";
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import {
   Search,
@@ -13,7 +14,6 @@ import {
 import {
   PROVIDER_CATALOG,
   PROVIDER_IDS,
-  getChatModelsForProvider,
   resolveLiveModelId,
   DEFAULT_MODEL_ID,
   type ProviderId,
@@ -507,6 +507,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     });
   };
 
+  const { models: catalogModels, failed: catalogFailed } = useModelCatalog();
   const filteredProviders = useMemo(() => {
     return PROVIDER_ORDER.map((id) => PROVIDER_CATALOG[id]).filter((provider) => {
       if (subTab === "Yours" && !hasKey(provider.id)) {
@@ -520,7 +521,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
       }
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
-      const models = getChatModelsForProvider(provider.id);
+      const models = catalogModels.filter((model) => model.provider === provider.id);
       return (
         provider.name.toLowerCase().includes(q) ||
         provider.tagline.toLowerCase().includes(q) ||
@@ -537,7 +538,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         )
       );
     });
-  }, [subTab, hasKey, searchQuery, customModelId, providerStatusFilter]);
+  }, [catalogModels, subTab, hasKey, searchQuery, customModelId, providerStatusFilter]);
 
   // Handle switching tabs smoothly
   useEffect(() => {
@@ -1081,6 +1082,11 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
               </div>
             )}
 
+            {catalogFailed && (
+              <p role="status">
+                Showing curated models. Reopen Customize to retry loading all models.
+              </p>
+            )}
             {/* Flat provider list */}
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
               {filteredProviders.map((provider) => {
@@ -1109,7 +1115,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   currentInput.trim() || (isConnected && endpointChanged)
                 );
                 const saveError = visibleSaveErrorMap[provider.id];
-                const models = getChatModelsForProvider(provider.id);
+                const models = catalogModels.filter((model) => model.provider === provider.id);
 
                 return (
                   <section

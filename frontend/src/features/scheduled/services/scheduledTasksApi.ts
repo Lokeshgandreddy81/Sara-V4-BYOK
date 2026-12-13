@@ -1,6 +1,6 @@
 import {
   MODEL_REGISTRY,
-  getChatModels,
+  loadModelCatalog,
   type ScheduledTaskInput,
   type ScheduledTaskRecord,
   type ScheduledTaskRunRecord,
@@ -11,12 +11,6 @@ import { getSupabaseAccessToken } from "../../../app/integrations/supabaseAuth";
 const LEGACY_TASKS_KEY = "shoebox_scheduled_tasks";
 const IMPORT_MARKER_KEY = "shoebox_scheduled_tasks_imported_v1";
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
-// Keep scheduled runs aligned with the models offered in the regular chat picker.
-// The custom endpoint is user-defined and is not a stable choice for a background task.
-export const SCHEDULED_MODEL_IDS = getChatModels()
-  .filter((model) => model.id !== "custom-model")
-  .map((model) => model.id);
 
 export function scheduledModelName(id: string): string {
   return MODEL_REGISTRY[id]?.name ?? id;
@@ -267,6 +261,7 @@ async function ensureLegacyImport(userId: string): Promise<void> {
     // Keep malformed local data untouched; there is nothing safe to import.
   }
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  if (legacy.length) await loadModelCatalog();
   const tasks = legacy.map((task) => legacyInput(task, timezone)).filter((task) => task !== null);
   if (tasks.length > 0) {
     if (!importedBy) localStorage.setItem(IMPORT_MARKER_KEY, `pending:${userId}`);

@@ -3,6 +3,7 @@ import test from "node:test";
 import { createElement, createRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { ensureModelCatalog } from "../../customize/services/modelCatalog";
 import { ModelCatalogModal, buildModelCatalogSections } from "./ModelCatalogModal.js";
 
 test("buildModelCatalogSections distinguishes Free-key-required from ready and includes live discovered models", () => {
@@ -181,7 +182,8 @@ test("ModelCatalogModal shows the custom entry and a Connect key CTA only when w
   assert.doesNotMatch(withoutCta, /Connect key/);
 });
 
-test("buildModelCatalogSections lists the full 150+ model catalog with connected providers first", () => {
+test("buildModelCatalogSections lists the full 150+ model catalog with connected providers first", async () => {
+  await ensureModelCatalog();
   const sections = buildModelCatalogSections({
     hasKey: (provider) => provider === "groq" || provider === "mistral",
     query: "",
@@ -209,7 +211,8 @@ test("buildModelCatalogSections lists the full 150+ model catalog with connected
   );
 });
 
-test("buildModelCatalogSections keeps the selected model's provider open and unfolds on search", () => {
+test("buildModelCatalogSections keeps the selected model's provider open and unfolds on search", async () => {
+  await ensureModelCatalog();
   const browsing = buildModelCatalogSections({
     hasKey: () => false,
     selectedModel: "gemini-3.8-flash",
@@ -243,7 +246,8 @@ test("buildModelCatalogSections keeps the selected model's provider open and unf
   );
 });
 
-test("ModelCatalogModal folds unconnected providers behind a count toggle", () => {
+test("ModelCatalogModal folds unconnected providers behind a count toggle", async () => {
+  await ensureModelCatalog();
   const markup = renderToStaticMarkup(
     createElement(ModelCatalogModal, {
       selectedModel: "gemini-3.8-flash",

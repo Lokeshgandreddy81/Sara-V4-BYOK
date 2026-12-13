@@ -26,7 +26,7 @@ import {
   MoreHorizontal,
 } from "lucide-react";
 import { type ScheduledTaskRunRecord } from "@charan-interiors/contracts";
-import { getProviderChatRequestConfig } from "../../customize/publicApi";
+import { getProviderChatRequestConfig, useModelCatalog } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { CreatorLogo } from "../../benchmarks/publicApi";
 import { ClockIcon } from "./ClockIcon";
@@ -49,7 +49,6 @@ import {
   runScheduledTask,
   scheduledModelName,
   scheduledRunMessage,
-  SCHEDULED_MODEL_IDS,
   taskInput,
   updateScheduledTask,
 } from "../services/scheduledTasksApi";
@@ -218,6 +217,11 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
   const [isNotificationsDropdownOpen, setIsNotificationsDropdownOpen] = useState(false);
   const [startInNewChat, setStartInNewChat] = useState(false);
   const [selectedModel, setSelectedModel] = useState("gpt-6-astra");
+  const { models } = useModelCatalog(isOpen);
+  const scheduledModelIds = useMemo(
+    () => models.filter((model) => model.id !== "custom-model").map((model) => model.id),
+    [models]
+  );
   const [isModelDropdownOpen, setIsModelDropdownOpen] = useState(false);
   const [selectedEffort, setSelectedEffort] = useState<"Low" | "Medium" | "High">("Medium");
   const [isEffortDropdownOpen, setIsEffortDropdownOpen] = useState(false);
@@ -2146,7 +2150,7 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                           <div className="px-3 pt-1 pb-1.5 text-[10px] font-medium text-neutral-400 select-none uppercase tracking-wider">
                             Available Models
                           </div>
-                          {SCHEDULED_MODEL_IDS.map((modelId) => {
+                          {scheduledModelIds.map((modelId) => {
                             const isSelected = selectedModel === modelId;
                             return (
                               <button

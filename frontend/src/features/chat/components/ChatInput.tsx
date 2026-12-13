@@ -33,13 +33,12 @@ import {
 import type { SandboxPolicyMode } from "../state/permissionGate";
 import {
   CURATED_MODEL_IDS,
-  getChatModels,
   getModelMeta,
   modelSupportsInput,
   PROVIDER_CATALOG,
   type ProviderId,
 } from "@charan-interiors/contracts";
-import { useProviderKeys } from "../../customize/publicApi";
+import { useModelCatalog, useProviderKeys } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { useSpeechInput } from "../../../app/hooks/useSpeechInput";
 import {
@@ -171,13 +170,6 @@ interface ChatInputProps {
   sandboxPolicy?: SandboxPolicyMode;
   onChangeSandboxPolicy?: (policy: SandboxPolicyMode) => void;
 }
-
-const AVAILABLE_MODELS: AiModelOption[] = getChatModels().map((model) => ({
-  id: model.id,
-  name: model.name,
-  ...(model.tag ? { tag: model.tag } : {}),
-  ...(model.description ? { description: model.description } : {}),
-}));
 
 interface EffortOption {
   level: EffortLevel;
@@ -360,15 +352,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     setCustomProvider,
     hasKey,
   } = useProviderKeys();
+  const { models: availableModels } = useModelCatalog(
+    isModelDropdownOpen || !CURATED_MODELS.has(selectedModel)
+  );
   const freeModels = useMemo(
-    () => AVAILABLE_MODELS.filter((model) => getModelMeta(model.id).isFree),
-    []
+    () => availableModels.filter((model) => getModelMeta(model.id).isFree),
+    [availableModels]
   );
   // Large providers (OpenRouter lists hundreds of models) keep the quick picker short: curated
   // models, the current selection, and a few snapshot models; "More models" opens the rest.
   const connectedProviderModels = useMemo(() => {
     const snapshotShown = new Map<ProviderId, number>();
-    return AVAILABLE_MODELS.filter((model) => {
+    return availableModels.filter((model) => {
       const metadata = getModelMeta(model.id);
       if (metadata.isFree || model.id === "custom-model" || !hasKey(metadata.provider)) {
         return false;
@@ -379,7 +374,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       snapshotShown.set(metadata.provider, shown + 1);
       return true;
     });
-  }, [hasKey, selectedModel]);
+  }, [availableModels, hasKey, selectedModel]);
   const hasGoogleKey = hasKey("google");
 
   // Signed-out keys are checked through the public probe, so discovery works in both states.
@@ -1406,9 +1401,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const currentModelName =
     selectedModel === "custom-model" && customModelId
       ? customModelId
-      : AVAILABLE_MODELS.find((m) => m.id === selectedModel)?.name || AVAILABLE_MODELS[0].name;
+      : (availableModels.find((m) => m.id === selectedModel)?.name ?? selectedModel);
 
-  const selectedModelMeta = useMemo(() => getModelMeta(selectedModel), [selectedModel]);
+  const selectedModelMeta = getModelMeta(selectedModel);
 
   const selectedModelSupportsImages = modelSupportsInput(selectedModel, "image");
   const hasImageAttachments = visibleAttachments.some((a) => Boolean(a.base64Data));
@@ -1417,7 +1412,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     !selectedModelMeta.isFree &&
     selectedModel !== "custom-model" &&
     !hasKey(selectedModelMeta.provider)
-      ? AVAILABLE_MODELS.find((m) => m.id === selectedModel)
+      ? availableModels.find((m) => m.id === selectedModel)
       : undefined;
   // A configured custom model is selectable under its provider once that provider is connected.
   const configuredCustomModelId =

@@ -8,7 +8,7 @@ import {
   PROVIDER_IDS,
   type ProviderId,
 } from "@charan-interiors/contracts";
-import type { DiscoveredProviderModel } from "../../customize/publicApi";
+import { useModelCatalog, type DiscoveredProviderModel } from "../../customize/publicApi";
 import type { AiModelId, AiModelOption } from "./chatTypes";
 import { useModalFocusTrap } from "../hooks/useModalFocusTrap";
 
@@ -32,8 +32,6 @@ export function describeModelCapabilities(metadata: ReturnType<typeof getModelMe
     .filter(Boolean)
     .join(" · ");
 }
-
-const CATALOG_MODELS: AiModelOption[] = getChatModels();
 
 interface ModelCatalogModalProps {
   selectedModel: AiModelId;
@@ -77,6 +75,7 @@ interface ProviderSection {
  * and the composer model dropdown's availability metadata.
  */
 export function buildModelCatalogSections({
+  catalogModels = getChatModels(),
   hasKey,
   hasAccessToFreeModels,
   discoveredModelsByProvider,
@@ -85,6 +84,7 @@ export function buildModelCatalogSections({
   query,
   filter,
 }: {
+  catalogModels?: AiModelOption[];
   hasKey: (provider: ProviderId) => boolean;
   hasAccessToFreeModels?: boolean;
   discoveredModelsByProvider?: Partial<Record<ProviderId, DiscoveredProviderModel[]>>;
@@ -116,9 +116,9 @@ export function buildModelCatalogSections({
   };
 
   const sections: ProviderSection[] = [];
-  const freeModels = CATALOG_MODELS.filter((model) => getModelMeta(model.id).isFree).filter(
-    (model) => matchesQuery(model, "Free OpenRouter")
-  );
+  const freeModels = catalogModels
+    .filter((model) => getModelMeta(model.id).isFree)
+    .filter((model) => matchesQuery(model, "Free OpenRouter"));
   if (
     freeModels.length > 0 &&
     (filter === "all" || filter === "free" || (filter === "connected" && freeReady))
@@ -138,7 +138,7 @@ export function buildModelCatalogSections({
     return sections;
   }
 
-  const nonFreeModels = CATALOG_MODELS.filter(
+  const nonFreeModels = catalogModels.filter(
     (model) => !getModelMeta(model.id).isFree && model.id !== "custom-model"
   );
   const configuredCustomModelId = customModel?.modelId.trim();
@@ -217,6 +217,7 @@ export function ModelCatalogModal({
   onConnectProvider,
   onClose,
 }: ModelCatalogModalProps) {
+  const { models: catalogModels, failed } = useModelCatalog();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<CatalogFilter>("all");
   const [expandedSections, setExpandedSections] = useState<ReadonlySet<string>>(() => new Set());
@@ -233,6 +234,7 @@ export function ModelCatalogModal({
   const sections = useMemo(
     () =>
       buildModelCatalogSections({
+        catalogModels,
         hasKey,
         hasAccessToFreeModels,
         discoveredModelsByProvider,
@@ -244,6 +246,7 @@ export function ModelCatalogModal({
         filter,
       }),
     [
+      catalogModels,
       discoveredModelsByProvider,
       filter,
       hasAccessToFreeModels,
@@ -290,6 +293,11 @@ export function ModelCatalogModal({
             </button>
           </div>
 
+          {failed && (
+            <p role="status">
+              Showing curated models. Reopen the catalog to retry loading all models.
+            </p>
+          )}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <div className="relative min-w-[200px] flex-1">
               <Search

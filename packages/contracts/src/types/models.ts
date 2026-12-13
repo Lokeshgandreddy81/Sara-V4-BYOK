@@ -1,5 +1,3 @@
-import modelsDevSnapshot from "./modelsDevCatalog.generated.json" with { type: "json" };
-
 export const PROVIDER_IDS = [
   "anthropic",
   "openai",
@@ -1050,10 +1048,23 @@ function mergeModelsDevSnapshot(
   return merged;
 }
 
-export const MODEL_REGISTRY: Record<string, ModelMetadata> = mergeModelsDevSnapshot(
-  CURATED_MODEL_REGISTRY,
-  modelsDevSnapshot.models as readonly Record<string, unknown>[]
-);
+export const MODEL_REGISTRY: Record<string, ModelMetadata> = { ...CURATED_MODEL_REGISTRY };
+
+let catalogLoaded = false;
+
+export function installModelCatalog(models: readonly Record<string, unknown>[]): void {
+  if (catalogLoaded) return;
+  Object.assign(MODEL_REGISTRY, mergeModelsDevSnapshot(CURATED_MODEL_REGISTRY, models));
+  catalogLoaded = true;
+}
+
+export async function loadModelCatalog(): Promise<void> {
+  if (catalogLoaded) return;
+  const { default: snapshot } = await import("./modelsDevCatalog.generated.json", {
+    with: { type: "json" },
+  });
+  installModelCatalog(snapshot.models);
+}
 
 /** IDs of the hand-reviewed Sara catalog, which the generated snapshot can never replace. */
 export const CURATED_MODEL_IDS: readonly string[] = Object.keys(CURATED_MODEL_REGISTRY);

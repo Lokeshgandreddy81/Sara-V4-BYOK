@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { ensureModelCatalog } from "./modelCatalog";
 import type { ProviderId } from "@charan-interiors/contracts";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -528,8 +529,24 @@ test("useProviderKeys exposes signed-out memory keys and discovery only while si
   }
 });
 
+test("unresolved saved models never use fallback Google credentials", () => {
+  const { restore } = installMemoryWindow();
+  try {
+    clearMemoryKeys();
+    saveStoredKey("google", "google-memory-key", undefined, null);
+    const id = "openrouter/openai/unknown-model";
+    assert.equal(getKeyForModel(id, null).provider, "openrouter");
+    assert.equal(getKeyForModel(id, null).apiKey, "");
+    assert.throws(() => getProviderChatRequestConfig(id, null), /Model unavailable/);
+  } finally {
+    clearMemoryKeys();
+    restore();
+  }
+});
+
 test("one OpenRouter key connects both the custom and openrouter providers", async () => {
   const { restore } = installMemoryWindow();
+  await ensureModelCatalog();
   const catalogModel = "openrouter/openai/gpt-oss-120b";
   try {
     clearMemoryKeys();
@@ -567,7 +584,8 @@ test("one OpenRouter key connects both the custom and openrouter providers", asy
   }
 });
 
-test("a custom key saved for another endpoint is never shared with openrouter", () => {
+test("a custom key saved for another endpoint is never shared with openrouter", async () => {
+  await ensureModelCatalog();
   const { restore } = installMemoryWindow();
   try {
     clearMemoryKeys();

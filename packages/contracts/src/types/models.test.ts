@@ -13,7 +13,7 @@ import {
   resolveLiveModelId,
   CURATED_MODEL_IDS,
   type ProviderId,
-} from "./models.js";
+} from "../index.js";
 import modelsDevSnapshot from "./modelsDevCatalog.generated.json" with { type: "json" };
 import { CreateConversationRequestSchema } from "../schemas/index.js";
 
