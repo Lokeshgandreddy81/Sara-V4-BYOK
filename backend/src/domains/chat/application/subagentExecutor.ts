@@ -63,6 +63,7 @@ import {
 import {
   RUN_WORKFLOW_TOOL_DEFINITION,
   createWorkflowToolExecutor,
+  isLocalWorkflowEnabled,
   type CreateWorkflowToolExecutorParams,
   type WorkflowRunRecord,
 } from "./subagentWorkflowTool.js";
@@ -840,9 +841,9 @@ export function createSubagentToolCoordinator(
   };
 
   const getToolDefinitions = () => [
-    ...ORCHESTRATION_SUBAGENT_TOOLS.map((tool) =>
-      tool.name === "invoke_subagent" ? buildDynamicInvokeDefinition() : tool
-    ),
+    ...ORCHESTRATION_SUBAGENT_TOOLS.filter(
+      (tool) => tool.name !== "run_workflow" || isLocalWorkflowEnabled()
+    ).map((tool) => (tool.name === "invoke_subagent" ? buildDynamicInvokeDefinition() : tool)),
     ...coordinatorArtifactToolDefs,
   ];
 

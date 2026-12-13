@@ -424,3 +424,38 @@ result = {
     await fs.rm(workspaceDir, { recursive: true, force: true });
   }
 });
+
+test("hosted workflows are unavailable before any script or workspace access", async (t) => {
+  const original = { ...process.env };
+  t.after(() => {
+    process.env = original;
+  });
+  const { createSubagentToolCoordinator } = await import("./subagentExecutor.js");
+  const coordinator = createSubagentToolCoordinator({
+    conversationId: "workflow-guard",
+    upstreamModelId: "fixture",
+    baseSubagentTools: [],
+    executeSandboxTool: async () => ({ content: "unused" }),
+    runToolLoop: async () => ({ finalText: "unused" }),
+  });
+  t.after(() => coordinator.dispose());
+  for (const [env, mode] of [
+    ["production", "unsafe-local"],
+    ["production", "docker"],
+    ["development", "docker"],
+    ["test", "docker"],
+  ] as const) {
+    process.env["NODE_ENV"] = env;
+    process.env["SANDBOX_MODE"] = mode;
+    assert.equal(
+      coordinator.getToolDefinitions().some((tool) => tool.name === "run_workflow"),
+      false
+    );
+    const result = await coordinator.executeTool("run_workflow", {
+      Description: "disabled",
+      ScriptPath: "missing.py",
+    });
+    assert.equal(result.isError, true);
+    assert.match(result.content, /unavailable without an isolated runner/);
+  }
+});
