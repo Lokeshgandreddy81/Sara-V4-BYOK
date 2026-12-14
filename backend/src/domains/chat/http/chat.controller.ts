@@ -116,7 +116,13 @@ import {
   type SubagentRunTranscriptMessage,
 } from "../repositories/subagentRunRepository.js";
 import { TeamPresetRepository } from "../repositories/teamPresetRepository.js";
-import { computeSelectiveRerunPlan, executeSelectiveRerun } from "../application/selectiveRerun.js";
+import {
+  computeSelectiveRerunPlan,
+  executeSelectiveRerun,
+  findUnsupportedSelectiveRerunMembers,
+  formatUnsupportedSelectiveRerunError,
+  SelectiveRerunError,
+} from "../application/selectiveRerun.js";
 import { generateMultiProviderChat } from "../providers/llm.service.js";
 import {
   formatSubagentsCheckpointBlock,
@@ -2749,6 +2755,15 @@ export async function handleSelectiveRerunTeam(req: Request, res: Response): Pro
     return;
   }
 
+  const unsupportedMembers = findUnsupportedSelectiveRerunMembers(plan.rerunOrder);
+  if (unsupportedMembers.length > 0) {
+    res.status(400).json({
+      error: formatUnsupportedSelectiveRerunError(unsupportedMembers),
+      requestId: req.id,
+    });
+    return;
+  }
+
   if (plan.rerunOrder.length === 0) {
     const result = await executeSelectiveRerun({
       userId,
@@ -2869,13 +2884,16 @@ export async function handleSelectiveRerunTeam(req: Request, res: Response): Pro
       errorType: error instanceof Error ? error.name : "UnknownError",
       failureCategory,
     });
-    const status = rawMessage.startsWith("MISSING_API_KEY:")
-      ? 401
-      : failureCategory === "invalid_request" ||
-          rawMessage.startsWith("UNKNOWN_MODEL:") ||
-          rawMessage.startsWith("MISSING_CUSTOM_MODEL:")
-        ? 400
-        : 502;
+    const status =
+      error instanceof SelectiveRerunError
+        ? error.statusCode
+        : rawMessage.startsWith("MISSING_API_KEY:")
+          ? 401
+          : failureCategory === "invalid_request" ||
+              rawMessage.startsWith("UNKNOWN_MODEL:") ||
+              rawMessage.startsWith("MISSING_CUSTOM_MODEL:")
+            ? 400
+            : 502;
     res.status(status).json({
       error: status === 502 ? publicProviderError(rawMessage) : redactSecretsString(rawMessage),
       requestId: req.id,

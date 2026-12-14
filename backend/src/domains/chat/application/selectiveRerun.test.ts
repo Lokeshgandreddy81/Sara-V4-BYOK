@@ -6,7 +6,7 @@ import test from "node:test";
 import type { Request, Response } from "express";
 import type { SelectiveRerunResponse, TeamPreset } from "@charan-interiors/contracts";
 import type { StoredSubagentRun } from "../repositories/subagentRunRepository.js";
-import { computeSelectiveRerunPlan } from "./selectiveRerun.js";
+import { computeSelectiveRerunPlan, executeSelectiveRerun } from "./selectiveRerun.js";
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "sara-selective-rerun-"));
 const priorDbPath = process.env["CHAT_DB_PATH"];
@@ -613,5 +613,374 @@ test("selective re-run is refused while a team member's latest run is still queu
     assert.equal(fetchCalls, 0);
   } finally {
     globalThis.fetch = prevFetch;
+  }
+});
+
+test("selective re-run refuses tool/workspace specialists with 400 and zero provider calls, while allowing settled tool siblings", async () => {
+  const ownerId = "owner-selective-tools";
+  await saveProviderCredential(ownerId, "openai", {
+    apiKey: "sk-openai-tools-key-123456",
+    baseUrl: "https://93.184.216.34/v1",
+  });
+
+  const conversation = await new ConversationRepository().create(
+    ownerId,
+    "Tool specialist refusal",
+    "gpt-6.2-sol"
+  );
+  const team = await new TeamPresetRepository().create(ownerId, {
+    name: "Mixed Tool & Context Team",
+    description: "",
+    projectId: null,
+    members: [
+      {
+        id: "impl-worker",
+        name: "Code Implementer",
+        role: "Implementer",
+        typeName: "implementer",
+        objective: "Edit workspace files",
+        providerId: "openai",
+        modelId: "gpt-6.2-sol",
+      },
+      {
+        id: "reader-worker",
+        name: "Repo Reader",
+        role: "Repo Reader",
+        typeName: "repo-reader",
+        objective: "Inspect workspace files",
+        providerId: "openai",
+        modelId: "gpt-6.2-sol",
+      },
+      {
+        id: "research-worker",
+        name: "Context Analyst",
+        role: "Context Analyst",
+        typeName: "research",
+        objective: "Analyze findings",
+        providerId: "openai",
+        modelId: "gpt-6.2-sol",
+      },
+    ],
+  });
+
+  const parentRunId = "run-tool-guard-1";
+  const now = Date.now();
+  const repo = new SubagentRunRepository();
+  for (const [id, memberId, role, typeName] of [
+    ["sub-impl-1", "impl-worker", "Implementer", "implementer"],
+    ["sub-reader-1", "reader-worker", "Repo Reader", "repo-reader"],
+    ["sub-res-1", "research-worker", "Context Analyst", "research"],
+  ] as const) {
+    await repo.upsertRun(ownerId, {
+      id,
+      conversationId: conversation.id,
+      parentRunId,
+      role,
+      typeName,
+      objective: "Done",
+      status: "completed",
+      summary: `Settled ${role}`,
+      startedAt: now - 2000,
+      updatedAt: now - 1000,
+      finishedAt: now - 1000,
+      metadata: { teamPresetId: team.id, teamMemberId: memberId },
+    });
+  }
+
+  const prevFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  globalThis.fetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+    fetchCalls += 1;
+    const parsed = typeof init?.body === "string" ? JSON.parse(init.body) : {};
+    return new Response(
+      JSON.stringify({
+        id: "chatcmpl-tool-test",
+        object: "chat.completion",
+        model: String(parsed.model ?? "gpt-6.2-sol"),
+        choices: [
+          {
+            index: 0,
+            message: { role: "assistant", content: "Updated context analysis." },
+            finish_reason: "stop",
+          },
+        ],
+        usage: { prompt_tokens: 50, completion_tokens: 20, total_tokens: 70 },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } }
+    );
+  }) as typeof fetch;
+
+  try {
+    // 1. Disputing implementer + repo-reader must return 400 naming both and make 0 provider calls.
+    const refused = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["impl-worker", "reader-worker"],
+      },
+    });
+    assert.equal(refused.status, 400);
+    const errMsg = String(refused.body["error"] ?? "");
+    assert.match(errMsg, /Code Implementer/);
+    assert.match(errMsg, /Repo Reader/);
+    assert.match(errMsg, /implementer/);
+    assert.match(errMsg, /repo-reader/);
+    assert.equal(
+      fetchCalls,
+      0,
+      "Tool/workspace specialists must be refused before any provider call"
+    );
+
+    // 2. Disputing only the text-only research sibling succeeds while settled tool siblings are preserved.
+    const allowed = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["research-worker"],
+        model: "gpt-6.2-sol",
+      },
+    });
+    assert.equal(allowed.status, 200, JSON.stringify(allowed.body));
+    assert.equal(fetchCalls, 2, "Only research-worker + verifier should run");
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test("selective re-run enforces hard-dollar mode pre-flight (0 calls on unpriced model) and stops when spend bounds are exceeded", async () => {
+  const ownerId = "owner-selective-budget";
+  await saveProviderCredential(ownerId, "openai", {
+    apiKey: "sk-openai-budget-key-123456",
+    baseUrl: "https://93.184.216.34/v1",
+  });
+
+  const conversation = await new ConversationRepository().create(
+    ownerId,
+    "Budget enforcement test",
+    "gpt-6.2-sol"
+  );
+  const team = await new TeamPresetRepository().create(ownerId, {
+    name: "Budgeted Selective Team",
+    description: "",
+    projectId: null,
+    members: [
+      {
+        id: "member-priced",
+        name: "Priced Analyst",
+        role: "Priced Analyst",
+        typeName: "research",
+        objective: "First step",
+        providerId: "openai",
+        modelId: "gpt-6.2-sol",
+      },
+      {
+        id: "member-custom",
+        name: "Custom Unpriced Reviewer",
+        role: "Custom Reviewer",
+        typeName: "planner",
+        objective: "Downstream step",
+        providerId: "openai",
+        modelId: "custom-model",
+        customModel: "ft:unpriced-reviewer-v1",
+        handoffFrom: ["member-priced"],
+      },
+    ],
+  });
+
+  const parentRunId = "run-budget-1";
+  const now = Date.now();
+  const repo = new SubagentRunRepository();
+  await repo.upsertRun(ownerId, {
+    id: "sub-priced-1",
+    conversationId: conversation.id,
+    parentRunId,
+    role: "Priced Analyst",
+    typeName: "research",
+    objective: "First step",
+    status: "completed",
+    summary: "Initial priced output",
+    startedAt: now - 3000,
+    updatedAt: now - 2000,
+    finishedAt: now - 2000,
+    metadata: { teamPresetId: team.id, teamMemberId: "member-priced" },
+  });
+  await repo.upsertRun(ownerId, {
+    id: "sub-custom-1",
+    conversationId: conversation.id,
+    parentRunId,
+    role: "Custom Reviewer",
+    typeName: "planner",
+    objective: "Downstream step",
+    status: "completed",
+    summary: "Initial custom output",
+    startedAt: now - 2000,
+    updatedAt: now - 1000,
+    finishedAt: now - 1000,
+    metadata: { teamPresetId: team.id, teamMemberId: "member-custom" },
+  });
+
+  const prevFetch = globalThis.fetch;
+  const prevHardDollar = process.env["SWARM_HARD_DOLLAR_MODE"];
+  const prevMaxTokens = process.env["SWARM_MAX_RUN_TOKENS"];
+  const prevMaxCost = process.env["SWARM_MAX_RUN_COST_USD"];
+
+  let fetchCalls = 0;
+  globalThis.fetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+    fetchCalls += 1;
+    const parsed = typeof init?.body === "string" ? JSON.parse(init.body) : {};
+    return new Response(
+      JSON.stringify({
+        id: `chatcmpl-budget-${fetchCalls}`,
+        object: "chat.completion",
+        model: String(parsed.model ?? "gpt-6.2-sol"),
+        choices: [
+          {
+            index: 0,
+            message: { role: "assistant", content: `Call ${fetchCalls} response` },
+            finish_reason: "stop",
+          },
+        ],
+        usage: { prompt_tokens: 300, completion_tokens: 200, total_tokens: 500 },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } }
+    );
+  }) as typeof fetch;
+
+  try {
+    // 1. Hard-dollar mode refuses unpriced downstream member BEFORE the first provider call (0 calls).
+    process.env["SWARM_HARD_DOLLAR_MODE"] = "true";
+    delete process.env["SWARM_MAX_RUN_TOKENS"];
+    delete process.env["SWARM_MAX_RUN_COST_USD"];
+    fetchCalls = 0;
+    const hardDollarRes = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["member-priced"],
+        model: "gpt-6.2-sol",
+      },
+    });
+    assert.equal(hardDollarRes.status, 400);
+    assert.match(String(hardDollarRes.body["error"] ?? ""), /Hard-dollar budget mode stopped/);
+    assert.equal(
+      fetchCalls,
+      0,
+      "Hard-dollar unpriced refusal must happen before any provider call"
+    );
+
+    // 2. Providing a rate bound in hard-dollar mode allows execution and prices the custom member.
+    const plan = computeSelectiveRerunPlan(team, await repo.listByParentRun(ownerId, parentRunId), [
+      "member-priced",
+    ]);
+    const boundedRes = await executeSelectiveRerun({
+      userId: ownerId,
+      conversationId: conversation.id,
+      parentRunId,
+      teamPreset: team,
+      plan,
+      routesByMemberId: new Map([
+        [
+          "member-priced",
+          {
+            memberId: "member-priced",
+            name: "Priced Analyst",
+            typeName: "research",
+            role: "Priced Analyst",
+            providerId: "openai",
+            catalogModelId: "gpt-6.2-sol",
+            upstreamModelId: "gpt-6.2-sol",
+            apiKey: "sk-openai-budget-key-123456",
+            baseUrl: "https://93.184.216.34/v1",
+            inheritedParent: false,
+          },
+        ],
+        [
+          "member-custom",
+          {
+            memberId: "member-custom",
+            name: "Custom Unpriced Reviewer",
+            typeName: "planner",
+            role: "Custom Reviewer",
+            providerId: "openai",
+            upstreamModelId: "ft:unpriced-reviewer-v1",
+            apiKey: "sk-openai-budget-key-123456",
+            baseUrl: "https://93.184.216.34/v1",
+            inheritedParent: false,
+          },
+        ],
+      ]),
+      leadModel: {
+        modelId: "gpt-6.2-sol",
+        apiKey: "sk-openai-budget-key-123456",
+        baseUrl: "https://93.184.216.34/v1",
+      },
+      subagentRunRepository: repo,
+      budget: {
+        hardDollarMode: true,
+        requestUnknownRateBound: () => ({ inputUsdPerMillion: 5, outputUsdPerMillion: 15 }),
+      },
+    });
+    assert.equal(fetchCalls, 3);
+    assert.equal(boundedRes.rerunMembers[1]?.pricingStatus, "estimated");
+    assert.ok((boundedRes.rerunMembers[1]?.estimatedCostUsd ?? 0) > 0);
+
+    // 3. Running total exceeding SWARM_MAX_RUN_TOKENS stops immediately after member 1 (1 call, no downstream/verifier).
+    delete process.env["SWARM_HARD_DOLLAR_MODE"];
+    process.env["SWARM_MAX_RUN_TOKENS"] = "400";
+    delete process.env["SWARM_MAX_RUN_COST_USD"];
+    fetchCalls = 0;
+    const tokenCapRes = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["member-priced"],
+        model: "gpt-6.2-sol",
+      },
+    });
+    assert.equal(tokenCapRes.status, 400);
+    assert.match(String(tokenCapRes.body["error"] ?? ""), /Run budget limit reached/);
+    assert.equal(
+      fetchCalls,
+      1,
+      "Execution must stop after the first call pushes total tokens over SWARM_MAX_RUN_TOKENS"
+    );
+
+    // 4. Running total exceeding SWARM_MAX_RUN_COST_USD stops immediately after member 1 (1 call).
+    delete process.env["SWARM_MAX_RUN_TOKENS"];
+    process.env["SWARM_MAX_RUN_COST_USD"] = "0.0001";
+    fetchCalls = 0;
+    const costCapRes = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["member-priced"],
+        model: "gpt-6.2-sol",
+      },
+    });
+    assert.equal(costCapRes.status, 400);
+    assert.match(String(costCapRes.body["error"] ?? ""), /Run budget limit reached/);
+    assert.equal(
+      fetchCalls,
+      1,
+      "Execution must stop after the first call pushes total cost over SWARM_MAX_RUN_COST_USD"
+    );
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevHardDollar === undefined) delete process.env["SWARM_HARD_DOLLAR_MODE"];
+    else process.env["SWARM_HARD_DOLLAR_MODE"] = prevHardDollar;
+    if (prevMaxTokens === undefined) delete process.env["SWARM_MAX_RUN_TOKENS"];
+    else process.env["SWARM_MAX_RUN_TOKENS"] = prevMaxTokens;
+    if (prevMaxCost === undefined) delete process.env["SWARM_MAX_RUN_COST_USD"];
+    else process.env["SWARM_MAX_RUN_COST_USD"] = prevMaxCost;
   }
 });

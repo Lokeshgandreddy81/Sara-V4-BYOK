@@ -11,8 +11,71 @@ import type {
   StoredSubagentRun,
   SubagentRunRepository,
 } from "../repositories/subagentRunRepository.js";
-import { calculateCallCostAccounting } from "./swarmModelTier.js";
+import {
+  createSpecialistBudget,
+  type SpecialistBudgetOptions,
+  type SpecialistUsage,
+} from "./specialistBudget.js";
+import { BUILTIN_SUBAGENT_SPECS } from "./subagentBuiltinTypes.js";
+import {
+  calculateCallCostAccounting,
+  resolveCatalogModelPricing,
+  type ModelPricingRates,
+} from "./swarmModelTier.js";
 import type { ResolvedTeamMemberRoute } from "./teamRouting.js";
+import { readConfiguredSpendBounds } from "./workspaceSpend.js";
+
+export class SelectiveRerunError extends Error {
+  readonly statusCode: number;
+
+  constructor(statusCode: number, message: string) {
+    super(message);
+    this.name = "SelectiveRerunError";
+    this.statusCode = statusCode;
+  }
+}
+
+const BUILTIN_SPEC_BY_NAME = new Map<string, (typeof BUILTIN_SUBAGENT_SPECS)[number]>(
+  BUILTIN_SUBAGENT_SPECS.map((spec) => [spec.name, spec])
+);
+const TOOL_OR_WORKSPACE_MEMBER_TYPES = new Set([
+  "repo-reader",
+  "doc-analyst",
+  "browser",
+  "implementer",
+]);
+const DEFAULT_RERUN_MAX_OUTPUT_TOKENS = 4_096;
+
+/**
+ * Returns true when a member type requires workspace, document, browser, write, or MCP
+ * tools that single-turn selective re-execution cannot provide without silent downgrading.
+ */
+export function isToolOrWorkspaceMemberType(typeName: string): boolean {
+  const normalized = typeName.trim().toLowerCase();
+  if (TOOL_OR_WORKSPACE_MEMBER_TYPES.has(normalized)) return true;
+  const spec = BUILTIN_SPEC_BY_NAME.get(normalized);
+  if (!spec) return false;
+  return spec.enableWriteTools || spec.enableMcpTools || spec.builtinToolNames.length > 0;
+}
+
+/**
+ * Lists any members scheduled for selective re-execution whose type requires tools or
+ * a workspace. Settled siblings that are reused untouched are not checked here.
+ */
+export function findUnsupportedSelectiveRerunMembers(
+  entries: readonly SelectiveRerunPlanEntry[]
+): TeamPresetMember[] {
+  return entries
+    .filter((entry) => isToolOrWorkspaceMemberType(entry.member.typeName))
+    .map((entry) => entry.member);
+}
+
+export function formatUnsupportedSelectiveRerunError(members: readonly TeamPresetMember[]): string {
+  const labels = members.map(
+    (member) => `"${member.name}" (${member.id}, type: ${member.typeName})`
+  );
+  return `Selective re-execution runs single-turn text completions and cannot silently downgrade tool or workspace specialists: ${labels.join(", ")}. Run a full team turn instead.`;
+}
 
 export type SelectiveRerunReason =
   "stopped" | "failed" | "disputed" | "missing" | "downstream" | "settled";
@@ -310,6 +373,14 @@ function buildVerifierPrompt(params: {
   return lines.join("\n\n");
 }
 
+export interface SelectiveRerunBudgetOptions {
+  maxRunTokens?: number | undefined;
+  maxRunCostUsd?: number | undefined;
+  hardDollarMode?: boolean | undefined;
+  env?: Record<string, string | undefined> | undefined;
+  requestUnknownRateBound?: SpecialistBudgetOptions["requestUnknownRateBound"];
+}
+
 export interface ExecuteSelectiveRerunParams {
   userId: string;
   conversationId: string;
@@ -329,14 +400,35 @@ export interface ExecuteSelectiveRerunParams {
   };
   instruction?: string | undefined;
   subagentRunRepository: SubagentRunRepository;
+  budget?: SelectiveRerunBudgetOptions | undefined;
   signal?: AbortSignal | undefined;
+}
+
+function isValidRateBound(bound: unknown): bound is ModelPricingRates {
+  if (!bound || typeof bound !== "object") return false;
+  const candidate = bound as Record<string, unknown>;
+  return (
+    typeof candidate["inputUsdPerMillion"] === "number" &&
+    Number.isFinite(candidate["inputUsdPerMillion"]) &&
+    candidate["inputUsdPerMillion"] >= 0 &&
+    typeof candidate["outputUsdPerMillion"] === "number" &&
+    Number.isFinite(candidate["outputUsdPerMillion"]) &&
+    candidate["outputUsdPerMillion"] >= 0
+  );
+}
+
+function isBudgetGateMessage(message: string): boolean {
+  return (
+    message.startsWith("Hard-dollar budget mode stopped:") ||
+    message.startsWith("Run budget limit reached")
+  );
 }
 
 /**
  * Executes only the members in `plan.rerunOrder` (in topological handoff order) using
- * freshly resolved BYOK credentials, persists each new attempt in `subagent_runs`, and
- * runs one dependent verifier/synthesis conclusion call. Settled siblings are never called
- * or re-billed.
+ * freshly resolved BYOK credentials, enforces shared run spend bounds and hard-dollar
+ * mode, persists each new attempt in `subagent_runs`, and runs one dependent
+ * verifier/synthesis conclusion call. Settled siblings are never called or re-billed.
  */
 export async function executeSelectiveRerun(
   params: ExecuteSelectiveRerunParams
@@ -351,6 +443,7 @@ export async function executeSelectiveRerun(
     leadModel,
     instruction,
     subagentRunRepository,
+    budget,
     signal,
   } = params;
 
@@ -368,6 +461,109 @@ export async function executeSelectiveRerun(
       reusedCount: reusedResults.length,
     };
   }
+
+  const unsupportedMembers = findUnsupportedSelectiveRerunMembers(plan.rerunOrder);
+  if (unsupportedMembers.length > 0) {
+    throw new SelectiveRerunError(400, formatUnsupportedSelectiveRerunError(unsupportedMembers));
+  }
+
+  const configuredBounds = readConfiguredSpendBounds(budget?.env);
+  const maxRunTokens = budget?.maxRunTokens ?? configuredBounds.maxRunTokens;
+  const maxRunCostUsd = budget?.maxRunCostUsd ?? configuredBounds.maxRunCostUsd;
+  const hardDollarMode = budget?.hardDollarMode ?? configuredBounds.hardDollarMode;
+
+  const leadModelForPricing = leadModel.customModel?.trim() || leadModel.modelId;
+  const leadCatalogModelId = leadModel.customModel ? undefined : leadModel.modelId;
+  const leadBudgetTarget = {
+    modelId: leadModelForPricing,
+    ...(leadCatalogModelId ? { catalogModelId: leadCatalogModelId } : {}),
+    ...(leadModel.customProvider ? { providerId: leadModel.customProvider } : {}),
+  };
+
+  // Pre-flight hard-dollar check across every scheduled member and the lead verifier
+  // before any provider call is made.
+  const preflightBounds = new Map<string, ModelPricingRates>();
+  if (hardDollarMode) {
+    const targetsToCheck: Array<{
+      key: string;
+      modelId: string;
+      catalogModelId?: string;
+      providerId?: ProviderId;
+    }> = [];
+    for (const entry of plan.rerunOrder) {
+      const route = routesByMemberId.get(entry.member.id);
+      if (!route) {
+        throw new Error(
+          `Missing validated BYOK route for team member "${entry.member.name}" (${entry.member.id}).`
+        );
+      }
+      targetsToCheck.push({
+        key: `${route.providerId}:${route.catalogModelId ?? ""}:${route.upstreamModelId}`,
+        modelId: route.upstreamModelId,
+        ...(route.catalogModelId ? { catalogModelId: route.catalogModelId } : {}),
+        providerId: route.providerId,
+      });
+    }
+    targetsToCheck.push({
+      key: `${leadBudgetTarget.providerId ?? ""}:${leadBudgetTarget.catalogModelId ?? ""}:${leadBudgetTarget.modelId}`,
+      ...leadBudgetTarget,
+    });
+
+    for (const target of targetsToCheck) {
+      const resolution = resolveCatalogModelPricing(target);
+      if (resolution.pricing || preflightBounds.has(target.key)) continue;
+      const bound = budget?.requestUnknownRateBound
+        ? await budget.requestUnknownRateBound({
+            modelId: target.modelId,
+            ...((resolution.catalogModelId ?? target.catalogModelId)
+              ? { catalogModelId: resolution.catalogModelId ?? target.catalogModelId }
+              : {}),
+            ...((resolution.providerId ?? target.providerId)
+              ? { providerId: resolution.providerId ?? target.providerId }
+              : {}),
+          })
+        : null;
+      if (!isValidRateBound(bound)) {
+        const label =
+          (resolution.providerId ?? target.providerId)
+            ? `${resolution.providerId ?? target.providerId}/${target.modelId}`
+            : target.modelId;
+        throw new SelectiveRerunError(
+          400,
+          `Hard-dollar budget mode stopped: rate for unpriced model '${label}' is unknown and no bound was provided.`
+        );
+      }
+      preflightBounds.set(target.key, bound);
+    }
+  }
+
+  let cumulativeTokens = 0;
+  let cumulativeCostUsd = 0;
+
+  const runBudgeted = createSpecialistBudget(
+    () => ({
+      tokens: Math.max(0, maxRunTokens - cumulativeTokens),
+      usd: Math.max(0, maxRunCostUsd - cumulativeCostUsd),
+    }),
+    {
+      hardDollarMode,
+      requestUnknownRateBound: async (target) => {
+        const key = `${target.providerId ?? ""}:${target.catalogModelId ?? ""}:${target.modelId}`;
+        const cached = preflightBounds.get(key);
+        if (cached) return cached;
+        return budget?.requestUnknownRateBound ? budget.requestUnknownRateBound(target) : null;
+      },
+    }
+  );
+
+  const assertWithinRunBounds = (stage: string) => {
+    if (cumulativeTokens > maxRunTokens || cumulativeCostUsd > maxRunCostUsd) {
+      throw new SelectiveRerunError(
+        400,
+        `Run budget limit reached (${cumulativeTokens}/${maxRunTokens} tokens, $${cumulativeCostUsd.toFixed(4)}/$${maxRunCostUsd.toFixed(2)} USD). Stopped after ${stage}.`
+      );
+    }
+  };
 
   // Track latest outputs per member ID so downstream re-runs receive both preserved
   // settled sibling outputs and freshly re-executed upstream outputs.
@@ -400,19 +596,51 @@ export async function executeSelectiveRerun(
     const systemInstruction = `You are a specialist member (${entry.member.role}) of team "${teamPreset.name}". Deliver accurate, concise findings for your assigned objective.`;
 
     const modelIdForCall = route.catalogModelId ?? "custom-model";
+    const memberTarget = {
+      modelId: route.upstreamModelId,
+      ...(route.catalogModelId ? { catalogModelId: route.catalogModelId } : {}),
+      providerId: route.providerId,
+    };
+    let resolvedMemberBound: ModelPricingRates | undefined;
+    let memberCallStarted = false;
+
     try {
-      const generated = await generateMultiProviderChat({
-        modelId: modelIdForCall,
-        ...(route.catalogModelId
-          ? {}
-          : { customModel: route.upstreamModelId, customProvider: route.providerId }),
-        messages: [{ role: "user", content: prompt }],
-        systemInstruction,
-        effort: leadModel.effort,
-        injectedApiKey: route.apiKey,
-        injectedBaseUrl: route.baseUrl,
-        signal,
-      });
+      const generated = await runBudgeted(
+        memberTarget,
+        DEFAULT_RERUN_MAX_OUTPUT_TOKENS,
+        (usage: SpecialistUsage, bound?: ModelPricingRates) => {
+          resolvedMemberBound = bound;
+          const callAccounting = calculateCallCostAccounting({
+            modelId: route.upstreamModelId,
+            catalogModelId: route.catalogModelId,
+            providerId: route.providerId,
+            inputTokens: usage.inputTokens,
+            outputTokens: usage.outputTokens,
+            totalTokens: usage.totalTokens,
+            billedCostUsd: usage.billedCostUsd,
+            rateBound: bound,
+          });
+          cumulativeTokens += callAccounting.usage.totalTokens;
+          cumulativeCostUsd += callAccounting.billedCostUsd ?? callAccounting.estimatedCostUsd ?? 0;
+        },
+        async (maxOutputTokens, _reserve, bound) => {
+          resolvedMemberBound = bound;
+          memberCallStarted = true;
+          return generateMultiProviderChat({
+            modelId: modelIdForCall,
+            ...(route.catalogModelId
+              ? {}
+              : { customModel: route.upstreamModelId, customProvider: route.providerId }),
+            messages: [{ role: "user", content: prompt }],
+            systemInstruction,
+            effort: leadModel.effort,
+            maxOutputTokens,
+            injectedApiKey: route.apiKey,
+            injectedBaseUrl: route.baseUrl,
+            signal,
+          });
+        }
+      );
 
       const finishedAt = Date.now();
       const accounting = calculateCallCostAccounting({
@@ -422,6 +650,7 @@ export async function executeSelectiveRerun(
         inputTokens: generated.usage?.inputTokens,
         outputTokens: generated.usage?.outputTokens,
         totalTokens: generated.usage?.totalTokens,
+        rateBound: resolvedMemberBound,
       });
 
       // Persist the new attempt without ever storing route credentials in metadata.
@@ -490,9 +719,15 @@ export async function executeSelectiveRerun(
           ? { estimatedCostUsd: accounting.estimatedCostUsd }
           : {}),
       });
+
+      assertWithinRunBounds(`re-executing "${entry.member.name}"`);
     } catch (error) {
-      const finishedAt = Date.now();
+      if (error instanceof SelectiveRerunError) throw error;
       const message = error instanceof Error ? error.message : String(error ?? "Execution failed");
+      if (!memberCallStarted && isBudgetGateMessage(message)) {
+        throw new SelectiveRerunError(400, message);
+      }
+      const finishedAt = Date.now();
       await subagentRunRepository.upsertRun(userId, {
         id: subagentId,
         conversationId,
@@ -526,18 +761,48 @@ export async function executeSelectiveRerun(
     reusedMembers: reusedResults,
     rerunMembers: rerunResults,
   });
-  const verifierGenerated = await generateMultiProviderChat({
-    modelId: leadModel.modelId,
-    ...(leadModel.customModel ? { customModel: leadModel.customModel } : {}),
-    ...(leadModel.customProvider ? { customProvider: leadModel.customProvider } : {}),
-    messages: [{ role: "user", content: verifierPrompt }],
-    systemInstruction:
-      "You are the team verifier and synthesizer. Reconcile freshly re-executed specialist outputs with preserved settled siblings into one clear, verified conclusion.",
-    effort: leadModel.effort,
-    injectedApiKey: leadModel.apiKey,
-    injectedBaseUrl: leadModel.baseUrl,
-    signal,
-  });
+  let verifierGenerated: Awaited<ReturnType<typeof generateMultiProviderChat>>;
+  try {
+    verifierGenerated = await runBudgeted(
+      leadBudgetTarget,
+      DEFAULT_RERUN_MAX_OUTPUT_TOKENS,
+      (usage: SpecialistUsage, bound?: ModelPricingRates) => {
+        const callAccounting = calculateCallCostAccounting({
+          modelId: leadBudgetTarget.modelId,
+          catalogModelId: leadBudgetTarget.catalogModelId,
+          providerId: leadBudgetTarget.providerId,
+          inputTokens: usage.inputTokens,
+          outputTokens: usage.outputTokens,
+          totalTokens: usage.totalTokens,
+          billedCostUsd: usage.billedCostUsd,
+          rateBound: bound,
+        });
+        cumulativeTokens += callAccounting.usage.totalTokens;
+        cumulativeCostUsd += callAccounting.billedCostUsd ?? callAccounting.estimatedCostUsd ?? 0;
+      },
+      async (maxOutputTokens) =>
+        generateMultiProviderChat({
+          modelId: leadModel.modelId,
+          ...(leadModel.customModel ? { customModel: leadModel.customModel } : {}),
+          ...(leadModel.customProvider ? { customProvider: leadModel.customProvider } : {}),
+          messages: [{ role: "user", content: verifierPrompt }],
+          systemInstruction:
+            "You are the team verifier and synthesizer. Reconcile freshly re-executed specialist outputs with preserved settled siblings into one clear, verified conclusion.",
+          effort: leadModel.effort,
+          maxOutputTokens,
+          injectedApiKey: leadModel.apiKey,
+          injectedBaseUrl: leadModel.baseUrl,
+          signal,
+        })
+    );
+  } catch (error) {
+    if (error instanceof SelectiveRerunError) throw error;
+    const message = error instanceof Error ? error.message : String(error ?? "Verifier failed");
+    if (isBudgetGateMessage(message)) {
+      throw new SelectiveRerunError(400, message);
+    }
+    throw error;
+  }
 
   return {
     conversationId,

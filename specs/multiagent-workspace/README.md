@@ -173,6 +173,8 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 
 - Item 18 (P3) review fix: the re-run plan treated `queued` and `running` runs as failed, so a re-run request during a live run started duplicate workers next to it. Active runs are no longer counted as failed. The plan now reports them in `activeMemberIds`, and `POST .../selective-rerun` returns 409 before resolving any credentials or calling any provider. Regression in `selectiveRerun.test.ts` (plan level, plus a handler-level 409 with zero fetch calls); removing the guard turns the 409 into a 401.
 
+- Item 18 (P3) Rule 11 rework: (1) `executeSelectiveRerun` now enforces the shared run spend bounds (`readConfiguredSpendBounds` / `createSpecialistBudget`: `DEFAULT_MAX_RUN_TOKENS` = 250,000, `DEFAULT_MAX_RUN_COST_USD` = $2.00, `SWARM_MAX_RUN_TOKENS`, `SWARM_MAX_RUN_COST_USD`, `SWARM_HARD_DOLLAR_MODE`). In hard-dollar mode, unpriced scheduled members or lead verifier models are refused pre-flight with `400` and zero provider calls unless a rate bound is provided, and execution stops immediately with `400` once running token or cost totals pass the bound. (2) `findUnsupportedSelectiveRerunMembers` refuses re-executing tool/workspace specialists (`implementer`, `repo-reader`, `browser`, `doc-analyst`, or any builtin type with write/MCP/builtin tools) with `400` naming the member(s) and zero provider calls rather than silently downgrading them to text completions, while preserving settled tool siblings that are reused untouched. Regression in `selectiveRerun.test.ts` (5/5); negative check verified.
+
 ## Known issues
 
 Unchecked items remain open. No live provider credentials are assumed.
