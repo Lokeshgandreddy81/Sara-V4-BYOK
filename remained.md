@@ -126,7 +126,7 @@
 16. ✅ **Interactive dependency graph and versioned artifact center** _(done)_
     - Optional graph/split views alongside a versioned artifact review pane (hashes, source revisions, test output, visual evidence, diffs; comment, request revision, accept, reject, revert).
 
-17. **Approval inbox, live budget dashboard and responsive controls**
+17. ✅ **Approval inbox, live budget dashboard and responsive controls** _(done)_
     - Grouped approval inbox (requester, affected resources, provider destination, estimated spend; approve once, for run, or deny), live budget & spend dashboard (tokens, estimated, billed, unpriced, hard-dollar bounds), and mobile-responsive full-screen detail + keyboard controls.
 
 ---

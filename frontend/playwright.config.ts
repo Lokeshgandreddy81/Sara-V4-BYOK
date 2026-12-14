@@ -22,6 +22,7 @@ export default defineConfig({
     "frontend/e2e/patch-review.spec.ts",
     "frontend/e2e/workspace-navigation.spec.ts",
     "frontend/e2e/artifact-center.spec.ts",
+    "frontend/e2e/workspace-inbox-spend-responsive.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,
