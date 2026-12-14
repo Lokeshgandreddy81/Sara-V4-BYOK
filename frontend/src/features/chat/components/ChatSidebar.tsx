@@ -91,6 +91,7 @@ interface ChatSidebarProps {
   conversations: ChatConversation[];
   activeConversationId: string;
   onSelectConversation: (id: string) => void;
+  onOpenBranchInSidePane?: (parentId: string, branchId: string) => void;
   onNewChat: () => void;
   onBack: () => void;
   isOpen: boolean;
@@ -256,6 +257,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     conversations,
     activeConversationId,
     onSelectConversation,
+  onOpenBranchInSidePane,
     onNewChat,
     onBack: _onBack,
     isOpen,
@@ -1138,7 +1140,11 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                     aria-current={branchActive ? "true" : undefined}
                                     onClick={() => {
                                       onSelectView?.("chat");
-                                      onSelectConversation(branch.id);
+                                      if (onOpenBranchInSidePane) {
+                                        onOpenBranchInSidePane(conv.id, branch.id);
+                                      } else {
+                                        onSelectConversation(branch.id);
+                                      }
                                     }}
                                     title={branch.title}
                                     className={`flex h-[26px] w-full items-center gap-1.5 rounded-[5px] border-0 px-2 text-left text-[12px] transition-colors cursor-pointer truncate ${

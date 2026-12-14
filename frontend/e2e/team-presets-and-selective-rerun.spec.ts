@@ -268,29 +268,34 @@ test("item 18: reusable mixed-model team presets, chat stream routing, and selec
   await page.getByTestId("team-preset-name-input").fill("Release Squad");
   await page.getByTestId("team-preset-description-input").fill("Mixed-model audit team");
 
+  const selectOption = async (testId: string, optionValue: string) => {
+    await page.getByTestId(testId).click();
+    await page.locator(`[data-option-value="${optionValue}"]`).click();
+  };
+
   await page.getByTestId("team-member-id-0").fill("researcher");
   await page.getByTestId("team-member-name-0").fill("Researcher");
-  await page.getByTestId("team-member-type-0").selectOption("research");
+  await selectOption("team-member-type-0", "research");
   await page.getByTestId("team-member-role-0").fill("Researcher");
   await page.getByTestId("team-member-objective-0").fill("Check architecture constraints");
-  await page.getByTestId("team-member-provider-0").selectOption("anthropic");
-  await page.getByTestId("team-member-model-0").selectOption("claude-sonnet-5.5");
+  await selectOption("team-member-provider-0", "anthropic");
+  await selectOption("team-member-model-0", "claude-sonnet-5.5");
 
   await page.getByTestId("team-preset-add-member").click();
   await page.getByTestId("team-member-id-1").fill("analyst");
   await page.getByTestId("team-member-name-1").fill("Analyst");
-  await page.getByTestId("team-member-type-1").selectOption("doc-analyst");
+  await selectOption("team-member-type-1", "doc-analyst");
   await page.getByTestId("team-member-role-1").fill("Doc Analyst");
   await page.getByTestId("team-member-objective-1").fill("Check release notes");
 
   await page.getByTestId("team-preset-add-member").click();
   await page.getByTestId("team-member-id-2").fill("verifier");
   await page.getByTestId("team-member-name-2").fill("Verifier");
-  await page.getByTestId("team-member-type-2").selectOption("self");
+  await selectOption("team-member-type-2", "self");
   await page.getByTestId("team-member-role-2").fill("Verifier");
   await page.getByTestId("team-member-objective-2").fill("Verify researcher output");
-  await page.getByTestId("team-member-provider-2").selectOption("openai");
-  await page.getByTestId("team-member-model-2").selectOption("gpt-6.2-sol");
+  await selectOption("team-member-provider-2", "openai");
+  await selectOption("team-member-model-2", "gpt-6.2-sol");
   await page.getByTestId("team-member-handoff-2-researcher").check();
 
   await page.getByTestId("team-preset-save").click();

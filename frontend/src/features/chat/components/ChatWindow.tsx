@@ -3431,8 +3431,23 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         }
         setConversations((prev) => [nextFork, ...prev.filter((item) => item.id !== nextFork.id)]);
         setIsTemporaryChat(false);
-        setActiveConversationId(nextFork.id);
-        setSelectedModel(getSelectableChatModel(nextFork.model));
+        if (activeConversation && !isTemporaryChat) {
+          const parentId = activeConversation.id;
+          setSideBranchesByParent((prev) => {
+            const entry = prev[parentId] ?? { ids: [], activeId: null };
+            return {
+              ...prev,
+              [parentId]: {
+                ids: [nextFork.id, ...entry.ids.filter((id) => id !== nextFork.id)],
+                activeId: nextFork.id,
+              },
+            };
+          });
+          setBranchComposerNotice(`Branched into “${nextFork.title}”`);
+        } else {
+          setActiveConversationId(nextFork.id);
+          setSelectedModel(getSelectableChatModel(nextFork.model));
+        }
         pushToast("Branched into new session", "success");
       } catch (error: unknown) {
         if (currentUserIdRef.current === requestUserId) {
@@ -3629,6 +3644,25 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           setActiveConversationId(id);
           const conversation = visibleConversations.find((item) => item.id === id);
           if (conversation?.model) setSelectedModel(getSelectableChatModel(conversation.model));
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            setIsSidebarOpen(false);
+          }
+        }}
+        onOpenBranchInSidePane={(parentId, branchId) => {
+          setIsTemporaryChat(false);
+          setActiveView("chat");
+          chatRunStore.clearUnread(parentId);
+          setActiveConversationId(parentId);
+          setSideBranchesByParent((prev) => {
+            const entry = prev[parentId] ?? { ids: [], activeId: null };
+            return {
+              ...prev,
+              [parentId]: {
+                ids: [branchId, ...entry.ids.filter((id) => id !== branchId)],
+                activeId: branchId,
+              },
+            };
+          });
           if (window.matchMedia("(max-width: 767px)").matches) {
             setIsSidebarOpen(false);
           }

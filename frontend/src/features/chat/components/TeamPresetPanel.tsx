@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import {
   PROVIDER_CATALOG,
   TEAM_PRESET_MEMBER_TYPES,
@@ -22,6 +22,115 @@ import {
   type TeamPresetDraft,
   type TeamPresetMemberDraft,
 } from "../state/teamPresets";
+
+interface SharpSelectOption {
+  value: string;
+  label: string;
+}
+
+function SharpSelectDropdown({
+  value,
+  options,
+  onChange,
+  ariaLabel,
+  testId,
+}: {
+  value: string;
+  options: SharpSelectOption[];
+  onChange: (value: string) => void;
+  ariaLabel: string;
+  testId: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown, true);
+    };
+  }, [open]);
+
+  const activeLabel = options.find((opt) => opt.value === value)?.label ?? options[0]?.label ?? "";
+
+  return (
+    <div ref={rootRef} className="relative mt-1">
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        data-testid={testId}
+        onClick={() => setOpen((prev) => !prev)}
+        className="flex h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-left text-[12px] text-[var(--text-strong,#161616)] hover:border-neutral-400 focus:border-neutral-900 focus:outline-none"
+      >
+        <span className="truncate">{activeLabel}</span>
+        <ChevronDown
+          size={12}
+          strokeWidth={1.8}
+          aria-hidden="true"
+          className={`shrink-0 text-[var(--text-muted,#808080)] transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      {open && (
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          className="absolute left-0 right-0 top-[calc(100%+4px)] z-50 max-h-56 overflow-y-auto rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] p-1 shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value || "__empty__"}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                data-option-value={opt.value}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[3px] border-0 px-2 py-1.5 text-left text-[12px] transition-colors focus:outline-none ${
+                  isSelected
+                    ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
+                    : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {isSelected && (
+                  <Check
+                    size={12}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="shrink-0 text-[var(--text-strong,#161616)]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export interface TeamPresetPanelProps {
   presets: readonly TeamPreset[];
@@ -442,23 +551,20 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
                           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                             <label className="block text-[11px] text-[var(--text-muted,#808080)]">
                               Archetype
-                              <select
-                                aria-label={`Member ${index + 1} type`}
-                                data-testid={`team-member-type-${index}`}
+                              <SharpSelectDropdown
+                                ariaLabel={`Member ${index + 1} type`}
+                                testId={`team-member-type-${index}`}
                                 value={member.typeName}
-                                onChange={(event) =>
+                                options={TEAM_PRESET_MEMBER_TYPES.map((typeName) => ({
+                                  value: typeName,
+                                  label: TEAM_MEMBER_TYPE_LABELS[typeName],
+                                }))}
+                                onChange={(nextValue) =>
                                   updateMember(index, {
-                                    typeName: event.target.value as TeamPresetMemberType,
+                                    typeName: nextValue as TeamPresetMemberType,
                                   })
                                 }
-                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
-                              >
-                                {TEAM_PRESET_MEMBER_TYPES.map((typeName) => (
-                                  <option key={typeName} value={typeName}>
-                                    {TEAM_MEMBER_TYPE_LABELS[typeName]}
-                                  </option>
-                                ))}
-                              </select>
+                              />
                             </label>
                             <label className="block text-[11px] text-[var(--text-muted,#808080)]">
                               Role
@@ -494,56 +600,53 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
                           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                             <label className="block text-[11px] text-[var(--text-muted,#808080)]">
                               Provider
-                              <select
-                                aria-label={`Member ${index + 1} provider`}
-                                data-testid={`team-member-provider-${index}`}
+                              <SharpSelectDropdown
+                                ariaLabel={`Member ${index + 1} provider`}
+                                testId={`team-member-provider-${index}`}
                                 value={member.providerId}
-                                onChange={(event) => {
-                                  const nextProvider = event.target.value as "" | ProviderId;
+                                options={[
+                                  { value: "", label: "Inherit provider" },
+                                  ...ROUTABLE_PROVIDERS.map((providerId) => ({
+                                    value: providerId,
+                                    label: PROVIDER_CATALOG[providerId].name,
+                                  })),
+                                ]}
+                                onChange={(nextValue) => {
+                                  const nextProvider = nextValue as "" | ProviderId;
                                   updateMember(index, {
                                     providerId: nextProvider,
                                     modelId: "",
                                     customModel: "",
                                   });
                                 }}
-                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
-                              >
-                                <option value="">Inherit provider</option>
-                                {ROUTABLE_PROVIDERS.map((providerId) => (
-                                  <option key={providerId} value={providerId}>
-                                    {PROVIDER_CATALOG[providerId].name}
-                                  </option>
-                                ))}
-                              </select>
+                              />
                             </label>
                             <label className="block text-[11px] text-[var(--text-muted,#808080)]">
                               Model
-                              <select
-                                aria-label={`Member ${index + 1} model`}
-                                data-testid={`team-member-model-${index}`}
+                              <SharpSelectDropdown
+                                ariaLabel={`Member ${index + 1} model`}
+                                testId={`team-member-model-${index}`}
                                 value={member.modelId}
-                                onChange={(event) =>
+                                options={[
+                                  {
+                                    value: "",
+                                    label: member.providerId ? "Choose a model" : "Lead's model",
+                                  },
+                                  ...providerModels.map((model) => ({
+                                    value: model.id,
+                                    label: model.name,
+                                  })),
+                                  ...(member.providerId
+                                    ? [{ value: "custom-model", label: "Custom model…" }]
+                                    : []),
+                                ]}
+                                onChange={(nextValue) =>
                                   updateMember(index, {
-                                    modelId: event.target.value,
-                                    ...(event.target.value !== "custom-model"
-                                      ? { customModel: "" }
-                                      : {}),
+                                    modelId: nextValue,
+                                    ...(nextValue !== "custom-model" ? { customModel: "" } : {}),
                                   })
                                 }
-                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
-                              >
-                                <option value="">
-                                  {member.providerId ? "Choose a model" : "Lead's model"}
-                                </option>
-                                {providerModels.map((model) => (
-                                  <option key={model.id} value={model.id}>
-                                    {model.name}
-                                  </option>
-                                ))}
-                                {member.providerId && (
-                                  <option value="custom-model">Custom model…</option>
-                                )}
-                              </select>
+                              />
                             </label>
                           </div>
 
