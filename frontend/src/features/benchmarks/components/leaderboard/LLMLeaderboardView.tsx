@@ -921,7 +921,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                 {/* 1. Model Name */}
                 <th
                   scope="col"
-                  className="sticky left-0 z-20 min-w-[300px] border-r border-neutral-200/80 bg-neutral-50 py-4 pl-5 pr-4 font-semibold text-neutral-800 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]"
+                  className="sticky left-0 z-20 min-w-[200px] sm:min-w-[280px] border-r border-neutral-200/80 bg-neutral-50 py-4 pl-5 pr-4 font-semibold text-neutral-800 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]"
                 >
                   <button
                     type="button"

@@ -729,7 +729,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
             <WorkloadCostEstimator models={selectedModels} />
           </>
         )}
-        <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 bg-white/95 backdrop-blur-xs border-y border-neutral-200/80 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 bg-white border-y border-neutral-200/80 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.06)] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <h3 className="font-serif text-[20px] font-normal tracking-tight text-neutral-950 sm:text-[22px]">
             Detailed Benchmark & Specification Matrix
           </h3>

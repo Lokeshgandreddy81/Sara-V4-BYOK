@@ -305,7 +305,7 @@ const CatalogMetricSection: React.FC<CatalogMetricSectionProps> = ({
             </summary>
             <div className="max-h-[420px] overflow-auto border-t border-neutral-200">
               <table className="w-full text-left text-sm">
-                <thead className="sticky top-0 bg-white text-xs text-neutral-500">
+                <thead className="sticky top-0 z-10 border-b border-neutral-200 bg-white text-xs text-neutral-500">
                   <tr>
                     <th className="px-4 py-2 font-medium">Model</th>
                     <th className="px-4 py-2 font-medium">Creator</th>
