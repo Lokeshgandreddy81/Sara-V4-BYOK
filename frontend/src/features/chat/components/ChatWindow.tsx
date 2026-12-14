@@ -18,6 +18,7 @@ import {
   type AgentWorkspaceLayout,
 } from "./AgentWorkspaceLayoutMenu";
 import { SessionReviewDrawer } from "./SessionReviewDrawer";
+import { BranchedChatSidePane } from "./BranchedChatSidePane";
 import { SourcesPanel } from "./SourcesPanel";
 import { ChatToastStack, type ChatToastItem } from "./ChatToastStack";
 import { ChatWindowModals } from "./ChatWindowModals";
@@ -529,6 +530,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       agentId: string;
     }>
   >([]);
+  const [sideBranchedConversationId, setSideBranchedConversationId] = useState<string | null>(null);
+  useEffect(() => {
+    if (inspectedSubagents.length > 0) setSideBranchedConversationId(null);
+  }, [inspectedSubagents.length]);
   const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>("auto");
   const inspectedSubagent = inspectedSubagents[0] ?? null;
   // A child to open once its conversation's messages (or live swarm) contain it.
@@ -3160,9 +3165,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         );
         setInspectedSubagents([]);
         setConversations((prev) => [branched, ...prev.filter((item) => item.id !== branched.id)]);
-        setIsTemporaryChat(false);
-        setActiveConversationId(branched.id);
-        setSelectedModel(getSelectableChatModel(branched.model));
+        setSideBranchedConversationId(branched.id);
         pushToast(`Branched into “${result.title}”`, "success");
       } finally {
         setBranchingSubagentKey((current) => (current === branchKey ? null : current));
@@ -5377,6 +5380,51 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               previewMaxWidth={agentPreviewBounds.max}
             />
           )}
+          {!isEmptyChat &&
+            openAgentEntries.length === 0 &&
+            sideBranchedConversationId &&
+            (() => {
+              const sideBranched = conversations.find(
+                (item) => item.id === sideBranchedConversationId
+              );
+              if (!sideBranched) return null;
+              const sideRun = chatRunStore.getRun(sideBranched.id);
+              return (
+                <BranchedChatSidePane
+                  conversation={sideBranched}
+                  isThinking={sideRun?.status === "streaming"}
+                  previewWidth={effectiveAgentPreviewWidth}
+                  onClose={() => setSideBranchedConversationId(null)}
+                  onOpenInMain={() => {
+                    setSideBranchedConversationId(null);
+                    setIsTemporaryChat(false);
+                    setActiveConversationId(sideBranched.id);
+                    setSelectedModel(getSelectableChatModel(sideBranched.model));
+                  }}
+                  onSendMessage={(text) => {
+                    void chatRunStore.executeRun({
+                      dispatchRunKey: sideBranched.id,
+                      text,
+                      model: getSelectableChatModel(sideBranched.model),
+                      effort: selectedEffort,
+                      swarmMode,
+                      ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
+                      sandboxPolicy,
+                      activeConversation: sideBranched,
+                      activeConversationId: sideBranched.id,
+                      conversations,
+                      docTitle,
+                      enabledSkills,
+                      isTemporaryChat: false,
+                      temporaryMessages: [],
+                      temporaryRunKey: "",
+                      user: user?.uid ? { uid: user.uid } : null,
+                      chapters,
+                    });
+                  }}
+                />
+              );
+            })()}
           {!isEmptyChat && openAgentEntries.length > 0 && hasMultiAgentWorkspace && (
             <section
               aria-label="Subagent workspace"
