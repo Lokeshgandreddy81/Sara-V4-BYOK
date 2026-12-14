@@ -50,7 +50,8 @@ export function buildWorkspaceDeepLink(target: {
 export function pendingPatchReview(
   preview: SubagentPatchPreview | null | undefined
 ): { digest: string; filesCount: number } | null {
-  if (!preview || preview.applied || preview.rejected) return null;
+  // A revision request hands the patch back to the child, so it waits on the agent, not the user.
+  if (!preview || preview.applied || preview.rejected || preview.revisionRequest) return null;
   const applied = new Set(preview.appliedFiles ?? []);
   const filesCount = preview.changedFiles.filter((file) => !applied.has(file.path)).length;
   return filesCount > 0 ? { digest: preview.digest, filesCount } : null;

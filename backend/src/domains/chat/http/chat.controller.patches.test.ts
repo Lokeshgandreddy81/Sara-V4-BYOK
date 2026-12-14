@@ -8,6 +8,7 @@ import type { Request, Response } from "express";
 import {
   ApplySubagentPatchRequestSchema,
   RejectSubagentPatchRequestSchema,
+  RequestSubagentPatchRevisionRequestSchema,
 } from "@charan-interiors/contracts";
 
 // Isolated database and sandbox root: tests never touch the user's real data.
@@ -20,7 +21,10 @@ const {
   handleGetSubagentPatch,
   handleListSubagentPatches,
   handleRejectSubagentPatch,
+  handleRequestSubagentPatchRevision,
 } = await import("./chat.controller.js");
+const { pendingPatchReview } = await import("../application/workspaceSessions.js");
+const { readSubagentPatchPreview } = await import("../application/subagentPatchPreview.js");
 const { conversationSandboxDirs } = await import("../application/chat.service.js");
 const { createSubagentToolCoordinator } = await import("../application/subagentExecutor.js");
 const { executeSandboxTool } = await import("../../skills/application/sandboxTools.js");
@@ -228,6 +232,11 @@ test("a rejected patch stays rejected and can be applied by no one", async (t) =
 });
 
 test("request bodies must carry a SHA-256 digest", () => {
+  const revision = (body: object) => RequestSubagentPatchRevisionRequestSchema.safeParse(body);
+  assert.equal(revision({ digest: "a".repeat(64), note: "  " }).success, false);
+  assert.equal(revision({ digest: "a".repeat(64), note: "x".repeat(2_001) }).success, false);
+  assert.equal(revision({ digest: "abc", note: "Fix it" }).success, false);
+  assert.equal(revision({ digest: "a".repeat(64), note: "Fix it" }).success, true);
   assert.equal(ApplySubagentPatchRequestSchema.safeParse({}).success, false);
   assert.equal(ApplySubagentPatchRequestSchema.safeParse({ digest: "abc" }).success, false);
   assert.equal(
@@ -1281,4 +1290,123 @@ test("POST /patches/:subagentId/verify validates auth/body/state, isolates non-o
     await fs.readFile(path.join(workspaceDir, "x1.mjs"), "utf8"),
     "export const x1 = 1;\n"
   );
+});
+
+test("request-revision hands a version back to the child and the next export becomes version 2", async (t) => {
+  await fs.mkdir(workspaceDir, { recursive: true });
+  await fs.writeFile(path.join(workspaceDir, "v.ts"), "export const v = 1;\n");
+  let turn = 0;
+  const { coordinator, id } = await implement(async (run) => {
+    turn += 1;
+    await run("Write", { path: "v.ts", content: `export const v = ${turn + 1};\n` });
+  });
+  t.after(() => coordinator.dispose());
+  const first = (await call(handleGetSubagentPatch, { subagentId: id })).body["patch"] as {
+    digest: string;
+    version?: number;
+    history?: unknown[];
+  };
+  assert.equal(first.version, 1);
+  assert.equal(first.history, undefined);
+
+  // Validation, ownership and digest checks come before any state change.
+  assert.equal(
+    (
+      await call(
+        handleRequestSubagentPatchRevision,
+        { subagentId: id },
+        { digest: first.digest, note: "x" },
+        "intruder"
+      )
+    ).statusCode,
+    404
+  );
+  const stale = await call(
+    handleRequestSubagentPatchRevision,
+    { subagentId: id },
+    { digest: "f".repeat(64), note: "Use a constant" }
+  );
+  assert.equal(stale.statusCode, 409);
+
+  const requested = await call(
+    handleRequestSubagentPatchRevision,
+    { subagentId: id },
+    { digest: first.digest, note: "Use a named constant" }
+  );
+  assert.equal(requested.statusCode, 200);
+  const patch = requested.body["patch"] as {
+    revisionRequest?: { note: string };
+    comments?: Array<{ body: string }>;
+    changedFiles: Array<{ diff?: string }>;
+  };
+  assert.equal(patch.revisionRequest?.note, "Use a named constant");
+  assert.match(patch.comments?.at(-1)?.body ?? "", /^Revision requested: Use a named constant$/);
+  assert.equal(patch.changedFiles[0]?.diff, undefined);
+  assert.doesNotMatch(
+    JSON.stringify(requested.body),
+    new RegExp(sandboxBaseDir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+  );
+
+  // While the revision is outstanding the child is not awaiting the user's approval.
+  const stored = await readSubagentPatchPreview(sandboxBaseDir, id);
+  assert.ok(stored);
+  assert.equal(pendingPatchReview(stored), null);
+  const { revisionRequest: _revision, ...withoutRevision } = stored;
+  assert.ok(pendingPatchReview(withoutRevision));
+
+  // The child's next turn exports a different patch: version 2 with version 1 summarized.
+  const resumed = await coordinator.executeTool("send_message", {
+    Recipient: id,
+    Message: "Use a named constant",
+  });
+  assert.notEqual(resumed.isError, true);
+  await coordinator.waitForPendingWakeup();
+  const second = (await call(handleGetSubagentPatch, { subagentId: id })).body["patch"] as {
+    digest: string;
+    version?: number;
+    revisionRequest?: unknown;
+    history?: Array<{
+      version: number;
+      digest: string;
+      outcome: string;
+      commentsCount: number;
+      revisionRequest?: { note: string };
+      files: Array<{ path: string; newSha256?: string }>;
+    }>;
+  };
+  assert.notEqual(second.digest, first.digest);
+  assert.equal(second.version, 2);
+  assert.equal(second.revisionRequest, undefined);
+  assert.equal(second.history?.length, 1);
+  assert.deepEqual(
+    {
+      version: second.history?.[0]?.version,
+      digest: second.history?.[0]?.digest,
+      outcome: second.history?.[0]?.outcome,
+      note: second.history?.[0]?.revisionRequest?.note,
+      path: second.history?.[0]?.files[0]?.path,
+    },
+    {
+      version: 1,
+      digest: first.digest,
+      outcome: "revision_requested",
+      note: "Use a named constant",
+      path: "v.ts",
+    }
+  );
+  assert.match(second.history?.[0]?.files[0]?.newSha256 ?? "", /^[a-f0-9]{64}$/);
+
+  // Applied versions cannot be sent back.
+  assert.equal(
+    (await call(handleApplySubagentPatch, { subagentId: id }, { digest: second.digest }))
+      .statusCode,
+    200
+  );
+  const late = await call(
+    handleRequestSubagentPatchRevision,
+    { subagentId: id },
+    { digest: second.digest, note: "Too late" }
+  );
+  assert.equal(late.statusCode, 409);
+  assert.match(String(late.body["error"]), /Applied changes/);
 });

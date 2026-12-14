@@ -411,6 +411,42 @@ export const SubagentPatchProvenanceSchema = z.object({
     .optional(),
 });
 
+export const SubagentPatchRevisionRequestSchema = z.object({
+  note: z.string(),
+  requestedAt: z.number(),
+});
+
+/** Summary of a superseded export of the same child's patch; diffs are not kept. */
+export const SubagentPatchVersionSchema = z.object({
+  version: z.number().int().min(1),
+  digest: z.string(),
+  exportedAt: z.number(),
+  baseRevision: z.string().optional(),
+  files: z.array(
+    z.object({
+      path: z.string(),
+      status: z.enum(["added", "modified", "deleted"]),
+      newSha256: z.string().optional(),
+    })
+  ),
+  verification: z
+    .object({
+      command: z.string(),
+      exitCode: z.number().int().nullable(),
+      passed: z.boolean(),
+      verifiedAt: z.number(),
+    })
+    .optional(),
+  commentsCount: z.number().int().nonnegative(),
+  outcome: z.enum(["superseded", "revision_requested", "applied", "rejected", "rolled_back"]),
+  revisionRequest: SubagentPatchRevisionRequestSchema.optional(),
+});
+
+export const RequestSubagentPatchRevisionRequestSchema = z.object({
+  digest: SubagentPatchDigestSchema,
+  note: z.string().trim().min(1).max(2_000),
+});
+
 export const SubagentPatchPreviewSchema = z.object({
   subagentId: z.string(),
   role: z.string(),
@@ -431,6 +467,12 @@ export const SubagentPatchPreviewSchema = z.object({
   rolledBackAt: z.number().optional(),
   rejected: z.boolean().optional(),
   rejectedAt: z.number().optional(),
+  /** 1 for the first export; increases each time the child exports a different patch. */
+  version: z.number().int().min(1).optional(),
+  /** Earlier versions, oldest first (at most 20). */
+  history: z.array(SubagentPatchVersionSchema).optional(),
+  /** Set when the reviewer sent this version back to the child for changes. */
+  revisionRequest: SubagentPatchRevisionRequestSchema.optional(),
 });
 
 export const MAX_CUSTOM_INSTRUCTIONS_LENGTH = 4_000;
@@ -1238,6 +1280,11 @@ export type ApplySubagentPatchRequest = z.infer<typeof ApplySubagentPatchRequest
 export type RejectSubagentPatchRequest = z.infer<typeof RejectSubagentPatchRequestSchema>;
 export type VerifySubagentPatchRequest = z.infer<typeof VerifySubagentPatchRequestSchema>;
 export type CommentSubagentPatchRequest = z.infer<typeof CommentSubagentPatchRequestSchema>;
+export type RequestSubagentPatchRevisionRequest = z.infer<
+  typeof RequestSubagentPatchRevisionRequestSchema
+>;
+export type SubagentPatchVersion = z.infer<typeof SubagentPatchVersionSchema>;
+export type SubagentPatchRevisionRequest = z.infer<typeof SubagentPatchRevisionRequestSchema>;
 export type RollbackSubagentPatchRequest = z.infer<typeof RollbackSubagentPatchRequestSchema>;
 export type SubagentPatchCommandRun = z.infer<typeof SubagentPatchCommandRunSchema>;
 export type SubagentPatchFileEntry = z.infer<typeof SubagentPatchFileSchema>;

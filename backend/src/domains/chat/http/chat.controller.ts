@@ -10,6 +10,7 @@ import type {
   ChatSwarmState,
   CommentSubagentPatchRequest,
   RejectSubagentPatchRequest,
+  RequestSubagentPatchRevisionRequest,
   RollbackSubagentPatchRequest,
   UpdateChatPreferencesRequest,
   VerifySubagentPatchRequest,
@@ -21,6 +22,7 @@ import {
   listSubagentPatchPreviews,
   readSubagentPatchPreview,
   rejectSubagentPatch,
+  requestSubagentPatchRevision,
   rollbackSubagentWorkspaceExport,
   type SubagentPatchPreview,
 } from "../application/subagentPatchPreview.js";
@@ -1887,6 +1889,30 @@ export async function handleRejectSubagentPatch(req: Request, res: Response): Pr
     expectedDigest: body.digest,
   });
   if (!result.rejected) {
+    const missing = /No exported patch preview/.test(result.error ?? "");
+    res
+      .status(missing ? 404 : 409)
+      .json({ error: missing ? "Patch not found." : result.error, requestId: req.id });
+    return;
+  }
+  res.status(200).json({ patch: result.preview ? summarizePatch(result.preview) : undefined });
+}
+
+/** Sends a reviewed patch version back to its child for changes. */
+export async function handleRequestSubagentPatchRevision(
+  req: Request,
+  res: Response
+): Promise<void> {
+  const scope = await resolveOwnedPatchSandbox(req, res);
+  if (!scope) return;
+  const body = req.body as RequestSubagentPatchRevisionRequest;
+  const result = await requestSubagentPatchRevision({
+    sandboxBaseDir: scope.sandboxBaseDir,
+    subagentConversationId: scope.subagentId,
+    expectedDigest: body.digest,
+    note: body.note,
+  });
+  if (!result.requested) {
     const missing = /No exported patch preview/.test(result.error ?? "");
     res
       .status(missing ? 404 : 409)

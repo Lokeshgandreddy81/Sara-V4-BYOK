@@ -3,6 +3,10 @@ import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
+import type {
+  SubagentPatchRevisionRequest,
+  SubagentPatchVersion,
+} from "@charan-interiors/contracts";
 import {
   copyWorkspaceSnapshot,
   describeSubagentWorkspace,
@@ -27,6 +31,7 @@ const VERIFY_DIR_NAME = ".verify";
 const ROLLBACK_DIR_NAME = "rollback";
 const ROLLBACK_MANIFEST_FILE = "manifest.json";
 const SAFE_SEGMENT_RE = /^[a-zA-Z0-9._-]+$/;
+const MAX_PATCH_HISTORY = 20;
 const VERIFICATION_COMMAND_RE =
   /(?:^|[;&|\s])(?:npm\s+(?:test|run\s+(?:test|check|lint|typecheck|build)\b)|pnpm\s+(?:test|run\s+(?:test|check|lint|typecheck|build)\b)|yarn\s+(?:test|check|lint|typecheck|build)\b|bun\s+test\b|node\s+--test\b|tsx\s+--test\b|pytest\b|python3?\s+-m\s+(?:unittest|pytest)\b|vitest\b|jest\b|mocha\b|cargo\s+test\b|go\s+test\b|ruff\b|tsc\b)/i;
 
@@ -77,6 +82,49 @@ export interface SubagentPatchPreview {
   /** The user rejected this patch; it can no longer be applied. */
   rejected?: boolean;
   rejectedAt?: number;
+  /** 1 for the first export; increases each time the child exports a different patch. */
+  version?: number;
+  /** Superseded versions, oldest first (summaries only, at most 20). */
+  history?: SubagentPatchVersion[];
+  /** Set when the reviewer sent this version back to the child for changes. */
+  revisionRequest?: SubagentPatchRevisionRequest;
+}
+
+/** Summary kept for a version once the child exports a different patch. */
+export function summarizePatchVersion(preview: SubagentPatchPreview): SubagentPatchVersion {
+  const outcome: SubagentPatchVersion["outcome"] = preview.applied
+    ? "applied"
+    : preview.rolledBack
+      ? "rolled_back"
+      : preview.rejected
+        ? "rejected"
+        : preview.revisionRequest
+          ? "revision_requested"
+          : "superseded";
+  return {
+    version: preview.version ?? 1,
+    digest: preview.digest,
+    exportedAt: preview.exportedAt,
+    ...(preview.provenance.baseRevision ? { baseRevision: preview.provenance.baseRevision } : {}),
+    files: preview.changedFiles.map((file) => ({
+      path: file.path,
+      status: file.status,
+      ...(file.newSha256 ? { newSha256: file.newSha256 } : {}),
+    })),
+    ...(preview.verification
+      ? {
+          verification: {
+            command: preview.verification.command,
+            exitCode: preview.verification.exitCode,
+            passed: preview.verification.passed,
+            verifiedAt: preview.verification.verifiedAt,
+          },
+        }
+      : {}),
+    commentsCount: preview.comments?.length ?? 0,
+    outcome,
+    ...(preview.revisionRequest ? { revisionRequest: preview.revisionRequest } : {}),
+  };
 }
 
 export interface SubagentPatchComment {
@@ -530,6 +578,16 @@ export async function exportSubagentWorkspacePreview(params: {
     const previous =
       (await readPreviewFile(path.join(exportDir, PREVIEW_FILE))) ?? params.previousPreview ?? null;
     const sameReview = previous?.digest === digest ? previous : null;
+    // A different digest is a new version; the previous one is kept as a summary.
+    const history =
+      previous && !sameReview
+        ? [...(previous.history ?? []), summarizePatchVersion(previous)].slice(-MAX_PATCH_HISTORY)
+        : (previous?.history ?? []);
+    const version = previous
+      ? sameReview
+        ? (previous.version ?? 1)
+        : (previous.version ?? 1) + 1
+      : 1;
     const preview: SubagentPatchPreview = {
       subagentId: safeId,
       role: params.role,
@@ -552,6 +610,9 @@ export async function exportSubagentWorkspacePreview(params: {
       ...(sameReview?.rolledBackAt !== undefined ? { rolledBackAt: sameReview.rolledBackAt } : {}),
       ...(sameReview?.rejected ? { rejected: true } : {}),
       ...(sameReview?.rejectedAt !== undefined ? { rejectedAt: sameReview.rejectedAt } : {}),
+      ...(sameReview?.revisionRequest ? { revisionRequest: sameReview.revisionRequest } : {}),
+      version,
+      ...(history.length > 0 ? { history } : {}),
     };
 
     await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(preview, null, 2));
@@ -631,6 +692,56 @@ export async function rejectSubagentPatch(params: {
     const updated: SubagentPatchPreview = { ...preview, rejected: true, rejectedAt: Date.now() };
     await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updated, null, 2));
     return { rejected: true, preview: updated };
+  });
+}
+
+/**
+ * Sends this version back to the child: records the note as a review comment and marks the
+ * version so it no longer counts as awaiting approval. The next export becomes a new version.
+ */
+export async function requestSubagentPatchRevision(params: {
+  sandboxBaseDir: string;
+  subagentConversationId: string;
+  expectedDigest: string;
+  note: string;
+}): Promise<{ requested: boolean; preview?: SubagentPatchPreview; error?: string }> {
+  let safeId: string;
+  try {
+    safeId = assertSafeSubagentId(params.subagentConversationId);
+  } catch (err) {
+    return { requested: false, error: err instanceof Error ? err.message : "Invalid subagent ID." };
+  }
+  const note = params.note.trim();
+  if (!note || note.length > 2_000) {
+    return { requested: false, error: "Revision notes must be between 1 and 2000 characters." };
+  }
+  const exportDir = path.join(path.resolve(params.sandboxBaseDir), "subagent-exports", safeId);
+  return withPatchLock(exportDir, async () => {
+    const preview = await readPreviewFile(path.join(exportDir, PREVIEW_FILE));
+    if (!preview) {
+      return { requested: false, error: `No exported patch preview found for '${safeId}'.` };
+    }
+    if (preview.digest !== params.expectedDigest) {
+      return {
+        requested: false,
+        error: "The patch changed after it was reviewed. Review the new preview first.",
+      };
+    }
+    if (preview.applied || (preview.appliedFiles?.length ?? 0) > 0) {
+      return { requested: false, error: "Applied changes cannot be sent back for revision." };
+    }
+    if (preview.rejected) return { requested: false, error: "This patch has been rejected." };
+    const requestedAt = Date.now();
+    const updated: SubagentPatchPreview = {
+      ...preview,
+      revisionRequest: { note, requestedAt },
+      comments: [
+        ...(preview.comments ?? []),
+        { id: randomUUID(), body: `Revision requested: ${note}`, createdAt: requestedAt },
+      ].slice(-200),
+    };
+    await fs.writeFile(path.join(exportDir, PREVIEW_FILE), JSON.stringify(updated, null, 2));
+    return { requested: true, preview: updated };
   });
 }
 

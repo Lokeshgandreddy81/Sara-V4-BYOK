@@ -6,6 +6,7 @@ import {
   ChatRequestSchema,
   CommentSubagentPatchRequestSchema,
   RejectSubagentPatchRequestSchema,
+  RequestSubagentPatchRevisionRequestSchema,
   RollbackSubagentPatchRequestSchema,
   UpdateChatPreferencesRequestSchema,
   VerifySubagentPatchRequestSchema,
@@ -30,6 +31,7 @@ import {
   handleGetSubagentPatch,
   handleApplySubagentPatch,
   handleRejectSubagentPatch,
+  handleRequestSubagentPatchRevision,
   handleVerifySubagentPatch,
   handleCommentSubagentPatch,
   handleRollbackSubagentPatch,
@@ -154,6 +156,13 @@ chatRouter.post(
   chatRateLimiter,
   validateBody(CommentSubagentPatchRequestSchema),
   asyncHandler(handleCommentSubagentPatch)
+);
+chatRouter.post(
+  "/chat/conversations/:conversationId/patches/:subagentId/request-revision",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(RequestSubagentPatchRevisionRequestSchema),
+  asyncHandler(handleRequestSubagentPatchRevision)
 );
 chatRouter.post(
   "/chat/conversations/:conversationId/patches/:subagentId/rollback",
