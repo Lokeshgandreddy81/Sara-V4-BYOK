@@ -68,7 +68,7 @@ test("child sessions list deep-links each row with status, project and age", () 
   assert.match(markup, />1m</);
   assert.match(markup, /title="Child sessions are only ever your own"/);
   assert.match(markup, /data-testid="workspace-status-filter"/);
-  assert.match(markup, /<option value="interrupted">Interrupted \(1\)<\/option>/);
+  assert.match(markup, /All \(3\)/);
   assert.match(markup, /aria-label="Status filter"/);
   assert.match(markup, /aria-label="Workspace activity"/);
 });

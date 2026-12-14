@@ -442,19 +442,23 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
     ["finished", "child-finished"],
     ["active", "child-active"],
   ] as const) {
-    await section.getByTestId("workspace-status-filter").selectOption(filter);
+    await section.getByTestId("workspace-status-filter").click();
+    await section.locator(`[data-filter-value="${filter}"]`).click();
     await expect(page.getByTestId("workspace-session-row")).toHaveCount(1);
     await expect(sessionRow(page, childId)).toBeVisible();
   }
 
   // Project filter composes with the status filter.
-  await section.getByTestId("workspace-status-filter").selectOption("all");
-  await section.getByTestId("workspace-project-filter").selectOption("proj-beta");
+  await section.getByTestId("workspace-status-filter").click();
+  await section.locator('[data-filter-value="all"]').click();
+  await section.getByTestId("workspace-project-filter").click();
+  await section.locator('[data-filter-value="proj-beta"]').click();
   await expect(page.getByTestId("workspace-session-row")).toHaveCount(2);
   await expect(sessionRow(page, "child-active")).toHaveCount(0);
 
   // Opening a filtered row deep-links to the exact child and opens its detail pane.
-  await section.getByTestId("workspace-status-filter").selectOption("interrupted");
+  await section.getByTestId("workspace-status-filter").click();
+  await section.locator('[data-filter-value="interrupted"]').click();
   await sessionRow(page, "child-interrupted").click();
   const drawer = page.getByTestId("agent-inspector-drawer");
   await expect(drawer).toBeVisible();
