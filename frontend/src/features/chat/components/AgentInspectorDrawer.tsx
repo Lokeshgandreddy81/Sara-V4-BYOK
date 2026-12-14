@@ -150,6 +150,16 @@ function isFailed(agent: ChatSubagentNode) {
   );
 }
 
+/** Alt+Arrow moves by word in text fields (macOS Option+Arrow), so leave it to them. */
+function isTextEntryTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return (
+    target.isContentEditable ||
+    target instanceof HTMLTextAreaElement ||
+    (target instanceof HTMLInputElement && !["button", "checkbox", "radio"].includes(target.type))
+  );
+}
+
 export function AgentInspectorDrawer({
   swarm,
   agent,
@@ -317,7 +327,8 @@ export function AgentInspectorDrawer({
         event.altKey &&
         !event.metaKey &&
         !event.ctrlKey &&
-        (event.key === "ArrowLeft" || event.key === "ArrowRight")
+        (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+        !isTextEntryTarget(event.target)
       ) {
         const idx = swarm.agents.findIndex((item) => item.id === agent.id);
         if (idx >= 0) {

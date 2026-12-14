@@ -521,3 +521,30 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   await drawer.getByRole("button", { name: "Stop agent" }).click();
   await expect.poll(() => calls.cancel).toEqual(["child-active"]);
 });
+
+test("inspector Alt+Arrow switches siblings but leaves word navigation to the composer", async ({
+  page,
+}) => {
+  const calls: Calls = { cancel: [], retry: [], branch: [] };
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await mockApi(page, calls);
+  await page.goto("/chat?conversation=conv-beta&run=run-beta&child=child-interrupted", {
+    waitUntil: "domcontentloaded",
+  });
+  const drawer = page.getByTestId("agent-inspector-drawer");
+  const title = drawer.getByRole("heading", { level: 2 });
+  await expect(title).toHaveText("Tokenizer fixer");
+
+  // Inside the composer, Option/Alt+Arrow is word navigation: the agent must not change.
+  const composer = drawer.locator("textarea").first();
+  await composer.fill("steer this agent");
+  await composer.press("Alt+ArrowLeft");
+  await expect(title).toHaveText("Tokenizer fixer");
+  await expect(composer).toHaveValue("steer this agent");
+
+  // Outside a text field the shortcut moves to the sibling.
+  await title.click();
+  await page.keyboard.press("Alt+ArrowRight");
+  await expect(title).toHaveText("Docs reviewer");
+  await expect(page).toHaveURL(/child=child-finished/);
+});
