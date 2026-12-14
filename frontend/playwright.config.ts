@@ -21,6 +21,7 @@ export default defineConfig({
     "frontend/e2e/multi-chat-concurrency.spec.ts",
     "frontend/e2e/patch-review.spec.ts",
     "frontend/e2e/workspace-navigation.spec.ts",
+    "frontend/e2e/artifact-center.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,

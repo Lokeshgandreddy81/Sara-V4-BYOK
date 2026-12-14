@@ -123,7 +123,7 @@
 15. ✅ **Dedicated workspace navigation, child sessions and activity history** _(done)_
     - Project sidebar filters (active, awaiting approval, interrupted, finished; by project/owner; deep-link to run/child), default compact task list canvas, and full child session detail pane (objective, context manifest, model/provider, effective access, attempt history, visible transcript, tool results, steering receipts, retry/stop/branch).
 
-16. **Interactive dependency graph and versioned artifact center**
+16. ✅ **Interactive dependency graph and versioned artifact center** _(done)_
     - Optional graph/split views alongside a versioned artifact review pane (hashes, source revisions, test output, visual evidence, diffs; comment, request revision, accept, reject, revert).
 
 17. **Approval inbox, live budget dashboard and responsive controls**

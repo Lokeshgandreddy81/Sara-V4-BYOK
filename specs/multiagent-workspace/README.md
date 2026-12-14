@@ -49,12 +49,16 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
   - [x] Item 15 (P2): Executor capture plus workspace activity index, child session detail and branch endpoints
   - [x] Item 15 (P3): Project/workspace sidebar filters, deep-linking and default compact task list canvas
   - [x] Item 15 (P4): Full child session detail pane (`context manifest`, `model/provider`, `effective access`, `attempt history`, `steering receipts`, `retry`/`stop`/`branch`) and E2E closeout
-- [ ] Interactive dependency graph and versioned artifact center
+- [x] Interactive dependency graph and versioned artifact center
   - [x] Item 16 (P1): Versioned patch history (per-export version number and summaries of superseded versions with their outcome) and a `request-revision` review action (contracts, preview storage, route)
   - [x] Item 16 (P2): Artifact center in the session review drawer: version timeline with hashes, source revision and verification output, request revision (sent to the child as a follow-up), plus comment, accept, reject and revert
   - [x] Item 16 (P3): Optional dependency graph and split views for a swarm (layered layout from handoffs, node status, click to inspect) alongside the compact task list
-  - [ ] Item 16 (P4): Chromium E2E and closeout
+  - [x] Item 16 (P4): Chromium E2E and closeout
 - [ ] Approval inbox, live budget dashboard and responsive controls
+  - [ ] Item 17 (P1): Grouped approval inbox (requester, affected resources, provider destination, estimated spend; approve once, for run, or deny)
+  - [ ] Item 17 (P2): Live budget & spend dashboard (tokens, estimated, billed, unpriced, hard-dollar bounds from recorded usage and cost data)
+  - [ ] Item 17 (P3): Mobile-responsive full-screen detail drawer and keyboard controls across workspace list, graph, inbox, and detail pane
+  - [ ] Item 17 (P4): Chromium E2E and closeout
 
 ## Milestone 5 · Advanced orchestration
 
@@ -139,6 +143,8 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - Item 16 (P2) Adds the artifact center to `PatchReviewCard` (shown in `SessionReviewDrawer` and `AgentInspectorDrawer`). The header carries a `vN` pill. The expanded card has a "Versions" timeline (current first, then each earlier version with its outcome, digest, base revision, files with SHA-256 titles, verification result and comment count) and a "Request revision" form, which becomes a "Sent back for revision" notice once used and is hidden after any file is applied or the patch is rejected. `ChatWindow.handleRequestPatchRevision` calls `requestConversationPatchRevision` and then sends `buildPatchRevisionPrompt` (the note plus that version's file comments) to the child as a follow-up. Regression: two new `PatchReviewCard.test.ts` cases, `patchRevision.test.ts` (2) and a `chatApi.test.ts` revision client case. Removing the newest-first ordering fails the card test. Chromium `patch-review` and `workspace-navigation` specs 2/2. Root gates green: format (changed files), feature boundaries, 34 domain edges, secrets, typecheck 0, lint 0 errors (180 warnings), build, contracts 137/137, backend 947 passed / 1 skipped, frontend 584/584, autonomous-sync 14/14.
 
 - Item 16 (P3) Adds optional `Graph` and `Split` views alongside the default compact `List` view in `AgentSwarmPanel` (`swarm-view-list|graph|split`), shown when a swarm has more than one agent. Pure layout in `frontend/src/features/chat/state/swarmGraph.ts` derives edges from `handoffFrom` (by ID or name, ignoring coordinator/unknown references), places each agent one column right of its deepest input, and breaks cycles so every node gets a finite layer. `SwarmDependencyGraph.tsx` renders SVG edges with keyboard-focusable HTML button nodes (`swarm-dependency-graph`, `swarm-graph-node`, `swarm-graph-edge`) that show status buckets and open the inspector drawer. Regression: `swarmGraph.test.ts` (2) and `AgentSwarmPanel.test.ts` (2 new cases); forcing every layer to 0 fails `swarmGraph.test.ts`. Root gates green: format (changed files), feature boundaries, 34 domain edges, secrets, typecheck 0, lint 0 errors (180 warnings), build, contracts 137/137, backend 947 passed / 1 skipped, frontend 588/588, autonomous-sync 14/14.
+
+- Item 16 (P4) Adds Chromium E2E coverage in `frontend/e2e/artifact-center.spec.ts` (registered in `frontend/playwright.config.ts`) exercising the versioned artifact center (`v2`/`v1` newest-first timeline with outcome pills and digests), `request-revision` flow (`POST .../request-revision` -> `patch-revision-request` notice -> child `POST .../message` follow-up), and `Graph` / `Split` dependency views (`swarm-view-graph`, `swarm-view-split`, node click opening the inspector drawer). Negative check: removing the edge push in `swarmGraph.ts` fails `artifact-center.spec.ts` on edge count before restore. Chromium: `artifact-center.spec.ts`, `patch-review.spec.ts`, and `workspace-navigation.spec.ts` 3/3 passed; Prettier, boundaries, secrets, typecheck 0, lint 0 errors, and build pass.
 
 ## Known issues
 
