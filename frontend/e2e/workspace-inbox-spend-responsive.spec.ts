@@ -523,7 +523,7 @@ test("item 17: approval inbox, spend dashboard, keyboard navigation, and mobile 
   await expect(inbox).toBeHidden();
 
   // 5. Workspace list keyboard navigation.
-  const activitySection = page.getByTestId("workspace-activity-section");
+  const activitySection = page.getByTestId("workspace-activity");
   const sessionRows = activitySection.getByTestId("workspace-session-row");
   await expect(sessionRows).toHaveCount(2);
   await sessionRows.nth(0).focus();
@@ -548,6 +548,12 @@ test("item 17: approval inbox, spend dashboard, keyboard navigation, and mobile 
 
   // 7. Mobile full-screen drawers at 390x844.
   await page.setViewportSize({ width: 390, height: 844 });
+  // On a phone the open sidebar becomes an overlay; dismiss it like a user would.
+  // The 248px sidebar sits above the scrim's centre, so tap the strip to its right.
+  await page
+    .getByRole("button", { name: "Close navigation" })
+    .click({ position: { x: 370, y: 420 } });
+  await expect(page.getByRole("button", { name: "Close navigation" })).toBeHidden();
   await graphNodes.nth(1).click();
 
   const inspector = page.getByTestId("agent-inspector-drawer");
