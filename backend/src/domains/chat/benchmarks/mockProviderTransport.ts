@@ -8,16 +8,26 @@ import type { BenchmarkLatencyProfile } from "./workloadFixtures.js";
 export const BENCHMARK_OPENAI_BASE_URL = "https://93.184.216.34/v1";
 export const BENCHMARK_ANTHROPIC_BASE_URL = "https://93.184.216.35";
 
+export type MockProviderStage = "preflight" | "ttfb" | "chunk";
+
 export interface MockProviderCallRecord {
   index: number;
   url: string;
   provider: "anthropic" | "openai";
   startedAtMs: number;
-  firstByteAtMs: number;
+  firstByteAtMs: number | null;
   finishedAtMs: number;
   inputTokens: number;
   outputTokens: number;
   aborted: boolean;
+  abortedAtMs: number | null;
+  abortedAtStage: MockProviderStage | null;
+}
+
+export interface MockProviderToolCall {
+  id: string;
+  name: string;
+  input: Record<string, unknown>;
 }
 
 export interface MockProviderReply {
@@ -25,8 +35,24 @@ export interface MockProviderReply {
   inputTokens: number;
   outputTokens: number;
   latencyProfile: BenchmarkLatencyProfile;
-  /** Optional simulated cancellation settlement delay when AbortSignal fires. */
+  /** Optional tool calls returned instead of a final text completion. */
+  toolCalls?: MockProviderToolCall[];
+  /** Number of generation chunks used to model streaming progress (default: 4). */
+  generationChunks?: number;
+  /** Base simulated cancellation settlement delay (ms on fake clock) when AbortSignal fires. */
   cancelSettlementDelayMs?: number;
+  /** Maximum deterministic seeded jitter added to cancel settlement delay (ms). */
+  cancelSettlementJitterMs?: number;
+}
+
+export interface MockProviderStageEvent {
+  callIndex: number;
+  provider: "anthropic" | "openai";
+  stage: MockProviderStage;
+  chunkIndex: number;
+  chunkCount: number;
+  elapsedMs: number;
+  clockMs: number;
 }
 
 export type MockProviderResponder = (context: {
@@ -53,14 +79,29 @@ function detectMockProvider(url: string): "anthropic" | "openai" | null {
 }
 
 function buildAnthropicJsonResponse(reply: MockProviderReply, model: string): Response {
+  const hasTools = Boolean(reply.toolCalls && reply.toolCalls.length > 0);
+  const content: Array<Record<string, unknown>> = [];
+  if (reply.text) {
+    content.push({ type: "text", text: reply.text });
+  }
+  if (reply.toolCalls) {
+    for (const tc of reply.toolCalls) {
+      content.push({
+        type: "tool_use",
+        id: tc.id,
+        name: tc.name,
+        input: tc.input,
+      });
+    }
+  }
   return new Response(
     JSON.stringify({
       id: "msg_bench_offline",
       type: "message",
       role: "assistant",
       model,
-      content: [{ type: "text", text: reply.text }],
-      stop_reason: "end_turn",
+      content,
+      stop_reason: hasTools ? "tool_use" : "end_turn",
       usage: {
         input_tokens: reply.inputTokens,
         output_tokens: reply.outputTokens,
@@ -74,6 +115,21 @@ function buildAnthropicJsonResponse(reply: MockProviderReply, model: string): Re
 }
 
 function buildOpenAiJsonResponse(reply: MockProviderReply, model: string): Response {
+  const hasTools = Boolean(reply.toolCalls && reply.toolCalls.length > 0);
+  const message: Record<string, unknown> = {
+    role: "assistant",
+    content: reply.text || (hasTools ? null : ""),
+  };
+  if (hasTools && reply.toolCalls) {
+    message.tool_calls = reply.toolCalls.map((tc) => ({
+      id: tc.id,
+      type: "function",
+      function: {
+        name: tc.name,
+        arguments: JSON.stringify(tc.input),
+      },
+    }));
+  }
   return new Response(
     JSON.stringify({
       id: "chatcmpl_bench_offline",
@@ -82,8 +138,8 @@ function buildOpenAiJsonResponse(reply: MockProviderReply, model: string): Respo
       choices: [
         {
           index: 0,
-          message: { role: "assistant", content: reply.text },
-          finish_reason: "stop",
+          message,
+          finish_reason: hasTools ? "tool_calls" : "stop",
         },
       ],
       usage: {
@@ -101,12 +157,17 @@ function buildOpenAiJsonResponse(reply: MockProviderReply, model: string): Respo
 
 /**
  * Installs an offline deterministic `globalThis.fetch` interceptor so all `fetchProvider`
- * calls run with zero network access and deterministic `FakeBenchmarkClock` advancement.
- * Any request to an unrecognized host throws immediately to guarantee strict offline isolation.
+ * calls run with zero network access and deterministic staged `FakeBenchmarkClock` advancement.
+ *
+ * Each call advances through explicit async stages (`preflight` -> `ttfb` -> generation `chunk`s),
+ * yielding a microtask and checking `AbortSignal` between stages so mid-call cancellations
+ * genuinely interrupt generation and measure `cancelLatencyMs = finishedAtMs - abortedAtMs`
+ * strictly on `FakeBenchmarkClock`.
  */
 export function installOfflineBenchmarkTransport(params: {
   clock: FakeBenchmarkClock;
   responder: MockProviderResponder;
+  onStage?: (event: MockProviderStageEvent) => void;
 }): OfflineTransportHandle {
   const prevFetch = globalThis.fetch;
   const calls: MockProviderCallRecord[] = [];
@@ -130,48 +191,124 @@ export function installOfflineBenchmarkTransport(params: {
     const callIndex = calls.length;
     const startedAtMs = params.clock.now();
     const reply = params.responder({ url, provider, body: parsedBody, callIndex });
+    const signal = init?.signal ?? undefined;
 
-    if (init?.signal?.aborted) {
-      const settleMs = reply.cancelSettlementDelayMs ?? 15;
-      params.clock.advance(settleMs);
+    let observedAbortAtMs: number | null = signal?.aborted ? params.clock.now() : null;
+    const onAbort = () => {
+      if (observedAbortAtMs === null) {
+        observedAbortAtMs = params.clock.now();
+      }
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+
+    const abortCall = (stage: MockProviderStage, firstByteAtMs: number | null): never => {
+      signal?.removeEventListener("abort", onAbort);
+      const abortedAtMs = observedAbortAtMs ?? params.clock.now();
+      const settleBase = reply.cancelSettlementDelayMs ?? 15;
+      const settleJitter = reply.cancelSettlementJitterMs ?? 10;
+      params.clock.advanceWithJitter(settleBase, settleJitter);
       const finishedAtMs = params.clock.now();
       calls.push({
         index: callIndex,
         url,
         provider,
         startedAtMs,
-        firstByteAtMs: startedAtMs,
+        firstByteAtMs,
         finishedAtMs,
         inputTokens: 0,
         outputTokens: 0,
         aborted: true,
+        abortedAtMs,
+        abortedAtStage: stage,
       });
       throw new DOMException("The benchmark provider request was cancelled.", "AbortError");
+    };
+
+    try {
+      // Stage 0: preflight check
+      params.onStage?.({
+        callIndex,
+        provider,
+        stage: "preflight",
+        chunkIndex: 0,
+        chunkCount: 0,
+        elapsedMs: params.clock.elapsedSince(startedAtMs),
+        clockMs: params.clock.now(),
+      });
+      await Promise.resolve();
+      if (signal?.aborted) {
+        abortCall("preflight", null);
+      }
+
+      // Stage 1: TTFB
+      params.clock.advanceWithJitter(reply.latencyProfile.ttfbMs, reply.latencyProfile.jitterMs);
+      const firstByteAtMs = params.clock.now();
+      params.onStage?.({
+        callIndex,
+        provider,
+        stage: "ttfb",
+        chunkIndex: 0,
+        chunkCount: Math.max(1, reply.generationChunks ?? 4),
+        elapsedMs: params.clock.elapsedSince(startedAtMs),
+        clockMs: firstByteAtMs,
+      });
+      await Promise.resolve();
+      if (signal?.aborted) {
+        abortCall("ttfb", firstByteAtMs);
+      }
+
+      // Stage 2: generation chunks (allows mid-call AbortSignal interruption)
+      const totalGenMs = Math.max(
+        0,
+        Math.round(reply.outputTokens * reply.latencyProfile.msPerOutputToken)
+      );
+      const chunkCount = Math.max(1, reply.generationChunks ?? 4);
+      const baseChunkMs = Math.floor(totalGenMs / chunkCount);
+      const remainderMs = totalGenMs - baseChunkMs * chunkCount;
+
+      for (let i = 0; i < chunkCount; i++) {
+        const stepMs = baseChunkMs + (i < remainderMs ? 1 : 0);
+        if (stepMs > 0) {
+          params.clock.advance(stepMs);
+        }
+        params.onStage?.({
+          callIndex,
+          provider,
+          stage: "chunk",
+          chunkIndex: i + 1,
+          chunkCount,
+          elapsedMs: params.clock.elapsedSince(startedAtMs),
+          clockMs: params.clock.now(),
+        });
+        await Promise.resolve();
+        if (signal?.aborted) {
+          abortCall("chunk", firstByteAtMs);
+        }
+      }
+
+      signal?.removeEventListener("abort", onAbort);
+      const finishedAtMs = params.clock.now();
+      calls.push({
+        index: callIndex,
+        url,
+        provider,
+        startedAtMs,
+        firstByteAtMs,
+        finishedAtMs,
+        inputTokens: reply.inputTokens,
+        outputTokens: reply.outputTokens,
+        aborted: false,
+        abortedAtMs: null,
+        abortedAtStage: null,
+      });
+
+      const model = typeof parsedBody.model === "string" ? parsedBody.model : "bench-model";
+      return provider === "anthropic"
+        ? buildAnthropicJsonResponse(reply, model)
+        : buildOpenAiJsonResponse(reply, model);
+    } finally {
+      signal?.removeEventListener("abort", onAbort);
     }
-
-    params.clock.advanceWithJitter(reply.latencyProfile.ttfbMs, reply.latencyProfile.jitterMs);
-    const firstByteAtMs = params.clock.now();
-
-    const generationMs = Math.round(reply.outputTokens * reply.latencyProfile.msPerOutputToken);
-    params.clock.advance(generationMs);
-    const finishedAtMs = params.clock.now();
-
-    calls.push({
-      index: callIndex,
-      url,
-      provider,
-      startedAtMs,
-      firstByteAtMs,
-      finishedAtMs,
-      inputTokens: reply.inputTokens,
-      outputTokens: reply.outputTokens,
-      aborted: false,
-    });
-
-    const model = typeof parsedBody.model === "string" ? parsedBody.model : "bench-model";
-    return provider === "anthropic"
-      ? buildAnthropicJsonResponse(reply, model)
-      : buildOpenAiJsonResponse(reply, model);
   }) as typeof fetch;
 
   return {

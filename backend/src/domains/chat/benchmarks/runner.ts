@@ -1,0 +1,412 @@
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import type { ChatProgressEvent, ChatRequest } from "@charan-interiors/contracts";
+import { processChat } from "../application/chat.service.js";
+import {
+  injectActiveRunSteering,
+  registerActiveChatRun,
+} from "../application/activeRunSteering.js";
+import {
+  DEFAULT_BENCHMARK_EPOCH_MS,
+  DEFAULT_BENCHMARK_SEED,
+  FakeBenchmarkClock,
+} from "./fakeClock.js";
+import {
+  aggregateModeMetrics,
+  scoreBenchmarkCallCost,
+  type BenchmarkRunSample,
+  type ModeBenchmarkSummary,
+} from "./metrics.js";
+import {
+  BENCHMARK_ANTHROPIC_BASE_URL,
+  BENCHMARK_OPENAI_BASE_URL,
+  installOfflineBenchmarkTransport,
+  type MockProviderReply,
+} from "./mockProviderTransport.js";
+import {
+  BENCHMARK_MODE_TO_SWARM_MODE,
+  OFFLINE_BENCHMARK_WORKLOADS,
+  evaluateWorkloadAcceptance,
+  type BenchmarkMode,
+  type BenchmarkWorkloadFixture,
+} from "./workloadFixtures.js";
+
+export interface OfflineBenchmarkSuiteOptions {
+  seed?: number;
+  epochMs?: number;
+  modes?: readonly BenchmarkMode[];
+  workloads?: readonly BenchmarkWorkloadFixture[];
+}
+
+export interface OfflineBenchmarkReport {
+  schemaVersion: "1.0";
+  seed: number;
+  epochMs: number;
+  modes: Record<BenchmarkMode, ModeBenchmarkSummary>;
+  samples: BenchmarkRunSample[];
+  liveProviderMatrixStatus: {
+    status: "blocked";
+    reason: string;
+    requiredEnvFile: "backend/.byok-live.env";
+  };
+}
+
+const ALL_MODES: readonly BenchmarkMode[] = ["direct", "auto", "swarm"];
+
+function hasToolNamed(body: Record<string, unknown>, toolName: string): boolean {
+  const tools = body.tools;
+  if (!Array.isArray(tools)) return false;
+  return tools.some((tool) => {
+    if (!tool || typeof tool !== "object") return false;
+    const record = tool as Record<string, unknown>;
+    if (record.name === toolName) return true;
+    const fn = record.function as Record<string, unknown> | undefined;
+    return fn?.name === toolName;
+  });
+}
+
+function isAbortError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as { name?: unknown; message?: unknown; cause?: unknown };
+  if (err.name === "AbortError") return true;
+  if (typeof err.message === "string" && /abort|cancel/i.test(err.message)) return true;
+  return err.cause ? isAbortError(err.cause) : false;
+}
+
+async function runSingleWorkload(params: {
+  mode: BenchmarkMode;
+  workload: BenchmarkWorkloadFixture;
+  clock: FakeBenchmarkClock;
+}): Promise<BenchmarkRunSample> {
+  const { mode, workload, clock } = params;
+  const controller = new AbortController();
+  const runId = `bench_${mode}_${workload.id}`;
+  const steerToken = `bench-steer-token-${mode}-${workload.id}`;
+  const userId = "bench-offline-user";
+
+  let firstEvidenceAtMs: number | null = null;
+  let steeringInjectedAtMs: number | null = null;
+  let steeringDeliveredAtMs: number | null = null;
+
+  const registeredRun = registerActiveChatRun({
+    runId,
+    ownerId: userId,
+    steerToken,
+    onCancel: () => controller.abort(),
+  });
+
+  const consumeSteeringNotes = (): string[] => {
+    const notes = registeredRun.consumeSteeringNotes();
+    if (notes.length > 0 && steeringInjectedAtMs !== null && steeringDeliveredAtMs === null) {
+      if (workload.steeringProbe) {
+        clock.advanceWithJitter(workload.steeringProbe.deliveryDelayMs, 10);
+      }
+      steeringDeliveredAtMs = clock.now();
+    }
+    return notes;
+  };
+
+  const runStartMs = clock.now();
+  const baseUrl =
+    workload.providerId === "anthropic" ? BENCHMARK_ANTHROPIC_BASE_URL : BENCHMARK_OPENAI_BASE_URL;
+
+  const transport = installOfflineBenchmarkTransport({
+    clock,
+    responder: ({ body, callIndex }): MockProviderReply => {
+      const cancelSettlementDelayMs = workload.cancelProbe?.settlementDelayMs ?? 15;
+
+      // In auto/swarm modes, if invoke_subagent is offered on call 0 for multi-step workloads,
+      // delegate once so subagentExecutor + fetchProvider are genuinely exercised offline.
+      const shouldDelegate =
+        callIndex === 0 &&
+        mode !== "direct" &&
+        !workload.cancelProbe &&
+        (mode === "swarm" ||
+          workload.category === "multi_angle_synthesis" ||
+          workload.category === "workspace_evidence" ||
+          workload.category === "steering_control") &&
+        hasToolNamed(body, "invoke_subagent");
+
+      if (shouldDelegate) {
+        return {
+          text: "",
+          inputTokens: Math.round(workload.mockUsage.inputTokens * 0.45),
+          outputTokens: 60,
+          latencyProfile: workload.latencyProfile,
+          generationChunks: 2,
+          cancelSettlementDelayMs,
+          toolCalls: [
+            {
+              id: `bench_call_${mode}_${workload.id}`,
+              name: "invoke_subagent",
+              input: {
+                role: "Researcher",
+                type: "research",
+                objective: `Gather evidence for: ${workload.title}`,
+              },
+            },
+          ],
+        };
+      }
+
+      // Dynamic lead JSON planning / synthesis detection for explicit swarm mode
+      const bodyStr = JSON.stringify(body);
+      const isSwarmPlannerCall =
+        mode === "swarm" &&
+        callIndex === 0 &&
+        !hasToolNamed(body, "invoke_subagent") &&
+        /subagent|specialist|delegate|json/i.test(bodyStr);
+
+      if (isSwarmPlannerCall) {
+        return {
+          text: JSON.stringify({
+            shouldUseSwarm: true,
+            goal: workload.title,
+            agents: [
+              {
+                id: "researcher",
+                name: "Researcher",
+                role: "Researcher",
+                objective: workload.prompt,
+              },
+            ],
+          }),
+          inputTokens: Math.round(workload.mockUsage.inputTokens * 0.4),
+          outputTokens: 80,
+          latencyProfile: workload.latencyProfile,
+          generationChunks: 2,
+          cancelSettlementDelayMs,
+        };
+      }
+
+      return {
+        text: workload.mockOutputByMode[mode],
+        inputTokens: workload.mockUsage.inputTokens,
+        outputTokens: workload.mockUsage.outputTokens,
+        latencyProfile: workload.latencyProfile,
+        generationChunks: 4,
+        cancelSettlementDelayMs,
+      };
+    },
+    onStage: (event) => {
+      // Mid-call steering injection on call 0 TTFB
+      if (
+        workload.steeringProbe &&
+        event.callIndex === 0 &&
+        event.stage === "ttfb" &&
+        steeringInjectedAtMs === null
+      ) {
+        steeringInjectedAtMs = event.clockMs;
+        injectActiveRunSteering({
+          runId,
+          ownerId: userId,
+          steerToken,
+          note: workload.steeringProbe.note,
+        });
+      }
+
+      // Mid-call cancel interruption during generation chunks (or once abortAfterMs elapses)
+      if (
+        workload.cancelProbe &&
+        !controller.signal.aborted &&
+        (event.stage === "chunk" ||
+          (event.stage === "ttfb" && event.elapsedMs >= workload.cancelProbe.abortAfterMs))
+      ) {
+        if (event.elapsedMs >= workload.cancelProbe.abortAfterMs || event.chunkIndex >= 2) {
+          controller.abort();
+        }
+      }
+    },
+  });
+
+  let outputText = "";
+  let cancelled = false;
+
+  const onProgress = (event: ChatProgressEvent) => {
+    if (firstEvidenceAtMs !== null) return;
+    if (
+      event.type === "swarm_agent_update" ||
+      event.type === "swarm_tool_update" ||
+      event.type === "swarm_message" ||
+      event.type === "activity"
+    ) {
+      firstEvidenceAtMs = clock.now();
+    }
+  };
+
+  try {
+    const request: ChatRequest = {
+      conversationId: `bench-conv-${mode}-${workload.id}`,
+      messages: [{ role: "user", content: workload.prompt }],
+      model: workload.model,
+      ...(workload.customModel ? { customModel: workload.customModel } : {}),
+      ...(workload.customProvider ? { customProvider: workload.customProvider } : {}),
+      effort: workload.effort,
+      swarmMode: BENCHMARK_MODE_TO_SWARM_MODE[mode],
+    };
+
+    const result = await processChat(request, {
+      injectedApiKey: "sk-bench-offline-key-00000000000000000000",
+      injectedBaseUrl: baseUrl,
+      ...(workload.customProvider ? { customProvider: workload.customProvider } : {}),
+      signal: controller.signal,
+      userId,
+      runId,
+      steerToken,
+      permissionMode: "auto",
+      onProgress,
+      consumeSteeringNotes,
+    });
+    outputText = result.content ?? "";
+
+    // If steering was injected during a single-turn direct call and not yet drained by a second turn,
+    // drain it deterministically before finalizing so direct-mode steering latency is also measured.
+    if (workload.steeringProbe && steeringInjectedAtMs !== null && steeringDeliveredAtMs === null) {
+      consumeSteeringNotes();
+    }
+  } catch (error) {
+    if (controller.signal.aborted || isAbortError(error)) {
+      cancelled = true;
+    } else {
+      throw error;
+    }
+  } finally {
+    registeredRun.unregister();
+    transport.restore();
+  }
+
+  // Time to first evidence strictly from FakeBenchmarkClock (progress event or first call TTFB).
+  const firstCompletedCall = transport.calls.find((call) => call.firstByteAtMs !== null);
+  const resolvedFirstEvidenceAtMs = firstEvidenceAtMs ?? firstCompletedCall?.firstByteAtMs ?? null;
+  const timeToFirstEvidenceMs =
+    !cancelled && resolvedFirstEvidenceAtMs !== null
+      ? Math.max(0, resolvedFirstEvidenceAtMs - runStartMs)
+      : null;
+
+  const totalLatencyMs = clock.elapsedSince(runStartMs);
+
+  const inputTokens = transport.calls.reduce((sum, call) => sum + call.inputTokens, 0);
+  const outputTokens = transport.calls.reduce((sum, call) => sum + call.outputTokens, 0);
+  const totalTokens = inputTokens + outputTokens;
+
+  const costAccounting = scoreBenchmarkCallCost({
+    modelId: workload.customModel ?? workload.model,
+    catalogModelId: workload.customModel ? undefined : workload.model,
+    providerId: workload.providerId,
+    inputTokens,
+    outputTokens,
+  });
+
+  const abortedCall = transport.calls.find((call) => call.aborted && call.abortedAtMs !== null);
+  const cancelLatencyMs =
+    abortedCall && abortedCall.abortedAtMs !== null
+      ? Math.max(0, abortedCall.finishedAtMs - abortedCall.abortedAtMs)
+      : null;
+
+  const steeringLatencyMs =
+    steeringInjectedAtMs !== null && steeringDeliveredAtMs !== null
+      ? Math.max(0, steeringDeliveredAtMs - steeringInjectedAtMs)
+      : null;
+
+  return {
+    workloadId: workload.id,
+    mode,
+    accepted: evaluateWorkloadAcceptance(workload, outputText, cancelled),
+    cancelled,
+    timeToFirstEvidenceMs,
+    totalLatencyMs,
+    inputTokens,
+    outputTokens,
+    totalTokens,
+    pricingStatus: costAccounting.pricingStatus,
+    estimatedCostUsd: costAccounting.estimatedCostUsd ?? null,
+    unpricedTokens: costAccounting.unpricedTokens ?? 0,
+    providerCalls: transport.calls.length,
+    steeringLatencyMs,
+    cancelLatencyMs,
+  };
+}
+
+/**
+ * Executes the full offline Direct vs. Auto vs. Swarm benchmark suite with a fixed seed,
+ * a single deterministic FakeBenchmarkClock, isolated temporary storage paths, and zero
+ * outbound network calls.
+ */
+export async function runOfflineBenchmarkSuite(
+  options?: OfflineBenchmarkSuiteOptions
+): Promise<OfflineBenchmarkReport> {
+  const seed = options?.seed ?? DEFAULT_BENCHMARK_SEED;
+  const epochMs = options?.epochMs ?? DEFAULT_BENCHMARK_EPOCH_MS;
+  const modes = options?.modes ?? ALL_MODES;
+  const workloads = options?.workloads ?? OFFLINE_BENCHMARK_WORKLOADS;
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "sara-offline-bench-"));
+  const prevEnv = {
+    CHAT_DB_PATH: process.env.CHAT_DB_PATH,
+    SANDBOX_BASE_DIR: process.env.SANDBOX_BASE_DIR,
+    KEY_STORAGE_DIR: process.env.KEY_STORAGE_DIR,
+    SARA_UNIFIED_ORCHESTRATOR: process.env.SARA_UNIFIED_ORCHESTRATOR,
+  };
+
+  process.env.CHAT_DB_PATH = path.join(tmpDir, "chat-bench.sqlite");
+  process.env.SANDBOX_BASE_DIR = path.join(tmpDir, "sandbox");
+  process.env.KEY_STORAGE_DIR = path.join(tmpDir, "keys");
+  process.env.SARA_UNIFIED_ORCHESTRATOR = "true";
+
+  const clock = new FakeBenchmarkClock({ epochMs, seed });
+  const samples: BenchmarkRunSample[] = [];
+
+  try {
+    await fs.mkdir(process.env.SANDBOX_BASE_DIR, { recursive: true });
+    await fs.mkdir(process.env.KEY_STORAGE_DIR, { recursive: true });
+
+    for (const mode of modes) {
+      for (const workload of workloads) {
+        const sample = await runSingleWorkload({ mode, workload, clock });
+        samples.push(sample);
+      }
+    }
+  } finally {
+    if (prevEnv.CHAT_DB_PATH === undefined) delete process.env.CHAT_DB_PATH;
+    else process.env.CHAT_DB_PATH = prevEnv.CHAT_DB_PATH;
+    if (prevEnv.SANDBOX_BASE_DIR === undefined) delete process.env.SANDBOX_BASE_DIR;
+    else process.env.SANDBOX_BASE_DIR = prevEnv.SANDBOX_BASE_DIR;
+    if (prevEnv.KEY_STORAGE_DIR === undefined) delete process.env.KEY_STORAGE_DIR;
+    else process.env.KEY_STORAGE_DIR = prevEnv.KEY_STORAGE_DIR;
+    if (prevEnv.SARA_UNIFIED_ORCHESTRATOR === undefined) {
+      delete process.env.SARA_UNIFIED_ORCHESTRATOR;
+    } else {
+      process.env.SARA_UNIFIED_ORCHESTRATOR = prevEnv.SARA_UNIFIED_ORCHESTRATOR;
+    }
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => undefined);
+  }
+
+  const modeSummaries = {
+    direct: aggregateModeMetrics(
+      "direct",
+      samples.filter((s) => s.mode === "direct")
+    ),
+    auto: aggregateModeMetrics(
+      "auto",
+      samples.filter((s) => s.mode === "auto")
+    ),
+    swarm: aggregateModeMetrics(
+      "swarm",
+      samples.filter((s) => s.mode === "swarm")
+    ),
+  };
+
+  return {
+    schemaVersion: "1.0",
+    seed,
+    epochMs,
+    modes: modeSummaries,
+    samples,
+    liveProviderMatrixStatus: {
+      status: "blocked",
+      reason: "T24/R1: Live provider matrix requires authorized keys in backend/.byok-live.env",
+      requiredEnvFile: "backend/.byok-live.env",
+    },
+  };
+}

@@ -34,7 +34,7 @@ test("installOfflineBenchmarkTransport routes fetchProvider offline with reprodu
       const openaiRes = await fetchProvider(`${BENCHMARK_OPENAI_BASE_URL}/chat/completions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "gpt-5.4", messages: [] }),
+        body: JSON.stringify({ model: "gpt-6.2-sol", messages: [] }),
       });
       const openaiJson = (await openaiRes.json()) as {
         choices: Array<{ message: { content: string } }>;
@@ -58,21 +58,32 @@ test("installOfflineBenchmarkTransport routes fetchProvider offline with reprodu
   assert.equal(first.calls.length, 2);
   assert.equal(first.anthropicText, "Anthropic offline reply");
   assert.equal(first.openaiText, "OpenAI offline reply");
-  assert.ok(first.calls[0]!.firstByteAtMs >= first.calls[0]!.startedAtMs + 100);
-  assert.equal(first.calls[0]!.finishedAtMs - first.calls[0]!.firstByteAtMs, 100);
+  assert.ok((first.calls[0]?.firstByteAtMs ?? 0) >= first.calls[0]!.startedAtMs + 100);
+  assert.equal(first.calls[0]!.finishedAtMs - first.calls[0]!.firstByteAtMs!, 100);
 });
 
-test("installOfflineBenchmarkTransport blocks unrecognized hosts and measures AbortSignal cancel settlement", async () => {
+test("installOfflineBenchmarkTransport blocks unrecognized hosts and interrupts mid-call on AbortSignal", async () => {
   const clock = new FakeBenchmarkClock({ epochMs: 1_765_000_000_000, seed: 7 });
+  const controller = new AbortController();
+  let abortTriggeredAtMs: number | null = null;
+
   const transport = installOfflineBenchmarkTransport({
     clock,
     responder: () => ({
-      text: "never reached",
+      text: "partial output interrupted mid-flight",
       inputTokens: 100,
-      outputTokens: 50,
-      latencyProfile: { ttfbMs: 100, msPerOutputToken: 2, jitterMs: 0 },
-      cancelSettlementDelayMs: 25,
+      outputTokens: 100,
+      latencyProfile: { ttfbMs: 80, msPerOutputToken: 2, jitterMs: 0 },
+      generationChunks: 4,
+      cancelSettlementDelayMs: 20,
+      cancelSettlementJitterMs: 12,
     }),
+    onStage: (event) => {
+      if (event.stage === "chunk" && event.chunkIndex === 2 && !controller.signal.aborted) {
+        abortTriggeredAtMs = event.clockMs;
+        controller.abort();
+      }
+    },
   });
 
   try {
@@ -81,22 +92,26 @@ test("installOfflineBenchmarkTransport blocks unrecognized hosts and measures Ab
       /blocked non-provider network URL/i
     );
 
-    const controller = new AbortController();
-    controller.abort();
-    const startMs = clock.now();
     await assert.rejects(
       () =>
         fetchProvider(`${BENCHMARK_OPENAI_BASE_URL}/chat/completions`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ model: "gpt-5.4", messages: [] }),
+          body: JSON.stringify({ model: "gpt-6.2-sol", messages: [] }),
           signal: controller.signal,
         }),
       (err: unknown) => err instanceof Error && err.name === "AbortError"
     );
-    assert.equal(clock.elapsedSince(startMs), 25);
+
     assert.equal(transport.calls.length, 1);
-    assert.equal(transport.calls[0]?.aborted, true);
+    const call = transport.calls[0]!;
+    assert.equal(call.aborted, true);
+    assert.equal(call.abortedAtStage, "chunk");
+    assert.equal(call.abortedAtMs, abortTriggeredAtMs);
+    const cancelLatencyMs = call.finishedAtMs - call.abortedAtMs!;
+    assert.ok(cancelLatencyMs >= 20 && cancelLatencyMs <= 32);
+    // Interrupted after 2 of 4 chunks (80 TTFB + 100 gen = 180ms), before full 280ms generation.
+    assert.equal(call.abortedAtMs! - call.startedAtMs, 180);
   } finally {
     transport.restore();
   }
