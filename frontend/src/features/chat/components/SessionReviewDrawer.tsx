@@ -21,6 +21,10 @@ interface SessionReviewDrawerProps {
     body: string,
     filePath?: string
   ) => Promise<boolean> | boolean | void;
+  onRequestPatchRevision?: (
+    patch: SubagentPatchPreviewRecord,
+    note: string
+  ) => Promise<boolean> | boolean | void;
 }
 
 export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
@@ -36,6 +40,7 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
   onVerifyPatch,
   onRollbackPatch,
   onCommentPatch,
+  onRequestPatchRevision,
 }) => {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -137,6 +142,7 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
                 onVerify={onVerifyPatch}
                 onRollback={onRollbackPatch}
                 onComment={onCommentPatch}
+                onRequestRevision={onRequestPatchRevision}
               />
             ))}
           </section>

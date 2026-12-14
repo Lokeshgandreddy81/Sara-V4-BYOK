@@ -236,3 +236,77 @@ test("PatchReviewCard renders rollback actions and Rolled back status pill clean
   assert.match(rolledBack, />Rolled back</);
   assert.doesNotMatch(rolledBack, /aria-label="Rollback src\/app\.ts"/);
 });
+
+test("PatchReviewCard shows the version timeline and a revision request form", () => {
+  const patch = makeSamplePatch({
+    appliedFiles: [],
+    version: 3,
+    history: [
+      {
+        version: 1,
+        digest: "1".repeat(64),
+        exportedAt: 1_700_000_000_000,
+        baseRevision: "9f8e7d6c5b4a3210",
+        files: [{ path: "src/app.ts", status: "modified", newSha256: "e".repeat(64) }],
+        verification: { command: "npm test", exitCode: 1, passed: false, verifiedAt: 1 },
+        commentsCount: 2,
+        outcome: "revision_requested",
+        revisionRequest: { note: "Handle the empty case", requestedAt: 2 },
+      },
+      {
+        version: 2,
+        digest: "2".repeat(64),
+        exportedAt: 1_700_000_100_000,
+        files: [{ path: "src/helper.ts", status: "added" }],
+        commentsCount: 0,
+        outcome: "superseded",
+      },
+    ],
+  });
+  const markup = renderToStaticMarkup(
+    createElement(PatchReviewCard, {
+      patch,
+      defaultExpanded: true,
+      onComment: () => true,
+      onRequestRevision: () => true,
+    })
+  );
+  assert.match(markup, /data-testid="patch-version"[^>]*>v3</);
+  assert.match(markup, /aria-label="Version history"/);
+  const versions = [...markup.matchAll(/data-testid="patch-version-row" data-version="(\d)"/g)].map(
+    (match) => match[1]
+  );
+  assert.deepEqual(versions, ["3", "2", "1"]);
+  assert.match(markup, /Revision requested/);
+  assert.match(markup, /Revision note: Handle the empty case/);
+  assert.match(markup, /Failed · exit 1 · 2 comments/);
+  assert.match(markup, /#11111111/);
+  assert.match(markup, /aria-label="Request revision"/);
+  assert.match(markup, /aria-label="Revision note"/);
+});
+
+test("PatchReviewCard marks a version sent back for revision and hides the form once applied", () => {
+  const sentBack = renderToStaticMarkup(
+    createElement(PatchReviewCard, {
+      patch: makeSamplePatch({
+        appliedFiles: [],
+        revisionRequest: { note: "Split the helper", requestedAt: 5 },
+      }),
+      defaultExpanded: true,
+      onRequestRevision: () => true,
+    })
+  );
+  assert.match(sentBack, /rounded-full[^"]*">Revision requested</);
+  assert.match(sentBack, /data-testid="patch-revision-request"/);
+  assert.match(sentBack, /Split the helper/);
+  assert.doesNotMatch(sentBack, /aria-label="Revision note"/);
+
+  const applied = renderToStaticMarkup(
+    createElement(PatchReviewCard, {
+      patch: makeSamplePatch({ applied: true }),
+      defaultExpanded: true,
+      onRequestRevision: () => true,
+    })
+  );
+  assert.doesNotMatch(applied, /Request revision|patch-version-history/);
+});

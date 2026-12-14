@@ -66,6 +66,10 @@ interface AgentInspectorDrawerProps {
     body: string,
     filePath?: string
   ) => Promise<boolean> | boolean | void;
+  onRequestPatchRevision?: (
+    patch: SubagentPatchPreviewRecord,
+    note: string
+  ) => Promise<boolean> | boolean | void;
 }
 
 function formatToolDuration(durationMs?: number): string | null {
@@ -172,6 +176,7 @@ export function AgentInspectorDrawer({
   onVerifyPatch,
   onRollbackPatch,
   onCommentPatch,
+  onRequestPatchRevision,
 }: AgentInspectorDrawerProps) {
   const drawerRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -688,6 +693,7 @@ export function AgentInspectorDrawer({
                 onVerify={onVerifyPatch}
                 onRollback={onRollbackPatch}
                 onComment={onCommentPatch}
+                onRequestRevision={onRequestPatchRevision}
               />
             </section>
           )}

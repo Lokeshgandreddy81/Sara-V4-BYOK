@@ -1168,6 +1168,32 @@ export function verifyConversationPatch(
   );
 }
 
+/** Sends a reviewed patch version back to its child; the note is also kept as a comment. */
+export function requestConversationPatchRevision(
+  params: {
+    conversationId: string;
+    subagentId: string;
+    digest: string;
+    note: string;
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<PatchMutationResult> {
+  return postPatchAction(
+    "request-revision",
+    {
+      conversationId: params.conversationId,
+      subagentId: params.subagentId,
+      body: { digest: params.digest, note: params.note.trim() },
+      fallbackError: "Could not request a revision",
+      expectedUserId: params.expectedUserId,
+    },
+    getAccessToken,
+    fetcher
+  );
+}
+
 export function commentConversationPatch(
   params: {
     conversationId: string;

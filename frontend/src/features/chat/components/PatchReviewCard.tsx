@@ -14,9 +14,10 @@ import {
   XCircle,
 } from "lucide-react";
 import type { SubagentPatchComment, SubagentPatchPreviewRecord } from "@charan-interiors/contracts";
+import { PatchRevisionRequest, PatchVersionHistory } from "./PatchVersionHistory";
 
 export interface PatchReviewActionState {
-  busyAction?: "apply" | "reject" | "verify" | "comment" | "rollback" | "detail";
+  busyAction?: "apply" | "reject" | "verify" | "comment" | "rollback" | "detail" | "revision";
   busyFilePath?: string;
   error?: string | null;
   conflicts?: string[];
@@ -35,6 +36,11 @@ interface PatchReviewCardProps {
     patch: SubagentPatchPreviewRecord,
     body: string,
     filePath?: string
+  ) => Promise<boolean> | boolean | void;
+  /** Sends the current version back to the child with a note. */
+  onRequestRevision?: (
+    patch: SubagentPatchPreviewRecord,
+    note: string
   ) => Promise<boolean> | boolean | void;
 }
 
@@ -88,6 +94,12 @@ function statusPillInfo(patch: SubagentPatchPreviewRecord): {
     };
   }
   const appliedCount = patch.appliedFiles?.length ?? 0;
+  if (patch.revisionRequest && appliedCount === 0) {
+    return {
+      label: "Revision requested",
+      className: "border-amber-200 bg-amber-50 text-amber-900",
+    };
+  }
   if (appliedCount > 0) {
     return {
       label: `Partial · ${appliedCount}/${patch.changedFiles.length}`,
@@ -195,6 +207,7 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
   onVerify,
   onRollback,
   onComment,
+  onRequestRevision,
 }) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [expandedFiles, setExpandedFiles] = useState<Record<string, boolean>>(() => {
@@ -308,6 +321,14 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
                 {baseRevisionShort ? ` · ${baseRevisionShort}` : " · no git HEAD"}
               </span>
             </span>
+            {patch.version ? (
+              <span
+                data-testid="patch-version"
+                className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.09))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-weak,#5c5c5c)] tabular-nums"
+              >
+                v{patch.version}
+              </span>
+            ) : null}
             <span className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.09))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-weak,#5c5c5c)] tabular-nums">
               {patch.changedFiles.length} {patch.changedFiles.length === 1 ? "file" : "files"}
             </span>
@@ -742,6 +763,16 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
               })
             )}
           </section>
+
+          {onRequestRevision && !patch.rejected && !patch.applied && appliedSet.size === 0 && (
+            <PatchRevisionRequest
+              patch={patch}
+              busy={actionState?.busyAction === "revision"}
+              disabled={isBusy}
+              onSubmit={async (note) => (await onRequestRevision(patch, note)) !== false}
+            />
+          )}
+          <PatchVersionHistory patch={patch} />
 
           {/* Patch-level review comments */}
           {onComment && (

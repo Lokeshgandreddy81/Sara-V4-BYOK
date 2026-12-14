@@ -4,6 +4,7 @@ import {
   applyConversationPatch,
   cancelSubagent,
   commentConversationPatch,
+  requestConversationPatchRevision,
   consumeChatStream,
   fetchConversationPatchDetail,
   fetchConversationPatches,
@@ -712,6 +713,16 @@ test("patch review API helpers call authenticated endpoints, parse payloads, han
         },
       });
     }
+    if (url.endsWith("/request-revision")) {
+      return Response.json({
+        patch: {
+          ...samplePatch,
+          version: 1,
+          revisionRequest: { note: "Use a constant", requestedAt: 400 },
+          history: [],
+        },
+      });
+    }
     if (url.endsWith("/rollback")) {
       return Response.json({
         restoredFiles: ["src/a.ts"],
@@ -807,6 +818,22 @@ test("patch review API helpers call authenticated endpoints, parse payloads, han
   assert.deepEqual(requests[2]!.body, { digest, files: ["src/a.ts"] });
   assert.deepEqual(requests[3]!.body, { digest, command: "npm test" });
   assert.deepEqual(requests[4]!.body, { digest, body: "Looks clean", filePath: "src/a.ts" });
+
+  const revised = await requestConversationPatchRevision(
+    {
+      conversationId: "conv/1",
+      subagentId: "sub-1",
+      digest,
+      note: "  Use a constant ",
+      expectedUserId: "u1",
+    },
+    token,
+    fetcher
+  );
+  assert.equal(revised.ok, true);
+  if (revised.ok) assert.equal(revised.patch?.revisionRequest?.note, "Use a constant");
+  assert.deepEqual(requests.at(-1)!.body, { digest, note: "Use a constant" });
+  assert.match(requests.at(-1)!.url, /\/patches\/sub-1\/request-revision$/);
 
   // Diff preservation retains diffs for same digest and discards them when digest changes.
   const retained = mergePatchPreviewPreservingDiffs(detail!, { ...samplePatch, applied: true });

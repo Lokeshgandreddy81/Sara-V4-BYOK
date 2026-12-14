@@ -93,6 +93,7 @@ import {
   fetchWorkspaceSessions,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
+  requestConversationPatchRevision,
   resolveActiveRunPermission,
   rollbackConversationPatch,
   sendSubagentFollowUp,
@@ -111,6 +112,7 @@ import {
   findSwarmIdForChild,
   updateWorkspaceSearch,
 } from "../state/workspaceNavigation";
+import { buildPatchRevisionPrompt } from "../state/patchRevision";
 import { resumeActiveChatRun } from "../state/chatRunExecutor";
 import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
 import {
@@ -2756,6 +2758,64 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       user?.uid,
     ]
   );
+  const handleRequestPatchRevision = useCallback(
+    async (patch: SubagentPatchPreviewRecord, note: string): Promise<boolean> => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        return false;
+      }
+      const key = `${conversationId}:${patch.subagentId}`;
+      setPatchActionStates((prev) => ({ ...prev, [key]: { busyAction: "revision" } }));
+      const result = await requestConversationPatchRevision({
+        conversationId,
+        subagentId: patch.subagentId,
+        digest: patch.digest,
+        note,
+        expectedUserId: userId,
+      });
+      if (!result.ok) {
+        setPatchActionStates((prev) => ({ ...prev, [key]: { error: result.error } }));
+        return false;
+      }
+      setPatchActionStates((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      const updated = result.patch ?? patch;
+      if (result.patch) upsertConversationPatch(conversationId, result.patch);
+      // The child does the revision: send it the note through the normal follow-up path.
+      const liveSwarm =
+        thinkingProgress?.mode === "swarm" &&
+        thinkingProgress.swarm.agents.some((agent) => agent.id === patch.subagentId)
+          ? thinkingProgress.swarm
+          : null;
+      const swarmId =
+        liveSwarm?.swarmId ?? findSwarmIdForChild(currentMessages, patch.subagentId, null);
+      const swarm =
+        liveSwarm ??
+        (swarmId ? latestSwarmSnapshot(currentMessages, swarmId).message?.swarmState : null);
+      const agent = swarm?.agents.find((candidate) => candidate.id === patch.subagentId);
+      if (agent) {
+        handleMessageInspectedAgent(agent, buildPatchRevisionPrompt(updated, note));
+        pushToast("Sent back for revision", "success");
+      } else {
+        pushToast("Revision recorded; the agent is no longer available to receive it.", "info");
+      }
+      return true;
+    },
+    [
+      activeConversationId,
+      currentMessages,
+      handleMessageInspectedAgent,
+      isTemporaryChat,
+      pushToast,
+      thinkingProgress,
+      upsertConversationPatch,
+      user?.uid,
+    ]
+  );
   const handleRetryAgent = useCallback(
     (swarmId: string, agentId: string) => {
       const liveSwarm =
@@ -4671,6 +4731,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     onVerifyPatch={handleVerifyPatch}
                     onRollbackPatch={handleRollbackPatch}
                     onCommentPatch={handleCommentPatch}
+                    onRequestPatchRevision={handleRequestPatchRevision}
                   />
                 )}
                 {diagramPreview && (
@@ -4850,6 +4911,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               onVerifyPatch={handleVerifyPatch}
               onRollbackPatch={handleRollbackPatch}
               onCommentPatch={handleCommentPatch}
+              onRequestPatchRevision={handleRequestPatchRevision}
               childFollowUps={mergePersistedSubagentFollowUps(
                 openAgentEntries[0]!.agent,
                 openAgentEntries[0]!.persistedRun,
@@ -4983,6 +5045,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onVerifyPatch={handleVerifyPatch}
                         onRollbackPatch={handleRollbackPatch}
                         onCommentPatch={handleCommentPatch}
+                        onRequestPatchRevision={handleRequestPatchRevision}
                         childFollowUps={mergePersistedSubagentFollowUps(
                           entry.agent,
                           entry.persistedRun,
