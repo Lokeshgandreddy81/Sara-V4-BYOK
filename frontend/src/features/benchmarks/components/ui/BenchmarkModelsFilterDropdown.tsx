@@ -180,6 +180,16 @@ export const BenchmarkModelsFilterDropdown: React.FC<BenchmarkModelsFilterDropdo
       className={className ?? "mb-3 flex flex-col items-end gap-2.5 shrink-0 relative"}
     >
       <div className="flex items-center gap-2">
+        {defaultIds && !isDefaultSelected && (
+          <button
+            type="button"
+            onClick={handleResetDefault}
+            className="h-7 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 text-[11px] font-medium text-neutral-600 transition-colors hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-900 cursor-pointer"
+            title={`Reset to default ${defaultIds.length} ${unitLabel}`}
+          >
+            Reset
+          </button>
+        )}
         {/* Main Dropdown Button */}
         <div className="relative">
           <button

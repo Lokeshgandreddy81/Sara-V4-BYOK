@@ -186,11 +186,14 @@ const DEFAULT_INTELLIGENCE_INDEX_IDS = INTELLIGENCE_INDEX_CHART_MODELS.slice(0, 
 
 // ─── Center Intelligence Index Chart Component (from screenshot) ─────────────
 
-export const IntelligenceIndexFullChart: React.FC = () => {
+export const IntelligenceIndexFullChart: React.FC<{
+  onSelectModel?: (modelId: string) => void;
+}> = ({ onSelectModel }) => {
   const [filterTab, setFilterTab] = useState<string>("intelligence-index");
   const [selectedIds, setSelectedIds] = useState<string[]>(DEFAULT_INTELLIGENCE_INDEX_IDS);
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(12);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const filterTabs = [
     { id: "intelligence-index", label: "Intelligence Index" },
@@ -350,20 +353,29 @@ export const IntelligenceIndexFullChart: React.FC = () => {
               const ratio = item.score / maxScore;
               const barHeightPx = Math.max(34, Math.round(ratio * (CHART_HEIGHT - 38)));
               const barColor = getBenchmarkChartColor(getBarColor(item));
+              const isDimmed = hoveredId !== null && hoveredId !== item.id;
+              const isHovered = hoveredId === item.id;
               return (
                 <div
                   key={item.id}
-                  className="flex-1 flex flex-col items-center justify-end relative h-full"
+                  className={`flex-1 flex flex-col items-center justify-end relative h-full transition-opacity duration-150 ease-out ${
+                    onSelectModel ? "cursor-pointer" : "cursor-default"
+                  } ${isDimmed ? "opacity-35" : "opacity-100"}`}
+                  onMouseEnter={() => setHoveredId(item.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onClick={() => onSelectModel?.(item.id)}
+                  title={`${item.name.replace(/\n/g, " ")}: ${item.score}`}
                 >
                   {/* Score inside bar */}
                   <div
-                    className="w-full rounded-t-[4px] flex items-center justify-center origin-bottom relative overflow-hidden"
+                    className="w-full rounded-t-[6px] flex items-center justify-center origin-bottom relative overflow-hidden transition-[height,transform] duration-200 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
                     style={{
                       height: `${barHeightPx}px`,
                       backgroundColor: barColor,
+                      transform: isHovered ? "translateY(-2px)" : "translateY(0)",
                     }}
                   >
-                    <span className="text-[11px] font-mono font-bold text-white select-none">
+                    <span className="text-[11px] font-mono font-semibold tabular-nums text-white select-none">
                       {item.score}
                     </span>
                   </div>
@@ -449,48 +461,63 @@ export const IntelligenceIndexFullChart: React.FC = () => {
 };
 
 // The model catalog has no task-token measurements; costs and pricing are not used as proxies.
-export const TokenUseFullSection: React.FC = () => (
+export const TokenUseFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Token Use"
     subtitle="Cumulative input and output tokens across the Intelligence Index evaluation"
     metricKey="tokens"
     emptyMessage="No selected models have published Intelligence Index token totals. All catalog models remain selectable."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const CostFullSection: React.FC = () => (
+export const CostFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Cost per Task"
     subtitle="Sara Analysis standardized task-cost estimate · USD · Lower is better"
     metricKey="cost"
     emptyMessage="No selected models have a published task-cost estimate."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const ContextWindowFullSection: React.FC = () => (
+export const ContextWindowFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Context Window"
     subtitle="Published maximum context window · tokens · Higher is more"
     metricKey="context"
     emptyMessage="No selected models have a published context-window value."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const TimePerTaskFullSection: React.FC = () => (
+export const TimePerTaskFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Time per Task"
     subtitle="Published average task time · minutes · Lower is better"
     metricKey="taskTime"
     emptyMessage="No selected models have a published time-per-task result."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const ResponseTimeFullSection: React.FC = () => (
+export const ResponseTimeFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="End-to-End Response Time"
     subtitle="Seconds to output 500 tokens, including reasoning · Lower is better"
     metricKey="responseTime"
     emptyMessage="No selected models have a published end-to-end 500-token response-time result."
+    onSelectModel={onSelectModel}
   />
 );
 
@@ -503,6 +530,7 @@ export const BenchmarkBarCard: React.FC<{
   );
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(12);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   useEffect(() => {
     const updatePageSize = () =>
       setPageSize(Math.max(4, Math.min(12, Math.floor((window.innerWidth - 64) / 88))));
@@ -630,12 +658,8 @@ export const BenchmarkBarCard: React.FC<{
       </div>
 
       {/* Chart Canvas Area */}
-      <div
-        className="mt-3 w-full overflow-x-auto"
-        role="group"
-        aria-label={`${title} chart and model labels`}
-      >
-        <div className="relative w-full min-w-[540px] sm:min-w-0">
+      <div className="mt-3 w-full" role="group" aria-label={`${title} chart and model labels`}>
+        <div className="relative w-full">
           {/* Vertical Bars */}
           <div
             className="gap-2 sm:gap-2.5 pt-4 pb-1 relative w-full"
@@ -650,36 +674,85 @@ export const BenchmarkBarCard: React.FC<{
                 ratio = 0.8;
               } else if (isLowerBetter) {
                 ratio = (item.value - minVal) / (maxVal - minVal);
-                ratio = 0.16 + ratio * 0.84;
+                ratio = 0.18 + ratio * 0.82;
               } else {
                 ratio = (item.value - minVal * 0.7) / (maxVal - minVal * 0.7);
                 ratio = Math.max(0.2, Math.min(1.0, ratio));
               }
-              const barHeightPx = Math.max(48, Math.round(ratio * (CHART_HEIGHT - 48)));
+              const barHeightPx = Math.max(28, Math.round(ratio * (CHART_HEIGHT - 48)));
+              const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
+              const isHovered = hoveredIdx === idx;
+              const hasCi =
+                typeof item.ciLower === "number" &&
+                typeof item.ciUpper === "number" &&
+                item.ciUpper > item.ciLower;
+              const isAnchor =
+                !hasCi && item.value === 1000 && title.toLowerCase().includes("editing");
+              const ciSpanPx = hasCi
+                ? Math.max(
+                    8,
+                    Math.min(
+                      24,
+                      Math.round(((item.ciUpper! - item.ciLower!) / Math.max(1, maxVal - minVal * 0.7)) * 120)
+                    )
+                  )
+                : 0;
 
               return (
                 <div
                   key={idx}
-                  className="flex flex-col items-center justify-end relative h-full"
+                  className={`flex flex-col items-center justify-end relative h-full transition-opacity duration-150 ease-out cursor-default ${
+                    isDimmed ? "opacity-35" : "opacity-100"
+                  }`}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  title={
+                    hasCi
+                      ? `${item.name.replace(/\n/g, " ")}: ${item.label} (95% CI: ${item.ciLower}–${item.ciUpper})`
+                      : `${item.name.replace(/\n/g, " ")}: ${item.label}`
+                  }
                   role="img"
-                  aria-label={`${item.name}, ${item.value}${metricLabel === "Lower is better" ? " US dollars per task" : ""}`}
+                  aria-label={`${item.name}, ${item.label}`}
                 >
                   {/* Value text above bar */}
-                  <span className="max-w-full text-center text-[10.5px] font-mono font-medium leading-tight text-neutral-600 mb-2 select-none max-lg:whitespace-normal max-lg:break-words lg:text-[11px] lg:truncate">
+                  <span
+                    className={`max-w-full text-center text-[10.5px] font-mono font-medium leading-tight tabular-nums mb-1.5 select-none max-lg:whitespace-normal max-lg:break-words lg:text-[11px] lg:truncate transition-colors duration-150 ${
+                      isHovered ? "text-neutral-950 font-semibold" : "text-neutral-600"
+                    }`}
+                  >
                     {item.label}
                   </span>
 
+                  {/* Anchor badge or inline 95% CI whisker */}
+                  {isAnchor && (
+                    <span className="mb-1 rounded-full border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[9px] font-medium text-slate-600 select-none">
+                      Anchor
+                    </span>
+                  )}
+                  {hasCi && (
+                    <div
+                      className="flex flex-col items-center justify-center mb-0.5 pointer-events-none"
+                      style={{ height: `${ciSpanPx}px` }}
+                      aria-hidden="true"
+                    >
+                      <span className="block w-2 h-px bg-slate-400/90" />
+                      <span className="block w-px flex-1 bg-slate-400/90" />
+                      <span className="block w-2 h-px bg-slate-400/90" />
+                    </div>
+                  )}
+
                   {/* Bar pill with rank number */}
                   <div
-                    className="w-full rounded-t-sm flex items-start justify-center pt-1.5 origin-bottom relative"
+                    className="w-full rounded-t-[6px] flex items-start justify-center pt-1.5 origin-bottom relative transition-[height,transform] duration-200 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
                     style={{
                       height: `${barHeightPx}px`,
                       backgroundColor: barColor,
+                      transform: isHovered ? "translateY(-2px)" : "translateY(0)",
                     }}
                   >
                     {/* Inside rank number */}
-                    <span className="text-[10px] sm:text-[10.5px] font-mono font-bold text-white/95 select-none relative z-10">
-                      {idx + 1}
+                    <span className="text-[10px] sm:text-[10.5px] font-mono font-semibold tabular-nums text-white/95 select-none relative z-10">
+                      {safePage * pageSize + idx + 1}
                     </span>
                   </div>
                 </div>
@@ -713,7 +786,7 @@ export const BenchmarkBarCard: React.FC<{
                 className="flex flex-col items-center text-center px-1"
                 title={item.name.replace(/\n/g, " ")}
               >
-                <span className="text-[10px] leading-[1.3] text-neutral-700 font-medium whitespace-normal break-normal [overflow-wrap:normal] w-full select-none text-center block">
+                <span className="text-[10px] leading-[1.3] text-neutral-700 font-medium whitespace-normal break-words [overflow-wrap:anywhere] w-full select-none text-center block">
                   {item.name
                     .replace(/\n/g, " ")
                     .replace(/\s+/g, " ")
@@ -721,6 +794,8 @@ export const BenchmarkBarCard: React.FC<{
                     .split(/(\s+)/)
                     .map((part, partIndex) =>
                       /^\s+$/.test(part) ? (
+                        <React.Fragment key={partIndex}>{part}</React.Fragment>
+                      ) : part.includes("-") || part.length > 10 ? (
                         <React.Fragment key={partIndex}>{part}</React.Fragment>
                       ) : (
                         <span key={partIndex} className="whitespace-nowrap">
@@ -1512,7 +1587,9 @@ function ModelTradeoffChart({ creatorFilter }: { creatorFilter: string }) {
   );
 }
 
-export const ModelsOverviewView: React.FC = () => {
+export const ModelsOverviewView: React.FC<{
+  onSelectModel?: (modelId: string) => void;
+}> = ({ onSelectModel }) => {
   const [activeModality, setActiveModality] = useState<OverviewTabId>(getInitialModality);
   const [creatorFilter, setCreatorFilter] = useState<string>("all");
   const [activeSectionLink, setActiveSectionLink] = useState<string>(LANGUAGE_SECTION_LINKS[0].id);
@@ -1733,14 +1810,14 @@ export const ModelsOverviewView: React.FC = () => {
                   id="overview-intelligence-index"
                   className="mx-auto w-full max-w-5xl scroll-mt-6"
                 >
-                  <IntelligenceIndexFullChart />
+                  <IntelligenceIndexFullChart onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 5. Task Metrics for the Intelligence Index: Down after intelligence */}
                 <div id="overview-time-per-task" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <TimePerTaskFullSection />
+                  <TimePerTaskFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
@@ -1777,28 +1854,28 @@ export const ModelsOverviewView: React.FC = () => {
 
                 {/* 9. Token Use */}
                 <div id="overview-token-use" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <TokenUseFullSection />
+                  <TokenUseFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 10. Cost */}
                 <div id="overview-cost-per-task" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <CostFullSection />
+                  <CostFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 11. Context Window */}
                 <div id="overview-context-window" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <ContextWindowFullSection />
+                  <ContextWindowFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 12. End-to-End Response Time */}
                 <div id="overview-response-time" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <ResponseTimeFullSection />
+                  <ResponseTimeFullSection onSelectModel={onSelectModel} />
                 </div>
               </div>
             </div>

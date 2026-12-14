@@ -50,6 +50,18 @@ function gpt62CapabilityModels(
   ];
 }
 
+function gpt63AstraCapabilityModels(
+  values: readonly [number, number, number, number, number, number]
+): CapabilityIndexModel[] {
+  const efforts = ["persistent", "max", "xhigh", "high", "medium", "low"] as const;
+  return efforts.map((effort, index) => ({
+    name: `GPT-6.3 Astra (${effort})`,
+    creator: "openai",
+    color: "#1f1f1f",
+    value: values[index]!,
+  }));
+}
+
 /**
  * Artificial Analysis Capability Indexes (extracted from artificialanalysis.ai /models)
  * Each index combines domain-specific evaluations; bars are sorted by weightedIndex descending.
@@ -63,6 +75,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
       "Incorporates 5 evaluations: AA-Briefcase v1.1, AA-Omniscience v1.1, HLE-Diamond, AutomationBench-AA, GDP.pdf",
     totalModels: 279,
     models: rankModels([
+      ...gpt63AstraCapabilityModels([60, 61, 60, 60, 55, 47]),
       ...gemini4NeonCapabilityModels([65, 63, 60, 55]),
       {
         name: "Claude Fable 5.2 (max with fallback)",
@@ -150,6 +163,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
       "Incorporates 4 evaluations: AutomationBench-AA, AA-Briefcase v1.1, AA-Omniscience v1.1, GDP.pdf",
     totalModels: 279,
     models: rankModels([
+      ...gpt63AstraCapabilityModels([63, 63, 63, 62, 58, 50]),
       ...gemini4NeonCapabilityModels([64, 62, 59, 55]),
       {
         name: "Claude Fable 5.2 (max with fallback)",
@@ -237,6 +251,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
       "Incorporates 5 evaluations: AA-Omniscience v1.1, AA-Briefcase v1.1, HLE-Diamond, GDP.pdf, AutomationBench-AA",
     totalModels: 279,
     models: rankModels([
+      ...gpt63AstraCapabilityModels([59, 58, 58, 57, 53, 46]),
       ...gemini4NeonCapabilityModels([64, 63, 60, 55]),
       {
         name: "Claude Fable 5.2 (max with fallback)",
@@ -389,6 +404,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
       "Incorporates 7 evaluations: AA-Omniscience v1.1, CritPt v2 (Hard Subset), Terminal-Bench-Science 0.1, HLE-Diamond, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Briefcase v1.1",
     totalModels: 279,
     models: rankModels([
+      ...gpt63AstraCapabilityModels([67, 68, 66, 65, 60, 49]),
       {
         name: "Claude Fable 5.2 (xhigh)",
         creator: "anthropic",
@@ -478,6 +494,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
       "Incorporates 4 evaluations: AA-Omniscience v1.1, AA-Briefcase v1.1, HLE-Diamond, GDP.pdf",
     totalModels: 279,
     models: rankModels([
+      ...gpt63AstraCapabilityModels([62, 62, 61, 59, 54, 46]),
       { name: "Gemini 4 Neon (xhigh)", creator: "google", color: "#34A853", value: 62 },
       {
         name: "Claude Fable 5.2 (max with fallback)",

@@ -1,6 +1,15 @@
-import { ALL_CODING_AGENT_MODELS, resolveCodingAgentToModelIds } from "./codingAgentBenchmarks";
-import { ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD } from "./aaCodingAgentLeaderboard";
-import { BENCHMARK_MODELS } from "./benchmarkModels";
+import {
+  ALL_CODING_AGENT_MODELS,
+  resolveCodingAgentToModelIds,
+  type CodingAgentModelItem,
+} from "./codingAgentBenchmarks";
+import {
+  ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD,
+  formatAaCostUsdDisplay,
+  formatAaWallTimeDisplay,
+  resolveAaCodingAgentBranding,
+} from "./aaCodingAgentLeaderboard";
+import { BENCHMARK_MODELS, CREATOR_METADATA } from "./benchmarkModels";
 import type { FilterableModel } from "../ui/ChartCardControls";
 
 export interface CodingAgentTokenUsageModel extends FilterableModel {
@@ -20,6 +29,7 @@ const normalizedModelName = (value: string) =>
 
 const CATALOG_NAME_ALIASES: Record<string, string> = {
   "mistral large 4": "mistral large 4 preview",
+  "qwen3 8 max": "qwen3 8 max 0902",
 };
 
 const wrapModelLabel = (value: string, maxLength = 15) => {
@@ -84,15 +94,16 @@ export const CODING_AGENT_TOKEN_USAGE_MODELS: CodingAgentTokenUsageModel[] =
     const modelBase = configuration.split(" (")[0] ?? configuration;
     const modelNames = configuration.includes(" + ") ? configuration.split(" + ") : [modelBase];
     const representative = ALL_CODING_AGENT_MODELS.find((model) => model.agentName === row.agent);
+    const branding = resolveAaCodingAgentBranding(row);
 
     return {
       id: row.id,
       name: configuration,
       agentName: row.agent,
-      creatorName: representative?.creatorName ?? row.agent,
-      modelColor: representative?.modelColor ?? "#64748B",
+      creatorName: representative?.creatorName ?? branding.creatorName,
+      modelColor: representative?.modelColor ?? branding.color,
       modelLines: modelLinesFor(configuration, modelBase).slice(0, 3),
-      providerDisplay: representative?.providerDisplay,
+      providerDisplay: representative?.providerDisplay ?? branding.providerDisplay,
       totalTokens: row.totalTokens / 1_000_000,
       catalogModelIds: catalogIdsForArtificialAnalysisRow(row.agent, configuration, modelNames),
     };
@@ -110,3 +121,51 @@ export const filterCodingAgentTokenUsageModels = (
   models
     .filter((model) => selectedModelIds.includes(model.id))
     .sort((a, b) => b.totalTokens - a.totalTokens);
+
+export type AaCodingAgentFullChartItem = Omit<
+  CodingAgentModelItem,
+  "turnsPerTask" | "isDefault15"
+> & {
+  exactIndexPct: number;
+  catalogModelIds: string[];
+};
+
+export function buildAaCodingAgentFullChartItems(
+  rows = ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD,
+  tokenUsageModels = CODING_AGENT_TOKEN_USAGE_MODELS
+): AaCodingAgentFullChartItem[] {
+  const tokenUsageById = new Map(tokenUsageModels.map((model) => [model.id, model]));
+
+  return rows.map((row) => {
+    const sourceModel = tokenUsageById.get(row.id);
+    const configuration = row.label.replace(`${row.agent} - `, "");
+    const catalogModelIds = sourceModel?.catalogModelIds ?? [];
+    const branding = resolveAaCodingAgentBranding(row);
+    const creator = branding.creatorId;
+    const creatorName = CREATOR_METADATA[creator]?.name ?? branding.creatorName;
+    const modelColor = branding.color;
+    const minutes = row.wallTimeSeconds / 60;
+
+    return {
+      id: row.id,
+      name: configuration,
+      modelLines: [configuration],
+      agentName: row.agent,
+      creatorId: creator,
+      creatorName,
+      modelColor,
+      agentColor: branding.color,
+      providerDisplay: sourceModel?.providerDisplay ?? branding.providerDisplay,
+      indexScore: Math.round(row.index * 100),
+      exactIndexPct: row.index * 100,
+      costUsd: row.costUsd,
+      costDisplay: formatAaCostUsdDisplay(row.costUsd),
+      executionTimeMinutes: minutes,
+      timeDisplay: formatAaWallTimeDisplay(row.wallTimeSeconds),
+      deepSweRate: row.frontierCode * 100,
+      terminalBenchRate: row.terminalBench * 100,
+      sweAtlasRate: row.sweAtlas * 100,
+      catalogModelIds,
+    };
+  });
+}

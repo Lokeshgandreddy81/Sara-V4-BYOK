@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { ArrowLeft, BarChart3, Layers, Code2, GitCompare } from "lucide-react";
+import { ArrowLeft, ArrowUp, BarChart3, Layers, Code2, GitCompare } from "lucide-react";
 import type { AIModelBenchmark, BenchmarkCategory } from "./types";
 import { BENCHMARK_MODELS, getModelById } from "./data/benchmarkModels";
 import { ModelComparator } from "./comparator/ModelComparator";
@@ -54,7 +54,7 @@ function getInitialCompareModels(): string[] {
   } catch {
     // fallback
   }
-  return ["claude-fable-5-2-max-with-fallback", "gemini-4-neon-xhigh", "gpt-6-2-astra-max"];
+  return ["claude-fable-5-2-max-with-fallback", "gemini-4-neon-xhigh", "gpt-6-3-astra-max"];
 }
 
 export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
@@ -69,7 +69,9 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
   const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("benchmarks");
 
   const [compareModelIds, setCompareModelIds] = useState<string[]>(getInitialCompareModels);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const mainScrollRef = useRef<HTMLElement>(null);
 
   const handleCompareChange = (newIds: string[]) => {
     setCompareModelIds((prev) => {
@@ -100,6 +102,11 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
       // ignore in environments without browser history
     }
   }, [activeTab, compareModelIds]);
+
+  useEffect(() => {
+    mainScrollRef.current?.scrollTo({ top: 0 });
+    setShowScrollTop(false);
+  }, [activeTab]);
 
   // Handle browser back/forward buttons
   useEffect(() => {
@@ -322,12 +329,25 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
       </nav>
 
       {/* Main Viewport Content Area */}
-      <main className="relative flex h-full min-w-0 flex-1 flex-col gap-6 overflow-y-auto bg-white p-4 no-scrollbar sm:gap-8 sm:p-6 lg:p-8">
+      <main
+        ref={mainScrollRef}
+        onScroll={(event) => {
+          setShowScrollTop(event.currentTarget.scrollTop > 600);
+        }}
+        className="relative flex h-full min-w-0 flex-1 flex-col gap-6 overflow-y-auto bg-white p-4 no-scrollbar sm:gap-8 sm:p-6 lg:p-8"
+      >
         {/* VIEW: BENCHMARKS (evaluation catalog with score charts) */}
         {activeTab === "benchmarks" && <BenchmarkCatalogView onSelectModel={handleSelectModel} />}
 
         {/* VIEW: MODELS (Overview charts) */}
-        {activeTab === "overview" && <ModelsOverviewView />}
+        {activeTab === "overview" && (
+          <ModelsOverviewView
+            onSelectModel={(modelId) => {
+              const m = getModelById(modelId);
+              if (m) handleNavigateToModel(m);
+            }}
+          />
+        )}
 
         {/* VIEW: CODING AGENTS (Sara Analysis Coding Agent Index) */}
         {activeTab === "coding-agents" && (
@@ -371,6 +391,18 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
               />
             )}
           </div>
+        )}
+
+        {showScrollTop && (
+          <button
+            type="button"
+            onClick={() => mainScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to top"
+            className="fixed bottom-6 right-6 z-30 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white/95 px-3.5 py-2 text-xs font-medium text-neutral-800 shadow-[0_6px_20px_rgba(15,23,42,0.12)] backdrop-blur-xs transition-all hover:bg-neutral-900 hover:text-white cursor-pointer"
+          >
+            <ArrowUp size={13} />
+            <span>Top</span>
+          </button>
         )}
       </main>
 

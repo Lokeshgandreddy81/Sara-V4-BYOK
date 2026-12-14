@@ -1,4 +1,4 @@
-/** Public AA Coding Agent Index v2.1 snapshot, checked November 20, 2026.
+/** Public AA Coding Agent Index v2.1 snapshot, checked December 14, 2026.
  * Available leaderboard configurations; rows are limited to published source data.
  * Scores are stored as source fractions (0–1); costs, wall time, and tokens are source means.
  * Source: https://artificialanalysis.ai/agents/coding-agents
@@ -34,8 +34,8 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD: ArtificialAnalysisCod
     },
     {
       id: "5188996d2a6dad5165cdeebb51f983fe",
-      agent: "Opencode",
-      label: "Opencode - GLM-5.3 (Max)",
+      agent: "OpenCode",
+      label: "OpenCode - GLM-5.3 (Max)",
       index: 0.401175602802216,
       frontierCode: 0.213464898989899,
       terminalBench: 0.404040404040404,
@@ -69,17 +69,28 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD: ArtificialAnalysisCod
       totalTokens: 15431286.6294939,
     },
     {
-      id: "antigravity-gemini-4-neon-xhigh",
+      id: "f547ba043e9627fd184c2e7e5fb35998",
       agent: "Antigravity CLI",
       label: "Antigravity CLI - Gemini 4 Neon (Xhigh)",
-      index: 0.59,
-      frontierCode: 0.43,
-      terminalBench: 0.65,
-      sweAtlas: 0.68,
-      costUsd: 6.86,
-      wallTimeSeconds: 1830,
-      totalTokens: 13_800_000,
-      scorePrecision: "whole-percent",
+      index: 0.586395593027045,
+      frontierCode: 0.430252272727273,
+      terminalBench: 0.651515151515151,
+      sweAtlas: 0.67741935483871,
+      costUsd: 6.860329686294014,
+      wallTimeSeconds: 1829.08641596068,
+      totalTokens: 13848630.848865,
+    },
+    {
+      id: "67d0d20f297e10e1de111e2291ceebed",
+      agent: "GitHub Copilot",
+      label: "GitHub Copilot - Copilot Fusion (max)",
+      index: 0.601443523949169,
+      frontierCode: 0.457800757575757,
+      terminalBench: 0.712121212121212,
+      sweAtlas: 0.634408602150538,
+      costUsd: 4.13317635473009,
+      wallTimeSeconds: 1787.2868735473,
+      totalTokens: 7727515.44650809,
     },
     {
       id: "7989f86ae8d744efb7608655672ab296",
@@ -104,6 +115,66 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD: ArtificialAnalysisCod
       costUsd: 1.34308297720647,
       wallTimeSeconds: 2942.37109107201,
       totalTokens: 9419483.79673075,
+    },
+    {
+      id: "5ed77e67e5fff5913148e72e3ae8da3f",
+      agent: "Codex",
+      label: "Codex - GPT-6.3 Astra (Max)",
+      index: 0.552875931356577,
+      frontierCode: 0.445936363636364,
+      terminalBench: 0.661616161616162,
+      sweAtlas: 0.551075268817204,
+      costUsd: 6.19719049464992,
+      wallTimeSeconds: 1360.29265045617,
+      totalTokens: 6577384.91364464,
+    },
+    {
+      id: "daf1acd838198b2c92621a77d40774ba",
+      agent: "Codex",
+      label: "Codex - GPT-6.3 Astra (Xhigh)",
+      index: 0.536161064950581,
+      frontierCode: 0.42772398989899,
+      terminalBench: 0.656565656565656,
+      sweAtlas: 0.524193548387097,
+      costUsd: 3.3477724256660575,
+      wallTimeSeconds: 862.193126357662,
+      totalTokens: 3492590.82121964,
+    },
+    {
+      id: "0e83808f70b1124acfd892d02c7ac3f2",
+      agent: "Codex",
+      label: "Codex - GPT-6.3 Astra (High)",
+      index: 0.535786350059737,
+      frontierCode: 0.43833005050505,
+      terminalBench: 0.671717171717172,
+      sweAtlas: 0.497311827956989,
+      costUsd: 2.1484115453991723,
+      wallTimeSeconds: 631.010697281959,
+      totalTokens: 2098357.8492852,
+    },
+    {
+      id: "8c895278ebc286c44186261ca2b8ec96",
+      agent: "Codex",
+      label: "Codex - GPT-6.3 Astra (Medium)",
+      index: 0.499572059302704,
+      frontierCode: 0.399661111111111,
+      terminalBench: 0.631313131313131,
+      sweAtlas: 0.467741935483871,
+      costUsd: 1.0543284135146012,
+      wallTimeSeconds: 483.693933990442,
+      totalTokens: 897324.402439697,
+    },
+    {
+      id: "bfc98a2316b83cc166359582d5a49452",
+      agent: "Codex",
+      label: "Codex - GPT-6.3 Astra (Low)",
+      index: 0.343639114260888,
+      frontierCode: 0.263566414141414,
+      terminalBench: 0.439393939393939,
+      sweAtlas: 0.327956989247312,
+      costUsd: 0.5203116861696314,
+      wallTimeSeconds: 363.506326436407,
+      totalTokens: 354655.826005961,
     },
     {
       id: "7853ef55ffc046be0c351cb5ba7d0290",
@@ -245,7 +316,7 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD: ArtificialAnalysisCod
       frontierCode: 0.248245454545455,
       terminalBench: 0.565656565656566,
       sweAtlas: 0.551075268817204,
-      costUsd: 6.8350336973915535,
+      costUsd: 9.459023214443901,
       wallTimeSeconds: 2263.54945238677,
       totalTokens: 16446079.7342511,
     },
@@ -437,7 +508,7 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD: ArtificialAnalysisCod
       frontierCode: 0.184533333333333,
       terminalBench: 0.303030303030303,
       sweAtlas: 0.586021505376344,
-      costUsd: 3.5462938292167023,
+      costUsd: 5.992552436899545,
       wallTimeSeconds: 3570.85496548821,
       totalTokens: 24489158.7724557,
     },
@@ -501,4 +572,250 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD: ArtificialAnalysisCod
       wallTimeSeconds: 1632.33935608776,
       totalTokens: 15991791.1684859,
     },
+    {
+      id: "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+      agent: "Muse Code",
+      label: "Muse Code - Muse Ember 1.1 (Max)",
+      index: 0.459441226783969,
+      frontierCode: 0.275521464646465,
+      terminalBench: 0.48989898989899,
+      sweAtlas: 0.612903225806452,
+      costUsd: 0.07741274074281282,
+      wallTimeSeconds: 1219.77244939991,
+      totalTokens: 12882225.2602504,
+    },
+    {
+      id: "d04b23380964b9c6f01543ad9c6ae5cf",
+      agent: "ZCode",
+      label: "ZCode - GLM-5.3-Flash (Max)",
+      index: 0.368214624742044,
+      frontierCode: 0.175106565656566,
+      terminalBench: 0.383838383838384,
+      sweAtlas: 0.545698924731183,
+      costUsd: 0.5437107267431323,
+      wallTimeSeconds: 2733.91591805148,
+      totalTokens: 15223140.0042088,
+    },
   ];
+
+export interface AaCodingAgentBranding {
+  creatorId: string;
+  creatorName: string;
+  color: string;
+  providerDisplay: string;
+}
+
+const AA_AGENT_BRANDING_MAP: Record<string, AaCodingAgentBranding> = {
+  "GitHub Copilot": {
+    creatorId: "github",
+    creatorName: "GitHub",
+    color: "#181717",
+    providerDisplay: "[GitHub]",
+  },
+  "Antigravity CLI": {
+    creatorId: "google",
+    creatorName: "Google",
+    color: "#34A853",
+    providerDisplay: "(Google)",
+  },
+  "Claude Code": {
+    creatorId: "anthropic",
+    creatorName: "Anthropic",
+    color: "#CC785C",
+    providerDisplay: "[Anthropic]",
+  },
+  "Devin Fusion CLI": {
+    creatorId: "cognition",
+    creatorName: "Cognition",
+    color: "#2200FF",
+    providerDisplay: "[Cognition]",
+  },
+  Codex: {
+    creatorId: "openai",
+    creatorName: "OpenAI",
+    color: "#10A37F",
+    providerDisplay: "[OpenAI]",
+  },
+  "Muse Code": {
+    creatorId: "meta",
+    creatorName: "Meta",
+    color: "#0084FF",
+    providerDisplay: "[Meta]",
+  },
+  "Kimi Code CLI": {
+    creatorId: "kimi",
+    creatorName: "Moonshot AI",
+    color: "#047AFE",
+    providerDisplay: "(Moonshot AI)",
+  },
+  "Grok Build": {
+    creatorId: "spacexai",
+    creatorName: "SpaceXAI",
+    color: "#736CD3",
+    providerDisplay: "(SpaceXAI)",
+  },
+  OpenCode: {
+    creatorId: "zai",
+    creatorName: "Z.ai",
+    color: "#1C7FF8",
+    providerDisplay: "(Z.ai)",
+  },
+  ZCode: {
+    creatorId: "zai",
+    creatorName: "Z AI",
+    color: "#1C7FF8",
+    providerDisplay: "(Z.ai)",
+  },
+  "Mistral Vibe": {
+    creatorId: "mistral",
+    creatorName: "Mistral AI",
+    color: "#F32E02",
+    providerDisplay: "(Mistral)",
+  },
+  "DeepSeek Harness": {
+    creatorId: "deepseek",
+    creatorName: "DeepSeek",
+    color: "#2243E6",
+    providerDisplay: "(DeepSeek)",
+  },
+  Mirror: {
+    creatorId: "reflection",
+    creatorName: "Reflection",
+    color: "#1A5428",
+    providerDisplay: "(reflection)",
+  },
+};
+
+export function resolveAaCodingAgentBranding(
+  row: Pick<ArtificialAnalysisCodingAgentLeaderboardRow, "agent" | "label">
+): AaCodingAgentBranding {
+  if (row.label.includes("Qwen3.8")) {
+    return {
+      creatorId: "alibaba",
+      creatorName: "Alibaba",
+      color: "#FF7018",
+      providerDisplay: "[Alibaba]",
+    };
+  }
+  if (row.label.includes("Step 5")) {
+    return {
+      creatorId: "stepfun",
+      creatorName: "StepFun",
+      color: "#00F5E7",
+      providerDisplay: "(StepFun)",
+    };
+  }
+  return (
+    AA_AGENT_BRANDING_MAP[row.agent] ?? {
+      creatorId: row.agent.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      creatorName: row.agent,
+      color: "#64748B",
+      providerDisplay: `(${row.agent})`,
+    }
+  );
+}
+
+export function formatAaWallTimeDisplay(wallTimeSeconds: number): string {
+  const minutes = wallTimeSeconds / 60;
+  return minutes >= 60 ? `${(minutes / 60).toFixed(1)}h` : `${minutes.toFixed(1)}m`;
+}
+
+export function formatAaCostUsdDisplay(costUsd: number | null): string | undefined {
+  if (costUsd == null) return undefined;
+  return costUsd < 0.01 ? `$${costUsd.toFixed(3)}` : `$${costUsd.toFixed(2)}`;
+}
+
+export interface AaCodingAgentChartEntry {
+  name: string;
+  creator: string;
+  value: number;
+  label: string;
+  color: string;
+}
+
+export interface AaCodingAgentSummaryCardData {
+  items: AaCodingAgentChartEntry[];
+  allItems: AaCodingAgentChartEntry[];
+}
+
+function configurationForRow(
+  row: Pick<ArtificialAnalysisCodingAgentLeaderboardRow, "agent" | "label">
+) {
+  const prefix = `${row.agent} - `;
+  return row.label.startsWith(prefix) ? row.label.slice(prefix.length) : row.label;
+}
+
+/**
+ * Builds the 3 top coding-agent summary datasets (Coding Agent Index, Time per Task, Cost per Task)
+ * directly from the published AA v2.1 leaderboard rows. Default `items` spotlight the Top 10
+ * overall Index leaders while `allItems` exposes all available measured configurations in filters.
+ */
+export function buildAaCodingAgentSummaryCardDatasets(
+  rows: readonly ArtificialAnalysisCodingAgentLeaderboardRow[] = ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD
+): {
+  index: AaCodingAgentSummaryCardData;
+  time: AaCodingAgentSummaryCardData;
+  cost: AaCodingAgentSummaryCardData;
+} {
+  const rankedByIndex = [...rows].sort((a, b) => b.index - a.index);
+  const top10Ids = new Set(rankedByIndex.slice(0, 10).map((row) => row.id));
+
+  const toEntry = (
+    row: ArtificialAnalysisCodingAgentLeaderboardRow,
+    value: number,
+    label: string
+  ): AaCodingAgentChartEntry => {
+    const branding = resolveAaCodingAgentBranding(row);
+    return {
+      name: `${row.agent}\n${configurationForRow(row)}`,
+      creator: branding.creatorId,
+      value,
+      label,
+      color: branding.color,
+    };
+  };
+
+  const indexAll = rankedByIndex.map((row) =>
+    toEntry(row, Number((row.index * 100).toFixed(2)), `${Math.round(row.index * 100)}`)
+  );
+
+  const rankedByTime = [...rows].sort((a, b) => a.wallTimeSeconds - b.wallTimeSeconds);
+  const timeAll = rankedByTime.map((row) =>
+    toEntry(
+      row,
+      Number((row.wallTimeSeconds / 60).toFixed(2)),
+      formatAaWallTimeDisplay(row.wallTimeSeconds)
+    )
+  );
+
+  const rankedByCost = rows
+    .filter(
+      (row): row is ArtificialAnalysisCodingAgentLeaderboardRow & { costUsd: number } =>
+        row.costUsd !== null
+    )
+    .sort((a, b) => a.costUsd - b.costUsd);
+  const costAll = rankedByCost.map((row) =>
+    toEntry(row, Number(row.costUsd.toFixed(4)), formatAaCostUsdDisplay(row.costUsd) ?? "")
+  );
+
+  const isTop10Name = new Set(
+    rankedByIndex
+      .filter((row) => top10Ids.has(row.id))
+      .map((row) => `${row.agent}\n${configurationForRow(row)}`)
+  );
+
+  return {
+    index: {
+      items: indexAll.filter((entry) => isTop10Name.has(entry.name)),
+      allItems: indexAll,
+    },
+    time: {
+      items: timeAll.filter((entry) => isTop10Name.has(entry.name)),
+      allItems: timeAll,
+    },
+    cost: {
+      items: costAll.filter((entry) => isTop10Name.has(entry.name)),
+      allItems: costAll,
+    },
+  };
+}

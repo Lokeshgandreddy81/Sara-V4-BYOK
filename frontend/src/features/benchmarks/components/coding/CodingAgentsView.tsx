@@ -1,44 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { List, Minus, Plus } from "lucide-react";
-import {
-  BenchmarkBarCard,
-  type BenchmarkChartItem,
-  type MetricCardConfig,
-} from "../overview/ModelsOverviewView";
+import { BenchmarkBarCard, type MetricCardConfig } from "../overview/ModelsOverviewView";
 import { CodingAgentIndexesFullChart } from "../overview/CodingAgentIndexesFullChart";
 import { TokenUsageChartCard } from "./TokenUsageChartCard";
 import { CostChartCard } from "./CostChartCard";
 import { ExecutionTimeChartCard } from "./ExecutionTimeChartCard";
 import { SafetyRefusalChartCard } from "./SafetyRefusalChartCard";
 import { ArtificialAnalysisCodingAgentLeaderboard } from "./ArtificialAnalysisCodingAgentLeaderboard";
-import { ALL_CODING_AGENT_MODELS, type CodingAgentModelItem } from "../data/codingAgentBenchmarks";
+import { buildAaCodingAgentSummaryCardDatasets } from "../data/aaCodingAgentLeaderboard";
 
 export interface CodingAgentsViewProps {
   onSelectModel?: (modelId: string) => void;
   onBackToOverview?: () => void;
 }
 
-const FEATURED_MODELS: CodingAgentModelItem[] = [...ALL_CODING_AGENT_MODELS]
-  .filter((model) => model.isDefault15 && model.costUsd !== null && !model.splitColor)
-  .sort((a, b) => b.indexScore - a.indexScore)
-  .slice(0, 10);
-
-const rankChartItems = (
-  metric: (model: CodingAgentModelItem) => { value: number; label: string },
-  ascending: boolean
-): BenchmarkChartItem[] =>
-  [...FEATURED_MODELS]
-    .sort((a, b) => {
-      const valueA = metric(a).value;
-      const valueB = metric(b).value;
-      return ascending ? valueA - valueB : valueB - valueA;
-    })
-    .map((model) => ({
-      name: `${model.agentName}\n${model.modelLines.join("\n")}`,
-      creator: model.creatorId,
-      color: model.modelColor,
-      ...metric(model),
-    }));
+const AA_SUMMARY_CARDS = buildAaCodingAgentSummaryCardDatasets();
 
 const CODING_AGENT_METRIC_CARDS: {
   index: MetricCardConfig;
@@ -50,30 +26,21 @@ const CODING_AGENT_METRIC_CARDS: {
     subtitle: "Composite score",
     accentColor: "#736CD3",
     metricLabel: "Higher is better",
-    items: rankChartItems(
-      (model) => ({ value: model.indexScore, label: `${model.indexScore}` }),
-      false
-    ),
+    ...AA_SUMMARY_CARDS.index,
   },
   time: {
     title: "Time per Task",
     subtitle: "Average agent wall time per task",
     accentColor: "#EAB308",
     metricLabel: "Lower is better",
-    items: rankChartItems(
-      (model) => ({ value: model.executionTimeMinutes, label: model.timeDisplay }),
-      true
-    ),
+    ...AA_SUMMARY_CARDS.time,
   },
   cost: {
     title: "Cost per Task",
     subtitle: "Average API cost per task (USD)",
     accentColor: "#F97316",
     metricLabel: "Lower is better",
-    items: rankChartItems(
-      (model) => ({ value: model.costUsd ?? 0, label: model.costDisplay ?? "" }),
-      true
-    ),
+    ...AA_SUMMARY_CARDS.cost,
   },
 };
 
@@ -96,19 +63,19 @@ const DEFAULT_SECTION_ID = "performance";
 const CODING_AGENT_FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: "Which coding agent ranks #1 in the Coding Agent Index?",
-    a: "Claude Code powered by Claude Fable 5.2 (max with fallback) holds the #1 position on the Sara Analysis Coding Agent Index with a composite score of 71, leading across DeepSWE v1.1 (88.5%), Terminal-Bench 4.0 (86.2%), and SWE-Atlas-QnA (91.0%).",
+    a: "GitHub Copilot with Copilot Fusion (max) holds the #1 position on the Artificial Analysis Coding Agent Index v2.1 at 60.14% (60), leading across FrontierCode-AA 2.0 (45.78%), Terminal-Bench 4.1 (71.21%), and SWE-Atlas-QnA-AA (63.44%).",
   },
   {
     q: "What are the top-ranking coding agents?",
-    a: "The top coding agents by index score are: 1. Claude Code + Fable 5.2 (71), 2. Muse Code + Muse Wonder (63), 3. Claude Code + Opus 5.5 (62), 4. Codex + GPT-6 Cyber (61), and 5. Kimi Code CLI + Kimi K3.1 Pro (61).",
+    a: "The top coding agents by AA Coding Agent Index v2.1 are: 1. GitHub Copilot - Copilot Fusion (max) (60.14%), 2. Antigravity CLI - Gemini 4 Neon (Xhigh) (58.64%), 3. Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback) (58.47%), 4. Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High (58.40%), and 5. Claude Code - Claude Fable 5.2 (High, Default Fallback) (58.24%).",
   },
   {
     q: "What is the Sara Analysis Coding Agent Index?",
-    a: "The Sara Analysis Coding Agent Index is our composite score for coding-agent performance across the public benchmark suite on this page. It combines DeepSWE v1.1, Terminal-Bench 4.0, and SWE-Atlas-QnA to capture implementation, terminal workflow, repository-understanding, and broader software-engineering performance in a single headline metric.",
+    a: "The headline Coding Agent Index reflects Artificial Analysis Coding Agent Index v2.1 across FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA, while the component drilldowns, distribution charts, and safety breakdowns continue to expose the 303-task DeepSWE v1.1, Terminal-Bench 4.0, and SWE-Atlas-QnA evaluation suite.",
   },
   {
     q: "Which benchmarks are included in the index right now?",
-    a: "The current public index (v1.5) includes DeepSWE v1.1 (113 tasks), Terminal-Bench 4.0 (66 tasks), and SWE-Atlas-QnA (124 tasks) — 303 tasks in total. These benchmarks are combined because they stress different parts of the coding-agent workflow rather than repeating the same task format.",
+    a: "The AA v2.1 leaderboard index evaluates FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA with equal component weight. The component drilldown tabs and Cost/Execution Time breakdown sections cover DeepSWE v1.1 (113 tasks), Terminal-Bench 4.0 (66 tasks), and SWE-Atlas-QnA (124 tasks) — 303 tasks in total.",
   },
   {
     q: "What kinds of tasks are these benchmarks actually testing?",
