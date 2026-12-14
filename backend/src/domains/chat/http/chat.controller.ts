@@ -2642,7 +2642,12 @@ export async function handleCreateTeamPreset(req: Request, res: Response): Promi
     return;
   }
   const body = req.body as CreateTeamPresetRequest;
-  const team = await new TeamPresetRepository().create(userId, body);
+  const repository = new TeamPresetRepository();
+  if (body.projectId && !(await repository.ownsProject(userId, body.projectId))) {
+    res.status(404).json({ error: "Project not found.", requestId: req.id });
+    return;
+  }
+  const team = await repository.create(userId, body);
   res.status(201).json({ team });
 }
 
@@ -2659,7 +2664,12 @@ export async function handleUpdateTeamPreset(req: Request, res: Response): Promi
     return;
   }
   const body = req.body as UpdateTeamPresetRequest;
-  const team = await new TeamPresetRepository().update(userId, teamId, body);
+  const repository = new TeamPresetRepository();
+  if (body.projectId && !(await repository.ownsProject(userId, body.projectId))) {
+    res.status(404).json({ error: "Project not found.", requestId: req.id });
+    return;
+  }
+  const team = await repository.update(userId, teamId, body);
   if (!team) {
     res.status(404).json({ error: "Team preset not found.", requestId: req.id });
     return;

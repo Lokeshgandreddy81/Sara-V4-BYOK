@@ -149,6 +149,15 @@ export class TeamPresetRepository {
     };
   }
 
+  /** True when the user owns the project; a preset may only be bound to the owner's projects. */
+  async ownsProject(userId: string, projectId: string): Promise<boolean> {
+    const row = await this.db.get<{ owned: number }>(
+      "SELECT 1 AS owned FROM project_snapshots WHERE project_id = ? AND user_id = ?",
+      [projectId, userId]
+    );
+    return Boolean(row);
+  }
+
   async delete(userId: string, teamId: string): Promise<boolean> {
     const result = await this.db.run(`DELETE FROM team_presets WHERE id = ? AND user_id = ?`, [
       teamId,

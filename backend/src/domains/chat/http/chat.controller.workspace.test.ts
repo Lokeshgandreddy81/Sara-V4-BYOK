@@ -672,6 +672,32 @@ test("team preset CRUD handlers enforce auth, validation, project filtering, and
   assert.equal((await call(handleGetTeamPreset, { params: { teamId: "../etc" } })).statusCode, 400);
   assert.equal((await call(handleListTeamPresets, { query: { limit: "0" } })).statusCode, 400);
 
+  // A preset may only be bound to one of the owner's own projects.
+  const insertProject = db.prepare(
+    "INSERT OR REPLACE INTO project_snapshots(user_id, project_id, payload_json, updated_at) VALUES (?, ?, '{}', ?)"
+  );
+  insertProject.run("owner", "project-alpha", Date.now());
+  insertProject.run("intruder", "project-foreign", Date.now());
+  const foreignMembers = [
+    { id: "m1", name: "M", typeName: "research", role: "Analyst", objective: "Read" },
+  ];
+  assert.equal(
+    (
+      await call(handleCreateTeamPreset, {
+        body: { name: "Foreign", projectId: "project-foreign", members: foreignMembers },
+      })
+    ).statusCode,
+    404
+  );
+  assert.equal(
+    (
+      await call(handleCreateTeamPreset, {
+        body: { name: "Missing", projectId: "project-missing", members: foreignMembers },
+      })
+    ).statusCode,
+    404
+  );
+
   const createdAlpha = await call(handleCreateTeamPreset, {
     body: {
       name: "Alpha Review Team",
@@ -758,6 +784,16 @@ test("team preset CRUD handlers enforce auth, validation, project filtering, and
   const fetched = await call(handleGetTeamPreset, { params: { teamId: alphaTeam.id } });
   assert.equal(fetched.statusCode, 200);
   assert.equal((fetched.body["team"] as { name: string }).name, "Alpha Review Team");
+
+  assert.equal(
+    (
+      await call(handleUpdateTeamPreset, {
+        params: { teamId: alphaTeam.id },
+        body: { projectId: "project-foreign" },
+      })
+    ).statusCode,
+    404
+  );
 
   const updated = await call(handleUpdateTeamPreset, {
     params: { teamId: alphaTeam.id },
