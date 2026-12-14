@@ -36,7 +36,7 @@ export const CreatorLogo: React.FC<CreatorLogoProps> = ({
           loading="lazy"
           decoding="async"
           onError={() => setImgError(true)}
-          className="object-contain shrink-0 select-none"
+          className="object-contain shrink-0 select-none rounded-[4px]"
           style={{ width: size, height: size, maxWidth: size, maxHeight: size }}
         />
       );
@@ -48,11 +48,11 @@ export const CreatorLogo: React.FC<CreatorLogoProps> = ({
         style={{
           width: size,
           height: size,
-          backgroundColor: accentColor ? `${accentColor}18` : "#F1F5F9",
+          backgroundColor: accentColor ? `${accentColor}14` : "#F8FAFC",
           color: accentColor || "#475569",
-          borderColor: accentColor ? `${accentColor}35` : "#CBD5E1",
+          borderColor: accentColor ? `${accentColor}30` : "#CBD5E1",
         }}
-        className="rounded-full border flex items-center justify-center text-[10px] font-bold tracking-tight shrink-0 select-none"
+        className="rounded-full border flex items-center justify-center text-[10px] font-semibold tracking-tight shrink-0 select-none"
         aria-label={label}
       >
         {(label || (creator as string) || "M").charAt(0).toUpperCase()}
@@ -64,7 +64,7 @@ export const CreatorLogo: React.FC<CreatorLogoProps> = ({
     return (
       <span
         style={{ width: size + 8, height: size + 8 }}
-        className={`inline-flex items-center justify-center rounded-lg bg-slate-50 border border-slate-200/80 shadow-xs shrink-0 ${className}`}
+        className={`inline-flex items-center justify-center rounded-lg bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] shrink-0 ${className}`}
         title={label}
       >
         {renderContent()}
@@ -73,7 +73,11 @@ export const CreatorLogo: React.FC<CreatorLogoProps> = ({
   }
 
   return (
-    <span className={`inline-flex items-center justify-center shrink-0 ${className}`} title={label}>
+    <span
+      style={{ width: size, height: size }}
+      className={`inline-flex items-center justify-center shrink-0 ${className}`}
+      title={label}
+    >
       {renderContent()}
     </span>
   );

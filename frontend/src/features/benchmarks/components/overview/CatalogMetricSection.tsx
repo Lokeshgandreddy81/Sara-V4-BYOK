@@ -76,6 +76,7 @@ const CatalogMetricSection: React.FC<CatalogMetricSectionProps> = ({
   ]);
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(12);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const chartHeight = 245;
 
   const modelsWithData = useMemo(() => {
@@ -198,25 +199,36 @@ const CatalogMetricSection: React.FC<CatalogMetricSectionProps> = ({
                     ? 0.8
                     : 0.16 + ((item.value - minValue) / (maxValue - minValue)) * 0.84;
                 const barHeight = Math.max(34, Math.round(ratio * (chartHeight - 38)));
+                const isDimmed = hoveredId !== null && hoveredId !== item.id;
+                const isHovered = hoveredId === item.id;
                 return (
                   <div
                     key={item.id}
-                    className="flex min-w-0 flex-col items-center justify-end relative h-full"
+                    className={`flex min-w-0 flex-col items-center justify-end relative h-full transition-opacity duration-150 ease-out cursor-default ${
+                      isDimmed ? "opacity-35" : "opacity-100"
+                    }`}
+                    onMouseEnter={() => setHoveredId(item.id)}
+                    onMouseLeave={() => setHoveredId(null)}
                     role="img"
                     aria-label={`${item.name}: ${item.label}`}
                   >
-                    <span className="mb-2 max-w-full text-center font-mono text-[11px] font-medium leading-tight tabular-nums text-neutral-600 max-lg:whitespace-normal max-lg:break-words lg:truncate">
+                    <span
+                      className={`mb-2 max-w-full text-center font-mono text-[11px] font-medium leading-tight tabular-nums max-lg:whitespace-normal max-lg:break-words lg:truncate transition-colors duration-150 ${
+                        isHovered ? "text-neutral-950 font-semibold" : "text-neutral-600"
+                      }`}
+                    >
                       {item.label}
                     </span>
                     <div
-                      className="relative flex w-full items-start justify-center rounded-t-sm pt-1.5"
+                      className="relative flex w-full items-start justify-center rounded-t-[6px] pt-1.5 transition-[height,transform,box-shadow] duration-200 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
                       style={{
                         height: `${barHeight}px`,
                         backgroundColor: getBenchmarkChartColor(item.color),
+                        transform: isHovered ? "translateY(-2px)" : "translateY(0)",
                       }}
                       aria-hidden="true"
                     >
-                      <span className="relative z-10 font-mono text-[10px] font-bold text-white/95">
+                      <span className="relative z-10 font-mono text-[10px] font-semibold tabular-nums text-white/95">
                         {safePage * pageSize + index + 1}
                       </span>
                     </div>

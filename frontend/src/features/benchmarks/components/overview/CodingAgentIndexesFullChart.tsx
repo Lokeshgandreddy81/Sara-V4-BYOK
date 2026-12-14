@@ -403,7 +403,7 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
                   const by = BASELINE_Y - bh;
                   return (
                     <clipPath key={`clip-${item.id}`} id={`clip-${item.id}`}>
-                      <rect x={bx} y={by} width={barWidth} height={bh} rx={3} />
+                      <rect x={bx} y={by} width={barWidth} height={bh} rx={5} />
                     </clipPath>
                   );
                 })}
@@ -434,8 +434,14 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
                 const solidColor = getBenchmarkChartColor(item.modelColor);
                 const isDevinSplit = !!item.splitColor;
 
+                const isDimmed = hoveredModel !== null && hoveredModel.id !== item.id;
+
                 return (
-                  <g key={item.id} className="transition-opacity duration-150">
+                  <g
+                    key={item.id}
+                    className="transition-opacity duration-150"
+                    style={{ opacity: isDimmed ? 0.35 : 1 }}
+                  >
                     {/* The Bar */}
                     {isGrouped ? (
                       <g>

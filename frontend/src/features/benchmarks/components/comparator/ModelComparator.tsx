@@ -67,8 +67,8 @@ const COMPARISON_PRESETS: ComparisonPreset[] = [
   {
     id: "frontier-flagships",
     label: "Current Frontier Leaders",
-    description: "Claude Fable 5.2 Max vs GPT-6.2 Astra Max vs Gemini 4 Neon Xhigh",
-    modelIds: ["claude-fable-5-2-max-with-fallback", "gpt-6-2-astra-max", "gemini-4-neon-xhigh"],
+    description: "Claude Fable 5.2 Max vs GPT-6.3 Astra Max vs Gemini 4 Neon Xhigh",
+    modelIds: ["claude-fable-5-2-max-with-fallback", "gpt-6-3-astra-max", "gemini-4-neon-xhigh"],
   },
   {
     id: "fable-max-vs-xhigh",
@@ -771,7 +771,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                         >
                           <span>{model.quality.intelligenceIndex?.toFixed(1) ?? "—"}</span>
                           {isWinner && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-blue-50 text-blue-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-800 border border-blue-200/60">
                               <Trophy size={10} />
                               <span>{res.deltaLabel}</span>
                             </span>
@@ -815,7 +815,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `${model.quality.humanitiesLastExam.toFixed(1)}%`}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -858,7 +858,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : Math.round(model.quality.chatbotArenaElo)}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -901,7 +901,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `${model.quality.sweBenchVerified.toFixed(1)}%`}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -944,7 +944,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `${model.quality.terminalBench40.toFixed(1)}%`}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -984,7 +984,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                         >
                           <span>{score == null ? "—" : `${score.toFixed(1)}%`}</span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1027,7 +1027,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `${model.quality.gpqaDiamond.toFixed(1)}%`}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1070,7 +1070,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `${model.quality.math500.toFixed(1)}%`}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1113,7 +1113,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `${model.quality.mmluPro.toFixed(1)}%`}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1192,7 +1192,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                         >
                           <span>{val == null ? "—" : val.toFixed(1)}</span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {result.deltaLabel}
                             </span>
                           )}
@@ -1276,7 +1276,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : "—"}
                           </span>
                           {isWinner && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               <Zap size={10} />
                               <span>{res.deltaLabel}</span>
                             </span>
@@ -1317,7 +1317,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                         >
                           <span>{timePerTask == null ? "—" : `${timePerTask.toFixed(1)} min`}</span>
                           {isWinner && (
-                            <span className="inline-flex items-center gap-1 rounded-none bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/60">
                               <Clock size={10} />
                               <span>{res.deltaLabel}</span>
                             </span>
@@ -1361,7 +1361,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `${model.performance.ttftSeconds.median.toFixed(2)}s`}
                           </span>
                           {isWinner && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               <Clock size={10} />
                               <span>{res.deltaLabel}</span>
                             </span>
@@ -1402,7 +1402,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                         >
                           <span>{value == null ? "—" : `${value.toFixed(2)}s`}</span>
                           {isWinner && (
-                            <span className="inline-flex items-center gap-1 rounded-none bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/60">
                               <Clock size={10} />
                               <span>{res.deltaLabel}</span>
                             </span>
@@ -1451,7 +1451,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : "—"}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1497,7 +1497,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                                 : "Direct (0s)"}
                           </span>
                           {isWinner && hasVal && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1579,7 +1579,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `$${model.pricing.blendedPricePer1M.toFixed(2)}`}
                           </span>
                           {model.pricingAvailable !== false && isWinner && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               <span>{res.deltaLabel} cheaper</span>
                             </span>
                           )}
@@ -1622,7 +1622,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `$${model.pricing.inputPricePer1M.toFixed(2)}`}
                           </span>
                           {model.pricingAvailable !== false && isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1665,7 +1665,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `$${model.pricing.outputPricePer1M.toFixed(2)}`}
                           </span>
                           {model.pricingAvailable !== false && isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1708,7 +1708,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `$${model.pricing.cacheHitPricePer1M.toFixed(2)}`}
                           </span>
                           {model.pricingAvailable !== false && isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1752,7 +1752,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : `$${model.pricing.costPerTaskUsd.toFixed(2)}`}
                           </span>
                           {model.pricingAvailable !== false && isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1830,7 +1830,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                         >
                           <span>{formatContextTokens(model.contextWindowTokens)}</span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-blue-50 text-blue-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-800 border border-blue-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1873,7 +1873,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                               : formatContextTokens(model.maxOutputTokens)}
                           </span>
                           {isWinner && (
-                            <span className="px-1.5 py-0.5 rounded-none text-[10px] font-semibold bg-blue-50 text-blue-800">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-800 border border-blue-200/60">
                               {res.deltaLabel}
                             </span>
                           )}
@@ -1937,11 +1937,11 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 {activeModels.map(({ slot, model }) => (
                   <div key={slot} className="flex items-center justify-center gap-1.5">
                     {model.weightsType === "open-weights" ? (
-                      <span className="px-2.5 py-0.5 rounded-none text-[11px] font-semibold bg-emerald-50 text-emerald-800">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                         Open Weights
                       </span>
                     ) : (
-                      <span className="px-2.5 py-0.5 rounded-none text-[11px] font-medium bg-slate-100 text-neutral-700 border border-slate-200/60">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-neutral-700 border border-slate-200/60">
                         Proprietary
                       </span>
                     )}
