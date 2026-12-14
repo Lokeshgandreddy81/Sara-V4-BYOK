@@ -1,4 +1,5 @@
-import type { ChatMessage } from "../components/chatTypes";
+import type { ChatMessage, SwarmMode } from "../components/chatTypes";
+import type { SandboxPolicyMode } from "./permissionGate";
 
 export interface ForkLineageEntry {
   parentId: string;
@@ -20,9 +21,46 @@ export interface PersistedSessionMeta {
   forkLineageById: Record<string, ForkLineageEntry>;
   sharedConversationIds: Record<string, boolean>;
   revertStackBySession: Record<string, SessionRevertStack>;
+  sandboxPolicyBySession: Record<string, SandboxPolicyMode>;
+  swarmModeBySession: Record<string, SwarmMode>;
+  defaultSandboxPolicy: SandboxPolicyMode;
+  defaultSwarmMode: SwarmMode;
 }
 
 const STORAGE_PREFIX = "sara.chat.sessionMeta.v1";
+
+const VALID_SANDBOX_POLICIES = new Set<SandboxPolicyMode>(["ask", "auto"]);
+const VALID_SWARM_MODES = new Set<SwarmMode>(["auto", "swarm", "off", "plan"]);
+
+function isSandboxPolicyMode(value: unknown): value is SandboxPolicyMode {
+  return typeof value === "string" && VALID_SANDBOX_POLICIES.has(value as SandboxPolicyMode);
+}
+
+function isSwarmMode(value: unknown): value is SwarmMode {
+  return typeof value === "string" && VALID_SWARM_MODES.has(value as SwarmMode);
+}
+
+function sanitizeSandboxPolicyMap(value: unknown): Record<string, SandboxPolicyMode> {
+  if (!value || typeof value !== "object") return {};
+  const result: Record<string, SandboxPolicyMode> = {};
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (isSandboxPolicyMode(entry)) {
+      result[key] = entry;
+    }
+  }
+  return result;
+}
+
+function sanitizeSwarmModeMap(value: unknown): Record<string, SwarmMode> {
+  if (!value || typeof value !== "object") return {};
+  const result: Record<string, SwarmMode> = {};
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (isSwarmMode(entry)) {
+      result[key] = entry;
+    }
+  }
+  return result;
+}
 
 function getStorageKey(userId?: string | null): string {
   return `${STORAGE_PREFIX}:${userId?.trim() || "guest"}`;
@@ -42,7 +80,29 @@ export function createEmptySessionMeta(): PersistedSessionMeta {
     forkLineageById: {},
     sharedConversationIds: {},
     revertStackBySession: {},
+    sandboxPolicyBySession: {},
+    swarmModeBySession: {},
+    defaultSandboxPolicy: "ask",
+    defaultSwarmMode: "auto",
   };
+}
+
+export function resolveSessionSandboxPolicy(
+  meta: Pick<PersistedSessionMeta, "sandboxPolicyBySession" | "defaultSandboxPolicy">,
+  sessionKey: string
+): SandboxPolicyMode {
+  const fromSession = meta.sandboxPolicyBySession[sessionKey];
+  if (isSandboxPolicyMode(fromSession)) return fromSession;
+  return isSandboxPolicyMode(meta.defaultSandboxPolicy) ? meta.defaultSandboxPolicy : "ask";
+}
+
+export function resolveSessionSwarmMode(
+  meta: Pick<PersistedSessionMeta, "swarmModeBySession" | "defaultSwarmMode">,
+  sessionKey: string
+): SwarmMode {
+  const fromSession = meta.swarmModeBySession[sessionKey];
+  if (isSwarmMode(fromSession)) return fromSession;
+  return isSwarmMode(meta.defaultSwarmMode) ? meta.defaultSwarmMode : "auto";
 }
 
 export function loadPersistedSessionMeta(userId?: string | null): PersistedSessionMeta {
@@ -69,6 +129,12 @@ export function loadPersistedSessionMeta(userId?: string | null): PersistedSessi
         parsed.revertStackBySession !== null
           ? parsed.revertStackBySession
           : {},
+      sandboxPolicyBySession: sanitizeSandboxPolicyMap(parsed?.sandboxPolicyBySession),
+      swarmModeBySession: sanitizeSwarmModeMap(parsed?.swarmModeBySession),
+      defaultSandboxPolicy: isSandboxPolicyMode(parsed?.defaultSandboxPolicy)
+        ? parsed.defaultSandboxPolicy
+        : "ask",
+      defaultSwarmMode: isSwarmMode(parsed?.defaultSwarmMode) ? parsed.defaultSwarmMode : "auto",
     };
   } catch {
     return createEmptySessionMeta();

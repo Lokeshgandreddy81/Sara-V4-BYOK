@@ -291,6 +291,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     | "benchmarks"
     | "chapters"
     | "roadmaps"
+    | "teams"
     | "scheduled"
     | "archived"
     | "feedback"
@@ -307,6 +308,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
         window.location.search.includes("tab=roadmap")
       )
         return "roadmaps";
+      if (window.location.search.includes("tab=teams")) return "teams";
     }
     return "chat";
   });
@@ -2137,7 +2139,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                                     }}
                                     title={`Remove ${docSec.docName}`}
                                     aria-label={`Remove ${docSec.docName}`}
-                                    className="w-6 h-6 mr-1 shrink-0 rounded-lg flex items-center justify-center text-neutral-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-neutral-900 hover:bg-neutral-200/70 transition-all cursor-pointer border-0 bg-transparent"
+                                    className="w-6 h-6 mr-1 shrink-0 rounded-lg flex items-center justify-center text-neutral-400 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus:opacity-100 hover:text-neutral-900 hover:bg-neutral-200/70 transition-all cursor-pointer border-0 bg-transparent"
                                   >
                                     <X size={12} strokeWidth={2} aria-hidden={true} />
                                   </button>

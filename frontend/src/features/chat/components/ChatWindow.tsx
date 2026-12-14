@@ -54,6 +54,7 @@ import {
   Archive,
   Check,
   ChevronDown,
+  ChevronRight,
   Copy,
   Download,
   FileText,
@@ -135,7 +136,7 @@ import {
   updateWorkspaceSearch,
 } from "../state/workspaceNavigation";
 import { buildPatchRevisionPrompt } from "../state/patchRevision";
-import { resumeActiveChatRun } from "../state/chatRunExecutor";
+import { resumeActiveChatRun, stripSupersededTrailingUserMessages } from "../state/chatRunExecutor";
 import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
 import {
   type ChatAttachmentFile,
@@ -172,11 +173,14 @@ import { getConversationSkills, type SkillItem } from "../../skills";
 import { getStoredArtifacts, type ArtifactItem } from "../../artifacts";
 import { getLocalProjects, type ProjectItem } from "../../projects";
 import { SubagentLifecycleDock } from "./SubagentLifecycleDock";
+import { ActiveTeamPresetPill } from "./TeamPresetPanel";
 import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
 import { chatConversationStore } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
 import {
   loadPersistedSessionMeta,
+  resolveSessionSandboxPolicy,
+  resolveSessionSwarmMode,
   savePersistedSessionMeta,
   type ForkLineageEntry,
   type SessionRevertStack,
@@ -428,6 +432,7 @@ export interface ChatWindowProps {
     | "benchmarks"
     | "chapters"
     | "roadmaps"
+    | "teams"
     | "scheduled"
     | "archived"
     | "feedback";
@@ -441,6 +446,7 @@ export interface ChatWindowProps {
       | "benchmarks"
       | "chapters"
       | "roadmaps"
+      | "teams"
       | "scheduled"
       | "archived"
       | "feedback"
@@ -476,6 +482,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     | "benchmarks"
     | "chapters"
     | "roadmaps"
+    | "teams"
     | "scheduled"
     | "archived"
     | "feedback"
@@ -491,7 +498,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         initialView === "scheduled" ||
         initialView === "benchmarks" ||
         initialView === "chapters" ||
-        initialView === "roadmaps"
+        initialView === "roadmaps" ||
+        initialView === "teams"
       )
   );
   const { isOpen: isWelcomeIntroOpen, closeIntro: handleCloseWelcomeIntro } =
@@ -502,8 +510,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
   useModelCatalog(selectedModel.includes("/"));
   const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
-  const [swarmMode, setSwarmMode] = useState<SwarmMode>("auto");
-  const [sandboxPolicy, setSandboxPolicy] = useState<SandboxPolicyMode>("ask");
   const [approvedKindsByThread, setApprovedKindsByThread] = useState<
     Record<string, Set<ChatPermissionActionKind>>
   >({});
@@ -530,14 +536,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       agentId: string;
     }>
   >([]);
-  const [sideBranchedIds, setSideBranchedIds] = useState<string[]>([]);
-  const [activeSideBranchedId, setActiveSideBranchedId] = useState<string | null>(null);
+  const [sideBranchesByParent, setSideBranchesByParent] = useState<
+    Record<string, { ids: string[]; activeId: string | null }>
+  >({});
+  const [branchComposerNotice, setBranchComposerNotice] = useState<string | null>(null);
   useEffect(() => {
-    if (inspectedSubagents.length > 0) {
-      setActiveSideBranchedId(null);
-      setSideBranchedIds([]);
-    }
-  }, [inspectedSubagents.length]);
+    if (!branchComposerNotice) return;
+    const timer = window.setTimeout(() => setBranchComposerNotice(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [branchComposerNotice]);
   const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>("auto");
   const inspectedSubagent = inspectedSubagents[0] ?? null;
   // A child to open once its conversation's messages (or live swarm) contain it.
@@ -635,6 +642,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [revertStackBySession, setRevertStackBySession] = useState<
     Record<string, SessionRevertStack>
   >(() => loadPersistedSessionMeta(currentUserId).revertStackBySession);
+  const [sandboxPolicyBySession, setSandboxPolicyBySession] = useState<
+    Record<string, SandboxPolicyMode>
+  >(() => loadPersistedSessionMeta(currentUserId).sandboxPolicyBySession);
+  const [swarmModeBySession, setSwarmModeBySession] = useState<Record<string, SwarmMode>>(
+    () => loadPersistedSessionMeta(currentUserId).swarmModeBySession
+  );
+  const [defaultSandboxPolicy, setDefaultSandboxPolicy] = useState<SandboxPolicyMode>(
+    () => loadPersistedSessionMeta(currentUserId).defaultSandboxPolicy
+  );
+  const [defaultSwarmMode, setDefaultSwarmMode] = useState<SwarmMode>(
+    () => loadPersistedSessionMeta(currentUserId).defaultSwarmMode
+  );
   const [userBranchesBySession, setUserBranchesBySession] = useState<
     Record<string, UserEditBranchGroup[]>
   >({});
@@ -647,6 +666,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setSharedConversationIds(nextMeta.sharedConversationIds);
     setForkLineageById(nextMeta.forkLineageById);
     setRevertStackBySession(nextMeta.revertStackBySession);
+    setSandboxPolicyBySession(nextMeta.sandboxPolicyBySession);
+    setSwarmModeBySession(nextMeta.swarmModeBySession);
+    setDefaultSandboxPolicy(nextMeta.defaultSandboxPolicy);
+    setDefaultSwarmMode(nextMeta.defaultSwarmMode);
   }, [currentUserId]);
 
   useEffect(() => {
@@ -654,8 +677,21 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       forkLineageById,
       sharedConversationIds,
       revertStackBySession,
+      sandboxPolicyBySession,
+      swarmModeBySession,
+      defaultSandboxPolicy,
+      defaultSwarmMode,
     });
-  }, [currentUserId, forkLineageById, revertStackBySession, sharedConversationIds]);
+  }, [
+    currentUserId,
+    defaultSandboxPolicy,
+    defaultSwarmMode,
+    forkLineageById,
+    revertStackBySession,
+    sandboxPolicyBySession,
+    sharedConversationIds,
+    swarmModeBySession,
+  ]);
   const [toasts, setToasts] = useState<ChatToastItem[]>([]);
 
   const dismissToast = useCallback((id: string) => {
@@ -721,14 +757,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (view === "benchmarks") {
         setBenchmarksNavKey((key) => key + 1);
       }
-      const dualViews: ChatWorkspaceView[] = ["scheduled", "benchmarks", "chapters", "roadmaps"];
+      const dualViews: ChatWorkspaceView[] = [
+        "scheduled",
+        "benchmarks",
+        "chapters",
+        "roadmaps",
+        "teams",
+      ];
       if (dualViews.includes(view)) {
         setIsSidebarOpen(false);
       } else if (dualViews.includes(activeView)) {
-        if (window.matchMedia("(min-width: 640px)").matches) {
+        if (window.matchMedia("(min-width: 768px)").matches) {
           setIsSidebarOpen(true);
         }
-      } else if (window.matchMedia("(max-width: 639px)").matches) {
+      } else if (window.matchMedia("(max-width: 767px)").matches) {
         setIsSidebarOpen(false);
       }
       if (view === "customize") {
@@ -811,6 +853,31 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const temporaryRunKeyRef = useRef(temporaryRunKey);
   temporaryRunKeyRef.current = temporaryRunKey;
   const currentRunKey = isTemporaryChat ? temporaryRunKey : activeConversationId;
+  const composerSessionKey = isTemporaryChat
+    ? "__temporary__"
+    : activeConversationId || "__default__";
+  const swarmMode = resolveSessionSwarmMode(
+    { swarmModeBySession, defaultSwarmMode },
+    composerSessionKey
+  );
+  const sandboxPolicy = resolveSessionSandboxPolicy(
+    { sandboxPolicyBySession, defaultSandboxPolicy },
+    composerSessionKey
+  );
+  const handleChangeSwarmMode = useCallback(
+    (nextMode: SwarmMode) => {
+      setDefaultSwarmMode(nextMode);
+      setSwarmModeBySession((prev) => ({ ...prev, [composerSessionKey]: nextMode }));
+    },
+    [composerSessionKey]
+  );
+  const handleChangeSandboxPolicy = useCallback(
+    (nextPolicy: SandboxPolicyMode) => {
+      setDefaultSandboxPolicy(nextPolicy);
+      setSandboxPolicyBySession((prev) => ({ ...prev, [composerSessionKey]: nextPolicy }));
+    },
+    [composerSessionKey]
+  );
   const currentRun = currentRunKey ? (chatRunStore.getRun(currentRunKey) ?? null) : null;
   const isThinking = currentRun?.status === "streaming";
   const isResponding = currentRun?.isResponding ?? false;
@@ -2270,14 +2337,17 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     workspaceSessions,
   ]);
 
-  // Mirror the open child in the URL so a reload reopens it.
-  const lastSyncedChildRef = useRef<string | null>(null);
+  // Mirror the active conversation and open child in the URL so a reload reopens them.
+  const lastSyncedChildRef = useRef<{ conversationId: string; childId: string | null }>({
+    conversationId: "",
+    childId: null,
+  });
   useEffect(() => {
     if (pendingChildOpen) return;
     const childId = inspectedSubagent?.agentId ?? null;
     const previous = lastSyncedChildRef.current;
-    if (childId === previous) return;
-    lastSyncedChildRef.current = childId;
+    if (childId === previous.childId && activeConversationId === previous.conversationId) return;
+    lastSyncedChildRef.current = { conversationId: activeConversationId, childId };
     if (!activeConversationId || isTemporaryChat || isDraftConversationId(activeConversationId)) {
       return;
     }
@@ -2366,7 +2436,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           return false;
         }
         setTeamPresets((prev) => [result.team, ...prev]);
-        setActiveTeamPresetId(result.team.id);
         return true;
       } finally {
         setTeamPresetBusy(false);
@@ -3168,10 +3237,26 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           getSelectableChatModel
         );
         setInspectedSubagents([]);
+        setIsReviewPaneOpen(false);
         setConversations((prev) => [branched, ...prev.filter((item) => item.id !== branched.id)]);
-        setSideBranchedIds((prev) => [branched.id, ...prev.filter((id) => id !== branched.id)]);
-        setActiveSideBranchedId(branched.id);
-        pushToast(`Branched into “${result.title}”`, "success");
+        setForkLineageById((prev) => ({
+          ...prev,
+          [branched.id]: {
+            parentId: conversationId,
+            parentTitle: activeConversation?.title || "Session",
+          },
+        }));
+        setSideBranchesByParent((prev) => {
+          const entry = prev[conversationId] ?? { ids: [], activeId: null };
+          return {
+            ...prev,
+            [conversationId]: {
+              ids: [branched.id, ...entry.ids.filter((id) => id !== branched.id)],
+              activeId: branched.id,
+            },
+          };
+        });
+        setBranchComposerNotice(`Branched into “${result.title}”`);
       } finally {
         setBranchingSubagentKey((current) => (current === branchKey ? null : current));
       }
@@ -3258,7 +3343,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         ...prev,
         [sessionKey]: recordUserEditBranch(prev[sessionKey] ?? [], currentMessages, messageIndex),
       }));
-      const priorMessages = currentMessages.slice(0, messageIndex);
+      const priorMessages = stripSupersededTrailingUserMessages(
+        currentMessages.slice(0, messageIndex)
+      );
       if (isTemporaryChat) {
         setTemporaryMessages(priorMessages);
       } else if (activeConversation) {
@@ -3413,8 +3500,23 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         }
         setConversations((prev) => [nextFork, ...prev.filter((item) => item.id !== nextFork.id)]);
         setIsTemporaryChat(false);
-        setActiveConversationId(nextFork.id);
-        setSelectedModel(getSelectableChatModel(nextFork.model));
+        if (activeConversation && !isTemporaryChat) {
+          const parentId = activeConversation.id;
+          setSideBranchesByParent((prev) => {
+            const entry = prev[parentId] ?? { ids: [], activeId: null };
+            return {
+              ...prev,
+              [parentId]: {
+                ids: [nextFork.id, ...entry.ids.filter((id) => id !== nextFork.id)],
+                activeId: nextFork.id,
+              },
+            };
+          });
+          setBranchComposerNotice(`Branched into “${nextFork.title}”`);
+        } else {
+          setActiveConversationId(nextFork.id);
+          setSelectedModel(getSelectableChatModel(nextFork.model));
+        }
         pushToast("Branched into new session", "success");
       } catch (error: unknown) {
         if (currentUserIdRef.current === requestUserId) {
@@ -3611,9 +3713,34 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           setActiveConversationId(id);
           const conversation = visibleConversations.find((item) => item.id === id);
           if (conversation?.model) setSelectedModel(getSelectableChatModel(conversation.model));
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            setIsSidebarOpen(false);
+          }
+        }}
+        onOpenBranchInSidePane={(parentId, branchId) => {
+          setIsTemporaryChat(false);
+          setActiveView("chat");
+          chatRunStore.clearUnread(parentId);
+          setActiveConversationId(parentId);
+          setSideBranchesByParent((prev) => {
+            const entry = prev[parentId] ?? { ids: [], activeId: null };
+            return {
+              ...prev,
+              [parentId]: {
+                ids: [branchId, ...entry.ids.filter((id) => id !== branchId)],
+                activeId: branchId,
+              },
+            };
+          });
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            setIsSidebarOpen(false);
+          }
         }}
         onNewChat={() => {
           setIsTemporaryChat(false);
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            setIsSidebarOpen(false);
+          }
           void handleNewChat();
         }}
         onBack={handleSidebarBack}
@@ -3641,7 +3768,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onExportConversation={(id, format) => void handleExportConversation(id, format)}
         onOpenScheduledTasks={handleOpenScheduledTasks}
         onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
-        workspaceSessions={workspaceSessions}
+        workspaceSessions={
+          activeConversationId && !isTemporaryChat
+            ? workspaceSessions.filter((session) => session.conversationId === activeConversationId)
+            : []
+        }
         workspaceApprovals={workspaceApprovals}
         approvalBusyId={approvalBusyId}
         approvalError={approvalError}
@@ -3653,18 +3784,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenWorkspaceApproval={handleOpenWorkspaceApproval}
         workspaceSpend={workspaceSpend}
         onOpenSpendRun={handleOpenSpendRun}
-        teamPresets={teamPresets}
-        activeTeamPresetId={activeTeamPresetId}
-        teamPresetBusy={teamPresetBusy}
-        teamPresetError={teamPresetError}
-        onSelectTeamPreset={setActiveTeamPresetId}
-        onCreateTeamPreset={handleCreateTeamPreset}
-        onUpdateTeamPreset={handleUpdateTeamPreset}
-        onDeleteTeamPreset={handleDeleteTeamPreset}
         activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
         initialWorkspaceFilter={initialWorkspaceFilter}
         initialWorkspaceProjectId={initialWorkspaceProjectId}
         onOpenWorkspaceSession={handleOpenWorkspaceSession}
+        forkLineageById={forkLineageById}
         projectGroups={mentionProjects.map((project) => ({
           id: project.id,
           name: project.name,
@@ -3705,6 +3829,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenPlugins={() => handleSelectView("plugins")}
         onOpenBenchmarks={() => handleSelectView("benchmarks")}
         onOpenArtifacts={() => handleSelectView("artifacts")}
+        teamPresets={teamPresets}
+        activeTeamPresetId={activeTeamPresetId}
+        teamPresetBusy={teamPresetBusy}
+        teamPresetError={teamPresetError}
+        onSelectTeamPreset={setActiveTeamPresetId}
+        onCreateTeamPreset={handleCreateTeamPreset}
+        onUpdateTeamPreset={handleUpdateTeamPreset}
+        onDeleteTeamPreset={handleDeleteTeamPreset}
       />
 
       {isSidebarOpen && (
@@ -3732,7 +3864,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         <main
           aria-label="Chat canvas"
           style={
-            openAgentEntries.length > 0
+            openAgentEntries.length > 0 ||
+            (!isEmptyChat &&
+              !isReviewPaneOpen &&
+              Boolean(
+                activeConversationId &&
+                sideBranchesByParent[activeConversationId]?.activeId &&
+                sideBranchesByParent[activeConversationId]!.ids.length > 0
+              ))
               ? ({
                   "--agent-preview-width": `${effectiveAgentPreviewWidth}px`,
                   ...(agentWorkspaceWidthCss
@@ -3743,7 +3882,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           }
           className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-white md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${
             !isSidebarOpen ? "md:ml-2" : ""
-          } ${openAgentEntries.length > 0 ? "has-agent-preview" : ""} ${diagramPreviewFullscreen ? "!z-[150] !overflow-visible" : "overflow-hidden"}`}
+          } ${
+            openAgentEntries.length > 0 ||
+            (!isEmptyChat &&
+              !isReviewPaneOpen &&
+              Boolean(
+                activeConversationId &&
+                sideBranchesByParent[activeConversationId]?.activeId &&
+                sideBranchesByParent[activeConversationId]!.ids.length > 0
+              ))
+              ? "has-agent-preview"
+              : ""
+          } ${diagramPreviewFullscreen ? "!z-[150] !overflow-visible" : "overflow-hidden"}`}
         >
           {/* Top Header Bar: Responsive Navigation, Brand, Temporary Chat Indicator & Profile */}
           <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-white border-b-0">
@@ -3808,12 +3958,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       >
                         {isTemporaryChat ? "Temporary chat" : activeConversation?.title}
                       </span>
-                      {!isTemporaryChat && (
-                        <ChevronDown
-                          size={13}
-                          className="text-[var(--text-muted,#808080)] shrink-0"
-                        />
-                      )}
+                      {!isTemporaryChat &&
+                        (activeConversation && forkLineageById[activeConversation.id] ? (
+                          <ChevronRight
+                            size={13}
+                            className="text-[var(--text-muted,#808080)] shrink-0"
+                          />
+                        ) : (
+                          <ChevronDown
+                            size={13}
+                            className="text-[var(--text-muted,#808080)] shrink-0"
+                          />
+                        ))}
                     </button>
                   )}
 
@@ -3828,7 +3984,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           if (parent) setActiveConversationId(parent.parentId);
                         }}
                         title={`Return to ${forkLineageById[activeConversation.id]?.parentTitle}`}
-                        className="hidden sm:inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer max-w-[180px] truncate"
+                        className="hidden sm:inline-flex items-center gap-1 border-0 bg-transparent px-1 py-0.5 text-[11.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer max-w-[180px] truncate"
                       >
                         <GitFork size={11} strokeWidth={1.75} className="shrink-0" />
                         <span className="truncate">
@@ -3841,7 +3997,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     <div
                       role="menu"
                       aria-label="Session actions"
-                      className="absolute left-0 top-full mt-1.5 w-52 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none"
+                      className="absolute left-0 top-full mt-1.5 w-52 rounded-[4px] border-0 bg-[var(--surface-base,#ffffff)] p-0.5 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none"
                     >
                       <button
                         type="button"
@@ -3851,7 +4007,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           setRenameTitleDraft(activeConversation.title || "");
                           setIsRenamingTitle(true);
                         }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                       >
                         <Pencil
                           size={13}
@@ -3869,7 +4025,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             const lastMsg = currentMessages[currentMessages.length - 1];
                             if (lastMsg) void handleForkFromMessage(lastMsg.id);
                           }}
-                          className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                          className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                         >
                           <GitFork
                             size={13}
@@ -3890,7 +4046,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             "info"
                           );
                         }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                       >
                         <Pin
                           size={13}
@@ -3900,7 +4056,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         <span>{activeConversation.isPinned ? "Unpin session" : "Pin session"}</span>
                       </button>
                       <div
-                        className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                        className="my-0.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
                         role="separator"
                       />
                       <button
@@ -3911,7 +4067,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           handleArchiveConversation(activeConversation.id);
                           pushToast("Session archived", "info");
                         }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                       >
                         <Archive
                           size={13}
@@ -4247,26 +4403,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   ) : (
                     <>
                       {activeTeamPreset && (
-                        <div
-                          data-testid="active-team-preset-pill"
-                          className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] text-neutral-700"
-                        >
-                          <span className="truncate">
-                            Team preset:{" "}
-                            <strong className="font-semibold text-neutral-900">
-                              {activeTeamPreset.name}
-                            </strong>{" "}
-                            ({activeTeamPreset.members.length} members)
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setActiveTeamPresetId(null)}
-                            data-testid="active-team-preset-clear"
-                            className="shrink-0 text-[11px] font-medium text-neutral-500 hover:text-neutral-900"
-                          >
-                            Clear
-                          </button>
-                        </div>
+                        <ActiveTeamPresetPill
+                          preset={activeTeamPreset}
+                          onClear={() => setActiveTeamPresetId(null)}
+                        />
                       )}
                       <ChatInput
                         landingMode
@@ -4319,7 +4459,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         selectedEffort={selectedEffort}
                         onChangeEffort={setSelectedEffort}
                         swarmMode={swarmMode}
-                        onChangeSwarmMode={setSwarmMode}
+                        onChangeSwarmMode={handleChangeSwarmMode}
                         onOpenProjects={() => handleSelectView("projects")}
                         onOpenPlugins={() => handleSelectView("plugins")}
                         onOpenSkills={handleOpenSkillsTab}
@@ -4336,7 +4476,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         compactDisabledReason={compactDisabledReason}
                         contextUsage={contextUsage}
                         sandboxPolicy={sandboxPolicy}
-                        onChangeSandboxPolicy={setSandboxPolicy}
+                        onChangeSandboxPolicy={handleChangeSandboxPolicy}
+                        teamPresets={teamPresets}
+                        activeTeamPresetId={activeTeamPresetId}
+                        onSelectTeamPreset={setActiveTeamPresetId}
+                        onOpenTeams={() => handleSelectView("teams")}
                         enabledSkills={enabledSkills}
                         projects={mentionProjects}
                         artifacts={mentionArtifacts}
@@ -4387,7 +4531,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <>
               <div
                 ref={previewSplitRef}
-                className={`chat-preview-split relative flex min-h-0 flex-1 ${diagramPreviewFullscreen ? "overflow-visible" : "overflow-hidden"} ${diagramPreview ? "has-diagram-preview" : ""} ${openAgentEntries.length > 0 ? "has-agent-preview" : ""}`}
+                className={`chat-preview-split relative flex min-h-0 flex-1 ${diagramPreviewFullscreen ? "overflow-visible" : "overflow-hidden"} ${diagramPreview ? "has-diagram-preview" : ""} ${
+                  openAgentEntries.length > 0 ||
+                  (!isEmptyChat &&
+                    !isReviewPaneOpen &&
+                    Boolean(
+                      activeConversationId &&
+                      sideBranchesByParent[activeConversationId]?.activeId &&
+                      sideBranchesByParent[activeConversationId]!.ids.length > 0
+                    ))
+                    ? "has-agent-preview"
+                    : ""
+                }`}
                 style={
                   {
                     "--diagram-preview-width": `${diagramPreviewWidth ?? getDefaultPreviewWidth()}px`,
@@ -4513,7 +4668,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         const sessionKey = isTemporaryChat
                           ? "__temporary__"
                           : activeConversation?.id || "__temporary__";
-                        const priorMessages = currentMessages.slice(0, targetIndex);
+                        const priorMessages = stripSupersededTrailingUserMessages(
+                          currentMessages.slice(0, targetIndex)
+                        );
                         setRevertStackBySession((prev) => {
                           const entry = prev[sessionKey] ?? { undo: [], redo: [] };
                           return {
@@ -4878,102 +5035,106 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           const canRedo = Boolean(stack && stack.redo.length > 0);
                           if (!canUndo && !canRedo) return null;
                           return (
-                            <div
-                              data-testid="chat-revert-banner"
-                              className="chat-composer-column mb-2 flex w-full items-center justify-between gap-2 rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-1.5 text-[12px] text-[var(--text-weak,#5c5c5c)]"
-                            >
-                              <span className="truncate">
-                                {canUndo
-                                  ? `Reverted ${stack!.undo.length} ${stack!.undo.length === 1 ? "turn" : "turns"}`
-                                  : "Restored reverted turn"}
-                              </span>
-                              <div className="flex shrink-0 items-center gap-1.5">
-                                {canUndo && (
+                            <div className="chat-composer-column mb-2 flex items-center justify-start">
+                              <div
+                                data-testid="chat-revert-banner"
+                                className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.09))] bg-[var(--surface-base,#ffffff)] py-1 pl-3 pr-1.5 text-[11.5px] leading-4 text-[var(--text-weak,#5c5c5c)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                              >
+                                <span className="truncate font-medium">
+                                  {canUndo
+                                    ? stack!.undo.length === 1
+                                      ? "Reverted"
+                                      : `Reverted (${stack!.undo.length})`
+                                    : "Restored"}
+                                </span>
+                                <div className="flex shrink-0 items-center gap-1">
+                                  {canUndo && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const top = stack!.undo[stack!.undo.length - 1];
+                                        if (!top) return;
+                                        setRevertStackBySession((prev) => ({
+                                          ...prev,
+                                          [sessionKey]: {
+                                            undo: stack!.undo.slice(0, -1),
+                                            redo: [
+                                              ...stack!.redo,
+                                              { messages: currentMessages, prompt: top.prompt },
+                                            ],
+                                          },
+                                        }));
+                                        if (isTemporaryChat) setTemporaryMessages(top.messages);
+                                        else if (activeConversation) {
+                                          setConversations((prev) =>
+                                            prev.map((c) =>
+                                              c.id === activeConversation.id
+                                                ? { ...c, messages: top.messages }
+                                                : c
+                                            )
+                                          );
+                                        }
+                                        setComposerDraftPrompt("");
+                                        setComposerDraftNonce((n) => n + 1);
+                                        pushToast("Turn restored", "success");
+                                      }}
+                                      className="inline-flex items-center gap-1 rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-neutral-200/80 transition-colors cursor-pointer"
+                                    >
+                                      <Undo2 size={11} strokeWidth={1.8} />
+                                      <span>Unrevert</span>
+                                    </button>
+                                  )}
+                                  {canRedo && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const top = stack!.redo[stack!.redo.length - 1];
+                                        if (!top) return;
+                                        setRevertStackBySession((prev) => ({
+                                          ...prev,
+                                          [sessionKey]: {
+                                            undo: [
+                                              ...stack!.undo,
+                                              { messages: currentMessages, prompt: top.prompt },
+                                            ],
+                                            redo: stack!.redo.slice(0, -1),
+                                          },
+                                        }));
+                                        if (isTemporaryChat) setTemporaryMessages(top.messages);
+                                        else if (activeConversation) {
+                                          setConversations((prev) =>
+                                            prev.map((c) =>
+                                              c.id === activeConversation.id
+                                                ? { ...c, messages: top.messages }
+                                                : c
+                                            )
+                                          );
+                                        }
+                                        setComposerDraftPrompt(top.prompt);
+                                        setComposerDraftNonce((n) => n + 1);
+                                      }}
+                                      className="inline-flex items-center gap-1 rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-neutral-200/80 transition-colors cursor-pointer"
+                                    >
+                                      <Redo2 size={11} strokeWidth={1.8} />
+                                      <span>Redo</span>
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
+                                    aria-label="Dismiss revert history"
                                     onClick={() => {
-                                      const top = stack!.undo[stack!.undo.length - 1];
-                                      if (!top) return;
-                                      setRevertStackBySession((prev) => ({
-                                        ...prev,
-                                        [sessionKey]: {
-                                          undo: stack!.undo.slice(0, -1),
-                                          redo: [
-                                            ...stack!.redo,
-                                            { messages: currentMessages, prompt: top.prompt },
-                                          ],
-                                        },
-                                      }));
-                                      if (isTemporaryChat) setTemporaryMessages(top.messages);
-                                      else if (activeConversation) {
-                                        setConversations((prev) =>
-                                          prev.map((c) =>
-                                            c.id === activeConversation.id
-                                              ? { ...c, messages: top.messages }
-                                              : c
-                                          )
-                                        );
-                                      }
-                                      setComposerDraftPrompt("");
-                                      setComposerDraftNonce((n) => n + 1);
-                                      pushToast("Turn restored", "success");
+                                      void commitPendingRevertToServer(sessionKey);
+                                      setRevertStackBySession((prev) => {
+                                        const next = { ...prev };
+                                        delete next[sessionKey];
+                                        return next;
+                                      });
                                     }}
-                                    className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)] cursor-pointer"
+                                    className="flex h-5 w-5 items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-neutral-100 hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
                                   >
-                                    <Undo2 size={12} strokeWidth={1.75} />
-                                    <span>Unrevert</span>
+                                    <X size={11.5} />
                                   </button>
-                                )}
-                                {canRedo && (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      const top = stack!.redo[stack!.redo.length - 1];
-                                      if (!top) return;
-                                      setRevertStackBySession((prev) => ({
-                                        ...prev,
-                                        [sessionKey]: {
-                                          undo: [
-                                            ...stack!.undo,
-                                            { messages: currentMessages, prompt: top.prompt },
-                                          ],
-                                          redo: stack!.redo.slice(0, -1),
-                                        },
-                                      }));
-                                      if (isTemporaryChat) setTemporaryMessages(top.messages);
-                                      else if (activeConversation) {
-                                        setConversations((prev) =>
-                                          prev.map((c) =>
-                                            c.id === activeConversation.id
-                                              ? { ...c, messages: top.messages }
-                                              : c
-                                          )
-                                        );
-                                      }
-                                      setComposerDraftPrompt(top.prompt);
-                                      setComposerDraftNonce((n) => n + 1);
-                                    }}
-                                    className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)] cursor-pointer"
-                                  >
-                                    <Redo2 size={12} strokeWidth={1.75} />
-                                    <span>Redo</span>
-                                  </button>
-                                )}
-                                <button
-                                  type="button"
-                                  aria-label="Dismiss revert history"
-                                  onClick={() => {
-                                    void commitPendingRevertToServer(sessionKey);
-                                    setRevertStackBySession((prev) => {
-                                      const next = { ...prev };
-                                      delete next[sessionKey];
-                                      return next;
-                                    });
-                                  }}
-                                  className="flex h-5 w-5 items-center justify-center rounded border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
-                                >
-                                  <X size={12} />
-                                </button>
+                                </div>
                               </div>
                             </div>
                           );
@@ -5002,26 +5163,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           </div>
                         )}
                         {activeTeamPreset && (
-                          <div
-                            data-testid="active-team-preset-pill"
-                            className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] text-neutral-700"
-                          >
-                            <span className="truncate">
-                              Team preset:{" "}
-                              <strong className="font-semibold text-neutral-900">
-                                {activeTeamPreset.name}
-                              </strong>{" "}
-                              ({activeTeamPreset.members.length} members)
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setActiveTeamPresetId(null)}
-                              data-testid="active-team-preset-clear"
-                              className="shrink-0 text-[11px] font-medium text-neutral-500 hover:text-neutral-900"
-                            >
-                              Clear
-                            </button>
-                          </div>
+                          <ActiveTeamPresetPill
+                            preset={activeTeamPreset}
+                            onClear={() => setActiveTeamPresetId(null)}
+                          />
                         )}
                         <ChatInput
                           draftScopeId={composerDraftScopeId}
@@ -5085,7 +5230,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           selectedEffort={selectedEffort}
                           onChangeEffort={setSelectedEffort}
                           swarmMode={swarmMode}
-                          onChangeSwarmMode={setSwarmMode}
+                          onChangeSwarmMode={handleChangeSwarmMode}
                           onOpenProjects={() => handleSelectView("projects")}
                           onOpenPlugins={() => handleSelectView("plugins")}
                           onOpenSkills={handleOpenSkillsTab}
@@ -5108,7 +5253,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           compactDisabledReason={compactDisabledReason}
                           contextUsage={contextUsage}
                           sandboxPolicy={sandboxPolicy}
-                          onChangeSandboxPolicy={setSandboxPolicy}
+                          onChangeSandboxPolicy={handleChangeSandboxPolicy}
+                          teamPresets={teamPresets}
+                          activeTeamPresetId={activeTeamPresetId}
+                          onSelectTeamPreset={setActiveTeamPresetId}
+                          onOpenTeams={() => handleSelectView("teams")}
                           enabledSkills={enabledSkills}
                           projects={mentionProjects}
                           artifacts={mentionArtifacts}
@@ -5370,6 +5519,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               isBranching={
                 branchingSubagentKey === `${activeConversationId}:${openAgentEntries[0]!.agent.id}`
               }
+              openBranchesCount={
+                activeConversationId
+                  ? (sideBranchesByParent[activeConversationId]?.ids.length ?? 0)
+                  : 0
+              }
+              onReturnToOpenBranches={() => setInspectedSubagents([])}
               isSendingFollowUp={Boolean(
                 !isTemporaryChat &&
                 activeConversationId &&
@@ -5386,72 +5541,120 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             />
           )}
           {!isEmptyChat &&
+            !isReviewPaneOpen &&
             openAgentEntries.length === 0 &&
-            activeSideBranchedId &&
-            sideBranchedIds.length > 0 &&
+            activeConversationId &&
+            sideBranchesByParent[activeConversationId]?.activeId &&
+            sideBranchesByParent[activeConversationId]!.ids.length > 0 &&
             (() => {
-              const sideBranches = sideBranchedIds
+              const parentId = activeConversationId;
+              const entry = sideBranchesByParent[parentId]!;
+              const sideBranches = entry.ids
                 .map((id) => conversations.find((item) => item.id === id))
                 .filter((item): item is ChatConversation => Boolean(item));
               if (sideBranches.length === 0) return null;
               const currentSide =
-                sideBranches.find((item) => item.id === activeSideBranchedId) ?? sideBranches[0]!;
+                sideBranches.find((item) => item.id === entry.activeId) ?? sideBranches[0]!;
               const sideRun = chatRunStore.getRun(currentSide.id);
               return (
                 <BranchedChatSidePane
                   conversations={sideBranches}
                   activeConversationId={currentSide.id}
-                  isThinking={sideRun?.status === "streaming"}
                   onResizeStart={handleAgentPreviewResizeStart}
                   onResizeByKeyboard={handleAgentPreviewResizeByKeyboard}
                   previewWidth={effectiveAgentPreviewWidth}
                   previewMinWidth={agentPreviewBounds.min}
                   previewMaxWidth={agentPreviewBounds.max}
-                  onSelectConversation={(id) => setActiveSideBranchedId(id)}
+                  onSelectConversation={(id) =>
+                    setSideBranchesByParent((prev) => ({
+                      ...prev,
+                      [parentId]: { ...(prev[parentId] ?? { ids: [id] }), activeId: id },
+                    }))
+                  }
                   onCloseConversation={(id) => {
-                    setSideBranchedIds((prev) => {
-                      const next = prev.filter((item) => item !== id);
-                      if (activeSideBranchedId === id) {
-                        setActiveSideBranchedId(next[0] ?? null);
-                      }
-                      return next;
+                    setSideBranchesByParent((prev) => {
+                      const cur = prev[parentId];
+                      if (!cur) return prev;
+                      const nextIds = cur.ids.filter((item) => item !== id);
+                      const nextActive = cur.activeId === id ? (nextIds[0] ?? null) : cur.activeId;
+                      return { ...prev, [parentId]: { ids: nextIds, activeId: nextActive } };
                     });
                   }}
                   onCloseAll={() => {
-                    setActiveSideBranchedId(null);
-                    setSideBranchedIds([]);
+                    setSideBranchesByParent((prev) => ({
+                      ...prev,
+                      [parentId]: { ids: [], activeId: null },
+                    }));
                   }}
                   onOpenInMain={(id) => {
                     const target = sideBranches.find((item) => item.id === id);
-                    setActiveSideBranchedId(null);
-                    setSideBranchedIds([]);
+                    setSideBranchesByParent((prev) => ({
+                      ...prev,
+                      [parentId]: { ids: [], activeId: null },
+                    }));
                     setIsTemporaryChat(false);
                     setActiveConversationId(id);
                     if (target) {
                       setSelectedModel(getSelectableChatModel(target.model));
                     }
                   }}
-                  onSendMessage={(targetConv, text) => {
-                    void chatRunStore.executeRun({
-                      dispatchRunKey: targetConv.id,
-                      text,
-                      model: getSelectableChatModel(targetConv.model),
-                      effort: selectedEffort,
-                      swarmMode,
-                      ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
-                      sandboxPolicy,
-                      activeConversation: targetConv,
-                      activeConversationId: targetConv.id,
-                      conversations,
-                      docTitle,
-                      enabledSkills,
-                      isTemporaryChat: false,
-                      temporaryMessages: [],
-                      temporaryRunKey: "",
-                      user: user?.uid ? { uid: user.uid } : null,
-                      chapters,
-                    });
-                  }}
+                  composer={
+                    <ChatInput
+                      draftScopeId={currentSide.id}
+                      isTemporaryChat={false}
+                      onSendMessage={(msg, modelId, eff, files) => {
+                        void chatRunStore.executeRun({
+                          dispatchRunKey: currentSide.id,
+                          text: msg,
+                          model: modelId,
+                          effort: eff,
+                          attachments: files,
+                          swarmMode,
+                          ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
+                          sandboxPolicy,
+                          activeConversation: currentSide,
+                          activeConversationId: currentSide.id,
+                          conversations,
+                          docTitle,
+                          enabledSkills,
+                          isTemporaryChat: false,
+                          temporaryMessages: [],
+                          temporaryRunKey: "",
+                          user: user?.uid ? { uid: user.uid } : null,
+                          chapters,
+                        });
+                      }}
+                      isThinking={sideRun?.status === "streaming"}
+                      onStopThinking={() => chatRunStore.stopRun(currentSide.id)}
+                      placeholder={
+                        branchComposerNotice ?? "Ask anything, / for commands, @ for context..."
+                      }
+                      selectedModel={selectedModel}
+                      onChangeModel={handleModelChange}
+                      selectedEffort={selectedEffort}
+                      onChangeEffort={setSelectedEffort}
+                      swarmMode={swarmMode}
+                      onChangeSwarmMode={handleChangeSwarmMode}
+                      onOpenProjects={() => handleSelectView("projects")}
+                      onOpenPlugins={() => handleSelectView("plugins")}
+                      onOpenSkills={handleOpenSkillsTab}
+                      onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                      onOpenProviders={handleOpenProvidersTab}
+                      onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
+                      onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                      onOpenSchedulePrompt={handleOpenSchedulePrompt}
+                      onNewChat={handleNewChat}
+                      sandboxPolicy={sandboxPolicy}
+                      onChangeSandboxPolicy={handleChangeSandboxPolicy}
+                      teamPresets={teamPresets}
+                      activeTeamPresetId={activeTeamPresetId}
+                      onSelectTeamPreset={setActiveTeamPresetId}
+                      onOpenTeams={() => handleSelectView("teams")}
+                      enabledSkills={enabledSkills}
+                      projects={mentionProjects}
+                      artifacts={mentionArtifacts}
+                    />
+                  }
                 />
               );
             })()}

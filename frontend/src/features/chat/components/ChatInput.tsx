@@ -29,6 +29,8 @@ import {
   Lock,
   Route,
   Minimize2,
+  Users,
+  ArrowLeft,
 } from "lucide-react";
 import type { SandboxPolicyMode } from "../state/permissionGate";
 import {
@@ -37,6 +39,7 @@ import {
   modelSupportsInput,
   PROVIDER_CATALOG,
   type ProviderId,
+  type TeamPreset,
 } from "@charan-interiors/contracts";
 import { useModelCatalog, useProviderKeys } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
@@ -169,6 +172,10 @@ interface ChatInputProps {
   onUpdateQuoteNote?: (quoteId: string, note: string) => void;
   sandboxPolicy?: SandboxPolicyMode;
   onChangeSandboxPolicy?: (policy: SandboxPolicyMode) => void;
+  teamPresets?: readonly TeamPreset[];
+  activeTeamPresetId?: string | null;
+  onSelectTeamPreset?: (presetId: string | null) => void;
+  onOpenTeams?: () => void;
 }
 
 interface EffortOption {
@@ -307,6 +314,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onUpdateQuoteNote,
   sandboxPolicy,
   onChangeSandboxPolicy,
+  teamPresets = [],
+  activeTeamPresetId = null,
+  onSelectTeamPreset,
+  onOpenTeams,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -530,12 +541,16 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   );
   const [activeSubmenu, setActiveSubmenu] = useState<"effort" | null>(null);
   const [isPlusMenuOpen, setIsPlusMenuOpen] = useState(false);
+  const [isTeamsSubmenuOpen, setIsTeamsSubmenuOpen] = useState(false);
+  const [teamsSubmenuFlipLeft, setTeamsSubmenuFlipLeft] = useState(false);
   const [plusMenuDirection, setPlusMenuDirection] = useState<"up" | "down">("down");
   const [plusMenuMaxHeight, setPlusMenuMaxHeight] = useState<number>(360);
   const [isSwarmMenuOpen, setIsSwarmMenuOpen] = useState(false);
   const [swarmMenuDirection, setSwarmMenuDirection] = useState<"up" | "down">("up");
   const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
   const [contextMenuDirection, setContextMenuDirection] = useState<"up" | "down">("up");
+  const [isSandboxPolicyMenuOpen, setIsSandboxPolicyMenuOpen] = useState(false);
+  const [sandboxPolicyMenuDirection, setSandboxPolicyMenuDirection] = useState<"up" | "down">("up");
   const autocompleteListId = useId();
   const [cursorPosition, setCursorPosition] = useState(initialText.length);
   const [dismissedTriggerKey, setDismissedTriggerKey] = useState<string | null>(null);
@@ -570,6 +585,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const plusButtonRef = useRef<HTMLButtonElement>(null);
   const swarmMenuRef = useRef<HTMLDivElement>(null);
   const contextMenuRef = useRef<HTMLDivElement>(null);
+  const sandboxPolicyMenuRef = useRef<HTMLDivElement>(null);
   const modelHoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const setTextForCurrentDraft = (nextText: string) => {
@@ -728,11 +744,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       !isPlusMenuOpen &&
       !isSwarmMenuOpen &&
       !isContextMenuOpen &&
+      !isSandboxPolicyMenuOpen &&
       !modelHoverCard
     )
       return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
         if (modelHoverCard) {
           setModelHoverCard(null);
         } else if (activeSubmenu) {
@@ -740,11 +759,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         } else if (isModelDropdownOpen) {
           setIsModelDropdownOpen(false);
         } else if (isPlusMenuOpen) {
-          setIsPlusMenuOpen(false);
+          if (isTeamsSubmenuOpen) {
+            setIsTeamsSubmenuOpen(false);
+          } else {
+            setIsPlusMenuOpen(false);
+          }
         } else if (isSwarmMenuOpen) {
           setIsSwarmMenuOpen(false);
         } else if (isContextMenuOpen) {
           setIsContextMenuOpen(false);
+        } else if (isSandboxPolicyMenuOpen) {
+          setIsSandboxPolicyMenuOpen(false);
         }
       }
     };
@@ -755,8 +780,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     isPlusMenuOpen,
     isSwarmMenuOpen,
     isContextMenuOpen,
+    isSandboxPolicyMenuOpen,
     modelHoverCard,
     activeSubmenu,
+    isTeamsSubmenuOpen,
   ]);
 
   // Close dropdown on outside click
@@ -788,12 +815,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         !plusButtonRef.current.contains(e.target as Node)
       ) {
         setIsPlusMenuOpen(false);
+        setIsTeamsSubmenuOpen(false);
       }
     };
-    const handleScroll = () => {
+    const handleScroll = (event: Event) => {
+      if (event.target instanceof Node && plusMenuRef.current?.contains(event.target)) {
+        return;
+      }
       // Keep the mobile popover reachable while the viewport adjusts around the
       // on-screen keyboard; it is fixed to the composer at phone sizes.
-      if (window.innerWidth >= 768) setIsPlusMenuOpen(false);
+      if (window.innerWidth >= 768) {
+        setIsPlusMenuOpen(false);
+        setIsTeamsSubmenuOpen(false);
+      }
     };
     if (isPlusMenuOpen) {
       document.addEventListener("mousedown", handleClickOutside);
@@ -828,6 +862,21 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isContextMenuOpen]);
+
+  // Close sandbox policy menu on outside click
+  useEffect(() => {
+    if (!isSandboxPolicyMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        sandboxPolicyMenuRef.current &&
+        !sandboxPolicyMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsSandboxPolicyMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isSandboxPolicyMenuOpen]);
 
   // Support Cmd+U / Ctrl+U keyboard shortcut to attach files
   useEffect(() => {
@@ -1820,6 +1869,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     e.stopPropagation();
                     if (isPlusMenuOpen) {
                       setIsPlusMenuOpen(false);
+                      setIsTeamsSubmenuOpen(false);
                     } else {
                       const rect = e.currentTarget.getBoundingClientRect();
                       const spaceBelow = window.innerHeight - rect.bottom;
@@ -1833,6 +1883,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setModelHoverCard(null);
                       setIsSwarmMenuOpen(false);
                       setIsContextMenuOpen(false);
+                      setIsSandboxPolicyMenuOpen(false);
+                      setIsTeamsSubmenuOpen(false);
                       if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                       setIsPlusMenuOpen(true);
                     }
@@ -1852,163 +1904,369 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   <Plus size={16} strokeWidth={2} />
                 </button>
 
-                {/* Plus popover menu with boundary flipping and overflow prevention */}
+                {/* Plus popover menu with boundary flipping, overflow prevention, and cascading Teams submenu */}
                 {isPlusMenuOpen &&
                   (() => {
+                    const closePlusMenu = () => {
+                      setIsPlusMenuOpen(false);
+                      setIsTeamsSubmenuOpen(false);
+                    };
+                    const syncTeamsSubmenuSide = () => {
+                      if (!plusMenuRef.current) return;
+                      const rect = plusMenuRef.current.getBoundingClientRect();
+                      const submenuWidth = 242;
+                      setTeamsSubmenuFlipLeft(
+                        rect.right + submenuWidth > window.innerWidth - 8 &&
+                          rect.left >= submenuWidth
+                      );
+                    };
+                    const activeTeamPreset =
+                      teamPresets.find((preset) => preset.id === activeTeamPresetId) ?? null;
+                    const showTeamsItem = Boolean(onSelectTeamPreset || onOpenTeams);
+
                     const menu = (
                       <div
                         ref={plusMenuRef}
                         onClick={(e) => e.stopPropagation()}
-                        style={{ maxHeight: `${plusMenuMaxHeight}px` }}
                         className={`chat-composer-context-menu absolute left-0 max-md:fixed max-md:left-2 max-md:right-2 max-md:top-auto max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:mb-0 max-md:w-auto ${
                           plusMenuDirection === "down" ? "top-full mt-2" : "bottom-full mb-2"
-                        } w-[196px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none text-[var(--text-strong,#161616)]`}
+                        } z-50 text-[12px] select-none text-[var(--text-strong,#161616)]`}
                       >
-                        <button
-                          type="button"
-                          aria-label="Close context menu"
-                          onClick={() => setIsPlusMenuOpen(false)}
-                          className="chat-context-menu-close hidden max-md:flex min-h-11 w-full items-center justify-between border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-2.5 text-sm font-medium text-[var(--text-weak,#5c5c5c)]"
+                        <div
+                          style={{ maxHeight: `${plusMenuMaxHeight}px` }}
+                          className={`${
+                            isTeamsSubmenuOpen ? "max-md:hidden" : ""
+                          } w-[196px] max-md:w-auto max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100`}
                         >
-                          <span>Add to chat</span>
-                          <span aria-hidden="true">×</span>
-                        </button>
+                          <button
+                            type="button"
+                            aria-label="Close context menu"
+                            onClick={closePlusMenu}
+                            className="chat-context-menu-close hidden max-md:flex min-h-11 w-full items-center justify-between border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-2.5 text-sm font-medium text-[var(--text-weak,#5c5c5c)]"
+                          >
+                            <span>Add to chat</span>
+                            <span aria-hidden="true">×</span>
+                          </button>
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsPlusMenuOpen(false);
-                            fileInputRef.current?.click();
-                          }}
-                          className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                        >
-                          <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
-                            Images and files
-                          </span>
-                          <span className="text-[11px] font-mono text-[var(--text-muted,#808080)] shrink-0">
-                            ⌘U
-                          </span>
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              closePlusMenu();
+                              fileInputRef.current?.click();
+                            }}
+                            className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                          >
+                            <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                              Images and files
+                            </span>
+                            <span className="text-[11px] font-mono text-[var(--text-muted,#808080)] shrink-0">
+                              ⌘U
+                            </span>
+                          </button>
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsPlusMenuOpen(false);
-                            const current = visibleText;
-                            const needsSpace = current.length > 0 && !/\s$/.test(current);
-                            const nextValue = `${current}${needsSpace ? " " : ""}/`;
-                            setTextForCurrentDraft(nextValue);
-                            requestAnimationFrame(() => {
-                              const el = textareaRef.current;
-                              if (!el) return;
-                              el.focus();
-                              el.setSelectionRange(nextValue.length, nextValue.length);
-                              syncCursorFromTextarea(el, true, nextValue);
-                            });
-                          }}
-                          className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                        >
-                          <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
-                            Commands
-                          </span>
-                          <span className="text-[11px] font-mono text-[var(--text-muted,#808080)] shrink-0">
-                            /
-                          </span>
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              closePlusMenu();
+                              const current = visibleText;
+                              const needsSpace = current.length > 0 && !/\s$/.test(current);
+                              const nextValue = `${current}${needsSpace ? " " : ""}/`;
+                              setTextForCurrentDraft(nextValue);
+                              requestAnimationFrame(() => {
+                                const el = textareaRef.current;
+                                if (!el) return;
+                                el.focus();
+                                el.setSelectionRange(nextValue.length, nextValue.length);
+                                syncCursorFromTextarea(el, true, nextValue);
+                              });
+                            }}
+                            className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                          >
+                            <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                              Commands
+                            </span>
+                            <span className="text-[11px] font-mono text-[var(--text-muted,#808080)] shrink-0">
+                              /
+                            </span>
+                          </button>
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsPlusMenuOpen(false);
-                            const current = visibleText;
-                            const needsSpace = current.length > 0 && !/\s$/.test(current);
-                            const nextValue = `${current}${needsSpace ? " " : ""}@`;
-                            setTextForCurrentDraft(nextValue);
-                            requestAnimationFrame(() => {
-                              const el = textareaRef.current;
-                              if (!el) return;
-                              el.focus();
-                              el.setSelectionRange(nextValue.length, nextValue.length);
-                              syncCursorFromTextarea(el, true, nextValue);
-                            });
-                          }}
-                          className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                        >
-                          <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
-                            Context
-                          </span>
-                          <span className="text-[11px] font-mono text-[var(--text-muted,#808080)] shrink-0">
-                            @
-                          </span>
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              closePlusMenu();
+                              const current = visibleText;
+                              const needsSpace = current.length > 0 && !/\s$/.test(current);
+                              const nextValue = `${current}${needsSpace ? " " : ""}@`;
+                              setTextForCurrentDraft(nextValue);
+                              requestAnimationFrame(() => {
+                                const el = textareaRef.current;
+                                if (!el) return;
+                                el.focus();
+                                el.setSelectionRange(nextValue.length, nextValue.length);
+                                syncCursorFromTextarea(el, true, nextValue);
+                              });
+                            }}
+                            className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                          >
+                            <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                              Context
+                            </span>
+                            <span className="text-[11px] font-mono text-[var(--text-muted,#808080)] shrink-0">
+                              @
+                            </span>
+                          </button>
 
-                        <button
-                          type="button"
-                          aria-pressed={isDictating}
-                          onClick={() => {
-                            setIsPlusMenuOpen(false);
-                            toggleDictation();
-                          }}
-                          className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b5cf6]"
-                        >
-                          <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
-                            {isDictating ? "Stop dictation" : "Dictate"}
-                          </span>
-                        </button>
+                          <button
+                            type="button"
+                            aria-pressed={isDictating}
+                            onClick={() => {
+                              closePlusMenu();
+                              toggleDictation();
+                            }}
+                            className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b5cf6]"
+                          >
+                            <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                              {isDictating ? "Stop dictation" : "Dictate"}
+                            </span>
+                          </button>
 
-                        {showContextMeter && contextUsage && (
-                          <>
-                            <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
+                          {showTeamsItem && (
                             <button
                               type="button"
-                              disabled={!contextUsage.isCompacting && !contextUsage.canCompact}
-                              title={
-                                !contextUsage.isCompacting && !contextUsage.canCompact
-                                  ? contextUsage.disabledReason
-                                  : undefined
-                              }
+                              data-testid="plus-menu-teams-trigger"
+                              aria-haspopup="menu"
+                              aria-expanded={isTeamsSubmenuOpen}
                               onClick={() => {
-                                setIsPlusMenuOpen(false);
-                                if (contextUsage.isCompacting) {
-                                  contextUsage.onCancelCompact?.();
-                                } else {
-                                  contextUsage.onCompact();
+                                setIsTeamsSubmenuOpen((prev) => {
+                                  const next = !prev;
+                                  if (next) syncTeamsSubmenuSide();
+                                  return next;
+                                });
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === "ArrowRight") {
+                                  e.preventDefault();
+                                  syncTeamsSubmenuSide();
+                                  setIsTeamsSubmenuOpen(true);
                                 }
                               }}
-                              className="w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                              className={`w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                isTeamsSubmenuOpen
+                                  ? "bg-[var(--surface-inset,#f2f2f2)]"
+                                  : "bg-transparent hover:bg-[var(--surface-raised,#fafafa)]"
+                              }`}
                             >
-                              <div className="flex items-center gap-2 min-w-0">
-                                {contextUsage.isCompacting ? (
-                                  <LoaderCircle
-                                    size={14}
-                                    className="animate-spin text-[var(--text-weak,#5c5c5c)] shrink-0"
-                                    aria-hidden="true"
-                                  />
-                                ) : (
-                                  <Minimize2
-                                    size={14}
-                                    strokeWidth={1.75}
-                                    className="text-[var(--text-weak,#5c5c5c)] group-hover:text-[var(--text-strong,#161616)] shrink-0"
-                                    aria-hidden="true"
-                                  />
-                                )}
-                                <div className="min-w-0">
-                                  <span className="block text-[12px] text-[var(--text-strong,#161616)] font-normal">
-                                    {contextUsage.isCompacting
-                                      ? "Cancel compaction"
-                                      : "Compact context"}
+                              <span className="flex min-w-0 items-center gap-1.5">
+                                <Users
+                                  size={13}
+                                  strokeWidth={1.75}
+                                  aria-hidden="true"
+                                  className="shrink-0 text-[var(--text-weak,#5c5c5c)]"
+                                />
+                                <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                                  Teams
+                                </span>
+                              </span>
+                              <span className="flex shrink-0 items-center gap-1 text-[11px] text-[var(--text-muted,#808080)]">
+                                {activeTeamPreset && (
+                                  <span className="max-w-[68px] truncate font-medium text-[var(--text-strong,#161616)]">
+                                    {activeTeamPreset.name}
                                   </span>
-                                  {!contextUsage.isCompacting &&
-                                    !contextUsage.canCompact &&
-                                    contextUsage.disabledReason && (
-                                      <span className="block truncate text-[10px] text-[var(--text-muted,#808080)]">
-                                        {contextUsage.disabledReason}
-                                      </span>
-                                    )}
-                                </div>
-                              </div>
+                                )}
+                                <ChevronRight size={13} strokeWidth={1.75} aria-hidden="true" />
+                              </span>
                             </button>
-                          </>
+                          )}
+
+                          {sandboxPolicy && onChangeSandboxPolicy && (
+                            <button
+                              type="button"
+                              data-testid="plus-menu-sandbox-policy-toggle"
+                              onClick={() => {
+                                onChangeSandboxPolicy(sandboxPolicy === "ask" ? "auto" : "ask");
+                                closePlusMenu();
+                              }}
+                              className="sm:hidden w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                            >
+                              <span className="text-[13px] font-[420] text-[var(--text-base,#2c2c2c)] group-hover:text-[var(--text-strong,#161616)]">
+                                Edit approvals
+                              </span>
+                              <span className="text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] shrink-0">
+                                {sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}
+                              </span>
+                            </button>
+                          )}
+
+                          {showContextMeter && contextUsage && (
+                            <>
+                              <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
+                              <button
+                                type="button"
+                                disabled={!contextUsage.isCompacting && !contextUsage.canCompact}
+                                title={
+                                  !contextUsage.isCompacting && !contextUsage.canCompact
+                                    ? contextUsage.disabledReason
+                                    : undefined
+                                }
+                                onClick={() => {
+                                  closePlusMenu();
+                                  if (contextUsage.isCompacting) {
+                                    contextUsage.onCancelCompact?.();
+                                  } else {
+                                    contextUsage.onCompact();
+                                  }
+                                }}
+                                className="w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  {contextUsage.isCompacting ? (
+                                    <LoaderCircle
+                                      size={14}
+                                      className="animate-spin text-[var(--text-weak,#5c5c5c)] shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                  ) : (
+                                    <Minimize2
+                                      size={14}
+                                      strokeWidth={1.75}
+                                      className="text-[var(--text-weak,#5c5c5c)] group-hover:text-[var(--text-strong,#161616)] shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                  <div className="min-w-0">
+                                    <span className="block text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                                      {contextUsage.isCompacting
+                                        ? "Cancel compaction"
+                                        : "Compact context"}
+                                    </span>
+                                    {!contextUsage.isCompacting &&
+                                      !contextUsage.canCompact &&
+                                      contextUsage.disabledReason && (
+                                        <span className="block truncate text-[10px] text-[var(--text-muted,#808080)]">
+                                          {contextUsage.disabledReason}
+                                        </span>
+                                      )}
+                                  </div>
+                                </div>
+                              </button>
+                            </>
+                          )}
+                        </div>
+
+                        {showTeamsItem && isTeamsSubmenuOpen && (
+                          <div
+                            role="menu"
+                            aria-label="Select team"
+                            data-testid="plus-menu-teams-submenu"
+                            onKeyDown={(e) => {
+                              if (e.key === "ArrowLeft") {
+                                e.preventDefault();
+                                setIsTeamsSubmenuOpen(false);
+                              }
+                            }}
+                            style={{ maxHeight: `${plusMenuMaxHeight}px` }}
+                            className={`md:absolute ${
+                              teamsSubmenuFlipLeft
+                                ? "md:right-[calc(100%+6px)]"
+                                : "md:left-[calc(100%+6px)]"
+                            } ${
+                              plusMenuDirection === "down" ? "md:top-0" : "md:bottom-0"
+                            } w-full md:w-[236px] max-md:max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setIsTeamsSubmenuOpen(false)}
+                              className="hidden max-md:flex min-h-11 w-full items-center gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-2.5 text-sm font-medium text-[var(--text-weak,#5c5c5c)]"
+                            >
+                              <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
+                              <span>Teams</span>
+                            </button>
+
+                            <div className="hidden md:flex items-center justify-between px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted,#808080)]">
+                              <span>Select team</span>
+                              <span className="tabular-nums">{teamPresets.length}</span>
+                            </div>
+
+                            {teamPresets.length === 0 ? (
+                              <div className="px-2.5 py-2 text-[11.5px] text-[var(--text-muted,#808080)]">
+                                No teams created yet.
+                              </div>
+                            ) : (
+                              teamPresets.map((preset) => {
+                                const isActive = preset.id === activeTeamPresetId;
+                                const memberCount = preset.members.length;
+                                return (
+                                  <button
+                                    key={preset.id}
+                                    type="button"
+                                    role="menuitemradio"
+                                    aria-checked={isActive}
+                                    data-testid={`plus-menu-team-option-${preset.id}`}
+                                    onClick={() => {
+                                      onSelectTeamPreset?.(isActive ? null : preset.id);
+                                      closePlusMenu();
+                                    }}
+                                    className={`w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                      isActive
+                                        ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
+                                        : "bg-transparent hover:bg-[var(--surface-raised,#fafafa)] text-[var(--text-strong,#161616)]"
+                                    }`}
+                                  >
+                                    <div className="min-w-0 flex-1">
+                                      <div className="truncate text-[12px]">{preset.name}</div>
+                                      <div className="text-[10.5px] font-normal text-[var(--text-muted,#808080)] tabular-nums">
+                                        {memberCount} {memberCount === 1 ? "member" : "members"}
+                                      </div>
+                                    </div>
+                                    {isActive && (
+                                      <Check
+                                        size={13}
+                                        strokeWidth={2.2}
+                                        aria-hidden="true"
+                                        className="shrink-0 text-[var(--text-strong,#161616)]"
+                                      />
+                                    )}
+                                  </button>
+                                );
+                              })
+                            )}
+
+                            {activeTeamPreset && onSelectTeamPreset && (
+                              <>
+                                <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
+                                <button
+                                  type="button"
+                                  role="menuitem"
+                                  data-testid="plus-menu-team-clear"
+                                  onClick={() => {
+                                    onSelectTeamPreset(null);
+                                    closePlusMenu();
+                                  }}
+                                  className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between text-[12px] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0 bg-transparent"
+                                >
+                                  <span>Clear active team</span>
+                                </button>
+                              </>
+                            )}
+
+                            {onOpenTeams && (
+                              <>
+                                <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
+                                <button
+                                  type="button"
+                                  role="menuitem"
+                                  data-testid="plus-menu-manage-teams"
+                                  onClick={() => {
+                                    closePlusMenu();
+                                    onOpenTeams();
+                                  }}
+                                  className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between text-[12px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent"
+                                >
+                                  <span>Manage teams…</span>
+                                </button>
+                              </>
+                            )}
+                          </div>
                         )}
                       </div>
                     );
@@ -2044,6 +2302,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         setModelHoverCard(null);
                         setIsPlusMenuOpen(false);
                         setIsContextMenuOpen(false);
+                        setIsSandboxPolicyMenuOpen(false);
                         if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                         setIsSwarmMenuOpen(true);
                       }
@@ -2170,6 +2429,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setIsPlusMenuOpen(false);
                       setIsSwarmMenuOpen(false);
                       setIsContextMenuOpen(false);
+                      setIsSandboxPolicyMenuOpen(false);
                       if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                       setIsModelDropdownOpen(true);
                       setActiveSubmenu(null);
@@ -2617,29 +2877,115 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               </div>
 
               {sandboxPolicy && onChangeSandboxPolicy && (
-                <button
-                  type="button"
-                  data-testid="chat-sandbox-policy-pill"
-                  onClick={() => onChangeSandboxPolicy(sandboxPolicy === "ask" ? "auto" : "ask")}
-                  aria-pressed={sandboxPolicy === "auto"}
-                  aria-label={
-                    sandboxPolicy === "ask"
-                      ? "Approval gate: Ask before workspace edits"
-                      : "Approval gate: Auto-approve workspace edits"
-                  }
-                  title={
-                    sandboxPolicy === "ask"
-                      ? "Ask before consequential edits (click to auto-approve)"
-                      : "Auto-approving edits for this session (click to ask first)"
-                  }
-                  className={`hidden sm:inline-flex h-[28px] shrink-0 items-center gap-1 rounded-[6px] px-2 py-1 text-[11.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer ${
-                    sandboxPolicy === "auto"
-                      ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                      : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                  }`}
-                >
-                  <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
-                </button>
+                <div className="hidden sm:block relative shrink-0" ref={sandboxPolicyMenuRef}>
+                  <button
+                    type="button"
+                    data-testid="chat-sandbox-policy-pill"
+                    aria-haspopup="menu"
+                    aria-expanded={isSandboxPolicyMenuOpen}
+                    aria-label={
+                      sandboxPolicy === "ask"
+                        ? "Approval gate: Ask before workspace edits"
+                        : "Approval gate: Auto-approve workspace edits"
+                    }
+                    title={
+                      sandboxPolicy === "ask"
+                        ? "Ask before file or workspace edits"
+                        : "Auto-approve file or workspace edits for this session"
+                    }
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isSandboxPolicyMenuOpen) {
+                        setIsSandboxPolicyMenuOpen(false);
+                      } else {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const spaceBelow = window.innerHeight - rect.bottom;
+                        const spaceAbove = rect.top;
+                        setSandboxPolicyMenuDirection(
+                          spaceBelow < 160 && spaceAbove > spaceBelow ? "up" : "down"
+                        );
+                        setIsModelDropdownOpen(false);
+                        setActiveSubmenu(null);
+                        setModelHoverCard(null);
+                        setIsPlusMenuOpen(false);
+                        setIsSwarmMenuOpen(false);
+                        setIsContextMenuOpen(false);
+                        if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
+                        setIsSandboxPolicyMenuOpen(true);
+                      }
+                    }}
+                    className={`h-[28px] shrink-0 inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-[13px] leading-[20px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer ${
+                      sandboxPolicy === "auto"
+                        ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                        : isSandboxPolicyMenuOpen
+                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-[440]"
+                          : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                    }`}
+                  >
+                    <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
+                  </button>
+
+                  {isSandboxPolicyMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Edit approval policy"
+                      onClick={(e) => e.stopPropagation()}
+                      className={`absolute right-0 w-56 rounded-[4px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] p-0.5 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none ${
+                        sandboxPolicyMenuDirection === "up" ? "bottom-full mb-2" : "top-full mt-2"
+                      }`}
+                    >
+                      {[
+                        {
+                          value: "ask" as const,
+                          label: "Ask edits",
+                          description: "Ask before file or workspace edits",
+                        },
+                        {
+                          value: "auto" as const,
+                          label: "Auto edits",
+                          description: "Auto-approve edits for this session",
+                        },
+                      ].map((option) => {
+                        const isActive = sandboxPolicy === option.value;
+                        return (
+                          <button
+                            key={option.value}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={isActive}
+                            data-testid={`sandbox-policy-option-${option.value}`}
+                            onClick={() => {
+                              onChangeSandboxPolicy(option.value);
+                              setIsSandboxPolicyMenuOpen(false);
+                            }}
+                            className={`w-full text-left px-2 py-1.5 rounded-[3px] flex items-start justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                              isActive
+                                ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                                : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                                {option.label}
+                              </div>
+                              <div className="text-[11px] text-[var(--text-weak,#5c5c5c)] leading-[15px]">
+                                {option.description}
+                              </div>
+                            </div>
+                            {isActive && (
+                              <Check
+                                size={13}
+                                strokeWidth={2}
+                                className="shrink-0 mt-0.5 text-[var(--text-strong,#161616)]"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               )}
 
               {showContextMeter && contextUsage && contextMeter && (
@@ -2667,6 +3013,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         setModelHoverCard(null);
                         setIsPlusMenuOpen(false);
                         setIsSwarmMenuOpen(false);
+                        setIsSandboxPolicyMenuOpen(false);
                         if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                         setIsContextMenuOpen(true);
                       }

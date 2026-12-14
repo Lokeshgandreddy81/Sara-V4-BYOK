@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   createEmptySessionMeta,
   loadPersistedSessionMeta,
+  resolveSessionSandboxPolicy,
+  resolveSessionSwarmMode,
   savePersistedSessionMeta,
 } from "./sessionMetaStorage";
 
@@ -69,6 +71,14 @@ test("savePersistedSessionMeta and loadPersistedSessionMeta isolate accounts and
           redo: [],
         },
       },
+      sandboxPolicyBySession: {
+        "conv-parent": "auto" as const,
+      },
+      swarmModeBySession: {
+        "conv-parent": "plan" as const,
+      },
+      defaultSandboxPolicy: "auto" as const,
+      defaultSwarmMode: "swarm" as const,
     };
     savePersistedSessionMeta("user-1", user1Meta);
 
@@ -80,4 +90,54 @@ test("savePersistedSessionMeta and loadPersistedSessionMeta isolate accounts and
       value: originalWindow,
     });
   }
+});
+
+test("loadPersistedSessionMeta sanitizes invalid sandboxPolicy and swarmMode entries", () => {
+  const originalWindow = (globalThis as { window?: unknown }).window;
+  const storage = createMemoryStorage();
+  storage.setItem(
+    "sara.chat.sessionMeta.v1:user-1",
+    JSON.stringify({
+      sandboxPolicyBySession: {
+        "conv-1": "auto",
+        "conv-2": "invalid-policy",
+      },
+      swarmModeBySession: {
+        "conv-1": "off",
+        "conv-2": "turbo-unknown",
+      },
+      defaultSandboxPolicy: "bogus",
+      defaultSwarmMode: "bogus",
+    })
+  );
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    value: { localStorage: storage },
+  });
+  try {
+    const loaded = loadPersistedSessionMeta("user-1");
+    assert.deepEqual(loaded.sandboxPolicyBySession, { "conv-1": "auto" });
+    assert.deepEqual(loaded.swarmModeBySession, { "conv-1": "off" });
+    assert.equal(loaded.defaultSandboxPolicy, "ask");
+    assert.equal(loaded.defaultSwarmMode, "auto");
+  } finally {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: originalWindow,
+    });
+  }
+});
+
+test("resolveSessionSandboxPolicy and resolveSessionSwarmMode prefer session override then default", () => {
+  const meta = {
+    sandboxPolicyBySession: { "conv-a": "auto" as const },
+    swarmModeBySession: { "conv-a": "plan" as const },
+    defaultSandboxPolicy: "ask" as const,
+    defaultSwarmMode: "swarm" as const,
+  };
+
+  assert.equal(resolveSessionSandboxPolicy(meta, "conv-a"), "auto");
+  assert.equal(resolveSessionSandboxPolicy(meta, "conv-b"), "ask");
+  assert.equal(resolveSessionSwarmMode(meta, "conv-a"), "plan");
+  assert.equal(resolveSessionSwarmMode(meta, "conv-b"), "swarm");
 });
