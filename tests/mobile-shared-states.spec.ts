@@ -138,30 +138,31 @@ test.describe("shared mobile loading, intro, and error states", () => {
     page,
   }) => {
     await installPageFixtures(page);
+    const projectsHeading = page.getByRole("heading", { name: "Projects" }).first();
+    // The dev server compiles the Projects page on first request; doing that once up
+    // front keeps compile time out of the per-viewport waits below.
+    await page.goto("/projects", { waitUntil: "domcontentloaded" });
+    await expect(projectsHeading).toBeVisible({ timeout: 30_000 });
+    const chunkMatcher = (url: URL) =>
+      new URL(url).pathname.endsWith("/features/projects/pages/ProjectsPage/index.ts");
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
       let releaseImport!: () => void;
       const waitingForRelease = new Promise<void>((resolve) => {
         releaseImport = resolve;
       });
-      let releaseRoute!: () => void;
-      const routeFinished = new Promise<void>((resolve) => {
-        releaseRoute = resolve;
-      });
-      const chunkMatcher = (url: URL) =>
-        new URL(url).pathname.endsWith("/features/projects/pages/ProjectsPage/index.ts");
       await page.route(chunkMatcher, async (route) => {
         await waitingForRelease;
-        await route.continue();
-        releaseRoute();
+        // A held request can be cancelled by navigation or a dev-server reload;
+        // continuing it then throws, and the page simply requests the chunk again.
+        await route.continue().catch(() => undefined);
       });
       await page.goto("/projects", { waitUntil: "commit" });
-      await expect(page.getByLabel("Loading projects")).toBeVisible();
+      await expect(page.getByLabel("Loading projects")).toBeVisible({ timeout: 15_000 });
       await inspectState(page, viewport.width, `projects-loading-${viewport.name}`);
       releaseImport();
-      await routeFinished;
-      await expect(page.getByRole("heading", { name: "Projects" }).first()).toBeVisible();
       await page.unroute(chunkMatcher);
+      await expect(projectsHeading).toBeVisible({ timeout: 15_000 });
     }
   });
 
