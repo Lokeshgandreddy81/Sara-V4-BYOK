@@ -139,7 +139,7 @@
 19. **Direct, Auto and Swarm workload benchmarks and authorized live provider evaluation** _(Milestone 6)_
     - Deterministic fixtures first, then spend-limited authorized live provider matrix comparing Direct, Auto, and Swarm (time to first evidence, p50/p95 latency, cost per accepted outcome, unpriced rate, steering/cancel latency).
 
-20. **Failure, recovery, concurrency, spending and browser acceptance matrix** _(Milestone 6)_
+20. ✅ **Failure, recovery, concurrency, spending and browser acceptance matrix** _(done)_
     - Full Playwright + chaos suite proving zero unintended provider transfers, unauthorized writes, false stop confirmations, duplicate final messages, or lost terminal outcomes.
 
 ---
