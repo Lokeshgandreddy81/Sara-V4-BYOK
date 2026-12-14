@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Check, Circle, GitBranch, LayoutGrid, Maximize2, Minimize2, X } from "lucide-react";
+import { Check, Circle, GitBranch, LayoutGrid, X } from "lucide-react";
 import type { ChatSubagentNode, ChatSwarmState } from "@charan-interiors/contracts";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 
@@ -241,26 +241,6 @@ export function AgentWorkspaceLayoutMenu({
         }`}
       >
         <LayoutGrid size={14} strokeWidth={1.8} aria-hidden="true" />
-      </button>
-
-      <button
-        type="button"
-        data-testid="agent-layout-full-toggle"
-        aria-pressed={layout === "full"}
-        aria-label={layout === "full" ? "Restore split view" : "Expand agents full width"}
-        title={layout === "full" ? "Restore split view" : "Expand agents full width"}
-        onClick={() => onChangeLayout(layout === "full" ? "auto" : "full")}
-        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 ${
-          layout === "full"
-            ? "bg-neutral-100 text-neutral-900"
-            : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-        }`}
-      >
-        {layout === "full" ? (
-          <Minimize2 size={13.5} strokeWidth={1.85} aria-hidden="true" />
-        ) : (
-          <Maximize2 size={13.5} strokeWidth={1.85} aria-hidden="true" />
-        )}
       </button>
 
       {isOpen && (

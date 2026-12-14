@@ -2074,7 +2074,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       role="menu"
                       aria-label="Routing mode"
                       onClick={(e) => e.stopPropagation()}
-                      className={`absolute left-0 w-56 rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none max-md:fixed max-md:left-2 max-md:right-2 max-md:top-auto max-md:w-auto max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:mb-0 ${
+                      className={`absolute left-0 w-36 rounded-[4px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] p-0.5 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none max-md:fixed max-md:left-2 max-md:right-2 max-md:top-auto max-md:w-auto max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:mb-0 ${
                         swarmMenuDirection === "up" ? "bottom-full mb-2" : "top-full mt-2"
                       }`}
                     >
@@ -2090,7 +2090,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                               onChangeSwarmMode?.(option.mode);
                               setIsSwarmMenuOpen(false);
                             }}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2.5 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                            className={`w-full text-left px-2 py-1 rounded-[3px] flex items-center justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
                               isActive
                                 ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
                                 : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
