@@ -2830,6 +2830,17 @@ export function createSubagentToolCoordinator(
             ...(resolvedTargetProvider ? { provider: resolvedTargetProvider } : {}),
           });
       const resolvedModel = modelResolution.upstreamModelId;
+      // A child spawned by a team-routed member stays on that member's provider, so it
+      // reuses the member's pre-validated BYOK route instead of the lead's credential.
+      const routeCredential: ManagedSubagentInstance["routeCredential"] = matchedTeamRoute
+        ? {
+            provider: matchedTeamRoute.providerId,
+            apiKey: matchedTeamRoute.apiKey,
+            baseUrl: matchedTeamRoute.baseUrl,
+          }
+        : parentInstance?.routeCredential?.provider === modelResolution.providerId
+          ? parentInstance.routeCredential
+          : undefined;
       if (hardDollarMode && modelResolution.pricingStatus === "unpriced") {
         const bound = await resolveOrRequestRateBound({
           modelId: resolvedModel,
@@ -3000,15 +3011,7 @@ export function createSubagentToolCoordinator(
         wakeupWaiters: new Set(),
         completionWaiters: new Set(),
         ...(input["_suppressParentWakeup"] === true ? { suppressParentWakeup: true } : {}),
-        ...(matchedTeamRoute
-          ? {
-              routeCredential: {
-                provider: matchedTeamRoute.providerId,
-                apiKey: matchedTeamRoute.apiKey,
-                baseUrl: matchedTeamRoute.baseUrl,
-              },
-            }
-          : {}),
+        ...(routeCredential ? { routeCredential } : {}),
         contextManifest: {
           workspaceMode: workspaceHandle.provenance.mode,
           ...(workspaceHandle.provenance.baseRevision

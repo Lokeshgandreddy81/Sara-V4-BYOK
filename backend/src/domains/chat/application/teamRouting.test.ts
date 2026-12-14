@@ -15,6 +15,8 @@ import {
 const isolatedDir = fs.mkdtempSync(path.join(os.tmpdir(), "sara-team-routing-"));
 process.env["CHAT_DB_PATH"] = path.join(isolatedDir, "chat.sqlite");
 process.env["SANDBOX_BASE_DIR"] = path.join(isolatedDir, "sandboxes");
+// Keep the vault's encryption key out of the real ~/.local/share/openedup.
+process.env["KEY_STORAGE_DIR"] = path.join(isolatedDir, "keys");
 
 const { handleChat, handleChatStream } = await import("../http/chat.controller.js");
 const { TeamPresetRepository } = await import("../repositories/teamPresetRepository.js");
@@ -539,5 +541,171 @@ test("handleChat and handleChatStream fail before any provider call when a team 
     globalThis.fetch = prevFetch;
     await deleteProviderCredential(ownerId, "openai").catch(() => undefined);
     await deleteProviderCredential(otherUserId, "openai").catch(() => undefined);
+  }
+});
+
+test("a child spawned by a team-routed member reuses that member's validated provider route", async () => {
+  const prevFetch = globalThis.fetch;
+  const userId = `team-nested-user-${randomUUID().slice(0, 8)}`;
+  const openaiKey = "sk-openai-nested-route-12345";
+  const anthropicKey = "sk-ant-nested-route-67890";
+  const openaiModelId = "gpt-6.2-sol";
+  const openaiUpstream = MODEL_REGISTRY[openaiModelId]!.upstreamModelId;
+  const openaiBaseUrl = "https://93.184.216.36/v1";
+  const anthropicBaseUrl = "https://93.184.216.37/v1";
+  const nestedPrompt = "Check the nested detail.";
+  const anthropicCalls: Array<{ key: string | null; body: string }> = [];
+  let leadCallCount = 0;
+
+  const anthropicText = (text: string) =>
+    new Response(
+      JSON.stringify({
+        id: `msg_${randomUUID().slice(0, 8)}`,
+        type: "message",
+        role: "assistant",
+        model: "claude",
+        content: [{ type: "text", text }],
+        stop_reason: "end_turn",
+        usage: { input_tokens: 40, output_tokens: 10 },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } }
+    );
+  const openaiMessage = (message: Record<string, unknown>, finishReason: string) =>
+    new Response(
+      JSON.stringify({
+        id: `chatcmpl_${randomUUID().slice(0, 8)}`,
+        model: openaiUpstream,
+        choices: [{ index: 0, message, finish_reason: finishReason }],
+        usage: { prompt_tokens: 50, completion_tokens: 20, total_tokens: 70 },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } }
+    );
+
+  try {
+    await saveProviderCredential(userId, "openai", { apiKey: openaiKey, baseUrl: openaiBaseUrl });
+    await saveProviderCredential(userId, "anthropic", {
+      apiKey: anthropicKey,
+      baseUrl: anthropicBaseUrl,
+    });
+    const conv = await new ConversationRepository().create(
+      userId,
+      "Nested Team Run",
+      openaiModelId
+    );
+    // Two "self" members make a bare TypeName ambiguous, so the nested child matches no member.
+    const preset = await new TeamPresetRepository().create(userId, {
+      name: "Nested Squad",
+      description: "",
+      projectId: null,
+      members: [
+        {
+          id: "ant-coordinator",
+          name: "Anthropic Coordinator",
+          typeName: "self",
+          role: "Sub Coordinator",
+          objective: "Delegate one detail check.",
+          providerId: "anthropic",
+          modelId: "claude-sonnet-5.5",
+        },
+        {
+          id: "openai-helper",
+          name: "OpenAI Helper",
+          typeName: "self",
+          role: "Helper",
+          objective: "Help when asked.",
+          providerId: "openai",
+          modelId: openaiModelId,
+        },
+      ],
+    });
+
+    globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+      const url =
+        typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      const raw = typeof init?.body === "string" ? init.body : "{}";
+      if (url.startsWith(anthropicBaseUrl)) {
+        anthropicCalls.push({ key: new Headers(init?.headers).get("x-api-key"), body: raw });
+        if (raw.includes("tool_result")) return anthropicText("Coordinator done.");
+        if (raw.includes(nestedPrompt)) return anthropicText("Nested detail checked.");
+        return new Response(
+          JSON.stringify({
+            id: "msg_ant_tool",
+            type: "message",
+            role: "assistant",
+            model: "claude",
+            content: [
+              {
+                type: "tool_use",
+                id: "toolu_nested_1",
+                name: "invoke_subagent",
+                input: { TypeName: "self", Role: "Nested Checker", Prompt: nestedPrompt },
+              },
+            ],
+            stop_reason: "tool_use",
+            usage: { input_tokens: 40, output_tokens: 10 },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } }
+        );
+      }
+      leadCallCount += 1;
+      if (leadCallCount === 1) {
+        return openaiMessage(
+          {
+            role: "assistant",
+            content: null,
+            tool_calls: [
+              {
+                id: "call_coord_1",
+                type: "function",
+                function: {
+                  name: "invoke_subagent",
+                  arguments: JSON.stringify({
+                    TypeName: "self",
+                    Role: "Sub Coordinator",
+                    TeamMemberId: "ant-coordinator",
+                    Prompt: "Coordinate the detail check.",
+                  }),
+                },
+              },
+            ],
+          },
+          "tool_calls"
+        );
+      }
+      return openaiMessage({ role: "assistant", content: "Nested run finished." }, "stop");
+    }) as typeof fetch;
+
+    const res = createMockRes();
+    await handleChat(
+      createMockReq({
+        uid: userId,
+        body: {
+          conversationId: conv.id,
+          model: openaiModelId,
+          teamPresetId: preset.id,
+          messages: [{ role: "user", content: "Run the nested squad." }],
+        },
+      }),
+      res,
+      () => undefined
+    );
+    assert.equal(res.getStatus(), 200, `Unexpected response: ${JSON.stringify(res.getBody())}`);
+
+    const nestedCall = anthropicCalls.find(
+      (call) => call.body.includes(nestedPrompt) && !call.body.includes("tool_use")
+    );
+    assert.ok(nestedCall, "Expected the nested child to call Anthropic");
+    assert.equal(nestedCall.key, anthropicKey);
+
+    // Nested runs are not projected into swarmState, so the upstream call is the evidence:
+    // without the inherited route the child fails with MISSING_API_KEY before calling out.
+    assert.match(
+      String((res.getBody() as { content?: string }).content ?? ""),
+      /Nested run finished/
+    );
+  } finally {
+    globalThis.fetch = prevFetch;
+    await deleteProviderCredential(userId, "openai").catch(() => undefined);
+    await deleteProviderCredential(userId, "anthropic").catch(() => undefined);
   }
 });
