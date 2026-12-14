@@ -15,6 +15,7 @@ registerHooks({
 });
 
 const { AgentSwarmPanel } = await import("./AgentSwarmPanel.js");
+const { SwarmDependencyGraph } = await import("./SwarmDependencyGraph.js");
 
 function renderSwarm(swarm: ChatSwarmState, props: Record<string, unknown> = {}) {
   return renderToStaticMarkup(createElement(AgentSwarmPanel, { swarm, ...props }));
@@ -350,4 +351,55 @@ test("the compact task list shows status buckets, model tags and inline stop and
   assert.equal((markup.match(/data-testid="chat-agent-retry"/g) ?? []).length, 1);
   assert.match(markup, /aria-label="Retry Late Worker"/);
   assert.doesNotMatch(markup, /Hidden objective/);
+});
+
+test("swarm panel defaults to the compact list and offers list, graph and split views", () => {
+  const swarm: ChatSwarmState = {
+    swarmId: "graph-run",
+    goal: "Ship",
+    phase: "deliberating",
+    agents: [
+      { id: "a", name: "Researcher", role: "R", objective: "o", status: "completed" },
+      { id: "b", name: "Writer", role: "W", objective: "o", status: "running", handoffFrom: ["a"] },
+    ],
+    messages: [],
+    toolEvents: [],
+  };
+  const markup = renderToStaticMarkup(createElement(AgentSwarmPanel, { swarm }));
+  assert.match(markup, /data-testid="compact-task-list"/);
+  assert.doesNotMatch(markup, /swarm-dependency-graph/);
+  assert.match(markup, /data-testid="swarm-view-list" aria-pressed="true"/);
+  assert.match(markup, /data-testid="swarm-view-graph" aria-pressed="false"/);
+  assert.match(markup, /data-testid="swarm-view-split"/);
+});
+
+test("dependency graph renders one button per agent and an edge per handoff", () => {
+  const markup = renderToStaticMarkup(
+    createElement(SwarmDependencyGraph, {
+      agents: [
+        { id: "a", name: "Researcher", role: "R", objective: "o", status: "completed" },
+        {
+          id: "b",
+          name: "Writer",
+          role: "W",
+          objective: "o",
+          status: "failed",
+          handoffFrom: ["a"],
+        },
+      ],
+      activeAgentId: "b",
+      onSelectAgent: () => undefined,
+    })
+  );
+  const nodes = [
+    ...markup.matchAll(
+      /data-testid="swarm-graph-node" data-agent-id="(\w)" data-status-bucket="(\w+)" aria-pressed="(\w+)"/g
+    ),
+  ].map((m) => [m[1], m[2], m[3]]);
+  assert.deepEqual(nodes, [
+    ["a", "finished", "false"],
+    ["b", "interrupted", "true"],
+  ]);
+  assert.match(markup, /data-testid="swarm-graph-edge" data-from="a" data-to="b"/);
+  assert.match(markup, /aria-label="Open Writer preview · Interrupted"/);
 });
