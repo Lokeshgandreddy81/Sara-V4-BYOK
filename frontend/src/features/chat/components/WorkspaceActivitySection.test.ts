@@ -71,6 +71,8 @@ test("child sessions list deep-links each row with status, project and age", () 
     markup,
     /data-testid="workspace-filter-interrupted"[^>]*>Interrupted<span class="tabular-nums opacity-70">1</
   );
+  assert.match(markup, /role="group"[^>]*aria-label="Status filter"/);
+  assert.match(markup, /aria-label="Workspace activity"/);
 });
 
 test("initial status and project filters narrow the list", () => {

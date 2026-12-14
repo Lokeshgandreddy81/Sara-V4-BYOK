@@ -100,4 +100,7 @@ test("ApprovalInboxPanel renders grouped permission and patch review items and h
   assert.match(html, /Reject/);
   assert.match(html, /Unknown provider/);
   assert.match(html, /Unpriced/);
+  assert.match(html, /role="group"[^>]*aria-label="Approval kind filter"/);
+  assert.match(html, /aria-label="Pending approvals"/);
+  assert.match(html, /tabindex="0"[^>]*data-testid="approval-item-permission"/);
 });

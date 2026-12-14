@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   ArrowUp,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Circle,
   CornerDownRight,
   GitBranch,
@@ -152,6 +154,7 @@ export function AgentInspectorDrawer({
   swarm,
   agent,
   onClose,
+  onSelectAgent,
   onMessageAgent,
   childFollowUps = [],
   toolEvents,
@@ -307,6 +310,24 @@ export function AgentInspectorDrawer({
         onClose();
         return;
       }
+      if (
+        !embedded &&
+        onSelectAgent &&
+        swarm.agents.length > 1 &&
+        event.altKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        (event.key === "ArrowLeft" || event.key === "ArrowRight")
+      ) {
+        const idx = swarm.agents.findIndex((item) => item.id === agent.id);
+        if (idx >= 0) {
+          event.preventDefault();
+          const delta = event.key === "ArrowRight" ? 1 : -1;
+          const next = swarm.agents[(idx + delta + swarm.agents.length) % swarm.agents.length]!;
+          onSelectAgent(next.id);
+          return;
+        }
+      }
       if (!isMobileModal || event.key !== "Tab") return;
       const drawer = drawerRef.current;
       if (!drawer) return;
@@ -338,7 +359,7 @@ export function AgentInspectorDrawer({
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [isMobileModal, onClose]);
+  }, [agent.id, embedded, isMobileModal, onClose, onSelectAgent, swarm.agents]);
 
   useEffect(() => {
     if (agent.status !== "running" || typeof agent.startedAt !== "number") return;
@@ -388,6 +409,18 @@ export function AgentInspectorDrawer({
   }, [agent.id, agent.status]);
 
   const titleId = embedded ? `agent-inspector-title-${agent.id}` : "agent-inspector-title";
+  const canSwitchSiblings = !embedded && Boolean(onSelectAgent) && swarm.agents.length > 1;
+  const currentAgentIndex = canSwitchSiblings
+    ? swarm.agents.findIndex((item) => item.id === agent.id)
+    : -1;
+  const prevSiblingAgent =
+    currentAgentIndex >= 0
+      ? swarm.agents[(currentAgentIndex - 1 + swarm.agents.length) % swarm.agents.length]
+      : undefined;
+  const nextSiblingAgent =
+    currentAgentIndex >= 0
+      ? swarm.agents[(currentAgentIndex + 1) % swarm.agents.length]
+      : undefined;
 
   return (
     <aside
@@ -398,10 +431,11 @@ export function AgentInspectorDrawer({
       aria-labelledby={titleId}
       data-testid="agent-inspector-drawer"
       data-agent-id={agent.id}
+      data-mobile-fullscreen={!embedded && isMobileModal ? "true" : undefined}
       className={
         embedded
           ? "flex h-full min-h-0 min-w-0 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
-          : "agent-preview-pane fixed inset-0 z-[70] flex min-h-0 flex-col border-l border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
+          : "agent-preview-pane fixed inset-0 z-[70] flex h-[100dvh] w-full min-h-0 flex-col border-l-0 bg-[var(--surface-base,#ffffff)] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-[var(--text-strong,#161616)] xl:h-auto xl:border-l xl:border-[var(--border-weak,rgba(0,0,0,0.08))] xl:pt-0 xl:pb-0"
       }
     >
       {!embedded && onResizeStart && (
@@ -471,6 +505,34 @@ export function AgentInspectorDrawer({
             </h2>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
+            {canSwitchSiblings && prevSiblingAgent && nextSiblingAgent ? (
+              <div
+                role="group"
+                aria-label="Switch subagent"
+                className="mr-1 flex shrink-0 items-center gap-0.5"
+              >
+                <button
+                  type="button"
+                  data-testid="inspector-prev-agent"
+                  aria-label={`Previous subagent (${prevSiblingAgent.name})`}
+                  title={`Previous: ${prevSiblingAgent.name} (Alt+Left)`}
+                  onClick={() => onSelectAgent?.(prevSiblingAgent.id)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-7 sm:w-7"
+                >
+                  <ChevronLeft size={15} strokeWidth={1.85} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  data-testid="inspector-next-agent"
+                  aria-label={`Next subagent (${nextSiblingAgent.name})`}
+                  title={`Next: ${nextSiblingAgent.name} (Alt+Right)`}
+                  onClick={() => onSelectAgent?.(nextSiblingAgent.id)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-7 sm:w-7"
+                >
+                  <ChevronRight size={15} strokeWidth={1.85} aria-hidden="true" />
+                </button>
+              </div>
+            ) : null}
             {onBranchAgent ? (
               <button
                 type="button"

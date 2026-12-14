@@ -528,6 +528,9 @@ test("compact subagent navbar uses arrow-only back button and omits sibling pill
   assert.doesNotMatch(markup, />Back to chat</);
   assert.doesNotMatch(markup, /aria-label="Child agent sessions"/);
   assert.doesNotMatch(markup, /aria-current="page"/);
+  assert.match(markup, /data-testid="inspector-prev-agent"/);
+  assert.match(markup, /data-testid="inspector-next-agent"/);
+  assert.match(markup, /h-\[100dvh\]/);
 });
 
 test("child session detail pane renders model, context, access, attempts, receipts and branch", () => {

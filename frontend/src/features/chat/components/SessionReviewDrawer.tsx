@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Check, ChevronDown, Code2, Copy, FileCode2, Layers, X } from "lucide-react";
 import type { SubagentPatchPreviewRecord } from "@charan-interiors/contracts";
 import type { TurnDiffItem } from "../state/turnDiffs";
@@ -51,6 +51,17 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
     items.length > 0 &&
     items.every((item) => expandedIds[item.id] ?? focusMessageId === item.messageId);
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onClose();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   const handleCopy = async (item: TurnDiffItem) => {
     if (!item.preview) return;
     try {
@@ -69,7 +80,7 @@ export const SessionReviewDrawer: React.FC<SessionReviewDrawerProps> = ({
       role="region"
       aria-label="Conversation review"
       data-testid="session-review-drawer"
-      className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] text-[var(--text-strong,#161616)] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.12)] md:static md:z-auto md:w-[380px] md:max-w-none md:shrink-0 md:shadow-none"
+      className="fixed inset-0 z-[70] flex h-[100dvh] w-full flex-col border-l-0 bg-[var(--surface-raised,#fafafa)] text-[var(--text-strong,#161616)] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.12)] md:static md:z-auto md:h-auto md:w-[380px] md:shrink-0 md:border-l md:border-[var(--border-weak,rgba(0,0,0,0.08))] md:shadow-none"
     >
       <header className="flex shrink-0 items-center justify-between gap-3 px-5 py-3.5">
         <div className="flex min-w-0 items-center gap-2">

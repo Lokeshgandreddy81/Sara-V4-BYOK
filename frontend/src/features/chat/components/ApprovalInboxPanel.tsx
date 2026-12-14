@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import type { WorkspaceApprovalItem } from "@charan-interiors/contracts";
 import { formatApprovalDestination, formatApprovalSpend } from "../state/approvalInbox";
+import { moveFocusInContainer } from "../state/workspaceKeyboard";
 
 export type ApprovalInboxFilter = "all" | "permission" | "patch_review";
 
@@ -80,7 +81,14 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
 
       {expanded && (
         <div className="space-y-1.5 px-1">
-          <div role="group" aria-label="Approval kind filter" className="flex flex-wrap gap-1">
+          <div
+            role="group"
+            aria-label="Approval kind filter"
+            onKeyDown={(event) =>
+              moveFocusInContainer(event.currentTarget, "button", event, "horizontal")
+            }
+            className="flex flex-wrap gap-1"
+          >
             {(
               [
                 { value: "all", label: "All" },
@@ -117,7 +125,18 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
               No pending approvals match this filter.
             </p>
           ) : (
-            <ol className="space-y-1.5" aria-label="Pending approvals">
+            <ol
+              className="space-y-1.5"
+              aria-label="Pending approvals"
+              onKeyDown={(event) =>
+                moveFocusInContainer(
+                  event.currentTarget,
+                  '[data-testid^="approval-item-"]',
+                  event,
+                  "vertical"
+                )
+              }
+            >
               {visible.map((item) => {
                 const isBusy = busyId === item.id;
                 const shownResources = item.affectedResources.slice(0, 3);
@@ -128,8 +147,9 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                 return (
                   <li
                     key={item.id}
+                    tabIndex={0}
                     data-testid={`approval-item-${item.kind}`}
-                    className="rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 text-[12px]"
+                    className="rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                   >
                     <div className="flex items-center justify-between gap-1.5">
                       <span

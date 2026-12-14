@@ -1,6 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import type { ChatSubagentNode } from "@charan-interiors/contracts";
 import { buildSwarmGraph } from "../state/swarmGraph";
+import { nextGraphNodeId } from "../state/workspaceKeyboard";
 import {
   WORKSPACE_BUCKET_LABELS,
   classifyChildSessionStatusBucket,
@@ -34,6 +35,7 @@ export function SwarmDependencyGraph({
   awaitingApprovalAgentIds?: ReadonlySet<string> | undefined;
   onSelectAgent: (agentId: string, trigger: HTMLButtonElement) => void;
 }) {
+  const graphRef = useRef<HTMLDivElement>(null);
   const graph = useMemo(() => buildSwarmGraph(agents), [agents]);
   if (graph.nodes.length === 0) return null;
   const width = graph.layers * NODE_WIDTH + (graph.layers - 1) * COLUMN_GAP;
@@ -49,6 +51,7 @@ export function SwarmDependencyGraph({
   );
   return (
     <div
+      ref={graphRef}
       role="group"
       aria-label="Subagent dependency graph"
       data-testid="swarm-dependency-graph"
@@ -99,6 +102,17 @@ export function SwarmDependencyGraph({
               aria-pressed={isActive}
               aria-label={`Open ${node.name} preview · ${WORKSPACE_BUCKET_LABELS[bucket]}`}
               onClick={(event) => onSelectAgent(node.id, event.currentTarget)}
+              onKeyDown={(event) => {
+                const nextId = nextGraphNodeId(graph.nodes, node.id, event.key);
+                if (!nextId) return;
+                event.preventDefault();
+                const target = Array.from(
+                  graphRef.current?.querySelectorAll<HTMLButtonElement>(
+                    '[data-testid="swarm-graph-node"]'
+                  ) ?? []
+                ).find((el) => el.dataset.agentId === nextId);
+                target?.focus();
+              }}
               style={{ left: pos.x, top: pos.y, width: NODE_WIDTH, height: NODE_HEIGHT }}
               className={`absolute flex items-center gap-1.5 rounded-full border px-3 text-left text-[12px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 ${
                 isActive

@@ -9,6 +9,7 @@ import {
   type WorkspaceProjectFilter,
   type WorkspaceStatusBucket,
 } from "../state/workspaceNavigation";
+import { moveFocusInContainer } from "../state/workspaceKeyboard";
 
 const MAX_VISIBLE_SESSIONS = 12;
 
@@ -81,7 +82,14 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
       </button>
       {expanded && (
         <div className="space-y-1.5 px-1">
-          <div role="group" aria-label="Status filter" className="flex flex-wrap gap-1">
+          <div
+            role="group"
+            aria-label="Status filter"
+            onKeyDown={(event) =>
+              moveFocusInContainer(event.currentTarget, "button", event, "horizontal")
+            }
+            className="flex flex-wrap gap-1"
+          >
             {WORKSPACE_STATUS_FILTERS.map((filter) => (
               <button
                 key={filter.value}
@@ -128,7 +136,18 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
               No child sessions match these filters.
             </p>
           ) : (
-            <ol className="space-y-0.5" aria-label="Workspace activity">
+            <ol
+              className="space-y-0.5"
+              aria-label="Workspace activity"
+              onKeyDown={(event) =>
+                moveFocusInContainer(
+                  event.currentTarget,
+                  '[data-testid="workspace-session-row"]',
+                  event,
+                  "vertical"
+                )
+              }
+            >
               {visible.map((session) => {
                 const projectLabel = session.projectId
                   ? (projectNames.get(session.projectId) ?? "Project")

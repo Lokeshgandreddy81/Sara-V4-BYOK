@@ -5067,6 +5067,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               swarm={openAgentEntries[0]!.swarm}
               agent={openAgentEntries[0]!.agent}
               onClose={() => handleCloseAgentInspector(openAgentEntries[0]!.agent.id)}
+              onSelectAgent={(agentId) =>
+                setInspectedSubagents([
+                  {
+                    runKey: currentRunKey,
+                    swarmId: openAgentEntries[0]!.swarm.swarmId,
+                    agentId,
+                  },
+                ])
+              }
               headerActions={
                 <AgentWorkspaceLayoutMenu
                   layout={agentWorkspaceLayout}
@@ -5116,7 +5125,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <section
               aria-label="Subagent workspace"
               data-testid="agent-workspace-grid"
-              className={`agent-preview-pane fixed inset-0 z-[70] flex min-h-0 flex-col border-l border-neutral-200 bg-white text-neutral-800 ${
+              className={`agent-preview-pane fixed inset-0 z-[70] flex h-[100dvh] w-full min-h-0 flex-col border-l-0 bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-neutral-800 xl:h-auto xl:border-l xl:border-neutral-200 xl:pt-0 xl:pb-0 ${
                 agentWorkspaceLayout === "full" ? "is-full-workspace" : ""
               }`}
             >

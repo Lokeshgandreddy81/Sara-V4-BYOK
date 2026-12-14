@@ -18,6 +18,7 @@ import {
   type WorkspaceStatusBucket,
 } from "../state/workspaceNavigation";
 import type { SwarmView } from "../state/swarmGraph";
+import { moveFocusInContainer } from "../state/workspaceKeyboard";
 import { SwarmDependencyGraph } from "./SwarmDependencyGraph";
 
 const SWARM_VIEWS: ReadonlyArray<{ value: SwarmView; label: string }> = [
@@ -400,6 +401,9 @@ export function AgentSwarmPanel({
                 <div
                   role="group"
                   aria-label="Subagent view"
+                  onKeyDown={(event) =>
+                    moveFocusInContainer(event.currentTarget, "button", event, "horizontal")
+                  }
                   className="flex items-center justify-end gap-1 pt-1.5"
                 >
                   {SWARM_VIEWS.map((option) => (
@@ -429,6 +433,14 @@ export function AgentSwarmPanel({
                     className="space-y-1.5 pt-1.5"
                     aria-label="Subagents"
                     data-testid="compact-task-list"
+                    onKeyDown={(event) =>
+                      moveFocusInContainer(
+                        event.currentTarget,
+                        '[data-testid="chat-agent-row"]',
+                        event,
+                        "vertical"
+                      )
+                    }
                   >
                     {roster.items.map((agent) => {
                       const stateLabel = statusLabel(agent.status, agent.reviewStatus);
