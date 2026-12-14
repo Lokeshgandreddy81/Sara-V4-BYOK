@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 import {
   createSpecialistBudget,
+  DEFAULT_MAX_RUN_COST_USD,
+  DEFAULT_MAX_RUN_TOKENS,
   normalizeSpecialistUsage,
   type ReserveModelCall,
   type SpecialistUsage,
@@ -236,8 +238,6 @@ const MAX_SUBAGENTS_PER_CONVERSATION = 48;
 const DEFAULT_MAX_CONCURRENT_SUBAGENTS = 8;
 const MAX_HISTORY_MESSAGES = 40;
 const MAX_LIVE_PEER_STEERING_NOTES = 8;
-const DEFAULT_MAX_RUN_TOKENS = 250_000;
-const DEFAULT_MAX_RUN_COST_USD = 2.0;
 
 export const SUBAGENT_TOOL_DEFINITION = {
   name: "Subagent",

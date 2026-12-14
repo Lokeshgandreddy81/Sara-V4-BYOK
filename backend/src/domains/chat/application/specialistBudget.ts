@@ -1,6 +1,9 @@
 import type { ProviderId } from "@charan-interiors/contracts";
 import { resolveCatalogModelPricing, type ModelPricingRates } from "./swarmModelTier.js";
 
+export const DEFAULT_MAX_RUN_TOKENS = 250_000;
+export const DEFAULT_MAX_RUN_COST_USD = 2.0;
+
 export interface SpecialistUsage {
   inputTokens?: number | undefined;
   outputTokens?: number | undefined;

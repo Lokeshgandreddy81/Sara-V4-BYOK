@@ -37,15 +37,27 @@ function makeEntry(
   };
 }
 
-test("readConfiguredSpendBounds returns undefined when no limit is configured", () => {
-  assert.equal(readConfiguredSpendBounds({}), undefined);
-  assert.equal(
+test("readConfiguredSpendBounds returns effective defaults when unset and configured values when set", () => {
+  assert.deepEqual(readConfiguredSpendBounds({}), {
+    hardDollarMode: false,
+    maxRunCostUsd: 2.0,
+    costSource: "default",
+    maxRunTokens: 250_000,
+    tokensSource: "default",
+  });
+  assert.deepEqual(
     readConfiguredSpendBounds({
       SWARM_HARD_DOLLAR_MODE: "false",
       SWARM_MAX_RUN_COST_USD: "0",
       SWARM_MAX_RUN_TOKENS: "-10",
     }),
-    undefined
+    {
+      hardDollarMode: false,
+      maxRunCostUsd: 2.0,
+      costSource: "default",
+      maxRunTokens: 250_000,
+      tokensSource: "default",
+    }
   );
   assert.deepEqual(
     readConfiguredSpendBounds({
@@ -56,7 +68,21 @@ test("readConfiguredSpendBounds returns undefined when no limit is configured", 
     {
       hardDollarMode: true,
       maxRunCostUsd: 3.5,
+      costSource: "configured",
       maxRunTokens: 120000,
+      tokensSource: "configured",
+    }
+  );
+  assert.deepEqual(
+    readConfiguredSpendBounds({
+      SWARM_MAX_RUN_COST_USD: "5",
+    }),
+    {
+      hardDollarMode: false,
+      maxRunCostUsd: 5,
+      costSource: "configured",
+      maxRunTokens: 250_000,
+      tokensSource: "default",
     }
   );
 });
@@ -100,7 +126,13 @@ test("buildWorkspaceSpendDashboard aggregates recorded usage, estimated, billed,
     { ownerId: "user-1", env: {}, limit: 1 }
   );
 
-  assert.equal(dashboard.bounds, undefined);
+  assert.deepEqual(dashboard.bounds, {
+    hardDollarMode: false,
+    maxRunCostUsd: 2.0,
+    costSource: "default",
+    maxRunTokens: 250_000,
+    tokensSource: "default",
+  });
   assert.deepEqual(dashboard.totals, {
     inputTokens: 1_400,
     outputTokens: 700,
@@ -139,5 +171,8 @@ test("buildWorkspaceSpendDashboard omits estimatedCostUsd and billedCostUsd when
   assert.deepEqual(dashboard.bounds, {
     hardDollarMode: false,
     maxRunCostUsd: 2,
+    costSource: "configured",
+    maxRunTokens: 250_000,
+    tokensSource: "default",
   });
 });

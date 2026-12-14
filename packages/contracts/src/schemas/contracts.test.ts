@@ -732,7 +732,9 @@ test("workspace child session and metadata schemas accept rich details and strip
       bounds: {
         hardDollarMode: true,
         maxRunCostUsd: 2.5,
+        costSource: "configured",
         maxRunTokens: 100_000,
+        tokensSource: "configured",
       },
       entries: [
         {

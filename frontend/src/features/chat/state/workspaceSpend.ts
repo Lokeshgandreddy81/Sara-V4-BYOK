@@ -33,13 +33,11 @@ export function formatSpendBounds(bounds: WorkspaceSpendBounds | undefined): str
   if (!bounds) return null;
   const parts: string[] = [];
   if (bounds.hardDollarMode) parts.push("Hard-dollar mode");
-  if (bounds.maxRunCostUsd !== undefined) {
-    parts.push(`$${bounds.maxRunCostUsd.toFixed(2)}/run`);
-  }
-  if (bounds.maxRunTokens !== undefined) {
-    parts.push(`${bounds.maxRunTokens.toLocaleString()} tok/run`);
-  }
-  return parts.length > 0 ? parts.join(" · ") : null;
+  const costLabel = bounds.costSource === "configured" ? "Configured limit" : "Default limit";
+  parts.push(`$${bounds.maxRunCostUsd.toFixed(2)}/run (${costLabel})`);
+  const tokensLabel = bounds.tokensSource === "configured" ? "Configured limit" : "Default limit";
+  parts.push(`${bounds.maxRunTokens.toLocaleString()} tok/run (${tokensLabel})`);
+  return parts.join(" · ");
 }
 
 export function formatSpendDestination(

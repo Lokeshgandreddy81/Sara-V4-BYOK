@@ -102,7 +102,13 @@ export const WorkspaceSpendPanel: React.FC<WorkspaceSpendPanelProps> = ({ spend,
             data-testid="workspace-spend-bounds"
             className="mt-1.5 border-t border-[var(--border-weak,rgba(0,0,0,0.06))] pt-1 text-[10px] text-[var(--text-weak,#5c5c5c)] tabular-nums"
           >
-            Bounds: {boundsLabel}
+            <div>Bounds: {boundsLabel}</div>
+            <div
+              data-testid="workspace-spend-bounds-note"
+              className="mt-0.5 text-[9.5px] text-[var(--text-muted,#808080)]"
+            >
+              Workspace defaults; individual runs (e.g., scheduled tasks) can override.
+            </div>
           </div>
         )}
 

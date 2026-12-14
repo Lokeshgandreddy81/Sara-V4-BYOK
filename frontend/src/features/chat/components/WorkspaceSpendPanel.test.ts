@@ -28,7 +28,7 @@ test("WorkspaceSpendPanel omits itself when there are no runs and never invents 
   assert.equal(formatSpendBounds(undefined), null);
 });
 
-test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and configured bounds only when present", () => {
+test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and default vs configured bounds", () => {
   const unconfigured: WorkspaceSpendDashboard = {
     ownerId: "owner",
     totals: {
@@ -40,6 +40,13 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and config
       measuredRunsCount: 1,
       unpricedRunsCount: 1,
       activeRunsCount: 0,
+    },
+    bounds: {
+      hardDollarMode: false,
+      maxRunCostUsd: 2.0,
+      costSource: "default",
+      maxRunTokens: 250_000,
+      tokensSource: "default",
     },
     entries: [
       {
@@ -63,7 +70,10 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and config
   );
   assert.match(htmlUnconfigured, /500 tok/);
   assert.match(htmlUnconfigured, /Unpriced/);
-  assert.doesNotMatch(htmlUnconfigured, /workspace-spend-bounds/);
+  assert.match(htmlUnconfigured, /workspace-spend-bounds/);
+  assert.match(htmlUnconfigured, /\$2\.00\/run \(Default limit\)/);
+  assert.match(htmlUnconfigured, /250,000 tok\/run \(Default limit\)/);
+  assert.match(htmlUnconfigured, /Workspace defaults; individual runs/);
   assert.doesNotMatch(htmlUnconfigured, /workspace-spend-billed-usd/);
 
   const configured: WorkspaceSpendDashboard = {
@@ -83,7 +93,9 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and config
     bounds: {
       hardDollarMode: true,
       maxRunCostUsd: 1.5,
+      costSource: "configured",
       maxRunTokens: 120000,
+      tokensSource: "configured",
     },
     entries: [
       {
@@ -113,8 +125,8 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and config
   assert.match(htmlConfigured, /\$0\.0050/);
   assert.match(htmlConfigured, /workspace-spend-bounds/);
   assert.match(htmlConfigured, /Hard-dollar mode/);
-  assert.match(htmlConfigured, /\$1\.50\/run/);
-  assert.match(htmlConfigured, /120,000 tok\/run/);
+  assert.match(htmlConfigured, /\$1\.50\/run \(Configured limit\)/);
+  assert.match(htmlConfigured, /120,000 tok\/run \(Configured limit\)/);
   assert.equal(formatSpendUsd(undefined), "Unpriced");
   assert.equal(formatSpendEntryAmount(configured.entries[0]!), "$0.0050 billed · 1,250 tok");
 });

@@ -625,7 +625,13 @@ test("handleGetWorkspaceSpend aggregates recorded usage/cost per owner and surfa
   const unconfigured = await call(handleGetWorkspaceSpend);
   assert.equal(unconfigured.statusCode, 200);
   assert.equal(unconfigured.body["ownerId"], "owner");
-  assert.equal(unconfigured.body["bounds"], undefined);
+  assert.deepEqual(unconfigured.body["bounds"], {
+    hardDollarMode: false,
+    maxRunCostUsd: 2.0,
+    costSource: "default",
+    maxRunTokens: 250_000,
+    tokensSource: "default",
+  });
   assert.doesNotMatch(JSON.stringify(unconfigured.body), LEAKED_FIELDS);
   assert.doesNotMatch(JSON.stringify(unconfigured.body), /exportPath|basePath|sandboxes/);
   const totals = unconfigured.body["totals"] as Record<string, unknown>;
@@ -649,6 +655,8 @@ test("handleGetWorkspaceSpend aggregates recorded usage/cost per owner and surfa
   assert.deepEqual(configured.body["bounds"], {
     hardDollarMode: true,
     maxRunCostUsd: 1.5,
+    costSource: "configured",
     maxRunTokens: 120000,
+    tokensSource: "configured",
   });
 });

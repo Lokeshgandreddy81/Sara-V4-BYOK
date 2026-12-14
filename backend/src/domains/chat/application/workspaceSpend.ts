@@ -4,38 +4,39 @@ import type {
   WorkspaceSpendEntry,
 } from "@charan-interiors/contracts";
 import type { WorkspaceSubagentRunEntry } from "../repositories/subagentRunRepository.js";
+import { DEFAULT_MAX_RUN_COST_USD, DEFAULT_MAX_RUN_TOKENS } from "./specialistBudget.js";
 import { buildWorkspaceDeepLink, isFollowUpRun } from "./workspaceSessions.js";
 
 const ACTIVE_STATUSES = new Set(["queued", "running", "idle"]);
 
 /**
- * Surfaces hard-dollar bounds only when an operator explicitly configures a
- * limit. Unconfigured environments return `undefined` so the dashboard never
- * invents a default budget cap.
+ * Returns the workspace-wide run bounds currently in effect: operator-configured
+ * environment overrides when set, otherwise the shared executor/orchestrator
+ * defaults. Individual runs may still override these limits.
  */
 export function readConfiguredSpendBounds(
   env: Record<string, string | undefined> = process.env
-): WorkspaceSpendBounds | undefined {
+): WorkspaceSpendBounds {
   const hardDollarMode = env["SWARM_HARD_DOLLAR_MODE"]?.trim().toLowerCase() === "true";
 
   const rawMaxCost = env["SWARM_MAX_RUN_COST_USD"]?.trim();
   const parsedMaxCost = rawMaxCost ? Number(rawMaxCost) : NaN;
-  const maxRunCostUsd =
-    Number.isFinite(parsedMaxCost) && parsedMaxCost > 0 ? parsedMaxCost : undefined;
+  const hasConfiguredCost = Number.isFinite(parsedMaxCost) && parsedMaxCost > 0;
+  const maxRunCostUsd = hasConfiguredCost ? parsedMaxCost : DEFAULT_MAX_RUN_COST_USD;
+  const costSource = hasConfiguredCost ? ("configured" as const) : ("default" as const);
 
   const rawMaxTokens = env["SWARM_MAX_RUN_TOKENS"]?.trim();
   const parsedMaxTokens = rawMaxTokens ? Number(rawMaxTokens) : NaN;
-  const maxRunTokens =
-    Number.isInteger(parsedMaxTokens) && parsedMaxTokens > 0 ? parsedMaxTokens : undefined;
-
-  if (!hardDollarMode && maxRunCostUsd === undefined && maxRunTokens === undefined) {
-    return undefined;
-  }
+  const hasConfiguredTokens = Number.isInteger(parsedMaxTokens) && parsedMaxTokens > 0;
+  const maxRunTokens = hasConfiguredTokens ? parsedMaxTokens : DEFAULT_MAX_RUN_TOKENS;
+  const tokensSource = hasConfiguredTokens ? ("configured" as const) : ("default" as const);
 
   return {
     hardDollarMode,
-    ...(maxRunCostUsd !== undefined ? { maxRunCostUsd } : {}),
-    ...(maxRunTokens !== undefined ? { maxRunTokens } : {}),
+    maxRunCostUsd,
+    costSource,
+    maxRunTokens,
+    tokensSource,
   };
 }
 

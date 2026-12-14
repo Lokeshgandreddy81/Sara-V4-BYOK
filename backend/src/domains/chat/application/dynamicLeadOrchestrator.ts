@@ -1,4 +1,9 @@
-import { createSpecialistBudget, type SpecialistBudgetOptions } from "./specialistBudget.js";
+import {
+  createSpecialistBudget,
+  DEFAULT_MAX_RUN_COST_USD,
+  DEFAULT_MAX_RUN_TOKENS,
+  type SpecialistBudgetOptions,
+} from "./specialistBudget.js";
 import { CHAT_AGENT_ARCHETYPES } from "@charan-interiors/contracts";
 import type {
   ChatAgentMessage,
@@ -58,8 +63,6 @@ const MIN_SPAWN_BUDGET_MS = 15_000;
 const DIRECT_TOOL_OUTPUT_LIMIT = 4_000;
 const DEFAULT_MAX_FOLLOWUPS_TOTAL = 12;
 const DEFAULT_MAX_FOLLOWUPS_PER_AGENT = 4;
-const DEFAULT_MAX_RUN_TOKENS = 250_000;
-const DEFAULT_MAX_RUN_COST_USD = 2.0;
 const MAX_BLACKBOARD_NOTES = 16;
 const MAX_PEER_BOARD_NOTES = 48;
 const MAX_SWARM_UI_MESSAGES = 32;

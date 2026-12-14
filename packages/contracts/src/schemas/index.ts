@@ -719,10 +719,14 @@ export const WorkspaceApprovalItemSchema = z.object({
   deepLink: z.string(),
 });
 
+export const WorkspaceSpendBoundSourceSchema = z.enum(["configured", "default"]);
+
 export const WorkspaceSpendBoundsSchema = z.object({
   hardDollarMode: z.boolean(),
-  maxRunCostUsd: z.number().finite().positive().optional(),
-  maxRunTokens: z.number().int().positive().optional(),
+  maxRunCostUsd: z.number().finite().positive(),
+  costSource: WorkspaceSpendBoundSourceSchema,
+  maxRunTokens: z.number().int().positive(),
+  tokensSource: WorkspaceSpendBoundSourceSchema,
 });
 
 export const WorkspaceSpendEntrySchema = z.object({
