@@ -114,6 +114,84 @@ function buildAnthropicJsonResponse(reply: MockProviderReply, model: string): Re
   );
 }
 
+function buildAnthropicSseResponse(reply: MockProviderReply, model: string): Response {
+  const events: string[] = [
+    `event: message_start\ndata: ${JSON.stringify({
+      type: "message_start",
+      message: {
+        id: "msg_bench_offline",
+        type: "message",
+        role: "assistant",
+        model,
+        usage: {
+          input_tokens: reply.inputTokens,
+          output_tokens: 0,
+        },
+      },
+    })}\n\n`,
+  ];
+  if (reply.text) {
+    events.push(
+      `event: content_block_delta\ndata: ${JSON.stringify({
+        type: "content_block_delta",
+        index: 0,
+        delta: { type: "text_delta", text: reply.text },
+      })}\n\n`
+    );
+  }
+  events.push(
+    `event: message_delta\ndata: ${JSON.stringify({
+      type: "message_delta",
+      delta: { stop_reason: "end_turn" },
+      usage: { output_tokens: reply.outputTokens },
+    })}\n\n`,
+    `event: message_stop\ndata: ${JSON.stringify({ type: "message_stop" })}\n\n`
+  );
+  return new Response(events.join(""), {
+    status: 200,
+    headers: { "Content-Type": "text/event-stream" },
+  });
+}
+
+function buildOpenAiSseResponse(reply: MockProviderReply, model: string): Response {
+  const events: string[] = [
+    `data: ${JSON.stringify({
+      id: "chatcmpl_bench_offline",
+      object: "chat.completion.chunk",
+      model,
+      choices: [
+        {
+          index: 0,
+          delta: { role: "assistant", content: reply.text },
+          finish_reason: null,
+        },
+      ],
+    })}\n\n`,
+    `data: ${JSON.stringify({
+      id: "chatcmpl_bench_offline",
+      object: "chat.completion.chunk",
+      model,
+      choices: [
+        {
+          index: 0,
+          delta: {},
+          finish_reason: "stop",
+        },
+      ],
+      usage: {
+        prompt_tokens: reply.inputTokens,
+        completion_tokens: reply.outputTokens,
+        total_tokens: reply.inputTokens + reply.outputTokens,
+      },
+    })}\n\n`,
+    "data: [DONE]\n\n",
+  ];
+  return new Response(events.join(""), {
+    status: 200,
+    headers: { "Content-Type": "text/event-stream" },
+  });
+}
+
 function buildOpenAiJsonResponse(reply: MockProviderReply, model: string): Response {
   const hasTools = Boolean(reply.toolCalls && reply.toolCalls.length > 0);
   const message: Record<string, unknown> = {
@@ -303,6 +381,13 @@ export function installOfflineBenchmarkTransport(params: {
       });
 
       const model = typeof parsedBody.model === "string" ? parsedBody.model : "bench-model";
+      const wantsStream =
+        parsedBody.stream === true && !(reply.toolCalls && reply.toolCalls.length > 0);
+      if (wantsStream) {
+        return provider === "anthropic"
+          ? buildAnthropicSseResponse(reply, model)
+          : buildOpenAiSseResponse(reply, model);
+      }
       return provider === "anthropic"
         ? buildAnthropicJsonResponse(reply, model)
         : buildOpenAiJsonResponse(reply, model);

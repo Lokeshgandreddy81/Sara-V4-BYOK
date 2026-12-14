@@ -43,7 +43,6 @@ export interface BenchmarkWorkloadFixture {
   /** Optional deterministic steering probe for steering latency measurement. */
   steeringProbe?: {
     note: string;
-    deliveryDelayMs: number;
     expectedKeyword: string;
   };
   /** Optional deterministic cancel probe for cancellation latency measurement. */
@@ -150,16 +149,14 @@ export const OFFLINE_BENCHMARK_WORKLOADS: readonly BenchmarkWorkloadFixture[] = 
     effort: "Medium",
     expectedKeywords: ["canary", "rollback"],
     mockOutputByMode: {
-      direct: "Deployment checklist updated with canary verification and rollback threshold.",
-      auto: "Deployment checklist updated with canary verification and rollback threshold.",
-      swarm:
-        "Steered specialist applied canary verification and rollback threshold before synthesis.",
+      direct: "Deployment checklist updated with rollback threshold.",
+      auto: "Deployment checklist updated with rollback threshold.",
+      swarm: "Specialist deployment checklist updated with rollback threshold.",
     },
     mockUsage: { inputTokens: 980, outputTokens: 240 },
     latencyProfile: { ttfbMs: 150, msPerOutputToken: 2, jitterMs: 15 },
     steeringProbe: {
       note: "Require canary verification before full rollout.",
-      deliveryDelayMs: 45,
       expectedKeyword: "canary",
     },
   },

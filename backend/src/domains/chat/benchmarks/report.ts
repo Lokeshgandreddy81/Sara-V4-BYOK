@@ -40,6 +40,8 @@ export function formatBenchmarkReportMarkdown(report: OfflineBenchmarkReport): s
 
   lines.push(
     "",
+    "Synthetic fixtures: replies and token counts are scripted; this validates the harness and orchestration overhead, not model quality.",
+    "Steering latency is reported as `n/a` for modes whose execution path does not consume mid-run steering notes (single-turn `direct` and fixed-plan `swarm` without a second primary tool-loop turn).",
     `Live provider matrix: **${report.liveProviderMatrixStatus.status.toUpperCase()}** (${report.liveProviderMatrixStatus.reason}).`
   );
 

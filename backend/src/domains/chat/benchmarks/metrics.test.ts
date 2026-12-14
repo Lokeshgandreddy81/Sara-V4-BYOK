@@ -55,6 +55,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       estimatedCostUsd: 0.004,
       unpricedTokens: 0,
       providerCalls: 1,
+      planningFallback: false,
       steeringLatencyMs: null,
       cancelLatencyMs: null,
     },
@@ -72,6 +73,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       estimatedCostUsd: 0.008,
       unpricedTokens: 0,
       providerCalls: 2,
+      planningFallback: false,
       steeringLatencyMs: 45,
       cancelLatencyMs: null,
     },
@@ -89,6 +91,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       estimatedCostUsd: null,
       unpricedTokens: 750,
       providerCalls: 1,
+      planningFallback: false,
       steeringLatencyMs: null,
       cancelLatencyMs: null,
     },
@@ -106,6 +109,7 @@ test("aggregateModeMetrics computes p50/p95, cost per accepted outcome, unpriced
       estimatedCostUsd: 0,
       unpricedTokens: 0,
       providerCalls: 1,
+      planningFallback: false,
       steeringLatencyMs: null,
       cancelLatencyMs: 25,
     },
@@ -136,6 +140,20 @@ test("OFFLINE_BENCHMARK_WORKLOADS fixtures have valid acceptance predicates", ()
     if (fixture.cancelProbe) {
       assert.equal(evaluateWorkloadAcceptance(fixture, "", true), true);
       assert.equal(evaluateWorkloadAcceptance(fixture, "", false), false);
+    } else if (fixture.steeringProbe) {
+      // Base unsteered output must be rejected until steering keyword is applied.
+      assert.equal(
+        evaluateWorkloadAcceptance(fixture, fixture.mockOutputByMode.direct, false),
+        false
+      );
+      assert.equal(
+        evaluateWorkloadAcceptance(
+          fixture,
+          `${fixture.mockOutputByMode.direct} ${fixture.steeringProbe.expectedKeyword}`,
+          false
+        ),
+        true
+      );
     } else {
       assert.equal(
         evaluateWorkloadAcceptance(fixture, fixture.mockOutputByMode.direct, false),

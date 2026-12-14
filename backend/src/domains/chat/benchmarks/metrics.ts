@@ -19,6 +19,7 @@ export interface BenchmarkRunSample {
   estimatedCostUsd: number | null;
   unpricedTokens: number;
   providerCalls: number;
+  planningFallback: boolean;
   steeringLatencyMs: number | null;
   cancelLatencyMs: number | null;
 }

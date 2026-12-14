@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import type { ChatProgressEvent, ChatRequest } from "@charan-interiors/contracts";
-import { processChat } from "../application/chat.service.js";
+import { processChatStream } from "../application/chat.service.js";
 import {
   injectActiveRunSteering,
   registerActiveChatRun,
@@ -37,6 +37,8 @@ export interface OfflineBenchmarkSuiteOptions {
   epochMs?: number;
   modes?: readonly BenchmarkMode[];
   workloads?: readonly BenchmarkWorkloadFixture[];
+  /** Test-only negative-check hook: suppresses mid-run steering delivery. */
+  disableSteeringDelivery?: boolean;
 }
 
 export interface OfflineBenchmarkReport {
@@ -66,6 +68,10 @@ function hasToolNamed(body: Record<string, unknown>, toolName: string): boolean 
   });
 }
 
+function isSwarmPlannerRequest(bodyStr: string): boolean {
+  return bodyStr.includes("Return ONLY JSON using this schema:") && bodyStr.includes("specialists");
+}
+
 function isAbortError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const err = error as { name?: unknown; message?: unknown; cause?: unknown };
@@ -78,8 +84,9 @@ async function runSingleWorkload(params: {
   mode: BenchmarkMode;
   workload: BenchmarkWorkloadFixture;
   clock: FakeBenchmarkClock;
+  disableSteeringDelivery?: boolean;
 }): Promise<BenchmarkRunSample> {
-  const { mode, workload, clock } = params;
+  const { mode, workload, clock, disableSteeringDelivery } = params;
   const controller = new AbortController();
   const runId = `bench_${mode}_${workload.id}`;
   const steerToken = `bench-steer-token-${mode}-${workload.id}`;
@@ -97,11 +104,11 @@ async function runSingleWorkload(params: {
   });
 
   const consumeSteeringNotes = (): string[] => {
+    if (disableSteeringDelivery) {
+      return [];
+    }
     const notes = registeredRun.consumeSteeringNotes();
     if (notes.length > 0 && steeringInjectedAtMs !== null && steeringDeliveredAtMs === null) {
-      if (workload.steeringProbe) {
-        clock.advanceWithJitter(workload.steeringProbe.deliveryDelayMs, 10);
-      }
       steeringDeliveredAtMs = clock.now();
     }
     return notes;
@@ -115,9 +122,52 @@ async function runSingleWorkload(params: {
     clock,
     responder: ({ body, callIndex }): MockProviderReply => {
       const cancelSettlementDelayMs = workload.cancelProbe?.settlementDelayMs ?? 15;
+      const bodyStr = JSON.stringify(body);
+
+      // Explicit swarm planner call: return valid parsePlannerResponse JSON with >= 2 specialists
+      // so the real planner path succeeds without falling back to a default plan.
+      if (
+        mode === "swarm" &&
+        !hasToolNamed(body, "invoke_subagent") &&
+        isSwarmPlannerRequest(bodyStr)
+      ) {
+        return {
+          text: JSON.stringify({
+            mode: "swarm",
+            goal: workload.title,
+            decisionAxis: null,
+            specialists: [
+              {
+                id: "researcher",
+                name: "Researcher",
+                role: "Researcher",
+                objective: `Analyze core requirements for: ${workload.title}`,
+                doNotCover: [],
+                allowedCapabilities: [],
+                decisionAxis: null,
+              },
+              {
+                id: "reviewer",
+                name: "Reviewer",
+                role: "Reviewer",
+                objective: `Verify risks and edge cases for: ${workload.title}`,
+                doNotCover: [],
+                allowedCapabilities: [],
+                decisionAxis: null,
+              },
+            ],
+          }),
+          inputTokens: Math.round(workload.mockUsage.inputTokens * 0.4),
+          outputTokens: 80,
+          latencyProfile: workload.latencyProfile,
+          generationChunks: 2,
+          cancelSettlementDelayMs,
+        };
+      }
 
       // In auto/swarm modes, if invoke_subagent is offered on call 0 for multi-step workloads,
-      // delegate once so subagentExecutor + fetchProvider are genuinely exercised offline.
+      // delegate once so subagentExecutor + fetchProvider are genuinely exercised offline
+      // and a genuine second primary turn calls consumeSteeringNotes() mid-run.
       const shouldDelegate =
         callIndex === 0 &&
         mode !== "direct" &&
@@ -150,38 +200,15 @@ async function runSingleWorkload(params: {
         };
       }
 
-      // Dynamic lead JSON planning / synthesis detection for explicit swarm mode
-      const bodyStr = JSON.stringify(body);
-      const isSwarmPlannerCall =
-        mode === "swarm" &&
-        callIndex === 0 &&
-        !hasToolNamed(body, "invoke_subagent") &&
-        /subagent|specialist|delegate|json/i.test(bodyStr);
-
-      if (isSwarmPlannerCall) {
-        return {
-          text: JSON.stringify({
-            shouldUseSwarm: true,
-            goal: workload.title,
-            agents: [
-              {
-                id: "researcher",
-                name: "Researcher",
-                role: "Researcher",
-                objective: workload.prompt,
-              },
-            ],
-          }),
-          inputTokens: Math.round(workload.mockUsage.inputTokens * 0.4),
-          outputTokens: 80,
-          latencyProfile: workload.latencyProfile,
-          generationChunks: 2,
-          cancelSettlementDelayMs,
-        };
+      // Behavior-dependent steering response: only include the expected steering keyword
+      // when the injected steering note actually reached this provider request body.
+      let replyText = workload.mockOutputByMode[mode];
+      if (workload.steeringProbe && bodyStr.includes(workload.steeringProbe.note)) {
+        replyText = `${replyText} Applied live steering: ${workload.steeringProbe.expectedKeyword} verification enabled.`;
       }
 
       return {
-        text: workload.mockOutputByMode[mode],
+        text: replyText,
         inputTokens: workload.mockUsage.inputTokens,
         outputTokens: workload.mockUsage.outputTokens,
         latencyProfile: workload.latencyProfile,
@@ -222,6 +249,7 @@ async function runSingleWorkload(params: {
 
   let outputText = "";
   let cancelled = false;
+  let planningFallback = false;
 
   const onProgress = (event: ChatProgressEvent) => {
     if (firstEvidenceAtMs !== null) return;
@@ -246,25 +274,24 @@ async function runSingleWorkload(params: {
       swarmMode: BENCHMARK_MODE_TO_SWARM_MODE[mode],
     };
 
-    const result = await processChat(request, {
-      injectedApiKey: "sk-bench-offline-key-00000000000000000000",
-      injectedBaseUrl: baseUrl,
-      ...(workload.customProvider ? { customProvider: workload.customProvider } : {}),
-      signal: controller.signal,
-      userId,
-      runId,
-      steerToken,
-      permissionMode: "auto",
-      onProgress,
-      consumeSteeringNotes,
-    });
+    const result = await processChatStream(
+      request,
+      {
+        injectedApiKey: "sk-bench-offline-key-00000000000000000000",
+        injectedBaseUrl: baseUrl,
+        ...(workload.customProvider ? { customProvider: workload.customProvider } : {}),
+        signal: controller.signal,
+        userId,
+        runId,
+        steerToken,
+        permissionMode: "auto",
+        onProgress,
+        consumeSteeringNotes,
+      },
+      () => undefined
+    );
     outputText = result.content ?? "";
-
-    // If steering was injected during a single-turn direct call and not yet drained by a second turn,
-    // drain it deterministically before finalizing so direct-mode steering latency is also measured.
-    if (workload.steeringProbe && steeringInjectedAtMs !== null && steeringDeliveredAtMs === null) {
-      consumeSteeringNotes();
-    }
+    planningFallback = Boolean(result.swarmState?.planningFallback);
   } catch (error) {
     if (controller.signal.aborted || isAbortError(error)) {
       cancelled = true;
@@ -323,6 +350,7 @@ async function runSingleWorkload(params: {
     estimatedCostUsd: costAccounting.estimatedCostUsd ?? null,
     unpricedTokens: costAccounting.unpricedTokens ?? 0,
     providerCalls: transport.calls.length,
+    planningFallback,
     steeringLatencyMs,
     cancelLatencyMs,
   };
@@ -340,6 +368,7 @@ export async function runOfflineBenchmarkSuite(
   const epochMs = options?.epochMs ?? DEFAULT_BENCHMARK_EPOCH_MS;
   const modes = options?.modes ?? ALL_MODES;
   const workloads = options?.workloads ?? OFFLINE_BENCHMARK_WORKLOADS;
+  const disableSteeringDelivery = options?.disableSteeringDelivery ?? false;
 
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "sara-offline-bench-"));
   const prevEnv = {
@@ -363,7 +392,12 @@ export async function runOfflineBenchmarkSuite(
 
     for (const mode of modes) {
       for (const workload of workloads) {
-        const sample = await runSingleWorkload({ mode, workload, clock });
+        const sample = await runSingleWorkload({
+          mode,
+          workload,
+          clock,
+          disableSteeringDelivery,
+        });
         samples.push(sample);
       }
     }
