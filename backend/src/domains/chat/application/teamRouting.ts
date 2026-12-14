@@ -61,14 +61,13 @@ export function buildTeamPresetSystemInstruction(
 /**
  * Matches an `invoke_subagent` call to a resolved team member route.
  * - If `teamMemberId` is provided, requires an exact (case-insensitive) memberId match.
- * - Otherwise matches unambiguously by member `name` or `role`, or by unique `typeName`.
+ * - Otherwise matches unambiguously by member id, `name`, or `role` (never by type alone).
  */
 export function matchTeamMemberRoute(
   routes: readonly ResolvedTeamMemberRoute[] | undefined,
   query: {
     teamMemberId?: unknown;
     role?: string;
-    typeName?: string;
   }
 ): { matched?: ResolvedTeamMemberRoute; explicitNotFound?: string } {
   const rawId = typeof query.teamMemberId === "string" ? query.teamMemberId.trim() : "";
@@ -106,13 +105,7 @@ export function matchTeamMemberRoute(
     }
   }
 
-  const normalizedType = query.typeName?.trim().toLowerCase() ?? "";
-  if (normalizedType) {
-    const byType = routes.filter((route) => route.typeName.toLowerCase() === normalizedType);
-    if (byType.length === 1 && byType[0]) {
-      return { matched: byType[0] };
-    }
-  }
-
+  // No type-only fallback: an ad-hoc child of a member's type (for example the default
+  // "self") must not silently inherit that member's provider and model.
   return {};
 }

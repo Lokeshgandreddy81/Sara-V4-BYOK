@@ -2787,7 +2787,6 @@ export function createSubagentToolCoordinator(
       const teamRouteMatch = matchTeamMemberRoute(params.teamMemberRoutes, {
         teamMemberId: input["TeamMemberId"],
         role,
-        typeName: definition.name,
       });
       if (teamRouteMatch.explicitNotFound) {
         return {

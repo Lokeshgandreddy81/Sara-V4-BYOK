@@ -136,11 +136,13 @@ test("matchTeamMemberRoute resolves by TeamMemberId, rejects unknown IDs, and fa
   assert.equal(missingId.matched, undefined);
   assert.match(missingId.explicitNotFound ?? "", /Unknown TeamMemberId 'ghost'/);
 
-  const byRole = matchTeamMemberRoute(routes, { role: "Market Analyst", typeName: "self" });
+  const byRole = matchTeamMemberRoute(routes, { role: "Market Analyst" });
   assert.equal(byRole.matched?.memberId, "researcher");
 
-  const byUniqueType = matchTeamMemberRoute(routes, { role: "Custom Role", typeName: "planner" });
-  assert.equal(byUniqueType.matched?.memberId, "reviewer");
+  // A role that names no member gives no match; ad-hoc children keep the lead route.
+  const byUniqueType = matchTeamMemberRoute(routes, { role: "Custom Role" });
+  assert.equal(byUniqueType.matched, undefined);
+  assert.equal(byUniqueType.explicitNotFound, undefined);
 
   const prompt = buildTeamPresetSystemInstruction(
     {
