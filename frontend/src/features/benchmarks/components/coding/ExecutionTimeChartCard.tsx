@@ -5,6 +5,10 @@ import {
   DEFAULT_CODING_AGENT_MODEL_IDS,
   type CodingAgentModelItem,
 } from "../data/codingAgentBenchmarks";
+import {
+  buildAaCodingAgentFullChartItems,
+  CODING_AGENT_TOKEN_USAGE_MODELS,
+} from "../data/codingAgentTokenUsage";
 import { ChartModelLabels } from "../ui/ChartModelLabels";
 import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
 import { useChartContainerWidth } from "../ui/useChartContainerWidth";
@@ -28,6 +32,20 @@ const TAB_HEADERS: Record<TimeTab, { title: string; subtitle: string }> = {
   },
 };
 
+const tokenUsageById = new Map(CODING_AGENT_TOKEN_USAGE_MODELS.map((m) => [m.id, m]));
+
+const AA_TIME_MODELS: CodingAgentModelItem[] = buildAaCodingAgentFullChartItems().map((item) => ({
+  ...item,
+  modelLines: tokenUsageById.get(item.id)?.modelLines ?? item.modelLines,
+  turnsPerTask: 0,
+  isDefault15: false,
+}));
+
+const DEFAULT_AA_TIME_MODEL_IDS: string[] = [...buildAaCodingAgentFullChartItems()]
+  .sort((a, b) => b.exactIndexPct - a.exactIndexPct)
+  .slice(0, 15)
+  .map((item) => item.id);
+
 const TIME_NOTES: { id: string; title: string; body: string[] }[] = [
   {
     id: "what-execution-time-measures",
@@ -35,7 +53,7 @@ const TIME_NOTES: { id: string; title: string; body: string[] }[] = [
     body: [
       "This chart uses agent wall time: how long the agent process was actively running on each task.",
       "It does not include environment startup, verifier or judge time, or other harness overhead, so it is a cleaner comparison of how long the agent itself was working.",
-      "Averages cover all 303 tasks in the index: DeepSWE v1.1, Terminal-Bench 4.0, and SWE-Atlas-QnA.",
+      "Execution time averages cover the Artificial Analysis Coding Agent Index v2.1 across FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA.",
     ],
   },
   {
@@ -72,9 +90,18 @@ const formatTurns = (value: number): string => `${value}`;
 
 export const ExecutionTimeChartCard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TimeTab>("executionTime");
-  const [selectedModelIds, setSelectedModelIds] = useState<string[]>(() => [
+  const [selectedAaModelIds, setSelectedAaModelIds] = useState<string[]>(() => [
+    ...DEFAULT_AA_TIME_MODEL_IDS,
+  ]);
+  const [selectedTurnsModelIds, setSelectedTurnsModelIds] = useState<string[]>(() => [
     ...DEFAULT_CODING_AGENT_MODEL_IDS,
   ]);
+  const activeSourceModels = activeTab === "turns" ? ALL_CODING_AGENT_MODELS : AA_TIME_MODELS;
+  const selectedModelIds = activeTab === "turns" ? selectedTurnsModelIds : selectedAaModelIds;
+  const setSelectedModelIds =
+    activeTab === "turns" ? setSelectedTurnsModelIds : setSelectedAaModelIds;
+  const defaultModelIds =
+    activeTab === "turns" ? DEFAULT_CODING_AGENT_MODEL_IDS : DEFAULT_AA_TIME_MODEL_IDS;
   const [hoveredModel, setHoveredModel] = useState<CodingAgentModelItem | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [openNoteIds, setOpenNoteIds] = useState<string[]>(() => [
@@ -93,7 +120,8 @@ export const ExecutionTimeChartCard: React.FC = () => {
 
   const metricRows = useMemo(
     () =>
-      ALL_CODING_AGENT_MODELS.filter((model) => selectedModelIds.includes(model.id))
+      activeSourceModels
+        .filter((model) => selectedModelIds.includes(model.id))
         .map((model) =>
           activeTab === "turns"
             ? {
@@ -108,7 +136,7 @@ export const ExecutionTimeChartCard: React.FC = () => {
               }
         )
         .sort((a, b) => a.value - b.value),
-    [activeTab, selectedModelIds]
+    [activeSourceModels, activeTab, selectedModelIds]
   );
 
   const metricMax = Math.max(
@@ -295,10 +323,10 @@ export const ExecutionTimeChartCard: React.FC = () => {
 
             <div className="flex flex-col items-end gap-2.5 shrink-0 self-start sm:self-auto">
               <ModelsFilterControl
-                models={ALL_CODING_AGENT_MODELS}
+                models={activeSourceModels}
                 selectedIds={selectedModelIds}
                 onChangeSelection={setSelectedModelIds}
-                defaultIds={DEFAULT_CODING_AGENT_MODEL_IDS}
+                defaultIds={defaultModelIds}
                 swatchColorFor={(model) => model.modelColor}
               />
             </div>
@@ -365,12 +393,6 @@ export const ExecutionTimeChartCard: React.FC = () => {
                             <span className="text-neutral-500">Execution Time:</span>
                             <span className="font-bold text-neutral-900 font-mono text-sm">
                               {hoveredModel.timeDisplay}
-                            </span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-neutral-500">Turns per Task:</span>
-                            <span className="font-semibold text-neutral-800 font-mono">
-                              {formatTurns(hoveredModel.turnsPerTask)}
                             </span>
                           </div>
                         </>

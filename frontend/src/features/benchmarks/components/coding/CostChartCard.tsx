@@ -1,10 +1,10 @@
 import React, { useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Info, Plus, X } from "lucide-react";
+import { type CodingAgentModelItem } from "../data/codingAgentBenchmarks";
 import {
-  ALL_CODING_AGENT_MODELS,
-  DEFAULT_CODING_AGENT_MODEL_IDS,
-  type CodingAgentModelItem,
-} from "../data/codingAgentBenchmarks";
+  buildAaCodingAgentFullChartItems,
+  CODING_AGENT_TOKEN_USAGE_MODELS,
+} from "../data/codingAgentTokenUsage";
 import { ChartModelLabels } from "../ui/ChartModelLabels";
 import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
 import { useChartContainerWidth } from "../ui/useChartContainerWidth";
@@ -35,12 +35,26 @@ const TAB_HEADERS: Record<CostTab, { title: string; subtitle: string }> = {
   },
 };
 
+const tokenUsageById = new Map(CODING_AGENT_TOKEN_USAGE_MODELS.map((m) => [m.id, m]));
+
+const AA_COST_MODELS: CodingAgentModelItem[] = buildAaCodingAgentFullChartItems().map((item) => ({
+  ...item,
+  modelLines: tokenUsageById.get(item.id)?.modelLines ?? item.modelLines,
+  turnsPerTask: 0,
+  isDefault15: false,
+}));
+
+const DEFAULT_AA_COST_MODEL_IDS: string[] = [...buildAaCodingAgentFullChartItems()]
+  .sort((a, b) => b.exactIndexPct - a.exactIndexPct)
+  .slice(0, 15)
+  .map((item) => item.id);
+
 const COST_NOTES: { id: string; title: string; body: string[] }[] = [
   {
     id: "what-cost-measures",
     title: "What Cost Is Measuring",
     body: [
-      "This chart shows the average pay-per-token API cost per task across the Sara Analysis Coding Agent Index, spanning DeepSWE v1.1, Terminal-Bench 4.0, and SWE-Atlas-QnA.",
+      "This chart shows the average pay-per-token API cost per task across the Artificial Analysis Coding Agent Index v2.1, spanning FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA.",
       "Where applicable, that cost model includes standard input pricing, discounted cached-input pricing, separate cache-write charges, and output pricing rather than treating all prompt tokens as if they were billed at the same uncached input rate.",
       "It is intended to show pay-per-token API cost, not consumer plan pricing or the full operational cost of deploying the system in production. Infrastructure, engineering, and supervision costs are not the focus of this metric.",
     ],
@@ -106,7 +120,7 @@ const costPercentilesFor = (model: CodingAgentModelItem): CostPercentiles => {
 export const CostChartCard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<CostTab>("costToRun");
   const [selectedModelIds, setSelectedModelIds] = useState<string[]>(() => [
-    ...DEFAULT_CODING_AGENT_MODEL_IDS,
+    ...DEFAULT_AA_COST_MODEL_IDS,
   ]);
   const [hoveredModel, setHoveredModel] = useState<CodingAgentModelItem | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
@@ -124,7 +138,7 @@ export const CostChartCard: React.FC = () => {
 
   const chartModels = useMemo(
     () =>
-      ALL_CODING_AGENT_MODELS.filter(
+      AA_COST_MODELS.filter(
         (model) => selectedModelIds.includes(model.id) && model.costUsd !== null
       ).sort((a, b) => (a.costUsd ?? 0) - (b.costUsd ?? 0)),
     [selectedModelIds]
@@ -455,10 +469,10 @@ export const CostChartCard: React.FC = () => {
 
             <div className="flex flex-col items-end gap-2.5 shrink-0 self-start sm:self-auto">
               <ModelsFilterControl
-                models={ALL_CODING_AGENT_MODELS}
+                models={AA_COST_MODELS}
                 selectedIds={selectedModelIds}
                 onChangeSelection={setSelectedModelIds}
-                defaultIds={DEFAULT_CODING_AGENT_MODEL_IDS}
+                defaultIds={DEFAULT_AA_COST_MODEL_IDS}
                 swatchColorFor={(model) => model.modelColor}
               />
             </div>

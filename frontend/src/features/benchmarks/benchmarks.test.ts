@@ -24,7 +24,11 @@ import {
   filterCodingAgentTokenUsageModels,
 } from "./components/data/codingAgentTokenUsage.js";
 import { BENCHMARK_MODELS, CREATOR_METADATA } from "./components/data/benchmarkModels.js";
-import { SPEECH_MODELS_DATA } from "./components/data/multimodalModelsData.js";
+import {
+  IMAGE_MODELS_DATA,
+  SPEECH_MODELS_DATA,
+  VIDEO_MODELS_DATA,
+} from "./components/data/multimodalModelsData.js";
 import {
   AA_3D_V1_RESULTS,
   AA_ROBOTICS_V0_1_RESULTS,
@@ -519,13 +523,14 @@ test("Muse Wonder Full does not report unpublished token pricing as free", () =>
 });
 
 test("Artificial Analysis evaluation snapshots preserve full published leaderboard coverage", () => {
-  assert.equal(CRITPT_V2_HARD_RESULTS.length, 41);
-  assert.equal(AA_3D_V1_RESULTS.length, 27);
+  assert.equal(CRITPT_V2_HARD_RESULTS.length, 51);
+  assert.equal(AA_3D_V1_RESULTS.length, 34);
   assert.equal(AA_ROBOTICS_V0_1_RESULTS.length, 8);
 
   const critPtScores = new Map(CRITPT_V2_HARD_RESULTS.map(({ id, value }) => [id, value]));
   assert.equal(critPtScores.get("claude-fable-5-2"), 86.3);
   assert.equal(critPtScores.get("gpt-6-astra-medium"), 84.0);
+  assert.equal(critPtScores.get("gpt-6-3-astra-max"), 72.0);
   assert.equal(critPtScores.get("gpt-6-2-astra"), 71.5);
   assert.equal(critPtScores.get("gpt-6-2-astra-xhigh"), 70.5);
   assert.equal(critPtScores.get("gpt-6-2-sol"), 62.5);
@@ -565,12 +570,14 @@ test("Artificial Analysis evaluation snapshots preserve full published leaderboa
 });
 
 test("Terminal-Bench 4.1 snapshot matches AA's latest published leaders", () => {
+  assert.equal(TERMINAL_BENCH_41_RESULTS.length, 11);
   assert.deepEqual(
-    TERMINAL_BENCH_41_RESULTS.map(({ name, value }) => [name, value]),
+    TERMINAL_BENCH_41_RESULTS.slice(0, 4).map(({ name, value }) => [name, value]),
     [
       ["Kimi K3.1 Pro", 68.2],
+      ["GPT-6.3 Astra (xhigh)", 66.7],
+      ["GPT-6.3 Astra (max)", 66.2],
       ["GPT-6.2 Astra (xhigh)", 66.2],
-      ["Gemini 4 Carbon (high)", 66.2],
     ]
   );
 
@@ -582,12 +589,14 @@ test("Terminal-Bench 4.1 snapshot matches AA's latest published leaders", () => 
 });
 
 test("FrontierCode 2.0 snapshot includes AA's latest published leaders", () => {
+  assert.equal(FRONTIERCODE_20_RESULTS.length, 12);
   assert.deepEqual(
-    FRONTIERCODE_20_RESULTS.map(({ name, value }) => [name, value]),
+    FRONTIERCODE_20_RESULTS.slice(0, 4).map(({ name, value }) => [name, value]),
     [
       ["Claude Fable 5.2 (high, default fallback)", 49.1],
       ["GPT-6.2 Astra (xhigh)", 49.0],
       ["Claude Fable 5.2 (max, default fallback)", 48.8],
+      ["GPT-6.3 Astra (max)", 48.4],
     ]
   );
 });
@@ -599,6 +608,7 @@ test("SPEECH_MODELS_DATA includes latest Gemini Live, Transcribe, and TTS snapsh
   }
   assert.equal(stt.find((m) => m.name.includes("Gemini 3.5\nTranscribe Live"))?.value, 4.0);
   assert.equal(stt.find((m) => m.name === "Gemini 3.5\nTranscribe")?.value, 2.6);
+  assert.equal(stt.find((m) => m.name === "MAI-\nTranscribe-2.5")?.value, 1.9);
 
   const providerTts = SPEECH_MODELS_DATA.providerVoiceTextToSpeech.items;
   for (let i = 0; i < providerTts.length - 1; i += 1) {
@@ -607,13 +617,40 @@ test("SPEECH_MODELS_DATA includes latest Gemini Live, Transcribe, and TTS snapsh
       "providerVoiceTextToSpeech should sort descending"
     );
   }
-  assert.equal(providerTts.find((m) => m.name.includes("Gemini 3.8"))?.value, 1285);
+  assert.equal(providerTts.find((m) => m.name.includes("Gemini 3.8"))?.value, 1286);
 
   const sts = SPEECH_MODELS_DATA.speechToSpeech.items;
   for (let i = 0; i < sts.length - 1; i += 1) {
     assert.ok(sts[i]!.value >= sts[i + 1]!.value, "speechToSpeech should sort descending");
   }
-  assert.equal(sts.find((m) => m.name.includes("Gemini 4 Live"))?.value, 83.4);
+  assert.equal(sts.find((m) => m.name.includes("Gemini 4 Live"))?.value, 87);
+});
+
+test("IMAGE_MODELS_DATA & VIDEO_MODELS_DATA include Dec 14, 2026 AA v2.1 leaders in sorted order", () => {
+  const t2i = IMAGE_MODELS_DATA.textToImage.items;
+  for (let i = 0; i < t2i.length - 1; i += 1) {
+    assert.ok(t2i[i]!.value >= t2i[i + 1]!.value, "textToImage should sort descending");
+  }
+  assert.equal(t2i[0]?.value, 1264);
+  assert.ok(t2i.some((m) => m.name.includes("Nano Banana 3") && m.value === 1212));
+
+  const imgEdit = IMAGE_MODELS_DATA.imageEditing.items;
+  for (let i = 0; i < imgEdit.length - 1; i += 1) {
+    assert.ok(imgEdit[i]!.value >= imgEdit[i + 1]!.value, "imageEditing should sort descending");
+  }
+  assert.equal(imgEdit[0]?.value, 1218);
+
+  const t2v = VIDEO_MODELS_DATA.textToVideo.items;
+  for (let i = 0; i < t2v.length - 1; i += 1) {
+    assert.ok(t2v[i]!.value >= t2v[i + 1]!.value, "textToVideo should sort descending");
+  }
+  assert.equal(t2v[0]?.value, 1209);
+
+  const vEdit = VIDEO_MODELS_DATA.videoEditing.items;
+  for (let i = 0; i < vEdit.length - 1; i += 1) {
+    assert.ok(vEdit[i]!.value >= vEdit[i + 1]!.value, "videoEditing should sort descending");
+  }
+  assert.equal(vEdit[0]?.value, 1247);
 });
 
 test("BENCHMARK_MODELS includes December 2026 Artificial Analysis releases with valid pricing flags", () => {
@@ -636,6 +673,14 @@ test("BENCHMARK_MODELS includes December 2026 Artificial Analysis releases with 
   const glm54 = byId.get("glm-5-4-max");
   assert.ok(glm54, "GLM-5.4 (Max) must exist");
   assert.equal(glm54.quality.intelligenceIndex, 42);
+
+  const gemini4Hydrogen = byId.get("gemini-4-hydrogen-xhigh");
+  assert.ok(gemini4Hydrogen, "Gemini 4 Hydrogen (Xhigh) must exist");
+  assert.equal(gemini4Hydrogen.quality.intelligenceIndex, 54);
+
+  const museEmberBase = byId.get("muse-ember-max");
+  assert.ok(museEmberBase, "Muse Ember (Max) must exist");
+  assert.equal(museEmberBase.quality.intelligenceIndex, 36);
 
   for (const unpricedId of [
     "beam-2-0-pre-rl-checkpoint",

@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Info, Plus } from "lucide-react";
 import {
-  ALL_CODING_AGENT_MODELS,
   DEFAULT_CODING_AGENT_MODEL_IDS,
   resolveCodingAgentToModelIds,
   type CodingAgentModelItem,
@@ -28,9 +27,9 @@ const BENCHMARK_SERIES: {
   label: string;
   color: string;
 }[] = [
-  { key: "deepSwe", label: "DeepSWE v1.1", color: "#736CD3" },
-  { key: "terminalBench", label: "Terminal-Bench 4.0", color: "#2E90FA" },
-  { key: "sweAtlas", label: "SWE-Atlas-QnA", color: "#F97316" },
+  { key: "deepSwe", label: "FrontierCode-AA 2.0", color: "#736CD3" },
+  { key: "terminalBench", label: "Terminal-Bench 4.1", color: "#2E90FA" },
+  { key: "sweAtlas", label: "SWE-Atlas-QnA-AA", color: "#F97316" },
 ];
 
 const BENCHMARK_MAX = 100;
@@ -102,9 +101,9 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
     ? [
         { id: "index", label: "Index" },
         { id: "scoreByBenchmark", label: "Score by Benchmark" },
-        { id: "deepSwe", label: "DeepSWE v1.1" },
-        { id: "terminalBench", label: "Terminal-Bench 4.0" },
-        { id: "sweAtlas", label: "SWE-Atlas-QnA" },
+        { id: "deepSwe", label: "FrontierCode-AA 2.0" },
+        { id: "terminalBench", label: "Terminal-Bench 4.1" },
+        { id: "sweAtlas", label: "SWE-Atlas-QnA-AA" },
       ]
     : [
         { id: "index", label: "Coding Agent Index" },
@@ -133,22 +132,22 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
         return {
           title: "Score by Benchmark",
           subtitle:
-            "Component benchmark scores across DeepSWE v1.1, Terminal-Bench 4.0, and SWE-Atlas-QnA · Higher is better",
+            "Component benchmark scores across FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA · Higher is better",
         };
       case "deepSwe":
         return {
-          title: "DeepSWE v1.1",
-          subtitle: "Long-horizon software engineering tasks, 113 tasks · Higher is better",
+          title: "FrontierCode-AA 2.0",
+          subtitle: "Long-horizon software engineering tasks · Higher is better",
         };
       case "terminalBench":
         return {
-          title: "Terminal-Bench 4.0",
-          subtitle: "Agentic terminal use, 66 tasks · Higher is better",
+          title: "Terminal-Bench 4.1",
+          subtitle: "Agentic terminal use · Higher is better",
         };
       case "sweAtlas":
         return {
-          title: "SWE-Atlas-QnA",
-          subtitle: "Repository Q&A, 124 tasks · Higher is better",
+          title: "SWE-Atlas-QnA-AA",
+          subtitle: "Repository Q&A · Higher is better",
         };
     }
   };
@@ -156,15 +155,11 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
   const header = getHeaderInfo();
   const isGrouped = metricTab === "scoreByBenchmark";
 
-  // Show every measured coding-agent configuration tied to a selected catalog model
+  // Show every measured AA v2.1 coding-agent configuration tied to a selected catalog model
   // (plus uncataloged AA configurations when the full catalog filter is active).
   const activeModels = useMemo(() => {
-    const useAaLeaderboard = metricTab === "index" || metricTab === "cost" || metricTab === "time";
-    const measuredModels: CodingAgentChartItem[] = useAaLeaderboard
-      ? AA_CODING_AGENT_MODELS
-      : ALL_CODING_AGENT_MODELS;
     const allCatalogSelected = selectedCatalogIds.length === BENCHMARK_CATALOG_FILTER_ITEMS.length;
-    const selected = measuredModels.filter((model) => {
+    const selected = AA_CODING_AGENT_MODELS.filter((model) => {
       const catalogIds = model.catalogModelIds ?? resolveCodingAgentToModelIds(model.id);
       if (catalogIds.length === 0) return allCatalogSelected;
       return catalogIds.some((id) => selectedCatalogIds.includes(id));
@@ -184,7 +179,7 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
       case "scoreByBenchmark":
         return [...selected]
           .filter((m) => m.deepSweRate !== undefined)
-          .sort((a, b) => b.indexScore - a.indexScore);
+          .sort((a, b) => (b.exactIndexPct ?? b.indexScore) - (a.exactIndexPct ?? a.indexScore));
       case "deepSwe":
         return [...selected]
           .filter((m) => m.deepSweRate !== undefined)
@@ -201,23 +196,18 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
   }, [metricTab, selectedCatalogIds]);
 
   const catalogOptions = useMemo(() => {
-    const useAaLeaderboard = metricTab === "index" || metricTab === "cost" || metricTab === "time";
-    const measuredModels: CodingAgentChartItem[] = useAaLeaderboard
-      ? AA_CODING_AGENT_MODELS
-      : ALL_CODING_AGENT_MODELS;
     const availableModelIds = new Set(
-      measuredModels.flatMap((model) => {
-        const hasMetric = useAaLeaderboard
-          ? metricTab === "cost"
+      AA_CODING_AGENT_MODELS.flatMap((model) => {
+        const hasMetric =
+          metricTab === "cost"
             ? model.costUsd !== null
-            : true
-          : metricTab === "scoreByBenchmark" || metricTab === "deepSwe"
-            ? model.deepSweRate !== undefined
-            : metricTab === "terminalBench"
-              ? model.terminalBenchRate !== undefined
-              : metricTab === "sweAtlas"
-                ? model.sweAtlasRate !== undefined
-                : true;
+            : metricTab === "scoreByBenchmark" || metricTab === "deepSwe"
+              ? model.deepSweRate !== undefined
+              : metricTab === "terminalBench"
+                ? model.terminalBenchRate !== undefined
+                : metricTab === "sweAtlas"
+                  ? model.sweAtlasRate !== undefined
+                  : true;
         return hasMetric ? (model.catalogModelIds ?? resolveCodingAgentToModelIds(model.id)) : [];
       })
     );
@@ -676,11 +666,10 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
               </button>
               {isMetricInfoOpen && (
                 <p className="text-[12.5px] text-neutral-500 leading-relaxed mt-3 animate-in fade-in duration-150">
-                  The Index tab reports Artificial Analysis Coding Agent Index v2.1 (an equal-weight
-                  composite across FrontierCode-AA 2.0, Terminal-Bench 4.1, and SWE-Atlas-QnA-AA),
-                  while the per-benchmark drilldown tabs preserve the 303-task DeepSWE v1.1,
-                  Terminal-Bench 4.0, and SWE-Atlas-QnA evaluation breakdown. Each component
-                  averages pass@1 across three attempts per task.
+                  All tabs report the Artificial Analysis Coding Agent Index v2.1 (Dec 14, 2026) and
+                  its three equal-weight component benchmarks: FrontierCode-AA 2.0, Terminal-Bench
+                  4.1, and SWE-Atlas-QnA-AA. Each component averages pass@1 across three attempts
+                  per task.
                 </p>
               )}
             </div>
