@@ -921,7 +921,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                 {/* 1. Model Name */}
                 <th
                   scope="col"
-                  className="sticky left-0 z-20 min-w-[300px] border-r border-neutral-100 bg-neutral-50 py-4 pl-5 pr-4 font-semibold text-neutral-800"
+                  className="sticky left-0 z-20 min-w-[300px] border-r border-neutral-200/80 bg-neutral-50 py-4 pl-5 pr-4 font-semibold text-neutral-800 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]"
                 >
                   <button
                     type="button"
@@ -1201,11 +1201,11 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                         onSelectModel?.(m);
                       }
                     }}
-                    className={`group cursor-pointer border-b border-neutral-100 last:border-b-0 transition-colors ${isSelected ? "bg-[#0047FF]/5" : "hover:bg-neutral-50/80"}`}
+                    className={`group cursor-pointer border-b border-neutral-100 last:border-b-0 transition-colors ${isSelected ? "bg-[#F4F7FF]" : "hover:bg-neutral-50"}`}
                   >
                     {/* 1. Model Name with Left Colored Indicator Bar & Rank */}
                     <td
-                      className={`sticky left-0 z-10 border-r border-neutral-100 py-4 pl-5 pr-3 font-medium text-neutral-900 ${isSelected ? "bg-[#0047FF]/5" : "bg-white group-hover:bg-neutral-50/80"}`}
+                      className={`sticky left-0 z-10 border-r border-neutral-200/80 py-4 pl-5 pr-3 font-medium text-neutral-900 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] ${isSelected ? "bg-[#F4F7FF]" : "bg-white group-hover:bg-neutral-50"}`}
                     >
                       <div className="flex items-center gap-2.5">
                         {/* Colored accent indicator matching creator */}
