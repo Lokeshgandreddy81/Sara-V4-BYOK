@@ -412,6 +412,8 @@ interface ChatMessagesProps {
   }) => void;
   onEditMessage?: (messageId: string, currentContent: string) => void;
   onRevertMessage?: (messageId: string) => void;
+  userBranchMeta?: Record<string, { currentIndex: number; total: number }>;
+  onSelectUserBranch?: (messageId: string, targetIndex: number) => void;
   onRetryMessage?: (messageId: string, payload: NonNullable<ChatMessage["retryPayload"]>) => void;
   onRegenerateMessage?: (messageId: string) => void;
   onSelectResponseVersion?: (messageId: string, versionIndex: number) => void;
@@ -476,6 +478,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onAnnotateCodeLines,
     onEditMessage,
     onRevertMessage,
+    userBranchMeta,
+    onSelectUserBranch,
     onRetryMessage,
     onRegenerateMessage,
     onSelectResponseVersion,
@@ -1058,6 +1062,54 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               data-slot="user-message-actions"
                               className="mt-1 flex h-6 items-center justify-end gap-1 select-none text-[var(--text-muted,#808080)] opacity-80 transition-opacity group-hover/user-msg:opacity-100 group-focus-within/user-msg:opacity-100"
                             >
+                              {userBranchMeta?.[message.id] &&
+                                userBranchMeta[message.id]!.total > 1 &&
+                                onSelectUserBranch && (
+                                  <div
+                                    className="mr-0.5 inline-flex items-center gap-0.5 rounded-full border border-neutral-200 bg-neutral-50/80 px-1 py-0.5 text-[11px] font-medium text-neutral-600 tabular-nums"
+                                    role="group"
+                                    aria-label="Prompt branches"
+                                  >
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        onSelectUserBranch(
+                                          message.id,
+                                          userBranchMeta[message.id]!.currentIndex - 1
+                                        )
+                                      }
+                                      disabled={
+                                        isThinking || userBranchMeta[message.id]!.currentIndex <= 0
+                                      }
+                                      aria-label="Previous prompt branch"
+                                      className="p-0.5 rounded-full hover:bg-neutral-200/70 disabled:opacity-35 disabled:cursor-not-allowed border-0 bg-transparent cursor-pointer"
+                                    >
+                                      <ChevronLeft size={12} strokeWidth={2} />
+                                    </button>
+                                    <span className="px-0.5 select-none">
+                                      {userBranchMeta[message.id]!.currentIndex + 1}/
+                                      {userBranchMeta[message.id]!.total}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        onSelectUserBranch(
+                                          message.id,
+                                          userBranchMeta[message.id]!.currentIndex + 1
+                                        )
+                                      }
+                                      disabled={
+                                        isThinking ||
+                                        userBranchMeta[message.id]!.currentIndex >=
+                                          userBranchMeta[message.id]!.total - 1
+                                      }
+                                      aria-label="Next prompt branch"
+                                      className="p-0.5 rounded-full hover:bg-neutral-200/70 disabled:opacity-35 disabled:cursor-not-allowed border-0 bg-transparent cursor-pointer"
+                                    >
+                                      <ChevronRight size={12} strokeWidth={2} />
+                                    </button>
+                                  </div>
+                                )}
                               <button
                                 type="button"
                                 onClick={() => {

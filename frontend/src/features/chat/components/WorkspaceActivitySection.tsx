@@ -96,7 +96,7 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
                 data-testid="workspace-status-filter"
                 value={status}
                 onChange={(event) => setStatus(event.target.value as WorkspaceSessionFilter)}
-                className="h-7 w-full appearance-none truncate rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums transition-colors hover:border-[var(--border-strong,rgba(0,0,0,0.2))] hover:text-[var(--text-strong,#171717)] focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+                className="h-7 w-full appearance-none truncate rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums transition-colors hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none focus-visible:border-neutral-900 focus-visible:outline-none cursor-pointer"
               >
                 {WORKSPACE_STATUS_FILTERS.map((filter) => (
                   <option key={filter.value} value={filter.value}>
@@ -117,7 +117,7 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
                 data-testid="workspace-project-filter"
                 value={projectId}
                 onChange={(event) => setProjectId(event.target.value)}
-                className="h-7 w-full appearance-none truncate rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:border-[var(--border-strong,rgba(0,0,0,0.2))] hover:text-[var(--text-strong,#171717)] focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+                className="h-7 w-full appearance-none truncate rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none focus-visible:border-neutral-900 focus-visible:outline-none cursor-pointer"
               >
                 <option value="all">All projects</option>
                 {projects.map((project) => (
