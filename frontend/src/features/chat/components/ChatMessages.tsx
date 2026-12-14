@@ -1,5 +1,10 @@
 import React, { useState } from "react";
-import { getModelMeta, type ComparisonTablePayload } from "@charan-interiors/contracts";
+import {
+  getModelMeta,
+  type ComparisonTablePayload,
+  type TeamPreset,
+} from "@charan-interiors/contracts";
+import type { SelectiveRerunClientResult } from "../../../app/api/chatApi";
 import {
   ArrowDown,
   BookmarkPlus,
@@ -438,6 +443,14 @@ interface ChatMessagesProps {
   renderMessageSupplement?: (message: ChatMessage) => React.ReactNode;
   interactiveUiStateUserId?: string;
   interactiveUiStateConversationId?: string;
+  teamPresets?: readonly TeamPreset[];
+  activeTeamPresetId?: string | null;
+  onSelectiveRerun?: (params: {
+    swarmId: string;
+    teamPresetId: string;
+    disputedMemberIds: string[];
+    instruction?: string;
+  }) => Promise<SelectiveRerunClientResult>;
 }
 
 export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
@@ -489,6 +502,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     renderMessageSupplement,
     interactiveUiStateUserId,
     interactiveUiStateConversationId,
+    teamPresets,
+    activeTeamPresetId,
+    onSelectiveRerun,
   }) => {
     const checkpointBoundaryMessageId = checkpoint
       ? messages.find((message) => (message.sequence ?? -1) > checkpoint.coveredThroughSequence)?.id
@@ -1292,6 +1308,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             awaitingApprovalAgentIds={awaitingApprovalAgentIds}
                             onResizeAgentPreview={onResizeAgentPreview}
                             showInlineAgentPreview={showInlineAgentPreview}
+                            teamPresets={teamPresets}
+                            activeTeamPresetId={activeTeamPresetId}
+                            onSelectiveRerun={onSelectiveRerun}
                           />
                         </div>
                       )}

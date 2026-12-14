@@ -4,6 +4,8 @@ import {
   applyConversationPatch,
   cancelSubagent,
   commentConversationPatch,
+  createTeamPreset,
+  deleteTeamPreset,
   requestConversationPatchRevision,
   consumeChatStream,
   fetchConversationPatchDetail,
@@ -11,13 +13,16 @@ import {
   branchConversationSubagent,
   fetchConversationSubagentDetail,
   fetchConversationSubagents,
+  fetchTeamPresets,
   fetchWorkspaceApprovals,
   fetchWorkspaceSessions,
   fetchWorkspaceSpend,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
   rollbackConversationPatch,
+  runSelectiveTeamRerun,
   sendSubagentFollowUp,
+  updateTeamPreset,
   verifyConversationPatch,
 } from "./chatApi";
 
@@ -1063,4 +1068,159 @@ test("fetchWorkspaceSpend validates dashboard response and falls back cleanly on
   const fallback = await fetchWorkspaceSpend({}, "u1", token, failing);
   assert.equal(fallback.totals.runsCount, 0);
   assert.deepEqual(fallback.entries, []);
+});
+
+test("team preset CRUD clients parse validated responses and surface backend errors", async () => {
+  const token = async () => "tok";
+  const calls: string[] = [];
+  const preset = {
+    id: "11111111-1111-4111-8111-111111111111",
+    ownerId: "u1",
+    name: "Review Team",
+    description: "Mixed models",
+    projectId: null,
+    members: [
+      {
+        id: "researcher",
+        name: "Researcher",
+        typeName: "research" as const,
+        role: "Researcher",
+        objective: "Gather facts",
+        providerId: "anthropic" as const,
+        modelId: "claude-sonnet-4-6",
+      },
+    ],
+    createdAt: 100,
+    updatedAt: 200,
+  };
+
+  const fetcher: typeof fetch = async (input, init) => {
+    const method = init?.method ?? "GET";
+    const url = String(input);
+    calls.push(`${method} ${url}`);
+    if (method === "GET") {
+      return new Response(JSON.stringify({ teams: [preset] }), { status: 200 });
+    }
+    if (method === "POST" || method === "PATCH") {
+      return new Response(JSON.stringify({ team: preset }), {
+        status: method === "POST" ? 201 : 200,
+      });
+    }
+    if (method === "DELETE") {
+      return new Response(JSON.stringify({ deleted: true }), { status: 200 });
+    }
+    return new Response("unexpected", { status: 500 });
+  };
+
+  const list = await fetchTeamPresets({ projectId: "p1" }, "u1", token, fetcher);
+  assert.equal(list.length, 1);
+  assert.equal(list[0]?.name, "Review Team");
+
+  const created = await createTeamPreset(
+    { name: preset.name, description: preset.description, members: preset.members },
+    "u1",
+    token,
+    fetcher
+  );
+  assert.equal(created.ok, true);
+
+  const updated = await updateTeamPreset(preset.id, { name: "Renamed" }, "u1", token, fetcher);
+  assert.equal(updated.ok, true);
+
+  const removed = await deleteTeamPreset(preset.id, "u1", token, fetcher);
+  assert.equal(removed.ok, true);
+  assert.deepEqual(calls, [
+    "GET /api/chat/workspace/teams?projectId=p1",
+    "POST /api/chat/workspace/teams",
+    `PATCH /api/chat/workspace/teams/${preset.id}`,
+    `DELETE /api/chat/workspace/teams/${preset.id}`,
+  ]);
+});
+
+test("runSelectiveTeamRerun parses SelectiveRerunResponse and returns 409 conflict messages", async () => {
+  const token = async () => "tok";
+  const seen: Array<{ url: string; body: unknown }> = [];
+  const fetcher: typeof fetch = async (input, init) => {
+    seen.push({ url: String(input), body: JSON.parse(String(init?.body ?? "{}")) });
+    return new Response(
+      JSON.stringify({
+        conversationId: "conv-1",
+        teamPresetId: "11111111-1111-4111-8111-111111111111",
+        parentRunId: "run-1",
+        rerunMembers: [
+          {
+            memberId: "researcher",
+            name: "Researcher",
+            role: "Researcher",
+            action: "rerun",
+            reason: "disputed",
+            status: "completed",
+            providerId: "anthropic",
+            modelId: "claude-sonnet-4-6",
+            summary: "Updated findings",
+          },
+        ],
+        reusedMembers: [
+          {
+            memberId: "analyst",
+            name: "Analyst",
+            role: "Analyst",
+            action: "reused",
+            reason: "settled",
+            status: "completed",
+            summary: "Kept findings",
+          },
+        ],
+        verifierConclusion: "All claims verified.",
+        reexecutedCount: 1,
+        reusedCount: 1,
+      }),
+      { status: 200 }
+    );
+  };
+
+  const ok = await runSelectiveTeamRerun(
+    {
+      conversationId: "conv-1",
+      request: {
+        teamPresetId: "11111111-1111-4111-8111-111111111111",
+        parentRunId: "run-1",
+        disputedMemberIds: ["researcher"],
+        instruction: "Re-check numbers",
+        model: "gemini-2.5-flash",
+      },
+      expectedUserId: "u1",
+    },
+    token,
+    fetcher
+  );
+  assert.equal(ok.ok, true);
+  if (ok.ok) {
+    assert.equal(ok.response.reexecutedCount, 1);
+    assert.equal(ok.response.reusedCount, 1);
+    assert.equal(ok.response.verifierConclusion, "All claims verified.");
+  }
+  assert.equal(seen[0]?.url, "/api/chat/conversations/conv-1/selective-rerun");
+
+  const conflictFetcher: typeof fetch = async () =>
+    new Response(JSON.stringify({ error: "Cannot selectively re-run while members are active." }), {
+      status: 409,
+    });
+  const conflict = await runSelectiveTeamRerun(
+    {
+      conversationId: "conv-1",
+      request: {
+        teamPresetId: "11111111-1111-4111-8111-111111111111",
+        model: "gemini-2.5-flash",
+      },
+      expectedUserId: "u1",
+    },
+    token,
+    conflictFetcher
+  );
+  assert.equal(conflict.ok, false);
+  if (!conflict.ok) {
+    assert.equal(conflict.status, 409);
+    assert.match(conflict.error, /active/i);
+  }
 });

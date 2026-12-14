@@ -1,11 +1,15 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, CircleStop, RotateCcw } from "lucide-react";
 import {
   type ChatSubagentNode,
   type ChatSubagentReviewStatus,
   type ChatSubagentStatus,
   type ChatSwarmState,
+  type SelectiveRerunResponse,
+  type TeamPreset,
 } from "@charan-interiors/contracts";
+import type { SelectiveRerunClientResult } from "../../../app/api/chatApi";
+import { computeSelectiveRerunPreview, formatMemberRouteLabel } from "../state/teamPresets";
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 import { useSwarmHistory } from "./useSwarmHistory";
@@ -46,6 +50,14 @@ interface AgentSwarmPanelProps {
   showInlineAgentPreview?: boolean;
   activities?: LiveChatActivity[];
   interruptedRunNotice?: { runId: string; onResume?: () => void } | null;
+  teamPresets?: readonly TeamPreset[];
+  activeTeamPresetId?: string | null;
+  onSelectiveRerun?: (params: {
+    swarmId: string;
+    teamPresetId: string;
+    disputedMemberIds: string[];
+    instruction?: string;
+  }) => Promise<SelectiveRerunClientResult>;
 }
 
 function formatCompactTokens(totalTokens?: number): string | null {
@@ -204,16 +216,92 @@ export function AgentSwarmPanel({
   showInlineAgentPreview = true,
   activities,
   interruptedRunNotice,
+  teamPresets = [],
+  activeTeamPresetId = null,
+  onSelectiveRerun,
 }: AgentSwarmPanelProps) {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded && swarm.phase !== "synthesizing");
   const [localInspectorAgentId, setLocalInspectorAgentId] = useState<string | null>(null);
   // The compact list stays the default; the graph is an optional view of the same agents.
   const [view, setView] = useState<SwarmView>("list");
   const inspectorTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const [rerunOpen, setRerunOpen] = useState(false);
+  const [selectedRerunPresetId, setSelectedRerunPresetId] = useState<string>(
+    activeTeamPresetId ?? teamPresets[0]?.id ?? ""
+  );
+  const [disputedMemberIds, setDisputedMemberIds] = useState<string[]>([]);
+  const [rerunInstruction, setRerunInstruction] = useState("");
+  const [rerunBusy, setRerunBusy] = useState(false);
+  const [rerunError, setRerunError] = useState<string | null>(null);
+  const [rerunResult, setRerunResult] = useState<SelectiveRerunResponse | null>(null);
 
   useEffect(() => {
     if (collapseAfterResponse || swarm.phase === "synthesizing") setIsExpanded(false);
   }, [collapseAfterResponse, swarm.phase]);
+
+  useEffect(() => {
+    if (teamPresets.length === 0) {
+      if (selectedRerunPresetId) setSelectedRerunPresetId("");
+      return;
+    }
+    const stillValid = teamPresets.some((preset) => preset.id === selectedRerunPresetId);
+    if (!stillValid) {
+      const preferred =
+        activeTeamPresetId && teamPresets.some((preset) => preset.id === activeTeamPresetId)
+          ? activeTeamPresetId
+          : teamPresets[0]!.id;
+      setSelectedRerunPresetId(preferred);
+      setDisputedMemberIds([]);
+    }
+  }, [activeTeamPresetId, selectedRerunPresetId, teamPresets]);
+
+  const selectedRerunPreset = useMemo(
+    () => teamPresets.find((preset) => preset.id === selectedRerunPresetId) ?? null,
+    [selectedRerunPresetId, teamPresets]
+  );
+  const rerunPreview = useMemo(() => {
+    if (!selectedRerunPreset) {
+      return {
+        seedIds: [] as string[],
+        downstreamIds: [] as string[],
+        preservedIds: [] as string[],
+      };
+    }
+    return computeSelectiveRerunPreview(selectedRerunPreset.members, disputedMemberIds);
+  }, [disputedMemberIds, selectedRerunPreset]);
+  const rerunMemberIds = useMemo(
+    () => [...rerunPreview.seedIds, ...rerunPreview.downstreamIds],
+    [rerunPreview.downstreamIds, rerunPreview.seedIds]
+  );
+
+  const handleToggleDisputedMember = useCallback((memberId: string) => {
+    setDisputedMemberIds((prev) =>
+      prev.includes(memberId) ? prev.filter((id) => id !== memberId) : [...prev, memberId]
+    );
+  }, []);
+
+  const handleRunSelectiveRerun = useCallback(async () => {
+    if (!onSelectiveRerun || !selectedRerunPreset) return;
+    setRerunBusy(true);
+    setRerunError(null);
+    try {
+      const result = await onSelectiveRerun({
+        swarmId: swarm.swarmId,
+        teamPresetId: selectedRerunPreset.id,
+        disputedMemberIds,
+        instruction: rerunInstruction.trim() || undefined,
+      });
+      if (result.ok) {
+        setRerunResult(result.response);
+      } else {
+        setRerunError(result.error);
+      }
+    } catch (error) {
+      setRerunError(error instanceof Error ? error.message : "Selective re-run failed.");
+    } finally {
+      setRerunBusy(false);
+    }
+  }, [disputedMemberIds, onSelectiveRerun, rerunInstruction, selectedRerunPreset, swarm.swarmId]);
 
   const totalCount = swarm.agents.length;
   const countLabel = `${totalCount} ${totalCount === 1 ? "subagent" : "subagents"}`;
@@ -654,6 +742,219 @@ export function AgentSwarmPanel({
                 </section>
               )}
               <CoordinationSummary swarm={swarm} />
+              {onSelectiveRerun && teamPresets.length > 0 && !isDelegating && !hasRunningAgents && (
+                <section
+                  aria-label="Selective re-execution"
+                  data-testid="selective-rerun-section"
+                  className="mt-2.5 border-t border-[var(--border-subtle,rgba(0,0,0,0.06))] pt-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setRerunOpen((prev) => !prev)}
+                      aria-expanded={rerunOpen}
+                      data-testid="selective-rerun-toggle"
+                      className="inline-flex items-center gap-1.5 rounded-[5px] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-base,#262626)] hover:bg-[var(--surface-hover,rgba(0,0,0,0.05))]"
+                    >
+                      <RotateCcw className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>Selective re-run</span>
+                    </button>
+                    {rerunResult && (
+                      <span className="text-[11px] text-[var(--text-weak,#5c5c5c)]">
+                        {rerunResult.reexecutedCount} re-executed · {rerunResult.reusedCount}{" "}
+                        preserved
+                      </span>
+                    )}
+                  </div>
+                  {rerunOpen && (
+                    <div className="mt-2 space-y-2 rounded-[6px] border border-[var(--border-subtle,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <label
+                          htmlFor={`selective-rerun-preset-${swarm.swarmId}`}
+                          className="text-[11px] font-medium text-[var(--text-weak,#5c5c5c)]"
+                        >
+                          Team preset
+                        </label>
+                        <select
+                          id={`selective-rerun-preset-${swarm.swarmId}`}
+                          value={selectedRerunPresetId}
+                          onChange={(event) => {
+                            setSelectedRerunPresetId(event.target.value);
+                            setDisputedMemberIds([]);
+                            setRerunError(null);
+                          }}
+                          data-testid="selective-rerun-preset-select"
+                          className="rounded-[5px] border border-[var(--border-subtle,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-1 text-[11px] text-[var(--text-base,#171717)]"
+                        >
+                          {teamPresets.map((preset) => (
+                            <option key={preset.id} value={preset.id}>
+                              {preset.name} ({preset.members.length})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      {selectedRerunPreset && (
+                        <div className="space-y-1.5">
+                          <p className="text-[11px] text-[var(--text-weak,#5c5c5c)]">
+                            Select disputed roles to re-run (failed members are included
+                            automatically; downstream handoffs re-run with them):
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {selectedRerunPreset.members.map((member) => {
+                              const isDisputed = disputedMemberIds.includes(member.id);
+                              const isDownstreamOnly = rerunPreview.downstreamIds.includes(
+                                member.id
+                              );
+                              return (
+                                <label
+                                  key={member.id}
+                                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] border px-2 py-1 text-[11px] ${
+                                    isDisputed
+                                      ? "border-neutral-900 bg-neutral-900/5 text-[var(--text-strong,#171717)]"
+                                      : isDownstreamOnly
+                                        ? "border-amber-300 bg-amber-50/70 text-amber-900"
+                                        : "border-[var(--border-subtle,rgba(0,0,0,0.1))] text-[var(--text-weak,#5c5c5c)]"
+                                  }`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={isDisputed}
+                                    onChange={() => handleToggleDisputedMember(member.id)}
+                                    data-testid={`selective-rerun-member-${member.id}`}
+                                    className="h-3 w-3"
+                                  />
+                                  <span className="font-medium">{member.name}</span>
+                                  <span className="text-[10px] opacity-75">
+                                    {formatMemberRouteLabel(member)}
+                                  </span>
+                                  {isDownstreamOnly && (
+                                    <span
+                                      data-testid={`selective-rerun-downstream-${member.id}`}
+                                      className="rounded bg-amber-100 px-1 py-0.5 text-[9px] font-medium text-amber-800"
+                                    >
+                                      downstream
+                                    </span>
+                                  )}
+                                </label>
+                              );
+                            })}
+                          </div>
+                          {disputedMemberIds.length > 0 && (
+                            <p
+                              data-testid="selective-rerun-preview"
+                              className="text-[11px] text-[var(--text-weak,#5c5c5c)]"
+                            >
+                              Will re-run {rerunMemberIds.length} ({rerunMemberIds.join(", ")}) ·
+                              Preserve {rerunPreview.preservedIds.length}
+                              {rerunPreview.preservedIds.length > 0
+                                ? ` (${rerunPreview.preservedIds.join(", ")})`
+                                : ""}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                      <input
+                        type="text"
+                        value={rerunInstruction}
+                        onChange={(event) => setRerunInstruction(event.target.value)}
+                        placeholder="Optional correction instruction for re-executed members"
+                        data-testid="selective-rerun-instruction"
+                        className="w-full rounded-[5px] border border-[var(--border-subtle,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-1 text-[11px] text-[var(--text-base,#171717)]"
+                      />
+                      {rerunError && (
+                        <p
+                          role="alert"
+                          data-testid="selective-rerun-error"
+                          className="text-[11px] text-red-600"
+                        >
+                          {rerunError}
+                        </p>
+                      )}
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          disabled={rerunBusy || !selectedRerunPreset}
+                          onClick={() => void handleRunSelectiveRerun()}
+                          data-testid="selective-rerun-submit"
+                          className="rounded-[5px] bg-[var(--text-strong,#171717)] px-2.5 py-1 text-[11px] font-medium text-white hover:opacity-90 disabled:opacity-50"
+                        >
+                          {rerunBusy ? "Re-running…" : "Re-run selected"}
+                        </button>
+                      </div>
+                      {rerunResult && (
+                        <div
+                          data-testid="selective-rerun-result"
+                          className="space-y-2 rounded-[5px] border border-[var(--border-subtle,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-2"
+                        >
+                          {rerunResult.rerunMembers.length > 0 && (
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-weak,#5c5c5c)]">
+                                Re-executed ({rerunResult.reexecutedCount})
+                              </p>
+                              <ul className="mt-1 space-y-1">
+                                {rerunResult.rerunMembers.map((member) => (
+                                  <li
+                                    key={member.memberId}
+                                    data-testid={`selective-rerun-executed-${member.memberId}`}
+                                    className="text-[11px] text-[var(--text-base,#171717)]"
+                                  >
+                                    <span className="font-medium">{member.name}</span>
+                                    <span className="ml-1.5 text-[10px] text-[var(--text-weak,#5c5c5c)]">
+                                      ({member.status}
+                                      {member.providerId ? ` · ${member.providerId}` : ""}
+                                      {member.modelId ? `/${member.modelId}` : ""})
+                                    </span>
+                                    {member.summary && (
+                                      <p className="mt-0.5 text-[11px] text-[var(--text-weak,#5c5c5c)]">
+                                        {member.summary}
+                                      </p>
+                                    )}
+                                    {member.error && (
+                                      <p className="mt-0.5 text-[11px] text-red-600">
+                                        {member.error}
+                                      </p>
+                                    )}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {rerunResult.reusedMembers.length > 0 && (
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-weak,#5c5c5c)]">
+                                Preserved settled siblings ({rerunResult.reusedCount})
+                              </p>
+                              <ul className="mt-1 space-y-0.5">
+                                {rerunResult.reusedMembers.map((member) => (
+                                  <li
+                                    key={member.memberId}
+                                    data-testid={`selective-rerun-reused-${member.memberId}`}
+                                    className="text-[11px] text-[var(--text-weak,#5c5c5c)]"
+                                  >
+                                    <span className="font-medium text-[var(--text-base,#262626)]">
+                                      {member.name}
+                                    </span>{" "}
+                                    — reused settled output
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {rerunResult.verifierConclusion && (
+                            <div
+                              data-testid="selective-rerun-verifier"
+                              className="border-t border-[var(--border-subtle,rgba(0,0,0,0.06))] pt-1.5 text-[11px] text-[var(--text-base,#171717)]"
+                            >
+                              <span className="font-medium">Verifier conclusion:</span>{" "}
+                              {rerunResult.verifierConclusion}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </section>
+              )}
             </div>
           </div>
         </>

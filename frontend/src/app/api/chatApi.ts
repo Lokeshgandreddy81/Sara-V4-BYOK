@@ -1,15 +1,22 @@
 import {
+  SelectiveRerunResponseSchema,
   SubagentAttemptRecordSchema,
   SubagentPatchPreviewSchema,
   SubagentRunMetadataSchema,
+  TeamPresetSchema,
   WorkspaceApprovalItemSchema,
   WorkspaceChildSessionSchema,
   WorkspaceSpendDashboardSchema,
   type BranchSubagentRequest,
   type ChatAgentToolEvent,
   type ChatSubagentStatus,
+  type CreateTeamPresetRequest,
+  type SelectiveRerunRequest,
+  type SelectiveRerunResponse,
   type SubagentAttemptRecord,
   type SubagentRunMetadata,
+  type TeamPreset,
+  type UpdateTeamPresetRequest,
   type WorkspaceApprovalItem,
   type WorkspaceChildSession,
   type WorkspaceSessionFilter,
@@ -1371,4 +1378,219 @@ export function rollbackConversationPatch(
     getAccessToken,
     fetcher
   );
+}
+
+export interface TeamPresetQuery {
+  projectId?: string | undefined;
+  limit?: number | undefined;
+}
+
+/** Reusable multi-agent team presets owned by the signed-in user. Empty on any failure. */
+export async function fetchTeamPresets(
+  filters: TeamPresetQuery = {},
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<TeamPreset[]> {
+  const params = new URLSearchParams();
+  if (filters.projectId && filters.projectId !== "all") params.set("projectId", filters.projectId);
+  if (filters.limit) params.set("limit", String(Math.min(200, Math.max(1, filters.limit))));
+  const query = params.toString();
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/workspace/teams${query ? `?${query}` : ""}`,
+      { method: "GET" },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    if (!response.ok) return [];
+    const payload = (await response.json().catch(() => null)) as { teams?: unknown } | null;
+    if (!payload || !Array.isArray(payload.teams)) return [];
+    return payload.teams.flatMap((item) => {
+      const parsed = TeamPresetSchema.safeParse(item);
+      return parsed.success ? [parsed.data] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+export type TeamPresetMutationResult =
+  { ok: true; team: TeamPreset } | { ok: false; error: string; status?: number };
+
+export async function createTeamPreset(
+  input: CreateTeamPresetRequest,
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<TeamPresetMutationResult> {
+  try {
+    const response = await authenticatedChatFetch(
+      "/api/chat/workspace/teams",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!response.ok) {
+      return {
+        ok: false,
+        status: response.status,
+        error:
+          typeof payload?.error === "string" && payload.error.trim()
+            ? payload.error
+            : `Could not create team preset (${response.status}).`,
+      };
+    }
+    const parsed = TeamPresetSchema.safeParse(payload?.team);
+    if (!parsed.success) {
+      return { ok: false, error: "Server returned an invalid team preset." };
+    }
+    return { ok: true, team: parsed.data };
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Could not create team preset.",
+    };
+  }
+}
+
+export async function updateTeamPreset(
+  teamId: string,
+  input: UpdateTeamPresetRequest,
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<TeamPresetMutationResult> {
+  if (!teamId.trim()) return { ok: false, error: "Team preset ID is missing." };
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/workspace/teams/${encodeURIComponent(teamId)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!response.ok) {
+      return {
+        ok: false,
+        status: response.status,
+        error:
+          typeof payload?.error === "string" && payload.error.trim()
+            ? payload.error
+            : `Could not update team preset (${response.status}).`,
+      };
+    }
+    const parsed = TeamPresetSchema.safeParse(payload?.team);
+    if (!parsed.success) {
+      return { ok: false, error: "Server returned an invalid team preset." };
+    }
+    return { ok: true, team: parsed.data };
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Could not update team preset.",
+    };
+  }
+}
+
+export async function deleteTeamPreset(
+  teamId: string,
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<{ ok: true; id: string } | { ok: false; error: string; status?: number }> {
+  if (!teamId.trim()) return { ok: false, error: "Team preset ID is missing." };
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/workspace/teams/${encodeURIComponent(teamId)}`,
+      { method: "DELETE" },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!response.ok) {
+      return {
+        ok: false,
+        status: response.status,
+        error:
+          typeof payload?.error === "string" && payload.error.trim()
+            ? payload.error
+            : `Could not delete team preset (${response.status}).`,
+      };
+    }
+    return { ok: true, id: typeof payload?.id === "string" ? payload.id : teamId };
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Could not delete team preset.",
+    };
+  }
+}
+
+export type SelectiveRerunClientResult =
+  { ok: true; response: SelectiveRerunResponse } | { ok: false; error: string; status?: number };
+
+/** Re-executes failed, stopped, or disputed team members and their downstream dependents. */
+export async function runSelectiveTeamRerun(
+  params: {
+    conversationId: string;
+    request: SelectiveRerunRequest;
+    extraHeaders?: Record<string, string>;
+    expectedUserId?: string;
+  },
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<SelectiveRerunClientResult> {
+  if (!params.conversationId.trim()) {
+    return { ok: false, error: "Conversation ID is missing." };
+  }
+  try {
+    const headers = new Headers(params.extraHeaders);
+    headers.set("Content-Type", "application/json");
+    const response = await authenticatedChatFetch(
+      `/api/chat/conversations/${encodeURIComponent(params.conversationId)}/selective-rerun`,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify(params.request),
+      },
+      params.expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!response.ok) {
+      return {
+        ok: false,
+        status: response.status,
+        error:
+          typeof payload?.error === "string" && payload.error.trim()
+            ? payload.error
+            : `Selective re-execution failed (${response.status}).`,
+      };
+    }
+    const parsed = SelectiveRerunResponseSchema.safeParse(payload);
+    if (!parsed.success) {
+      return { ok: false, error: "Server returned an invalid selective re-execution response." };
+    }
+    return { ok: true, response: parsed.data };
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Selective re-execution failed.",
+    };
+  }
 }

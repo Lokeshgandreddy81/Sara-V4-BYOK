@@ -84,6 +84,7 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   model: AiModelId;
   effort?: EffortLevel;
   swarmMode?: SwarmMode;
+  teamPresetId?: string;
   priorMessagesOverride?: ChatMessage[];
   priorVersions?: ResponseVersion[];
   attachments?: ChatAttachmentFile[];
@@ -328,6 +329,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     model,
     effort = "Medium",
     swarmMode,
+    teamPresetId,
     priorMessagesOverride,
     priorVersions,
     attachments = [],
@@ -861,6 +863,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...providerConfig.customModelFields,
       effort,
       ...(swarmMode ? { swarmMode } : {}),
+      ...(teamPresetId ? { teamPresetId } : {}),
       packageSkillIds: enabledSkills.map((skill) => skill.id),
     });
     const backendRunId = crypto.randomUUID();

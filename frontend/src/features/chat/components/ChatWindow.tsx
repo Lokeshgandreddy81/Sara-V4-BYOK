@@ -86,10 +86,13 @@ import {
   cancelActiveRun,
   cancelSubagent,
   commentConversationPatch,
+  createTeamPreset,
+  deleteTeamPreset,
   fetchConversationPatchDetail,
   fetchConversationPatches,
   fetchConversationSubagentDetail,
   fetchConversationSubagents,
+  fetchTeamPresets,
   fetchWorkspaceApprovals,
   fetchWorkspaceSessions,
   fetchWorkspaceSpend,
@@ -98,14 +101,20 @@ import {
   requestConversationPatchRevision,
   resolveActiveRunPermission,
   rollbackConversationPatch,
+  runSelectiveTeamRerun,
   sendSubagentFollowUp,
+  updateTeamPreset,
   verifyConversationPatch,
   type PersistedSubagentRun,
+  type SelectiveRerunClientResult,
 } from "../../../app/api/chatApi";
 import type { InboxPermissionDecision } from "./ApprovalInboxPanel";
 import type { PatchReviewActionState } from "./PatchReviewCard";
 import type {
+  CreateTeamPresetRequest,
   SubagentAttemptRecord,
+  TeamPreset,
+  UpdateTeamPresetRequest,
   WorkspaceApprovalItem,
   WorkspaceChildSession,
   WorkspaceSessionFilter,
@@ -533,6 +542,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [workspaceSessions, setWorkspaceSessions] = useState<WorkspaceChildSession[]>([]);
   const [workspaceApprovals, setWorkspaceApprovals] = useState<WorkspaceApprovalItem[]>([]);
   const [workspaceSpend, setWorkspaceSpend] = useState<WorkspaceSpendDashboard | null>(null);
+  const [teamPresets, setTeamPresets] = useState<TeamPreset[]>([]);
+  const [activeTeamPresetId, setActiveTeamPresetId] = useState<string | null>(null);
+  const [teamPresetBusy, setTeamPresetBusy] = useState(false);
+  const [teamPresetError, setTeamPresetError] = useState<string | null>(null);
   const [approvalBusyId, setApprovalBusyId] = useState<string | null>(null);
   const [approvalError, setApprovalError] = useState<string | null>(null);
   const [persistedSubagentsByConversation, setPersistedSubagentsByConversation] = useState<
@@ -1564,6 +1577,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         quotes,
         attachments,
         swarmMode: swarmModeOverride ?? swarmMode,
+        ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
         sandboxPolicy,
         activeConversation,
         activeConversationId,
@@ -1579,6 +1593,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [
       activeConversation,
       activeConversationId,
+      activeTeamPresetId,
       chapters,
       conversations,
       docTitle,
@@ -2263,15 +2278,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, [activeConversationId, inspectedSubagent, isTemporaryChat, pendingChildOpen]);
 
   const refreshWorkspaceInbox = useCallback(async (userId: string) => {
-    const [sessions, approvalsResult, spendDashboard] = await Promise.all([
+    const [sessions, approvalsResult, spendDashboard, presets] = await Promise.all([
       fetchWorkspaceSessions({ limit: 100 }, userId),
       fetchWorkspaceApprovals({ limit: 100 }, userId),
       fetchWorkspaceSpend({ limit: 100 }, userId),
+      fetchTeamPresets({}, userId),
     ]);
     if (!isMountedRef.current || currentUserIdRef.current !== userId) return;
     setWorkspaceSessions(sessions);
     setWorkspaceApprovals(approvalsResult.approvals);
     setWorkspaceSpend(spendDashboard);
+    setTeamPresets(presets);
+    setActiveTeamPresetId((prev) =>
+      prev && presets.some((preset) => preset.id === prev) ? prev : null
+    );
   }, []);
 
   useEffect(() => {
@@ -2280,6 +2300,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       setWorkspaceSessions([]);
       setWorkspaceApprovals([]);
       setWorkspaceSpend(null);
+      setTeamPresets([]);
+      setActiveTeamPresetId(null);
       return;
     }
     let cancelled = false;
@@ -2287,11 +2309,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       fetchWorkspaceSessions({ limit: 100 }, userId),
       fetchWorkspaceApprovals({ limit: 100 }, userId),
       fetchWorkspaceSpend({ limit: 100 }, userId),
-    ]).then(([sessions, approvalsResult, spendDashboard]) => {
+      fetchTeamPresets({}, userId),
+    ]).then(([sessions, approvalsResult, spendDashboard, presets]) => {
       if (cancelled || !isMountedRef.current || currentUserIdRef.current !== userId) return;
       setWorkspaceSessions(sessions);
       setWorkspaceApprovals(approvalsResult.approvals);
       setWorkspaceSpend(spendDashboard);
+      setTeamPresets(presets);
+      setActiveTeamPresetId((prev) =>
+        prev && presets.some((preset) => preset.id === prev) ? prev : null
+      );
     });
     return () => {
       cancelled = true;
@@ -2302,6 +2329,117 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     currentRun?.streamSettled,
     currentRun?.permissionRequest,
   ]);
+
+  const activeTeamPreset = useMemo(
+    () => teamPresets.find((preset) => preset.id === activeTeamPresetId) ?? null,
+    [activeTeamPresetId, teamPresets]
+  );
+
+  const handleCreateTeamPreset = useCallback(
+    async (payload: CreateTeamPresetRequest): Promise<boolean> => {
+      const userId = currentUserId;
+      if (!userId) return false;
+      setTeamPresetBusy(true);
+      setTeamPresetError(null);
+      try {
+        const result = await createTeamPreset(payload, userId);
+        if (!result.ok) {
+          setTeamPresetError(result.error);
+          return false;
+        }
+        setTeamPresets((prev) => [result.team, ...prev]);
+        setActiveTeamPresetId(result.team.id);
+        return true;
+      } finally {
+        setTeamPresetBusy(false);
+      }
+    },
+    [currentUserId]
+  );
+
+  const handleUpdateTeamPreset = useCallback(
+    async (presetId: string, payload: UpdateTeamPresetRequest): Promise<boolean> => {
+      const userId = currentUserId;
+      if (!userId) return false;
+      setTeamPresetBusy(true);
+      setTeamPresetError(null);
+      try {
+        const result = await updateTeamPreset(presetId, payload, userId);
+        if (!result.ok) {
+          setTeamPresetError(result.error);
+          return false;
+        }
+        setTeamPresets((prev) =>
+          prev.map((preset) => (preset.id === presetId ? result.team : preset))
+        );
+        return true;
+      } finally {
+        setTeamPresetBusy(false);
+      }
+    },
+    [currentUserId]
+  );
+
+  const handleDeleteTeamPreset = useCallback(
+    async (presetId: string): Promise<boolean> => {
+      const userId = currentUserId;
+      if (!userId) return false;
+      setTeamPresetBusy(true);
+      setTeamPresetError(null);
+      try {
+        const result = await deleteTeamPreset(presetId, userId);
+        if (!result.ok) {
+          setTeamPresetError(result.error);
+          return false;
+        }
+        setTeamPresets((prev) => prev.filter((preset) => preset.id !== presetId));
+        setActiveTeamPresetId((prev) => (prev === presetId ? null : prev));
+        return true;
+      } finally {
+        setTeamPresetBusy(false);
+      }
+    },
+    [currentUserId]
+  );
+
+  const handleSelectiveRerun = useCallback(
+    async (params: {
+      swarmId: string;
+      teamPresetId: string;
+      disputedMemberIds: string[];
+      instruction?: string;
+    }): Promise<SelectiveRerunClientResult> => {
+      const userId = currentUserId;
+      const conversationId = activeConversation?.id;
+      if (!userId || !conversationId) {
+        return {
+          ok: false,
+          error: "An active saved conversation is required for selective re-run.",
+        };
+      }
+      const providerConfig = getProviderChatRequestConfig(selectedModel, userId);
+      const result = await runSelectiveTeamRerun({
+        conversationId,
+        request: {
+          teamPresetId: params.teamPresetId,
+          parentRunId: params.swarmId,
+          disputedMemberIds:
+            params.disputedMemberIds.length > 0 ? params.disputedMemberIds : undefined,
+          instruction: params.instruction,
+          model: selectedModel,
+          ...providerConfig.customModelFields,
+          effort: selectedEffort,
+        },
+        extraHeaders: providerConfig.headers,
+        expectedUserId: userId,
+      });
+      if (result.ok) {
+        void refreshWorkspaceInbox(userId);
+      }
+      return result;
+    },
+    [activeConversation?.id, currentUserId, refreshWorkspaceInbox, selectedEffort, selectedModel]
+  );
 
   const handleOpenWorkspaceSession = useCallback(
     (session: WorkspaceChildSession) => {
@@ -3455,6 +3593,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenWorkspaceApproval={handleOpenWorkspaceApproval}
         workspaceSpend={workspaceSpend}
         onOpenSpendRun={handleOpenSpendRun}
+        teamPresets={teamPresets}
+        activeTeamPresetId={activeTeamPresetId}
+        teamPresetBusy={teamPresetBusy}
+        teamPresetError={teamPresetError}
+        onSelectTeamPreset={setActiveTeamPresetId}
+        onCreateTeamPreset={handleCreateTeamPreset}
+        onUpdateTeamPreset={handleUpdateTeamPreset}
+        onDeleteTeamPreset={handleDeleteTeamPreset}
         activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
         initialWorkspaceFilter={initialWorkspaceFilter}
         initialWorkspaceProjectId={initialWorkspaceProjectId}
@@ -4039,79 +4185,103 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       />
                     </div>
                   ) : (
-                    <ChatInput
-                      landingMode
-                      draftScopeId={composerDraftScopeId}
-                      initialText={composerDraftPrompt}
-                      initialTextNonce={composerDraftNonce}
-                      quotes={composerQuotes}
-                      onRemoveQuote={(quoteId) =>
-                        setComposerQuotes((prev) => prev.filter((item) => item.id !== quoteId))
-                      }
-                      onUpdateQuoteNote={(quoteId, note) =>
-                        setComposerQuotes((prev) =>
-                          prev.map((item) => (item.id === quoteId ? { ...item, note } : item))
-                        )
-                      }
-                      isTemporaryChat={isTemporaryChat}
-                      onSendMessage={(msg, m, eff, files) => {
-                        const pendingQuotes = composerQuotes;
-                        setComposerDraftPrompt("");
-                        setComposerQuotes([]);
-                        void handleSendMessage(
-                          msg,
-                          m,
-                          eff,
-                          undefined,
-                          files,
-                          undefined,
-                          undefined,
-                          pendingQuotes
-                        );
-                      }}
-                      queuedMessages={queuedMessages}
-                      onQueueMessage={handleQueueMessage}
-                      onSendQueuedNow={handleSendQueuedNow}
-                      onEditQueued={handleEditQueued}
-                      onRemoveQueued={handleRemoveQueued}
-                      isQueueFull={isQueueFull}
-                      isDispatchPending={Boolean(currentRun?.pendingDispatch)}
-                      activePlaceholder="Add follow-up…"
-                      isThinking={isThinking}
-                      isSendDisabled={isSendDisabled}
-                      onStopThinking={stopGeneration}
-                      placeholder={
-                        isTemporaryChat
-                          ? "Message Temporary Chat…"
-                          : "Ask anything, / for commands, @ for context..."
-                      }
-                      selectedModel={selectedModel}
-                      onChangeModel={handleModelChange}
-                      selectedEffort={selectedEffort}
-                      onChangeEffort={setSelectedEffort}
-                      swarmMode={swarmMode}
-                      onChangeSwarmMode={setSwarmMode}
-                      onOpenProjects={() => handleSelectView("projects")}
-                      onOpenPlugins={() => handleSelectView("plugins")}
-                      onOpenSkills={handleOpenSkillsTab}
-                      onOpenBenchmarks={() => handleSelectView("benchmarks")}
-                      onOpenProviders={handleOpenProvidersTab}
-                      onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
-                      onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
-                      onOpenSchedulePrompt={handleOpenSchedulePrompt}
-                      onNewChat={handleNewChat}
-                      onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
-                      onCompactContext={() => void compactActiveConversation()}
-                      canCompactContext={canCompactContext}
-                      isCompactingContext={isCompacting}
-                      compactDisabledReason={compactDisabledReason}
-                      contextUsage={contextUsage}
-                      sandboxPolicy={sandboxPolicy}
-                      onChangeSandboxPolicy={setSandboxPolicy}
-                      enabledSkills={enabledSkills}
-                      projects={mentionProjects}
-                      artifacts={mentionArtifacts}
-                    />
+                    <>
+                      {activeTeamPreset && (
+                        <div
+                          data-testid="active-team-preset-pill"
+                          className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] text-neutral-700"
+                        >
+                          <span className="truncate">
+                            Team preset:{" "}
+                            <strong className="font-semibold text-neutral-900">
+                              {activeTeamPreset.name}
+                            </strong>{" "}
+                            ({activeTeamPreset.members.length} members)
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setActiveTeamPresetId(null)}
+                            data-testid="active-team-preset-clear"
+                            className="shrink-0 text-[11px] font-medium text-neutral-500 hover:text-neutral-900"
+                          >
+                            Clear
+                          </button>
+                        </div>
+                      )}
+                      <ChatInput
+                        landingMode
+                        draftScopeId={composerDraftScopeId}
+                        initialText={composerDraftPrompt}
+                        initialTextNonce={composerDraftNonce}
+                        quotes={composerQuotes}
+                        onRemoveQuote={(quoteId) =>
+                          setComposerQuotes((prev) => prev.filter((item) => item.id !== quoteId))
+                        }
+                        onUpdateQuoteNote={(quoteId, note) =>
+                          setComposerQuotes((prev) =>
+                            prev.map((item) => (item.id === quoteId ? { ...item, note } : item))
+                          )
+                        }
+                        isTemporaryChat={isTemporaryChat}
+                        onSendMessage={(msg, m, eff, files) => {
+                          const pendingQuotes = composerQuotes;
+                          setComposerDraftPrompt("");
+                          setComposerQuotes([]);
+                          void handleSendMessage(
+                            msg,
+                            m,
+                            eff,
+                            undefined,
+                            files,
+                            undefined,
+                            undefined,
+                            pendingQuotes
+                          );
+                        }}
+                        queuedMessages={queuedMessages}
+                        onQueueMessage={handleQueueMessage}
+                        onSendQueuedNow={handleSendQueuedNow}
+                        onEditQueued={handleEditQueued}
+                        onRemoveQueued={handleRemoveQueued}
+                        isQueueFull={isQueueFull}
+                        isDispatchPending={Boolean(currentRun?.pendingDispatch)}
+                        activePlaceholder="Add follow-up…"
+                        isThinking={isThinking}
+                        isSendDisabled={isSendDisabled}
+                        onStopThinking={stopGeneration}
+                        placeholder={
+                          isTemporaryChat
+                            ? "Message Temporary Chat…"
+                            : "Ask anything, / for commands, @ for context..."
+                        }
+                        selectedModel={selectedModel}
+                        onChangeModel={handleModelChange}
+                        selectedEffort={selectedEffort}
+                        onChangeEffort={setSelectedEffort}
+                        swarmMode={swarmMode}
+                        onChangeSwarmMode={setSwarmMode}
+                        onOpenProjects={() => handleSelectView("projects")}
+                        onOpenPlugins={() => handleSelectView("plugins")}
+                        onOpenSkills={handleOpenSkillsTab}
+                        onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                        onOpenProviders={handleOpenProvidersTab}
+                        onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
+                        onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                        onOpenSchedulePrompt={handleOpenSchedulePrompt}
+                        onNewChat={handleNewChat}
+                        onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
+                        onCompactContext={() => void compactActiveConversation()}
+                        canCompactContext={canCompactContext}
+                        isCompactingContext={isCompacting}
+                        compactDisabledReason={compactDisabledReason}
+                        contextUsage={contextUsage}
+                        sandboxPolicy={sandboxPolicy}
+                        onChangeSandboxPolicy={setSandboxPolicy}
+                        enabledSkills={enabledSkills}
+                        projects={mentionProjects}
+                        artifacts={mentionArtifacts}
+                      />
+                    </>
                   )}
                   <div className="mt-3 hidden sm:flex items-center justify-center gap-4 text-[11.5px] text-[var(--text-muted,#808080)]">
                     <button
@@ -4206,6 +4376,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       awaitingApprovalAgentIds={pendingPatchAgentIds}
                       onResizeAgentPreview={handleAgentPreviewResizeStart}
                       showInlineAgentPreview={false}
+                      teamPresets={teamPresets}
+                      activeTeamPresetId={activeTeamPresetId}
+                      onSelectiveRerun={handleSelectiveRerun}
                       visualRepairStatus={visualRepairStatus}
                       imageUploadProgress={imageUploadProgress}
                       onLoadAttachmentPreview={loadAttachmentPreview}
@@ -4756,6 +4929,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                               className="shrink-0 rounded-full border border-neutral-900 bg-neutral-900 px-3 py-0.5 text-[11px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
                             >
                               Review patches
+                            </button>
+                          </div>
+                        )}
+                        {activeTeamPreset && (
+                          <div
+                            data-testid="active-team-preset-pill"
+                            className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] text-neutral-700"
+                          >
+                            <span className="truncate">
+                              Team preset:{" "}
+                              <strong className="font-semibold text-neutral-900">
+                                {activeTeamPreset.name}
+                              </strong>{" "}
+                              ({activeTeamPreset.members.length} members)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTeamPresetId(null)}
+                              data-testid="active-team-preset-clear"
+                              className="shrink-0 text-[11px] font-medium text-neutral-500 hover:text-neutral-900"
+                            >
+                              Clear
                             </button>
                           </div>
                         )}

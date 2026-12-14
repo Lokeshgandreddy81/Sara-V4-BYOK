@@ -3,7 +3,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ChatSwarmState } from "@charan-interiors/contracts";
+import type { ChatSwarmState, TeamPreset } from "@charan-interiors/contracts";
 
 registerHooks({
   load(url, context, nextLoad) {
@@ -402,4 +402,77 @@ test("dependency graph renders one button per agent and an edge per handoff", ()
   ]);
   assert.match(markup, /data-testid="swarm-graph-edge" data-from="a" data-to="b"/);
   assert.match(markup, /aria-label="Open Writer preview · Interrupted"/);
+});
+
+test("AgentSwarmPanel renders selective re-run toggle for settled swarms when presets exist and hides it while running", () => {
+  const teamPreset: TeamPreset = {
+    id: "11111111-1111-4111-8111-111111111111",
+    ownerId: "u1",
+    name: "Audit Team",
+    description: "",
+    projectId: null,
+    members: [
+      {
+        id: "researcher",
+        name: "Researcher",
+        typeName: "research",
+        role: "Researcher",
+        objective: "Research",
+      },
+    ],
+    createdAt: 1,
+    updatedAt: 2,
+  };
+  const settledMarkup = renderSwarm(
+    {
+      swarmId: "swarm-settled",
+      goal: "Audit release",
+      phase: "completed",
+      agents: [
+        {
+          id: "researcher",
+          name: "Researcher",
+          role: "Researcher",
+          objective: "Research",
+          status: "completed",
+        },
+      ],
+      messages: [],
+      toolEvents: [],
+    },
+    {
+      defaultExpanded: true,
+      teamPresets: [teamPreset],
+      activeTeamPresetId: teamPreset.id,
+      onSelectiveRerun: async () => ({ ok: false, error: "noop" }),
+    }
+  );
+  assert.match(settledMarkup, /data-testid="selective-rerun-section"/);
+  assert.match(settledMarkup, /data-testid="selective-rerun-toggle"/);
+
+  const runningMarkup = renderSwarm(
+    {
+      swarmId: "swarm-running",
+      goal: "Audit release",
+      phase: "deliberating",
+      agents: [
+        {
+          id: "researcher",
+          name: "Researcher",
+          role: "Researcher",
+          objective: "Research",
+          status: "running",
+        },
+      ],
+      messages: [],
+      toolEvents: [],
+    },
+    {
+      defaultExpanded: true,
+      teamPresets: [teamPreset],
+      activeTeamPresetId: teamPreset.id,
+      onSelectiveRerun: async () => ({ ok: false, error: "noop" }),
+    }
+  );
+  assert.doesNotMatch(runningMarkup, /data-testid="selective-rerun-section"/);
 });

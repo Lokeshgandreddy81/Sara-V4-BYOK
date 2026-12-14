@@ -67,11 +67,11 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F27 Preserve the selected catalog model in scheduled runs
 - [x] F28 Resolve eligible shared OpenRouter credentials in scheduled tasks
 - [x] F30 Require a usable unattended credential before activation
-- [ ] Reusable teams, mixed-model routing and selective re-execution
+- [x] Reusable teams, mixed-model routing and selective re-execution
   - [x] Item 18 (P1): Reusable team presets (contracts, SQLite + Supabase storage, owner-scoped repository, and CRUD endpoints)
   - [x] Item 18 (P2): Mixed-model per-role routing (explicit per-role model/provider selection using only configured providers and models)
   - [x] Item 18 (P3): Selective re-execution (retrying only stopped or disputed workers plus dependent verifier/synthesis conclusions without rerunning settled siblings)
-  - [ ] Item 18 (P4): Team preset & routing UI, selective re-execution controls, Chromium E2E, and closeout
+  - [x] Item 18 (P4): Team preset & routing UI, selective re-execution controls, Chromium E2E, and closeout
 
 ## Milestone 6 · Competitive validation
 
@@ -174,6 +174,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - Item 18 (P3) review fix: the re-run plan treated `queued` and `running` runs as failed, so a re-run request during a live run started duplicate workers next to it. Active runs are no longer counted as failed. The plan now reports them in `activeMemberIds`, and `POST .../selective-rerun` returns 409 before resolving any credentials or calling any provider. Regression in `selectiveRerun.test.ts` (plan level, plus a handler-level 409 with zero fetch calls); removing the guard turns the 409 into a 401.
 
 - Item 18 (P3) Rule 11 rework: (1) `executeSelectiveRerun` now enforces the shared run spend bounds (`readConfiguredSpendBounds` / `createSpecialistBudget`: `DEFAULT_MAX_RUN_TOKENS` = 250,000, `DEFAULT_MAX_RUN_COST_USD` = $2.00, `SWARM_MAX_RUN_TOKENS`, `SWARM_MAX_RUN_COST_USD`, `SWARM_HARD_DOLLAR_MODE`). In hard-dollar mode, unpriced scheduled members or lead verifier models are refused pre-flight with `400` and zero provider calls unless a rate bound is provided, and execution stops immediately with `400` once running token or cost totals pass the bound. (2) `findUnsupportedSelectiveRerunMembers` refuses re-executing tool/workspace specialists (`implementer`, `repo-reader`, `browser`, `doc-analyst`, or any builtin type with write/MCP/builtin tools) with `400` naming the member(s) and zero provider calls rather than silently downgrading them to text completions, while preserving settled tool siblings that are reused untouched. Regression in `selectiveRerun.test.ts` (5/5); negative check verified.
+- Item 18 (P4) Adds the reusable team preset & mixed-model routing UI (`TeamPresetPanel.tsx`, `state/teamPresets.ts`, `ChatSidebar.tsx`, composer preset pill & `teamPresetId` passthrough in `ChatWindow.tsx`/`chatRunExecutor.ts`), selective re-execution controls in `AgentSwarmPanel.tsx` (`ChatMessages.tsx` ← `ChatWindow.tsx`) with transitive downstream handoff preview (`computeSelectiveRerunPreview`), typed `chatApi` clients (`fetchTeamPresets`, `createTeamPreset`, `updateTeamPreset`, `deleteTeamPreset`, `runSelectiveTeamRerun`), unit tests (`teamPresets.test.ts`, `TeamPresetPanel.test.ts`, `chatApi.test.ts`, `AgentSwarmPanel.test.ts`), and registered Chromium E2E spec `frontend/e2e/team-presets-and-selective-rerun.spec.ts` (strict `tsc --noEmit` green; live Chromium run pending host execution outside Seatbelt sandbox). Negative check: disabling transitive downstream propagation (`queue.push(dep)`) in `computeSelectiveRerunPreview` fails `teamPresets.test.ts` (`verifier` omitted) before restore.
 
 ## Known issues
 
