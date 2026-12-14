@@ -506,9 +506,18 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   expect(calls.retry[0]).toMatchObject({ subagentId: "child-interrupted" });
   expect(calls.retry[0]!.message).toMatch(/Retry your assignment/);
 
-  // Branch creates a new conversation and navigates to it.
+  // Branch creates a new conversation and opens it side-by-side without leaving the main chat.
   await drawer.getByTestId("branch-agent-button").click();
   await expect.poll(() => calls.branch).toEqual(["child-interrupted"]);
+  await expect(page).toHaveURL(/conversation=conv-beta/);
+  const sidePane = page.getByTestId("branched-chat-side-pane");
+  await expect(sidePane).toBeVisible();
+  await expect(
+    sidePane.getByText("Branched from Tokenizer fixer with its objective and findings.")
+  ).toBeVisible();
+
+  // Opening in main view navigates to the branched conversation.
+  await sidePane.getByTestId("branched-pane-open-main").click();
   await expect(page).toHaveURL(/conversation=conv-branch/);
   await expect(page).not.toHaveURL(/child=/);
   await expect(
