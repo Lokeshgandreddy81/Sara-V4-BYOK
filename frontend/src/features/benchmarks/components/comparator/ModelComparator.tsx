@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { Plus, X, Zap, Clock, Check, Trophy, ChevronDown, Search } from "lucide-react";
+import { Plus, X, Zap, Clock, Check, Copy, Trophy, ChevronDown, Search } from "lucide-react";
 import { AIModelBenchmark } from "../types";
 import { CreatorLogo } from "../ui/CreatorLogo";
 import { getCreatorColor } from "../ui/creatorBranding";
@@ -414,15 +414,16 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="h-8 px-3 rounded-none bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium transition-colors cursor-pointer border-0"
+                className="inline-flex h-8 items-center gap-1.5 px-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium transition-colors cursor-pointer border-0"
               >
-                {copied ? "Link copied" : "Copy link"}
+                {copied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                <span>{copied ? "Link copied" : "Copy link"}</span>
               </button>
               {selectedModels.length > 2 && (
                 <button
                   type="button"
                   onClick={() => setSelectedModels((prev) => prev.slice(0, 2))}
-                  className="h-8 px-3 rounded-none bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium transition-colors cursor-pointer border-0"
+                  className="h-8 px-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium transition-colors cursor-pointer border-0"
                   title="Keep only the first two models"
                 >
                   Clear extras
@@ -432,7 +433,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 <button
                   type="button"
                   onClick={openAddPicker}
-                  className="h-8 px-3.5 rounded-none bg-neutral-900 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer border-0"
+                  className="h-8 px-4 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer border-0"
                 >
                   Add model
                 </button>
@@ -450,7 +451,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                     type="button"
                     onClick={() => applyPreset(preset)}
                     title={preset.description}
-                    className={`h-7 px-3 rounded-none text-[11px] font-medium transition-all cursor-pointer border-0 ${
+                    className={`h-7 px-3.5 rounded-full text-[11px] font-medium transition-all cursor-pointer border-0 ${
                       isActive
                         ? "bg-neutral-900 text-white shadow-xs"
                         : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700"
@@ -700,12 +701,51 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
           3. SIDE-BY-SIDE SPEC & PERFORMANCE COMPARISON MATRIX
           ======================================================== */}
       <div className="mx-auto w-full max-w-[1800px] space-y-8 p-4 sm:space-y-10 sm:p-6">
-        <ComparisonTradeoffChart models={activeModels} />
-        <WorkloadCostEstimator models={selectedModels} />
-        <div className="text-center">
-          <h3 className="font-serif text-[22px] font-normal tracking-tight text-neutral-950 sm:text-2xl">
+        {activeModels.length === 0 ? (
+          <div className="mx-auto max-w-3xl rounded-2xl border border-neutral-200/80 bg-neutral-50/70 p-8 text-center">
+            <h3 className="font-serif text-xl text-neutral-900">No models selected to compare</h3>
+            <p className="mt-1.5 text-sm text-neutral-600">
+              Pick a quick comparison preset below or click Add model above to get started.
+            </p>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3 text-left">
+              {COMPARISON_PRESETS.slice(0, 3).map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => applyPreset(preset)}
+                  className="rounded-xl border border-neutral-200 bg-white p-3.5 transition-colors hover:border-neutral-400 hover:bg-neutral-50 cursor-pointer"
+                >
+                  <div className="text-xs font-semibold text-neutral-900">{preset.label}</div>
+                  <div className="mt-1 text-[11px] leading-snug text-neutral-500">
+                    {preset.description}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <>
+            <ComparisonTradeoffChart models={activeModels} />
+            <WorkloadCostEstimator models={selectedModels} />
+          </>
+        )}
+        <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 bg-white/95 backdrop-blur-xs border-y border-neutral-200/80 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-serif text-[20px] font-normal tracking-tight text-neutral-950 sm:text-[22px]">
             Detailed Benchmark & Specification Matrix
           </h3>
+          {activeModels.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {activeModels.map(({ slot, model }) => (
+                <span
+                  key={slot}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/80 bg-neutral-50 px-2.5 py-1 text-[11px] font-medium text-neutral-800"
+                >
+                  <CreatorLogo creator={model.creator} size={13} />
+                  <span className="max-w-[140px] truncate">{model.name}</span>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Matrix Container */}
@@ -732,7 +772,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               {activeModels.map(({ slot, model }) => (
                 <div key={slot} className="flex items-center justify-center gap-2">
                   <span
-                    className="max-w-full truncate rounded-none border border-transparent px-2.5 py-1.5 text-xs font-semibold text-white shadow-none"
+                    className="max-w-full truncate rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-white shadow-none"
                     style={{ backgroundColor: getCreatorColor(model.creator) }}
                     title={model.name}
                   >
@@ -1146,7 +1186,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               {activeModels.map(({ slot, model }) => (
                 <div key={slot} className="flex items-center justify-center gap-2">
                   <span
-                    className="max-w-full truncate rounded-none border border-transparent px-2.5 py-1.5 text-xs font-semibold text-white shadow-none"
+                    className="max-w-full truncate rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-white shadow-none"
                     style={{
                       backgroundColor: ["#171717", "#2563eb", "#0f9f83", "#cc785c", "#7568d8"][
                         SLOT_LABELS.indexOf(slot)
@@ -1229,7 +1269,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               {activeModels.map(({ slot, model }) => (
                 <div key={slot} className="flex items-center justify-center gap-2">
                   <span
-                    className="max-w-full truncate rounded-none border border-transparent px-2.5 py-1.5 text-xs font-semibold text-white shadow-none"
+                    className="max-w-full truncate rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-white shadow-none"
                     style={{
                       backgroundColor: ["#171717", "#2563eb", "#0f9f83", "#cc785c", "#7568d8"][
                         SLOT_LABELS.indexOf(slot)
@@ -1532,7 +1572,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               {activeModels.map(({ slot, model }) => (
                 <div key={slot} className="flex items-center justify-center gap-2">
                   <span
-                    className="max-w-full truncate rounded-none border border-transparent px-2.5 py-1.5 text-xs font-semibold text-white shadow-none"
+                    className="max-w-full truncate rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-white shadow-none"
                     style={{
                       backgroundColor: ["#171717", "#2563eb", "#0f9f83", "#cc785c", "#7568d8"][
                         SLOT_LABELS.indexOf(slot)
@@ -1787,7 +1827,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
               {activeModels.map(({ slot, model }) => (
                 <div key={slot} className="flex items-center justify-center gap-2">
                   <span
-                    className="max-w-full truncate rounded-none border border-transparent px-2.5 py-1.5 text-xs font-semibold text-white shadow-none"
+                    className="max-w-full truncate rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-white shadow-none"
                     style={{
                       backgroundColor: ["#171717", "#2563eb", "#0f9f83", "#cc785c", "#7568d8"][
                         SLOT_LABELS.indexOf(slot)

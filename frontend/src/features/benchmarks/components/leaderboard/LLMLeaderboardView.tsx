@@ -649,6 +649,27 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
   }, [filteredModels, sortField, sortDirection, activeLeaderboardMode]);
 
   useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isEditable =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
+      if (event.key === "/" && !isEditable && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        searchInputRef?.current?.focus();
+      } else if (event.key === "Escape" && searchQuery) {
+        setSearchQuery("");
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [searchInputRef, searchQuery]);
+
+  useEffect(() => {
     const element = tableScrollRef.current;
     if (!element) return;
 
@@ -812,7 +833,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                     setReasoningFilter("all");
                     setStatusFilter("current");
                   }}
-                  className="px-2.5 py-1 text-[11px] font-medium text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer border-0"
+                  className="rounded-full px-3 py-1 text-[11px] font-medium text-neutral-600 bg-neutral-100 hover:text-neutral-900 hover:bg-neutral-200/70 transition-colors cursor-pointer border-0"
                 >
                   Reset filters
                 </button>
@@ -826,7 +847,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
               type="button"
               onClick={handleCopyShareLink}
               aria-label={shareCopied ? "Leaderboard link copied" : "Copy leaderboard link"}
-              className="inline-flex h-9 items-center gap-1.5 bg-neutral-100 px-3 text-[11px] font-medium text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-neutral-100 px-3.5 text-[11px] font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer"
             >
               {shareCopied ? <Check size={13} /> : <Copy size={13} />}
               <span>{shareCopied ? "Copied" : "Share view"}</span>
@@ -1163,9 +1184,18 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
 
             {/* Table Body */}
             <tbody>
-              {sortedModels.map((m) => {
+              {sortedModels.map((m, rowIdx) => {
                 const isSelected = selectedModelId === m.id;
                 const accentColor = getModelAccentColor(m);
+                const rank = rowIdx + 1;
+                const rankBadgeClass =
+                  rank === 1
+                    ? "bg-amber-50 text-amber-800 border border-amber-200/80"
+                    : rank === 2
+                      ? "bg-slate-100 text-slate-700 border border-slate-200/80"
+                      : rank === 3
+                        ? "bg-orange-50 text-orange-800 border border-orange-200/70"
+                        : "text-neutral-400";
 
                 return (
                   <tr
@@ -1179,16 +1209,21 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                     }}
                     className={`group cursor-pointer border-b border-neutral-100 last:border-b-0 transition-colors ${isSelected ? "bg-[#0047FF]/5" : "hover:bg-neutral-50/80"}`}
                   >
-                    {/* 1. Model Name with Left Colored Indicator Bar */}
+                    {/* 1. Model Name with Left Colored Indicator Bar & Rank */}
                     <td
                       className={`sticky left-0 z-10 border-r border-neutral-100 py-4 pl-5 pr-3 font-medium text-neutral-900 ${isSelected ? "bg-[#0047FF]/5" : "bg-white group-hover:bg-neutral-50/80"}`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2.5">
                         {/* Colored accent indicator matching creator */}
                         <span
-                          className="w-1 h-6 shrink-0"
+                          className="w-1 h-6 shrink-0 rounded-full"
                           style={{ backgroundColor: accentColor }}
                         />
+                        <span
+                          className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-semibold tabular-nums shrink-0 ${rankBadgeClass}`}
+                        >
+                          {rank}
+                        </span>
                         <span className="font-medium text-sm text-neutral-900 group-hover:text-[#0047FF] transition-colors">
                           {m.name}
                         </span>
