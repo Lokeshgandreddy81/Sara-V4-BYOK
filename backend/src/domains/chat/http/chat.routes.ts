@@ -6,6 +6,7 @@ import {
   ChatRequestSchema,
   CommentSubagentPatchRequestSchema,
   CreateTeamPresetRequestSchema,
+  PromptGenieRequestSchema,
   RejectSubagentPatchRequestSchema,
   RequestSubagentPatchRevisionRequestSchema,
   RollbackSubagentPatchRequestSchema,
@@ -49,8 +50,10 @@ import {
   handleChapterChat,
   handleChapterChatStream,
   handleGetChatPreferences,
+  handleGetPromptGenieDefaults,
   handleGetSkills,
   handleGetRules,
+  handlePromptGenieUpgrade,
   handleSaveChatPreferences,
   handleSaveRules,
 } from "./chat.controller.js";
@@ -247,8 +250,22 @@ chatRouter.post(
   asyncHandler(handleChapterChatStream)
 );
 chatRouter.get("/chat/skills", handleGetSkills);
+chatRouter.get("/chat/prompt-genie/defaults", handleGetPromptGenieDefaults);
+chatRouter.post(
+  "/chat/prompt-genie/upgrade",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(PromptGenieRequestSchema),
+  asyncHandler((req, res) => handlePromptGenieUpgrade(req, res))
+);
 chatRouter.get("/chat/preferences", requireSupabaseUser, asyncHandler(handleGetChatPreferences));
 chatRouter.put(
+  "/chat/preferences",
+  requireSupabaseUser,
+  validateBody(UpdateChatPreferencesRequestSchema),
+  asyncHandler(handleSaveChatPreferences)
+);
+chatRouter.patch(
   "/chat/preferences",
   requireSupabaseUser,
   validateBody(UpdateChatPreferencesRequestSchema),

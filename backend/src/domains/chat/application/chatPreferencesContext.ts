@@ -1,4 +1,7 @@
-import { MAX_CUSTOM_INSTRUCTIONS_LENGTH } from "@charan-interiors/contracts";
+import {
+  MAX_CUSTOM_INSTRUCTIONS_LENGTH,
+  type PromptGeniePreferences,
+} from "@charan-interiors/contracts";
 import { logger } from "../../../platform/observability/logger.js";
 import { ChatPreferencesRepository } from "../repositories/chatPreferencesRepository.js";
 
@@ -43,5 +46,26 @@ export async function loadUserCustomInstructionsSection(
       "Could not load saved custom instructions; continuing without them."
     );
     return "";
+  }
+}
+
+/** Loads saved Prompt Genie preferences for the signed-in user; never blocks on storage failure. */
+export async function loadUserPromptGeniePreferences(
+  userId: string | null | undefined,
+  repository: Pick<ChatPreferencesRepository, "get"> = new ChatPreferencesRepository()
+): Promise<PromptGeniePreferences | undefined> {
+  if (!userId) return undefined;
+  try {
+    const preferences = await repository.get(userId);
+    return preferences.promptGenie;
+  } catch (error) {
+    logger.warn(
+      {
+        event: "prompt_genie_preferences_unavailable",
+        errorType: error instanceof Error ? error.name : "UnknownError",
+      },
+      "Could not load saved Prompt Genie preferences; continuing with defaults."
+    );
+    return undefined;
   }
 }

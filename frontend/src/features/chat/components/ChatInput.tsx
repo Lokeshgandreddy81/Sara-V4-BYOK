@@ -1,5 +1,6 @@
 import React, {
   useState,
+  useReducer,
   useRef,
   useEffect,
   useLayoutEffect,
@@ -38,10 +39,26 @@ import {
   getModelMeta,
   modelSupportsInput,
   PROVIDER_CATALOG,
+  type PromptGeniePreferences,
+  type PromptGeniePresetId,
   type ProviderId,
   type TeamPreset,
 } from "@charan-interiors/contracts";
-import { useModelCatalog, useProviderKeys } from "../../customize/publicApi";
+import {
+  getProviderChatRequestConfig,
+  useModelCatalog,
+  useProviderKeys,
+} from "../../customize/publicApi";
+import { PromptGenieControl, resolvePromptGeniePresetLabel } from "./PromptGenieControl";
+import { PromptGenieReviewBanner } from "./PromptGenieReviewBanner";
+import {
+  createInitialPromptGenieState,
+  getOriginalPromptDraft,
+  hasActivePromptGenieReview,
+  loadLocalPromptGeniePreferences,
+  promptGenieReducer,
+} from "../state/promptGenieState";
+import { isAbortError, upgradePromptWithGenieApi } from "../services/promptGenieApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { useSpeechInput } from "../../../app/hooks/useSpeechInput";
 import {
@@ -176,6 +193,8 @@ interface ChatInputProps {
   activeTeamPresetId?: string | null;
   onSelectTeamPreset?: (presetId: string | null) => void;
   onOpenTeams?: () => void;
+  promptGeniePrefs?: PromptGeniePreferences;
+  onOpenPromptGenieSettings?: () => void;
 }
 
 interface EffortOption {
@@ -318,6 +337,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   activeTeamPresetId = null,
   onSelectTeamPreset,
   onOpenTeams,
+  promptGeniePrefs,
+  onOpenPromptGenieSettings,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -549,6 +570,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const [swarmMenuDirection, setSwarmMenuDirection] = useState<"up" | "down">("up");
   const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
   const [contextMenuDirection, setContextMenuDirection] = useState<"up" | "down">("up");
+  const [isSandboxPolicyMenuOpen, setIsSandboxPolicyMenuOpen] = useState(false);
+  const [sandboxPolicyMenuDirection, setSandboxPolicyMenuDirection] = useState<"up" | "down">("up");
+  const [isPromptGenieMenuOpen, setIsPromptGenieMenuOpen] = useState(false);
+  const [promptGenieMenuDirection, setPromptGenieMenuDirection] = useState<"up" | "down">("up");
+  const effectivePromptGeniePrefs = useMemo(
+    () => promptGeniePrefs ?? loadLocalPromptGeniePreferences(userId),
+    [promptGeniePrefs, userId]
+  );
+  const [genieState, dispatchGenie] = useReducer(promptGenieReducer, undefined, () =>
+    createInitialPromptGenieState(draftScopeId, effectivePromptGeniePrefs.defaultPresetId)
+  );
   const autocompleteListId = useId();
   const [cursorPosition, setCursorPosition] = useState(initialText.length);
   const [dismissedTriggerKey, setDismissedTriggerKey] = useState<string | null>(null);
@@ -583,6 +615,40 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const plusButtonRef = useRef<HTMLButtonElement>(null);
   const swarmMenuRef = useRef<HTMLDivElement>(null);
   const contextMenuRef = useRef<HTMLDivElement>(null);
+  const sandboxPolicyMenuRef = useRef<HTMLDivElement>(null);
+  const promptGenieMenuRef = useRef<HTMLDivElement>(null);
+  const genieAbortControllerRef = useRef<AbortController | null>(null);
+  const genieScopeRef = useRef(draftScopeId);
+  genieScopeRef.current = draftScopeId;
+
+  useEffect(() => {
+    genieAbortControllerRef.current?.abort();
+    genieAbortControllerRef.current = null;
+    dispatchGenie({ type: "SWITCH_SCOPE", scopeId: draftScopeId });
+  }, [draftScopeId]);
+
+  useEffect(() => {
+    if (
+      genieState.history.length === 0 &&
+      !genieState.isUpgrading &&
+      !genieState.activeCustomPresetId
+    ) {
+      dispatchGenie({ type: "SET_PRESET", presetId: effectivePromptGeniePrefs.defaultPresetId });
+    }
+  }, [
+    effectivePromptGeniePrefs.defaultPresetId,
+    genieState.activeCustomPresetId,
+    genieState.history.length,
+    genieState.isUpgrading,
+  ]);
+
+  useEffect(
+    () => () => {
+      genieAbortControllerRef.current?.abort();
+      genieAbortControllerRef.current = null;
+    },
+    []
+  );
   const modelHoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const setTextForCurrentDraft = (nextText: string) => {
@@ -741,6 +807,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       !isPlusMenuOpen &&
       !isSwarmMenuOpen &&
       !isContextMenuOpen &&
+      !isSandboxPolicyMenuOpen &&
+      !isPromptGenieMenuOpen &&
       !modelHoverCard
     )
       return;
@@ -764,6 +832,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           setIsSwarmMenuOpen(false);
         } else if (isContextMenuOpen) {
           setIsContextMenuOpen(false);
+        } else if (isSandboxPolicyMenuOpen) {
+          setIsSandboxPolicyMenuOpen(false);
+        } else if (isPromptGenieMenuOpen) {
+          setIsPromptGenieMenuOpen(false);
         }
       }
     };
@@ -774,6 +846,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     isPlusMenuOpen,
     isSwarmMenuOpen,
     isContextMenuOpen,
+    isSandboxPolicyMenuOpen,
+    isPromptGenieMenuOpen,
     modelHoverCard,
     activeSubmenu,
     isTeamsSubmenuOpen,
@@ -856,18 +930,196 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isContextMenuOpen]);
 
-  // Support Cmd+U / Ctrl+U keyboard shortcut to attach files
+  // Close sandbox policy menu on outside click
+  useEffect(() => {
+    if (!isSandboxPolicyMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        sandboxPolicyMenuRef.current &&
+        !sandboxPolicyMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsSandboxPolicyMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isSandboxPolicyMenuOpen]);
+
+  // Close Prompt Genie menu on outside click
+  useEffect(() => {
+    if (!isPromptGenieMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (promptGenieMenuRef.current && !promptGenieMenuRef.current.contains(e.target as Node)) {
+        setIsPromptGenieMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isPromptGenieMenuOpen]);
+
+  const cancelPromptGenieUpgrade = useCallback(() => {
+    genieAbortControllerRef.current?.abort();
+    genieAbortControllerRef.current = null;
+    dispatchGenie({ type: "UPGRADE_CANCELLED" });
+  }, []);
+
+  const runPromptGenieUpgrade = useCallback(
+    async (options?: {
+      presetId?: PromptGeniePresetId;
+      customPresetId?: string | null;
+      sourceDraftOverride?: string;
+    }) => {
+      if (chapterContextLabel) return;
+      const rawPrompt = (options?.sourceDraftOverride ?? text).trim();
+      if (!rawPrompt) return;
+      if (genieAbortControllerRef.current) {
+        genieAbortControllerRef.current.abort();
+      }
+      const controller = new AbortController();
+      genieAbortControllerRef.current = controller;
+      const requestScopeId = genieScopeRef.current;
+      const presetId = options?.presetId ?? genieState.activePresetId;
+      const customPresetId =
+        options?.customPresetId !== undefined
+          ? options.customPresetId
+          : genieState.activeCustomPresetId;
+      const customPreset =
+        presetId === "custom" && customPresetId
+          ? effectivePromptGeniePrefs.customPresets.find((item) => item.id === customPresetId)
+          : undefined;
+      const combinedInstruction = [customPreset?.instruction, genieState.oneOffInstruction.trim()]
+        .filter((part): part is string => Boolean(part && part.trim()))
+        .join("\n\n");
+      const effectiveModel = effectivePromptGeniePrefs.preferredModelId || selectedModel;
+      const providerConfig = getProviderChatRequestConfig(effectiveModel, userId);
+      const presetLabel = resolvePromptGeniePresetLabel(
+        presetId,
+        customPresetId,
+        effectivePromptGeniePrefs.customPresets
+      );
+
+      setIsPromptGenieMenuOpen(false);
+      dispatchGenie({ type: "START_UPGRADE", originalDraft: options?.sourceDraftOverride ?? text });
+
+      try {
+        const response = await upgradePromptWithGenieApi({
+          request: {
+            draftPrompt: rawPrompt,
+            presetId,
+            ...(combinedInstruction ? { customInstruction: combinedInstruction } : {}),
+            ...(effectivePromptGeniePrefs.customSystemTemplate?.trim()
+              ? { userTemplateOverride: effectivePromptGeniePrefs.customSystemTemplate.trim() }
+              : {}),
+            modelId: effectiveModel,
+            ...(providerConfig.customModelFields.customModel
+              ? { customModel: providerConfig.customModelFields.customModel }
+              : {}),
+            ...(providerConfig.customModelFields.customProvider
+              ? { providerId: providerConfig.customModelFields.customProvider }
+              : effectivePromptGeniePrefs.preferredProviderId
+                ? { providerId: effectivePromptGeniePrefs.preferredProviderId }
+                : {}),
+            composerContext: {
+              swarmMode,
+              ...(sandboxPolicy ? { sandboxPolicy } : {}),
+              hasAttachments: attachments.length > 0,
+              quoteCount: quotes.length,
+            },
+          },
+          extraHeaders: providerConfig.headers,
+          expectedUserId: userId ?? undefined,
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted || genieScopeRef.current !== requestScopeId) return;
+        setTextForCurrentDraft(response.upgradedPrompt);
+        dispatchGenie({
+          type: "UPGRADE_SUCCEEDED",
+          upgradedPrompt: response.upgradedPrompt,
+          notes: response.notes,
+          appliedPresetId: response.appliedPresetId,
+          appliedPresetLabel: presetLabel,
+        });
+        window.requestAnimationFrame(() => {
+          textareaRef.current?.focus();
+        });
+      } catch (error) {
+        if (controller.signal.aborted || isAbortError(error)) {
+          if (genieScopeRef.current === requestScopeId) {
+            dispatchGenie({ type: "UPGRADE_CANCELLED" });
+          }
+          return;
+        }
+        if (genieScopeRef.current !== requestScopeId) return;
+        dispatchGenie({
+          type: "UPGRADE_FAILED",
+          error:
+            error instanceof Error && error.message
+              ? error.message
+              : "Could not upgrade this prompt.",
+        });
+      } finally {
+        if (genieAbortControllerRef.current === controller) {
+          genieAbortControllerRef.current = null;
+        }
+      }
+    },
+    [
+      attachments.length,
+      chapterContextLabel,
+      effectivePromptGeniePrefs,
+      enabledSkills,
+      genieState.activeCustomPresetId,
+      genieState.activePresetId,
+      genieState.oneOffInstruction,
+      quotes.length,
+      sandboxPolicy,
+      selectedModel,
+      swarmMode,
+      text,
+      userId,
+    ]
+  );
+
+  const handleRevertPromptGenie = useCallback(() => {
+    const original = getOriginalPromptDraft(genieState);
+    genieAbortControllerRef.current?.abort();
+    genieAbortControllerRef.current = null;
+    dispatchGenie({ type: "REVERT_TO_ORIGINAL" });
+    if (original !== null) {
+      setTextForCurrentDraft(original);
+      window.requestAnimationFrame(() => {
+        textareaRef.current?.focus();
+      });
+    }
+  }, [genieState]);
+
+  // Support Cmd+U / Ctrl+U to attach files and Cmd+Shift+U / Ctrl+Shift+U for Prompt Genie
   useEffect(() => {
     const handleShortcut = (e: KeyboardEvent) => {
       if (chapterContextLabel) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "u") {
+        if (e.shiftKey) {
+          e.preventDefault();
+          if (genieState.isUpgrading) {
+            cancelPromptGenieUpgrade();
+          } else if (text.trim()) {
+            void runPromptGenieUpgrade();
+          }
+          return;
+        }
         e.preventDefault();
         fileInputRef.current?.click();
       }
     };
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, [chapterContextLabel]);
+  }, [
+    cancelPromptGenieUpgrade,
+    chapterContextLabel,
+    genieState.isUpgrading,
+    runPromptGenieUpgrade,
+    text,
+  ]);
 
   const rawTrigger = useMemo(() => {
     if (chapterContextLabel) return null;
@@ -1358,6 +1610,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         return next;
       });
     }
+    genieAbortControllerRef.current?.abort();
+    genieAbortControllerRef.current = null;
+    dispatchGenie({ type: "CLEAR_ON_SUBMIT_OR_CLEAR" });
     promptHistoryNavRef.current = { index: -1, draft: "" };
     setText("");
     setCursorPosition(0);
@@ -1791,6 +2046,28 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             />
           )}
 
+          {!chapterContextLabel && (
+            <PromptGenieReviewBanner
+              visible={hasActivePromptGenieReview(genieState)}
+              error={genieState.error}
+              presetLabel={genieState.appliedPresetLabel}
+              notes={genieState.lastNotes}
+              originalDraft={getOriginalPromptDraft(genieState)}
+              showingOriginalPreview={genieState.showingOriginalPreview}
+              isUpgrading={genieState.isUpgrading}
+              onToggleOriginalPreview={() => dispatchGenie({ type: "TOGGLE_ORIGINAL_PREVIEW" })}
+              onReroll={() => {
+                const original = getOriginalPromptDraft(genieState);
+                void runPromptGenieUpgrade({
+                  sourceDraftOverride: original ?? text,
+                });
+              }}
+              onRevertToOriginal={handleRevertPromptGenie}
+              onDismiss={() => dispatchGenie({ type: "DISMISS_BANNER" })}
+              onOpenProviders={onOpenProviders}
+            />
+          )}
+
           {/* Text input area */}
           <textarea
             data-chat-initial-focus
@@ -1809,6 +2086,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             onChange={(e) => {
               const nextValue = e.target.value;
               setTextForCurrentDraft(nextValue);
+              dispatchGenie({ type: "USER_EDITED_TEXT", nextText: nextValue });
               syncCursorFromTextarea(e.target, true, nextValue);
             }}
             onClick={(e) => syncCursorFromTextarea(e.currentTarget, false)}
@@ -1861,6 +2139,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setModelHoverCard(null);
                       setIsSwarmMenuOpen(false);
                       setIsContextMenuOpen(false);
+                      setIsSandboxPolicyMenuOpen(false);
+                      setIsPromptGenieMenuOpen(false);
                       setIsTeamsSubmenuOpen(false);
                       if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                       setIsPlusMenuOpen(true);
@@ -1910,10 +2190,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         } z-50 text-[12px] select-none text-[var(--text-strong,#161616)]`}
                       >
                         <div
-                          style={{ maxHeight: `${plusMenuMaxHeight}px` }}
+                          style={
+                            {
+                              "--plus-menu-max-h": `${plusMenuMaxHeight}px`,
+                            } as React.CSSProperties
+                          }
                           className={`${
                             isTeamsSubmenuOpen ? "max-md:hidden" : ""
-                          } w-[196px] max-md:w-auto max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100`}
+                          } w-[196px] max-md:w-auto max-w-[calc(100vw-2rem)] md:max-h-[var(--plus-menu-max-h)] max-md:max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100`}
                         >
                           <button
                             type="button"
@@ -2055,6 +2339,25 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             </button>
                           )}
 
+                          {sandboxPolicy && onChangeSandboxPolicy && (
+                            <button
+                              type="button"
+                              data-testid="plus-menu-sandbox-policy-toggle"
+                              onClick={() => {
+                                onChangeSandboxPolicy(sandboxPolicy === "ask" ? "auto" : "ask");
+                                closePlusMenu();
+                              }}
+                              className="sm:hidden max-lg:min-h-[44px] lg:!min-h-0 w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                            >
+                              <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                                Edit approvals
+                              </span>
+                              <span className="text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shrink-0">
+                                {sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}
+                              </span>
+                            </button>
+                          )}
+
                           {showContextMeter && contextUsage && (
                             <>
                               <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
@@ -2122,14 +2425,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                 setIsTeamsSubmenuOpen(false);
                               }
                             }}
-                            style={{ maxHeight: `${plusMenuMaxHeight}px` }}
+                            style={
+                              {
+                                "--plus-menu-max-h": `${plusMenuMaxHeight}px`,
+                              } as React.CSSProperties
+                            }
                             className={`md:absolute ${
                               teamsSubmenuFlipLeft
                                 ? "md:right-[calc(100%+6px)]"
                                 : "md:left-[calc(100%+6px)]"
                             } ${
                               plusMenuDirection === "down" ? "md:top-0" : "md:bottom-0"
-                            } w-full md:w-[236px] max-md:max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100`}
+                            } w-full md:w-[236px] md:max-h-[var(--plus-menu-max-h)] max-md:max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100`}
                           >
                             <button
                               type="button"
@@ -2260,6 +2567,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         setModelHoverCard(null);
                         setIsPlusMenuOpen(false);
                         setIsContextMenuOpen(false);
+                        setIsSandboxPolicyMenuOpen(false);
+                        setIsPromptGenieMenuOpen(false);
                         if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                         setIsSwarmMenuOpen(true);
                       }
@@ -2386,6 +2695,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setIsPlusMenuOpen(false);
                       setIsSwarmMenuOpen(false);
                       setIsContextMenuOpen(false);
+                      setIsSandboxPolicyMenuOpen(false);
+                      setIsPromptGenieMenuOpen(false);
                       if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                       setIsModelDropdownOpen(true);
                       setActiveSubmenu(null);
@@ -2833,29 +3144,116 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               </div>
 
               {sandboxPolicy && onChangeSandboxPolicy && (
-                <button
-                  type="button"
-                  data-testid="chat-sandbox-policy-pill"
-                  onClick={() => onChangeSandboxPolicy(sandboxPolicy === "ask" ? "auto" : "ask")}
-                  aria-pressed={sandboxPolicy === "auto"}
-                  aria-label={
-                    sandboxPolicy === "ask"
-                      ? "Approval gate: Ask before workspace edits"
-                      : "Approval gate: Auto-approve workspace edits"
-                  }
-                  title={
-                    sandboxPolicy === "ask"
-                      ? "Ask before consequential edits (click to auto-approve)"
-                      : "Auto-approving edits for this session (click to ask first)"
-                  }
-                  className={`hidden sm:inline-flex h-[28px] shrink-0 items-center gap-1 rounded-[6px] px-2 py-1 text-[11.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer ${
-                    sandboxPolicy === "auto"
-                      ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                      : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                  }`}
-                >
-                  <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
-                </button>
+                <div className="hidden sm:block relative shrink-0" ref={sandboxPolicyMenuRef}>
+                  <button
+                    type="button"
+                    data-testid="chat-sandbox-policy-pill"
+                    aria-haspopup="menu"
+                    aria-expanded={isSandboxPolicyMenuOpen}
+                    aria-label={
+                      sandboxPolicy === "ask"
+                        ? "Approval gate: Ask before workspace edits"
+                        : "Approval gate: Auto-approve workspace edits"
+                    }
+                    title={
+                      sandboxPolicy === "ask"
+                        ? "Ask before file or workspace edits"
+                        : "Auto-approve file or workspace edits for this session"
+                    }
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isSandboxPolicyMenuOpen) {
+                        setIsSandboxPolicyMenuOpen(false);
+                        setIsPromptGenieMenuOpen(false);
+                      } else {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const spaceBelow = window.innerHeight - rect.bottom;
+                        const spaceAbove = rect.top;
+                        setSandboxPolicyMenuDirection(
+                          spaceBelow < 160 && spaceAbove > spaceBelow ? "up" : "down"
+                        );
+                        setIsModelDropdownOpen(false);
+                        setActiveSubmenu(null);
+                        setModelHoverCard(null);
+                        setIsPlusMenuOpen(false);
+                        setIsSwarmMenuOpen(false);
+                        setIsContextMenuOpen(false);
+                        if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
+                        setIsSandboxPolicyMenuOpen(true);
+                      }
+                    }}
+                    className={`h-[28px] shrink-0 inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-[13px] leading-[20px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer ${
+                      sandboxPolicy === "auto"
+                        ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                        : isSandboxPolicyMenuOpen
+                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-[440]"
+                          : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                    }`}
+                  >
+                    <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
+                  </button>
+
+                  {isSandboxPolicyMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Edit approval policy"
+                      onClick={(e) => e.stopPropagation()}
+                      className={`absolute right-0 w-56 rounded-[4px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] p-0.5 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none ${
+                        sandboxPolicyMenuDirection === "up" ? "bottom-full mb-2" : "top-full mt-2"
+                      }`}
+                    >
+                      {[
+                        {
+                          value: "ask" as const,
+                          label: "Ask edits",
+                          description: "Ask before file or workspace edits",
+                        },
+                        {
+                          value: "auto" as const,
+                          label: "Auto edits",
+                          description: "Auto-approve edits for this session",
+                        },
+                      ].map((option) => {
+                        const isActive = sandboxPolicy === option.value;
+                        return (
+                          <button
+                            key={option.value}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={isActive}
+                            data-testid={`sandbox-policy-option-${option.value}`}
+                            onClick={() => {
+                              onChangeSandboxPolicy(option.value);
+                              setIsSandboxPolicyMenuOpen(false);
+                            }}
+                            className={`w-full text-left px-2 py-1.5 rounded-[3px] flex items-start justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                              isActive
+                                ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                                : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                                {option.label}
+                              </div>
+                              <div className="text-[11px] text-[var(--text-weak,#5c5c5c)] leading-[15px]">
+                                {option.description}
+                              </div>
+                            </div>
+                            {isActive && (
+                              <Check
+                                size={13}
+                                strokeWidth={2}
+                                className="shrink-0 mt-0.5 text-[var(--text-strong,#161616)]"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               )}
 
               {showContextMeter && contextUsage && contextMeter && (
@@ -2883,6 +3281,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         setModelHoverCard(null);
                         setIsPlusMenuOpen(false);
                         setIsSwarmMenuOpen(false);
+                        setIsSandboxPolicyMenuOpen(false);
+                        setIsPromptGenieMenuOpen(false);
                         if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
                         setIsContextMenuOpen(true);
                       }
@@ -3061,6 +3461,59 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     </div>
                   )}
                 </div>
+              )}
+
+              {!chapterContextLabel && (
+                <PromptGenieControl
+                  hasDraft={Boolean(visibleText.trim())}
+                  isUpgrading={genieState.isUpgrading}
+                  activePresetId={genieState.activePresetId}
+                  activeCustomPresetId={genieState.activeCustomPresetId}
+                  customPresets={effectivePromptGeniePrefs.customPresets}
+                  oneOffInstruction={genieState.oneOffInstruction}
+                  isMenuOpen={isPromptGenieMenuOpen}
+                  menuDirection={promptGenieMenuDirection}
+                  menuRef={promptGenieMenuRef}
+                  onTriggerUpgrade={() => void runPromptGenieUpgrade()}
+                  onCancelUpgrade={cancelPromptGenieUpgrade}
+                  onToggleMenu={(e) => {
+                    e.stopPropagation();
+                    if (isPromptGenieMenuOpen) {
+                      setIsPromptGenieMenuOpen(false);
+                    } else {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const spaceBelow = window.innerHeight - rect.bottom;
+                      const spaceAbove = rect.top;
+                      setPromptGenieMenuDirection(
+                        spaceBelow < 320 && spaceAbove > spaceBelow ? "up" : "down"
+                      );
+                      setIsModelDropdownOpen(false);
+                      setActiveSubmenu(null);
+                      setModelHoverCard(null);
+                      setIsPlusMenuOpen(false);
+                      setIsSwarmMenuOpen(false);
+                      setIsContextMenuOpen(false);
+                      setIsSandboxPolicyMenuOpen(false);
+                      if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
+                      setIsPromptGenieMenuOpen(true);
+                    }
+                  }}
+                  onSelectPreset={(presetId, customPresetId) => {
+                    dispatchGenie({ type: "SET_PRESET", presetId, customPresetId });
+                  }}
+                  onChangeOneOffInstruction={(instruction) => {
+                    dispatchGenie({ type: "SET_ONE_OFF_INSTRUCTION", instruction });
+                  }}
+                  onUpgradeWithCurrentOptions={() => void runPromptGenieUpgrade()}
+                  onOpenSettings={
+                    onOpenPromptGenieSettings
+                      ? () => {
+                          setIsPromptGenieMenuOpen(false);
+                          onOpenPromptGenieSettings();
+                        }
+                      : undefined
+                  }
+                />
               )}
 
               {/* Send action stays available for follow-ups while generation can be stopped separately. */}

@@ -10,6 +10,7 @@ import type {
   ChatSwarmState,
   CommentSubagentPatchRequest,
   CreateTeamPresetRequest,
+  PromptGenieRequest,
   RejectSubagentPatchRequest,
   SelectiveRerunRequest,
   TeamPreset,
@@ -68,6 +69,13 @@ import { actionableProviderError, classifyProviderFailure } from "../providers/p
 import { deleteUserUploads, downloadUserImage } from "../../../platform/storage/supabaseStorage.js";
 import { ConversationRepository } from "../../conversations/repositories/conversationRepository.js";
 import { ChatPreferencesRepository } from "../repositories/chatPreferencesRepository.js";
+import { loadUserPromptGeniePreferences } from "../application/chatPreferencesContext.js";
+import {
+  PromptGenieError,
+  getPromptGenieDefaults,
+  upgradePromptWithGenie,
+  type UpgradePromptOptions,
+} from "../application/promptGenie.service.js";
 import { AppError } from "../../../platform/errors/errors.js";
 import { getRequestIdentity } from "../../../platform/auth/identity.js";
 import { checkAdminAccess } from "../../../platform/auth/adminAuth.js";
@@ -1834,9 +1842,130 @@ export async function handleGetChatPreferences(req: Request, res: Response): Pro
 
 export async function handleSaveChatPreferences(req: Request, res: Response): Promise<void> {
   const { userId } = getRequestIdentity(req);
-  const { customInstructions } = req.body as UpdateChatPreferencesRequest;
-  const preferences = await new ChatPreferencesRepository().save(userId, customInstructions);
+  const { customInstructions, promptGenie } = req.body as UpdateChatPreferencesRequest;
+  const preferences = await new ChatPreferencesRepository().savePatch(userId, {
+    customInstructions,
+    promptGenie,
+  });
   res.json(preferences);
+}
+
+export function handleGetPromptGenieDefaults(_req: Request, res: Response): void {
+  res.json(getPromptGenieDefaults());
+}
+
+const PROMPT_GENIE_TIMEOUT_MS = 30_000;
+
+export async function handlePromptGenieUpgrade(
+  req: Request,
+  res: Response,
+  options?: {
+    upgradePrompt?: typeof upgradePromptWithGenie | undefined;
+    generateChat?: UpgradePromptOptions["generateChat"] | undefined;
+  }
+): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.setHeader("WWW-Authenticate", "Bearer");
+    res.status(401).json({ error: "Sign in to use Prompt Refine.", requestId: req.id });
+    return;
+  }
+
+  const payload = req.body as PromptGenieRequest;
+  const savedPrefs = await loadUserPromptGeniePreferences(userId);
+  const effectiveModelId =
+    payload.modelId?.trim() || savedPrefs?.preferredModelId?.trim() || DEFAULT_MODEL_ID;
+  const effectiveProviderId =
+    payload.providerId ??
+    (effectiveModelId === "custom-model"
+      ? (savedPrefs?.preferredProviderId ?? undefined)
+      : undefined);
+  const effectiveTemplateOverride =
+    payload.userTemplateOverride !== undefined
+      ? payload.userTemplateOverride
+      : savedPrefs?.customSystemTemplate?.trim() || undefined;
+
+  const effectiveRequest: PromptGenieRequest = {
+    ...payload,
+    modelId: effectiveModelId,
+    ...(effectiveProviderId ? { providerId: effectiveProviderId } : {}),
+    ...(effectiveTemplateOverride ? { userTemplateOverride: effectiveTemplateOverride } : {}),
+  };
+
+  const credentialPayload: Pick<ChatRequest, "model" | "customModel" | "customProvider"> = {
+    model: effectiveModelId,
+    ...(effectiveRequest.customModel ? { customModel: effectiveRequest.customModel } : {}),
+    ...(effectiveRequest.providerId ? { customProvider: effectiveRequest.providerId } : {}),
+  };
+
+  const abortController = new AbortController();
+  const timeoutSignal = AbortSignal.timeout(PROMPT_GENIE_TIMEOUT_MS);
+  const requestSignal = AbortSignal.any([abortController.signal, timeoutSignal]);
+  const onDisconnect = () => {
+    if (!res.writableEnded) abortController.abort();
+  };
+  if (typeof req.on === "function") req.on("aborted", onDisconnect);
+  if (typeof res.on === "function") res.on("close", onDisconnect);
+
+  try {
+    const credential = await resolveRequestProviderCredential(req, credentialPayload);
+    if (!requireUserCredential(req, res, credentialPayload, credential.apiKey)) return;
+
+    const runUpgrade = options?.upgradePrompt ?? upgradePromptWithGenie;
+    const result = await runUpgrade(effectiveRequest, {
+      apiKey: credential.apiKey,
+      baseUrl: credential.baseUrl,
+      signal: requestSignal,
+      ...(options?.generateChat ? { generateChat: options.generateChat } : {}),
+    });
+    if (abortController.signal.aborted || res.writableEnded) return;
+    res.status(200).json(result);
+  } catch (error: unknown) {
+    if (abortController.signal.aborted || res.writableEnded) return;
+    if (error instanceof CredentialDecryptionError) {
+      res.status(500).json({
+        error: PROVIDER_CREDENTIAL_UNAVAILABLE,
+        code: "PROVIDER_CREDENTIAL_UNAVAILABLE",
+        requestId: req.id,
+      });
+      return;
+    }
+    if (error instanceof PromptGenieError) {
+      res.status(error.statusCode).json({
+        error: redactSecretsString(error.message),
+        code: error.code,
+        requestId: req.id,
+      });
+      return;
+    }
+    const message = error instanceof Error ? error.message : "Prompt upgrade failed.";
+    const failureCategory = classifyProviderFailure(error, timeoutSignal.aborted);
+    logEvent("ERROR /api/chat/prompt-genie/upgrade", {
+      requestId: req.id,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+      provider: providerForModelRequest(credentialPayload),
+      model: effectiveModelId,
+      failureCategory,
+    });
+    const status = message.startsWith("MISSING_API_KEY:")
+      ? 401
+      : failureCategory === "invalid_request" ||
+          message.startsWith("UNKNOWN_MODEL:") ||
+          message.startsWith("MISSING_CUSTOM_MODEL:")
+        ? 400
+        : 502;
+    res.status(status).json({
+      error: timeoutSignal.aborted
+        ? "Prompt Refine timed out. Try a faster model or try again."
+        : status === 502
+          ? publicProviderError(message)
+          : redactSecretsString(message),
+      requestId: req.id,
+    });
+  } finally {
+    if (typeof req.off === "function") req.off("aborted", onDisconnect);
+    if (typeof res.off === "function") res.off("close", onDisconnect);
+  }
 }
 
 export function handleGetRules(req: Request, res: Response): void {

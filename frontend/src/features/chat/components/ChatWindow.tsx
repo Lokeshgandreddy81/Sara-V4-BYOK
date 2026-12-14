@@ -177,12 +177,23 @@ import { ActiveTeamPresetPill } from "./TeamPresetPanel";
 import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
 import { chatConversationStore } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
+import type { PromptGeniePreferences } from "@charan-interiors/contracts";
 import {
   loadPersistedSessionMeta,
+  resolveSessionSandboxPolicy,
+  resolveSessionSwarmMode,
   savePersistedSessionMeta,
   type ForkLineageEntry,
   type SessionRevertStack,
 } from "../state/sessionMetaStorage";
+import {
+  loadLocalPromptGeniePreferences,
+  saveLocalPromptGeniePreferences,
+} from "../state/promptGenieState";
+import {
+  fetchPromptGeniePreferences,
+  savePromptGeniePreferences,
+} from "../services/promptGenieApi";
 import { createQueuedRunRequest, pendingUserMessageSaves } from "../state/chatRunStore";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 import {
@@ -508,8 +519,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
   useModelCatalog(selectedModel.includes("/"));
   const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
-  const [swarmMode, setSwarmMode] = useState<SwarmMode>("auto");
-  const [sandboxPolicy, setSandboxPolicy] = useState<SandboxPolicyMode>("ask");
   const [approvedKindsByThread, setApprovedKindsByThread] = useState<
     Record<string, Set<ChatPermissionActionKind>>
   >({});
@@ -642,6 +651,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [revertStackBySession, setRevertStackBySession] = useState<
     Record<string, SessionRevertStack>
   >(() => loadPersistedSessionMeta(currentUserId).revertStackBySession);
+  const [sandboxPolicyBySession, setSandboxPolicyBySession] = useState<
+    Record<string, SandboxPolicyMode>
+  >(() => loadPersistedSessionMeta(currentUserId).sandboxPolicyBySession);
+  const [swarmModeBySession, setSwarmModeBySession] = useState<Record<string, SwarmMode>>(
+    () => loadPersistedSessionMeta(currentUserId).swarmModeBySession
+  );
+  const [defaultSandboxPolicy, setDefaultSandboxPolicy] = useState<SandboxPolicyMode>(
+    () => loadPersistedSessionMeta(currentUserId).defaultSandboxPolicy
+  );
+  const [defaultSwarmMode, setDefaultSwarmMode] = useState<SwarmMode>(
+    () => loadPersistedSessionMeta(currentUserId).defaultSwarmMode
+  );
   const [userBranchesBySession, setUserBranchesBySession] = useState<
     Record<string, UserEditBranchGroup[]>
   >({});
@@ -654,6 +675,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setSharedConversationIds(nextMeta.sharedConversationIds);
     setForkLineageById(nextMeta.forkLineageById);
     setRevertStackBySession(nextMeta.revertStackBySession);
+    setSandboxPolicyBySession(nextMeta.sandboxPolicyBySession);
+    setSwarmModeBySession(nextMeta.swarmModeBySession);
+    setDefaultSandboxPolicy(nextMeta.defaultSandboxPolicy);
+    setDefaultSwarmMode(nextMeta.defaultSwarmMode);
   }, [currentUserId]);
 
   useEffect(() => {
@@ -661,8 +686,21 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       forkLineageById,
       sharedConversationIds,
       revertStackBySession,
+      sandboxPolicyBySession,
+      swarmModeBySession,
+      defaultSandboxPolicy,
+      defaultSwarmMode,
     });
-  }, [currentUserId, forkLineageById, revertStackBySession, sharedConversationIds]);
+  }, [
+    currentUserId,
+    defaultSandboxPolicy,
+    defaultSwarmMode,
+    forkLineageById,
+    revertStackBySession,
+    sandboxPolicyBySession,
+    sharedConversationIds,
+    swarmModeBySession,
+  ]);
   const [toasts, setToasts] = useState<ChatToastItem[]>([]);
 
   const dismissToast = useCallback((id: string) => {
@@ -824,6 +862,31 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const temporaryRunKeyRef = useRef(temporaryRunKey);
   temporaryRunKeyRef.current = temporaryRunKey;
   const currentRunKey = isTemporaryChat ? temporaryRunKey : activeConversationId;
+  const composerSessionKey = isTemporaryChat
+    ? "__temporary__"
+    : activeConversationId || "__default__";
+  const swarmMode = resolveSessionSwarmMode(
+    { swarmModeBySession, defaultSwarmMode },
+    composerSessionKey
+  );
+  const sandboxPolicy = resolveSessionSandboxPolicy(
+    { sandboxPolicyBySession, defaultSandboxPolicy },
+    composerSessionKey
+  );
+  const handleChangeSwarmMode = useCallback(
+    (nextMode: SwarmMode) => {
+      setDefaultSwarmMode(nextMode);
+      setSwarmModeBySession((prev) => ({ ...prev, [composerSessionKey]: nextMode }));
+    },
+    [composerSessionKey]
+  );
+  const handleChangeSandboxPolicy = useCallback(
+    (nextPolicy: SandboxPolicyMode) => {
+      setDefaultSandboxPolicy(nextPolicy);
+      setSandboxPolicyBySession((prev) => ({ ...prev, [composerSessionKey]: nextPolicy }));
+    },
+    [composerSessionKey]
+  );
   const currentRun = currentRunKey ? (chatRunStore.getRun(currentRunKey) ?? null) : null;
   const isThinking = currentRun?.status === "streaming";
   const isResponding = currentRun?.isResponding ?? false;
@@ -1122,6 +1185,47 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [mentionArtifacts, setMentionArtifacts] = useState<ArtifactItem[]>([]);
   const [isSkillsModalOpen, setIsSkillsModalOpen] = useState(false);
   const [isCustomInstructionsOpen, setIsCustomInstructionsOpen] = useState(false);
+  const [isPromptGenieSettingsOpen, setIsPromptGenieSettingsOpen] = useState(false);
+  const [promptGeniePrefs, setPromptGeniePrefs] = useState<PromptGeniePreferences>(() =>
+    loadLocalPromptGeniePreferences(currentUserId)
+  );
+  useEffect(() => {
+    const localPrefs = loadLocalPromptGeniePreferences(currentUserId);
+    setPromptGeniePrefs(localPrefs);
+    if (!currentUserId) return;
+    let cancelled = false;
+    void fetchPromptGeniePreferences(currentUserId)
+      .then((remotePrefs) => {
+        if (cancelled || !remotePrefs) return;
+        setPromptGeniePrefs(remotePrefs);
+        saveLocalPromptGeniePreferences(currentUserId, remotePrefs);
+      })
+      .catch(() => {
+        // Keep local preferences when backend preferences are unavailable.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUserId]);
+  const handleSavePromptGeniePrefs = useCallback(
+    async (nextPrefs: PromptGeniePreferences) => {
+      setPromptGeniePrefs(nextPrefs);
+      saveLocalPromptGeniePreferences(currentUserId, nextPrefs);
+      if (currentUserId) {
+        try {
+          const saved = await savePromptGeniePreferences(nextPrefs, currentUserId);
+          if (saved.promptGenie) {
+            setPromptGeniePrefs(saved.promptGenie);
+            saveLocalPromptGeniePreferences(currentUserId, saved.promptGenie);
+          }
+        } catch {
+          // Local preferences remain saved if offline or unauthenticated.
+        }
+      }
+      pushToast("Prompt Refine settings saved", "success");
+    },
+    [currentUserId, pushToast]
+  );
   useEffect(() => {
     setComposerDraftPrompt("");
     setComposerQuotes([]);
@@ -4405,7 +4509,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         selectedEffort={selectedEffort}
                         onChangeEffort={setSelectedEffort}
                         swarmMode={swarmMode}
-                        onChangeSwarmMode={setSwarmMode}
+                        onChangeSwarmMode={handleChangeSwarmMode}
                         onOpenProjects={() => handleSelectView("projects")}
                         onOpenPlugins={() => handleSelectView("plugins")}
                         onOpenSkills={handleOpenSkillsTab}
@@ -4413,6 +4517,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onOpenProviders={handleOpenProvidersTab}
                         onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                         onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                        promptGeniePrefs={promptGeniePrefs}
+                        onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                         onOpenSchedulePrompt={handleOpenSchedulePrompt}
                         onNewChat={handleNewChat}
                         onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
@@ -4422,7 +4528,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         compactDisabledReason={compactDisabledReason}
                         contextUsage={contextUsage}
                         sandboxPolicy={sandboxPolicy}
-                        onChangeSandboxPolicy={setSandboxPolicy}
+                        onChangeSandboxPolicy={handleChangeSandboxPolicy}
                         teamPresets={teamPresets}
                         activeTeamPresetId={activeTeamPresetId}
                         onSelectTeamPreset={setActiveTeamPresetId}
@@ -5176,7 +5282,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           selectedEffort={selectedEffort}
                           onChangeEffort={setSelectedEffort}
                           swarmMode={swarmMode}
-                          onChangeSwarmMode={setSwarmMode}
+                          onChangeSwarmMode={handleChangeSwarmMode}
                           onOpenProjects={() => handleSelectView("projects")}
                           onOpenPlugins={() => handleSelectView("plugins")}
                           onOpenSkills={handleOpenSkillsTab}
@@ -5184,6 +5290,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onOpenProviders={handleOpenProvidersTab}
                           onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                           onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                          promptGeniePrefs={promptGeniePrefs}
+                          onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                           onOpenSchedulePrompt={handleOpenSchedulePrompt}
                           onNewChat={handleNewChat}
                           onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
@@ -5199,7 +5307,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           compactDisabledReason={compactDisabledReason}
                           contextUsage={contextUsage}
                           sandboxPolicy={sandboxPolicy}
-                          onChangeSandboxPolicy={setSandboxPolicy}
+                          onChangeSandboxPolicy={handleChangeSandboxPolicy}
                           teamPresets={teamPresets}
                           activeTeamPresetId={activeTeamPresetId}
                           onSelectTeamPreset={setActiveTeamPresetId}
@@ -5580,7 +5688,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       selectedEffort={selectedEffort}
                       onChangeEffort={setSelectedEffort}
                       swarmMode={swarmMode}
-                      onChangeSwarmMode={setSwarmMode}
+                      onChangeSwarmMode={handleChangeSwarmMode}
                       onOpenProjects={() => handleSelectView("projects")}
                       onOpenPlugins={() => handleSelectView("plugins")}
                       onOpenSkills={handleOpenSkillsTab}
@@ -5588,10 +5696,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onOpenProviders={handleOpenProvidersTab}
                       onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                       onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                      promptGeniePrefs={promptGeniePrefs}
+                      onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                       onOpenSchedulePrompt={handleOpenSchedulePrompt}
                       onNewChat={handleNewChat}
                       sandboxPolicy={sandboxPolicy}
-                      onChangeSandboxPolicy={setSandboxPolicy}
+                      onChangeSandboxPolicy={handleChangeSandboxPolicy}
                       teamPresets={teamPresets}
                       activeTeamPresetId={activeTeamPresetId}
                       onSelectTeamPreset={setActiveTeamPresetId}
@@ -5748,6 +5858,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onSkillsChange={setEnabledSkills}
         isCustomInstructionsOpen={isCustomInstructionsOpen}
         onCloseCustomInstructions={() => setIsCustomInstructionsOpen(false)}
+        isPromptGenieSettingsOpen={isPromptGenieSettingsOpen}
+        onClosePromptGenieSettings={() => setIsPromptGenieSettingsOpen(false)}
+        promptGeniePrefs={promptGeniePrefs}
+        onSavePromptGeniePrefs={handleSavePromptGeniePrefs}
         scheduleModalOpen={scheduleModalOpen}
         onCloseScheduleModal={() => setScheduleModalOpen(false)}
         scheduleInitialPrompt={scheduleInitialPrompt}

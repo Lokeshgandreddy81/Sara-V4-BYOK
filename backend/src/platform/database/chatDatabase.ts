@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS conversation_checkpoints (
 CREATE TABLE IF NOT EXISTS user_chat_preferences (
   user_id TEXT PRIMARY KEY,
   custom_instructions TEXT NOT NULL DEFAULT '',
+  prompt_genie_json TEXT,
   updated_at INTEGER NOT NULL
 );
 
@@ -503,6 +504,14 @@ function migrateChatDatabase(database: ChatDatabase): void {
     database.exec(
       "CREATE INDEX IF NOT EXISTS conversations_user_project_updated ON conversations(user_id, project_id, updated_at DESC) WHERE project_id IS NOT NULL"
     );
+  }
+  const preferenceColumns = new Set(
+    (database.pragma("table_info(user_chat_preferences)") as Array<{ name: string }>).map(
+      (column) => column.name
+    )
+  );
+  if (preferenceColumns.size > 0 && !preferenceColumns.has("prompt_genie_json")) {
+    database.exec("ALTER TABLE user_chat_preferences ADD COLUMN prompt_genie_json TEXT");
   }
 
   // Skills tables migration

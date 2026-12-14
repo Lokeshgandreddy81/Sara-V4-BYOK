@@ -24,6 +24,7 @@ export default defineConfig({
     "frontend/e2e/artifact-center.spec.ts",
     "frontend/e2e/workspace-inbox-spend-responsive.spec.ts",
     "frontend/e2e/team-presets-and-selective-rerun.spec.ts",
+    "frontend/e2e/prompt-genie-and-composer.spec.ts",
     "frontend/e2e/acceptance-matrix.spec.ts",
   ],
   fullyParallel: false,

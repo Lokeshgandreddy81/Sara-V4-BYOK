@@ -1,10 +1,12 @@
 import { z } from "zod";
 import { PROVIDER_IDS } from "../types/models.js";
 import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "../types/chatProgress.js";
+import { PromptGeniePreferencesSchema } from "./promptGenie.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
 export * from "./chapterCorrections.js";
 export * from "./feedback.js";
+export * from "./promptGenie.js";
 
 export const PhotoInputSchema = z
   .object({
@@ -481,11 +483,18 @@ export const MAX_CUSTOM_INSTRUCTIONS_LENGTH = 4_000;
 export const ChatPreferencesSchema = z.object({
   customInstructions: z.string().max(MAX_CUSTOM_INSTRUCTIONS_LENGTH),
   updatedAt: z.number().int().nonnegative().nullable(),
+  promptGenie: PromptGeniePreferencesSchema.optional(),
 });
 
-export const UpdateChatPreferencesRequestSchema = z.object({
-  customInstructions: z.string().max(MAX_CUSTOM_INSTRUCTIONS_LENGTH),
-});
+export const UpdateChatPreferencesRequestSchema = z
+  .object({
+    customInstructions: z.string().max(MAX_CUSTOM_INSTRUCTIONS_LENGTH).optional(),
+    promptGenie: PromptGeniePreferencesSchema.optional(),
+  })
+  .refine(
+    (payload) => payload.customInstructions !== undefined || payload.promptGenie !== undefined,
+    { message: "Provide customInstructions or promptGenie preferences to update." }
+  );
 
 export const CreateConversationRequestSchema = z.object({
   title: z.string().trim().min(1).max(200).default("New chat"),
