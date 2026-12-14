@@ -281,27 +281,31 @@ export const TokenUsageChartCard: React.FC = () => {
                   </div>
                 )}
 
-                <table className="sr-only top-0 left-0">
-                  <caption>
-                    Mean total tokens per task for the selected coding-agent configurations
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Agent</th>
-                      <th scope="col">Configuration</th>
-                      <th scope="col">Mean total tokens per task</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {chartModels.map((model) => (
-                      <tr key={model.id}>
-                        <th scope="row">{model.agentName}</th>
-                        <td>{model.name}</td>
-                        <td>{Math.round(model.totalTokens * 1_000_000)}</td>
+                {/* Tables ignore width: 1px and grow to fit their content, so the visually
+                    hidden box goes on a wrapper that clips; on the table itself it widens the card. */}
+                <div className="sr-only top-0 left-0">
+                  <table>
+                    <caption>
+                      Mean total tokens per task for the selected coding-agent configurations
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Agent</th>
+                        <th scope="col">Configuration</th>
+                        <th scope="col">Mean total tokens per task</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {chartModels.map((model) => (
+                        <tr key={model.id}>
+                          <th scope="row">{model.agentName}</th>
+                          <td>{model.name}</td>
+                          <td>{Math.round(model.totalTokens * 1_000_000)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
                 {/* Interactive Tooltip Card */}
                 {hoveredModel && tooltipPos && (

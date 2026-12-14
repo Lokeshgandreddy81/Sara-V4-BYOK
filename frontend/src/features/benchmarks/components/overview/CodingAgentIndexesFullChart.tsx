@@ -353,9 +353,9 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
             </div>
 
             {isPerformance ? (
-              <div className="flex flex-col items-end gap-2.5 shrink-0 self-start sm:self-auto">
+              <div className="flex max-w-full flex-col items-end gap-2.5 shrink-0 self-start sm:self-auto">
                 {isGrouped ? (
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5">
                     {BENCHMARK_SERIES.map((series) => (
                       <span
                         key={series.key}
@@ -374,7 +374,7 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
                 {modelsFilter}
               </div>
             ) : (
-              <div className="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+              <div className="flex max-w-full items-center gap-2.5 self-start sm:self-auto shrink-0">
                 {modelsFilter}
               </div>
             )}
