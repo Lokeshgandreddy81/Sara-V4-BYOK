@@ -5,10 +5,12 @@ import {
   ChapterChatRequestSchema,
   ChatRequestSchema,
   CommentSubagentPatchRequestSchema,
+  CreateTeamPresetRequestSchema,
   RejectSubagentPatchRequestSchema,
   RequestSubagentPatchRevisionRequestSchema,
   RollbackSubagentPatchRequestSchema,
   UpdateChatPreferencesRequestSchema,
+  UpdateTeamPresetRequestSchema,
   VerifySubagentPatchRequestSchema,
   WorkspaceRulesRequestSchema,
 } from "@charan-interiors/contracts";
@@ -27,6 +29,11 @@ import {
   handleListWorkspaceApprovals,
   handleListWorkspaceSessions,
   handleGetWorkspaceSpend,
+  handleListTeamPresets,
+  handleGetTeamPreset,
+  handleCreateTeamPreset,
+  handleUpdateTeamPreset,
+  handleDeleteTeamPreset,
   handleGetSubagentSession,
   handleBranchSubagentSession,
   handleListSubagentPatches,
@@ -111,6 +118,38 @@ chatRouter.get(
   requireSupabaseUser,
   chatRateLimiter,
   asyncHandler(handleGetWorkspaceSpend)
+);
+chatRouter.get(
+  "/chat/workspace/teams",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListTeamPresets)
+);
+chatRouter.get(
+  "/chat/workspace/teams/:teamId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleGetTeamPreset)
+);
+chatRouter.post(
+  "/chat/workspace/teams",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(CreateTeamPresetRequestSchema),
+  asyncHandler(handleCreateTeamPreset)
+);
+chatRouter.patch(
+  "/chat/workspace/teams/:teamId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(UpdateTeamPresetRequestSchema),
+  asyncHandler(handleUpdateTeamPreset)
+);
+chatRouter.delete(
+  "/chat/workspace/teams/:teamId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleDeleteTeamPreset)
 );
 chatRouter.get(
   "/chat/conversations/:conversationId/subagents/:subagentId",

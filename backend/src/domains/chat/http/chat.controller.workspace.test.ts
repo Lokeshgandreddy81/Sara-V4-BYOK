@@ -19,6 +19,11 @@ const {
   handleGetSubagentSession,
   handleBranchSubagentSession,
   handleResolvePermission,
+  handleListTeamPresets,
+  handleGetTeamPreset,
+  handleCreateTeamPreset,
+  handleUpdateTeamPreset,
+  handleDeleteTeamPreset,
 } = await import("./chat.controller.js");
 const { conversationSandboxDirs } = await import("../application/chat.service.js");
 const { createRunPermissionCoordinator } = await import("../application/toolPermissionGate.js");
@@ -659,4 +664,113 @@ test("handleGetWorkspaceSpend aggregates recorded usage/cost per owner and surfa
     maxRunTokens: 120000,
     tokensSource: "configured",
   });
+});
+
+test("team preset CRUD handlers enforce auth, validation, project filtering, and owner isolation", async () => {
+  assert.equal((await call(handleListTeamPresets, { uid: null })).statusCode, 401);
+  assert.equal((await call(handleCreateTeamPreset, { uid: null, body: {} })).statusCode, 401);
+  assert.equal((await call(handleGetTeamPreset, { params: { teamId: "../etc" } })).statusCode, 400);
+  assert.equal((await call(handleListTeamPresets, { query: { limit: "0" } })).statusCode, 400);
+
+  const createdAlpha = await call(handleCreateTeamPreset, {
+    body: {
+      name: "Alpha Review Team",
+      description: "Research + Implement",
+      projectId: "project-alpha",
+      members: [
+        {
+          id: "researcher",
+          name: "Researcher",
+          typeName: "research",
+          role: "Analyst",
+          objective: "Gather facts",
+          providerId: "openai",
+          modelId: "gpt-5",
+        },
+      ],
+    },
+  });
+  assert.equal(createdAlpha.statusCode, 201);
+  const alphaTeam = createdAlpha.body["team"] as { id: string; ownerId: string; name: string };
+  assert.equal(alphaTeam.ownerId, "owner");
+  assert.equal(alphaTeam.name, "Alpha Review Team");
+
+  const createdUnassigned = await call(handleCreateTeamPreset, {
+    body: {
+      name: "General Team",
+      description: "",
+      projectId: null,
+      members: [
+        {
+          id: "planner",
+          name: "Planner",
+          typeName: "planner",
+          role: "Planner",
+          objective: "Plan work",
+        },
+      ],
+    },
+  });
+  assert.equal(createdUnassigned.statusCode, 201);
+  const unassignedTeam = createdUnassigned.body["team"] as { id: string };
+
+  const all = await call(handleListTeamPresets);
+  assert.equal(all.statusCode, 200);
+  assert.equal((all.body["teams"] as unknown[]).length, 2);
+
+  const onlyAlpha = await call(handleListTeamPresets, { query: { projectId: "project-alpha" } });
+  assert.deepEqual(
+    (onlyAlpha.body["teams"] as Array<{ id: string }>).map((t) => t.id),
+    [alphaTeam.id]
+  );
+
+  const onlyUnassigned = await call(handleListTeamPresets, { query: { projectId: "unassigned" } });
+  assert.deepEqual(
+    (onlyUnassigned.body["teams"] as Array<{ id: string }>).map((t) => t.id),
+    [unassignedTeam.id]
+  );
+
+  // Intruder cannot list, get, update, or delete owner's team
+  const intruderList = await call(handleListTeamPresets, { uid: "intruder" });
+  assert.deepEqual(intruderList.body["teams"], []);
+  assert.equal(
+    (await call(handleGetTeamPreset, { uid: "intruder", params: { teamId: alphaTeam.id } }))
+      .statusCode,
+    404
+  );
+  assert.equal(
+    (
+      await call(handleUpdateTeamPreset, {
+        uid: "intruder",
+        params: { teamId: alphaTeam.id },
+        body: { name: "Hijacked" },
+      })
+    ).statusCode,
+    404
+  );
+  assert.equal(
+    (await call(handleDeleteTeamPreset, { uid: "intruder", params: { teamId: alphaTeam.id } }))
+      .statusCode,
+    404
+  );
+
+  // Owner can get, update, and delete
+  const fetched = await call(handleGetTeamPreset, { params: { teamId: alphaTeam.id } });
+  assert.equal(fetched.statusCode, 200);
+  assert.equal((fetched.body["team"] as { name: string }).name, "Alpha Review Team");
+
+  const updated = await call(handleUpdateTeamPreset, {
+    params: { teamId: alphaTeam.id },
+    body: { name: "Alpha Review Team v2" },
+  });
+  assert.equal(updated.statusCode, 200);
+  assert.equal((updated.body["team"] as { name: string }).name, "Alpha Review Team v2");
+
+  const deleted = await call(handleDeleteTeamPreset, { params: { teamId: alphaTeam.id } });
+  assert.equal(deleted.statusCode, 200);
+  assert.equal(deleted.body["deleted"], true);
+  assert.equal(
+    (await call(handleGetTeamPreset, { params: { teamId: alphaTeam.id } })).statusCode,
+    404
+  );
 });

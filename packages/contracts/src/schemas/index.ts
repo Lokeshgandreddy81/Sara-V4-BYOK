@@ -785,6 +785,114 @@ export const WorkspaceSpendDashboardSchema = z.object({
   entries: z.array(WorkspaceSpendEntrySchema),
 });
 
+export const TEAM_PRESET_MEMBER_TYPES = [
+  "self",
+  "research",
+  "planner",
+  "ai-architect",
+  "deployment-expert",
+  "performance-optimizer",
+  "repo-reader",
+  "doc-analyst",
+  "browser",
+  "implementer",
+] as const;
+
+export const TeamPresetMemberSchema = z
+  .object({
+    id: z
+      .string()
+      .trim()
+      .min(1)
+      .max(64)
+      .regex(/^[a-zA-Z0-9._-]+$/, "Member ID may only contain letters, numbers, ., _, and -.")
+      .refine(
+        (value) => value !== "." && value !== ".." && !value.includes(".."),
+        "Invalid member ID."
+      ),
+    name: z.string().trim().min(1).max(80),
+    typeName: z.enum(TEAM_PRESET_MEMBER_TYPES).default("self"),
+    role: z.string().trim().min(1).max(120),
+    objective: z.string().trim().min(1).max(2_000),
+    workspaceMode: z.enum(["inherit", "snapshot", "worktree"]).optional(),
+    providerId: z.enum(PROVIDER_IDS).optional(),
+    modelId: z.string().trim().min(1).max(200).optional(),
+    customModel: z.string().trim().min(1).max(200).optional(),
+    handoffFrom: z.array(z.string().trim().min(1).max(64)).max(12).optional(),
+  })
+  .superRefine((member, context) => {
+    if (member.modelId === "custom-model" && (!member.customModel || !member.providerId)) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Custom model members require both a customModel ID and providerId.",
+        path: ["customModel"],
+      });
+    }
+    if (member.customModel && !member.providerId) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "customModel requires providerId.",
+        path: ["providerId"],
+      });
+    }
+    if (member.typeName === "implementer" && member.workspaceMode === "inherit") {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Implementer members cannot use inherit workspace mode.",
+        path: ["workspaceMode"],
+      });
+    }
+  });
+
+const TeamPresetMembersArraySchema = z
+  .array(TeamPresetMemberSchema)
+  .min(1, "A team preset must include at least one member.")
+  .max(12, "A team preset can include at most 12 members.")
+  .superRefine((members, context) => {
+    const ids = members.map((member) => member.id);
+    if (new Set(ids).size !== ids.length) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Team preset member IDs must be unique.",
+        path: [0, "id"],
+      });
+    }
+  });
+
+export const TeamPresetSchema = z.object({
+  id: z.string().uuid(),
+  ownerId: z.string().min(1),
+  name: z.string().trim().min(1).max(120),
+  description: z.string().trim().max(1_000).default(""),
+  projectId: z.string().trim().min(1).max(200).nullable().default(null),
+  members: TeamPresetMembersArraySchema,
+  createdAt: z.number().int().nonnegative(),
+  updatedAt: z.number().int().nonnegative(),
+});
+
+export const CreateTeamPresetRequestSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  description: z.string().trim().max(1_000).optional().default(""),
+  projectId: z.string().trim().min(1).max(200).nullable().optional(),
+  members: TeamPresetMembersArraySchema,
+});
+
+export const UpdateTeamPresetRequestSchema = z
+  .object({
+    name: z.string().trim().min(1).max(120).optional(),
+    description: z.string().trim().max(1_000).optional(),
+    projectId: z.string().trim().min(1).max(200).nullable().optional(),
+    members: TeamPresetMembersArraySchema.optional(),
+  })
+  .refine(
+    (payload) =>
+      payload.name !== undefined ||
+      payload.description !== undefined ||
+      payload.projectId !== undefined ||
+      payload.members !== undefined,
+    { message: "Provide at least one field to update." }
+  );
+
 // Token counters and costs are cumulative per worker. A missing estimate is unknown, even
 // when the catalog happens to contain an identically named model on another provider.
 export const ChatSubagentAccountingSchema = z.object({
@@ -1430,6 +1538,11 @@ export type WorkspaceApprovalItem = z.infer<typeof WorkspaceApprovalItemSchema>;
 export type WorkspaceSpendBounds = z.infer<typeof WorkspaceSpendBoundsSchema>;
 export type WorkspaceSpendEntry = z.infer<typeof WorkspaceSpendEntrySchema>;
 export type WorkspaceSpendDashboard = z.infer<typeof WorkspaceSpendDashboardSchema>;
+export type TeamPresetMemberType = (typeof TEAM_PRESET_MEMBER_TYPES)[number];
+export type TeamPresetMember = z.infer<typeof TeamPresetMemberSchema>;
+export type TeamPreset = z.infer<typeof TeamPresetSchema>;
+export type CreateTeamPresetRequest = z.infer<typeof CreateTeamPresetRequestSchema>;
+export type UpdateTeamPresetRequest = z.infer<typeof UpdateTeamPresetRequestSchema>;
 export type ConversationSearchQuery = z.infer<typeof ConversationSearchQuerySchema>;
 
 export interface ConversationSearchHit {

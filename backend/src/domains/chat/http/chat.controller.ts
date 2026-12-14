@@ -9,10 +9,12 @@ import type {
   ChatSubagentStatus,
   ChatSwarmState,
   CommentSubagentPatchRequest,
+  CreateTeamPresetRequest,
   RejectSubagentPatchRequest,
   RequestSubagentPatchRevisionRequest,
   RollbackSubagentPatchRequest,
   UpdateChatPreferencesRequest,
+  UpdateTeamPresetRequest,
   VerifySubagentPatchRequest,
   WorkspaceApprovalItem,
   WorkspaceApprovalSpend,
@@ -109,6 +111,7 @@ import {
   type StoredSubagentRun,
   type SubagentRunTranscriptMessage,
 } from "../repositories/subagentRunRepository.js";
+import { TeamPresetRepository } from "../repositories/teamPresetRepository.js";
 import { generateMultiProviderChat } from "../providers/llm.service.js";
 import {
   formatSubagentsCheckpointBlock,
@@ -2504,4 +2507,102 @@ export async function handleBranchSubagentSession(req: Request, res: Response): 
     conversation,
     branchUrl: `/chat?conversation=${encodeURIComponent(conversation.id)}`,
   });
+}
+
+/** Lists reusable team presets owned by the signed-in user. */
+export async function handleListTeamPresets(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view team presets.", requestId: req.id });
+    return;
+  }
+  const rawProject = readQueryString(req, "projectId") || "all";
+  if (rawProject.length > 200) {
+    res.status(400).json({ error: "Invalid projectId.", requestId: req.id });
+    return;
+  }
+  const rawLimit = readQueryString(req, "limit");
+  const limit = rawLimit ? Number(rawLimit) : WORKSPACE_LIST_DEFAULT_LIMIT;
+  if (!Number.isInteger(limit) || limit < 1 || limit > WORKSPACE_LIST_MAX_LIMIT) {
+    res.status(400).json({ error: "limit must be an integer from 1 to 200.", requestId: req.id });
+    return;
+  }
+  const teams = await new TeamPresetRepository().list(userId, {
+    projectId: rawProject === "all" ? undefined : rawProject === "unassigned" ? null : rawProject,
+    limit,
+  });
+  res.status(200).json({ teams, ownerId: userId });
+}
+
+/** Fetches one reusable team preset owned by the signed-in user. */
+export async function handleGetTeamPreset(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view this team preset.", requestId: req.id });
+    return;
+  }
+  const teamId = req.params["teamId"]?.trim() ?? "";
+  if (!isSafeRouteId(teamId)) {
+    res.status(400).json({ error: "Invalid teamId.", requestId: req.id });
+    return;
+  }
+  const team = await new TeamPresetRepository().get(userId, teamId);
+  if (!team) {
+    res.status(404).json({ error: "Team preset not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ team });
+}
+
+/** Creates a reusable team preset owned by the signed-in user. */
+export async function handleCreateTeamPreset(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to create a team preset.", requestId: req.id });
+    return;
+  }
+  const body = req.body as CreateTeamPresetRequest;
+  const team = await new TeamPresetRepository().create(userId, body);
+  res.status(201).json({ team });
+}
+
+/** Updates a reusable team preset owned by the signed-in user. */
+export async function handleUpdateTeamPreset(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to update this team preset.", requestId: req.id });
+    return;
+  }
+  const teamId = req.params["teamId"]?.trim() ?? "";
+  if (!isSafeRouteId(teamId)) {
+    res.status(400).json({ error: "Invalid teamId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as UpdateTeamPresetRequest;
+  const team = await new TeamPresetRepository().update(userId, teamId, body);
+  if (!team) {
+    res.status(404).json({ error: "Team preset not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ team });
+}
+
+/** Deletes a reusable team preset owned by the signed-in user. */
+export async function handleDeleteTeamPreset(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to delete this team preset.", requestId: req.id });
+    return;
+  }
+  const teamId = req.params["teamId"]?.trim() ?? "";
+  if (!isSafeRouteId(teamId)) {
+    res.status(400).json({ error: "Invalid teamId.", requestId: req.id });
+    return;
+  }
+  const deleted = await new TeamPresetRepository().delete(userId, teamId);
+  if (!deleted) {
+    res.status(404).json({ error: "Team preset not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ ok: true, deleted: true, id: teamId });
 }

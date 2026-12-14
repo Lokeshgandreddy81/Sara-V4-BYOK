@@ -30,6 +30,9 @@ import {
   ScheduledTaskInputSchema,
   FeedbackSubmissionRequestSchema,
   AppendConversationMessageRequestSchema,
+  TeamPresetSchema,
+  CreateTeamPresetRequestSchema,
+  UpdateTeamPresetRequestSchema,
 } from "./index.js";
 
 test("PhotoInputSchema & ReadReceiptsRequestSchema: validates photo inputs and batch byte limits", () => {
@@ -754,6 +757,123 @@ test("workspace child session and metadata schemas accept rich details and strip
           deepLink: "/chat?conversation=conv-1&run=run-1&child=sub-1",
         },
       ],
+    }).success,
+    true
+  );
+});
+
+test("TeamPreset schemas enforce unique member IDs, workspace mode rules, and custom model pairing", () => {
+  const validPreset = CreateTeamPresetRequestSchema.safeParse({
+    name: "Code Review Squad",
+    description: "Researcher + Implementer + Verifier",
+    projectId: "proj-1",
+    members: [
+      {
+        id: "researcher",
+        name: "Researcher",
+        typeName: "research",
+        role: "Analyst",
+        objective: "Check requirements",
+        providerId: "openai",
+        modelId: "gpt-5",
+      },
+      {
+        id: "builder",
+        name: "Builder",
+        typeName: "implementer",
+        role: "Engineer",
+        objective: "Patch files",
+        workspaceMode: "snapshot",
+        providerId: "anthropic",
+        modelId: "custom-model",
+        customModel: "claude-sonnet-5.5",
+        handoffFrom: ["researcher"],
+      },
+    ],
+  });
+  assert.equal(validPreset.success, true);
+
+  // Duplicate member IDs rejected
+  assert.equal(
+    CreateTeamPresetRequestSchema.safeParse({
+      name: "Dup Team",
+      members: [
+        { id: "m1", name: "A", typeName: "research", role: "R1", objective: "Do A" },
+        { id: "m1", name: "B", typeName: "planner", role: "R2", objective: "Do B" },
+      ],
+    }).success,
+    false
+  );
+
+  // Implementer with inherit workspaceMode rejected
+  assert.equal(
+    CreateTeamPresetRequestSchema.safeParse({
+      name: "Unsafe Implementer",
+      members: [
+        {
+          id: "imp",
+          name: "Imp",
+          typeName: "implementer",
+          role: "Implementer",
+          objective: "Edit code",
+          workspaceMode: "inherit",
+        },
+      ],
+    }).success,
+    false
+  );
+
+  // custom-model without customModel + providerId rejected
+  assert.equal(
+    CreateTeamPresetRequestSchema.safeParse({
+      name: "Bad Custom Model",
+      members: [
+        {
+          id: "m1",
+          name: "Worker",
+          typeName: "self",
+          role: "Worker",
+          objective: "Work",
+          modelId: "custom-model",
+        },
+      ],
+    }).success,
+    false
+  );
+
+  // customModel without providerId rejected
+  assert.equal(
+    CreateTeamPresetRequestSchema.safeParse({
+      name: "Missing Provider",
+      members: [
+        {
+          id: "m1",
+          name: "Worker",
+          typeName: "self",
+          role: "Worker",
+          objective: "Work",
+          customModel: "my-local-model",
+        },
+      ],
+    }).success,
+    false
+  );
+
+  // Empty update rejected
+  assert.equal(UpdateTeamPresetRequestSchema.safeParse({}).success, false);
+  assert.equal(UpdateTeamPresetRequestSchema.safeParse({ name: "Renamed" }).success, true);
+
+  // Full TeamPresetSchema accepts stored record with UUID id
+  assert.equal(
+    TeamPresetSchema.safeParse({
+      id: "00000000-0000-4000-8000-000000000001",
+      ownerId: "user-1",
+      name: "Saved Squad",
+      description: "",
+      projectId: null,
+      members: [{ id: "m1", name: "A", typeName: "research", role: "Analyst", objective: "Read" }],
+      createdAt: 1000,
+      updatedAt: 2000,
     }).success,
     true
   );
