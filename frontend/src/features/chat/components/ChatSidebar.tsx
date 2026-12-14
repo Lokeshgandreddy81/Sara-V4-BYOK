@@ -23,6 +23,7 @@ import {
   ChevronRight,
   ChevronDown,
   Folder,
+  GitBranch,
 } from "lucide-react";
 import type {
   ConversationSearchHit,
@@ -167,6 +168,7 @@ interface ChatSidebarProps {
       | "archived"
       | "feedback"
   ) => void;
+  forkLineageById?: Record<string, { parentId: string; parentTitle: string }>;
 }
 
 export interface ActiveRunSidebarItem {
@@ -298,6 +300,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onSelectSearchResult,
     activeView = "chat",
     onSelectView,
+    forkLineageById = {},
   }) {
     const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
     const [menuPosition, setMenuPosition] = useState<{ top: number; left: number } | null>(null);
@@ -313,6 +316,12 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const [recentExpanded, setRecentExpanded] = useState(true);
     const [workspacesExpanded, setWorkspacesExpanded] = useState(true);
     const [expandedProjectIds, setExpandedProjectIds] = useState<Record<string, boolean>>({});
+    const [expandedBranchParentIds, setExpandedBranchParentIds] = useState<Record<string, boolean>>(
+      {}
+    );
+    const [showAllBranchParentIds, setShowAllBranchParentIds] = useState<Record<string, boolean>>(
+      {}
+    );
     const onSearchQueryChangeRef = useRef(onSearchQueryChange);
     onSearchQueryChangeRef.current = onSearchQueryChange;
 
@@ -678,7 +687,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                         setSearchQuery("");
                       }
                     }}
-                    className="w-full border-0 bg-transparent p-0 text-[13px] text-[var(--text-strong,#171717)] placeholder:text-[var(--text-muted,#8c8c8c)] outline-none"
+                    className="w-full border-0 bg-transparent p-0 text-[16px] md:text-[13px] text-[var(--text-strong,#171717)] placeholder:text-[var(--text-muted,#8c8c8c)] outline-none"
                   />
                   <button
                     type="button"
@@ -754,6 +763,36 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   </button>
                 );
               })}
+              {/* Mobile fallback for primary-navigation-rail items (hidden on md+ where the rail is visible) */}
+              <div className="flex flex-col gap-0.5 md:hidden">
+                {railItems.map((item) => {
+                  const Icon = item.icon;
+                  const isNavActive = activeView === item.key;
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={item.onClick}
+                      className={`group w-full min-h-11 flex items-center gap-2.5 px-2 rounded-[7px] text-[13px] leading-[18px] transition-colors cursor-pointer border-0 text-left ${
+                        isNavActive
+                          ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)] font-medium"
+                          : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
+                      }`}
+                    >
+                      <Icon
+                        size={14.5}
+                        strokeWidth={1.6}
+                        className={`transition-colors shrink-0 ${
+                          isNavActive
+                            ? "text-[var(--text-strong,#171717)]"
+                            : "text-[var(--text-muted,#737373)] group-hover:text-[var(--text-strong,#171717)]"
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </nav>
 
             {/* Recents section separated cleanly by whitespace (no horizontal border rule) */}
@@ -894,181 +933,279 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   </div>
                 ) : (
                   (() => {
+                    const visibleIds = new Set(visibleConversations.map((c) => c.id));
+                    const branchesByParentId = new Map<string, ChatConversation[]>();
+                    const nestedBranchIds = new Set<string>();
+                    for (const conv of visibleConversations) {
+                      const parentId = forkLineageById[conv.id]?.parentId;
+                      if (parentId && parentId !== conv.id && visibleIds.has(parentId)) {
+                        const list = branchesByParentId.get(parentId) ?? [];
+                        list.push(conv);
+                        branchesByParentId.set(parentId, list);
+                        nestedBranchIds.add(conv.id);
+                      }
+                    }
+
                     const renderConvRow = (conv: ChatConversation) => {
                       const isActive = activeView === "chat" && conv.id === activeConversationId;
                       const isMenuOpen = menuOpenId === conv.id;
+                      const childBranches = branchesByParentId.get(conv.id) ?? [];
+                      const isBranchesExpanded = Boolean(expandedBranchParentIds[conv.id]);
+                      const showAllBranches = Boolean(showAllBranchParentIds[conv.id]);
+                      const visibleBranches = showAllBranches
+                        ? childBranches
+                        : childBranches.slice(0, 2);
 
                       return (
-                        <div
-                          key={conv.id}
-                          role="group"
-                          aria-label={`Conversation: ${conv.title}`}
-                          className={`group relative flex min-h-11 md:min-h-0 md:h-[30px] items-center justify-between rounded-[7px] px-2 text-[13px] leading-[18px] transition-colors select-none ${
-                            isActive
-                              ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)] font-medium"
-                              : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2 min-w-0 flex-1 pr-1">
-                            {editingId === conv.id ? (
-                              <input
-                                type="text"
-                                value={editingTitle}
-                                autoFocus
-                                onChange={(e) => setEditingTitle(e.target.value)}
-                                onKeyDown={(e) => {
-                                  if (e.key === "Enter") {
-                                    cancelRenameOnBlurRef.current = true;
+                        <React.Fragment key={conv.id}>
+                          <div
+                            role="group"
+                            aria-label={`Conversation: ${conv.title}`}
+                            className={`group relative flex min-h-11 md:min-h-0 md:h-[30px] items-center justify-between rounded-[7px] px-2 text-[13px] leading-[18px] transition-colors select-none ${
+                              isActive
+                                ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)] font-medium"
+                                : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
+                            }`}
+                          >
+                            <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-1 sm:group-hover:pr-12 sm:group-focus-within:pr-12">
+                              {editingId === conv.id ? (
+                                <input
+                                  type="text"
+                                  value={editingTitle}
+                                  autoFocus
+                                  onChange={(e) => setEditingTitle(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                      cancelRenameOnBlurRef.current = true;
+                                      if (editingTitle.trim()) {
+                                        onRenameConversation?.(conv.id, editingTitle.trim());
+                                      }
+                                      setEditingId(null);
+                                      window.requestAnimationFrame(() => {
+                                        cancelRenameOnBlurRef.current = false;
+                                      });
+                                    } else if (e.key === "Escape") {
+                                      cancelRenameOnBlurRef.current = true;
+                                      setEditingId(null);
+                                      window.requestAnimationFrame(() => {
+                                        cancelRenameOnBlurRef.current = false;
+                                      });
+                                    }
+                                  }}
+                                  onBlur={() => {
+                                    if (cancelRenameOnBlurRef.current) {
+                                      cancelRenameOnBlurRef.current = false;
+                                      setEditingId(null);
+                                      return;
+                                    }
                                     if (editingTitle.trim()) {
                                       onRenameConversation?.(conv.id, editingTitle.trim());
                                     }
                                     setEditingId(null);
-                                    window.requestAnimationFrame(() => {
-                                      cancelRenameOnBlurRef.current = false;
-                                    });
-                                  } else if (e.key === "Escape") {
-                                    cancelRenameOnBlurRef.current = true;
-                                    setEditingId(null);
-                                    window.requestAnimationFrame(() => {
-                                      cancelRenameOnBlurRef.current = false;
-                                    });
-                                  }
-                                }}
-                                onBlur={() => {
-                                  if (cancelRenameOnBlurRef.current) {
-                                    cancelRenameOnBlurRef.current = false;
-                                    setEditingId(null);
-                                    return;
-                                  }
-                                  if (editingTitle.trim()) {
-                                    onRenameConversation?.(conv.id, editingTitle.trim());
-                                  }
-                                  setEditingId(null);
-                                }}
-                                className="w-full bg-white border-0 ring-1 ring-neutral-300 rounded px-1.5 py-0.5 text-[12.5px] text-neutral-900 outline-none"
-                              />
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  onSelectView?.("chat");
-                                  onSelectConversation(conv.id);
-                                }}
-                                aria-current={isActive ? "true" : undefined}
-                                className="min-w-0 flex-1 truncate rounded-sm text-left text-[13px] leading-[18px] outline-none border-0 focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-1"
-                              >
-                                {conv.title}
-                              </button>
-                            )}
-                          </div>
-
-                          <div className="shrink-0 flex items-center gap-1">
-                            {conv.isLoading && (
-                              <Loader2
-                                size={12}
-                                className="animate-spin motion-reduce:animate-none text-neutral-400 shrink-0"
-                              />
-                            )}
-
-                            {conv.hasDot && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0" />
-                            )}
-
-                            {conv.badge && (
-                              <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-700 shrink-0">
-                                {conv.badge}
-                              </span>
-                            )}
-
-                            {conv.isPinned && !isMenuOpen && (
-                              <Pin
-                                size={11}
-                                strokeWidth={1.7}
-                                className="hidden sm:block text-[var(--text-muted,#737373)] fill-[#a3a3a3]/60 shrink-0 sm:group-hover:hidden sm:group-focus-within:hidden"
-                                aria-hidden="true"
-                              />
-                            )}
-
-                            {/* Three dots (...) and Pin actions */}
-                            <div
-                              className={`chat-sidebar-conversation-actions flex items-center gap-0.5 transition-opacity sm:absolute sm:inset-y-0 sm:right-1 sm:rounded-r-[7px] sm:pr-0.5 sm:flex sm:items-center ${
-                                isActive
-                                  ? "sm:bg-[var(--surface-inset,#e7e7e7)]"
-                                  : "sm:bg-[var(--surface-inset,#f0f0f0)]"
-                              } ${
-                                isMenuOpen
-                                  ? "opacity-100 sm:pointer-events-auto"
-                                  : "opacity-100 sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 sm:group-focus-within:pointer-events-auto sm:group-focus-within:opacity-100"
-                              }`}
-                            >
-                              <span
-                                aria-hidden="true"
-                                className={`pointer-events-none hidden sm:block absolute right-full inset-y-0 w-5 ${
-                                  isActive
-                                    ? "bg-gradient-to-r from-transparent to-[#e7e7e7]"
-                                    : "bg-gradient-to-r from-transparent to-[#f0f0f0]"
-                                }`}
-                              />
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  if (menuOpenId === conv.id) {
-                                    setMenuOpenId(null);
-                                    setMenuPosition(null);
-                                  } else {
-                                    const rect = e.currentTarget.getBoundingClientRect();
-                                    const sidebarRect = sidebarRef.current?.getBoundingClientRect();
-                                    const rawLeft =
-                                      (sidebarRect ? sidebarRect.right : rect.right) + 8;
-                                    const menuWidth = 176;
-                                    const left =
-                                      rawLeft + menuWidth > window.innerWidth - 8
-                                        ? Math.max(8, window.innerWidth - menuWidth - 8)
-                                        : rawLeft;
-                                    const top = Math.max(
-                                      16,
-                                      Math.min(rect.top - 4, window.innerHeight - 340)
-                                    );
-                                    setMenuPosition({ top, left });
-                                    setMenuOpenId(conv.id);
-                                  }
-                                }}
-                                title="More options"
-                                aria-label="More options"
-                                className="w-7 h-7 sm:w-6 sm:h-6 rounded-md flex items-center justify-center text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-black/[0.06] transition-colors cursor-pointer border-0"
-                              >
-                                <MoreHorizontal size={14} />
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onPinConversation?.(conv.id);
-                                }}
-                                title={conv.isPinned ? "Unpin chat" : "Pin chat"}
-                                aria-label={conv.isPinned ? "Unpin chat" : "Pin chat"}
-                                className={`w-7 h-7 sm:w-6 sm:h-6 rounded-md items-center justify-center transition-colors cursor-pointer border-0 ${
-                                  conv.isPinned
-                                    ? "flex text-[var(--text-strong,#171717)] hover:bg-black/[0.06]"
-                                    : "hidden sm:flex text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-black/[0.06]"
-                                }`}
-                              >
-                                <Pin
-                                  size={13}
-                                  strokeWidth={1.7}
-                                  className={conv.isPinned ? "fill-[#171717]" : ""}
+                                  }}
+                                  className="w-full bg-white border-0 ring-1 ring-neutral-300 rounded px-1.5 py-0.5 text-[16px] md:text-[12.5px] text-neutral-900 outline-none"
                                 />
-                              </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onSelectView?.("chat");
+                                    onSelectConversation(conv.id);
+                                  }}
+                                  aria-current={isActive ? "true" : undefined}
+                                  className="min-w-0 truncate rounded-sm text-left text-[13px] leading-[18px] outline-none border-0 focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-1"
+                                >
+                                  {conv.title}
+                                </button>
+                              )}
+                              {childBranches.length > 0 && editingId !== conv.id && (
+                                <button
+                                  type="button"
+                                  data-testid="sidebar-branch-count"
+                                  aria-expanded={isBranchesExpanded}
+                                  title={`${childBranches.length} branched ${childBranches.length === 1 ? "chat" : "chats"}`}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setExpandedBranchParentIds((prev) => ({
+                                      ...prev,
+                                      [conv.id]: !prev[conv.id],
+                                    }));
+                                  }}
+                                  className="inline-flex h-5 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-1.5 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums hover:border-neutral-300 hover:text-[var(--text-strong,#171717)] cursor-pointer shrink-0"
+                                >
+                                  <GitBranch size={10} strokeWidth={1.9} aria-hidden="true" />
+                                  <span>{childBranches.length}</span>
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="shrink-0 flex items-center gap-1">
+                              {conv.isLoading && (
+                                <Loader2
+                                  size={12}
+                                  className="animate-spin motion-reduce:animate-none text-neutral-400 shrink-0"
+                                />
+                              )}
+
+                              {conv.hasDot && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0" />
+                              )}
+
+                              {conv.badge && (
+                                <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-700 shrink-0">
+                                  {conv.badge}
+                                </span>
+                              )}
+
+                              {conv.isPinned && !isMenuOpen && (
+                                <Pin
+                                  size={11}
+                                  strokeWidth={1.7}
+                                  className="hidden sm:block text-[var(--text-muted,#737373)] fill-[#a3a3a3]/60 shrink-0 sm:group-hover:hidden sm:group-focus-within:hidden"
+                                  aria-hidden="true"
+                                />
+                              )}
+
+                              {/* Three dots (...) and Pin actions */}
+                              <div
+                                className={`chat-sidebar-conversation-actions flex items-center gap-0.5 transition-opacity sm:absolute sm:inset-y-0 sm:right-1 sm:rounded-r-[7px] sm:pr-0.5 sm:flex sm:items-center ${
+                                  isActive
+                                    ? "sm:bg-[var(--surface-inset,#e7e7e7)]"
+                                    : "sm:bg-[var(--surface-inset,#f0f0f0)]"
+                                } ${
+                                  isMenuOpen
+                                    ? "opacity-100 sm:pointer-events-auto"
+                                    : "opacity-100 sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 sm:group-focus-within:pointer-events-auto sm:group-focus-within:opacity-100"
+                                }`}
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className={`pointer-events-none hidden sm:block absolute right-full inset-y-0 w-5 ${
+                                    isActive
+                                      ? "bg-gradient-to-r from-transparent to-[#e7e7e7]"
+                                      : "bg-gradient-to-r from-transparent to-[#f0f0f0]"
+                                  }`}
+                                />
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (menuOpenId === conv.id) {
+                                      setMenuOpenId(null);
+                                      setMenuPosition(null);
+                                    } else {
+                                      const rect = e.currentTarget.getBoundingClientRect();
+                                      const sidebarRect =
+                                        sidebarRef.current?.getBoundingClientRect();
+                                      const rawLeft =
+                                        (sidebarRect ? sidebarRect.right : rect.right) + 8;
+                                      const menuWidth = 176;
+                                      const left =
+                                        rawLeft + menuWidth > window.innerWidth - 8
+                                          ? Math.max(8, window.innerWidth - menuWidth - 8)
+                                          : rawLeft;
+                                      const top = Math.max(
+                                        16,
+                                        Math.min(rect.top - 4, window.innerHeight - 340)
+                                      );
+                                      setMenuPosition({ top, left });
+                                      setMenuOpenId(conv.id);
+                                    }
+                                  }}
+                                  title="More options"
+                                  aria-label="More options"
+                                  className="w-7 h-7 sm:w-6 sm:h-6 rounded-md flex items-center justify-center text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-black/[0.06] transition-colors cursor-pointer border-0"
+                                >
+                                  <MoreHorizontal size={14} />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onPinConversation?.(conv.id);
+                                  }}
+                                  title={conv.isPinned ? "Unpin chat" : "Pin chat"}
+                                  aria-label={conv.isPinned ? "Unpin chat" : "Pin chat"}
+                                  className={`w-7 h-7 sm:w-6 sm:h-6 rounded-md items-center justify-center transition-colors cursor-pointer border-0 ${
+                                    conv.isPinned
+                                      ? "flex text-[var(--text-strong,#171717)] hover:bg-black/[0.06]"
+                                      : "hidden sm:flex text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-black/[0.06]"
+                                  }`}
+                                >
+                                  <Pin
+                                    size={13}
+                                    strokeWidth={1.7}
+                                    className={conv.isPinned ? "fill-[#171717]" : ""}
+                                  />
+                                </button>
+                              </div>
                             </div>
                           </div>
-                        </div>
+                          {childBranches.length > 0 && isBranchesExpanded && (
+                            <div
+                              data-testid="sidebar-branch-list"
+                              className="ml-3.5 mt-0.5 mb-1 border-l border-[var(--border-weak,rgba(0,0,0,0.08))] pl-2 space-y-0.5"
+                            >
+                              {visibleBranches.map((branch) => {
+                                const branchActive =
+                                  activeView === "chat" && branch.id === activeConversationId;
+                                const branchLabel = branch.title.replace(/^Branch:\s*/i, "");
+                                return (
+                                  <button
+                                    key={branch.id}
+                                    type="button"
+                                    data-testid="sidebar-branch-item"
+                                    aria-current={branchActive ? "true" : undefined}
+                                    onClick={() => {
+                                      onSelectView?.("chat");
+                                      onSelectConversation(branch.id);
+                                    }}
+                                    title={branch.title}
+                                    className={`flex h-[26px] w-full items-center gap-1.5 rounded-[5px] border-0 px-2 text-left text-[12px] transition-colors cursor-pointer truncate ${
+                                      branchActive
+                                        ? "bg-[var(--surface-inset,#e7e7e7)] font-medium text-[var(--text-strong,#171717)]"
+                                        : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#f0f0f0)] hover:text-[var(--text-strong,#171717)]"
+                                    }`}
+                                  >
+                                    <GitBranch
+                                      size={11}
+                                      strokeWidth={1.8}
+                                      aria-hidden="true"
+                                      className="shrink-0 opacity-65"
+                                    />
+                                    <span className="min-w-0 flex-1 truncate">{branchLabel}</span>
+                                  </button>
+                                );
+                              })}
+                              {childBranches.length > 2 && (
+                                <button
+                                  type="button"
+                                  data-testid="sidebar-branch-toggle-all"
+                                  onClick={() =>
+                                    setShowAllBranchParentIds((prev) => ({
+                                      ...prev,
+                                      [conv.id]: !prev[conv.id],
+                                    }))
+                                  }
+                                  className="flex h-6 w-full items-center rounded-[5px] border-0 bg-transparent px-2 text-left text-[11px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#171717)] cursor-pointer"
+                                >
+                                  {showAllBranches
+                                    ? "Show less"
+                                    : `Show ${childBranches.length - 2} more`}
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </React.Fragment>
                       );
                     };
 
-                    const pinnedConvs = visibleConversations.filter((c) => c.isPinned);
-                    const recentConvs = visibleConversations.filter((c) => !c.isPinned);
+                    const topLevelConvs = visibleConversations.filter(
+                      (c) => !nestedBranchIds.has(c.id)
+                    );
+                    const pinnedConvs = topLevelConvs.filter((c) => c.isPinned);
+                    const recentConvs = topLevelConvs.filter((c) => !c.isPinned);
                     const activeProjects = projectGroups.filter(
                       (group) => group.sessions.length > 0 || group.name.trim().length > 0
                     );
@@ -1343,6 +1480,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.activeWorkspaceChildId !== next.activeWorkspaceChildId) return false;
     if (prev.onOpenWorkspaceSession !== next.onOpenWorkspaceSession) return false;
     if ((prev.projectGroups?.length ?? 0) !== (next.projectGroups?.length ?? 0)) return false;
+    if (prev.forkLineageById !== next.forkLineageById) return false;
     const prevRemote = prev.remoteSearchResults ?? [];
     const nextRemote = next.remoteSearchResults ?? [];
     if (

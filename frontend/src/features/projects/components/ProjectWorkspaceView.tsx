@@ -399,7 +399,7 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
                           onClick={(e) => handleDeleteSession(sess.id, e)}
                           title="Delete session"
                           aria-label={`Delete session ${sess.title || "Untitled"}`}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
+                          className="opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity p-1 rounded-md text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
                         >
                           <Trash2 size={13} />
                         </button>

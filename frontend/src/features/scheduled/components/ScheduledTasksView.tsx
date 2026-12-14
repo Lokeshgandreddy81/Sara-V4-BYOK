@@ -1301,7 +1301,7 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                       type="button"
                       onClick={() => handleEditTask(selectedTask)}
                       title="Edit task"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 cursor-pointer border-0"
+                      className="opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity p-1 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 cursor-pointer border-0"
                     >
                       <Pencil size={12} strokeWidth={1.75} />
                     </button>

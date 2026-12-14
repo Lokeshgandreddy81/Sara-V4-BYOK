@@ -492,7 +492,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                           removeModel(idx);
                         }}
                         aria-label={`Remove ${model.name} from comparison`}
-                        className="absolute top-2.5 right-2.5 w-6 h-6 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/80 transition-colors cursor-pointer opacity-0 group-hover:opacity-100 focus-visible:opacity-100 border-0"
+                        className="absolute top-2.5 right-2.5 w-6 h-6 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/80 transition-colors cursor-pointer opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 border-0"
                         title="Remove this model"
                       >
                         <X size={12} />

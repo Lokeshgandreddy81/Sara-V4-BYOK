@@ -52,7 +52,7 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
       </div>
 
       {/* Embedded Native RoadmapCanvas with Full Node System */}
-      <div className="flex-1 w-full h-[calc(100vh-48px)] overflow-hidden">
+      <div className="flex-1 w-full h-[calc(100dvh-48px)] overflow-hidden">
         <RoadmapCanvas
           isOpen={true}
           onClose={onBack}

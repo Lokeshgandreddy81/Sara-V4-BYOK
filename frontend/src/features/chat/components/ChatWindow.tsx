@@ -530,14 +530,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       agentId: string;
     }>
   >([]);
-  const [sideBranchedIds, setSideBranchedIds] = useState<string[]>([]);
-  const [activeSideBranchedId, setActiveSideBranchedId] = useState<string | null>(null);
+  const [sideBranchesByParent, setSideBranchesByParent] = useState<
+    Record<string, { ids: string[]; activeId: string | null }>
+  >({});
+  const [branchComposerNotice, setBranchComposerNotice] = useState<string | null>(null);
   useEffect(() => {
-    if (inspectedSubagents.length > 0) {
-      setActiveSideBranchedId(null);
-      setSideBranchedIds([]);
-    }
-  }, [inspectedSubagents.length]);
+    if (!branchComposerNotice) return;
+    const timer = window.setTimeout(() => setBranchComposerNotice(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [branchComposerNotice]);
   const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>("auto");
   const inspectedSubagent = inspectedSubagents[0] ?? null;
   // A child to open once its conversation's messages (or live swarm) contain it.
@@ -725,10 +726,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (dualViews.includes(view)) {
         setIsSidebarOpen(false);
       } else if (dualViews.includes(activeView)) {
-        if (window.matchMedia("(min-width: 640px)").matches) {
+        if (window.matchMedia("(min-width: 768px)").matches) {
           setIsSidebarOpen(true);
         }
-      } else if (window.matchMedia("(max-width: 639px)").matches) {
+      } else if (window.matchMedia("(max-width: 767px)").matches) {
         setIsSidebarOpen(false);
       }
       if (view === "customize") {
@@ -3168,10 +3169,26 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           getSelectableChatModel
         );
         setInspectedSubagents([]);
+        setIsReviewPaneOpen(false);
         setConversations((prev) => [branched, ...prev.filter((item) => item.id !== branched.id)]);
-        setSideBranchedIds((prev) => [branched.id, ...prev.filter((id) => id !== branched.id)]);
-        setActiveSideBranchedId(branched.id);
-        pushToast(`Branched into “${result.title}”`, "success");
+        setForkLineageById((prev) => ({
+          ...prev,
+          [branched.id]: {
+            parentId: conversationId,
+            parentTitle: activeConversation?.title || "Session",
+          },
+        }));
+        setSideBranchesByParent((prev) => {
+          const entry = prev[conversationId] ?? { ids: [], activeId: null };
+          return {
+            ...prev,
+            [conversationId]: {
+              ids: [branched.id, ...entry.ids.filter((id) => id !== branched.id)],
+              activeId: branched.id,
+            },
+          };
+        });
+        setBranchComposerNotice(`Branched into “${result.title}”`);
       } finally {
         setBranchingSubagentKey((current) => (current === branchKey ? null : current));
       }
@@ -3611,9 +3628,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           setActiveConversationId(id);
           const conversation = visibleConversations.find((item) => item.id === id);
           if (conversation?.model) setSelectedModel(getSelectableChatModel(conversation.model));
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            setIsSidebarOpen(false);
+          }
         }}
         onNewChat={() => {
           setIsTemporaryChat(false);
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            setIsSidebarOpen(false);
+          }
           void handleNewChat();
         }}
         onBack={handleSidebarBack}
@@ -3665,6 +3688,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         initialWorkspaceFilter={initialWorkspaceFilter}
         initialWorkspaceProjectId={initialWorkspaceProjectId}
         onOpenWorkspaceSession={handleOpenWorkspaceSession}
+        forkLineageById={forkLineageById}
         projectGroups={mentionProjects.map((project) => ({
           id: project.id,
           name: project.name,
@@ -3683,29 +3707,54 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onSelectSearchResult={handleSelectSearchResult}
       />
 
-      <ChatWorkspaceScreens
-        activeView={activeView}
-        customizeInitialCategory={customizeInitialCategory}
-        projectsNavKey={projectsNavKey}
-        benchmarksNavKey={benchmarksNavKey}
-        isScheduledTasksOpen={isScheduledTasksInternalOpen}
-        conversations={conversationsWithRunStatus}
-        onSelectView={handleSelectView}
-        onRestoreConversation={handleRestoreConversation}
-        onOpenArchivedConversation={handleOpenArchivedConversation}
-        onNavigateToChat={(prompt) => {
-          setComposerDraftPrompt(prompt || "");
-          setComposerDraftNonce((n) => n + 1);
-          handleSelectView("chat");
-        }}
-        onCloseScheduledTasks={() => setIsScheduledTasksInternalOpen(false)}
-        onOpenProviders={handleOpenProvidersTab}
-        onOpenSkills={handleOpenSkillsTab}
-        onOpenProjects={() => handleSelectView("projects")}
-        onOpenPlugins={() => handleSelectView("plugins")}
-        onOpenBenchmarks={() => handleSelectView("benchmarks")}
-        onOpenArtifacts={() => handleSelectView("artifacts")}
-      />
+      {(() => {
+        const workspaceScreens = (
+          <ChatWorkspaceScreens
+            activeView={activeView}
+            customizeInitialCategory={customizeInitialCategory}
+            projectsNavKey={projectsNavKey}
+            benchmarksNavKey={benchmarksNavKey}
+            isScheduledTasksOpen={isScheduledTasksInternalOpen}
+            conversations={conversationsWithRunStatus}
+            onSelectView={handleSelectView}
+            onRestoreConversation={handleRestoreConversation}
+            onOpenArchivedConversation={handleOpenArchivedConversation}
+            onNavigateToChat={(prompt) => {
+              setComposerDraftPrompt(prompt || "");
+              setComposerDraftNonce((n) => n + 1);
+              handleSelectView("chat");
+            }}
+            onCloseScheduledTasks={() => setIsScheduledTasksInternalOpen(false)}
+            onOpenProviders={handleOpenProvidersTab}
+            onOpenSkills={handleOpenSkillsTab}
+            onOpenProjects={() => handleSelectView("projects")}
+            onOpenPlugins={() => handleSelectView("plugins")}
+            onOpenBenchmarks={() => handleSelectView("benchmarks")}
+            onOpenArtifacts={() => handleSelectView("artifacts")}
+          />
+        );
+        if (activeView === "chat") {
+          return workspaceScreens;
+        }
+        return (
+          <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+            {!isSidebarOpen && activeView !== "chapters" && (
+              <div className="flex h-12 shrink-0 items-center border-b border-neutral-100 bg-white px-3 md:h-10">
+                <button
+                  type="button"
+                  onClick={() => setIsSidebarOpen(true)}
+                  title="Open sidebar"
+                  aria-label="Open sidebar"
+                  className="flex h-11 w-11 md:h-7 md:w-7 items-center justify-center rounded-[7px] border-0 bg-transparent text-neutral-500 transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+                >
+                  <PanelLeft size={16} strokeWidth={1.75} />
+                </button>
+              </div>
+            )}
+            {workspaceScreens}
+          </div>
+        );
+      })()}
 
       {isSidebarOpen && (
         <button
@@ -3716,23 +3765,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         />
       )}
 
-      {!isSidebarOpen && activeView !== "chat" && activeView !== "chapters" && (
-        <button
-          type="button"
-          onClick={() => setIsSidebarOpen(true)}
-          title="Open sidebar"
-          aria-label="Open sidebar"
-          className="fixed top-2.5 left-3 md:left-[54px] z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-        >
-          <PanelLeft size={16} strokeWidth={1.75} />
-        </button>
-      )}
-
       {activeView === "chat" ? (
         <main
           aria-label="Chat canvas"
           style={
-            openAgentEntries.length > 0
+            openAgentEntries.length > 0 ||
+            (!isEmptyChat &&
+              !isReviewPaneOpen &&
+              Boolean(
+                activeConversationId &&
+                sideBranchesByParent[activeConversationId]?.activeId &&
+                sideBranchesByParent[activeConversationId]!.ids.length > 0
+              ))
               ? ({
                   "--agent-preview-width": `${effectiveAgentPreviewWidth}px`,
                   ...(agentWorkspaceWidthCss
@@ -3743,7 +3787,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           }
           className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-white md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${
             !isSidebarOpen ? "md:ml-2" : ""
-          } ${openAgentEntries.length > 0 ? "has-agent-preview" : ""} ${diagramPreviewFullscreen ? "!z-[150] !overflow-visible" : "overflow-hidden"}`}
+          } ${
+            openAgentEntries.length > 0 ||
+            (!isEmptyChat &&
+              !isReviewPaneOpen &&
+              Boolean(
+                activeConversationId &&
+                sideBranchesByParent[activeConversationId]?.activeId &&
+                sideBranchesByParent[activeConversationId]!.ids.length > 0
+              ))
+              ? "has-agent-preview"
+              : ""
+          } ${diagramPreviewFullscreen ? "!z-[150] !overflow-visible" : "overflow-hidden"}`}
         >
           {/* Top Header Bar: Responsive Navigation, Brand, Temporary Chat Indicator & Profile */}
           <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-white border-b-0">
@@ -4387,7 +4442,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <>
               <div
                 ref={previewSplitRef}
-                className={`chat-preview-split relative flex min-h-0 flex-1 ${diagramPreviewFullscreen ? "overflow-visible" : "overflow-hidden"} ${diagramPreview ? "has-diagram-preview" : ""} ${openAgentEntries.length > 0 ? "has-agent-preview" : ""}`}
+                className={`chat-preview-split relative flex min-h-0 flex-1 ${diagramPreviewFullscreen ? "overflow-visible" : "overflow-hidden"} ${diagramPreview ? "has-diagram-preview" : ""} ${
+                  openAgentEntries.length > 0 ||
+                  (!isEmptyChat &&
+                    !isReviewPaneOpen &&
+                    Boolean(
+                      activeConversationId &&
+                      sideBranchesByParent[activeConversationId]?.activeId &&
+                      sideBranchesByParent[activeConversationId]!.ids.length > 0
+                    ))
+                    ? "has-agent-preview"
+                    : ""
+                }`}
                 style={
                   {
                     "--diagram-preview-width": `${diagramPreviewWidth ?? getDefaultPreviewWidth()}px`,
@@ -5386,72 +5452,116 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             />
           )}
           {!isEmptyChat &&
+            !isReviewPaneOpen &&
             openAgentEntries.length === 0 &&
-            activeSideBranchedId &&
-            sideBranchedIds.length > 0 &&
+            activeConversationId &&
+            sideBranchesByParent[activeConversationId]?.activeId &&
+            sideBranchesByParent[activeConversationId]!.ids.length > 0 &&
             (() => {
-              const sideBranches = sideBranchedIds
+              const parentId = activeConversationId;
+              const entry = sideBranchesByParent[parentId]!;
+              const sideBranches = entry.ids
                 .map((id) => conversations.find((item) => item.id === id))
                 .filter((item): item is ChatConversation => Boolean(item));
               if (sideBranches.length === 0) return null;
               const currentSide =
-                sideBranches.find((item) => item.id === activeSideBranchedId) ?? sideBranches[0]!;
+                sideBranches.find((item) => item.id === entry.activeId) ?? sideBranches[0]!;
               const sideRun = chatRunStore.getRun(currentSide.id);
               return (
                 <BranchedChatSidePane
                   conversations={sideBranches}
                   activeConversationId={currentSide.id}
-                  isThinking={sideRun?.status === "streaming"}
                   onResizeStart={handleAgentPreviewResizeStart}
                   onResizeByKeyboard={handleAgentPreviewResizeByKeyboard}
                   previewWidth={effectiveAgentPreviewWidth}
                   previewMinWidth={agentPreviewBounds.min}
                   previewMaxWidth={agentPreviewBounds.max}
-                  onSelectConversation={(id) => setActiveSideBranchedId(id)}
+                  onSelectConversation={(id) =>
+                    setSideBranchesByParent((prev) => ({
+                      ...prev,
+                      [parentId]: { ...(prev[parentId] ?? { ids: [id] }), activeId: id },
+                    }))
+                  }
                   onCloseConversation={(id) => {
-                    setSideBranchedIds((prev) => {
-                      const next = prev.filter((item) => item !== id);
-                      if (activeSideBranchedId === id) {
-                        setActiveSideBranchedId(next[0] ?? null);
-                      }
-                      return next;
+                    setSideBranchesByParent((prev) => {
+                      const cur = prev[parentId];
+                      if (!cur) return prev;
+                      const nextIds = cur.ids.filter((item) => item !== id);
+                      const nextActive = cur.activeId === id ? (nextIds[0] ?? null) : cur.activeId;
+                      return { ...prev, [parentId]: { ids: nextIds, activeId: nextActive } };
                     });
                   }}
                   onCloseAll={() => {
-                    setActiveSideBranchedId(null);
-                    setSideBranchedIds([]);
+                    setSideBranchesByParent((prev) => ({
+                      ...prev,
+                      [parentId]: { ids: [], activeId: null },
+                    }));
                   }}
                   onOpenInMain={(id) => {
                     const target = sideBranches.find((item) => item.id === id);
-                    setActiveSideBranchedId(null);
-                    setSideBranchedIds([]);
+                    setSideBranchesByParent((prev) => ({
+                      ...prev,
+                      [parentId]: { ids: [], activeId: null },
+                    }));
                     setIsTemporaryChat(false);
                     setActiveConversationId(id);
                     if (target) {
                       setSelectedModel(getSelectableChatModel(target.model));
                     }
                   }}
-                  onSendMessage={(targetConv, text) => {
-                    void chatRunStore.executeRun({
-                      dispatchRunKey: targetConv.id,
-                      text,
-                      model: getSelectableChatModel(targetConv.model),
-                      effort: selectedEffort,
-                      swarmMode,
-                      ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
-                      sandboxPolicy,
-                      activeConversation: targetConv,
-                      activeConversationId: targetConv.id,
-                      conversations,
-                      docTitle,
-                      enabledSkills,
-                      isTemporaryChat: false,
-                      temporaryMessages: [],
-                      temporaryRunKey: "",
-                      user: user?.uid ? { uid: user.uid } : null,
-                      chapters,
-                    });
-                  }}
+                  composer={
+                    <ChatInput
+                      draftScopeId={currentSide.id}
+                      isTemporaryChat={false}
+                      onSendMessage={(msg, modelId, eff, files) => {
+                        void chatRunStore.executeRun({
+                          dispatchRunKey: currentSide.id,
+                          text: msg,
+                          model: modelId,
+                          effort: eff,
+                          attachments: files,
+                          swarmMode,
+                          ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
+                          sandboxPolicy,
+                          activeConversation: currentSide,
+                          activeConversationId: currentSide.id,
+                          conversations,
+                          docTitle,
+                          enabledSkills,
+                          isTemporaryChat: false,
+                          temporaryMessages: [],
+                          temporaryRunKey: "",
+                          user: user?.uid ? { uid: user.uid } : null,
+                          chapters,
+                        });
+                      }}
+                      isThinking={sideRun?.status === "streaming"}
+                      onStopThinking={() => chatRunStore.stopRun(currentSide.id)}
+                      placeholder={
+                        branchComposerNotice ?? "Ask anything, / for commands, @ for context..."
+                      }
+                      selectedModel={selectedModel}
+                      onChangeModel={handleModelChange}
+                      selectedEffort={selectedEffort}
+                      onChangeEffort={setSelectedEffort}
+                      swarmMode={swarmMode}
+                      onChangeSwarmMode={setSwarmMode}
+                      onOpenProjects={() => handleSelectView("projects")}
+                      onOpenPlugins={() => handleSelectView("plugins")}
+                      onOpenSkills={handleOpenSkillsTab}
+                      onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                      onOpenProviders={handleOpenProvidersTab}
+                      onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
+                      onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                      onOpenSchedulePrompt={handleOpenSchedulePrompt}
+                      onNewChat={handleNewChat}
+                      sandboxPolicy={sandboxPolicy}
+                      onChangeSandboxPolicy={setSandboxPolicy}
+                      enabledSkills={enabledSkills}
+                      projects={mentionProjects}
+                      artifacts={mentionArtifacts}
+                    />
+                  }
                 />
               );
             })()}
