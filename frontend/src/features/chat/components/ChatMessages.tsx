@@ -431,6 +431,8 @@ interface ChatMessagesProps {
   inspectorSwarmId?: string | null;
   onCloseInspector?: () => void;
   onCancelAgent?: (swarmId: string, agentId: string) => Promise<boolean>;
+  onRetryAgent?: (swarmId: string, agentId: string) => void;
+  awaitingApprovalAgentIds?: ReadonlySet<string>;
   onResizeAgentPreview?: (event: React.PointerEvent<HTMLDivElement>) => void;
   showInlineAgentPreview?: boolean;
   renderMessageSupplement?: (message: ChatMessage) => React.ReactNode;
@@ -480,6 +482,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     inspectorSwarmId,
     onCloseInspector,
     onCancelAgent,
+    onRetryAgent,
+    awaitingApprovalAgentIds,
     onResizeAgentPreview,
     showInlineAgentPreview = true,
     renderMessageSupplement,
@@ -1264,6 +1268,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             onInspectAgent={onInspectAgent}
                             onCloseInspector={onCloseInspector}
                             onCancelAgent={onCancelAgent}
+                            onRetryAgent={onRetryAgent}
+                            awaitingApprovalAgentIds={awaitingApprovalAgentIds}
                             onResizeAgentPreview={onResizeAgentPreview}
                             showInlineAgentPreview={showInlineAgentPreview}
                           />
@@ -1282,6 +1288,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             onInspectAgent={onInspectAgent}
                             onCloseInspector={onCloseInspector}
                             onCancelAgent={onCancelAgent}
+                            onRetryAgent={onRetryAgent}
+                            awaitingApprovalAgentIds={awaitingApprovalAgentIds}
                             onResizeAgentPreview={onResizeAgentPreview}
                             showInlineAgentPreview={showInlineAgentPreview}
                           />

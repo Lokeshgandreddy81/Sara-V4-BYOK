@@ -17,6 +17,7 @@ export interface StoredConversationInput {
   id: string;
   title: string;
   model: string;
+  projectId?: string | null;
   isPinned?: boolean;
   isArchived?: boolean;
   updatedAt?: number;
@@ -27,6 +28,7 @@ export interface StoredConversationInput {
 export interface BuildClientForkConversationInput {
   sourceTitle: string;
   model: AiModelId;
+  projectId?: string | null;
   messages: readonly ChatMessage[];
   checkpoint: ChatConversation["checkpoint"];
   throughMessageId: string;
@@ -92,6 +94,7 @@ export function mapStoredConversationToChatConversation(
     id: stored.id,
     title: stored.title,
     model: selectModel(stored.model),
+    projectId: stored.projectId ?? null,
     lastUpdated: new Date(stored.updatedAt ?? Date.now()).toISOString(),
     isPinned: Boolean(stored.isPinned),
     isArchived: Boolean(stored.isArchived),
@@ -119,6 +122,7 @@ export function buildClientForkConversation(
     id: input.newId,
     title: formatForkTitle(input.sourceTitle),
     model: input.model,
+    projectId: input.projectId ?? null,
     lastUpdated: new Date().toISOString(),
     isPinned: false,
     isArchived: false,

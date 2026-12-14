@@ -1,7 +1,15 @@
 import {
+  SubagentAttemptRecordSchema,
   SubagentPatchPreviewSchema,
+  SubagentRunMetadataSchema,
+  WorkspaceChildSessionSchema,
+  type BranchSubagentRequest,
   type ChatAgentToolEvent,
   type ChatSubagentStatus,
+  type SubagentAttemptRecord,
+  type SubagentRunMetadata,
+  type WorkspaceChildSession,
+  type WorkspaceSessionFilter,
   type SubagentPatchComment,
   type SubagentPatchPreviewRecord,
   type SubagentPatchVerificationRecord,
@@ -25,6 +33,9 @@ export interface PersistedSubagentRun {
   startedAt: number;
   updatedAt: number;
   finishedAt?: number | null;
+  /** Model, context manifest, effective access and steering receipts, when recorded. */
+  metadata?: SubagentRunMetadata;
+  attempts?: SubagentAttemptRecord[];
 }
 
 const VALID_TOOL_EVENT_STATUSES = new Set<ChatAgentToolEvent["status"]>([
@@ -129,7 +140,173 @@ function normalizePersistedSubagentRun(raw: unknown): PersistedSubagentRun | nul
       : candidate.finishedAt === null
         ? { finishedAt: null }
         : {}),
+    ...normalizeRunDetails(candidate),
   };
+}
+
+function normalizeAttempts(raw: unknown): SubagentAttemptRecord[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((item) => {
+    const parsed = SubagentAttemptRecordSchema.safeParse(item);
+    return parsed.success ? [parsed.data] : [];
+  });
+}
+
+function normalizeRunDetails(
+  candidate: Record<string, unknown>
+): Pick<PersistedSubagentRun, "metadata" | "attempts"> {
+  const metadata = SubagentRunMetadataSchema.safeParse(candidate.metadata);
+  const attempts = normalizeAttempts(candidate.attempts);
+  return {
+    ...(metadata.success && Object.keys(metadata.data).length > 0
+      ? { metadata: metadata.data }
+      : {}),
+    ...(attempts.length > 0 ? { attempts } : {}),
+  };
+}
+
+export interface WorkspaceSessionQuery {
+  status?: WorkspaceSessionFilter | undefined;
+  /** `all`, `unassigned` or a project ID. */
+  projectId?: string | undefined;
+  owner?: string | undefined;
+  q?: string | undefined;
+  limit?: number | undefined;
+}
+
+/** Child sessions across the signed-in user's conversations. Empty on any failure. */
+export async function fetchWorkspaceSessions(
+  filters: WorkspaceSessionQuery = {},
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<WorkspaceChildSession[]> {
+  const params = new URLSearchParams();
+  if (filters.status && filters.status !== "all") params.set("status", filters.status);
+  if (filters.projectId && filters.projectId !== "all") params.set("projectId", filters.projectId);
+  if (filters.owner) params.set("owner", filters.owner);
+  if (filters.q?.trim()) params.set("q", filters.q.trim().slice(0, 200));
+  if (filters.limit) params.set("limit", String(Math.min(200, Math.max(1, filters.limit))));
+  const query = params.toString();
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/workspace/sessions${query ? `?${query}` : ""}`,
+      { method: "GET" },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    if (!response.ok) return [];
+    const payload = (await response.json().catch(() => null)) as { sessions?: unknown } | null;
+    if (!payload || !Array.isArray(payload.sessions)) return [];
+    return payload.sessions.flatMap((item) => {
+      const parsed = WorkspaceChildSessionSchema.safeParse(item);
+      return parsed.success ? [parsed.data] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+export interface ConversationSubagentDetail {
+  run: PersistedSubagentRun;
+  attempts: SubagentAttemptRecord[];
+  statusBucket: WorkspaceChildSession["statusBucket"];
+  awaitingApprovalReason?: "permission" | "patch_review";
+  patchPreview?: SubagentPatchPreviewRecord;
+  deepLink: string;
+}
+
+/** One child session with metadata and attempt history, or null when unavailable. */
+export async function fetchConversationSubagentDetail(
+  conversationId: string,
+  subagentId: string,
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<ConversationSubagentDetail | null> {
+  if (!conversationId.trim() || !subagentId.trim()) return null;
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/conversations/${encodeURIComponent(conversationId)}/subagents/${encodeURIComponent(subagentId)}`,
+      { method: "GET" },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    if (!response.ok) return null;
+    const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    const run = normalizePersistedSubagentRun(payload?.run ?? null);
+    const bucket = WorkspaceChildSessionSchema.shape.statusBucket.safeParse(payload?.statusBucket);
+    if (!payload || !run || !bucket.success) return null;
+    const attempts = normalizeAttempts(payload.attempts);
+    const patch = payload.patchPreview ? parsePatchPreview(payload.patchPreview) : null;
+    return {
+      run: attempts.length > 0 ? { ...run, attempts } : run,
+      attempts,
+      statusBucket: bucket.data,
+      ...(payload.awaitingApprovalReason === "permission" ||
+      payload.awaitingApprovalReason === "patch_review"
+        ? { awaitingApprovalReason: payload.awaitingApprovalReason }
+        : {}),
+      ...(patch ? { patchPreview: patch } : {}),
+      deepLink: typeof payload.deepLink === "string" ? payload.deepLink : "",
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Starts a new conversation from a child session in the same project. */
+export async function branchConversationSubagent(
+  conversationId: string,
+  subagentId: string,
+  input: BranchSubagentRequest = {},
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<
+  | { ok: true; conversationId: string; title: string; branchUrl: string }
+  | { ok: false; error: string }
+> {
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/conversations/${encodeURIComponent(conversationId)}/subagents/${encodeURIComponent(subagentId)}/branch`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    const conversation = payload?.conversation as { id?: unknown; title?: unknown } | undefined;
+    if (!response.ok || typeof conversation?.id !== "string") {
+      return {
+        ok: false,
+        error:
+          typeof payload?.error === "string" && payload.error.trim()
+            ? payload.error
+            : `Could not branch this child session (${response.status}).`,
+      };
+    }
+    return {
+      ok: true,
+      conversationId: conversation.id,
+      title: typeof conversation.title === "string" ? conversation.title : "Branch",
+      branchUrl:
+        typeof payload?.branchUrl === "string"
+          ? payload.branchUrl
+          : `/chat?conversation=${encodeURIComponent(conversation.id)}`,
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Could not branch this child session.",
+    };
+  }
 }
 
 export async function authenticatedChatFetch(

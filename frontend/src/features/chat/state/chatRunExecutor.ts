@@ -485,10 +485,12 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       }
     } else if (startsNewConversation) {
       const tempId = targetId;
+      const inheritedProjectId = activeConversation?.projectId ?? null;
       const newConv: ChatConversation = {
         id: tempId,
         title: text.slice(0, 24) + (text.length > 24 ? "..." : ""),
         model,
+        ...(inheritedProjectId ? { projectId: inheritedProjectId } : {}),
         messages: [...(priorMessagesOverride ?? []), userMessage, optimisticAssistantMessage],
       };
       // Optimistic update: make user message and thinking state immediately visible on screen (<16ms)
@@ -509,7 +511,11 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ title: text.slice(0, 200) || "New chat", model }),
+              body: JSON.stringify({
+                title: text.slice(0, 200) || "New chat",
+                model,
+                ...(inheritedProjectId ? { projectId: inheritedProjectId } : {}),
+              }),
               signal: controller.signal,
             },
             user.uid

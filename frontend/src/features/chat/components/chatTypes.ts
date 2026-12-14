@@ -83,6 +83,7 @@ export interface ChatConversation {
   id: string;
   title: string;
   model?: AiModelId;
+  projectId?: string | null;
   lastUpdated?: string;
   badge?: string; // e.g. "Demo"
   hasDot?: boolean; // small colored dot

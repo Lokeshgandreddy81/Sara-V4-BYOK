@@ -300,3 +300,54 @@ test("specialist badges distinguish unknown, zero, partial estimates and provide
   assert.match(billed, /Billed \$0.04/);
   assert.doesNotMatch(billed, /Est\. \$0.07/);
 });
+
+test("the compact task list shows status buckets, model tags and inline stop and retry actions", () => {
+  const markup = renderSwarm(
+    {
+      swarmId: "compact-run",
+      goal: "Compact list",
+      phase: "deliberating",
+      agents: [
+        {
+          id: "live",
+          name: "Live Worker",
+          role: "research",
+          objective: "Hidden objective",
+          status: "running",
+          providerId: "anthropic",
+          modelId: "claude-haiku-5-5",
+        },
+        {
+          id: "patch",
+          name: "Patch Worker",
+          role: "implementer",
+          objective: "",
+          status: "completed",
+        },
+        { id: "late", name: "Late Worker", role: "self", objective: "", status: "timed_out" },
+        { id: "done", name: "Done Worker", role: "self", objective: "", status: "completed" },
+      ],
+      messages: [],
+      toolEvents: [],
+    },
+    {
+      onCancelAgent: async () => true,
+      onRetryAgent: () => undefined,
+      awaitingApprovalAgentIds: new Set(["patch"]),
+    }
+  );
+  assert.match(markup, /data-testid="compact-task-list"/);
+  const bucketOf = (id: string) =>
+    markup.match(new RegExp(`data-agent-id="${id}"[^>]*data-status-bucket="([a-z_]+)"`))?.[1];
+  assert.equal(bucketOf("live"), "active");
+  assert.equal(bucketOf("patch"), "awaiting_approval");
+  assert.equal(bucketOf("late"), "interrupted");
+  assert.equal(bucketOf("done"), "finished");
+  assert.match(markup, />Awaiting approval</);
+  assert.match(markup, /data-testid="chat-agent-model-tag"[^>]*>anthropic · claude-haiku-5-5</);
+  assert.equal((markup.match(/data-testid="chat-agent-stop"/g) ?? []).length, 1);
+  assert.match(markup, /aria-label="Stop Live Worker"/);
+  assert.equal((markup.match(/data-testid="chat-agent-retry"/g) ?? []).length, 1);
+  assert.match(markup, /aria-label="Retry Late Worker"/);
+  assert.doesNotMatch(markup, /Hidden objective/);
+});

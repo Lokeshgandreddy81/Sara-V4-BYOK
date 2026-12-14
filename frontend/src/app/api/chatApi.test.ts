@@ -7,7 +7,10 @@ import {
   consumeChatStream,
   fetchConversationPatchDetail,
   fetchConversationPatches,
+  branchConversationSubagent,
+  fetchConversationSubagentDetail,
   fetchConversationSubagents,
+  fetchWorkspaceSessions,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
   rollbackConversationPatch,
@@ -813,4 +816,115 @@ test("patch review API helpers call authenticated endpoints, parse payloads, han
     digest: "b".repeat(64),
   });
   assert.equal(dropped.changedFiles[0]?.diff, undefined);
+});
+
+test("workspace clients build filtered URLs, validate payloads and fail closed", async () => {
+  const urls: string[] = [];
+  const token = async () => "tok";
+  const session = {
+    id: "child-1",
+    conversationId: "conv-1",
+    conversationTitle: "Plan",
+    projectId: "p1",
+    ownerId: "u1",
+    parentRunId: "run-1",
+    parentAgentId: null,
+    role: "Researcher",
+    typeName: "research",
+    objective: "Survey",
+    status: "running",
+    statusBucket: "active",
+    toolEventsCount: 2,
+    startedAt: 1,
+    updatedAt: 2,
+    finishedAt: null,
+    deepLink: "/chat?conversation=conv-1&run=run-1&child=child-1",
+  };
+  const fetcher: typeof fetch = async (input, init) => {
+    const url = String(input);
+    urls.push(`${init?.method ?? "GET"} ${url}`);
+    if (url.startsWith("/api/chat/workspace/sessions")) {
+      return new Response(JSON.stringify({ sessions: [session, { id: "broken" }] }));
+    }
+    if (url.endsWith("/branch")) {
+      assert.equal(init?.body, JSON.stringify({ prompt: "Go on" }));
+      return new Response(
+        JSON.stringify({
+          conversation: { id: "conv-2", title: "Researcher · branch" },
+          branchUrl: "/chat?conversation=conv-2",
+        }),
+        { status: 201 }
+      );
+    }
+    return new Response(
+      JSON.stringify({
+        run: {
+          ...session,
+          toolEvents: [],
+          messages: [],
+          metadata: {
+            modelId: "claude-haiku-5-5",
+            providerId: "anthropic",
+            contextManifest: { workspaceMode: "snapshot", basePath: "/srv/x" },
+            steeringReceipts: [{ id: "s1", message: "m", status: "applied", createdAt: 1 }],
+          },
+        },
+        attempts: [
+          { id: "child-1", attemptNumber: 1, kind: "initial", status: "completed", startedAt: 1 },
+          { id: "bad" },
+        ],
+        statusBucket: "finished",
+        deepLink: session.deepLink,
+      })
+    );
+  };
+
+  const sessions = await fetchWorkspaceSessions(
+    { status: "awaiting_approval", projectId: "unassigned", q: " vendors ", limit: 500 },
+    "u1",
+    token,
+    fetcher
+  );
+  assert.deepEqual(
+    sessions.map((item) => item.id),
+    ["child-1"]
+  );
+  assert.equal(
+    urls[0],
+    "GET /api/chat/workspace/sessions?status=awaiting_approval&projectId=unassigned&q=vendors&limit=200"
+  );
+  await fetchWorkspaceSessions({ status: "all", projectId: "all" }, "u1", token, fetcher);
+  assert.equal(urls[1], "GET /api/chat/workspace/sessions");
+
+  const detail = await fetchConversationSubagentDetail("conv-1", "child/1", "u1", token, fetcher);
+  assert.equal(urls[2], "GET /api/chat/conversations/conv-1/subagents/child%2F1");
+  assert.equal(detail?.statusBucket, "finished");
+  assert.equal(detail?.attempts.length, 1);
+  assert.equal(detail?.run.metadata?.modelId, "claude-haiku-5-5");
+  assert.deepEqual(detail?.run.metadata?.contextManifest, { workspaceMode: "snapshot" });
+  assert.equal(detail?.run.attempts?.[0]?.kind, "initial");
+
+  const branched = await branchConversationSubagent(
+    "conv-1",
+    "child-1",
+    { prompt: "Go on" },
+    "u1",
+    token,
+    fetcher
+  );
+  assert.deepEqual(branched, {
+    ok: true,
+    conversationId: "conv-2",
+    title: "Researcher · branch",
+    branchUrl: "/chat?conversation=conv-2",
+  });
+
+  const failing: typeof fetch = async () =>
+    new Response(JSON.stringify({ error: "Subagent run not found." }), { status: 404 });
+  assert.deepEqual(await fetchWorkspaceSessions({}, "u1", token, failing), []);
+  assert.equal(await fetchConversationSubagentDetail("c", "s", "u1", token, failing), null);
+  assert.deepEqual(await branchConversationSubagent("c", "s", {}, "u1", token, failing), {
+    ok: false,
+    error: "Subagent run not found.",
+  });
 });

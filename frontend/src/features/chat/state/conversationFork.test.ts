@@ -40,6 +40,7 @@ test("mapStoredConversationToChatConversation maps messages, metadata, model, ch
       id: "conv-1",
       title: "Material Specs (Fork)",
       model: "legacy-model",
+      projectId: "proj-42",
       isPinned: true,
       isArchived: false,
       updatedAt,
@@ -74,6 +75,7 @@ test("mapStoredConversationToChatConversation maps messages, metadata, model, ch
   assert.equal(mapped.id, "conv-1");
   assert.equal(mapped.title, "Material Specs (Fork)");
   assert.equal(mapped.model, "gpt-6-astra");
+  assert.equal(mapped.projectId, "proj-42");
   assert.equal(mapped.lastUpdated, new Date(updatedAt).toISOString());
   assert.equal(mapped.isPinned, true);
   assert.equal(mapped.isArchived, false);
@@ -159,6 +161,7 @@ test("buildClientForkConversation slices prefix, handles checkpoint boundaries, 
     {
       sourceTitle: "Kitchen Layout",
       model: "gpt-6-astra",
+      projectId: "proj-42",
       messages: sourceMessages,
       checkpoint,
       throughMessageId: "m2",
@@ -171,6 +174,7 @@ test("buildClientForkConversation slices prefix, handles checkpoint boundaries, 
   assert.equal(forkedAtBoundary.id, "fork-boundary");
   assert.equal(forkedAtBoundary.title, "Kitchen Layout (Fork)");
   assert.equal(forkedAtBoundary.model, "gpt-6-astra");
+  assert.equal(forkedAtBoundary.projectId, "proj-42");
   assert.equal(forkedAtBoundary.isPinned, false);
   assert.equal(forkedAtBoundary.isArchived, false);
   assert.deepEqual(forkedAtBoundary.checkpoint, checkpoint);

@@ -88,6 +88,7 @@ import {
   fetchConversationPatchDetail,
   fetchConversationPatches,
   fetchConversationSubagents,
+  fetchWorkspaceSessions,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
   resolveActiveRunPermission,
@@ -97,6 +98,12 @@ import {
   type PersistedSubagentRun,
 } from "../../../app/api/chatApi";
 import type { PatchReviewActionState } from "./PatchReviewCard";
+import type { WorkspaceChildSession, WorkspaceSessionFilter } from "@charan-interiors/contracts";
+import {
+  buildFallbackSwarmForPersistedChild,
+  findSwarmIdForChild,
+  updateWorkspaceSearch,
+} from "../state/workspaceNavigation";
 import { resumeActiveChatRun } from "../state/chatRunExecutor";
 import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
 import {
@@ -375,6 +382,12 @@ export interface ChatWindowProps {
   docTitle?: string;
   initialCustomizeCategory?: CustomizeCategory;
   initialConversationId?: string;
+  /** Deep link: the parent run and child to open in the inspector once loaded. */
+  initialRunId?: string;
+  initialChildAgentId?: string;
+  /** Deep link: initial status and project filters for the child sessions list. */
+  initialWorkspaceFilter?: WorkspaceSessionFilter;
+  initialWorkspaceProjectId?: string;
   initialView?:
     | "chat"
     | "projects"
@@ -411,6 +424,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   docTitle = "Document",
   initialCustomizeCategory = "Connectors",
   initialConversationId,
+  initialRunId,
+  initialChildAgentId,
+  initialWorkspaceFilter,
+  initialWorkspaceProjectId,
   initialView = "chat",
   onViewChange,
   onOpenScheduledTasks,
@@ -484,6 +501,21 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   >([]);
   const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>("auto");
   const inspectedSubagent = inspectedSubagents[0] ?? null;
+  // A child to open once its conversation's messages (or live swarm) contain it.
+  const [pendingChildOpen, setPendingChildOpen] = useState<{
+    conversationId: string;
+    runId: string | null;
+    childId: string;
+  } | null>(() =>
+    initialConversationId && initialChildAgentId
+      ? {
+          conversationId: initialConversationId,
+          runId: initialRunId ?? null,
+          childId: initialChildAgentId,
+        }
+      : null
+  );
+  const [workspaceSessions, setWorkspaceSessions] = useState<WorkspaceChildSession[]>([]);
   const [persistedSubagentsByConversation, setPersistedSubagentsByConversation] = useState<
     Record<string, Record<string, PersistedSubagentRun>>
   >({});
@@ -2066,18 +2098,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       const swarm = liveSwarm ?? snapshotMessage?.swarmState ?? null;
       const snapshotAgent =
         swarm?.agents.find((candidate) => candidate.id === item.agentId) ?? null;
-      if (!swarm || !snapshotAgent) return [];
       const persistedRun =
         !isTemporaryChat && activeConversationId && !isDraftConversationId(activeConversationId)
-          ? persistedSubagentsByConversation[activeConversationId]?.[snapshotAgent.id]
+          ? persistedSubagentsByConversation[activeConversationId]?.[item.agentId]
           : undefined;
+      const workspaceSession = workspaceSessions.find(
+        (candidate) =>
+          candidate.id === item.agentId && candidate.conversationId === activeConversationId
+      );
+      const fallback =
+        (!swarm || !snapshotAgent) && (persistedRun ?? workspaceSession)
+          ? buildFallbackSwarmForPersistedChild(persistedRun ?? workspaceSession!, item.swarmId)
+          : null;
+      const effectiveSwarm = swarm ?? fallback?.swarm ?? null;
+      const effectiveSnapshotAgent = snapshotAgent ?? fallback?.agent ?? null;
+      if (!effectiveSwarm || !effectiveSnapshotAgent) return [];
       const agent = reconcileSubagentSnapshotStatus(
-        snapshotAgent,
+        effectiveSnapshotAgent,
         persistedRun,
         snapshotUpdatedAt,
         Boolean(liveSwarm)
       );
-      return [{ swarm, agent, persistedRun }];
+      return [{ swarm: effectiveSwarm, agent, persistedRun }];
     });
   }, [
     activeConversationId,
@@ -2087,6 +2129,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     isTemporaryChat,
     persistedSubagentsByConversation,
     thinkingProgress,
+    workspaceSessions,
   ]);
   const inspectedSwarm = openAgentEntries[0]?.swarm ?? null;
   const inspectedAgent = openAgentEntries[0]?.agent ?? null;
@@ -2103,6 +2146,98 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   useEffect(() => {
     setSubagentFollowUpError(null);
   }, [activeConversationId, inspectedAgentId]);
+
+  useEffect(() => {
+    if (!pendingChildOpen || isTemporaryChat) return;
+    if (activeConversationId !== pendingChildOpen.conversationId) return;
+    const liveSwarm =
+      thinkingProgress?.mode === "swarm" &&
+      thinkingProgress.swarm.agents.some((agent) => agent.id === pendingChildOpen.childId)
+        ? thinkingProgress.swarm.swarmId
+        : null;
+    const persistedChild =
+      persistedSubagentsByConversation[activeConversationId]?.[pendingChildOpen.childId];
+    const workspaceChild = workspaceSessions.find(
+      (candidate) =>
+        candidate.id === pendingChildOpen.childId &&
+        candidate.conversationId === activeConversationId
+    );
+    const swarmId =
+      liveSwarm ??
+      findSwarmIdForChild(currentMessages, pendingChildOpen.childId, pendingChildOpen.runId) ??
+      persistedChild?.parentRunId ??
+      workspaceChild?.parentRunId ??
+      null;
+    if (!swarmId) return;
+    setPendingChildOpen(null);
+    setDiagramPreview(null);
+    setInspectedSubagents([{ runKey: currentRunKey, swarmId, agentId: pendingChildOpen.childId }]);
+  }, [
+    activeConversationId,
+    currentMessages,
+    currentRunKey,
+    isTemporaryChat,
+    pendingChildOpen,
+    persistedSubagentsByConversation,
+    thinkingProgress,
+    workspaceSessions,
+  ]);
+
+  // Mirror the open child in the URL so a reload reopens it.
+  const lastSyncedChildRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (pendingChildOpen) return;
+    const childId = inspectedSubagent?.agentId ?? null;
+    const previous = lastSyncedChildRef.current;
+    if (childId === previous) return;
+    lastSyncedChildRef.current = childId;
+    if (!activeConversationId || isTemporaryChat || isDraftConversationId(activeConversationId)) {
+      return;
+    }
+    const nextSearch = updateWorkspaceSearch(window.location.search, {
+      conversationId: activeConversationId,
+      runId: childId ? inspectedSubagent?.swarmId : null,
+      childId,
+    });
+    if (nextSearch !== window.location.search) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${nextSearch}${window.location.hash}`
+      );
+    }
+  }, [activeConversationId, inspectedSubagent, isTemporaryChat, pendingChildOpen]);
+
+  useEffect(() => {
+    const userId = currentUserId;
+    if (!userId) {
+      setWorkspaceSessions([]);
+      return;
+    }
+    let cancelled = false;
+    void fetchWorkspaceSessions({ limit: 100 }, userId).then((sessions) => {
+      if (cancelled || !isMountedRef.current || currentUserIdRef.current !== userId) return;
+      setWorkspaceSessions(sessions);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUserId, activeConversationId, currentRun?.streamSettled]);
+
+  const handleOpenWorkspaceSession = useCallback(
+    (session: WorkspaceChildSession) => {
+      setIsTemporaryChat(false);
+      chatRunStore.clearUnread(session.conversationId);
+      setActiveConversationId(session.conversationId);
+      setPendingChildOpen({
+        conversationId: session.conversationId,
+        runId: session.parentRunId,
+        childId: session.id,
+      });
+      if (activeView !== "chat") handleSelectView("chat");
+    },
+    [activeView, handleSelectView, setActiveConversationId, setIsTemporaryChat]
+  );
 
   useEffect(() => {
     const conversationId = activeConversationId;
@@ -2164,6 +2299,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const pendingPatchCount = activeConversationPatches.filter(
     (patch) => !patch.applied && !patch.rejected
   ).length;
+  const pendingPatchAgentIds = useMemo(
+    () =>
+      new Set(
+        (isTemporaryChat ? [] : (patchesByConversation[activeConversationId] ?? []))
+          .filter((patch) => !patch.applied && !patch.rejected)
+          .map((patch) => patch.subagentId)
+      ),
+    [activeConversationId, isTemporaryChat, patchesByConversation]
+  );
   const activePatchActionStates = useMemo(() => {
     if (!activeConversationId) return {};
     const prefix = `${activeConversationId}:`;
@@ -2729,6 +2873,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               ? "Temporary chat"
               : activeConversation?.title || "New chat",
             model: selectedModel,
+            projectId: activeConversation?.projectId ?? null,
             messages: currentMessages,
             checkpoint,
             throughMessageId: messageId,
@@ -2980,6 +3125,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onExportConversation={(id, format) => void handleExportConversation(id, format)}
         onOpenScheduledTasks={handleOpenScheduledTasks}
         onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
+        workspaceSessions={workspaceSessions}
+        activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
+        initialWorkspaceFilter={initialWorkspaceFilter}
+        initialWorkspaceProjectId={initialWorkspaceProjectId}
+        onOpenWorkspaceSession={handleOpenWorkspaceSession}
         projectGroups={mentionProjects.map((project) => ({
           id: project.id,
           name: project.name,
@@ -3723,6 +3873,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onInspectAgent={handleInspectAgent}
                       onCloseInspector={handleCloseAgentInspector}
                       onCancelAgent={handleCancelAgent}
+                      awaitingApprovalAgentIds={pendingPatchAgentIds}
                       onResizeAgentPreview={handleAgentPreviewResizeStart}
                       showInlineAgentPreview={false}
                       visualRepairStatus={visualRepairStatus}

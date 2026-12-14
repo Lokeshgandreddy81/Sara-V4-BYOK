@@ -2,6 +2,7 @@ import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { AppContextType } from "../../../chapters";
 import { ChatWindow } from "../../components/ChatWindow";
+import { parseWorkspaceDeepLink } from "../../state/workspaceNavigation";
 import type { ChatWorkspaceView } from "./ChatWorkspaceScreens";
 import { ChatPageErrorBoundary } from "./ErrorBoundary";
 
@@ -32,7 +33,8 @@ export const ChatPageContent: React.FC<ChatPageProps> = ({ chapters = [] }) => {
     : "chat";
   const initialCustomizeCategory =
     params.get("category") === "Providers" ? "Providers" : "Connectors";
-  const initialConversationId = params.get("conversation")?.trim() || undefined;
+  const deepLink = parseWorkspaceDeepLink(location.search);
+  const initialConversationId = deepLink.conversationId ?? undefined;
 
   const handleClose = () => {
     navigate("/welcome", { replace: true, state: { source: "chat-close" } });
@@ -75,6 +77,10 @@ export const ChatPageContent: React.FC<ChatPageProps> = ({ chapters = [] }) => {
         initialView={initialView}
         initialCustomizeCategory={initialCustomizeCategory}
         initialConversationId={initialConversationId}
+        initialRunId={deepLink.runId ?? undefined}
+        initialChildAgentId={deepLink.childId ?? undefined}
+        initialWorkspaceFilter={deepLink.filter ?? undefined}
+        initialWorkspaceProjectId={deepLink.projectId ?? undefined}
         onViewChange={handleViewChange}
       />
     </div>

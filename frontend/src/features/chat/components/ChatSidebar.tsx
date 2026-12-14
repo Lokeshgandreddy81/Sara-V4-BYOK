@@ -24,7 +24,12 @@ import {
   ChevronDown,
   Folder,
 } from "lucide-react";
-import type { ConversationSearchHit } from "@charan-interiors/contracts";
+import type {
+  ConversationSearchHit,
+  WorkspaceChildSession,
+  WorkspaceSessionFilter,
+} from "@charan-interiors/contracts";
+import { WorkspaceActivitySection } from "./WorkspaceActivitySection";
 import type { ChatConversation } from "./chatTypes";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import type { ConversationExportFormat } from "../state/conversationExport";
@@ -97,6 +102,12 @@ interface ChatSidebarProps {
     colorTag?: string;
     sessions: ReadonlyArray<{ id: string; title: string }>;
   }>;
+  /** Child sessions across the user's conversations, newest first. */
+  workspaceSessions?: readonly WorkspaceChildSession[];
+  activeWorkspaceChildId?: string | null;
+  initialWorkspaceFilter?: WorkspaceSessionFilter | undefined;
+  initialWorkspaceProjectId?: string | undefined;
+  onOpenWorkspaceSession?: (session: WorkspaceChildSession) => void;
   remoteSearchResults?: readonly ConversationSearchHit[];
   isSearchingRemote?: boolean;
   onSearchQueryChange?: (query: string) => void;
@@ -230,6 +241,11 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onOpenScheduledTasks,
     onOpenQuickSwitcher,
     projectGroups = [],
+    workspaceSessions = [],
+    activeWorkspaceChildId,
+    initialWorkspaceFilter,
+    initialWorkspaceProjectId,
+    onOpenWorkspaceSession,
     remoteSearchResults,
     isSearchingRemote = false,
     onSearchQueryChange,
@@ -702,6 +718,16 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                 onSelectRun={onSelectRun}
                 onStopRun={onStopRun}
               />
+              {onOpenWorkspaceSession && !trimmedSearchQuery && (
+                <WorkspaceActivitySection
+                  sessions={workspaceSessions}
+                  projects={projectGroups}
+                  activeChildId={activeWorkspaceChildId}
+                  onOpenSession={onOpenWorkspaceSession}
+                  initialStatus={initialWorkspaceFilter}
+                  initialProjectId={initialWorkspaceProjectId}
+                />
+              )}
               <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[#a3a3a3] select-none">
                 <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
                 {trimmedSearchQuery && isSearchingRemote && (
@@ -1229,6 +1255,10 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.activeRunKey !== next.activeRunKey) return false;
     if (prev.activeView !== next.activeView) return false;
     if (prev.isSearchingRemote !== next.isSearchingRemote) return false;
+    if (prev.workspaceSessions !== next.workspaceSessions) return false;
+    if (prev.activeWorkspaceChildId !== next.activeWorkspaceChildId) return false;
+    if (prev.onOpenWorkspaceSession !== next.onOpenWorkspaceSession) return false;
+    if ((prev.projectGroups?.length ?? 0) !== (next.projectGroups?.length ?? 0)) return false;
     const prevRemote = prev.remoteSearchResults ?? [];
     const nextRemote = next.remoteSearchResults ?? [];
     if (
