@@ -323,6 +323,18 @@ function printDevTimingReport() {
   }
 }
 
+export function findReusableUnansweredUserMessage(params: {
+  priorMessages: readonly ChatMessage[];
+  text: string;
+  hasOverridesOrAttachments: boolean;
+}): ChatMessage | null {
+  if (params.hasOverridesOrAttachments) return null;
+  const last = params.priorMessages[params.priorMessages.length - 1];
+  if (!last || last.role !== "user") return null;
+  if (last.attachments?.length || last.quotes?.length) return null;
+  return last.content.trim() === params.text.trim() ? last : null;
+}
+
 export async function executeChatRun(request: ChatRunExecutionRequest): Promise<void> {
   const {
     text,
@@ -425,7 +437,21 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       performance.mark("chat:send-click");
     }
     chatRunUiStore.dispatch({ type: "clear_retry_error" });
-    const userMessage: ChatMessage = {
+    const priorMessages =
+      priorMessagesOverride ??
+      (isTemporaryChat ? temporaryMessages : existingTarget?.messages || []);
+    const reusableUserMessage = findReusableUnansweredUserMessage({
+      priorMessages,
+      text,
+      hasOverridesOrAttachments: Boolean(
+        priorMessagesOverride ||
+        startsNewConversation ||
+        attachments.length > 0 ||
+        quotes.length > 0
+      ),
+    });
+    const reusingLastUserMessage = reusableUserMessage !== null;
+    const userMessage: ChatMessage = reusableUserMessage ?? {
       id: `msg-u-${crypto.randomUUID()}`,
       role: "user",
       content: text,
@@ -477,11 +503,12 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
 
     const isNewConversation = startsNewConversation;
     if (isTemporaryChat) {
-      chatConversationStore.setTemporaryMessages((prev) => [
-        ...(priorMessagesOverride ?? prev),
-        userMessage,
-        optimisticAssistantMessage,
-      ]);
+      chatConversationStore.setTemporaryMessages((prev) => {
+        const base = priorMessagesOverride ?? prev;
+        return reusingLastUserMessage
+          ? [...base, optimisticAssistantMessage]
+          : [...base, userMessage, optimisticAssistantMessage];
+      });
       if (import.meta.env.DEV) {
         requestAnimationFrame(() => performance.mark("chat:user-message-rendered"));
       }
@@ -566,7 +593,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
               ...conv,
               model,
               title: isFirst ? text.slice(0, 24) + (text.length > 24 ? "..." : "") : conv.title,
-              messages: [...baseMessages, userMessage, optimisticAssistantMessage],
+              messages: reusingLastUserMessage
+                ? [...baseMessages, optimisticAssistantMessage]
+                : [...baseMessages, userMessage, optimisticAssistantMessage],
             };
           }
           return conv;
@@ -579,7 +608,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     if (import.meta.env.DEV && !isNewConversation) {
       performance.mark("chat:conversation-created");
     }
-    if (user && !isTemporaryChat && !isDraftConversationId(targetId)) {
+    if (!reusingLastUserMessage && user && !isTemporaryChat && !isDraftConversationId(targetId)) {
       const currentTargetId = targetId;
       const currentClientId = userMessage.id;
       const savePayload = {
@@ -728,10 +757,6 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       }
     }
 
-    const priorMessages =
-      priorMessagesOverride ??
-      (isTemporaryChat ? temporaryMessages : existingTarget?.messages || []);
-
     // Resolve BYOK credentials for the selected model
     const providerConfig = getProviderChatRequestConfig(model, user?.uid ?? null);
     const { providerName, modelName } = providerConfig;
@@ -842,13 +867,15 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     }
     const body = JSON.stringify({
       ...(targetId ? { conversationId: targetId } : {}),
-      messages: [...priorMessages, userMessage].map((message) => ({
-        role: message.role,
-        content: message.quotes?.length
-          ? buildPromptWithQuotes(message.content, message.quotes)
-          : message.content,
-        ...(message.sequence !== undefined ? { sequence: message.sequence } : {}),
-      })),
+      messages: (reusingLastUserMessage ? priorMessages : [...priorMessages, userMessage]).map(
+        (message) => ({
+          role: message.role,
+          content: message.quotes?.length
+            ? buildPromptWithQuotes(message.content, message.quotes)
+            : message.content,
+          ...(message.sequence !== undefined ? { sequence: message.sequence } : {}),
+        })
+      ),
       context: {
         docTitle,
         projectFiles: chatAttachmentsForContext(attachments),

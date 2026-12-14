@@ -32,6 +32,12 @@ import {
   latestSwarmSnapshot,
   reconcileSubagentSnapshotStatus,
 } from "../state/subagentStatusReconciliation";
+import {
+  getUserBranchMetaMap,
+  recordUserEditBranch,
+  selectUserEditBranch,
+  type UserEditBranchGroup,
+} from "../state/userEditBranches";
 import { ChatInput, type ChatInputContextUsage } from "./ChatInput";
 import { InThreadFindBar } from "./InThreadFindBar";
 import { ContextCompactionControls } from "./ContextCompactionControls";
@@ -620,6 +626,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [revertStackBySession, setRevertStackBySession] = useState<
     Record<string, SessionRevertStack>
   >(() => loadPersistedSessionMeta(currentUserId).revertStackBySession);
+  const [userBranchesBySession, setUserBranchesBySession] = useState<
+    Record<string, UserEditBranchGroup[]>
+  >({});
   const loadedMetaUserIdRef = useRef<string | null | undefined>(currentUserId);
 
   useEffect(() => {
@@ -3234,6 +3243,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           : true,
         fetcher: authenticatedChatFetch,
       });
+      const sessionKey = isTemporaryChat
+        ? "__temporary__"
+        : activeConversation?.id || "__temporary__";
+      setUserBranchesBySession((prev) => ({
+        ...prev,
+        [sessionKey]: recordUserEditBranch(prev[sessionKey] ?? [], currentMessages, messageIndex),
+      }));
       const priorMessages = currentMessages.slice(0, messageIndex);
       if (isTemporaryChat) {
         setTemporaryMessages(priorMessages);
@@ -3271,6 +3287,42 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       selectedModel,
       swarmMode,
       user,
+    ]
+  );
+
+  const handleSelectUserBranch = useCallback(
+    (messageId: string, targetIndex: number) => {
+      if (isThinking) return;
+      const anchorIndex = currentMessages.findIndex((m) => m.id === messageId);
+      if (anchorIndex < 0) return;
+      const sessionKey = isTemporaryChat
+        ? "__temporary__"
+        : activeConversation?.id || "__temporary__";
+      const groups = userBranchesBySession[sessionKey] ?? [];
+      const switched = selectUserEditBranch(groups, currentMessages, anchorIndex, targetIndex);
+      if (!switched) return;
+      setUserBranchesBySession((prev) => ({
+        ...prev,
+        [sessionKey]: switched.nextGroups,
+      }));
+      if (isTemporaryChat) {
+        setTemporaryMessages(switched.nextMessages);
+      } else if (activeConversation) {
+        setConversations((prev) =>
+          prev.map((conv) =>
+            conv.id === activeConversation.id ? { ...conv, messages: switched.nextMessages } : conv
+          )
+        );
+      }
+    },
+    [
+      activeConversation,
+      currentMessages,
+      isTemporaryChat,
+      isThinking,
+      setConversations,
+      setTemporaryMessages,
+      userBranchesBySession,
     ]
   );
 
@@ -4433,6 +4485,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         handleSendMessage(chip, selectedModel, selectedEffort);
                       }}
                       onEditMessage={handleEditMessage}
+                      userBranchMeta={getUserBranchMetaMap(
+                        userBranchesBySession[
+                          isTemporaryChat
+                            ? "__temporary__"
+                            : activeConversation?.id || "__temporary__"
+                        ] ?? [],
+                        currentMessages
+                      )}
+                      onSelectUserBranch={handleSelectUserBranch}
                       onRevertMessage={async (messageId) => {
                         if (isThinking) return;
                         setRetryActionError("");
