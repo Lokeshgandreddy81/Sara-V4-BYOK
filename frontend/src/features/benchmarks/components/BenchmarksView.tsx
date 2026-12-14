@@ -103,6 +103,11 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
     }
   }, [activeTab, compareModelIds]);
 
+  useEffect(() => {
+    mainScrollRef.current?.scrollTo({ top: 0 });
+    setShowScrollTop(false);
+  }, [activeTab]);
+
   // Handle browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
@@ -335,7 +340,14 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
         {activeTab === "benchmarks" && <BenchmarkCatalogView onSelectModel={handleSelectModel} />}
 
         {/* VIEW: MODELS (Overview charts) */}
-        {activeTab === "overview" && <ModelsOverviewView />}
+        {activeTab === "overview" && (
+          <ModelsOverviewView
+            onSelectModel={(modelId) => {
+              const m = getModelById(modelId);
+              if (m) handleNavigateToModel(m);
+            }}
+          />
+        )}
 
         {/* VIEW: CODING AGENTS (Sara Analysis Coding Agent Index) */}
         {activeTab === "coding-agents" && (

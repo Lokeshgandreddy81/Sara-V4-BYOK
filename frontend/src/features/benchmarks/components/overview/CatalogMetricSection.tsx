@@ -58,6 +58,7 @@ interface CatalogMetricSectionProps {
   subtitle: string;
   metricKey: CatalogMetricKey;
   emptyMessage: string;
+  onSelectModel?: (modelId: string) => void;
 }
 
 const CatalogMetricSection: React.FC<CatalogMetricSectionProps> = ({
@@ -65,6 +66,7 @@ const CatalogMetricSection: React.FC<CatalogMetricSectionProps> = ({
   subtitle,
   metricKey,
   emptyMessage,
+  onSelectModel,
 }) => {
   const [selectedIds, setSelectedIds] = useState<string[]>(() => [
     ...BENCHMARK_MODELS.filter((model) => metricValue(model, metricKey) !== null).map(
@@ -204,11 +206,12 @@ const CatalogMetricSection: React.FC<CatalogMetricSectionProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className={`flex min-w-0 flex-col items-center justify-end relative h-full transition-opacity duration-150 ease-out cursor-default ${
-                      isDimmed ? "opacity-35" : "opacity-100"
-                    }`}
+                    className={`flex min-w-0 flex-col items-center justify-end relative h-full transition-opacity duration-150 ease-out ${
+                      onSelectModel ? "cursor-pointer" : "cursor-default"
+                    } ${isDimmed ? "opacity-35" : "opacity-100"}`}
                     onMouseEnter={() => setHoveredId(item.id)}
                     onMouseLeave={() => setHoveredId(null)}
+                    onClick={() => onSelectModel?.(item.id)}
                     role="img"
                     aria-label={`${item.name}: ${item.label}`}
                   >

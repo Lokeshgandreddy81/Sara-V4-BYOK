@@ -1189,13 +1189,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                 const accentColor = getModelAccentColor(m);
                 const rank = rowIdx + 1;
                 const rankBadgeClass =
-                  rank === 1
-                    ? "bg-amber-50 text-amber-800 border border-amber-200/80"
-                    : rank === 2
-                      ? "bg-slate-100 text-slate-700 border border-slate-200/80"
-                      : rank === 3
-                        ? "bg-orange-50 text-orange-800 border border-orange-200/70"
-                        : "text-neutral-400";
+                  rank === 1 ? "bg-neutral-900 text-white" : "text-neutral-400";
 
                 return (
                   <tr

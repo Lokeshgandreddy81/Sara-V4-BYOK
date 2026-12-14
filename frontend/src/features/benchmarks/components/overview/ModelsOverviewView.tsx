@@ -186,7 +186,9 @@ const DEFAULT_INTELLIGENCE_INDEX_IDS = INTELLIGENCE_INDEX_CHART_MODELS.slice(0, 
 
 // ─── Center Intelligence Index Chart Component (from screenshot) ─────────────
 
-export const IntelligenceIndexFullChart: React.FC = () => {
+export const IntelligenceIndexFullChart: React.FC<{
+  onSelectModel?: (modelId: string) => void;
+}> = ({ onSelectModel }) => {
   const [filterTab, setFilterTab] = useState<string>("intelligence-index");
   const [selectedIds, setSelectedIds] = useState<string[]>(DEFAULT_INTELLIGENCE_INDEX_IDS);
   const [page, setPage] = useState(0);
@@ -356,11 +358,12 @@ export const IntelligenceIndexFullChart: React.FC = () => {
               return (
                 <div
                   key={item.id}
-                  className={`flex-1 flex flex-col items-center justify-end relative h-full transition-opacity duration-150 ease-out cursor-default ${
-                    isDimmed ? "opacity-35" : "opacity-100"
-                  }`}
+                  className={`flex-1 flex flex-col items-center justify-end relative h-full transition-opacity duration-150 ease-out ${
+                    onSelectModel ? "cursor-pointer" : "cursor-default"
+                  } ${isDimmed ? "opacity-35" : "opacity-100"}`}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
+                  onClick={() => onSelectModel?.(item.id)}
                   title={`${item.name.replace(/\n/g, " ")}: ${item.score}`}
                 >
                   {/* Score inside bar */}
@@ -458,48 +461,63 @@ export const IntelligenceIndexFullChart: React.FC = () => {
 };
 
 // The model catalog has no task-token measurements; costs and pricing are not used as proxies.
-export const TokenUseFullSection: React.FC = () => (
+export const TokenUseFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Token Use"
     subtitle="Cumulative input and output tokens across the Intelligence Index evaluation"
     metricKey="tokens"
     emptyMessage="No selected models have published Intelligence Index token totals. All catalog models remain selectable."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const CostFullSection: React.FC = () => (
+export const CostFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Cost per Task"
     subtitle="Sara Analysis standardized task-cost estimate · USD · Lower is better"
     metricKey="cost"
     emptyMessage="No selected models have a published task-cost estimate."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const ContextWindowFullSection: React.FC = () => (
+export const ContextWindowFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Context Window"
     subtitle="Published maximum context window · tokens · Higher is more"
     metricKey="context"
     emptyMessage="No selected models have a published context-window value."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const TimePerTaskFullSection: React.FC = () => (
+export const TimePerTaskFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="Time per Task"
     subtitle="Published average task time · minutes · Lower is better"
     metricKey="taskTime"
     emptyMessage="No selected models have a published time-per-task result."
+    onSelectModel={onSelectModel}
   />
 );
 
-export const ResponseTimeFullSection: React.FC = () => (
+export const ResponseTimeFullSection: React.FC<{ onSelectModel?: (modelId: string) => void }> = ({
+  onSelectModel,
+}) => (
   <CatalogMetricSection
     title="End-to-End Response Time"
     subtitle="Seconds to output 500 tokens, including reasoning · Lower is better"
     metricKey="responseTime"
     emptyMessage="No selected models have a published end-to-end 500-token response-time result."
+    onSelectModel={onSelectModel}
   />
 );
 
@@ -1569,7 +1587,9 @@ function ModelTradeoffChart({ creatorFilter }: { creatorFilter: string }) {
   );
 }
 
-export const ModelsOverviewView: React.FC = () => {
+export const ModelsOverviewView: React.FC<{
+  onSelectModel?: (modelId: string) => void;
+}> = ({ onSelectModel }) => {
   const [activeModality, setActiveModality] = useState<OverviewTabId>(getInitialModality);
   const [creatorFilter, setCreatorFilter] = useState<string>("all");
   const [activeSectionLink, setActiveSectionLink] = useState<string>(LANGUAGE_SECTION_LINKS[0].id);
@@ -1790,14 +1810,14 @@ export const ModelsOverviewView: React.FC = () => {
                   id="overview-intelligence-index"
                   className="mx-auto w-full max-w-5xl scroll-mt-6"
                 >
-                  <IntelligenceIndexFullChart />
+                  <IntelligenceIndexFullChart onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 5. Task Metrics for the Intelligence Index: Down after intelligence */}
                 <div id="overview-time-per-task" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <TimePerTaskFullSection />
+                  <TimePerTaskFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
@@ -1834,28 +1854,28 @@ export const ModelsOverviewView: React.FC = () => {
 
                 {/* 9. Token Use */}
                 <div id="overview-token-use" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <TokenUseFullSection />
+                  <TokenUseFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 10. Cost */}
                 <div id="overview-cost-per-task" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <CostFullSection />
+                  <CostFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 11. Context Window */}
                 <div id="overview-context-window" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <ContextWindowFullSection />
+                  <ContextWindowFullSection onSelectModel={onSelectModel} />
                 </div>
 
                 <div aria-hidden="true" className="w-full border-t border-transparent" />
 
                 {/* 12. End-to-End Response Time */}
                 <div id="overview-response-time" className="mx-auto w-full max-w-5xl scroll-mt-6">
-                  <ResponseTimeFullSection />
+                  <ResponseTimeFullSection onSelectModel={onSelectModel} />
                 </div>
               </div>
             </div>
