@@ -530,9 +530,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       agentId: string;
     }>
   >([]);
-  const [sideBranchedConversationId, setSideBranchedConversationId] = useState<string | null>(null);
+  const [sideBranchedIds, setSideBranchedIds] = useState<string[]>([]);
+  const [activeSideBranchedId, setActiveSideBranchedId] = useState<string | null>(null);
   useEffect(() => {
-    if (inspectedSubagents.length > 0) setSideBranchedConversationId(null);
+    if (inspectedSubagents.length > 0) {
+      setActiveSideBranchedId(null);
+      setSideBranchedIds([]);
+    }
   }, [inspectedSubagents.length]);
   const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>("auto");
   const inspectedSubagent = inspectedSubagents[0] ?? null;
@@ -3165,7 +3169,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         );
         setInspectedSubagents([]);
         setConversations((prev) => [branched, ...prev.filter((item) => item.id !== branched.id)]);
-        setSideBranchedConversationId(branched.id);
+        setSideBranchedIds((prev) =>
+          [branched.id, ...prev.filter((id) => id !== branched.id)].slice(0, 4)
+        );
+        setActiveSideBranchedId(branched.id);
         pushToast(`Branched into “${result.title}”`, "success");
       } finally {
         setBranchingSubagentKey((current) => (current === branchKey ? null : current));
@@ -3707,7 +3714,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           type="button"
           onClick={() => setIsSidebarOpen(false)}
           aria-label="Close navigation"
-          className="absolute inset-0 z-30 bg-neutral-950/20 backdrop-blur-[1px] sm:hidden"
+          className="absolute inset-0 z-30 bg-neutral-950/20 backdrop-blur-[1px] md:hidden"
         />
       )}
 
@@ -3717,7 +3724,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           onClick={() => setIsSidebarOpen(true)}
           title="Open sidebar"
           aria-label="Open sidebar"
-          className="fixed top-2.5 left-3 sm:left-[54px] z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+          className="fixed top-2.5 left-3 md:left-[54px] z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
         >
           <PanelLeft size={16} strokeWidth={1.75} />
         </button>
@@ -5382,36 +5389,61 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           )}
           {!isEmptyChat &&
             openAgentEntries.length === 0 &&
-            sideBranchedConversationId &&
+            activeSideBranchedId &&
+            sideBranchedIds.length > 0 &&
             (() => {
-              const sideBranched = conversations.find(
-                (item) => item.id === sideBranchedConversationId
-              );
-              if (!sideBranched) return null;
-              const sideRun = chatRunStore.getRun(sideBranched.id);
+              const sideBranches = sideBranchedIds
+                .map((id) => conversations.find((item) => item.id === id))
+                .filter((item): item is ChatConversation => Boolean(item));
+              if (sideBranches.length === 0) return null;
+              const currentSide =
+                sideBranches.find((item) => item.id === activeSideBranchedId) ?? sideBranches[0]!;
+              const sideRun = chatRunStore.getRun(currentSide.id);
               return (
                 <BranchedChatSidePane
-                  conversation={sideBranched}
+                  conversations={sideBranches}
+                  activeConversationId={currentSide.id}
                   isThinking={sideRun?.status === "streaming"}
+                  onResizeStart={handleAgentPreviewResizeStart}
+                  onResizeByKeyboard={handleAgentPreviewResizeByKeyboard}
                   previewWidth={effectiveAgentPreviewWidth}
-                  onClose={() => setSideBranchedConversationId(null)}
-                  onOpenInMain={() => {
-                    setSideBranchedConversationId(null);
-                    setIsTemporaryChat(false);
-                    setActiveConversationId(sideBranched.id);
-                    setSelectedModel(getSelectableChatModel(sideBranched.model));
+                  previewMinWidth={agentPreviewBounds.min}
+                  previewMaxWidth={agentPreviewBounds.max}
+                  onSelectConversation={(id) => setActiveSideBranchedId(id)}
+                  onCloseConversation={(id) => {
+                    setSideBranchedIds((prev) => {
+                      const next = prev.filter((item) => item !== id);
+                      if (activeSideBranchedId === id) {
+                        setActiveSideBranchedId(next[0] ?? null);
+                      }
+                      return next;
+                    });
                   }}
-                  onSendMessage={(text) => {
+                  onCloseAll={() => {
+                    setActiveSideBranchedId(null);
+                    setSideBranchedIds([]);
+                  }}
+                  onOpenInMain={(id) => {
+                    const target = sideBranches.find((item) => item.id === id);
+                    setActiveSideBranchedId(null);
+                    setSideBranchedIds([]);
+                    setIsTemporaryChat(false);
+                    setActiveConversationId(id);
+                    if (target) {
+                      setSelectedModel(getSelectableChatModel(target.model));
+                    }
+                  }}
+                  onSendMessage={(targetConv, text) => {
                     void chatRunStore.executeRun({
-                      dispatchRunKey: sideBranched.id,
+                      dispatchRunKey: targetConv.id,
                       text,
-                      model: getSelectableChatModel(sideBranched.model),
+                      model: getSelectableChatModel(targetConv.model),
                       effort: selectedEffort,
                       swarmMode,
                       ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
                       sandboxPolicy,
-                      activeConversation: sideBranched,
-                      activeConversationId: sideBranched.id,
+                      activeConversation: targetConv,
+                      activeConversationId: targetConv.id,
                       conversations,
                       docTitle,
                       enabledSkills,
