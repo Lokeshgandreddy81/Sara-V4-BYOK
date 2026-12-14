@@ -763,3 +763,79 @@ test("ConversationRepository.search: searches messages and titles with deduplica
   assert.equal(otherResults.length, 1);
   assert.equal(otherResults[0]?.conversationId, otherConv.id);
 });
+
+test("Item 20 P3 / Invariant 4: double submit, two tabs, and retry/reconnect persist exactly one terminal assistant message per run", async () => {
+  const db = openChatDatabase(":memory:");
+  try {
+    const repo = new ConversationRepository(db);
+    const owner = "user-p3-inv4";
+    const otherUser = "user-p3-other";
+
+    const conv = await repo.create(owner, "Concurrency & Dedupe", "claude-sonnet-5.5");
+    const runId = "run-dedupe-001";
+    const finalMessageId = `assistant-${runId}`;
+
+    // User prompt persisted once.
+    const userMsg = await repo.appendMessage(owner, conv.id, {
+      id: `user-${runId}`,
+      role: "user",
+      content: "Summarize the deployment risks.",
+      status: "complete",
+      metadata: { runId },
+    });
+    assert.ok(userMsg);
+
+    // Simulate concurrent double-submit + Tab A + Tab B + reconnect replay all attempting
+    // to persist the terminal assistant message for the same runId.
+    const attempts = await Promise.all([
+      repo.appendMessage(owner, conv.id, {
+        id: finalMessageId,
+        role: "assistant",
+        content: "Primary verified synthesis.",
+        status: "complete",
+        metadata: { runId, tab: "tab-a" },
+      }),
+      repo.appendMessage(owner, conv.id, {
+        id: finalMessageId,
+        role: "assistant",
+        content: "Duplicate tab-b write must be ignored.",
+        status: "complete",
+        metadata: { runId, tab: "tab-b" },
+      }),
+      repo.appendMessage(owner, conv.id, {
+        id: finalMessageId,
+        role: "assistant",
+        content: "Retry reconnect write must be ignored.",
+        status: "complete",
+        metadata: { runId, tab: "reconnect" },
+      }),
+    ]);
+
+    assert.equal(attempts.length, 3);
+    for (const saved of attempts) {
+      assert.ok(saved);
+      assert.equal(saved.id, finalMessageId);
+      assert.equal(saved.content, "Primary verified synthesis.");
+    }
+
+    // Cross-user write with the same run-keyed message ID must be rejected (null).
+    const crossUser = await repo.appendMessage(otherUser, conv.id, {
+      id: finalMessageId,
+      role: "assistant",
+      content: "Cross-user injection must never persist.",
+      status: "complete",
+      metadata: { runId },
+    });
+    assert.equal(crossUser, null);
+
+    // Exactly one user message and one terminal assistant message exist for this run.
+    const loaded = await repo.get(owner, conv.id);
+    assert.ok(loaded);
+    const assistantMessages = loaded.messages.filter((m) => m.role === "assistant");
+    assert.equal(assistantMessages.length, 1);
+    assert.equal(assistantMessages[0]?.id, finalMessageId);
+    assert.equal(assistantMessages[0]?.content, "Primary verified synthesis.");
+  } finally {
+    db.close();
+  }
+});
