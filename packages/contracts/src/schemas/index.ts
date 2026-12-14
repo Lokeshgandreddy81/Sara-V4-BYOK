@@ -857,6 +857,39 @@ const TeamPresetMembersArraySchema = z
         path: [0, "id"],
       });
     }
+    // Handoffs are dependency edges between members, so they must point at other
+    // members of the same team and must not form a cycle.
+    const known = new Set(ids);
+    members.forEach((member, index) => {
+      for (const source of member.handoffFrom ?? []) {
+        if (source === member.id || !known.has(source)) {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: `handoffFrom "${source}" must name another member of this team.`,
+            path: [index, "handoffFrom"],
+          });
+        }
+      }
+    });
+    const sourcesById = new Map(members.map((member) => [member.id, member.handoffFrom ?? []]));
+    const state = new Map<string, "visiting" | "done">();
+    const hasCycle = (id: string): boolean => {
+      if (state.get(id) === "done") return false;
+      if (state.get(id) === "visiting") return true;
+      state.set(id, "visiting");
+      const cyclic = (sourcesById.get(id) ?? []).some(
+        (source) => source !== id && known.has(source) && hasCycle(source)
+      );
+      state.set(id, "done");
+      return cyclic;
+    };
+    if (ids.some((id) => hasCycle(id))) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Team preset handoffs must not form a cycle.",
+        path: [],
+      });
+    }
   });
 
 export const TeamPresetSchema = z.object({

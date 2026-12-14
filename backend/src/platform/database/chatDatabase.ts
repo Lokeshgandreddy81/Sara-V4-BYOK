@@ -743,24 +743,6 @@ function migrateChatDatabase(database: ChatDatabase): void {
     }
     database.exec("PRAGMA user_version = 7;");
   }
-
-  database.exec(`
-    CREATE TABLE IF NOT EXISTS team_presets (
-      id TEXT PRIMARY KEY,
-      user_id TEXT NOT NULL,
-      name TEXT NOT NULL,
-      description TEXT NOT NULL DEFAULT '',
-      project_id TEXT,
-      members_json TEXT NOT NULL DEFAULT '[]',
-      created_at INTEGER NOT NULL,
-      updated_at INTEGER NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS idx_team_presets_user_updated
-      ON team_presets(user_id, updated_at DESC);
-    CREATE INDEX IF NOT EXISTS idx_team_presets_user_project_updated
-      ON team_presets(user_id, project_id, updated_at DESC)
-      WHERE project_id IS NOT NULL;
-  `);
 }
 
 function defaultDatabasePath(): string {

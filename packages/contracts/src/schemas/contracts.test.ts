@@ -859,6 +859,22 @@ test("TeamPreset schemas enforce unique member IDs, workspace mode rules, and cu
     false
   );
 
+  // handoffFrom must name another member, and handoffs must not form a cycle
+  const member = (id: string, handoffFrom?: string[]) => ({
+    id,
+    name: id,
+    typeName: "research" as const,
+    role: "Analyst",
+    objective: "Read",
+    ...(handoffFrom ? { handoffFrom } : {}),
+  });
+  const handoffCase = (members: ReturnType<typeof member>[]) =>
+    CreateTeamPresetRequestSchema.safeParse({ name: "Handoffs", members }).success;
+  assert.equal(handoffCase([member("a"), member("b", ["a"]), member("c", ["a", "b"])]), true);
+  assert.equal(handoffCase([member("a"), member("b", ["ghost"])]), false);
+  assert.equal(handoffCase([member("a", ["a"])]), false);
+  assert.equal(handoffCase([member("a", ["c"]), member("b", ["a"]), member("c", ["b"])]), false);
+
   // Empty update rejected
   assert.equal(UpdateTeamPresetRequestSchema.safeParse({}).success, false);
   assert.equal(UpdateTeamPresetRequestSchema.safeParse({ name: "Renamed" }).success, true);
