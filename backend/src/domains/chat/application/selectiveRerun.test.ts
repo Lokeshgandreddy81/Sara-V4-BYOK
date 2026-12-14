@@ -535,3 +535,83 @@ test("handleSelectiveRerunTeam re-runs disputed member + downstream + verifier w
     globalThis.fetch = originalFetch;
   }
 });
+
+test("selective re-run is refused while a team member's latest run is still queued or running", async () => {
+  const preset = makePreset([
+    { id: "live-a", name: "Live A", role: "Live Analyst", typeName: "research", objective: "Read" },
+    {
+      id: "failed-b",
+      name: "Failed B",
+      role: "Failed Analyst",
+      typeName: "research",
+      objective: "Read",
+    },
+  ]);
+  const plan = computeSelectiveRerunPlan(preset, [
+    makePriorRun({ id: "run-live", role: "Live Analyst", status: "running" }),
+    makePriorRun({ id: "run-failed", role: "Failed Analyst", status: "failed" }),
+  ]);
+  assert.deepEqual(plan.activeMemberIds, ["live-a"]);
+  assert.deepEqual(
+    plan.rerunOrder.map((entry) => entry.member.id),
+    ["failed-b"],
+    "A live run is never treated as failed"
+  );
+
+  const ownerId = "owner-selective-live";
+  const conversation = await new ConversationRepository().create(
+    ownerId,
+    "Live run",
+    "gpt-6.2-sol"
+  );
+  const team = await new TeamPresetRepository().create(ownerId, {
+    name: "Live Team",
+    description: "",
+    projectId: null,
+    members: [
+      {
+        id: "live-a",
+        name: "Live A",
+        role: "Live Analyst",
+        typeName: "research",
+        objective: "Read",
+      },
+    ],
+  });
+  const now = Date.now();
+  await new SubagentRunRepository().upsertRun(ownerId, {
+    id: "sub-live-1",
+    conversationId: conversation.id,
+    parentRunId: "run-live-parent",
+    role: "Live Analyst",
+    typeName: "research",
+    objective: "Read",
+    status: "running",
+    startedAt: now - 1000,
+    updatedAt: now,
+    metadata: { teamMemberId: "live-a" },
+  });
+
+  const prevFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  globalThis.fetch = (async () => {
+    fetchCalls += 1;
+    throw new Error("No provider call may happen while a member is still running.");
+  }) as typeof fetch;
+  try {
+    const result = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId: "run-live-parent",
+        disputedMemberIds: ["live-a"],
+      },
+    });
+    assert.equal(result.status, 409);
+    assert.match(String(result.body["error"]), /still running: live-a/);
+    assert.equal(fetchCalls, 0);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});

@@ -2741,6 +2741,14 @@ export async function handleSelectiveRerunTeam(req: Request, res: Response): Pro
     return;
   }
 
+  if (plan.activeMemberIds.length > 0) {
+    res.status(409).json({
+      error: `Team members are still running: ${plan.activeMemberIds.join(", ")}. Wait for them to finish or stop the run first.`,
+      requestId: req.id,
+    });
+    return;
+  }
+
   if (plan.rerunOrder.length === 0) {
     const result = await executeSelectiveRerun({
       userId,

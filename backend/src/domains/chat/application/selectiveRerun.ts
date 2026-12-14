@@ -31,10 +31,13 @@ export interface SelectiveRerunPlan {
   reusedMembers: SelectiveRerunPlanEntry[];
   /** Any requested disputed IDs that did not match a team member or prior run. */
   invalidDisputedIds: string[];
+  /** Members whose latest run is still queued or running; re-running them would duplicate live work. */
+  activeMemberIds: string[];
 }
 
 const STOPPED_STATUSES = new Set(["cancelled", "aborted"]);
-const FAILED_STATUSES = new Set(["failed", "timed_out", "queued", "running"]);
+const FAILED_STATUSES = new Set(["failed", "timed_out"]);
+const ACTIVE_STATUSES = new Set(["queued", "running"]);
 
 function matchLatestRunForMember(
   member: TeamPresetMember,
@@ -91,6 +94,9 @@ export function computeSelectiveRerunPlan(
 
   const reasonByMemberId = new Map<string, SelectiveRerunReason>();
   const rerunSet = new Set<string>();
+  const activeMemberIds = teamPreset.members
+    .filter((member) => ACTIVE_STATUSES.has(priorByMemberId.get(member.id)?.status ?? ""))
+    .map((member) => member.id);
 
   // Step 1: Identify seed members (disputed, missing, stopped, or failed).
   for (const member of teamPreset.members) {
@@ -198,7 +204,7 @@ export function computeSelectiveRerunPlan(
       previousRun: priorByMemberId.get(member.id) ?? null,
     }));
 
-  return { rerunOrder, reusedMembers, invalidDisputedIds };
+  return { rerunOrder, reusedMembers, invalidDisputedIds, activeMemberIds };
 }
 
 function toReusedMemberResult(entry: SelectiveRerunPlanEntry): SelectiveRerunMemberResult {
