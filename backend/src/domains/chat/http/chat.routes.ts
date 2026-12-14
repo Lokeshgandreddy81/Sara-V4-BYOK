@@ -9,6 +9,7 @@ import {
   RejectSubagentPatchRequestSchema,
   RequestSubagentPatchRevisionRequestSchema,
   RollbackSubagentPatchRequestSchema,
+  SelectiveRerunRequestSchema,
   UpdateChatPreferencesRequestSchema,
   UpdateTeamPresetRequestSchema,
   VerifySubagentPatchRequestSchema,
@@ -34,6 +35,7 @@ import {
   handleCreateTeamPreset,
   handleUpdateTeamPreset,
   handleDeleteTeamPreset,
+  handleSelectiveRerunTeam,
   handleGetSubagentSession,
   handleBranchSubagentSession,
   handleListSubagentPatches,
@@ -150,6 +152,13 @@ chatRouter.delete(
   requireSupabaseUser,
   chatRateLimiter,
   asyncHandler(handleDeleteTeamPreset)
+);
+chatRouter.post(
+  "/chat/conversations/:conversationId/selective-rerun",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(SelectiveRerunRequestSchema),
+  asyncHandler(handleSelectiveRerunTeam)
 );
 chatRouter.get(
   "/chat/conversations/:conversationId/subagents/:subagentId",

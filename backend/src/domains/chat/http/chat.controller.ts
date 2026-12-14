@@ -11,6 +11,7 @@ import type {
   CommentSubagentPatchRequest,
   CreateTeamPresetRequest,
   RejectSubagentPatchRequest,
+  SelectiveRerunRequest,
   TeamPreset,
   RequestSubagentPatchRevisionRequest,
   RollbackSubagentPatchRequest,
@@ -115,6 +116,7 @@ import {
   type SubagentRunTranscriptMessage,
 } from "../repositories/subagentRunRepository.js";
 import { TeamPresetRepository } from "../repositories/teamPresetRepository.js";
+import { computeSelectiveRerunPlan, executeSelectiveRerun } from "../application/selectiveRerun.js";
 import { generateMultiProviderChat } from "../providers/llm.service.js";
 import {
   formatSubagentsCheckpointBlock,
@@ -2677,4 +2679,198 @@ export async function handleDeleteTeamPreset(req: Request, res: Response): Promi
     return;
   }
   res.status(200).json({ ok: true, deleted: true, id: teamId });
+}
+
+/**
+ * Selectively re-executes stopped, failed, or disputed team members plus any
+ * downstream members linked via `handoffFrom` and the dependent verifier
+ * conclusion, while keeping settled siblings untouched and unbilled.
+ */
+export async function handleSelectiveRerunTeam(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res
+      .status(401)
+      .json({ error: "Sign in to selectively re-run team members.", requestId: req.id });
+    return;
+  }
+  const conversationId = req.params["conversationId"]?.trim() ?? "";
+  if (!isSafeRouteId(conversationId)) {
+    res.status(400).json({ error: "Invalid conversationId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as SelectiveRerunRequest;
+
+  const owned = await new ConversationRepository().get(userId, conversationId);
+  if (!owned) {
+    res.status(404).json({ error: "Conversation not found.", requestId: req.id });
+    return;
+  }
+
+  const teamPreset = await new TeamPresetRepository().get(userId, body.teamPresetId);
+  if (!teamPreset) {
+    res.status(404).json({ error: "Team preset not found.", requestId: req.id });
+    return;
+  }
+
+  const subagentRepo = new SubagentRunRepository();
+  let priorRuns: StoredSubagentRun[];
+  let parentRunId: string;
+  if (body.parentRunId) {
+    const scoped = await subagentRepo.listByParentRun(userId, body.parentRunId);
+    priorRuns = scoped.filter((run) => run.conversationId === conversationId);
+    parentRunId = body.parentRunId;
+  } else {
+    const allConversationRuns = await subagentRepo.listByConversation(userId, conversationId, 200);
+    const latestWithParent = allConversationRuns.find((run) => Boolean(run.parentRunId));
+    if (latestWithParent?.parentRunId) {
+      parentRunId = latestWithParent.parentRunId;
+      priorRuns = allConversationRuns.filter((run) => run.parentRunId === parentRunId);
+    } else {
+      parentRunId = `selective-rerun-${randomUUID().slice(0, 12)}`;
+      priorRuns = allConversationRuns;
+    }
+  }
+
+  const plan = computeSelectiveRerunPlan(teamPreset, priorRuns, body.disputedMemberIds ?? []);
+  if (plan.invalidDisputedIds.length > 0) {
+    res.status(400).json({
+      error: `Unknown disputed member or subagent IDs: ${plan.invalidDisputedIds.join(", ")}.`,
+      requestId: req.id,
+    });
+    return;
+  }
+
+  if (plan.rerunOrder.length === 0) {
+    const result = await executeSelectiveRerun({
+      userId,
+      conversationId,
+      parentRunId,
+      teamPreset,
+      plan,
+      routesByMemberId: new Map(),
+      leadModel: { modelId: body.model ?? (owned.model || DEFAULT_MODEL_ID), apiKey: "" },
+      instruction: body.instruction,
+      subagentRunRepository: subagentRepo,
+    });
+    res.status(200).json(result);
+    return;
+  }
+
+  const credentialPayload: Pick<ChatRequest, "model" | "customModel" | "customProvider"> = {
+    model: body.model ?? (owned.model || DEFAULT_MODEL_ID),
+    ...(body.customModel ? { customModel: body.customModel } : {}),
+    ...(body.customProvider ? { customProvider: body.customProvider } : {}),
+  };
+
+  let primaryCredential: Awaited<ReturnType<typeof resolveRequestProviderCredential>>;
+  try {
+    primaryCredential = await resolveRequestProviderCredential(req, credentialPayload);
+  } catch (error) {
+    if (isCredentialDecryptionFailure(error)) {
+      res.status(500).json({
+        error: PROVIDER_CREDENTIAL_UNAVAILABLE,
+        code: "PROVIDER_CREDENTIAL_UNAVAILABLE",
+        requestId: req.id,
+      });
+      return;
+    }
+    res.status(400).json({
+      error: redactSecretsString(
+        error instanceof Error ? error.message : "Provider credentials could not be resolved."
+      ),
+      requestId: req.id,
+    });
+    return;
+  }
+  if (!requireUserCredential(req, res, credentialPayload, primaryCredential.apiKey)) return;
+
+  let memberRoutes: Awaited<ReturnType<typeof resolveTeamPresetMemberCredentials>>;
+  try {
+    memberRoutes = await resolveTeamPresetMemberCredentials({
+      userId,
+      teamPreset: {
+        ...teamPreset,
+        members: plan.rerunOrder.map((entry) => entry.member),
+      },
+      primaryPayload: credentialPayload,
+      primaryCredential: {
+        apiKey: primaryCredential.apiKey!,
+        baseUrl: primaryCredential.baseUrl,
+      },
+    });
+  } catch (error) {
+    if (isCredentialDecryptionFailure(error)) {
+      res.status(500).json({
+        error: PROVIDER_CREDENTIAL_UNAVAILABLE,
+        code: "PROVIDER_CREDENTIAL_UNAVAILABLE",
+        requestId: req.id,
+      });
+      return;
+    }
+    res.status(500).json({
+      error: "Team member credentials could not be resolved.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (!memberRoutes.ok) {
+    res.status(memberRoutes.status).json({ error: memberRoutes.error, requestId: req.id });
+    return;
+  }
+
+  const abortController = new AbortController();
+  const timeoutSignal = AbortSignal.timeout(CHAT_GENERATION_TIMEOUT_MS);
+  const requestSignal = AbortSignal.any([abortController.signal, timeoutSignal]);
+  const onDisconnect = () => {
+    if (!res.writableEnded) abortController.abort();
+  };
+  if (typeof req.on === "function") req.on("aborted", onDisconnect);
+  if (typeof res.on === "function") res.on("close", onDisconnect);
+
+  try {
+    const result = await executeSelectiveRerun({
+      userId,
+      conversationId,
+      parentRunId,
+      teamPreset,
+      plan,
+      routesByMemberId: new Map(memberRoutes.routes.map((route) => [route.memberId, route])),
+      leadModel: {
+        modelId: credentialPayload.model,
+        ...(credentialPayload.customModel ? { customModel: credentialPayload.customModel } : {}),
+        ...(credentialPayload.customProvider
+          ? { customProvider: credentialPayload.customProvider }
+          : {}),
+        ...(body.effort ? { effort: body.effort } : {}),
+        apiKey: primaryCredential.apiKey!,
+        baseUrl: primaryCredential.baseUrl,
+      },
+      instruction: body.instruction,
+      subagentRunRepository: subagentRepo,
+      signal: requestSignal,
+    });
+    if (abortController.signal.aborted || res.writableEnded) return;
+    res.status(200).json(result);
+  } catch (error) {
+    if (abortController.signal.aborted || res.writableEnded) return;
+    const rawMessage = error instanceof Error ? error.message : "Selective re-execution failed.";
+    const failureCategory = classifyProviderFailure(error, timeoutSignal.aborted);
+    logEvent("ERROR /api/chat/conversations/:conversationId/selective-rerun", {
+      requestId: req.id,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+      failureCategory,
+    });
+    const status = rawMessage.startsWith("MISSING_API_KEY:")
+      ? 401
+      : failureCategory === "invalid_request" ||
+          rawMessage.startsWith("UNKNOWN_MODEL:") ||
+          rawMessage.startsWith("MISSING_CUSTOM_MODEL:")
+        ? 400
+        : 502;
+    res.status(status).json({
+      error: status === 502 ? publicProviderError(rawMessage) : redactSecretsString(rawMessage),
+      requestId: req.id,
+    });
+  }
 }

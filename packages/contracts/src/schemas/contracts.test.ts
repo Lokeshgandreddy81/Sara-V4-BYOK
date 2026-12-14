@@ -33,6 +33,7 @@ import {
   TeamPresetSchema,
   CreateTeamPresetRequestSchema,
   UpdateTeamPresetRequestSchema,
+  SelectiveRerunRequestSchema,
 } from "./index.js";
 
 test("PhotoInputSchema & ReadReceiptsRequestSchema: validates photo inputs and batch byte limits", () => {
@@ -907,5 +908,23 @@ test("TeamPreset schemas enforce unique member IDs, workspace mode rules, and cu
       updatedAt: 2000,
     }).success,
     true
+  );
+
+  // SelectiveRerunRequestSchema validates teamPresetId UUID, disputedMemberIds, and model
+  assert.equal(
+    SelectiveRerunRequestSchema.safeParse({
+      teamPresetId: "00000000-0000-4000-8000-000000000001",
+      disputedMemberIds: ["researcher"],
+      instruction: "Double-check pricing numbers.",
+      model: "gpt-6.2-sol",
+    }).success,
+    true
+  );
+  assert.equal(
+    SelectiveRerunRequestSchema.safeParse({
+      teamPresetId: "not-a-uuid",
+      model: "gpt-6.2-sol",
+    }).success,
+    false
   );
 });

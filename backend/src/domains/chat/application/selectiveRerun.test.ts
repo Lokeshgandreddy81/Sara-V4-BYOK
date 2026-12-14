@@ -1,0 +1,537 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import type { Request, Response } from "express";
+import type { SelectiveRerunResponse, TeamPreset } from "@charan-interiors/contracts";
+import type { StoredSubagentRun } from "../repositories/subagentRunRepository.js";
+import { computeSelectiveRerunPlan } from "./selectiveRerun.js";
+
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "sara-selective-rerun-"));
+const priorDbPath = process.env["CHAT_DB_PATH"];
+const priorSandboxDir = process.env["SANDBOX_BASE_DIR"];
+const priorKeyStorageDir = process.env["KEY_STORAGE_DIR"];
+process.env["CHAT_DB_PATH"] = path.join(tempDir, "chat.sqlite");
+process.env["SANDBOX_BASE_DIR"] = path.join(tempDir, "sandbox");
+process.env["KEY_STORAGE_DIR"] = path.join(tempDir, "keys");
+
+const { ConversationRepository } =
+  await import("../../conversations/repositories/conversationRepository.js");
+const { SubagentRunRepository } = await import("../repositories/subagentRunRepository.js");
+const { TeamPresetRepository } = await import("../repositories/teamPresetRepository.js");
+const { saveProviderCredential, deleteProviderCredential } =
+  await import("../../credentials/application/credentialVault.js");
+const { handleSelectiveRerunTeam } = await import("../http/chat.controller.js");
+
+test.after(() => {
+  if (priorDbPath === undefined) delete process.env["CHAT_DB_PATH"];
+  else process.env["CHAT_DB_PATH"] = priorDbPath;
+  if (priorSandboxDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+  else process.env["SANDBOX_BASE_DIR"] = priorSandboxDir;
+  if (priorKeyStorageDir === undefined) delete process.env["KEY_STORAGE_DIR"];
+  else process.env["KEY_STORAGE_DIR"] = priorKeyStorageDir;
+  fs.rmSync(tempDir, { recursive: true, force: true });
+});
+
+function makePreset(members: TeamPreset["members"]): TeamPreset {
+  const now = Date.now();
+  return {
+    id: "team-plan-test",
+    ownerId: "owner-1",
+    name: "Plan Test Team",
+    description: "",
+    projectId: null,
+    members,
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+function makePriorRun(
+  overrides: Partial<StoredSubagentRun> & Pick<StoredSubagentRun, "id" | "role" | "status">
+): StoredSubagentRun {
+  const now = Date.now();
+  return {
+    userId: "owner-1",
+    conversationId: "conv-1",
+    parentRunId: "run-1",
+    parentAgentId: null,
+    typeName: "researcher",
+    objective: "Investigate",
+    cancelRequested: false,
+    toolEvents: [],
+    messages: [],
+    metadata: {},
+    summary: "Summary",
+    error: null,
+    startedAt: now - 1000,
+    updatedAt: now,
+    finishedAt: now,
+    ...overrides,
+  };
+}
+
+async function invokeHandler(
+  handler: (req: Request, res: Response) => Promise<void>,
+  options: {
+    uid?: string;
+    params?: Record<string, string>;
+    body?: unknown;
+  }
+): Promise<{ status: number; body: Record<string, unknown> }> {
+  let statusCode = 200;
+  let jsonBody: Record<string, unknown> = {};
+  const req = {
+    id: "req-selective-rerun-test",
+    params: options.params ?? {},
+    query: {},
+    body: options.body ?? {},
+    headers: {},
+    principal: options.uid ? { uid: options.uid, orgId: "org-test" } : undefined,
+    on: () => undefined,
+  } as unknown as Request;
+  const mockRes = {
+    writableEnded: false,
+    headersSent: false,
+    setHeader: () => undefined,
+    status(code: number) {
+      statusCode = code;
+      return mockRes;
+    },
+    json(payload: Record<string, unknown>) {
+      jsonBody = payload;
+      mockRes.writableEnded = true;
+      return mockRes;
+    },
+    on: () => undefined,
+  };
+  const res = mockRes as unknown as Response;
+
+  await handler(req, res);
+  return { status: statusCode, body: jsonBody };
+}
+
+test("computeSelectiveRerunPlan re-runs stopped, failed, disputed, and transitive downstream members only", () => {
+  const preset = makePreset([
+    {
+      id: "settled-a",
+      name: "Settled A",
+      role: "Settled A",
+      typeName: "research",
+      objective: "Independent settled work",
+    },
+    {
+      id: "failed-b",
+      name: "Failed B",
+      role: "Failed B",
+      typeName: "implementer",
+      objective: "Build component",
+    },
+    {
+      id: "disputed-c",
+      name: "Disputed C",
+      role: "Disputed C",
+      typeName: "research",
+      objective: "Audit data",
+    },
+    {
+      id: "downstream-d",
+      name: "Downstream D",
+      role: "Downstream D",
+      typeName: "planner",
+      objective: "Review audit",
+      handoffFrom: ["disputed-c"],
+    },
+    {
+      id: "downstream-e",
+      name: "Downstream E",
+      role: "Downstream E",
+      typeName: "self",
+      objective: "Verify review and build",
+      handoffFrom: ["downstream-d", "failed-b"],
+    },
+    {
+      id: "stopped-f",
+      name: "Stopped F",
+      role: "Stopped F",
+      typeName: "research",
+      objective: "Cancelled earlier",
+    },
+  ]);
+
+  const priorRuns: StoredSubagentRun[] = [
+    makePriorRun({
+      id: "sub-a",
+      role: "Settled A",
+      status: "completed",
+      metadata: { teamMemberId: "settled-a" },
+    }),
+    makePriorRun({
+      id: "sub-b",
+      role: "Failed B",
+      status: "failed",
+      error: "timeout",
+      metadata: { teamMemberId: "failed-b" },
+    }),
+    makePriorRun({
+      id: "sub-c",
+      role: "Disputed C",
+      status: "completed",
+      metadata: { teamMemberId: "disputed-c" },
+    }),
+    makePriorRun({
+      id: "sub-d",
+      role: "Downstream D",
+      status: "completed",
+      metadata: { teamMemberId: "downstream-d" },
+    }),
+    makePriorRun({
+      id: "sub-e",
+      role: "Downstream E",
+      status: "completed",
+      metadata: { teamMemberId: "downstream-e" },
+    }),
+    makePriorRun({
+      id: "sub-f",
+      role: "Stopped F",
+      status: "cancelled",
+      metadata: { teamMemberId: "stopped-f" },
+    }),
+  ];
+
+  const plan = computeSelectiveRerunPlan(preset, priorRuns, ["disputed-c", "does-not-exist"]);
+
+  assert.deepEqual(plan.invalidDisputedIds, ["does-not-exist"]);
+  assert.deepEqual(
+    plan.reusedMembers.map((e) => e.member.id),
+    ["settled-a"]
+  );
+  const rerunIds = plan.rerunOrder.map((e) => e.member.id);
+  assert.equal(rerunIds.includes("settled-a"), false);
+  assert.equal(rerunIds.length, 5);
+  // Topological order: disputed-c before downstream-d before downstream-e, and failed-b before downstream-e
+  assert.ok(rerunIds.indexOf("disputed-c") < rerunIds.indexOf("downstream-d"));
+  assert.ok(rerunIds.indexOf("downstream-d") < rerunIds.indexOf("downstream-e"));
+  assert.ok(rerunIds.indexOf("failed-b") < rerunIds.indexOf("downstream-e"));
+
+  const reasonById = new Map(plan.rerunOrder.map((e) => [e.member.id, e.reason]));
+  assert.equal(reasonById.get("failed-b"), "failed");
+  assert.equal(reasonById.get("disputed-c"), "disputed");
+  assert.equal(reasonById.get("downstream-d"), "downstream");
+  assert.equal(reasonById.get("downstream-e"), "downstream");
+  assert.equal(reasonById.get("stopped-f"), "stopped");
+});
+
+test("handleSelectiveRerunTeam re-runs disputed member + downstream + verifier without re-running or re-billing settled siblings", async () => {
+  const ownerId = "owner-selective-1";
+  const otherUserId = "intruder-selective-2";
+
+  // Save BYOK credentials with public IP literals so fetchProvider passes SSRF checks offline.
+  await saveProviderCredential(ownerId, "openai", {
+    apiKey: "sk-openai-owner-key-123456",
+    baseUrl: "https://93.184.216.34/v1",
+  });
+  await saveProviderCredential(ownerId, "anthropic", {
+    apiKey: "sk-ant-owner-key-987654",
+    baseUrl: "https://93.184.216.35/v1",
+  });
+
+  const conversationRepo = new ConversationRepository();
+  const teamRepo = new TeamPresetRepository();
+  const subagentRepo = new SubagentRunRepository();
+
+  const conversation = await conversationRepo.create(
+    ownerId,
+    "Selective Rerun Test",
+    "gpt-6.2-sol"
+  );
+  const team = await teamRepo.create(ownerId, {
+    name: "Mixed-Model Selective Team",
+    description: "Tests selective re-execution",
+    projectId: null,
+    members: [
+      {
+        id: "settled-sibling",
+        name: "Settled Sibling",
+        role: "Market Analyst",
+        typeName: "research",
+        objective: "Analyze market baseline",
+        providerId: "openai",
+        modelId: "gpt-6.2-sol",
+      },
+      {
+        id: "disputed-worker",
+        name: "Disputed Worker",
+        role: "Security Auditor",
+        typeName: "research",
+        objective: "Audit auth boundaries",
+        providerId: "anthropic",
+        modelId: "claude-sonnet-5.5",
+      },
+      {
+        id: "downstream-reviewer",
+        name: "Downstream Reviewer",
+        role: "Compliance Reviewer",
+        typeName: "planner",
+        objective: "Synthesize audit compliance",
+        providerId: "openai",
+        modelId: "custom-model",
+        customModel: "ft:custom-compliance-v1",
+        handoffFrom: ["disputed-worker"],
+      },
+    ],
+  });
+
+  const parentRunId = "run-initial-100";
+  const now = Date.now();
+  await subagentRepo.upsertRun(ownerId, {
+    id: "sub-settled-1",
+    conversationId: conversation.id,
+    parentRunId,
+    role: "Market Analyst",
+    typeName: "researcher",
+    objective: "Analyze market baseline",
+    status: "completed",
+    summary: "Settled baseline finding: market steady.",
+    startedAt: now - 5000,
+    updatedAt: now - 4000,
+    finishedAt: now - 4000,
+    metadata: {
+      teamPresetId: team.id,
+      teamMemberId: "settled-sibling",
+      providerId: "openai",
+      modelId: "gpt-6.2-sol",
+      catalogModelId: "gpt-6.2-sol",
+      usage: { inputTokens: 100, outputTokens: 50, totalTokens: 150 },
+      pricingStatus: "estimated",
+      estimatedCostUsd: 0.0012,
+    },
+  });
+  await subagentRepo.upsertRun(ownerId, {
+    id: "sub-disputed-1",
+    conversationId: conversation.id,
+    parentRunId,
+    role: "Security Auditor",
+    typeName: "researcher",
+    objective: "Audit auth boundaries",
+    status: "completed",
+    summary: "Old flawed security audit.",
+    startedAt: now - 5000,
+    updatedAt: now - 3500,
+    finishedAt: now - 3500,
+    metadata: {
+      teamPresetId: team.id,
+      teamMemberId: "disputed-worker",
+      providerId: "anthropic",
+      modelId: "claude-sonnet-5.5",
+      catalogModelId: "claude-sonnet-5.5",
+      usage: { inputTokens: 200, outputTokens: 80, totalTokens: 280 },
+      pricingStatus: "estimated",
+      estimatedCostUsd: 0.0025,
+    },
+  });
+  await subagentRepo.upsertRun(ownerId, {
+    id: "sub-downstream-1",
+    conversationId: conversation.id,
+    parentRunId,
+    role: "Compliance Reviewer",
+    typeName: "reviewer",
+    objective: "Synthesize audit compliance",
+    status: "completed",
+    summary: "Old downstream review based on flawed audit.",
+    startedAt: now - 3400,
+    updatedAt: now - 3000,
+    finishedAt: now - 3000,
+    metadata: {
+      teamPresetId: team.id,
+      teamMemberId: "downstream-reviewer",
+      providerId: "openai",
+      modelId: "ft:custom-compliance-v1",
+      usage: { inputTokens: 120, outputTokens: 40, totalTokens: 160 },
+      pricingStatus: "unpriced",
+    },
+  });
+
+  const providerCalls: Array<{
+    url: string;
+    authHeader: string | null;
+    anthropicKey: string | null;
+    body: Record<string, unknown>;
+  }> = [];
+
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url =
+      typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    const headers = new Headers(init?.headers);
+    const parsedBody =
+      typeof init?.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : {};
+    providerCalls.push({
+      url,
+      authHeader: headers.get("authorization"),
+      anthropicKey: headers.get("x-api-key"),
+      body: parsedBody,
+    });
+
+    if (url.startsWith("https://93.184.216.35")) {
+      // Anthropic Messages API response for disputed-worker
+      return new Response(
+        JSON.stringify({
+          id: "msg-anthropic-rerun",
+          type: "message",
+          role: "assistant",
+          model: String(parsedBody["model"] ?? "claude-sonnet-5.5"),
+          content: [{ type: "text", text: "Fresh security audit: verified strict owner scoping." }],
+          usage: { input_tokens: 180, output_tokens: 60 },
+          stop_reason: "end_turn",
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      );
+    }
+
+    // OpenAI Chat Completions response (downstream-reviewer or lead verifier)
+    const model = String(parsedBody["model"] ?? "gpt-6.2-sol");
+    const isCustomReviewer = model === "ft:custom-compliance-v1";
+    const text = isCustomReviewer
+      ? "Fresh compliance review incorporating verified owner scoping."
+      : "Verified team conclusion: auth audit and compliance updated; market baseline preserved.";
+    return new Response(
+      JSON.stringify({
+        id: "chatcmpl-openai-rerun",
+        object: "chat.completion",
+        model,
+        choices: [
+          { index: 0, message: { role: "assistant", content: text }, finish_reason: "stop" },
+        ],
+        usage: { prompt_tokens: 140, completion_tokens: 45, total_tokens: 185 },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } }
+    );
+  }) as typeof fetch;
+
+  try {
+    // 1. Cross-owner re-run must be refused (404) with zero provider calls.
+    const crossOwner = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: otherUserId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["disputed-worker"],
+      },
+    });
+    assert.equal(crossOwner.status, 404);
+    assert.equal(providerCalls.length, 0);
+
+    // 2. All-settled no-op (no disputed IDs) returns 200 with 0 provider calls.
+    const noOp = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: [],
+      },
+    });
+    assert.equal(noOp.status, 200);
+    const noOpBody = noOp.body as unknown as SelectiveRerunResponse;
+    assert.equal(noOpBody.reexecutedCount, 0);
+    assert.equal(noOpBody.reusedCount, 3);
+    assert.equal(noOpBody.verifierConclusion, null);
+    assert.equal(providerCalls.length, 0);
+
+    // 3. Disputing `disputed-worker` re-runs ONLY disputed-worker -> downstream-reviewer -> verifier (3 calls).
+    const rerunRes = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["disputed-worker"],
+        instruction: "Verify cross-owner isolation on every route.",
+        model: "gpt-6.2-sol",
+      },
+    });
+    assert.equal(rerunRes.status, 200, JSON.stringify(rerunRes.body));
+    const data = rerunRes.body as unknown as SelectiveRerunResponse;
+
+    assert.equal(
+      providerCalls.length,
+      3,
+      "Expected exactly 3 provider calls (worker + downstream + verifier)"
+    );
+    assert.equal(data.reexecutedCount, 2);
+    assert.equal(data.reusedCount, 1);
+    assert.deepEqual(
+      data.rerunMembers.map((m) => m.memberId),
+      ["disputed-worker", "downstream-reviewer"]
+    );
+    assert.deepEqual(
+      data.reusedMembers.map((m) => m.memberId),
+      ["settled-sibling"]
+    );
+
+    // Settled sibling preserved untouched and unbilled.
+    const settled = data.reusedMembers[0]!;
+    assert.equal(settled.subagentId, "sub-settled-1");
+    assert.equal(settled.summary, "Settled baseline finding: market steady.");
+    assert.deepEqual(settled.usage, { inputTokens: 100, outputTokens: 50, totalTokens: 150 });
+    assert.equal(settled.estimatedCostUsd, 0.0012);
+
+    // Verify BYOK routing per provider & fresh upstream output passed into downstream prompt.
+    assert.ok(providerCalls[0]!.url.startsWith("https://93.184.216.35"));
+    assert.equal(providerCalls[0]!.anthropicKey, "sk-ant-owner-key-987654");
+
+    assert.ok(providerCalls[1]!.url.startsWith("https://93.184.216.34"));
+    assert.equal(providerCalls[1]!.authHeader, "Bearer sk-openai-owner-key-123456");
+    assert.equal(providerCalls[1]!.body["model"], "ft:custom-compliance-v1");
+    const downstreamPromptText = JSON.stringify(providerCalls[1]!.body["messages"]);
+    assert.ok(
+      downstreamPromptText.includes("Fresh security audit: verified strict owner scoping."),
+      "Downstream member must receive the freshly re-executed upstream output"
+    );
+
+    // Custom unpriced model stays unpriced.
+    const downstreamResult = data.rerunMembers[1]!;
+    assert.equal(downstreamResult.pricingStatus, "unpriced");
+    assert.equal(downstreamResult.estimatedCostUsd, undefined);
+
+    // Verifier conclusion call ran with lead model and combined fresh + settled outputs.
+    assert.ok(providerCalls[2]!.url.startsWith("https://93.184.216.34"));
+    assert.ok(data.verifierConclusion?.includes("Verified team conclusion"));
+
+    // Persisted runs: settled sibling has no new rerun row; re-run rows link via parentAgentId; no secret or lease leaks.
+    const persisted = await subagentRepo.listByParentRun(ownerId, parentRunId);
+    const settledRows = persisted.filter((r) => r.metadata.teamMemberId === "settled-sibling");
+    assert.equal(settledRows.length, 1);
+    const rerunRows = persisted.filter((r) => r.id.startsWith("rerun-"));
+    assert.equal(rerunRows.length, 2);
+    const serialized = JSON.stringify({ data, persisted });
+    assert.equal(serialized.includes("sk-ant-owner-key-987654"), false);
+    assert.equal(serialized.includes("sk-openai-owner-key-123456"), false);
+    assert.equal(serialized.includes("workerId"), false);
+    assert.equal(serialized.includes("heartbeatAt"), false);
+    assert.equal(serialized.includes("leaseExpiresAt"), false);
+    assert.equal(serialized.includes("basePath"), false);
+
+    // 4. Missing key during re-run fails pre-flight with 401 MISSING_API_KEY and zero provider calls.
+    providerCalls.length = 0;
+    await deleteProviderCredential(ownerId, "anthropic");
+    const missingKeyRes = await invokeHandler(handleSelectiveRerunTeam, {
+      uid: ownerId,
+      params: { conversationId: conversation.id },
+      body: {
+        teamPresetId: team.id,
+        parentRunId,
+        disputedMemberIds: ["disputed-worker"],
+        model: "gpt-6.2-sol",
+      },
+    });
+    assert.equal(missingKeyRes.status, 401);
+    assert.match(String(missingKeyRes.body["error"] ?? ""), /MISSING_API_KEY:anthropic/);
+    assert.equal(providerCalls.length, 0, "Missing BYOK key must fail before any provider call");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

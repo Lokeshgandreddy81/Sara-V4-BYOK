@@ -609,6 +609,8 @@ export const SubagentRunMetadataSchema = z.object({
   catalogModelId: z.string().trim().min(1).max(200).optional(),
   providerId: z.enum(PROVIDER_IDS).optional(),
   modelTier: z.enum(["inherit", "flash_lite", "flash", "pro"]).optional(),
+  teamPresetId: z.string().uuid().optional(),
+  teamMemberId: z.string().trim().min(1).max(64).optional(),
   usage: z
     .object({
       inputTokens: z.number().int().nonnegative(),
@@ -926,6 +928,64 @@ export const UpdateTeamPresetRequestSchema = z
       payload.members !== undefined,
     { message: "Provide at least one field to update." }
   );
+
+export const SelectiveRerunRequestSchema = z.object({
+  teamPresetId: z.string().uuid(),
+  parentRunId: z.string().trim().min(1).max(120).optional(),
+  disputedMemberIds: z.array(z.string().trim().min(1).max(120)).max(12).optional(),
+  instruction: z.string().trim().min(1).max(4_000).optional(),
+  model: z.string().min(1).max(200),
+  customModel: z.string().trim().min(1).max(200).optional(),
+  customProvider: z.enum(PROVIDER_IDS).optional(),
+  effort: z.enum(["Low", "Medium", "High", "Extra", "Max"]).optional(),
+});
+
+export const SelectiveRerunMemberResultSchema = z.object({
+  memberId: z.string(),
+  name: z.string(),
+  role: z.string(),
+  action: z.enum(["rerun", "reused"]),
+  reason: z.enum(["stopped", "failed", "disputed", "missing", "downstream", "settled"]),
+  subagentId: z.string().optional(),
+  previousSubagentId: z.string().optional(),
+  status: z.enum([
+    "queued",
+    "running",
+    "idle",
+    "closed",
+    "aborted",
+    "completed",
+    "released",
+    "failed",
+    "timed_out",
+    "cancelled",
+  ]),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  modelId: z.string().optional(),
+  catalogModelId: z.string().optional(),
+  summary: z.string().nullable().optional(),
+  error: z.string().nullable().optional(),
+  usage: z
+    .object({
+      inputTokens: z.number().int().nonnegative(),
+      outputTokens: z.number().int().nonnegative(),
+      totalTokens: z.number().int().nonnegative(),
+    })
+    .optional(),
+  pricingStatus: z.enum(["estimated", "unpriced", "partial"]).optional(),
+  estimatedCostUsd: z.number().finite().nonnegative().optional(),
+});
+
+export const SelectiveRerunResponseSchema = z.object({
+  conversationId: z.string(),
+  teamPresetId: z.string().uuid(),
+  parentRunId: z.string(),
+  rerunMembers: z.array(SelectiveRerunMemberResultSchema),
+  reusedMembers: z.array(SelectiveRerunMemberResultSchema),
+  verifierConclusion: z.string().nullable(),
+  reexecutedCount: z.number().int().nonnegative(),
+  reusedCount: z.number().int().nonnegative(),
+});
 
 // Token counters and costs are cumulative per worker. A missing estimate is unknown, even
 // when the catalog happens to contain an identically named model on another provider.
@@ -1577,6 +1637,9 @@ export type TeamPresetMember = z.infer<typeof TeamPresetMemberSchema>;
 export type TeamPreset = z.infer<typeof TeamPresetSchema>;
 export type CreateTeamPresetRequest = z.infer<typeof CreateTeamPresetRequestSchema>;
 export type UpdateTeamPresetRequest = z.infer<typeof UpdateTeamPresetRequestSchema>;
+export type SelectiveRerunRequest = z.infer<typeof SelectiveRerunRequestSchema>;
+export type SelectiveRerunMemberResult = z.infer<typeof SelectiveRerunMemberResultSchema>;
+export type SelectiveRerunResponse = z.infer<typeof SelectiveRerunResponseSchema>;
 export type ConversationSearchQuery = z.infer<typeof ConversationSearchQuerySchema>;
 
 export interface ConversationSearchHit {

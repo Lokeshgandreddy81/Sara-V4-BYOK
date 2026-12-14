@@ -1,0 +1,546 @@
+import { randomUUID } from "node:crypto";
+import type {
+  ProviderId,
+  SelectiveRerunMemberResult,
+  SelectiveRerunResponse,
+  TeamPreset,
+  TeamPresetMember,
+} from "@charan-interiors/contracts";
+import { generateMultiProviderChat } from "../providers/llm.service.js";
+import type {
+  StoredSubagentRun,
+  SubagentRunRepository,
+} from "../repositories/subagentRunRepository.js";
+import { calculateCallCostAccounting } from "./swarmModelTier.js";
+import type { ResolvedTeamMemberRoute } from "./teamRouting.js";
+
+export type SelectiveRerunReason =
+  "stopped" | "failed" | "disputed" | "missing" | "downstream" | "settled";
+
+export interface SelectiveRerunPlanEntry {
+  member: TeamPresetMember;
+  action: "rerun" | "reused";
+  reason: SelectiveRerunReason;
+  previousRun: StoredSubagentRun | null;
+}
+
+export interface SelectiveRerunPlan {
+  /** Members to re-execute in topological `handoffFrom` dependency order. */
+  rerunOrder: SelectiveRerunPlanEntry[];
+  /** Settled siblings whose persisted results are preserved without re-running or re-billing. */
+  reusedMembers: SelectiveRerunPlanEntry[];
+  /** Any requested disputed IDs that did not match a team member or prior run. */
+  invalidDisputedIds: string[];
+}
+
+const STOPPED_STATUSES = new Set(["cancelled", "aborted"]);
+const FAILED_STATUSES = new Set(["failed", "timed_out", "queued", "running"]);
+
+function matchLatestRunForMember(
+  member: TeamPresetMember,
+  priorRuns: readonly StoredSubagentRun[]
+): StoredSubagentRun | null {
+  const memberIdLower = member.id.toLowerCase();
+  const memberNameLower = member.name.toLowerCase();
+  const memberRoleLower = member.role.toLowerCase();
+
+  const sortNewest = (a: StoredSubagentRun, b: StoredSubagentRun) =>
+    b.updatedAt - a.updatedAt || b.startedAt - a.startedAt || b.id.localeCompare(a.id);
+
+  // 1. Exact teamMemberId metadata match (strongest signal).
+  const byMetadata = priorRuns
+    .filter((run) => run.metadata.teamMemberId?.toLowerCase() === memberIdLower)
+    .sort(sortNewest);
+  if (byMetadata[0]) return byMetadata[0];
+
+  // 2. Direct run ID match.
+  const byRunId = priorRuns
+    .filter((run) => run.id.toLowerCase() === memberIdLower)
+    .sort(sortNewest);
+  if (byRunId[0]) return byRunId[0];
+
+  // 3. Exact role or name match (for runs persisted before teamMemberId metadata).
+  const byRoleOrName = priorRuns
+    .filter((run) => {
+      const roleLower = run.role.trim().toLowerCase();
+      return roleLower === memberRoleLower || roleLower === memberNameLower;
+    })
+    .sort(sortNewest);
+  return byRoleOrName[0] ?? null;
+}
+
+/**
+ * Computes which team members must re-execute (stopped, failed, disputed, missing, plus
+ * every member downstream of them via `handoffFrom`) and which settled siblings can be
+ * reused untouched. Returns the re-run list in topological dependency order.
+ */
+export function computeSelectiveRerunPlan(
+  teamPreset: TeamPreset,
+  priorRuns: readonly StoredSubagentRun[],
+  disputedIds: readonly string[] = []
+): SelectiveRerunPlan {
+  const normalizedDisputed = new Set(
+    disputedIds.map((id) => id.trim().toLowerCase()).filter(Boolean)
+  );
+  const matchedDisputed = new Set<string>();
+
+  const priorByMemberId = new Map<string, StoredSubagentRun | null>();
+  for (const member of teamPreset.members) {
+    priorByMemberId.set(member.id, matchLatestRunForMember(member, priorRuns));
+  }
+
+  const reasonByMemberId = new Map<string, SelectiveRerunReason>();
+  const rerunSet = new Set<string>();
+
+  // Step 1: Identify seed members (disputed, missing, stopped, or failed).
+  for (const member of teamPreset.members) {
+    const previousRun = priorByMemberId.get(member.id) ?? null;
+    const memberIdLower = member.id.toLowerCase();
+    const runIdLower = previousRun?.id.toLowerCase();
+    const isDisputed =
+      normalizedDisputed.has(memberIdLower) ||
+      (runIdLower !== undefined && normalizedDisputed.has(runIdLower));
+
+    if (isDisputed) {
+      if (normalizedDisputed.has(memberIdLower)) matchedDisputed.add(memberIdLower);
+      if (runIdLower && normalizedDisputed.has(runIdLower)) matchedDisputed.add(runIdLower);
+      rerunSet.add(member.id);
+      reasonByMemberId.set(member.id, "disputed");
+    } else if (!previousRun) {
+      rerunSet.add(member.id);
+      reasonByMemberId.set(member.id, "missing");
+    } else if (STOPPED_STATUSES.has(previousRun.status)) {
+      rerunSet.add(member.id);
+      reasonByMemberId.set(member.id, "stopped");
+    } else if (FAILED_STATUSES.has(previousRun.status)) {
+      rerunSet.add(member.id);
+      reasonByMemberId.set(member.id, "failed");
+    } else {
+      reasonByMemberId.set(member.id, "settled");
+    }
+  }
+
+  const invalidDisputedIds = disputedIds.filter(
+    (raw) => raw.trim() !== "" && !matchedDisputed.has(raw.trim().toLowerCase())
+  );
+
+  // Step 2: Propagate downstream through `handoffFrom` edges (BFS closure).
+  const dependentsBySource = new Map<string, string[]>();
+  for (const member of teamPreset.members) {
+    for (const sourceId of member.handoffFrom ?? []) {
+      const list = dependentsBySource.get(sourceId) ?? [];
+      list.push(member.id);
+      dependentsBySource.set(sourceId, list);
+    }
+  }
+
+  const queue = Array.from(rerunSet);
+  while (queue.length > 0) {
+    const currentId = queue.shift()!;
+    for (const dependentId of dependentsBySource.get(currentId) ?? []) {
+      if (!rerunSet.has(dependentId)) {
+        rerunSet.add(dependentId);
+        reasonByMemberId.set(dependentId, "downstream");
+        queue.push(dependentId);
+      }
+    }
+  }
+
+  // Step 3: Topologically sort the re-run subset respecting `handoffFrom` edges.
+  const memberById = new Map(teamPreset.members.map((m) => [m.id, m]));
+  const inDegree = new Map<string, number>();
+  for (const id of rerunSet) {
+    const member = memberById.get(id)!;
+    const rerunDeps = (member.handoffFrom ?? []).filter((dep) => rerunSet.has(dep));
+    inDegree.set(id, rerunDeps.length);
+  }
+
+  const ready: string[] = [];
+  for (const member of teamPreset.members) {
+    if (rerunSet.has(member.id) && (inDegree.get(member.id) ?? 0) === 0) {
+      ready.push(member.id);
+    }
+  }
+
+  const sortedRerunIds: string[] = [];
+  while (ready.length > 0) {
+    const id = ready.shift()!;
+    sortedRerunIds.push(id);
+    for (const dependentId of dependentsBySource.get(id) ?? []) {
+      if (!rerunSet.has(dependentId)) continue;
+      const nextDeg = (inDegree.get(dependentId) ?? 0) - 1;
+      inDegree.set(dependentId, nextDeg);
+      if (nextDeg === 0) {
+        ready.push(dependentId);
+      }
+    }
+  }
+  // Defensive fallback if any malformed legacy row bypassed schema validation.
+  for (const member of teamPreset.members) {
+    if (rerunSet.has(member.id) && !sortedRerunIds.includes(member.id)) {
+      sortedRerunIds.push(member.id);
+    }
+  }
+
+  const rerunOrder: SelectiveRerunPlanEntry[] = sortedRerunIds.map((id) => ({
+    member: memberById.get(id)!,
+    action: "rerun",
+    reason: reasonByMemberId.get(id) ?? "downstream",
+    previousRun: priorByMemberId.get(id) ?? null,
+  }));
+
+  const reusedMembers: SelectiveRerunPlanEntry[] = teamPreset.members
+    .filter((member) => !rerunSet.has(member.id))
+    .map((member) => ({
+      member,
+      action: "reused",
+      reason: "settled",
+      previousRun: priorByMemberId.get(member.id) ?? null,
+    }));
+
+  return { rerunOrder, reusedMembers, invalidDisputedIds };
+}
+
+function toReusedMemberResult(entry: SelectiveRerunPlanEntry): SelectiveRerunMemberResult {
+  const run = entry.previousRun;
+  const meta = run?.metadata;
+  return {
+    memberId: entry.member.id,
+    name: entry.member.name,
+    role: entry.member.role,
+    action: "reused",
+    reason: "settled",
+    ...(run?.id ? { subagentId: run.id } : {}),
+    status: run?.status && run.status !== "unknown" ? run.status : "completed",
+    ...(meta?.providerId ? { providerId: meta.providerId } : {}),
+    ...(meta?.modelId ? { modelId: meta.modelId } : {}),
+    ...(meta?.catalogModelId ? { catalogModelId: meta.catalogModelId } : {}),
+    summary: run?.summary ?? null,
+    error: run?.error ?? null,
+    ...(meta?.usage ? { usage: meta.usage } : {}),
+    ...(meta?.pricingStatus ? { pricingStatus: meta.pricingStatus } : {}),
+    ...(meta?.estimatedCostUsd !== undefined ? { estimatedCostUsd: meta.estimatedCostUsd } : {}),
+  };
+}
+
+function buildMemberRerunPrompt(params: {
+  entry: SelectiveRerunPlanEntry;
+  instruction?: string | undefined;
+  outputsByMemberId: ReadonlyMap<
+    string,
+    { name: string; role: string; summary: string; reused: boolean }
+  >;
+}): string {
+  const { entry, instruction, outputsByMemberId } = params;
+  const sections: string[] = [
+    `You are "${entry.member.name}" (${entry.member.role}, type: ${entry.member.typeName}).`,
+    `Objective: ${entry.member.objective}`,
+    `Selective re-execution reason: ${entry.reason}.`,
+  ];
+
+  if (instruction?.trim()) {
+    sections.push(`Reviewer / user correction:\n${instruction.trim()}`);
+  }
+
+  if (entry.previousRun) {
+    const priorNote =
+      entry.previousRun.error?.trim() ||
+      entry.previousRun.summary?.trim() ||
+      `Prior status: ${entry.previousRun.status}`;
+    sections.push(`Previous attempt (${entry.previousRun.status}):\n${priorNote}`);
+  }
+
+  const handoffIds = entry.member.handoffFrom ?? [];
+  if (handoffIds.length > 0) {
+    const handoffLines = handoffIds.map((depId) => {
+      const dep = outputsByMemberId.get(depId);
+      if (!dep) return `- ${depId}: (no output available)`;
+      const tag = dep.reused ? "preserved settled sibling" : "freshly re-executed";
+      return `- ${dep.name} (${dep.role}, ${tag}):\n${dep.summary}`;
+    });
+    sections.push(`Upstream handoffs:\n${handoffLines.join("\n")}`);
+  }
+
+  sections.push(
+    "Provide a concise, grounded, updated finding addressing your objective and any correction above."
+  );
+  return sections.join("\n\n");
+}
+
+function buildVerifierPrompt(params: {
+  teamPreset: TeamPreset;
+  instruction?: string | undefined;
+  reusedMembers: readonly SelectiveRerunMemberResult[];
+  rerunMembers: readonly SelectiveRerunMemberResult[];
+}): string {
+  const { teamPreset, instruction, reusedMembers, rerunMembers } = params;
+  const lines: string[] = [
+    `Team "${teamPreset.name}" completed a selective re-execution.`,
+    "Synthesize and verify the updated team conclusion using the freshly re-executed specialist outputs together with the preserved settled siblings.",
+  ];
+  if (instruction?.trim()) {
+    lines.push(`User correction / focus:\n${instruction.trim()}`);
+  }
+  if (reusedMembers.length > 0) {
+    lines.push(
+      "Preserved settled siblings (unchanged, not re-run):\n" +
+        reusedMembers
+          .map((m) => `- ${m.name} (${m.role}): ${m.summary?.trim() || "(no summary)"}`)
+          .join("\n")
+    );
+  }
+  lines.push(
+    "Freshly re-executed members:\n" +
+      rerunMembers
+        .map(
+          (m) =>
+            `- ${m.name} (${m.role}, reason=${m.reason}, status=${m.status}): ${m.summary?.trim() || m.error?.trim() || "(no output)"}`
+        )
+        .join("\n")
+  );
+  lines.push(
+    "Return a clear, verified conclusion noting what changed from the re-executed members and confirming consistency with the settled siblings."
+  );
+  return lines.join("\n\n");
+}
+
+export interface ExecuteSelectiveRerunParams {
+  userId: string;
+  conversationId: string;
+  parentRunId: string;
+  teamPreset: TeamPreset;
+  plan: SelectiveRerunPlan;
+  /** Validated in-memory BYOK routes resolved via `resolveTeamPresetMemberCredentials`. */
+  routesByMemberId: ReadonlyMap<string, ResolvedTeamMemberRoute>;
+  /** Validated in-memory BYOK credential for the lead verifier/synthesis call. */
+  leadModel: {
+    modelId: string;
+    customModel?: string | undefined;
+    customProvider?: ProviderId | undefined;
+    effort?: string | undefined;
+    apiKey: string;
+    baseUrl?: string | undefined;
+  };
+  instruction?: string | undefined;
+  subagentRunRepository: SubagentRunRepository;
+  signal?: AbortSignal | undefined;
+}
+
+/**
+ * Executes only the members in `plan.rerunOrder` (in topological handoff order) using
+ * freshly resolved BYOK credentials, persists each new attempt in `subagent_runs`, and
+ * runs one dependent verifier/synthesis conclusion call. Settled siblings are never called
+ * or re-billed.
+ */
+export async function executeSelectiveRerun(
+  params: ExecuteSelectiveRerunParams
+): Promise<SelectiveRerunResponse> {
+  const {
+    userId,
+    conversationId,
+    parentRunId,
+    teamPreset,
+    plan,
+    routesByMemberId,
+    leadModel,
+    instruction,
+    subagentRunRepository,
+    signal,
+  } = params;
+
+  const reusedResults = plan.reusedMembers.map(toReusedMemberResult);
+
+  if (plan.rerunOrder.length === 0) {
+    return {
+      conversationId,
+      teamPresetId: teamPreset.id,
+      parentRunId,
+      rerunMembers: [],
+      reusedMembers: reusedResults,
+      verifierConclusion: null,
+      reexecutedCount: 0,
+      reusedCount: reusedResults.length,
+    };
+  }
+
+  // Track latest outputs per member ID so downstream re-runs receive both preserved
+  // settled sibling outputs and freshly re-executed upstream outputs.
+  const outputsByMemberId = new Map<
+    string,
+    { name: string; role: string; summary: string; reused: boolean }
+  >();
+  for (const reused of plan.reusedMembers) {
+    outputsByMemberId.set(reused.member.id, {
+      name: reused.member.name,
+      role: reused.member.role,
+      summary: reused.previousRun?.summary?.trim() || "(settled without summary)",
+      reused: true,
+    });
+  }
+
+  const rerunResults: SelectiveRerunMemberResult[] = [];
+
+  for (const entry of plan.rerunOrder) {
+    const route = routesByMemberId.get(entry.member.id);
+    if (!route) {
+      throw new Error(
+        `Missing validated BYOK route for team member "${entry.member.name}" (${entry.member.id}).`
+      );
+    }
+
+    const subagentId = `rerun-${randomUUID().slice(0, 12)}`;
+    const startedAt = Date.now();
+    const prompt = buildMemberRerunPrompt({ entry, instruction, outputsByMemberId });
+    const systemInstruction = `You are a specialist member (${entry.member.role}) of team "${teamPreset.name}". Deliver accurate, concise findings for your assigned objective.`;
+
+    const modelIdForCall = route.catalogModelId ?? "custom-model";
+    try {
+      const generated = await generateMultiProviderChat({
+        modelId: modelIdForCall,
+        ...(route.catalogModelId
+          ? {}
+          : { customModel: route.upstreamModelId, customProvider: route.providerId }),
+        messages: [{ role: "user", content: prompt }],
+        systemInstruction,
+        effort: leadModel.effort,
+        injectedApiKey: route.apiKey,
+        injectedBaseUrl: route.baseUrl,
+        signal,
+      });
+
+      const finishedAt = Date.now();
+      const accounting = calculateCallCostAccounting({
+        modelId: generated.modelUsed,
+        catalogModelId: route.catalogModelId,
+        providerId: route.providerId,
+        inputTokens: generated.usage?.inputTokens,
+        outputTokens: generated.usage?.outputTokens,
+        totalTokens: generated.usage?.totalTokens,
+      });
+
+      // Persist the new attempt without ever storing route credentials in metadata.
+      await subagentRunRepository.upsertRun(userId, {
+        id: subagentId,
+        conversationId,
+        parentRunId,
+        parentAgentId: entry.previousRun?.id ?? null,
+        role: entry.member.role,
+        typeName: entry.member.typeName,
+        objective: entry.member.objective,
+        status: "completed",
+        summary: generated.text,
+        messages: [
+          { role: "user", content: prompt, createdAt: startedAt },
+          { role: "assistant", content: generated.text, createdAt: finishedAt },
+        ],
+        startedAt,
+        updatedAt: finishedAt,
+        finishedAt,
+        metadata: {
+          teamPresetId: teamPreset.id,
+          teamMemberId: entry.member.id,
+          providerId: route.providerId,
+          modelId: generated.modelUsed,
+          ...(route.catalogModelId ? { catalogModelId: route.catalogModelId } : {}),
+          usage: accounting.usage,
+          pricingStatus: accounting.pricingStatus,
+          ...(accounting.pricingVersion ? { pricingVersion: accounting.pricingVersion } : {}),
+          ...(accounting.estimatedCostUsd !== undefined
+            ? { estimatedCostUsd: accounting.estimatedCostUsd }
+            : {}),
+          ...(accounting.unpricedTokens > 0 ? { unpricedTokens: accounting.unpricedTokens } : {}),
+          contextManifest: {
+            ...(entry.member.workspaceMode ? { workspaceMode: entry.member.workspaceMode } : {}),
+            ...(entry.member.handoffFrom?.length ? { handoffFrom: entry.member.handoffFrom } : {}),
+            delegatedInstruction: (instruction?.trim() || entry.member.objective).slice(0, 4_000),
+          },
+        },
+      });
+
+      outputsByMemberId.set(entry.member.id, {
+        name: entry.member.name,
+        role: entry.member.role,
+        summary: generated.text,
+        reused: false,
+      });
+
+      rerunResults.push({
+        memberId: entry.member.id,
+        name: entry.member.name,
+        role: entry.member.role,
+        action: "rerun",
+        reason: entry.reason,
+        subagentId,
+        ...(entry.previousRun?.id ? { previousSubagentId: entry.previousRun.id } : {}),
+        status: "completed",
+        providerId: route.providerId,
+        modelId: generated.modelUsed,
+        ...(route.catalogModelId ? { catalogModelId: route.catalogModelId } : {}),
+        summary: generated.text,
+        error: null,
+        usage: accounting.usage,
+        pricingStatus: accounting.pricingStatus,
+        ...(accounting.estimatedCostUsd !== undefined
+          ? { estimatedCostUsd: accounting.estimatedCostUsd }
+          : {}),
+      });
+    } catch (error) {
+      const finishedAt = Date.now();
+      const message = error instanceof Error ? error.message : String(error ?? "Execution failed");
+      await subagentRunRepository.upsertRun(userId, {
+        id: subagentId,
+        conversationId,
+        parentRunId,
+        parentAgentId: entry.previousRun?.id ?? null,
+        role: entry.member.role,
+        typeName: entry.member.typeName,
+        objective: entry.member.objective,
+        status: "failed",
+        error: message.slice(0, 1_000),
+        startedAt,
+        updatedAt: finishedAt,
+        finishedAt,
+        metadata: {
+          teamPresetId: teamPreset.id,
+          teamMemberId: entry.member.id,
+          providerId: route.providerId,
+          modelId: route.upstreamModelId,
+          ...(route.catalogModelId ? { catalogModelId: route.catalogModelId } : {}),
+        },
+      });
+      throw error;
+    }
+  }
+
+  // Run one dependent verifier/synthesis conclusion call combining preserved settled
+  // siblings with the freshly re-executed members.
+  const verifierPrompt = buildVerifierPrompt({
+    teamPreset,
+    instruction,
+    reusedMembers: reusedResults,
+    rerunMembers: rerunResults,
+  });
+  const verifierGenerated = await generateMultiProviderChat({
+    modelId: leadModel.modelId,
+    ...(leadModel.customModel ? { customModel: leadModel.customModel } : {}),
+    ...(leadModel.customProvider ? { customProvider: leadModel.customProvider } : {}),
+    messages: [{ role: "user", content: verifierPrompt }],
+    systemInstruction:
+      "You are the team verifier and synthesizer. Reconcile freshly re-executed specialist outputs with preserved settled siblings into one clear, verified conclusion.",
+    effort: leadModel.effort,
+    injectedApiKey: leadModel.apiKey,
+    injectedBaseUrl: leadModel.baseUrl,
+    signal,
+  });
+
+  return {
+    conversationId,
+    teamPresetId: teamPreset.id,
+    parentRunId,
+    rerunMembers: rerunResults,
+    reusedMembers: reusedResults,
+    verifierConclusion: verifierGenerated.text,
+    reexecutedCount: rerunResults.length,
+    reusedCount: reusedResults.length,
+  };
+}
