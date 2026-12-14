@@ -28,7 +28,6 @@ import { SwarmDependencyGraph } from "./SwarmDependencyGraph";
 const SWARM_VIEWS: ReadonlyArray<{ value: SwarmView; label: string }> = [
   { value: "list", label: "List" },
   { value: "graph", label: "Graph" },
-  { value: "split", label: "Split" },
 ];
 
 interface AgentSwarmPanelProps {
@@ -224,6 +223,8 @@ export function AgentSwarmPanel({
   const [localInspectorAgentId, setLocalInspectorAgentId] = useState<string | null>(null);
   // The compact list stays the default; the graph is an optional view of the same agents.
   const [view, setView] = useState<SwarmView>("list");
+  const hasDependencyGraph = swarm.agents.some((agent) => (agent.handoffFrom?.length ?? 0) > 0);
+  const activeView: SwarmView = hasDependencyGraph ? view : "list";
   const inspectorTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [rerunOpen, setRerunOpen] = useState(false);
   const [selectedRerunPresetId, setSelectedRerunPresetId] = useState<string>(
@@ -485,7 +486,7 @@ export function AgentSwarmPanel({
           </button>
           <div className="chat-activity-collapse" data-open={isExpanded} aria-hidden={!isExpanded}>
             <div>
-              {swarm.agents.length > 1 && (
+              {swarm.agents.length > 1 && hasDependencyGraph && (
                 <div
                   role="group"
                   aria-label="Subagent view"
@@ -499,10 +500,10 @@ export function AgentSwarmPanel({
                       key={option.value}
                       type="button"
                       data-testid={`swarm-view-${option.value}`}
-                      aria-pressed={view === option.value}
+                      aria-pressed={activeView === option.value}
                       onClick={() => setView(option.value)}
                       className={`inline-flex h-6 items-center rounded-full border px-2 text-[11px] font-medium transition-colors cursor-pointer ${
-                        view === option.value
+                        activeView === option.value
                           ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-white"
                           : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-transparent text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#171717)]"
                       }`}
@@ -512,11 +513,8 @@ export function AgentSwarmPanel({
                   ))}
                 </div>
               )}
-              <div
-                data-swarm-view={view}
-                className={view === "split" ? "grid gap-3 md:grid-cols-2" : undefined}
-              >
-                {view !== "graph" && (
+              <div data-swarm-view={activeView}>
+                {activeView === "list" && (
                   <ul
                     className="space-y-1.5 pt-1.5"
                     aria-label="Subagents"
@@ -574,16 +572,6 @@ export function AgentSwarmPanel({
                               >
                                 {agent.name}
                               </span>
-                              <span
-                                data-testid="chat-agent-status-pill"
-                                className="inline-flex h-5 shrink-0 items-center gap-1 rounded-full bg-white px-2 text-[11px] font-[500] text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className={`h-1.5 w-1.5 rounded-full ${BUCKET_DOT_CLASSES[bucket]}`}
-                                />
-                                {WORKSPACE_BUCKET_LABELS[bucket]}
-                              </span>
                               {modelTag && (
                                 <span
                                   data-testid="chat-agent-model-tag"
@@ -613,15 +601,27 @@ export function AgentSwarmPanel({
                                   {toolSummary.grounded} succeeded
                                 </span>
                               ) : null}
-                              {agent.usage ? (
+                              <span className="ml-auto flex shrink-0 items-center gap-2">
+                                {agent.usage ? (
+                                  <span
+                                    data-testid="chat-agent-token-badge"
+                                    title={agentUsageTitle(agent)}
+                                    className="shrink-0 text-[11px] font-[440] tabular-nums text-[var(--text-muted,#808080)]"
+                                  >
+                                    {formatCompactTokens(agent.usage.totalTokens)}
+                                  </span>
+                                ) : null}
                                 <span
-                                  data-testid="chat-agent-token-badge"
-                                  title={agentUsageTitle(agent)}
-                                  className="ml-auto shrink-0 text-[11px] font-[440] tabular-nums text-[var(--text-muted,#808080)]"
+                                  data-testid="chat-agent-status-pill"
+                                  className="inline-flex h-5 shrink-0 items-center gap-1.5 text-[11px] font-[500] text-[var(--text-weak,#5c5c5c)]"
                                 >
-                                  {formatCompactTokens(agent.usage.totalTokens)}
+                                  <span
+                                    aria-hidden="true"
+                                    className={`h-1.5 w-1.5 rounded-full ${BUCKET_DOT_CLASSES[bucket]}`}
+                                  />
+                                  {WORKSPACE_BUCKET_LABELS[bucket]}
                                 </span>
-                              ) : null}
+                              </span>
                             </div>
                             <div
                               data-component="task-tool-action"
@@ -659,7 +659,7 @@ export function AgentSwarmPanel({
                     })}
                   </ul>
                 )}
-                {view !== "list" && (
+                {activeView === "graph" && (
                   <SwarmDependencyGraph
                     agents={swarm.agents}
                     activeAgentId={activeInspectorAgentId}

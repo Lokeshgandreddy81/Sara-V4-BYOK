@@ -1,6 +1,6 @@
 import type { ChatSubagentNode } from "@charan-interiors/contracts";
 
-export type SwarmView = "list" | "graph" | "split";
+export type SwarmView = "list" | "graph";
 
 export interface SwarmGraphNode {
   id: string;

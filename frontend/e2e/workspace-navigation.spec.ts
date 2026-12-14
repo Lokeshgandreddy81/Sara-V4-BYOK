@@ -442,19 +442,19 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
     ["finished", "child-finished"],
     ["active", "child-active"],
   ] as const) {
-    await section.getByTestId(`workspace-filter-${filter}`).click();
+    await section.getByTestId("workspace-status-filter").selectOption(filter);
     await expect(page.getByTestId("workspace-session-row")).toHaveCount(1);
     await expect(sessionRow(page, childId)).toBeVisible();
   }
 
   // Project filter composes with the status filter.
-  await section.getByTestId("workspace-filter-all").click();
+  await section.getByTestId("workspace-status-filter").selectOption("all");
   await section.getByTestId("workspace-project-filter").selectOption("proj-beta");
   await expect(page.getByTestId("workspace-session-row")).toHaveCount(2);
   await expect(sessionRow(page, "child-active")).toHaveCount(0);
 
   // Opening a filtered row deep-links to the exact child and opens its detail pane.
-  await section.getByTestId("workspace-filter-interrupted").click();
+  await section.getByTestId("workspace-status-filter").selectOption("interrupted");
   await sessionRow(page, "child-interrupted").click();
   const drawer = page.getByTestId("agent-inspector-drawer");
   await expect(drawer).toBeVisible();
@@ -505,6 +505,7 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   expect(calls.retry[0]!.message).toMatch(/Retry your assignment/);
 
   // Branch creates a new conversation and navigates to it.
+  await drawer.getByTestId("inspector-actions-menu-trigger").click();
   await drawer.getByTestId("branch-agent-button").click();
   await expect.poll(() => calls.branch).toEqual(["child-interrupted"]);
   await expect(page).toHaveURL(/conversation=conv-branch/);

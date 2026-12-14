@@ -241,7 +241,9 @@ export function AttemptHistorySection({
                 <span className="shrink-0 font-medium tabular-nums text-[var(--text-strong,#161616)]">
                   #{attempt.attemptNumber} {ATTEMPT_KIND_LABELS[attempt.kind]}
                 </span>
-                <span className={PILL}>{attempt.status.replaceAll("_", " ")}</span>
+                <span className="shrink-0 text-[11px] font-medium text-[var(--text-muted,#808080)]">
+                  {attempt.status.replaceAll("_", " ")}
+                </span>
                 {tag ? <span className="truncate text-[11px] text-neutral-500">{tag}</span> : null}
                 <span className="ml-auto shrink-0 text-[11px] tabular-nums text-[var(--text-muted,#808080)]">
                   <Timestamp value={attempt.startedAt} />
