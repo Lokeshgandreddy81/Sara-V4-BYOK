@@ -169,6 +169,7 @@ async function call(
     query?: Record<string, string>;
     body?: Record<string, unknown>;
     uid?: string | null;
+    headers?: Record<string, string>;
   } = {}
 ) {
   const result: { statusCode: number; body: Record<string, unknown> } = {
@@ -192,7 +193,7 @@ async function call(
       params: input.params ?? {},
       query: input.query ?? {},
       body: input.body ?? {},
-      headers: {},
+      headers: input.headers ?? {},
       ...(uid ? { principal: { uid } } : {}),
     } as unknown as Request,
     res
@@ -554,5 +555,45 @@ test("handleListWorkspaceApprovals groups permission prompts and patch reviews, 
   } finally {
     coord.dispose();
     intruderCoord.dispose();
+  }
+});
+
+test("a signed-in session cannot resolve another owner's prompt through dev header auth", async (t) => {
+  const previous = process.env["ALLOW_DEV_HEADER_AUTH"];
+  process.env["ALLOW_DEV_HEADER_AUTH"] = "true";
+  t.after(() => {
+    if (previous === undefined) delete process.env["ALLOW_DEV_HEADER_AUTH"];
+    else process.env["ALLOW_DEV_HEADER_AUTH"] = previous;
+  });
+  let permissionId = "";
+  const coord = createRunPermissionCoordinator({
+    runId: "run-dev-header",
+    ownerId: "victim",
+    steerToken: "victim-secret",
+    onAskPermission: (req) => {
+      permissionId = req.id;
+    },
+  });
+  try {
+    const pending = coord.evaluateToolCall("Bash", { command: "npm run lint" });
+    assert.ok(permissionId);
+    // The header names the victim as owner, but the verified session belongs to someone else.
+    const spoofed = await call(handleResolvePermission, {
+      uid: "attacker",
+      headers: { "x-user-id": "victim" },
+      params: { runId: "run-dev-header", permissionId },
+      body: { approved: true },
+    });
+    assert.equal(spoofed.statusCode, 403);
+    // The owner's own session still resolves it without a steer token.
+    const own = await call(handleResolvePermission, {
+      uid: "victim",
+      params: { runId: "run-dev-header", permissionId },
+      body: { approved: false },
+    });
+    assert.equal(own.statusCode, 200);
+    assert.equal((await pending).decision, "deny");
+  } finally {
+    coord.dispose();
   }
 });

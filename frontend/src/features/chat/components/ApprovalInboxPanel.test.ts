@@ -3,11 +3,8 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { WorkspaceApprovalItem } from "@charan-interiors/contracts";
-import {
-  ApprovalInboxPanel,
-  formatApprovalDestination,
-  formatApprovalSpend,
-} from "./ApprovalInboxPanel";
+import { ApprovalInboxPanel } from "./ApprovalInboxPanel";
+import { formatApprovalDestination, formatApprovalSpend } from "../state/approvalInbox";
 
 const PERMISSION_ITEM: WorkspaceApprovalItem = {
   id: "perm:run-1:perm-1",

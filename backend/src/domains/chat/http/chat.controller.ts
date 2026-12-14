@@ -1069,7 +1069,11 @@ export async function handleResolvePermission(req: Request, res: Response): Prom
   }
 
   const identity = getRequestIdentity(req);
-  const authenticatedBySession = Boolean(req.principal?.uid);
+  // A verified session stands in for the steer token only when it is the run owner's own
+  // session; with dev header auth the owner ID can come from a header instead.
+  const authenticatedBySession = Boolean(
+    req.principal?.uid && req.principal.uid === identity.userId
+  );
   const steerToken = readHeaderValue(req, "x-chat-run-token");
   // Verify active-run steer token when provided or when the caller lacks a signed-in session.
   if (
