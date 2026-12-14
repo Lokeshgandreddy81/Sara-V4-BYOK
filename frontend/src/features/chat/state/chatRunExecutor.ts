@@ -323,6 +323,19 @@ function printDevTimingReport() {
   }
 }
 
+export function stripSupersededTrailingUserMessages(
+  messages: readonly ChatMessage[]
+): ChatMessage[] {
+  let end = messages.length;
+  while (end > 0) {
+    const candidate = messages[end - 1];
+    if (!candidate || candidate.role !== "user") break;
+    if (candidate.attachments?.length || candidate.quotes?.length) break;
+    end -= 1;
+  }
+  return end === messages.length ? [...messages] : messages.slice(0, end);
+}
+
 export function findReusableUnansweredUserMessage(params: {
   priorMessages: readonly ChatMessage[];
   text: string;
@@ -867,15 +880,16 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     }
     const body = JSON.stringify({
       ...(targetId ? { conversationId: targetId } : {}),
-      messages: (reusingLastUserMessage ? priorMessages : [...priorMessages, userMessage]).map(
-        (message) => ({
-          role: message.role,
-          content: message.quotes?.length
-            ? buildPromptWithQuotes(message.content, message.quotes)
-            : message.content,
-          ...(message.sequence !== undefined ? { sequence: message.sequence } : {}),
-        })
-      ),
+      messages: (reusingLastUserMessage
+        ? priorMessages
+        : [...stripSupersededTrailingUserMessages(priorMessages), userMessage]
+      ).map((message) => ({
+        role: message.role,
+        content: message.quotes?.length
+          ? buildPromptWithQuotes(message.content, message.quotes)
+          : message.content,
+        ...(message.sequence !== undefined ? { sequence: message.sequence } : {}),
+      })),
       context: {
         docTitle,
         projectFiles: chatAttachmentsForContext(attachments),

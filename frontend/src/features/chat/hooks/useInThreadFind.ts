@@ -191,6 +191,13 @@ export function useInThreadFind(options: UseInThreadFindOptions): UseInThreadFin
         }
         if (document.querySelector('[data-benchmark-modal="open"]')) return;
         if (document.querySelector('[data-roadmap-detail-open="true"]')) return;
+        if (
+          document.querySelector(
+            '[role="dialog"][aria-modal="true"], [data-testid="branched-chat-side-pane"], [data-testid="agent-inspector-drawer"]'
+          )
+        ) {
+          return;
+        }
         if (activeView !== "chat") {
           e.stopPropagation();
           onSidebarBack();

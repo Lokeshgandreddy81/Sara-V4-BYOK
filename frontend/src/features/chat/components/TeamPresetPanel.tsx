@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronDown, X } from "lucide-react";
+import { X } from "lucide-react";
+import { SharpSelectDropdown } from "./SharpSelectDropdown";
 import {
   PROVIDER_CATALOG,
   TEAM_PRESET_MEMBER_TYPES,
@@ -22,115 +23,6 @@ import {
   type TeamPresetDraft,
   type TeamPresetMemberDraft,
 } from "../state/teamPresets";
-
-interface SharpSelectOption {
-  value: string;
-  label: string;
-}
-
-function SharpSelectDropdown({
-  value,
-  options,
-  onChange,
-  ariaLabel,
-  testId,
-}: {
-  value: string;
-  options: SharpSelectOption[];
-  onChange: (value: string) => void;
-  ariaLabel: string;
-  testId: string;
-}) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const handlePointerDown = (event: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handlePointerDown);
-    window.addEventListener("keydown", handleKeyDown, true);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      window.removeEventListener("keydown", handleKeyDown, true);
-    };
-  }, [open]);
-
-  const activeLabel = options.find((opt) => opt.value === value)?.label ?? options[0]?.label ?? "";
-
-  return (
-    <div ref={rootRef} className="relative mt-1">
-      <button
-        type="button"
-        aria-label={ariaLabel}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        data-testid={testId}
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-left text-[12px] text-[var(--text-strong,#161616)] hover:border-neutral-400 focus:border-neutral-900 focus:outline-none"
-      >
-        <span className="truncate">{activeLabel}</span>
-        <ChevronDown
-          size={12}
-          strokeWidth={1.8}
-          aria-hidden="true"
-          className={`shrink-0 text-[var(--text-muted,#808080)] transition-transform ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-      {open && (
-        <div
-          role="listbox"
-          aria-label={ariaLabel}
-          className="absolute left-0 right-0 top-[calc(100%+4px)] z-50 max-h-56 overflow-y-auto rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] p-1 shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
-        >
-          {options.map((opt) => {
-            const isSelected = opt.value === value;
-            return (
-              <button
-                key={opt.value || "__empty__"}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                data-option-value={opt.value}
-                onClick={() => {
-                  onChange(opt.value);
-                  setOpen(false);
-                }}
-                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[3px] border-0 px-2 py-1.5 text-left text-[12px] transition-colors focus:outline-none ${
-                  isSelected
-                    ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
-                    : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                }`}
-              >
-                <span className="truncate">{opt.label}</span>
-                {isSelected && (
-                  <Check
-                    size={12}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                    className="shrink-0 text-[var(--text-strong,#161616)]"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export interface TeamPresetPanelProps {
   presets: readonly TeamPreset[];
@@ -262,12 +154,14 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
     if (!draft) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
         setDraft(null);
         setValidationError(null);
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown, true);
+    return () => document.removeEventListener("keydown", handleKeyDown, true);
   }, [draft]);
 
   return (

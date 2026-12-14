@@ -733,6 +733,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
         if (modelHoverCard) {
           setModelHoverCard(null);
         } else if (activeSubmenu) {

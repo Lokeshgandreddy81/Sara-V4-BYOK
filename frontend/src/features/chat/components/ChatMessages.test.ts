@@ -394,6 +394,7 @@ test("sent user messages render inline visible Edit, Revert, and Copy controls w
     createElement(ChatMessages, {
       messages: [
         { id: "u-first", role: "user", content: "First prompt" },
+        { id: "a-first", role: "assistant", content: "Could you clarify?" },
         { id: "u-second", role: "user", content: "Clarification answers" },
       ],
       isThinking: false,
@@ -411,4 +412,32 @@ test("sent user messages render inline visible Edit, Revert, and Copy controls w
   assert.doesNotMatch(markup, /sm:opacity-0 sm:group-hover\/user-msg:opacity-100/);
   assert.doesNotMatch(markup, /sm:absolute sm:right-0 sm:top-full/);
   assert.doesNotMatch(markup, /-mt-3/);
+});
+
+test("ChatMessages collapses consecutive unanswered user prompts even when wording differs", async () => {
+  registerHooks({
+    load(url, context, nextLoad) {
+      if (url.endsWith("katex/dist/katex.min.css")) {
+        return { format: "module", source: "export default {};", shortCircuit: true };
+      }
+      return nextLoad(url, context);
+    },
+  });
+  const { ChatMessages } = await import("./ChatMessages.js");
+  const markup = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [
+        { id: "u-1", role: "user", content: "explain in multistep what is cpu scheduling ?" },
+        { id: "u-2", role: "user", content: "tell me about cpu scheduling" },
+        { id: "u-3", role: "user", content: "tell me about cpu scheduling" },
+      ],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+    })
+  );
+
+  assert.equal(markup.match(/data-message-role="user"/g)?.length, 1);
+  assert.doesNotMatch(markup, /explain in multistep what is cpu scheduling/);
+  assert.match(markup, /tell me about cpu scheduling/);
 });

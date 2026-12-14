@@ -136,7 +136,7 @@ import {
   updateWorkspaceSearch,
 } from "../state/workspaceNavigation";
 import { buildPatchRevisionPrompt } from "../state/patchRevision";
-import { resumeActiveChatRun } from "../state/chatRunExecutor";
+import { resumeActiveChatRun, stripSupersededTrailingUserMessages } from "../state/chatRunExecutor";
 import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
 import {
   type ChatAttachmentFile,
@@ -2272,14 +2272,17 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     workspaceSessions,
   ]);
 
-  // Mirror the open child in the URL so a reload reopens it.
-  const lastSyncedChildRef = useRef<string | null>(null);
+  // Mirror the active conversation and open child in the URL so a reload reopens them.
+  const lastSyncedChildRef = useRef<{ conversationId: string; childId: string | null }>({
+    conversationId: "",
+    childId: null,
+  });
   useEffect(() => {
     if (pendingChildOpen) return;
     const childId = inspectedSubagent?.agentId ?? null;
     const previous = lastSyncedChildRef.current;
-    if (childId === previous) return;
-    lastSyncedChildRef.current = childId;
+    if (childId === previous.childId && activeConversationId === previous.conversationId) return;
+    lastSyncedChildRef.current = { conversationId: activeConversationId, childId };
     if (!activeConversationId || isTemporaryChat || isDraftConversationId(activeConversationId)) {
       return;
     }
@@ -3276,7 +3279,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         ...prev,
         [sessionKey]: recordUserEditBranch(prev[sessionKey] ?? [], currentMessages, messageIndex),
       }));
-      const priorMessages = currentMessages.slice(0, messageIndex);
+      const priorMessages = stripSupersededTrailingUserMessages(
+        currentMessages.slice(0, messageIndex)
+      );
       if (isTemporaryChat) {
         setTemporaryMessages(priorMessages);
       } else if (activeConversation) {
@@ -3928,7 +3933,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     <div
                       role="menu"
                       aria-label="Session actions"
-                      className="absolute left-0 top-full mt-1.5 w-52 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none"
+                      className="absolute left-0 top-full mt-1.5 w-52 rounded-[4px] border-0 bg-[var(--surface-base,#ffffff)] p-0.5 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none"
                     >
                       <button
                         type="button"
@@ -3938,7 +3943,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           setRenameTitleDraft(activeConversation.title || "");
                           setIsRenamingTitle(true);
                         }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                       >
                         <Pencil
                           size={13}
@@ -3956,7 +3961,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             const lastMsg = currentMessages[currentMessages.length - 1];
                             if (lastMsg) void handleForkFromMessage(lastMsg.id);
                           }}
-                          className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                          className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                         >
                           <GitFork
                             size={13}
@@ -3977,7 +3982,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             "info"
                           );
                         }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                       >
                         <Pin
                           size={13}
@@ -3987,7 +3992,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         <span>{activeConversation.isPinned ? "Unpin session" : "Pin session"}</span>
                       </button>
                       <div
-                        className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                        className="my-0.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
                         role="separator"
                       />
                       <button
@@ -3998,7 +4003,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           handleArchiveConversation(activeConversation.id);
                           pushToast("Session archived", "info");
                         }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                       >
                         <Archive
                           size={13}
@@ -4611,7 +4616,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         const sessionKey = isTemporaryChat
                           ? "__temporary__"
                           : activeConversation?.id || "__temporary__";
-                        const priorMessages = currentMessages.slice(0, targetIndex);
+                        const priorMessages = stripSupersededTrailingUserMessages(
+                          currentMessages.slice(0, targetIndex)
+                        );
                         setRevertStackBySession((prev) => {
                           const entry = prev[sessionKey] ?? { undo: [], redo: [] };
                           return {
@@ -4976,102 +4983,106 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           const canRedo = Boolean(stack && stack.redo.length > 0);
                           if (!canUndo && !canRedo) return null;
                           return (
-                            <div
-                              data-testid="chat-revert-banner"
-                              className="chat-composer-column mb-2 flex w-full items-center justify-between gap-2 rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-1.5 text-[12px] text-[var(--text-weak,#5c5c5c)]"
-                            >
-                              <span className="truncate">
-                                {canUndo
-                                  ? `Reverted ${stack!.undo.length} ${stack!.undo.length === 1 ? "turn" : "turns"}`
-                                  : "Restored reverted turn"}
-                              </span>
-                              <div className="flex shrink-0 items-center gap-1.5">
-                                {canUndo && (
+                            <div className="chat-composer-column mb-2 flex items-center justify-start">
+                              <div
+                                data-testid="chat-revert-banner"
+                                className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.09))] bg-[var(--surface-base,#ffffff)] py-1 pl-3 pr-1.5 text-[11.5px] leading-4 text-[var(--text-weak,#5c5c5c)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                              >
+                                <span className="truncate font-medium">
+                                  {canUndo
+                                    ? stack!.undo.length === 1
+                                      ? "Reverted"
+                                      : `Reverted (${stack!.undo.length})`
+                                    : "Restored"}
+                                </span>
+                                <div className="flex shrink-0 items-center gap-1">
+                                  {canUndo && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const top = stack!.undo[stack!.undo.length - 1];
+                                        if (!top) return;
+                                        setRevertStackBySession((prev) => ({
+                                          ...prev,
+                                          [sessionKey]: {
+                                            undo: stack!.undo.slice(0, -1),
+                                            redo: [
+                                              ...stack!.redo,
+                                              { messages: currentMessages, prompt: top.prompt },
+                                            ],
+                                          },
+                                        }));
+                                        if (isTemporaryChat) setTemporaryMessages(top.messages);
+                                        else if (activeConversation) {
+                                          setConversations((prev) =>
+                                            prev.map((c) =>
+                                              c.id === activeConversation.id
+                                                ? { ...c, messages: top.messages }
+                                                : c
+                                            )
+                                          );
+                                        }
+                                        setComposerDraftPrompt("");
+                                        setComposerDraftNonce((n) => n + 1);
+                                        pushToast("Turn restored", "success");
+                                      }}
+                                      className="inline-flex items-center gap-1 rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-neutral-200/80 transition-colors cursor-pointer"
+                                    >
+                                      <Undo2 size={11} strokeWidth={1.8} />
+                                      <span>Unrevert</span>
+                                    </button>
+                                  )}
+                                  {canRedo && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const top = stack!.redo[stack!.redo.length - 1];
+                                        if (!top) return;
+                                        setRevertStackBySession((prev) => ({
+                                          ...prev,
+                                          [sessionKey]: {
+                                            undo: [
+                                              ...stack!.undo,
+                                              { messages: currentMessages, prompt: top.prompt },
+                                            ],
+                                            redo: stack!.redo.slice(0, -1),
+                                          },
+                                        }));
+                                        if (isTemporaryChat) setTemporaryMessages(top.messages);
+                                        else if (activeConversation) {
+                                          setConversations((prev) =>
+                                            prev.map((c) =>
+                                              c.id === activeConversation.id
+                                                ? { ...c, messages: top.messages }
+                                                : c
+                                            )
+                                          );
+                                        }
+                                        setComposerDraftPrompt(top.prompt);
+                                        setComposerDraftNonce((n) => n + 1);
+                                      }}
+                                      className="inline-flex items-center gap-1 rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-neutral-200/80 transition-colors cursor-pointer"
+                                    >
+                                      <Redo2 size={11} strokeWidth={1.8} />
+                                      <span>Redo</span>
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
+                                    aria-label="Dismiss revert history"
                                     onClick={() => {
-                                      const top = stack!.undo[stack!.undo.length - 1];
-                                      if (!top) return;
-                                      setRevertStackBySession((prev) => ({
-                                        ...prev,
-                                        [sessionKey]: {
-                                          undo: stack!.undo.slice(0, -1),
-                                          redo: [
-                                            ...stack!.redo,
-                                            { messages: currentMessages, prompt: top.prompt },
-                                          ],
-                                        },
-                                      }));
-                                      if (isTemporaryChat) setTemporaryMessages(top.messages);
-                                      else if (activeConversation) {
-                                        setConversations((prev) =>
-                                          prev.map((c) =>
-                                            c.id === activeConversation.id
-                                              ? { ...c, messages: top.messages }
-                                              : c
-                                          )
-                                        );
-                                      }
-                                      setComposerDraftPrompt("");
-                                      setComposerDraftNonce((n) => n + 1);
-                                      pushToast("Turn restored", "success");
+                                      void commitPendingRevertToServer(sessionKey);
+                                      setRevertStackBySession((prev) => {
+                                        const next = { ...prev };
+                                        delete next[sessionKey];
+                                        return next;
+                                      });
                                     }}
-                                    className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)] cursor-pointer"
+                                    className="flex h-5 w-5 items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-neutral-100 hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
                                   >
-                                    <Undo2 size={12} strokeWidth={1.75} />
-                                    <span>Unrevert</span>
+                                    <X size={11.5} />
                                   </button>
-                                )}
-                                {canRedo && (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      const top = stack!.redo[stack!.redo.length - 1];
-                                      if (!top) return;
-                                      setRevertStackBySession((prev) => ({
-                                        ...prev,
-                                        [sessionKey]: {
-                                          undo: [
-                                            ...stack!.undo,
-                                            { messages: currentMessages, prompt: top.prompt },
-                                          ],
-                                          redo: stack!.redo.slice(0, -1),
-                                        },
-                                      }));
-                                      if (isTemporaryChat) setTemporaryMessages(top.messages);
-                                      else if (activeConversation) {
-                                        setConversations((prev) =>
-                                          prev.map((c) =>
-                                            c.id === activeConversation.id
-                                              ? { ...c, messages: top.messages }
-                                              : c
-                                          )
-                                        );
-                                      }
-                                      setComposerDraftPrompt(top.prompt);
-                                      setComposerDraftNonce((n) => n + 1);
-                                    }}
-                                    className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)] cursor-pointer"
-                                  >
-                                    <Redo2 size={12} strokeWidth={1.75} />
-                                    <span>Redo</span>
-                                  </button>
-                                )}
-                                <button
-                                  type="button"
-                                  aria-label="Dismiss revert history"
-                                  onClick={() => {
-                                    void commitPendingRevertToServer(sessionKey);
-                                    setRevertStackBySession((prev) => {
-                                      const next = { ...prev };
-                                      delete next[sessionKey];
-                                      return next;
-                                    });
-                                  }}
-                                  className="flex h-5 w-5 items-center justify-center rounded border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
-                                >
-                                  <X size={12} />
-                                </button>
+                                </div>
                               </div>
                             </div>
                           );

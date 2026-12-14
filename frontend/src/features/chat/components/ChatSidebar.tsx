@@ -257,7 +257,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     conversations,
     activeConversationId,
     onSelectConversation,
-  onOpenBranchInSidePane,
+    onOpenBranchInSidePane,
     onNewChat,
     onBack: _onBack,
     isOpen,
@@ -1334,7 +1334,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   top: `${menuPosition.top}px`,
                   left: `${menuPosition.left}px`,
                 }}
-                className="w-44 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none text-[var(--text-weak,#5c5c5c)]"
+                className="w-44 rounded-[4px] border-0 bg-[var(--surface-base,#ffffff)] p-0.5 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none text-[var(--text-weak,#5c5c5c)]"
               >
                 <button
                   type="button"
@@ -1344,7 +1344,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     setMenuOpenId(null);
                     setMenuPosition(null);
                   }}
-                  className="w-full h-8 text-left px-2.5 rounded-[6px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
+                  className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
                 >
                   <Pencil
                     size={13.5}
@@ -1361,7 +1361,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     setMenuOpenId(null);
                     setMenuPosition(null);
                   }}
-                  className="w-full h-8 text-left px-2.5 rounded-[6px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
+                  className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
                 >
                   <Pin
                     size={13.5}
@@ -1371,7 +1371,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   <span>{menuConv.isPinned ? "Unpin" : "Pin"}</span>
                 </button>
 
-                <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
+                <div className="my-0.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
 
                 {onExportConversation && (
                   <>
@@ -1382,7 +1382,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                         setMenuOpenId(null);
                         setMenuPosition(null);
                       }}
-                      className="w-full h-8 text-left px-2.5 rounded-[6px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
+                      className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
                     >
                       <Download
                         size={13.5}
@@ -1399,7 +1399,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                         setMenuOpenId(null);
                         setMenuPosition(null);
                       }}
-                      className="w-full h-8 text-left px-2.5 rounded-[6px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
+                      className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
                     >
                       <Download
                         size={13.5}
@@ -1409,7 +1409,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                       <span>Export JSON</span>
                     </button>
 
-                    <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
+                    <div className="my-0.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
                   </>
                 )}
 
@@ -1420,9 +1420,13 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     setMenuOpenId(null);
                     setMenuPosition(null);
                   }}
-                  className="w-full h-8 text-left px-2.5 flex items-center gap-2.5 hover:bg-neutral-100/80 hover:text-neutral-950 transition-colors cursor-pointer border-0"
+                  className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer border-0"
                 >
-                  <Archive size={13.5} strokeWidth={1.7} className="text-neutral-500 shrink-0" />
+                  <Archive
+                    size={13.5}
+                    strokeWidth={1.7}
+                    className="text-[var(--text-muted,#808080)] shrink-0"
+                  />
                   <span>Archive</span>
                 </button>
 
@@ -1433,7 +1437,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     setMenuOpenId(null);
                     setMenuPosition(null);
                   }}
-                  className="w-full h-8 text-left px-2.5 flex items-center gap-2.5 text-red-600 hover:bg-red-50 transition-colors cursor-pointer border-0"
+                  className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 text-red-600 hover:bg-red-50 transition-colors cursor-pointer border-0"
                 >
                   <Trash2 size={13.5} strokeWidth={1.7} className="text-red-500 shrink-0" />
                   <span>Delete</span>

@@ -455,6 +455,18 @@ interface ChatMessagesProps {
   }) => Promise<SelectiveRerunClientResult>;
 }
 
+function isSupersededUnansweredUserMessage(
+  messages: readonly ChatMessage[],
+  messageIndex: number
+): boolean {
+  const message = messages[messageIndex];
+  const nextMsg = messages[messageIndex + 1];
+  if (!message || message.role !== "user" || nextMsg?.role !== "user") {
+    return false;
+  }
+  return !message.attachments?.length && !message.quotes?.length;
+}
+
 export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
   ({
     messages,
@@ -863,19 +875,19 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           >
             {messages.map((message, messageIndex) => {
               if (message.role === "user") {
-                const nextMsg = messages[messageIndex + 1];
-                if (
-                  nextMsg?.role === "user" &&
-                  nextMsg.content.trim() === message.content.trim() &&
-                  !message.attachments?.length &&
-                  !nextMsg.attachments?.length &&
-                  !message.quotes?.length &&
-                  !nextMsg.quotes?.length
-                ) {
+                if (isSupersededUnansweredUserMessage(messages, messageIndex)) {
                   return null;
                 }
+                let prevVisibleIndex = messageIndex - 1;
+                while (
+                  prevVisibleIndex >= 0 &&
+                  isSupersededUnansweredUserMessage(messages, prevVisibleIndex)
+                ) {
+                  prevVisibleIndex -= 1;
+                }
                 // Keep user prompts visually distinct while preserving a compact conversation rhythm.
-                const prevIsUser = messages[messageIndex - 1]?.role === "user";
+                const prevIsUser =
+                  prevVisibleIndex >= 0 && messages[prevVisibleIndex]?.role === "user";
                 const nextIsUser = messages[messageIndex + 1]?.role === "user";
                 const nextModelDisplayName = userModelSwitchNames[messageIndex];
                 const showModelSwitchDivider = Boolean(nextModelDisplayName);

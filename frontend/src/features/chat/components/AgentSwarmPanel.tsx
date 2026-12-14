@@ -11,6 +11,7 @@ import {
 import type { SelectiveRerunClientResult } from "../../../app/api/chatApi";
 import { computeSelectiveRerunPreview, formatMemberRouteLabel } from "../state/teamPresets";
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
+import { SharpSelectDropdown } from "./SharpSelectDropdown";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 import { useSwarmHistory } from "./useSwarmHistory";
 import { ActivityTimeline } from "./ActivityTimeline";
@@ -769,29 +770,24 @@ export function AgentSwarmPanel({
                   {rerunOpen && (
                     <div className="mt-2 space-y-2 rounded-[6px] border border-[var(--border-subtle,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-2.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <label
-                          htmlFor={`selective-rerun-preset-${swarm.swarmId}`}
-                          className="text-[11px] font-medium text-[var(--text-weak,#5c5c5c)]"
-                        >
+                        <span className="text-[11px] font-medium text-[var(--text-weak,#5c5c5c)]">
                           Team preset
-                        </label>
-                        <select
-                          id={`selective-rerun-preset-${swarm.swarmId}`}
+                        </span>
+                        <SharpSelectDropdown
+                          ariaLabel="Team preset"
+                          testId="selective-rerun-preset-select"
+                          size="sm"
                           value={selectedRerunPresetId}
-                          onChange={(event) => {
-                            setSelectedRerunPresetId(event.target.value);
+                          options={teamPresets.map((preset) => ({
+                            value: preset.id,
+                            label: `${preset.name} (${preset.members.length})`,
+                          }))}
+                          onChange={(nextId) => {
+                            setSelectedRerunPresetId(nextId);
                             setDisputedMemberIds([]);
                             setRerunError(null);
                           }}
-                          data-testid="selective-rerun-preset-select"
-                          className="rounded-[5px] border border-[var(--border-subtle,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-1 text-[11px] text-[var(--text-base,#171717)]"
-                        >
-                          {teamPresets.map((preset) => (
-                            <option key={preset.id} value={preset.id}>
-                              {preset.name} ({preset.members.length})
-                            </option>
-                          ))}
-                        </select>
+                        />
                       </div>
                       {selectedRerunPreset && (
                         <div className="space-y-1.5">

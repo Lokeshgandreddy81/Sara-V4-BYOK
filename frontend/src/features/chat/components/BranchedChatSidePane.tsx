@@ -59,13 +59,21 @@ export const BranchedChatSidePane: React.FC<BranchedChatSidePaneProps> = ({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (menuOpen) {
-          setMenuOpen(false);
-          return;
-        }
-        onCloseAll();
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (
+        document.querySelector(
+          '[role="dialog"][aria-modal="true"], [data-testid="agent-inspector-drawer"]'
+        )
+      ) {
+        return;
       }
+      event.preventDefault();
+      event.stopPropagation();
+      if (menuOpen) {
+        setMenuOpen(false);
+        return;
+      }
+      onCloseAll();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
