@@ -594,7 +594,7 @@ test("child session detail pane renders model, context, access, attempts, receip
     })
   );
 
-  assert.match(markup, /data-testid="child-model-provider"[^>]*>anthropic · claude-sonnet-5\.5</);
+  assert.doesNotMatch(markup, /data-testid="child-model-provider"/);
   assert.match(markup, /data-testid="child-objective"[^>]*>Fix the tokenizer edge case\.</);
   assert.match(markup, /aria-label="Context manifest"/);
   assert.match(markup, /Snapshot/);

@@ -87,8 +87,7 @@ test("AgentWorkspaceLayoutMenu renders arrange and full-view controls cleanly", 
 
   assert.match(markup, /data-testid="agent-layout-menu-trigger"/);
   assert.match(markup, /aria-label="Arrange agent views"/);
-  assert.match(markup, /data-testid="agent-layout-full-toggle"/);
-  assert.match(markup, /aria-label="Expand agents full width"/);
+  assert.doesNotMatch(markup, /data-testid="agent-layout-full-toggle"/);
 });
 
 test("AgentHandoffDagView groups agents into dependency waves and shows handoff lineage", () => {

@@ -473,9 +473,7 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
 
   // Every detail section renders.
-  await expect(drawer.getByTestId("child-model-provider")).toHaveText(
-    "anthropic · claude-sonnet-5.5"
-  );
+  await expect(drawer.getByTestId("child-model-provider")).toHaveCount(0);
   await expect(drawer.getByTestId("child-objective")).toHaveText("Objective for Tokenizer fixer.");
   const manifest = drawer.getByRole("region", { name: "Context manifest" });
   await expect(manifest).toContainText("Snapshot");
@@ -505,7 +503,6 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   expect(calls.retry[0]!.message).toMatch(/Retry your assignment/);
 
   // Branch creates a new conversation and navigates to it.
-  await drawer.getByTestId("inspector-actions-menu-trigger").click();
   await drawer.getByTestId("branch-agent-button").click();
   await expect.poll(() => calls.branch).toEqual(["child-interrupted"]);
   await expect(page).toHaveURL(/conversation=conv-branch/);

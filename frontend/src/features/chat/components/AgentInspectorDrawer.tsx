@@ -9,7 +9,6 @@ import {
   CornerDownRight,
   GitBranch,
   LoaderCircle,
-  MoreHorizontal,
   RotateCcw,
   X,
 } from "lucide-react";
@@ -25,7 +24,6 @@ import {
   AttemptHistorySection,
   ContextManifestSection,
   EffectiveAccessSection,
-  ModelProviderPill,
   SteeringReceiptsSection,
 } from "./ChildSessionDetailSections";
 import { OPENCODE_QUESTION_NEUTRAL_BTN } from "./intelligent-ui/OpenCodeQuestionCard";
@@ -195,29 +193,12 @@ export function AgentInspectorDrawer({
   const drawerRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
-  const actionsMenuRef = useRef<HTMLDivElement>(null);
   const composerTextareaRef = useRef<HTMLTextAreaElement>(null);
   const [isMobileModal, setIsMobileModal] = useState(false);
-  const [actionsOpen, setActionsOpen] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
   const [cancelError, setCancelError] = useState<string | null>(null);
   const [childPrompt, setChildPrompt] = useState("");
   const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!actionsOpen) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!actionsMenuRef.current?.contains(event.target as Node)) {
-        setActionsOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [actionsOpen]);
-
-  useEffect(() => {
-    setActionsOpen(false);
-  }, [agent.id]);
-
   const result = agent.specialistResult;
   const hasStructuredResult = result && result.parseStatus !== "prose_fallback";
   const displayedToolEvents = mergeAgentToolEvents(swarm.toolEvents, agent.id, toolEvents);
@@ -494,21 +475,17 @@ export function AgentInspectorDrawer({
           data-component="subagent-bar"
           className="flex min-w-0 items-center justify-between gap-2"
         >
-          <div className="flex min-w-0 flex-1 items-center gap-2">
-            {!embedded && (
-              <>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="shrink-0 rounded border-0 bg-transparent px-1 py-0.5 text-[12px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer"
-                >
-                  Session
-                </button>
-                <span className="text-[12px] text-[var(--text-muted,#808080)]" aria-hidden="true">
-                  /
-                </span>
-              </>
-            )}
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            <button
+              ref={closeRef}
+              type="button"
+              aria-label={embedded ? `Close ${agent.name}` : "Back to chat"}
+              title={embedded ? `Close ${agent.name}` : "Back to chat"}
+              onClick={onClose}
+              className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
+            >
+              <ArrowLeft size={15} strokeWidth={1.85} aria-hidden="true" />
+            </button>
             <span
               className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--text-muted,#808080)]"
               aria-hidden="true"
@@ -532,178 +509,87 @@ export function AgentInspectorDrawer({
             >
               {agent.name}
             </h2>
+            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[11.5px] tabular-nums text-[var(--text-muted,#808080)]">
+              <span aria-hidden="true">·</span>
+              <span>{statusLabel(agent)}</span>
+              {elapsedLabel && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span
+                    role="timer"
+                    aria-label={`${statusLabel(agent)} time ${elapsedLabel}`}
+                    data-testid="agent-thinking-timer"
+                    className="shrink-0"
+                  >
+                    {elapsedLabel}
+                  </span>
+                </>
+              )}
+              {agent.archetype && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="capitalize">{agent.archetype}</span>
+                </>
+              )}
+              {agent.usage?.totalTokens ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span
+                    data-testid="agent-token-usage"
+                    title={`${agent.usage.inputTokens.toLocaleString()} in / ${agent.usage.outputTokens.toLocaleString()} out${agent.modelId ? ` · ${agent.modelId}` : ""}`}
+                    className="shrink-0"
+                  >
+                    {formatTokenCount(agent.usage.totalTokens)}
+                  </span>
+                </>
+              ) : null}
+            </span>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
-            {(canSwitchSiblings && prevSiblingAgent && nextSiblingAgent) || onBranchAgent ? (
+            {canSwitchSiblings && prevSiblingAgent && nextSiblingAgent ? (
               <div
-                ref={actionsMenuRef}
-                className="relative"
-                onKeyDown={(event) => {
-                  if (event.key === "Escape" && actionsOpen) {
-                    event.stopPropagation();
-                    setActionsOpen(false);
-                  }
-                }}
+                role="group"
+                aria-label="Switch subagent"
+                className="flex shrink-0 items-center gap-0.5"
               >
                 <button
                   type="button"
-                  data-testid="inspector-actions-menu-trigger"
-                  aria-haspopup="menu"
-                  aria-expanded={actionsOpen}
-                  aria-label="Subagent actions"
-                  title="Subagent actions"
-                  onClick={() => setActionsOpen((previous) => !previous)}
-                  className={`inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer ${
-                    actionsOpen
-                      ? "bg-neutral-100 text-neutral-900"
-                      : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                  }`}
+                  data-testid="inspector-prev-agent"
+                  aria-label={`Previous subagent (${prevSiblingAgent.name})`}
+                  title={`Previous: ${prevSiblingAgent.name} (Alt+Left)`}
+                  onClick={() => onSelectAgent?.(prevSiblingAgent.id)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-7 sm:w-7 cursor-pointer"
                 >
-                  <MoreHorizontal size={15} strokeWidth={1.85} aria-hidden="true" />
+                  <ChevronLeft size={15} strokeWidth={1.85} aria-hidden="true" />
                 </button>
-                <div
-                  role="menu"
-                  aria-label="Subagent actions"
-                  hidden={!actionsOpen}
-                  className={
-                    actionsOpen
-                      ? "absolute right-0 top-full z-50 mt-1.5 w-56 rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 text-[var(--text-weak,#5c5c5c)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] animate-in fade-in zoom-in-95 duration-100"
-                      : "hidden"
-                  }
+                <button
+                  type="button"
+                  data-testid="inspector-next-agent"
+                  aria-label={`Next subagent (${nextSiblingAgent.name})`}
+                  title={`Next: ${nextSiblingAgent.name} (Alt+Right)`}
+                  onClick={() => onSelectAgent?.(nextSiblingAgent.id)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-7 sm:w-7 cursor-pointer"
                 >
-                  {canSwitchSiblings && prevSiblingAgent && nextSiblingAgent ? (
-                    <div role="group" aria-label="Switch subagent" className="space-y-0.5">
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-testid="inspector-prev-agent"
-                        aria-label={`Previous subagent (${prevSiblingAgent.name})`}
-                        onClick={() => {
-                          setActionsOpen(false);
-                          onSelectAgent?.(prevSiblingAgent.id);
-                        }}
-                        className="flex w-full items-center justify-between gap-2 rounded-[7px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[12px] text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 cursor-pointer"
-                      >
-                        <span className="flex min-w-0 items-center gap-2">
-                          <ChevronLeft
-                            size={14}
-                            strokeWidth={1.85}
-                            aria-hidden="true"
-                            className="shrink-0 text-neutral-500"
-                          />
-                          <span className="truncate">Previous: {prevSiblingAgent.name}</span>
-                        </span>
-                        <span className="shrink-0 text-[10.5px] text-neutral-400">Alt+←</span>
-                      </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-testid="inspector-next-agent"
-                        aria-label={`Next subagent (${nextSiblingAgent.name})`}
-                        onClick={() => {
-                          setActionsOpen(false);
-                          onSelectAgent?.(nextSiblingAgent.id);
-                        }}
-                        className="flex w-full items-center justify-between gap-2 rounded-[7px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[12px] text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 cursor-pointer"
-                      >
-                        <span className="flex min-w-0 items-center gap-2">
-                          <ChevronRight
-                            size={14}
-                            strokeWidth={1.85}
-                            aria-hidden="true"
-                            className="shrink-0 text-neutral-500"
-                          />
-                          <span className="truncate">Next: {nextSiblingAgent.name}</span>
-                        </span>
-                        <span className="shrink-0 text-[10.5px] text-neutral-400">Alt+→</span>
-                      </button>
-                    </div>
-                  ) : null}
-                  {canSwitchSiblings && prevSiblingAgent && nextSiblingAgent && onBranchAgent ? (
-                    <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
-                  ) : null}
-                  {onBranchAgent ? (
-                    <button
-                      type="button"
-                      role="menuitem"
-                      data-testid="branch-agent-button"
-                      aria-label={`Branch ${agent.name} into a new conversation`}
-                      disabled={isBranching}
-                      aria-busy={isBranching || undefined}
-                      onClick={() => {
-                        setActionsOpen(false);
-                        void onBranchAgent(agent);
-                      }}
-                      className="flex w-full items-center gap-2 rounded-[7px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[12px] text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 disabled:opacity-60 cursor-pointer"
-                    >
-                      <GitBranch
-                        size={13.5}
-                        strokeWidth={1.85}
-                        aria-hidden="true"
-                        className="shrink-0 text-neutral-500"
-                      />
-                      <span>{isBranching ? "Branching…" : "Branch into new chat"}</span>
-                    </button>
-                  ) : null}
-                </div>
+                  <ChevronRight size={15} strokeWidth={1.85} aria-hidden="true" />
+                </button>
               </div>
             ) : null}
             {headerActions}
-            <button
-              ref={closeRef}
-              type="button"
-              aria-label={embedded ? `Close ${agent.name}` : "Back to chat"}
-              title={embedded ? `Close ${agent.name}` : "Back to chat"}
-              onClick={onClose}
-              className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 dark:text-neutral-600 dark:hover:bg-neutral-100 dark:hover:text-neutral-900"
-            >
-              <ArrowLeft size={15} strokeWidth={1.85} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-0.5 flex min-w-0 items-center gap-1.5 pl-6 text-[11.5px] leading-4 text-neutral-500">
-          <span className="truncate">{agent.role}</span>
-          <ModelProviderPill
-            modelId={agent.modelId}
-            catalogModelId={agent.catalogModelId}
-            providerId={agent.providerId}
-          />
-          <span className="flex shrink-0 items-center gap-1 whitespace-nowrap tabular-nums">
-            <span aria-hidden="true">·</span>
-            <span>{statusLabel(agent)}</span>
-            {elapsedLabel && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span
-                  role="timer"
-                  aria-label={`${statusLabel(agent)} time ${elapsedLabel}`}
-                  data-testid="agent-thinking-timer"
-                  className="shrink-0"
-                >
-                  {elapsedLabel}
-                </span>
-              </>
-            )}
-            {agent.archetype && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="capitalize">{agent.archetype}</span>
-              </>
-            )}
-            {agent.usage?.totalTokens ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span
-                  data-testid="agent-token-usage"
-                  title={`${agent.usage.inputTokens.toLocaleString()} in / ${agent.usage.outputTokens.toLocaleString()} out${agent.modelId ? ` · ${agent.modelId}` : ""}`}
-                  className="shrink-0"
-                >
-                  {formatTokenCount(agent.usage.totalTokens)}
-                </span>
-              </>
+            {onBranchAgent ? (
+              <button
+                type="button"
+                data-testid="branch-agent-button"
+                aria-label={`Branch ${agent.name} into a new conversation`}
+                title={isBranching ? "Branching…" : "Branch into new chat"}
+                disabled={isBranching}
+                aria-busy={isBranching || undefined}
+                onClick={() => void onBranchAgent(agent)}
+                className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 disabled:opacity-60 cursor-pointer"
+              >
+                <GitBranch size={14} strokeWidth={1.85} aria-hidden="true" />
+              </button>
             ) : null}
-          </span>
+          </div>
         </div>
       </header>
 
