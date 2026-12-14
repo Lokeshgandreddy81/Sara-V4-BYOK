@@ -232,6 +232,11 @@ export const INVOKE_SUBAGENT_TOOL_DEFINITION = {
         },
         required: ["axisId", "question", "allowedPositions"],
       },
+      TeamMemberId: {
+        type: "string",
+        description:
+          "Optional member ID from the active team preset to apply its configured BYOK model and provider route.",
+      },
     },
     required: ["TypeName", "Role", "Prompt"],
   },

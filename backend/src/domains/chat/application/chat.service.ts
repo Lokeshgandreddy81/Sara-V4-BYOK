@@ -7,6 +7,7 @@ import {
   type ChatRequest,
   type ChatSwarmState,
   type ChatSwarmDigest,
+  type TeamPreset,
 } from "@charan-interiors/contracts";
 import {
   getModelMeta,
@@ -46,6 +47,7 @@ import {
 } from "./subagentPatchPreview.js";
 import type { CrossProviderFallbackCandidate } from "./providerCircuitBreaker.js";
 import { resolveSubagentModel } from "./subagentPrimitives.js";
+import { buildTeamPresetSystemInstruction, type ResolvedTeamMemberRoute } from "./teamRouting.js";
 import { TODO_WRITE_TOOL_DEFINITION, executeTodoWrite } from "./todoTool.js";
 import { classifyProviderFailure } from "../providers/providerErrors.js";
 import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
@@ -376,6 +378,9 @@ async function runAnthropicSkillsToolLoop(params: {
       ...(params.options.crossProviderFallbacks?.length
         ? { crossProviderFallbacks: params.options.crossProviderFallbacks }
         : {}),
+      ...(params.options.teamMemberRoutes?.length
+        ? { teamMemberRoutes: params.options.teamMemberRoutes }
+        : {}),
       permissionCoordinator,
       maxSubagentIterations: 8,
       skillRepo: params.skillRepo,
@@ -425,7 +430,7 @@ async function runAnthropicSkillsToolLoop(params: {
             allowLocalHttpForTests: params.options.allowLocalHttpForTests,
           }) ?? (switchingProvider ? null : primaryAdapter);
         if (!subAdapter) {
-          throw new Error(`No tool adapter available for provider '${params.effectiveProvider}'.`);
+          throw new Error(`No tool adapter available for provider '${loopProvider}'.`);
         }
         const subWorkspaceDir = loopParams.workspaceDir ?? params.sandboxPaths?.workspaceDir;
         return runProviderToolLoop({
@@ -809,6 +814,10 @@ export interface ProcessChatOptions {
   injectedApiKey?: string | undefined;
   /** Optional secondary BYOK provider credentials for cross-provider circuit-breaker failover. */
   crossProviderFallbacks?: readonly CrossProviderFallbackCandidate[] | undefined;
+  /** Optional saved team preset active for this turn. */
+  teamPreset?: TeamPreset | undefined;
+  /** Pre-validated per-member BYOK routes for the active team preset. */
+  teamMemberRoutes?: readonly ResolvedTeamMemberRoute[] | undefined;
   /** Optional total run budget in ms (defaults to CHAT_GENERATION_TIMEOUT_MS). */
   budgetMs?: number | undefined;
   injectedBaseUrl?: string | undefined;
@@ -1111,6 +1120,7 @@ export function buildCompositeSystemInstruction(params: {
   enrichedSystemInstruction: string;
   skillsInstructions?: string;
   progressiveSkillsPrompt?: string;
+  teamPresetSection?: string | null;
   customInstructionsSection?: string | null;
   promptTier?: "full" | "voice";
   adaptiveUiEnabled?: boolean;
@@ -1128,6 +1138,7 @@ export function buildCompositeSystemInstruction(params: {
     params.enrichedSystemInstruction,
     params.skillsInstructions,
     params.progressiveSkillsPrompt,
+    !isVoice ? params.teamPresetSection : null,
     // Preferences stay below governing prompts and tool/form contracts.
     params.customInstructionsSection,
     !isVoice && params.planMode ? PLAN_MODE_SYSTEM_INSTRUCTION : null,
@@ -1293,10 +1304,14 @@ async function prepareTurnExecution(
         });
     const willUsePrimaryToolLoop = swarmRoute.mode !== "swarm" && canRunPrimaryToolLoop;
     const useProgressiveAdaptiveUi = isAdaptiveUiOn && willUsePrimaryToolLoop;
+    const teamPresetSection = options?.teamPreset
+      ? buildTeamPresetSystemInstruction(options.teamPreset, options.teamMemberRoutes)
+      : null;
     const systemInstruction = buildCompositeSystemInstruction({
       enrichedSystemInstruction: toolTraces.enrichedSystemInstruction,
       skillsInstructions: skills.instructions,
       progressiveSkillsPrompt,
+      teamPresetSection,
       customInstructionsSection,
       promptTier,
       adaptiveUiEnabled: isAdaptiveUiOn,

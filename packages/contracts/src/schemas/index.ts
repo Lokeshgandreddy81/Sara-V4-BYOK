@@ -135,6 +135,7 @@ export const ChatRequestSchema = z.object({
   effort: z.enum(["Low", "Medium", "High", "Extra", "Max"]).optional(),
   promptTier: z.enum(["full", "voice"]).optional(),
   swarmMode: z.enum(["auto", "swarm", "off", "plan"]).optional(),
+  teamPresetId: z.string().uuid().optional(),
   // Per-request consent. The destination must match the saved credential exactly.
   approvedFallbacks: z
     .array(

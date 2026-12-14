@@ -69,7 +69,7 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 - [x] F30 Require a usable unattended credential before activation
 - [ ] Reusable teams, mixed-model routing and selective re-execution
   - [x] Item 18 (P1): Reusable team presets (contracts, SQLite + Supabase storage, owner-scoped repository, and CRUD endpoints)
-  - [ ] Item 18 (P2): Mixed-model per-role routing (explicit per-role model/provider selection using only configured providers and models)
+  - [x] Item 18 (P2): Mixed-model per-role routing (explicit per-role model/provider selection using only configured providers and models)
   - [ ] Item 18 (P3): Selective re-execution (retrying only stopped or disputed workers plus dependent verifier/synthesis conclusions without rerunning settled siblings)
   - [ ] Item 18 (P4): Team preset & routing UI, selective re-execution controls, Chromium E2E, and closeout
 
@@ -166,6 +166,7 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 - Item 18 (P1) Adds reusable team preset contracts (`TeamPresetMemberSchema`, `TeamPresetSchema`, `CreateTeamPresetRequestSchema`, `UpdateTeamPresetRequestSchema`), owner-scoped storage in SQLite (`chatDatabase.ts`) and Supabase (`supabase/migrations/20261214010000_team_presets.sql` with RLS), `TeamPresetRepository` (`list`, `get`, `create`, `update`, `delete` filtered by `user_id`), and authenticated CRUD routes (`GET /api/chat/workspace/teams`, `GET .../teams/:teamId`, `POST .../teams`, `PATCH .../teams/:teamId`, `DELETE .../teams/:teamId`). Negative check: removing `AND user_id = ?` from `TeamPresetRepository.get` fails `teamPresetRepository.test.ts` before restore. Focused tests (`contracts.test.ts`, `teamPresetRepository.test.ts`, `chat.controller.workspace.test.ts`, 27/27) and static gates (Prettier, feature boundaries, 34 backend domain edges, secrets, typecheck 0 errors, lint 0 errors / 180 warnings, and full build) pass.
 
 - Item 18 (P1) review fix: `handoffFrom` in a team preset must now name another member of the same team, and the handoffs must not form a cycle. P3 selective re-execution depends on these edges. The contract test covers a valid chain, an unknown id, a self-reference and a three-member cycle; removing the membership check fails it. Also removed a duplicate, unversioned `team_presets` DDL block from `migrateChatDatabase`, because `SCHEMA` already creates the table on every open. Host sweep: contracts 138/138, backend 956 passed / 1 skipped (TCP route tests included), frontend 597/597, autonomous-sync 14/14; all root gates green (34 edges, lint 0 errors / 180 warnings).
+- Item 18 (P2) Adds mixed-model per-role routing when running a saved team preset (`ChatRequest.teamPresetId`). `resolveTeamPresetMemberCredentials` validates every member's BYOK provider key pre-flight in both `handleChat` and `handleChatStream` (returning 401 `MISSING_API_KEY` before SSE headers or any provider call, and 404 for cross-owner presets, with zero silent fallback to another provider). `teamRouting.ts` injects the active team roster into the coordinator system prompt and matches `invoke_subagent` calls (by `TeamMemberId`, role, or unique type) to each member's resolved `{ providerId, upstreamModelId, catalogModelId, apiKey, baseUrl }` inside `subagentExecutor.ts`, routing every upstream call through `fetchProvider`, keeping custom models `unpriced` without fabricated prices, and persisting per-child `providerId`/`modelId`/`catalogModelId` in `subagent_runs.metadata_json` and projected `ChatSubagentNode`. Negative check: bypassing `!isValidApiKey(apiKey)` in `resolveTeamPresetMemberCredentials` fails `teamRouting.test.ts` (500 !== 401) before restore. Focused tests (`contracts.test.ts`, `teamRouting.test.ts`, `teamPresetRepository.test.ts`, `chat.controller.workspace.test.ts`, 30/30) and static gates pass.
 
 ## Known issues
 
@@ -195,3 +196,7 @@ Non-blocking findings from the Item 15 (P4) review (follow-ups, not fixed):
 - The Branch handler has no `catch`: a malformed stored conversation in the branch response throws inside the mapper and surfaces as an unhandled rejection instead of an error toast.
 - The Branch button is shown in temporary and draft chats, where it can only fail with a toast; it could be hidden there.
 - The Playwright spec checks the branched conversation and URL but not the success toast.
+
+Non-blocking findings from the Item 18 (P1) review (follow-ups, not fixed):
+
+- `create` and `update` on team presets accept any `projectId` without checking that the user owns that project. Rows stay owner-scoped, so nothing leaks, but a preset can carry a `projectId` that is not the user's. Validate project ownership when presets are bound to projects.

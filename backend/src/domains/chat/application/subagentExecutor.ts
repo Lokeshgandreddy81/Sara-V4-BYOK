@@ -150,6 +150,7 @@ import {
   type ProviderCircuitBreaker,
 } from "./providerCircuitBreaker.js";
 import { SharedArtifactStore, createSharedArtifactTools } from "./sharedArtifactStore.js";
+import { matchTeamMemberRoute, type ResolvedTeamMemberRoute } from "./teamRouting.js";
 
 export {
   CORE_SUBAGENT_TOOLS,
@@ -403,6 +404,7 @@ export interface CreateAnthropicCustomToolExecutorParams {
       }) => Promise<ModelPricingRates | null> | ModelPricingRates | null)
     | undefined;
   crossProviderFallbacks?: readonly CrossProviderFallbackCandidate[] | undefined;
+  teamMemberRoutes?: readonly ResolvedTeamMemberRoute[] | undefined;
   providerCircuitBreaker?: ProviderCircuitBreaker | undefined;
   skillAgents?: ReadonlyArray<SkillSubagentSpecInput> | undefined;
   permissionCoordinator?: RunPermissionCoordinator | undefined;
@@ -510,6 +512,8 @@ interface ManagedSubagentInstance extends SteerableSubagentInstance {
   effectiveAccess?: SubagentEffectiveAccess;
   /** Delivery lifecycle of messages sent to this child. */
   steeringReceipts?: SubagentSteeringReceipt[];
+  /** Pre-validated per-member BYOK provider credential when routed by a team preset. */
+  routeCredential?: { provider: ProviderId; apiKey: string; baseUrl: string };
 }
 
 /** Per-specialist ceiling on workspace reads, so a reader cannot walk the whole repository. */
@@ -2036,11 +2040,19 @@ export function createSubagentToolCoordinator(
                 }
               | undefined;
           };
-          const primaryProvider = inst.record.providerId ?? parentProviderId;
+          const primaryProvider =
+            inst.routeCredential?.provider ?? inst.record.providerId ?? parentProviderId;
+          if (primaryProvider !== parentProviderId && !inst.routeCredential) {
+            throw new Error(
+              `MISSING_API_KEY:${primaryProvider}:Missing BYOK credential for provider '${primaryProvider}'.`
+            );
+          }
+          const primaryApiKey = inst.routeCredential?.apiKey ?? params.apiKey!;
           const primaryBaseUrl =
-            params.baseUrl ||
-            PROVIDER_CATALOG[primaryProvider]?.defaultBaseUrl ||
-            PROVIDER_CATALOG.anthropic.defaultBaseUrl;
+            inst.routeCredential?.baseUrl ??
+            (params.baseUrl ||
+              PROVIDER_CATALOG[primaryProvider]?.defaultBaseUrl ||
+              PROVIDER_CATALOG.anthropic.defaultBaseUrl);
           let activeTarget: {
             modelId: string;
             catalogModelId?: string | undefined;
@@ -2129,7 +2141,7 @@ export function createSubagentToolCoordinator(
                 model: inst.record.resolvedModel,
                 catalogModelId: inst.record.catalogModelId,
                 provider: primaryProvider,
-                apiKey: params.apiKey!,
+                apiKey: primaryApiKey,
                 baseUrl: primaryBaseUrl,
               });
               providerCircuitBreaker.recordSuccess(primaryProvider, breakerScope);
@@ -2205,7 +2217,7 @@ export function createSubagentToolCoordinator(
                     model: fallbackModel,
                     catalogModelId: fallbackPricing.catalogModelId,
                     provider: primaryProvider,
-                    apiKey: params.apiKey!,
+                    apiKey: primaryApiKey,
                     baseUrl: primaryBaseUrl,
                   });
                   providerCircuitBreaker.recordSuccess(primaryProvider, breakerScope);
@@ -2772,20 +2784,51 @@ export function createSubagentToolCoordinator(
         }
       }
 
-      const modelTier =
-        input["Model"] === undefined
-          ? resolveDefaultSubagentTier({
-              typeName: definition.name,
-              definitionDefaultTier: definition.defaultModelTier,
-            })
-          : normalizeSubagentModelTier(input["Model"]);
-      const resolvedTargetProvider = parentInstance?.record.providerId ?? params.providerId;
-      const modelResolution = resolveSubagentModelTarget({
-        tier: modelTier,
-        parentUpstreamModelId: parentInstance?.record.resolvedModel ?? params.upstreamModelId,
-        parentCatalogModelId: parentInstance?.record.catalogModelId ?? parentCatalogModelId,
-        ...(resolvedTargetProvider ? { provider: resolvedTargetProvider } : {}),
+      const teamRouteMatch = matchTeamMemberRoute(params.teamMemberRoutes, {
+        teamMemberId: input["TeamMemberId"],
+        role,
+        typeName: definition.name,
       });
+      if (teamRouteMatch.explicitNotFound) {
+        return {
+          content: `Error: ${teamRouteMatch.explicitNotFound}`,
+          isError: true,
+        };
+      }
+      const matchedTeamRoute = teamRouteMatch.matched;
+      const modelTier =
+        matchedTeamRoute && !matchedTeamRoute.inheritedParent
+          ? "inherit"
+          : input["Model"] === undefined
+            ? resolveDefaultSubagentTier({
+                typeName: definition.name,
+                definitionDefaultTier: definition.defaultModelTier,
+              })
+            : normalizeSubagentModelTier(input["Model"]);
+      const resolvedTargetProvider = parentInstance?.record.providerId ?? params.providerId;
+      const modelResolution = matchedTeamRoute
+        ? (() => {
+            const pricing = resolveCatalogModelPricing({
+              modelId: matchedTeamRoute.upstreamModelId,
+              catalogModelId: matchedTeamRoute.catalogModelId,
+              providerId: matchedTeamRoute.providerId,
+            });
+            return {
+              upstreamModelId: matchedTeamRoute.upstreamModelId,
+              providerId: matchedTeamRoute.providerId,
+              ...(matchedTeamRoute.catalogModelId
+                ? { catalogModelId: matchedTeamRoute.catalogModelId }
+                : {}),
+              pricingStatus: pricing.pricingStatus,
+              ...(pricing.pricingVersion ? { pricingVersion: pricing.pricingVersion } : {}),
+            };
+          })()
+        : resolveSubagentModelTarget({
+            tier: modelTier,
+            parentUpstreamModelId: parentInstance?.record.resolvedModel ?? params.upstreamModelId,
+            parentCatalogModelId: parentInstance?.record.catalogModelId ?? parentCatalogModelId,
+            ...(resolvedTargetProvider ? { provider: resolvedTargetProvider } : {}),
+          });
       const resolvedModel = modelResolution.upstreamModelId;
       if (hardDollarMode && modelResolution.pricingStatus === "unpriced") {
         const bound = await resolveOrRequestRateBound({
@@ -2957,6 +3000,15 @@ export function createSubagentToolCoordinator(
         wakeupWaiters: new Set(),
         completionWaiters: new Set(),
         ...(input["_suppressParentWakeup"] === true ? { suppressParentWakeup: true } : {}),
+        ...(matchedTeamRoute
+          ? {
+              routeCredential: {
+                provider: matchedTeamRoute.providerId,
+                apiKey: matchedTeamRoute.apiKey,
+                baseUrl: matchedTeamRoute.baseUrl,
+              },
+            }
+          : {}),
         contextManifest: {
           workspaceMode: workspaceHandle.provenance.mode,
           ...(workspaceHandle.provenance.baseRevision

@@ -11,6 +11,7 @@ import type {
   CommentSubagentPatchRequest,
   CreateTeamPresetRequest,
   RejectSubagentPatchRequest,
+  TeamPreset,
   RequestSubagentPatchRevisionRequest,
   RollbackSubagentPatchRequest,
   UpdateChatPreferencesRequest,
@@ -58,6 +59,8 @@ import {
   providerForModelRequest,
   resolveCrossProviderFallbackCredentials,
   resolveRequestProviderCredential,
+  resolveTeamPresetMemberCredentials,
+  type ResolvedTeamMemberCredential,
 } from "../../credentials/application/requestCredential.js";
 import { SKILLS } from "../application/skillRegistry.js";
 import { actionableProviderError, classifyProviderFailure } from "../providers/providerErrors.js";
@@ -257,6 +260,40 @@ function requireUserCredential(
   return false;
 }
 
+async function resolveTeamPresetForRequest(
+  req: Request,
+  res: Response,
+  payload: ChatRequest,
+  primaryCredential: { apiKey: string; baseUrl: string | undefined }
+): Promise<
+  | { ok: true; teamPreset?: TeamPreset; teamMemberRoutes?: ResolvedTeamMemberCredential[] }
+  | { ok: false }
+> {
+  if (!payload.teamPresetId) return { ok: true };
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.setHeader("WWW-Authenticate", "Bearer");
+    res.status(401).json({ error: "Sign in to run a team preset.", requestId: req.id });
+    return { ok: false };
+  }
+  const teamPreset = await new TeamPresetRepository().get(userId, payload.teamPresetId);
+  if (!teamPreset) {
+    res.status(404).json({ error: "Team preset not found.", requestId: req.id });
+    return { ok: false };
+  }
+  const resolved = await resolveTeamPresetMemberCredentials({
+    userId,
+    teamPreset,
+    primaryPayload: payload,
+    primaryCredential,
+  });
+  if (!resolved.ok) {
+    res.status(resolved.status).json({ error: resolved.error, requestId: req.id });
+    return { ok: false };
+  }
+  return { ok: true, teamPreset, teamMemberRoutes: resolved.routes };
+}
+
 function publicProviderError(message: string): string {
   return actionableProviderError(message);
 }
@@ -389,6 +426,11 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     }
     const credential = await resolveRequestProviderCredential(req, payload);
     if (!requireUserCredential(req, res, payload, credential.apiKey)) return;
+    const teamResolution = await resolveTeamPresetForRequest(req, res, payload, {
+      apiKey: credential.apiKey!,
+      baseUrl: credential.baseUrl,
+    });
+    if (!teamResolution.ok) return;
     const crossProviderFallbacks = await resolveCrossProviderFallbackCredentials(req, payload);
     const priorSwarmContext = await loadPriorSwarmContext(
       new ConversationRepository(),
@@ -400,6 +442,10 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       injectedApiKey: credential.apiKey,
       injectedBaseUrl: credential.baseUrl,
       ...(crossProviderFallbacks.length > 0 ? { crossProviderFallbacks } : {}),
+      ...(teamResolution.teamPreset ? { teamPreset: teamResolution.teamPreset } : {}),
+      ...(teamResolution.teamMemberRoutes?.length
+        ? { teamMemberRoutes: teamResolution.teamMemberRoutes }
+        : {}),
       signal: requestSignal,
       userId: identity.userId,
       orgId: identity.orgId,
@@ -553,6 +599,28 @@ export async function handleChatStream(
     activeRun?.unregister();
     return;
   }
+  let teamResolution: Awaited<ReturnType<typeof resolveTeamPresetForRequest>>;
+  try {
+    teamResolution = await resolveTeamPresetForRequest(req, res, payload, {
+      apiKey: credential.apiKey!,
+      baseUrl: credential.baseUrl,
+    });
+  } catch (error: unknown) {
+    activeRun?.unregister();
+    const credentialUnavailable = isCredentialDecryptionFailure(error);
+    res.status(500).json({
+      error: credentialUnavailable
+        ? PROVIDER_CREDENTIAL_UNAVAILABLE
+        : "Team preset credentials could not be loaded. Check the server configuration.",
+      ...(credentialUnavailable ? { code: "PROVIDER_CREDENTIAL_UNAVAILABLE" } : {}),
+      requestId: req.id,
+    });
+    return;
+  }
+  if (!teamResolution.ok) {
+    activeRun?.unregister();
+    return;
+  }
   if (earlyAbortController.signal.aborted) {
     activeRun?.unregister();
     if (!res.destroyed && !res.writableEnded) res.status(499).end();
@@ -655,6 +723,10 @@ export async function handleChatStream(
         injectedApiKey: credential.apiKey,
         injectedBaseUrl: credential.baseUrl,
         ...(crossProviderFallbacks.length > 0 ? { crossProviderFallbacks } : {}),
+        ...(teamResolution.teamPreset ? { teamPreset: teamResolution.teamPreset } : {}),
+        ...(teamResolution.teamMemberRoutes?.length
+          ? { teamMemberRoutes: teamResolution.teamMemberRoutes }
+          : {}),
         toolTraces,
         signal: requestSignal,
         ...(decoupledRun ? { budgetMs: decoupledRun.budgetMs } : {}),

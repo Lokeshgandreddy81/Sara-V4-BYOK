@@ -155,6 +155,21 @@ test("ChatMessageSchema & ChatRequestSchema: validates message constraints and u
     skillIds: ["document-grounding", "executive-directness"],
   });
   assert.equal(validSkills.success, true);
+
+  // ChatRequestSchema accepts valid UUID teamPresetId and rejects non-UUID values
+  const validTeamPreset = ChatRequestSchema.safeParse({
+    messages: [{ role: "user", content: "Run my squad" }],
+    model: "gemini-3.8-flash",
+    teamPresetId: "00000000-0000-4000-8000-000000000001",
+  });
+  assert.equal(validTeamPreset.success, true);
+
+  const invalidTeamPreset = ChatRequestSchema.safeParse({
+    messages: [{ role: "user", content: "Run my squad" }],
+    model: "gemini-3.8-flash",
+    teamPresetId: "not-a-uuid",
+  });
+  assert.equal(invalidTeamPreset.success, false);
 });
 
 test("ChapterChatRequestSchema: verifies start/end page ordering and evidence boundaries", () => {
