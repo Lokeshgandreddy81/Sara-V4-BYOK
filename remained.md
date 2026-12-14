@@ -133,7 +133,7 @@
 
 ### E. Multiagent Workspace — Milestone 5 Remaining Feature & Milestone 6 Validation
 
-18. **Reusable teams, mixed-model routing and selective re-execution** _(Milestone 5)_
+18. ✅ **Reusable teams, mixed-model routing and selective re-execution** _(done)_
     - Reusable team presets, explicit mixed-model per-role routing, and retrying only stopped/disputed workers + dependent verifier conclusions without rerunning settled siblings.
 
 19. **Direct, Auto and Swarm workload benchmarks and authorized live provider evaluation** _(Milestone 6)_
