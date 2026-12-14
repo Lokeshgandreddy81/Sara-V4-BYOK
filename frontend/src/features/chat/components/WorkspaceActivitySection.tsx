@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import type { WorkspaceChildSession, WorkspaceSessionFilter } from "@charan-interiors/contracts";
 import {
   WORKSPACE_BUCKET_LABELS,
@@ -73,63 +74,66 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
         type="button"
         onClick={() => setExpanded((previous) => !previous)}
         aria-expanded={expanded}
+        title="Child sessions are only ever your own"
         className="flex w-full items-center justify-between border-0 bg-transparent px-2 py-1 text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
       >
         <span>
           Child sessions <span className="tabular-nums">({sessions.length})</span>
         </span>
-        <span>{expanded ? "−" : "+"}</span>
+        <span className="flex items-center gap-1.5">
+          <span className="text-[10px] font-normal normal-case tracking-normal opacity-75">
+            Yours
+          </span>
+          <span>{expanded ? "−" : "+"}</span>
+        </span>
       </button>
       {expanded && (
         <div className="space-y-1.5 px-1">
-          <div
-            role="group"
-            aria-label="Status filter"
-            onKeyDown={(event) =>
-              moveFocusInContainer(event.currentTarget, "button", event, "horizontal")
-            }
-            className="flex flex-wrap gap-1"
-          >
-            {WORKSPACE_STATUS_FILTERS.map((filter) => (
-              <button
-                key={filter.value}
-                type="button"
-                aria-pressed={status === filter.value}
-                data-testid={`workspace-filter-${filter.value}`}
-                onClick={() => setStatus(filter.value)}
-                className={`inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[11px] font-medium transition-colors ${
-                  status === filter.value
-                    ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-white"
-                    : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-transparent text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#171717)]"
-                }`}
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="relative min-w-0">
+              <select
+                aria-label="Status filter"
+                data-testid="workspace-status-filter"
+                value={status}
+                onChange={(event) => setStatus(event.target.value as WorkspaceSessionFilter)}
+                className="h-7 w-full appearance-none truncate rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums transition-colors hover:border-[var(--border-strong,rgba(0,0,0,0.2))] hover:text-[var(--text-strong,#171717)] focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
               >
-                {filter.label}
-                <span className="tabular-nums opacity-70">{counts[filter.value]}</span>
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-1.5">
-            <select
-              aria-label="Project filter"
-              data-testid="workspace-project-filter"
-              value={projectId}
-              onChange={(event) => setProjectId(event.target.value)}
-              className="h-6 min-w-0 flex-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-transparent px-2 text-[11px] text-[var(--text-weak,#5c5c5c)]"
-            >
-              <option value="all">All projects</option>
-              {projects.map((project) => (
-                <option key={project.id} value={project.id}>
-                  {project.name}
-                </option>
-              ))}
-              <option value="unassigned">Unassigned</option>
-            </select>
-            <span
-              className="shrink-0 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] px-2 py-0.5 text-[11px] text-[var(--text-muted,#808080)]"
-              title="Child sessions are only ever your own"
-            >
-              Owner: You
-            </span>
+                {WORKSPACE_STATUS_FILTERS.map((filter) => (
+                  <option key={filter.value} value={filter.value}>
+                    {filter.label} ({counts[filter.value]})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={12}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted,#808080)]"
+              />
+            </div>
+            <div className="relative min-w-0">
+              <select
+                aria-label="Project filter"
+                data-testid="workspace-project-filter"
+                value={projectId}
+                onChange={(event) => setProjectId(event.target.value)}
+                className="h-7 w-full appearance-none truncate rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:border-[var(--border-strong,rgba(0,0,0,0.2))] hover:text-[var(--text-strong,#171717)] focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+              >
+                <option value="all">All projects</option>
+                {projects.map((project) => (
+                  <option key={project.id} value={project.id}>
+                    {project.name}
+                  </option>
+                ))}
+                <option value="unassigned">Unassigned</option>
+              </select>
+              <ChevronDown
+                size={12}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted,#808080)]"
+              />
+            </div>
           </div>
           {visible.length === 0 ? (
             <p className="px-1 py-1 text-[12px] text-[var(--text-muted,#808080)]">
@@ -166,34 +170,27 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
                         event.preventDefault();
                         onOpenSession(session);
                       }}
-                      title={`${session.role} · ${session.conversationTitle}`}
-                      className={`flex min-w-0 flex-col gap-0.5 rounded-[7px] px-2 py-1.5 no-underline outline-none transition-colors focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                      title={`${session.role} · ${projectLabel} · ${session.conversationTitle}`}
+                      className={`flex min-w-0 items-center gap-1.5 rounded-[7px] px-2 py-1.5 no-underline outline-none transition-colors focus-visible:ring-2 focus-visible:ring-neutral-400 ${
                         isActive
                           ? "bg-[var(--surface-inset,#e7e7e7)]"
                           : "hover:bg-[var(--surface-inset,#f0f0f0)]"
                       }`}
                     >
-                      <span className="flex min-w-0 items-center gap-1.5">
-                        <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[var(--text-strong,#171717)]">
-                          {session.role}
-                        </span>
-                        <span
-                          className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10.5px] font-medium ${BUCKET_PILL_CLASSES[session.statusBucket]}`}
-                        >
-                          {WORKSPACE_BUCKET_LABELS[session.statusBucket]}
-                        </span>
+                      <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[var(--text-strong,#171717)]">
+                        {session.role}
                       </span>
-                      <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-[var(--text-muted,#808080)]">
-                        <span className="min-w-0 flex-1 truncate">
-                          {projectLabel} · {session.conversationTitle}
-                        </span>
-                        <time
-                          dateTime={new Date(session.updatedAt).toISOString()}
-                          className="shrink-0 tabular-nums"
-                        >
-                          {formatActivityAge(session.updatedAt, now)}
-                        </time>
+                      <span
+                        className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10.5px] font-medium ${BUCKET_PILL_CLASSES[session.statusBucket]}`}
+                      >
+                        {WORKSPACE_BUCKET_LABELS[session.statusBucket]}
                       </span>
+                      <time
+                        dateTime={new Date(session.updatedAt).toISOString()}
+                        className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted,#808080)]"
+                      >
+                        {formatActivityAge(session.updatedAt, now)}
+                      </time>
                     </a>
                   </li>
                 );

@@ -353,7 +353,7 @@ test("the compact task list shows status buckets, model tags and inline stop and
   assert.doesNotMatch(markup, /Hidden objective/);
 });
 
-test("swarm panel defaults to the compact list and offers list, graph and split views", () => {
+test("swarm panel defaults to the compact list and offers list and graph views when dependencies exist", () => {
   const swarm: ChatSwarmState = {
     swarmId: "graph-run",
     goal: "Ship",
@@ -370,7 +370,17 @@ test("swarm panel defaults to the compact list and offers list, graph and split 
   assert.doesNotMatch(markup, /swarm-dependency-graph/);
   assert.match(markup, /data-testid="swarm-view-list" aria-pressed="true"/);
   assert.match(markup, /data-testid="swarm-view-graph" aria-pressed="false"/);
-  assert.match(markup, /data-testid="swarm-view-split"/);
+  assert.doesNotMatch(markup, /data-testid="swarm-view-split"/);
+
+  const flatSwarm: ChatSwarmState = {
+    ...swarm,
+    agents: [
+      { id: "a", name: "Researcher", role: "R", objective: "o", status: "completed" },
+      { id: "b", name: "Writer", role: "W", objective: "o", status: "running" },
+    ],
+  };
+  const flatMarkup = renderToStaticMarkup(createElement(AgentSwarmPanel, { swarm: flatSwarm }));
+  assert.doesNotMatch(flatMarkup, /data-testid="swarm-view-graph"/);
 });
 
 test("dependency graph renders one button per agent and an edge per handoff", () => {

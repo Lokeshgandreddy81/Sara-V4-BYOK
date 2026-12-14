@@ -371,8 +371,9 @@ test("artifact center: version timeline, request revision, and dependency graph/
   await inspector.getByRole("button", { name: "Back to chat" }).click();
   await expect(inspector).toBeHidden();
 
-  // Split view: both the compact task list and the dependency graph are visible.
-  await swarmPanel.getByTestId("swarm-view-split").click();
+  // Switch back to List view (Split view is removed to avoid duplicate lists).
+  await expect(swarmPanel.getByTestId("swarm-view-split")).toHaveCount(0);
+  await swarmPanel.getByTestId("swarm-view-list").click();
   await expect(swarmPanel.getByTestId("compact-task-list")).toBeVisible();
-  await expect(swarmPanel.getByTestId("swarm-dependency-graph")).toBeVisible();
+  await expect(swarmPanel.getByTestId("swarm-dependency-graph")).toBeHidden();
 });

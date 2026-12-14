@@ -64,14 +64,12 @@ test("child sessions list deep-links each row with status, project and age", () 
   assert.match(markup, /href="\/chat\?conversation=conv-a&amp;run=run-1&amp;child=a"/);
   assert.match(markup, /data-child-id="b"[^>]*aria-current="true"/);
   assert.match(markup, />Awaiting approval</);
-  assert.match(markup, /Alpha · Chat a/);
+  assert.match(markup, /title="Role a · Alpha · Chat a"/);
   assert.match(markup, />1m</);
-  assert.match(markup, /Owner: You/);
-  assert.match(
-    markup,
-    /data-testid="workspace-filter-interrupted"[^>]*>Interrupted<span class="tabular-nums opacity-70">1</
-  );
-  assert.match(markup, /role="group"[^>]*aria-label="Status filter"/);
+  assert.match(markup, /title="Child sessions are only ever your own"/);
+  assert.match(markup, /data-testid="workspace-status-filter"/);
+  assert.match(markup, /<option value="interrupted">Interrupted \(1\)<\/option>/);
+  assert.match(markup, /aria-label="Status filter"/);
   assert.match(markup, /aria-label="Workspace activity"/);
 });
 
