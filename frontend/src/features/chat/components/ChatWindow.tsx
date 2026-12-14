@@ -90,6 +90,7 @@ import {
   fetchConversationPatches,
   fetchConversationSubagentDetail,
   fetchConversationSubagents,
+  fetchWorkspaceApprovals,
   fetchWorkspaceSessions,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
@@ -100,9 +101,11 @@ import {
   verifyConversationPatch,
   type PersistedSubagentRun,
 } from "../../../app/api/chatApi";
+import type { InboxPermissionDecision } from "./ApprovalInboxPanel";
 import type { PatchReviewActionState } from "./PatchReviewCard";
 import type {
   SubagentAttemptRecord,
+  WorkspaceApprovalItem,
   WorkspaceChildSession,
   WorkspaceSessionFilter,
 } from "@charan-interiors/contracts";
@@ -525,6 +528,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       : null
   );
   const [workspaceSessions, setWorkspaceSessions] = useState<WorkspaceChildSession[]>([]);
+  const [workspaceApprovals, setWorkspaceApprovals] = useState<WorkspaceApprovalItem[]>([]);
+  const [approvalBusyId, setApprovalBusyId] = useState<string | null>(null);
+  const [approvalError, setApprovalError] = useState<string | null>(null);
   const [persistedSubagentsByConversation, setPersistedSubagentsByConversation] = useState<
     Record<string, Record<string, PersistedSubagentRun>>
   >({});
@@ -2252,21 +2258,41 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     }
   }, [activeConversationId, inspectedSubagent, isTemporaryChat, pendingChildOpen]);
 
+  const refreshWorkspaceInbox = useCallback(async (userId: string) => {
+    const [sessions, approvalsResult] = await Promise.all([
+      fetchWorkspaceSessions({ limit: 100 }, userId),
+      fetchWorkspaceApprovals({ limit: 100 }, userId),
+    ]);
+    if (!isMountedRef.current || currentUserIdRef.current !== userId) return;
+    setWorkspaceSessions(sessions);
+    setWorkspaceApprovals(approvalsResult.approvals);
+  }, []);
+
   useEffect(() => {
     const userId = currentUserId;
     if (!userId) {
       setWorkspaceSessions([]);
+      setWorkspaceApprovals([]);
       return;
     }
     let cancelled = false;
-    void fetchWorkspaceSessions({ limit: 100 }, userId).then((sessions) => {
+    void Promise.all([
+      fetchWorkspaceSessions({ limit: 100 }, userId),
+      fetchWorkspaceApprovals({ limit: 100 }, userId),
+    ]).then(([sessions, approvalsResult]) => {
       if (cancelled || !isMountedRef.current || currentUserIdRef.current !== userId) return;
       setWorkspaceSessions(sessions);
+      setWorkspaceApprovals(approvalsResult.approvals);
     });
     return () => {
       cancelled = true;
     };
-  }, [currentUserId, activeConversationId, currentRun?.streamSettled]);
+  }, [
+    currentUserId,
+    activeConversationId,
+    currentRun?.streamSettled,
+    currentRun?.permissionRequest,
+  ]);
 
   const handleOpenWorkspaceSession = useCallback(
     (session: WorkspaceChildSession) => {
@@ -2281,6 +2307,121 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (activeView !== "chat") handleSelectView("chat");
     },
     [activeView, handleSelectView, setActiveConversationId, setIsTemporaryChat]
+  );
+
+  const handleOpenWorkspaceApproval = useCallback(
+    (item: WorkspaceApprovalItem) => {
+      if (!item.conversationId) return;
+      setIsTemporaryChat(false);
+      chatRunStore.clearUnread(item.conversationId);
+      setActiveConversationId(item.conversationId);
+      if (item.subagentId) {
+        setPendingChildOpen({
+          conversationId: item.conversationId,
+          runId: item.runId,
+          childId: item.subagentId,
+        });
+      }
+      if (activeView !== "chat") handleSelectView("chat");
+    },
+    [activeView, handleSelectView, setActiveConversationId, setIsTemporaryChat]
+  );
+
+  const handleResolveWorkspacePermission = useCallback(
+    async (item: WorkspaceApprovalItem, decision: InboxPermissionDecision) => {
+      if (!item.permissionId || !currentUserId) return;
+      setApprovalBusyId(item.id);
+      setApprovalError(null);
+      const outcome = await resolveActiveRunPermission({
+        runId: item.runId,
+        permissionId: item.permissionId,
+        approved: decision !== "deny",
+        ...(decision !== "deny"
+          ? { rememberScope: decision === "approve_for_run" ? "session" : "once" }
+          : {}),
+        expectedUserId: currentUserId,
+      });
+      if (!isMountedRef.current || currentUserIdRef.current !== currentUserId) return;
+      setApprovalBusyId(null);
+      if (outcome === "resolved") {
+        const targetKey = item.conversationId || currentRunKey;
+        if (targetKey) {
+          const live = chatRunStore.getRun(targetKey);
+          if (live?.permissionRequest?.id === item.permissionId) {
+            chatRunStore.updateRun(targetKey, (run) => ({
+              ...run,
+              permissionRequest: null,
+            }));
+          }
+        }
+      } else {
+        setApprovalError("Could not deliver that permission decision. The run may have ended.");
+      }
+      await refreshWorkspaceInbox(currentUserId);
+    },
+    [currentRunKey, currentUserId, refreshWorkspaceInbox]
+  );
+
+  const handleApplyWorkspacePatch = useCallback(
+    async (item: WorkspaceApprovalItem) => {
+      if (!item.conversationId || !item.subagentId || !item.digest || !currentUserId) return;
+      setApprovalBusyId(item.id);
+      setApprovalError(null);
+      const result = await applyConversationPatch({
+        conversationId: item.conversationId,
+        subagentId: item.subagentId,
+        digest: item.digest,
+        expectedUserId: currentUserId,
+      });
+      if (!isMountedRef.current || currentUserIdRef.current !== currentUserId) return;
+      setApprovalBusyId(null);
+      if (!result.ok) {
+        setApprovalError(result.error);
+      } else if (result.patch) {
+        const nextPatch = result.patch;
+        setPatchesByConversation((previous) => ({
+          ...previous,
+          [item.conversationId]: (previous[item.conversationId] ?? []).map((existing) =>
+            existing.subagentId === nextPatch.subagentId
+              ? mergePatchPreviewPreservingDiffs(existing, nextPatch)
+              : existing
+          ),
+        }));
+      }
+      await refreshWorkspaceInbox(currentUserId);
+    },
+    [currentUserId, refreshWorkspaceInbox]
+  );
+
+  const handleRejectWorkspacePatch = useCallback(
+    async (item: WorkspaceApprovalItem) => {
+      if (!item.conversationId || !item.subagentId || !item.digest || !currentUserId) return;
+      setApprovalBusyId(item.id);
+      setApprovalError(null);
+      const result = await rejectConversationPatch({
+        conversationId: item.conversationId,
+        subagentId: item.subagentId,
+        digest: item.digest,
+        expectedUserId: currentUserId,
+      });
+      if (!isMountedRef.current || currentUserIdRef.current !== currentUserId) return;
+      setApprovalBusyId(null);
+      if (!result.ok) {
+        setApprovalError(result.error);
+      } else if (result.patch) {
+        const nextPatch = result.patch;
+        setPatchesByConversation((previous) => ({
+          ...previous,
+          [item.conversationId]: (previous[item.conversationId] ?? []).map((existing) =>
+            existing.subagentId === nextPatch.subagentId
+              ? mergePatchPreviewPreservingDiffs(existing, nextPatch)
+              : existing
+          ),
+        }));
+      }
+      await refreshWorkspaceInbox(currentUserId);
+    },
+    [currentUserId, refreshWorkspaceInbox]
   );
 
   useEffect(() => {
@@ -3283,6 +3424,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenScheduledTasks={handleOpenScheduledTasks}
         onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
         workspaceSessions={workspaceSessions}
+        workspaceApprovals={workspaceApprovals}
+        approvalBusyId={approvalBusyId}
+        approvalError={approvalError}
+        onResolveWorkspacePermission={(item, decision) =>
+          void handleResolveWorkspacePermission(item, decision)
+        }
+        onApplyWorkspacePatch={(item) => void handleApplyWorkspacePatch(item)}
+        onRejectWorkspacePatch={(item) => void handleRejectWorkspacePatch(item)}
+        onOpenWorkspaceApproval={handleOpenWorkspaceApproval}
         activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
         initialWorkspaceFilter={initialWorkspaceFilter}
         initialWorkspaceProjectId={initialWorkspaceProjectId}

@@ -14,6 +14,8 @@ import type {
   RollbackSubagentPatchRequest,
   UpdateChatPreferencesRequest,
   VerifySubagentPatchRequest,
+  WorkspaceApprovalItem,
+  WorkspaceApprovalSpend,
   WorkspaceRulesRequest,
 } from "@charan-interiors/contracts";
 import {
@@ -89,6 +91,7 @@ import {
 recoverInterruptedBackgroundRuns();
 import {
   hasPendingRunPermission,
+  listPendingRunPermissions,
   resolveRunPermission,
   type PermissionRememberScope,
 } from "../application/toolPermissionGate.js";
@@ -1066,9 +1069,11 @@ export async function handleResolvePermission(req: Request, res: Response): Prom
   }
 
   const identity = getRequestIdentity(req);
+  const authenticatedBySession = Boolean(req.principal?.uid);
   const steerToken = readHeaderValue(req, "x-chat-run-token");
-  // Verify active-run steer token when an active chat run is registered for this runId.
+  // Verify active-run steer token when provided or when the caller lacks a signed-in session.
   if (
+    (steerToken !== undefined || !authenticatedBySession) &&
     injectActiveRunSteering({
       runId,
       ownerId: identity.userId,
@@ -1084,6 +1089,7 @@ export async function handleResolvePermission(req: Request, res: Response): Prom
     runId,
     ownerId: identity.userId,
     ...(steerToken ? { steerToken } : {}),
+    authenticatedBySession,
     permissionId,
     approved: body.approved,
     ...(rememberScope ? { rememberScope } : {}),
@@ -2129,6 +2135,211 @@ export async function handleListWorkspaceSessions(req: Request, res: Response): 
     if (sessions.length >= limit) break;
   }
   res.status(200).json({ sessions, ownerId: userId });
+}
+
+function buildApprovalSpend(
+  metadata: StoredSubagentRun["metadata"]
+): WorkspaceApprovalSpend | undefined {
+  const spend: WorkspaceApprovalSpend = {};
+  if (metadata.usage !== undefined) spend.usage = metadata.usage;
+  if (metadata.pricingStatus !== undefined) spend.pricingStatus = metadata.pricingStatus;
+  if (metadata.pricingVersion !== undefined) spend.pricingVersion = metadata.pricingVersion;
+  if (metadata.estimatedCostUsd !== undefined) spend.estimatedCostUsd = metadata.estimatedCostUsd;
+  if (metadata.unpricedTokens !== undefined) spend.unpricedTokens = metadata.unpricedTokens;
+  if (metadata.billedCostUsd !== undefined) spend.billedCostUsd = metadata.billedCostUsd;
+  return Object.keys(spend).length > 0 ? spend : undefined;
+}
+
+/**
+ * Grouped approval inbox across the caller's owned runs: pending tool permission
+ * prompts and unreviewed child patches in one owner-scoped list.
+ */
+export async function handleListWorkspaceApprovals(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view pending approvals.", requestId: req.id });
+    return;
+  }
+  const rawKind = readQueryString(req, "kind") || "all";
+  if (rawKind !== "all" && rawKind !== "permission" && rawKind !== "patch_review") {
+    res.status(400).json({ error: "Invalid approval kind filter.", requestId: req.id });
+    return;
+  }
+  const rawProject = readQueryString(req, "projectId") || "all";
+  if (rawProject.length > 200) {
+    res.status(400).json({ error: "Invalid projectId.", requestId: req.id });
+    return;
+  }
+  const query = readQueryString(req, "q") ?? "";
+  if (query.length > 200) {
+    res.status(400).json({ error: "Search text cannot exceed 200 characters.", requestId: req.id });
+    return;
+  }
+  const rawLimit = readQueryString(req, "limit");
+  const limit = rawLimit ? Number(rawLimit) : WORKSPACE_LIST_DEFAULT_LIMIT;
+  if (!Number.isInteger(limit) || limit < 1 || limit > WORKSPACE_LIST_MAX_LIMIT) {
+    res.status(400).json({ error: "limit must be an integer from 1 to 200.", requestId: req.id });
+    return;
+  }
+
+  const repo = new SubagentRunRepository();
+  const entries = await repo.listWorkspaceRuns(userId, {
+    projectId: rawProject === "all" ? undefined : rawProject === "unassigned" ? null : rawProject,
+    limit: WORKSPACE_LIST_MAX_LIMIT,
+  });
+
+  const rootEntries = entries.filter((entry) => !isFollowUpRun(entry.run));
+  const entryById = new Map<string, (typeof entries)[number]>();
+  const entriesByParentRun = new Map<string, (typeof entries)[number][]>();
+  const conversationIds = new Set<string>();
+  for (const entry of rootEntries) {
+    entryById.set(entry.run.id, entry);
+    conversationIds.add(entry.run.conversationId);
+    if (entry.run.parentRunId) {
+      const list = entriesByParentRun.get(entry.run.parentRunId) ?? [];
+      list.push(entry);
+      entriesByParentRun.set(entry.run.parentRunId, list);
+    }
+  }
+
+  const items: WorkspaceApprovalItem[] = [];
+
+  // 1. Live pending permission prompts owned by userId.
+  const pendingPerms = listPendingRunPermissions(userId);
+  for (const perm of pendingPerms) {
+    const linkedChildren = entriesByParentRun.get(perm.runId) ?? [];
+    const activeChild =
+      linkedChildren.find((child) => isActiveRunStatus(child.run.status)) ?? linkedChildren[0];
+    if (
+      rawProject !== "all" &&
+      rawProject !== "unassigned" &&
+      activeChild?.projectId !== rawProject
+    ) {
+      continue;
+    }
+    if (rawProject === "unassigned" && activeChild && activeChild.projectId !== null) {
+      continue;
+    }
+    const spend = activeChild ? buildApprovalSpend(activeChild.run.metadata) : undefined;
+    const affectedResources = Array.from(
+      new Set(
+        [perm.target, perm.resource].filter((value): value is string => Boolean(value?.trim()))
+      )
+    ).slice(0, 200);
+    items.push({
+      id: `perm:${perm.runId}:${perm.permissionId}`,
+      kind: "permission",
+      conversationId: activeChild?.run.conversationId ?? "",
+      conversationTitle: activeChild?.conversationTitle ?? "Active chat run",
+      projectId: activeChild?.projectId ?? null,
+      runId: perm.runId,
+      ...(activeChild ? { subagentId: activeChild.run.id } : {}),
+      requester: activeChild?.run.role ?? "Sara",
+      ...(activeChild?.run.typeName ? { requesterRole: activeChild.run.typeName } : {}),
+      title: perm.request.title,
+      summary: perm.request.summary,
+      affectedResources,
+      action: perm.action,
+      resource: perm.resource,
+      target: perm.target,
+      ...(activeChild?.run.metadata.providerId
+        ? { providerId: activeChild.run.metadata.providerId }
+        : {}),
+      ...(activeChild?.run.metadata.modelId ? { modelId: activeChild.run.metadata.modelId } : {}),
+      ...(activeChild?.run.metadata.catalogModelId
+        ? { catalogModelId: activeChild.run.metadata.catalogModelId }
+        : {}),
+      ...(spend ? { spend } : {}),
+      permissionId: perm.permissionId,
+      createdAt: perm.createdAt,
+      deepLink: activeChild
+        ? buildWorkspaceDeepLink({
+            conversationId: activeChild.run.conversationId,
+            parentRunId: perm.runId,
+            childId: activeChild.run.id,
+          })
+        : `/chat?run=${encodeURIComponent(perm.runId)}`,
+    });
+  }
+
+  // 2. Unreviewed child patches across owned conversations.
+  await Promise.all(
+    Array.from(conversationIds).map(async (conversationId) => {
+      if (!isSafeRouteId(conversationId)) return;
+      const previews = await listSubagentPatchPreviews(
+        conversationSandboxDirs(conversationId).sandboxBaseDir
+      ).catch(() => []);
+      for (const preview of previews) {
+        const review = pendingPatchReview(preview);
+        if (!review) continue;
+        const entry = entryById.get(preview.subagentId);
+        if (!entry) continue;
+        const applied = new Set(preview.appliedFiles ?? []);
+        const pendingFiles = preview.changedFiles.filter((file) => !applied.has(file.path));
+        const spend = buildApprovalSpend(entry.run.metadata);
+        items.push({
+          id: `patch:${preview.subagentId}:${preview.digest}`,
+          kind: "patch_review",
+          conversationId: entry.run.conversationId,
+          conversationTitle: entry.conversationTitle,
+          projectId: entry.projectId,
+          runId: entry.run.parentRunId ?? entry.run.id,
+          subagentId: entry.run.id,
+          requester: entry.run.role || preview.role || "Implementer",
+          ...(entry.run.typeName ? { requesterRole: entry.run.typeName } : {}),
+          title: `Review ${pendingFiles.length} changed ${pendingFiles.length === 1 ? "file" : "files"}`,
+          ...(entry.run.objective ? { summary: entry.run.objective } : {}),
+          affectedResources: pendingFiles.slice(0, 200).map((file) => file.path),
+          totalFilesCount: pendingFiles.length,
+          ...(entry.run.metadata.providerId ? { providerId: entry.run.metadata.providerId } : {}),
+          ...(entry.run.metadata.modelId ? { modelId: entry.run.metadata.modelId } : {}),
+          ...(entry.run.metadata.catalogModelId
+            ? { catalogModelId: entry.run.metadata.catalogModelId }
+            : {}),
+          ...(spend ? { spend } : {}),
+          digest: preview.digest,
+          ...(preview.verification !== undefined
+            ? { verificationPassed: preview.verification.passed }
+            : {}),
+          createdAt: preview.exportedAt,
+          deepLink: buildWorkspaceDeepLink({
+            conversationId: entry.run.conversationId,
+            parentRunId: entry.run.parentRunId,
+            childId: entry.run.id,
+          }),
+        });
+      }
+    })
+  );
+
+  const needle = query.toLowerCase();
+  const matched = items
+    .filter((item) => {
+      if (!needle) return true;
+      const haystack = [
+        item.title,
+        item.summary ?? "",
+        item.requester,
+        item.conversationTitle,
+        item.modelId ?? "",
+        item.providerId ?? "",
+        ...item.affectedResources,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(needle);
+    })
+    .sort((a, b) => b.createdAt - a.createdAt);
+
+  const counts = {
+    total: matched.length,
+    permission: matched.filter((item) => item.kind === "permission").length,
+    patchReview: matched.filter((item) => item.kind === "patch_review").length,
+  };
+  const approvals = matched
+    .filter((item) => rawKind === "all" || item.kind === rawKind)
+    .slice(0, limit);
+  res.status(200).json({ approvals, ownerId: userId, counts });
 }
 
 /** Resolves an owned conversation and one of its child runs, or answers 400/401/404. */

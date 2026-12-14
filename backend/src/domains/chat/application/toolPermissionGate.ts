@@ -62,9 +62,21 @@ export interface ResolveRunPermissionParams {
   runId: string;
   ownerId: string;
   steerToken?: string | undefined;
+  authenticatedBySession?: boolean | undefined;
   permissionId: string;
   approved: boolean;
   rememberScope?: PermissionRememberScope | undefined;
+}
+
+export interface PendingRunPermissionRecord {
+  runId: string;
+  ownerId: string;
+  permissionId: string;
+  request: ChatPermissionRequest;
+  action: string;
+  resource: string;
+  target: string;
+  createdAt: number;
 }
 
 export interface CoordinatorResolveParams {
@@ -732,9 +744,11 @@ function buildPermissionRequest(
 }
 
 interface PendingPermissionEntry {
+  request: ChatPermissionRequest;
   action: string;
   resource: string;
   target: string;
+  createdAt: number;
   settle: (decision: ToolPermissionDecision) => void;
   cleanup: () => void;
 }
@@ -750,6 +764,7 @@ interface ActivePermissionRunEntry {
   ) => ResolvePermissionStatus;
   disposePending: () => void;
   hasPending: () => boolean;
+  listPending: () => PendingRunPermissionRecord[];
 }
 
 const activePermissionRuns = new Map<string, ActivePermissionRunEntry>();
@@ -761,8 +776,14 @@ export function resolveRunPermission(params: ResolveRunPermissionParams): Resolv
   const entry = activePermissionRuns.get(params.runId);
   if (!entry) return "not_found";
   if (entry.ownerId !== params.ownerId) return "unauthorized";
-  if (entry.steerToken && !safeSecretEquals(entry.steerToken, params.steerToken)) {
-    return "unauthorized";
+  if (entry.steerToken) {
+    if (params.steerToken !== undefined) {
+      if (!safeSecretEquals(entry.steerToken, params.steerToken)) {
+        return "unauthorized";
+      }
+    } else if (!params.authenticatedBySession) {
+      return "unauthorized";
+    }
   }
   return entry.resolvePending(params.permissionId, params.approved, params.rememberScope ?? "once");
 }
@@ -771,6 +792,28 @@ export function resolveRunPermission(params: ResolveRunPermissionParams): Resolv
 export function hasPendingRunPermission(ownerId: string, runId: string): boolean {
   const entry = activePermissionRuns.get(runId);
   return entry !== undefined && entry.ownerId === ownerId && entry.hasPending();
+}
+
+/** Lists pending permission prompts owned by `ownerId` (optionally scoped to one `runId`). */
+export function listPendingRunPermissions(
+  ownerId: string,
+  runId?: string
+): PendingRunPermissionRecord[] {
+  const results: PendingRunPermissionRecord[] = [];
+  if (runId !== undefined) {
+    const entry = activePermissionRuns.get(runId);
+    if (entry && entry.ownerId === ownerId) {
+      results.push(...entry.listPending());
+    }
+  } else {
+    for (const entry of activePermissionRuns.values()) {
+      if (entry.ownerId === ownerId) {
+        results.push(...entry.listPending());
+      }
+    }
+  }
+  results.sort((a, b) => b.createdAt - a.createdAt);
+  return results;
 }
 
 /** Alias for `resolveRunPermission`. */
@@ -855,6 +898,17 @@ export function createRunPermissionCoordinator(
     resolvePending,
     disposePending,
     hasPending: () => pending.size > 0,
+    listPending: () =>
+      Array.from(pending.entries()).map(([permissionId, entry]) => ({
+        runId: params.runId,
+        ownerId: params.ownerId,
+        permissionId,
+        request: entry.request,
+        action: entry.action,
+        resource: entry.resource,
+        target: entry.target,
+        createdAt: entry.createdAt,
+      })),
   };
   activePermissionRuns.set(params.runId, registryEntry);
 
@@ -936,9 +990,11 @@ export function createRunPermissionCoordinator(
         };
 
         pending.set(request.id, {
+          request,
           action: classified.action,
           resource: classified.resource,
           target: request.target,
+          createdAt: Date.now(),
           settle,
           cleanup,
         });

@@ -2,12 +2,14 @@ import {
   SubagentAttemptRecordSchema,
   SubagentPatchPreviewSchema,
   SubagentRunMetadataSchema,
+  WorkspaceApprovalItemSchema,
   WorkspaceChildSessionSchema,
   type BranchSubagentRequest,
   type ChatAgentToolEvent,
   type ChatSubagentStatus,
   type SubagentAttemptRecord,
   type SubagentRunMetadata,
+  type WorkspaceApprovalItem,
   type WorkspaceChildSession,
   type WorkspaceSessionFilter,
   type SubagentPatchComment,
@@ -205,6 +207,72 @@ export async function fetchWorkspaceSessions(
     });
   } catch {
     return [];
+  }
+}
+
+export type WorkspaceApprovalKind = "all" | "permission" | "patch_review";
+
+export interface WorkspaceApprovalQuery {
+  kind?: WorkspaceApprovalKind | undefined;
+  projectId?: string | undefined;
+  q?: string | undefined;
+  limit?: number | undefined;
+}
+
+export interface WorkspaceApprovalListResult {
+  approvals: WorkspaceApprovalItem[];
+  counts: { total: number; permission: number; patchReview: number };
+}
+
+/** Grouped pending approvals (tool permission prompts + unreviewed child patches). */
+export async function fetchWorkspaceApprovals(
+  filters: WorkspaceApprovalQuery = {},
+  expectedUserId?: string,
+  getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
+  fetcher: typeof fetch = fetch
+): Promise<WorkspaceApprovalListResult> {
+  const empty: WorkspaceApprovalListResult = {
+    approvals: [],
+    counts: { total: 0, permission: 0, patchReview: 0 },
+  };
+  const params = new URLSearchParams();
+  if (filters.kind && filters.kind !== "all") params.set("kind", filters.kind);
+  if (filters.projectId && filters.projectId !== "all") params.set("projectId", filters.projectId);
+  if (filters.q?.trim()) params.set("q", filters.q.trim().slice(0, 200));
+  if (filters.limit) params.set("limit", String(Math.min(200, Math.max(1, filters.limit))));
+  const query = params.toString();
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/chat/workspace/approvals${query ? `?${query}` : ""}`,
+      { method: "GET" },
+      expectedUserId,
+      getAccessToken,
+      fetcher
+    );
+    if (!response.ok) return empty;
+    const payload = (await response.json().catch(() => null)) as {
+      approvals?: unknown;
+      counts?: { total?: unknown; permission?: unknown; patchReview?: unknown };
+    } | null;
+    if (!payload || !Array.isArray(payload.approvals)) return empty;
+    const approvals = payload.approvals.flatMap((item) => {
+      const parsed = WorkspaceApprovalItemSchema.safeParse(item);
+      return parsed.success ? [parsed.data] : [];
+    });
+    const counts = {
+      total: typeof payload.counts?.total === "number" ? payload.counts.total : approvals.length,
+      permission:
+        typeof payload.counts?.permission === "number"
+          ? payload.counts.permission
+          : approvals.filter((item) => item.kind === "permission").length,
+      patchReview:
+        typeof payload.counts?.patchReview === "number"
+          ? payload.counts.patchReview
+          : approvals.filter((item) => item.kind === "patch_review").length,
+    };
+    return { approvals, counts };
+  } catch {
+    return empty;
   }
 }
 

@@ -12,8 +12,13 @@ const dir = mkdtempSync(path.join(tmpdir(), "workspace-sessions-route-"));
 process.env["CHAT_DB_PATH"] = path.join(dir, "chat.sqlite");
 process.env["SANDBOX_BASE_DIR"] = path.join(dir, "sandboxes");
 
-const { handleListWorkspaceSessions, handleGetSubagentSession, handleBranchSubagentSession } =
-  await import("./chat.controller.js");
+const {
+  handleListWorkspaceApprovals,
+  handleListWorkspaceSessions,
+  handleGetSubagentSession,
+  handleBranchSubagentSession,
+  handleResolvePermission,
+} = await import("./chat.controller.js");
 const { conversationSandboxDirs } = await import("../application/chat.service.js");
 const { createRunPermissionCoordinator } = await import("../application/toolPermissionGate.js");
 const { SubagentRunRepository } = await import("../repositories/subagentRunRepository.js");
@@ -441,4 +446,113 @@ test("branching a child creates a new conversation in the same project and leave
     ).statusCode,
     401
   );
+});
+
+test("handleListWorkspaceApprovals groups permission prompts and patch reviews, enforces owner isolation, and resolves via handleResolvePermission", async () => {
+  assert.equal((await call(handleListWorkspaceApprovals, { uid: null })).statusCode, 401);
+  assert.equal(
+    (await call(handleListWorkspaceApprovals, { query: { kind: "unknown" } })).statusCode,
+    400
+  );
+
+  // Update child-active metadata with recorded provider/model and recorded spend.
+  await repo.upsertRun("owner", {
+    id: "child-active",
+    conversationId: "conv-alpha",
+    parentRunId: "run-alpha",
+    parentAgentId: null,
+    role: "Researcher",
+    typeName: "researcher",
+    objective: "Survey vendors",
+    status: "running",
+    metadata: {
+      providerId: "anthropic",
+      modelId: "claude-sonnet-5.5",
+      usage: { inputTokens: 1000, outputTokens: 250, totalTokens: 1250 },
+      pricingStatus: "estimated",
+      estimatedCostUsd: 0.0042,
+    },
+    startedAt: t0,
+    updatedAt: t0 + 50,
+  });
+
+  let askedPermissionId = "";
+  const coord = createRunPermissionCoordinator({
+    runId: "run-alpha",
+    ownerId: "owner",
+    steerToken: "steer-secret",
+    onAskPermission: (req) => {
+      askedPermissionId = req.id;
+    },
+  });
+  const intruderCoord = createRunPermissionCoordinator({
+    runId: "run-intruder-perm",
+    ownerId: "intruder",
+    steerToken: "intruder-secret",
+    onAskPermission: () => {},
+  });
+
+  try {
+    const pendingOwner = coord.evaluateToolCall("Bash", { command: "npm run lint" });
+    const pendingIntruder = intruderCoord.evaluateToolCall("Bash", { command: "rm -rf /" });
+    assert.ok(askedPermissionId);
+
+    const res = await call(handleListWorkspaceApprovals);
+    assert.equal(res.statusCode, 200);
+    assert.doesNotMatch(JSON.stringify(res.body), LEAKED_FIELDS);
+    assert.doesNotMatch(JSON.stringify(res.body), /exportPath|basePath|sandboxes/);
+
+    const approvals = res.body["approvals"] as Array<Record<string, unknown>>;
+    const counts = res.body["counts"] as { total: number; permission: number; patchReview: number };
+    assert.equal(counts.permission, 1);
+    assert.equal(counts.patchReview >= 1, true);
+    assert.equal(counts.total, approvals.length);
+
+    const permItem = approvals.find((item) => item["kind"] === "permission");
+    assert.ok(permItem);
+    assert.equal(permItem["runId"], "run-alpha");
+    assert.equal(permItem["permissionId"], askedPermissionId);
+    assert.equal(permItem["providerId"], "anthropic");
+    assert.equal(permItem["modelId"], "claude-sonnet-5.5");
+    assert.deepEqual(permItem["affectedResources"], ["npm run lint"]);
+    assert.deepEqual(permItem["spend"], {
+      usage: { inputTokens: 1000, outputTokens: 250, totalTokens: 1250 },
+      pricingStatus: "estimated",
+      estimatedCostUsd: 0.0042,
+    });
+
+    const patchItem = approvals.find((item) => item["kind"] === "patch_review");
+    assert.ok(patchItem);
+    assert.equal(patchItem["spend"], undefined);
+
+    // Kind filter works
+    const onlyPerms = await call(handleListWorkspaceApprovals, { query: { kind: "permission" } });
+    assert.equal((onlyPerms.body["approvals"] as unknown[]).length, 1);
+
+    // Intruder never sees owner's approvals
+    const intruderRes = await call(handleListWorkspaceApprovals, { uid: "intruder" });
+    const intruderApprovals = intruderRes.body["approvals"] as Array<Record<string, unknown>>;
+    assert.equal(
+      intruderApprovals.some((item) => item["runId"] === "run-alpha"),
+      false
+    );
+
+    // Signed-in owner can resolve from the inbox without steerToken
+    const resolveRes = await call(handleResolvePermission, {
+      params: { runId: "run-alpha", permissionId: askedPermissionId },
+      body: { approved: true, rememberScope: "session" },
+    });
+    assert.equal(resolveRes.statusCode, 200);
+    assert.equal((await pendingOwner).decision, "allow");
+
+    // After resolution, permission item is gone from inbox
+    const afterRes = await call(handleListWorkspaceApprovals, { query: { kind: "permission" } });
+    assert.equal((afterRes.body["approvals"] as unknown[]).length, 0);
+
+    intruderCoord.dispose();
+    assert.equal((await pendingIntruder).decision, "deny");
+  } finally {
+    coord.dispose();
+    intruderCoord.dispose();
+  }
 });

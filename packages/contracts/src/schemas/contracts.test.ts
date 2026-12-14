@@ -18,6 +18,7 @@ import {
   BranchSubagentRequestSchema,
   SubagentRunMetadataSchema,
   WorkspaceChildSessionSchema,
+  WorkspaceApprovalItemSchema,
   ForkConversationRequestSchema,
   ConversationSearchQuerySchema,
   ArtifactRequestSchema,
@@ -648,6 +649,65 @@ test("workspace child session and metadata schemas accept rich details and strip
       startedAt: 100,
       updatedAt: 200,
       finishedAt: 200,
+      deepLink: "/chat?conversation=conv-1&run=run-1&child=sub-1",
+    }).success,
+    true
+  );
+
+  const accountingMeta = SubagentRunMetadataSchema.parse({
+    modelId: "gpt-5",
+    providerId: "openai",
+    usage: { inputTokens: 100, outputTokens: 50, totalTokens: 150 },
+    pricingStatus: "estimated",
+    estimatedCostUsd: 0.0025,
+  });
+  assert.equal(accountingMeta.estimatedCostUsd, 0.0025);
+  assert.equal(accountingMeta.usage?.totalTokens, 150);
+
+  assert.equal(
+    WorkspaceApprovalItemSchema.safeParse({
+      id: "perm:run-1:perm-1",
+      kind: "permission",
+      conversationId: "conv-1",
+      conversationTitle: "Fix build",
+      projectId: "proj-1",
+      runId: "run-1",
+      requester: "Sara",
+      title: "Run shell command",
+      affectedResources: ["npm test"],
+      action: "run_command",
+      resource: "bash",
+      target: "npm test",
+      providerId: "anthropic",
+      modelId: "claude-sonnet-5.5",
+      spend: {
+        usage: { inputTokens: 200, outputTokens: 80, totalTokens: 280 },
+        pricingStatus: "unpriced",
+      },
+      permissionId: "perm-1",
+      createdAt: 1234,
+      deepLink: "/chat?conversation=conv-1&run=run-1",
+    }).success,
+    true
+  );
+
+  assert.equal(
+    WorkspaceApprovalItemSchema.safeParse({
+      id: "patch:sub-1:abc",
+      kind: "patch_review",
+      conversationId: "conv-1",
+      conversationTitle: "Fix build",
+      projectId: null,
+      runId: "run-1",
+      subagentId: "sub-1",
+      requester: "Implementer",
+      requesterRole: "implementer",
+      title: "Review 2 changed files",
+      affectedResources: ["src/a.ts", "src/b.ts"],
+      totalFilesCount: 2,
+      digest: "a".repeat(64),
+      verificationPassed: true,
+      createdAt: 2345,
       deepLink: "/chat?conversation=conv-1&run=run-1&child=sub-1",
     }).success,
     true

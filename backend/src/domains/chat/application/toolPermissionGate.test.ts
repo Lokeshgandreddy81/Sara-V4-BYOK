@@ -10,6 +10,7 @@ import {
   evaluatePolicyAll,
   evaluatePolicyLayers,
   fallbackPolicy,
+  listPendingRunPermissions,
   matchWildcard,
   overridePolicy,
   resolvePermissionDecision,
@@ -548,5 +549,81 @@ test("AUTO_PERMISSION_RULES allows project, chapter, and bulk mutations without 
     }
   } finally {
     coordinator.dispose();
+  }
+});
+
+test("listPendingRunPermissions filters by ownerId/runId and resolveRunPermission supports authenticatedBySession", async () => {
+  const askedA: ChatPermissionRequest[] = [];
+  const askedB: ChatPermissionRequest[] = [];
+  const coordA = createRunPermissionCoordinator({
+    runId: "inbox-run-a",
+    ownerId: "owner-a",
+    steerToken: "secret-a",
+    onAskPermission: (req) => askedA.push(req),
+  });
+  const coordB = createRunPermissionCoordinator({
+    runId: "inbox-run-b",
+    ownerId: "owner-b",
+    steerToken: "secret-b",
+    onAskPermission: (req) => askedB.push(req),
+  });
+
+  try {
+    const pendingA = coordA.evaluateToolCall("Bash", { command: "npm test" });
+    const pendingB = coordB.evaluateToolCall("Bash", { command: "ls" });
+    assert.equal(askedA.length, 1);
+    assert.equal(askedB.length, 1);
+
+    const listA = listPendingRunPermissions("owner-a");
+    assert.equal(listA.length, 1);
+    assert.equal(listA[0]?.runId, "inbox-run-a");
+    assert.equal(listA[0]?.permissionId, askedA[0]!.id);
+    assert.equal(listA[0]?.target, "npm test");
+
+    assert.equal(listPendingRunPermissions("owner-a", "inbox-run-b").length, 0);
+
+    // Wrong steerToken is still rejected even with authenticatedBySession: true
+    assert.equal(
+      resolveRunPermission({
+        runId: "inbox-run-a",
+        ownerId: "owner-a",
+        steerToken: "wrong-token",
+        authenticatedBySession: true,
+        permissionId: askedA[0]!.id,
+        approved: true,
+      }),
+      "unauthorized"
+    );
+
+    // Signed-in owner without steerToken can resolve via authenticatedBySession
+    assert.equal(
+      resolveRunPermission({
+        runId: "inbox-run-a",
+        ownerId: "owner-a",
+        authenticatedBySession: true,
+        permissionId: askedA[0]!.id,
+        approved: true,
+        rememberScope: "session",
+      }),
+      "resolved"
+    );
+    assert.equal((await pendingA).decision, "allow");
+
+    // Non-owner cannot resolve
+    assert.equal(
+      resolveRunPermission({
+        runId: "inbox-run-b",
+        ownerId: "owner-a",
+        authenticatedBySession: true,
+        permissionId: askedB[0]!.id,
+        approved: true,
+      }),
+      "unauthorized"
+    );
+    coordB.dispose();
+    assert.equal((await pendingB).decision, "deny");
+  } finally {
+    coordA.dispose();
+    coordB.dispose();
   }
 });

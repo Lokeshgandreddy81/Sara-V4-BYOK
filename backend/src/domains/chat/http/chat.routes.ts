@@ -24,6 +24,7 @@ import {
   handleCancelSwarmAgent,
   handleListSubagentRuns,
   handleMessageSubagentRun,
+  handleListWorkspaceApprovals,
   handleListWorkspaceSessions,
   handleGetSubagentSession,
   handleBranchSubagentSession,
@@ -91,6 +92,12 @@ chatRouter.get(
   "/chat/conversations/:conversationId/subagents",
   requireSupabaseUser,
   asyncHandler(handleListSubagentRuns)
+);
+chatRouter.get(
+  "/chat/workspace/approvals",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListWorkspaceApprovals)
 );
 chatRouter.get(
   "/chat/workspace/sessions",

@@ -335,6 +335,22 @@ export function mergeSubagentMetadata(
     ...(incoming.providerId !== undefined ? { providerId: incoming.providerId } : {}),
     ...(existing.modelTier !== undefined ? { modelTier: existing.modelTier } : {}),
     ...(incoming.modelTier !== undefined ? { modelTier: incoming.modelTier } : {}),
+    ...(existing.usage !== undefined ? { usage: existing.usage } : {}),
+    ...(incoming.usage !== undefined ? { usage: incoming.usage } : {}),
+    ...(existing.pricingStatus !== undefined ? { pricingStatus: existing.pricingStatus } : {}),
+    ...(incoming.pricingStatus !== undefined ? { pricingStatus: incoming.pricingStatus } : {}),
+    ...(existing.pricingVersion !== undefined ? { pricingVersion: existing.pricingVersion } : {}),
+    ...(incoming.pricingVersion !== undefined ? { pricingVersion: incoming.pricingVersion } : {}),
+    ...(existing.estimatedCostUsd !== undefined
+      ? { estimatedCostUsd: existing.estimatedCostUsd }
+      : {}),
+    ...(incoming.estimatedCostUsd !== undefined
+      ? { estimatedCostUsd: incoming.estimatedCostUsd }
+      : {}),
+    ...(existing.unpricedTokens !== undefined ? { unpricedTokens: existing.unpricedTokens } : {}),
+    ...(incoming.unpricedTokens !== undefined ? { unpricedTokens: incoming.unpricedTokens } : {}),
+    ...(existing.billedCostUsd !== undefined ? { billedCostUsd: existing.billedCostUsd } : {}),
+    ...(incoming.billedCostUsd !== undefined ? { billedCostUsd: incoming.billedCostUsd } : {}),
     ...(contextManifest ? { contextManifest } : {}),
     ...(effectiveAccess ? { effectiveAccess } : {}),
     ...(steeringReceipts ? { steeringReceipts } : {}),

@@ -608,6 +608,18 @@ export const SubagentRunMetadataSchema = z.object({
   catalogModelId: z.string().trim().min(1).max(200).optional(),
   providerId: z.enum(PROVIDER_IDS).optional(),
   modelTier: z.enum(["inherit", "flash_lite", "flash", "pro"]).optional(),
+  usage: z
+    .object({
+      inputTokens: z.number().int().nonnegative(),
+      outputTokens: z.number().int().nonnegative(),
+      totalTokens: z.number().int().nonnegative(),
+    })
+    .optional(),
+  pricingStatus: z.enum(["estimated", "unpriced", "partial"]).optional(),
+  pricingVersion: z.string().trim().min(1).max(120).optional(),
+  estimatedCostUsd: z.number().finite().nonnegative().optional(),
+  unpricedTokens: z.number().int().nonnegative().optional(),
+  billedCostUsd: z.number().finite().nonnegative().optional(),
   contextManifest: SubagentContextManifestSchema.optional(),
   effectiveAccess: SubagentEffectiveAccessSchema.optional(),
   steeringReceipts: z.array(SubagentSteeringReceiptSchema).max(50).optional(),
@@ -661,6 +673,49 @@ export const WorkspaceChildSessionSchema = z.object({
   finishedAt: z.number().nonnegative().finite().nullable(),
   summary: z.string().nullable().optional(),
   error: z.string().nullable().optional(),
+  deepLink: z.string(),
+});
+
+export const WorkspaceApprovalSpendSchema = z.object({
+  usage: z
+    .object({
+      inputTokens: z.number().int().nonnegative(),
+      outputTokens: z.number().int().nonnegative(),
+      totalTokens: z.number().int().nonnegative(),
+    })
+    .optional(),
+  pricingStatus: z.enum(["estimated", "unpriced", "partial"]).optional(),
+  pricingVersion: z.string().trim().min(1).max(120).optional(),
+  estimatedCostUsd: z.number().finite().nonnegative().optional(),
+  unpricedTokens: z.number().int().nonnegative().optional(),
+  billedCostUsd: z.number().finite().nonnegative().optional(),
+});
+
+export const WorkspaceApprovalItemSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(["permission", "patch_review"]),
+  conversationId: z.string(),
+  conversationTitle: z.string(),
+  projectId: z.string().nullable(),
+  runId: z.string(),
+  subagentId: z.string().optional(),
+  requester: z.string(),
+  requesterRole: z.string().optional(),
+  title: z.string(),
+  summary: z.string().optional(),
+  affectedResources: z.array(z.string()).max(200),
+  totalFilesCount: z.number().int().nonnegative().optional(),
+  action: z.string().optional(),
+  resource: z.string().optional(),
+  target: z.string().optional(),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  modelId: z.string().optional(),
+  catalogModelId: z.string().optional(),
+  spend: WorkspaceApprovalSpendSchema.optional(),
+  digest: z.string().optional(),
+  permissionId: z.string().optional(),
+  verificationPassed: z.boolean().optional(),
+  createdAt: z.number().nonnegative().finite(),
   deepLink: z.string(),
 });
 
@@ -1304,6 +1359,8 @@ export type SubagentAttemptRecord = z.infer<typeof SubagentAttemptRecordSchema>;
 export type SubagentRunMetadata = z.infer<typeof SubagentRunMetadataSchema>;
 export type WorkspaceSessionFilter = z.infer<typeof WorkspaceSessionFilterSchema>;
 export type WorkspaceChildSession = z.infer<typeof WorkspaceChildSessionSchema>;
+export type WorkspaceApprovalSpend = z.infer<typeof WorkspaceApprovalSpendSchema>;
+export type WorkspaceApprovalItem = z.infer<typeof WorkspaceApprovalItemSchema>;
 export type ConversationSearchQuery = z.infer<typeof ConversationSearchQuerySchema>;
 
 export interface ConversationSearchHit {

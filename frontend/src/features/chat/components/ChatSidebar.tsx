@@ -26,9 +26,11 @@ import {
 } from "lucide-react";
 import type {
   ConversationSearchHit,
+  WorkspaceApprovalItem,
   WorkspaceChildSession,
   WorkspaceSessionFilter,
 } from "@charan-interiors/contracts";
+import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInboxPanel";
 import { WorkspaceActivitySection } from "./WorkspaceActivitySection";
 import type { ChatConversation } from "./chatTypes";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
@@ -104,6 +106,16 @@ interface ChatSidebarProps {
   }>;
   /** Child sessions across the user's conversations, newest first. */
   workspaceSessions?: readonly WorkspaceChildSession[];
+  workspaceApprovals?: readonly WorkspaceApprovalItem[];
+  approvalBusyId?: string | null;
+  approvalError?: string | null;
+  onResolveWorkspacePermission?: (
+    item: WorkspaceApprovalItem,
+    decision: InboxPermissionDecision
+  ) => void;
+  onApplyWorkspacePatch?: (item: WorkspaceApprovalItem) => void;
+  onRejectWorkspacePatch?: (item: WorkspaceApprovalItem) => void;
+  onOpenWorkspaceApproval?: (item: WorkspaceApprovalItem) => void;
   activeWorkspaceChildId?: string | null;
   initialWorkspaceFilter?: WorkspaceSessionFilter | undefined;
   initialWorkspaceProjectId?: string | undefined;
@@ -242,6 +254,13 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onOpenQuickSwitcher,
     projectGroups = [],
     workspaceSessions = [],
+    workspaceApprovals = [],
+    approvalBusyId = null,
+    approvalError = null,
+    onResolveWorkspacePermission,
+    onApplyWorkspacePatch,
+    onRejectWorkspacePatch,
+    onOpenWorkspaceApproval,
     activeWorkspaceChildId,
     initialWorkspaceFilter,
     initialWorkspaceProjectId,
@@ -718,6 +737,17 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                 onSelectRun={onSelectRun}
                 onStopRun={onStopRun}
               />
+              {!trimmedSearchQuery && (
+                <ApprovalInboxPanel
+                  approvals={workspaceApprovals}
+                  busyId={approvalBusyId}
+                  errorMessage={approvalError}
+                  onResolvePermission={onResolveWorkspacePermission}
+                  onApplyPatch={onApplyWorkspacePatch}
+                  onRejectPatch={onRejectWorkspacePatch}
+                  onOpenApproval={onOpenWorkspaceApproval}
+                />
+              )}
               {onOpenWorkspaceSession && !trimmedSearchQuery && (
                 <WorkspaceActivitySection
                   sessions={workspaceSessions}
@@ -1255,6 +1285,9 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.activeRunKey !== next.activeRunKey) return false;
     if (prev.activeView !== next.activeView) return false;
     if (prev.isSearchingRemote !== next.isSearchingRemote) return false;
+    if (prev.workspaceApprovals !== next.workspaceApprovals) return false;
+    if (prev.approvalBusyId !== next.approvalBusyId) return false;
+    if (prev.approvalError !== next.approvalError) return false;
     if (prev.workspaceSessions !== next.workspaceSessions) return false;
     if (prev.activeWorkspaceChildId !== next.activeWorkspaceChildId) return false;
     if (prev.onOpenWorkspaceSession !== next.onOpenWorkspaceSession) return false;

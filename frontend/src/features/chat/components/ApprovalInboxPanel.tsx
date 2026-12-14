@@ -1,0 +1,273 @@
+import React, { useMemo, useState } from "react";
+import type { WorkspaceApprovalItem } from "@charan-interiors/contracts";
+
+export type ApprovalInboxFilter = "all" | "permission" | "patch_review";
+
+export type InboxPermissionDecision = "approve_once" | "approve_for_run" | "deny";
+
+export interface ApprovalInboxPanelProps {
+  approvals: readonly WorkspaceApprovalItem[];
+  busyId?: string | null | undefined;
+  errorMessage?: string | null | undefined;
+  onResolvePermission?: (item: WorkspaceApprovalItem, decision: InboxPermissionDecision) => void;
+  onApplyPatch?: (item: WorkspaceApprovalItem) => void;
+  onRejectPatch?: (item: WorkspaceApprovalItem) => void;
+  onOpenApproval?: (item: WorkspaceApprovalItem) => void;
+}
+
+/** Formats recorded usage/cost data without inventing unrecorded prices. */
+export function formatApprovalSpend(spend: WorkspaceApprovalItem["spend"]): string {
+  if (!spend) return "Unpriced";
+  const tokens =
+    spend.usage?.totalTokens !== undefined
+      ? `${spend.usage.totalTokens.toLocaleString()} tok`
+      : null;
+  if (typeof spend.billedCostUsd === "number") {
+    const cost = `$${spend.billedCostUsd.toFixed(4)} billed`;
+    return tokens ? `${cost} · ${tokens}` : cost;
+  }
+  if (typeof spend.estimatedCostUsd === "number") {
+    const cost = `~$${spend.estimatedCostUsd.toFixed(4)}`;
+    return tokens ? `${cost} · ${tokens}` : cost;
+  }
+  if (tokens) return `${tokens} · Unpriced`;
+  return "Unpriced";
+}
+
+/** Formats only the provider and model already recorded on the run or child. */
+export function formatApprovalDestination(
+  item: Pick<WorkspaceApprovalItem, "providerId" | "modelId">
+): string {
+  if (item.providerId && item.modelId) return `${item.providerId} · ${item.modelId}`;
+  if (item.providerId) return item.providerId;
+  if (item.modelId) return item.modelId;
+  return "Unknown provider";
+}
+
+const KIND_LABELS: Record<WorkspaceApprovalItem["kind"], string> = {
+  permission: "Permission",
+  patch_review: "Patch review",
+};
+
+const KIND_PILL_CLASSES: Record<WorkspaceApprovalItem["kind"], string> = {
+  permission: "bg-amber-50 text-amber-800",
+  patch_review: "bg-sky-50 text-sky-800",
+};
+
+/**
+ * Grouped approval inbox in the sidebar combining live tool permission prompts
+ * and unreviewed child patches, with direct resolve/apply/reject actions.
+ */
+export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
+  approvals,
+  busyId,
+  errorMessage,
+  onResolvePermission,
+  onApplyPatch,
+  onRejectPatch,
+  onOpenApproval,
+}) => {
+  const [expanded, setExpanded] = useState(true);
+  const [filter, setFilter] = useState<ApprovalInboxFilter>("all");
+
+  const counts = useMemo(
+    () => ({
+      all: approvals.length,
+      permission: approvals.filter((item) => item.kind === "permission").length,
+      patch_review: approvals.filter((item) => item.kind === "patch_review").length,
+    }),
+    [approvals]
+  );
+
+  const visible = useMemo(
+    () => (filter === "all" ? approvals : approvals.filter((item) => item.kind === filter)),
+    [approvals, filter]
+  );
+
+  if (approvals.length === 0) return null;
+
+  return (
+    <section aria-label="Approval inbox" className="mb-2.5" data-testid="approval-inbox">
+      <button
+        type="button"
+        onClick={() => setExpanded((previous) => !previous)}
+        aria-expanded={expanded}
+        className="flex w-full cursor-pointer items-center justify-between border-0 bg-transparent px-2 py-1 text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
+      >
+        <span className="inline-flex items-center gap-1.5">
+          <span>Approvals</span>
+          <span
+            data-testid="approval-inbox-count"
+            className="rounded-full bg-amber-100 px-1.5 py-0.2 text-[10px] font-semibold text-amber-900 tabular-nums"
+          >
+            {counts.all}
+          </span>
+        </span>
+        <span>{expanded ? "−" : "+"}</span>
+      </button>
+
+      {expanded && (
+        <div className="space-y-1.5 px-1">
+          <div role="group" aria-label="Approval kind filter" className="flex flex-wrap gap-1">
+            {(
+              [
+                { value: "all", label: "All" },
+                { value: "permission", label: "Permissions" },
+                { value: "patch_review", label: "Patches" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                aria-pressed={filter === tab.value}
+                data-testid={`approval-filter-${tab.value}`}
+                onClick={() => setFilter(tab.value)}
+                className={`inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[11px] font-medium transition-colors ${
+                  filter === tab.value
+                    ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-white"
+                    : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-transparent text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#171717)]"
+                }`}
+              >
+                {tab.label}
+                <span className="tabular-nums opacity-70">{counts[tab.value]}</span>
+              </button>
+            ))}
+          </div>
+
+          {errorMessage && (
+            <p role="alert" className="rounded-md bg-rose-50 px-2 py-1 text-[11px] text-rose-800">
+              {errorMessage}
+            </p>
+          )}
+
+          {visible.length === 0 ? (
+            <p className="px-1 py-1 text-[12px] text-[var(--text-muted,#808080)]">
+              No pending approvals match this filter.
+            </p>
+          ) : (
+            <ol className="space-y-1.5" aria-label="Pending approvals">
+              {visible.map((item) => {
+                const isBusy = busyId === item.id;
+                const shownResources = item.affectedResources.slice(0, 3);
+                const extraResources = Math.max(
+                  0,
+                  (item.totalFilesCount ?? item.affectedResources.length) - shownResources.length
+                );
+                return (
+                  <li
+                    key={item.id}
+                    data-testid={`approval-item-${item.kind}`}
+                    className="rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 text-[12px]"
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span
+                        className={`inline-flex shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${KIND_PILL_CLASSES[item.kind]}`}
+                      >
+                        {KIND_LABELS[item.kind]}
+                      </span>
+                      <span className="min-w-0 truncate text-[11px] text-[var(--text-muted,#808080)]">
+                        {item.requester} · {item.conversationTitle}
+                      </span>
+                    </div>
+
+                    <div className="mt-1 font-medium text-[var(--text-strong,#171717)]">
+                      {item.title}
+                    </div>
+                    {item.summary && (
+                      <p className="mt-0.5 line-clamp-2 text-[11px] text-[var(--text-weak,#5c5c5c)]">
+                        {item.summary}
+                      </p>
+                    )}
+
+                    {shownResources.length > 0 && (
+                      <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[var(--text-weak,#5c5c5c)]">
+                        {shownResources.map((res) => (
+                          <code
+                            key={res}
+                            className="max-w-full truncate rounded bg-black/[0.04] px-1 py-0.5 font-mono text-[10px]"
+                          >
+                            {res}
+                          </code>
+                        ))}
+                        {extraResources > 0 && (
+                          <span className="text-[10px] text-[var(--text-muted,#808080)]">
+                            +{extraResources} more
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[10px] text-[var(--text-muted,#808080)]">
+                      <span>{formatApprovalDestination(item)}</span>
+                      <span className="tabular-nums">{formatApprovalSpend(item.spend)}</span>
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-1">
+                      {item.kind === "permission" ? (
+                        <>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => onResolvePermission?.(item, "approve_once")}
+                            className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
+                          >
+                            Approve once
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => onResolvePermission?.(item, "approve_for_run")}
+                            className="rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 py-1 text-[11px] font-medium text-[var(--text-strong,#171717)] disabled:opacity-50"
+                          >
+                            Approve for run
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => onResolvePermission?.(item, "deny")}
+                            className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                          >
+                            Deny
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => onApplyPatch?.(item)}
+                            className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
+                          >
+                            Accept all
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => onRejectPatch?.(item)}
+                            className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                          >
+                            Reject
+                          </button>
+                          <a
+                            href={item.deepLink}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              onOpenApproval?.(item);
+                            }}
+                            className="ml-auto text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] underline-offset-2 hover:underline"
+                          >
+                            Open
+                          </a>
+                        </>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </div>
+      )}
+    </section>
+  );
+};

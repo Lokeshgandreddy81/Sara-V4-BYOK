@@ -11,6 +11,7 @@ import {
   branchConversationSubagent,
   fetchConversationSubagentDetail,
   fetchConversationSubagents,
+  fetchWorkspaceApprovals,
   fetchWorkspaceSessions,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
@@ -954,5 +955,59 @@ test("workspace clients build filtered URLs, validate payloads and fail closed",
   assert.deepEqual(await branchConversationSubagent("c", "s", {}, "u1", token, failing), {
     ok: false,
     error: "Subagent run not found.",
+  });
+});
+
+test("fetchWorkspaceApprovals validates grouped permission and patch items and handles failures", async () => {
+  const token = async () => "tok";
+  const urls: string[] = [];
+  const fetcher: typeof fetch = async (input, init) => {
+    urls.push(`${init?.method ?? "GET"} ${String(input)}`);
+    return new Response(
+      JSON.stringify({
+        approvals: [
+          {
+            id: "perm:run-1:perm-1",
+            kind: "permission",
+            conversationId: "conv-1",
+            conversationTitle: "Fix build",
+            projectId: "proj-1",
+            runId: "run-1",
+            requester: "Sara",
+            title: "Run shell command",
+            affectedResources: ["npm test"],
+            action: "run_command",
+            resource: "bash",
+            target: "npm test",
+            providerId: "anthropic",
+            modelId: "claude-sonnet-5.5",
+            permissionId: "perm-1",
+            createdAt: 100,
+            deepLink: "/chat?conversation=conv-1&run=run-1",
+          },
+        ],
+        counts: { total: 1, permission: 1, patchReview: 0 },
+      }),
+      { status: 200 }
+    );
+  };
+
+  const result = await fetchWorkspaceApprovals(
+    { kind: "permission", projectId: "proj-1", q: "test" },
+    "u1",
+    token,
+    fetcher
+  );
+  assert.equal(
+    urls[0],
+    "GET /api/chat/workspace/approvals?kind=permission&projectId=proj-1&q=test"
+  );
+  assert.equal(result.approvals.length, 1);
+  assert.equal(result.counts.permission, 1);
+
+  const failing: typeof fetch = async () => new Response("err", { status: 500 });
+  assert.deepEqual(await fetchWorkspaceApprovals({}, "u1", token, failing), {
+    approvals: [],
+    counts: { total: 0, permission: 0, patchReview: 0 },
   });
 });
