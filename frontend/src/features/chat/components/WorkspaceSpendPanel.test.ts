@@ -65,15 +65,21 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and defaul
     ],
   };
 
-  const htmlUnconfigured = renderToStaticMarkup(
+  const htmlCollapsed = renderToStaticMarkup(
     React.createElement(WorkspaceSpendPanel, { spend: unconfigured })
+  );
+  assert.match(htmlCollapsed, /workspace-spend-toggle/);
+  assert.doesNotMatch(htmlCollapsed, /workspace-spend-modal/);
+
+  const htmlUnconfigured = renderToStaticMarkup(
+    React.createElement(WorkspaceSpendPanel, { spend: unconfigured, defaultOpen: true })
   );
   assert.match(htmlUnconfigured, /500 tok/);
   assert.match(htmlUnconfigured, /Unpriced/);
   assert.match(htmlUnconfigured, /workspace-spend-bounds/);
-  assert.match(htmlUnconfigured, /\$2\.00\/run \(Default limit\)/);
-  assert.match(htmlUnconfigured, /250,000 tok\/run \(Default limit\)/);
-  assert.match(htmlUnconfigured, /Workspace defaults; individual runs/);
+  assert.match(htmlUnconfigured, /\$2\.00 \/ run/);
+  assert.match(htmlUnconfigured, /250k tok \/ run/);
+  assert.match(htmlUnconfigured, /Default/);
   assert.doesNotMatch(htmlUnconfigured, /workspace-spend-billed-usd/);
 
   const configured: WorkspaceSpendDashboard = {
@@ -118,15 +124,16 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and defaul
   };
 
   const htmlConfigured = renderToStaticMarkup(
-    React.createElement(WorkspaceSpendPanel, { spend: configured })
+    React.createElement(WorkspaceSpendPanel, { spend: configured, defaultOpen: true })
   );
   assert.match(htmlConfigured, /1,250 tok/);
   assert.match(htmlConfigured, /\$0\.0042/);
   assert.match(htmlConfigured, /\$0\.0050/);
   assert.match(htmlConfigured, /workspace-spend-bounds/);
-  assert.match(htmlConfigured, /Hard-dollar mode/);
-  assert.match(htmlConfigured, /\$1\.50\/run \(Configured limit\)/);
-  assert.match(htmlConfigured, /120,000 tok\/run \(Configured limit\)/);
+  assert.match(htmlConfigured, /Hard-dollar/);
+  assert.match(htmlConfigured, /\$1\.50 \/ run/);
+  assert.match(htmlConfigured, /120k tok \/ run/);
+  assert.match(htmlConfigured, /Configured/);
   assert.equal(formatSpendUsd(undefined), "Unpriced");
   assert.equal(formatSpendEntryAmount(configured.entries[0]!), "$0.0050 billed · 1,250 tok");
 });

@@ -967,7 +967,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                 : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
                             }`}
                           >
-                            <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-1 sm:group-hover:pr-12 sm:group-focus-within:pr-12">
+                            <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-1 sm:group-hover:pr-7 sm:group-focus-within:pr-7">
                               {editingId === conv.id ? (
                                 <input
                                   type="text"
@@ -1013,7 +1013,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                     onSelectConversation(conv.id);
                                   }}
                                   aria-current={isActive ? "true" : undefined}
-                                  className="min-w-0 truncate rounded-sm text-left text-[13px] leading-[18px] outline-none border-0 focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-1"
+                                  className="min-w-0 flex-1 truncate rounded-sm text-left text-[13px] leading-[18px] outline-none border-0 focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-1"
                                 >
                                   {conv.title}
                                 </button>
@@ -1117,27 +1117,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                   className="w-7 h-7 sm:w-6 sm:h-6 rounded-md flex items-center justify-center text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-black/[0.06] transition-colors cursor-pointer border-0"
                                 >
                                   <MoreHorizontal size={14} />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onPinConversation?.(conv.id);
-                                  }}
-                                  title={conv.isPinned ? "Unpin chat" : "Pin chat"}
-                                  aria-label={conv.isPinned ? "Unpin chat" : "Pin chat"}
-                                  className={`w-7 h-7 sm:w-6 sm:h-6 rounded-md items-center justify-center transition-colors cursor-pointer border-0 ${
-                                    conv.isPinned
-                                      ? "flex text-[var(--text-strong,#171717)] hover:bg-black/[0.06]"
-                                      : "hidden sm:flex text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-black/[0.06]"
-                                  }`}
-                                >
-                                  <Pin
-                                    size={13}
-                                    strokeWidth={1.7}
-                                    className={conv.isPinned ? "fill-[#171717]" : ""}
-                                  />
                                 </button>
                               </div>
                             </div>

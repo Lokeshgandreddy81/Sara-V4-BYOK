@@ -54,6 +54,7 @@ import {
   Archive,
   Check,
   ChevronDown,
+  ChevronRight,
   Copy,
   Download,
   FileText,
@@ -3664,7 +3665,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onExportConversation={(id, format) => void handleExportConversation(id, format)}
         onOpenScheduledTasks={handleOpenScheduledTasks}
         onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
-        workspaceSessions={workspaceSessions}
+        workspaceSessions={
+          activeConversationId && !isTemporaryChat
+            ? workspaceSessions.filter((session) => session.conversationId === activeConversationId)
+            : []
+        }
         workspaceApprovals={workspaceApprovals}
         approvalBusyId={approvalBusyId}
         approvalError={approvalError}
@@ -3863,12 +3868,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       >
                         {isTemporaryChat ? "Temporary chat" : activeConversation?.title}
                       </span>
-                      {!isTemporaryChat && (
-                        <ChevronDown
-                          size={13}
-                          className="text-[var(--text-muted,#808080)] shrink-0"
-                        />
-                      )}
+                      {!isTemporaryChat &&
+                        (activeConversation && forkLineageById[activeConversation.id] ? (
+                          <ChevronRight
+                            size={13}
+                            className="text-[var(--text-muted,#808080)] shrink-0"
+                          />
+                        ) : (
+                          <ChevronDown
+                            size={13}
+                            className="text-[var(--text-muted,#808080)] shrink-0"
+                          />
+                        ))}
                     </button>
                   )}
 
@@ -3883,7 +3894,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           if (parent) setActiveConversationId(parent.parentId);
                         }}
                         title={`Return to ${forkLineageById[activeConversation.id]?.parentTitle}`}
-                        className="hidden sm:inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer max-w-[180px] truncate"
+                        className="hidden sm:inline-flex items-center gap-1 border-0 bg-transparent px-1 py-0.5 text-[11.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer max-w-[180px] truncate"
                       >
                         <GitFork size={11} strokeWidth={1.75} className="shrink-0" />
                         <span className="truncate">
@@ -5436,6 +5447,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               isBranching={
                 branchingSubagentKey === `${activeConversationId}:${openAgentEntries[0]!.agent.id}`
               }
+              openBranchesCount={
+                activeConversationId
+                  ? (sideBranchesByParent[activeConversationId]?.ids.length ?? 0)
+                  : 0
+              }
+              onReturnToOpenBranches={() => setInspectedSubagents([])}
               isSendingFollowUp={Boolean(
                 !isTemporaryChat &&
                 activeConversationId &&

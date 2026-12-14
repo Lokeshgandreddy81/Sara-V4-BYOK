@@ -468,14 +468,19 @@ test("item 17: approval inbox, spend dashboard, keyboard navigation, and mobile 
 
   await page.goto(`/chat?conversation=${CONVERSATION_ID}`, { waitUntil: "domcontentloaded" });
 
-  // 1. Spend dashboard: recorded totals and Default limit labels.
+  // 1. Spend dashboard: compact sidebar trigger opens modal with recorded totals and Default limits.
   const spendPanel = page.getByTestId("workspace-spend-panel");
   await expect(spendPanel).toBeVisible();
-  await expect(spendPanel.getByTestId("workspace-spend-total-tokens")).toHaveText("1,500 tok");
-  await expect(spendPanel.getByTestId("workspace-spend-estimated-usd")).toHaveText("$0.0042");
-  await expect(spendPanel.getByTestId("workspace-spend-billed-usd")).toHaveText("$0.0100");
-  await expect(spendPanel.getByTestId("workspace-spend-unpriced")).toHaveText("250 tok");
-  await expect(spendPanel.getByTestId("workspace-spend-bounds")).toContainText("Default limit");
+  await spendPanel.getByTestId("workspace-spend-toggle").click();
+  const spendModal = page.getByTestId("workspace-spend-modal");
+  await expect(spendModal).toBeVisible();
+  await expect(spendModal.getByTestId("workspace-spend-total-tokens")).toHaveText("1,500 tok");
+  await expect(spendModal.getByTestId("workspace-spend-estimated-usd")).toHaveText("$0.0042");
+  await expect(spendModal.getByTestId("workspace-spend-billed-usd")).toHaveText("$0.0100");
+  await expect(spendModal.getByTestId("workspace-spend-unpriced")).toHaveText("250 tok");
+  await expect(spendModal.getByTestId("workspace-spend-bounds")).toContainText("Default");
+  await page.keyboard.press("Escape");
+  await expect(spendModal).toBeHidden();
 
   // 2. Approval inbox keyboard navigation: filter chips + items list.
   const inbox = page.getByTestId("approval-inbox");
@@ -506,10 +511,14 @@ test("item 17: approval inbox, spend dashboard, keyboard navigation, and mobile 
   expect(permissionDecisions[2]).toEqual({ approved: false });
   await expect(inbox.getByTestId("approval-inbox-count")).toHaveText("2");
 
-  // Spend dashboard now reflects Unpriced and Configured limit.
-  await expect(spendPanel.getByTestId("workspace-spend-estimated-usd")).toHaveText("Unpriced");
-  await expect(spendPanel.getByTestId("workspace-spend-bounds")).toContainText("Configured limit");
-  await expect(spendPanel.getByTestId("workspace-spend-bounds")).toContainText("Hard-dollar mode");
+  // Spend dashboard now reflects Unpriced and Configured limits.
+  await spendPanel.getByTestId("workspace-spend-toggle").click();
+  await expect(spendModal).toBeVisible();
+  await expect(spendModal.getByTestId("workspace-spend-estimated-usd")).toHaveText("Unpriced");
+  await expect(spendModal.getByTestId("workspace-spend-bounds")).toContainText("Configured");
+  await expect(spendModal.getByTestId("workspace-spend-bounds")).toContainText("Hard-dollar");
+  await spendModal.getByRole("button", { name: "Close spend modal" }).click();
+  await expect(spendModal).toBeHidden();
 
   // 4. Patch actions from inbox: Accept all on first patch, Reject on second patch.
   await inbox.getByRole("button", { name: "Accept all" }).first().click();

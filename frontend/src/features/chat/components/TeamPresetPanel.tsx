@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import {
   PROVIDER_CATALOG,
   TEAM_PRESET_MEMBER_TYPES,
@@ -147,6 +149,18 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
 
   const displayError = validationError ?? error;
 
+  useEffect(() => {
+    if (!draft) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDraft(null);
+        setValidationError(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [draft]);
+
   return (
     <section aria-label="Team presets" className="mb-2.5" data-testid="team-preset-panel">
       <button
@@ -204,257 +218,7 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
             </div>
           )}
 
-          {draft ? (
-            <form
-              onSubmit={(event) => void handleSave(event)}
-              data-testid="team-preset-form"
-              className="space-y-2"
-            >
-              <div>
-                <label className="block text-[10px] font-medium text-[var(--text-weak,#5c5c5c)]">
-                  Team name
-                  <input
-                    type="text"
-                    data-testid="team-preset-name-input"
-                    value={draft.name}
-                    onChange={(event) =>
-                      setDraft((prev) => (prev ? { ...prev, name: event.target.value } : prev))
-                    }
-                    placeholder="e.g. Research & Review Squad"
-                    className="mt-0.5 w-full rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-1.5 py-1 text-[11px] text-[var(--text-strong,#171717)]"
-                  />
-                </label>
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-medium text-[var(--text-weak,#5c5c5c)]">
-                  Description (optional)
-                  <input
-                    type="text"
-                    data-testid="team-preset-description-input"
-                    value={draft.description}
-                    onChange={(event) =>
-                      setDraft((prev) =>
-                        prev ? { ...prev, description: event.target.value } : prev
-                      )
-                    }
-                    placeholder="When to use this team"
-                    className="mt-0.5 w-full rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-1.5 py-1 text-[11px] text-[var(--text-strong,#171717)]"
-                  />
-                </label>
-              </div>
-
-              <div className="space-y-2">
-                {draft.members.map((member, index) => {
-                  const providerModels = member.providerId
-                    ? getCuratedModelsForProvider(member.providerId)
-                    : [];
-                  const otherMembers = draft.members.filter((_, idx) => idx !== index);
-                  return (
-                    <div
-                      key={index}
-                      data-testid={`team-member-card-${index}`}
-                      className="space-y-1.5 rounded border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-card,#ffffff)] p-1.5"
-                    >
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-semibold text-[var(--text-weak,#5c5c5c)]">
-                          Member {index + 1}
-                        </span>
-                        {draft.members.length > 1 && (
-                          <button
-                            type="button"
-                            data-testid={`team-member-remove-${index}`}
-                            onClick={() => handleRemoveMember(index)}
-                            className="cursor-pointer border-0 bg-transparent text-[10px] text-red-600 hover:underline"
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-1">
-                        <input
-                          type="text"
-                          aria-label={`Member ${index + 1} ID`}
-                          data-testid={`team-member-id-${index}`}
-                          value={member.id}
-                          onChange={(event) => updateMember(index, { id: event.target.value })}
-                          placeholder="id (e.g. researcher)"
-                          className="rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] px-1.5 py-0.5 text-[10.5px]"
-                        />
-                        <input
-                          type="text"
-                          aria-label={`Member ${index + 1} name`}
-                          data-testid={`team-member-name-${index}`}
-                          value={member.name}
-                          onChange={(event) => updateMember(index, { name: event.target.value })}
-                          placeholder="Name"
-                          className="rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] px-1.5 py-0.5 text-[10.5px]"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-1">
-                        <select
-                          aria-label={`Member ${index + 1} type`}
-                          data-testid={`team-member-type-${index}`}
-                          value={member.typeName}
-                          onChange={(event) =>
-                            updateMember(index, {
-                              typeName: event.target.value as TeamPresetMemberType,
-                            })
-                          }
-                          className="rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-1 py-0.5 text-[10.5px]"
-                        >
-                          {TEAM_PRESET_MEMBER_TYPES.map((typeName) => (
-                            <option key={typeName} value={typeName}>
-                              {TEAM_MEMBER_TYPE_LABELS[typeName]}
-                            </option>
-                          ))}
-                        </select>
-                        <input
-                          type="text"
-                          aria-label={`Member ${index + 1} role`}
-                          data-testid={`team-member-role-${index}`}
-                          value={member.role}
-                          onChange={(event) => updateMember(index, { role: event.target.value })}
-                          placeholder="Role"
-                          className="rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] px-1.5 py-0.5 text-[10.5px]"
-                        />
-                      </div>
-
-                      <input
-                        type="text"
-                        aria-label={`Member ${index + 1} objective`}
-                        data-testid={`team-member-objective-${index}`}
-                        value={member.objective}
-                        onChange={(event) => updateMember(index, { objective: event.target.value })}
-                        placeholder="Objective"
-                        className="w-full rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] px-1.5 py-0.5 text-[10.5px]"
-                      />
-
-                      <div className="grid grid-cols-2 gap-1">
-                        <select
-                          aria-label={`Member ${index + 1} provider`}
-                          data-testid={`team-member-provider-${index}`}
-                          value={member.providerId}
-                          onChange={(event) => {
-                            const nextProvider = event.target.value as "" | ProviderId;
-                            updateMember(index, {
-                              providerId: nextProvider,
-                              modelId: "",
-                              customModel: "",
-                            });
-                          }}
-                          className="rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-1 py-0.5 text-[10.5px]"
-                        >
-                          <option value="">Inherit provider</option>
-                          {ROUTABLE_PROVIDERS.map((providerId) => (
-                            <option key={providerId} value={providerId}>
-                              {PROVIDER_CATALOG[providerId].name}
-                            </option>
-                          ))}
-                        </select>
-
-                        <select
-                          aria-label={`Member ${index + 1} model`}
-                          data-testid={`team-member-model-${index}`}
-                          value={member.modelId}
-                          onChange={(event) =>
-                            updateMember(index, {
-                              modelId: event.target.value,
-                              ...(event.target.value !== "custom-model" ? { customModel: "" } : {}),
-                            })
-                          }
-                          className="rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-1 py-0.5 text-[10.5px]"
-                        >
-                          <option value="">
-                            {member.providerId ? "Choose a model" : "Lead's model"}
-                          </option>
-                          {providerModels.map((model) => (
-                            <option key={model.id} value={model.id}>
-                              {model.name}
-                            </option>
-                          ))}
-                          {member.providerId && <option value="custom-model">Custom model…</option>}
-                        </select>
-                      </div>
-
-                      {member.modelId === "custom-model" && (
-                        <input
-                          type="text"
-                          aria-label={`Member ${index + 1} custom model ID`}
-                          data-testid={`team-member-custom-model-${index}`}
-                          value={member.customModel}
-                          onChange={(event) =>
-                            updateMember(index, { customModel: event.target.value })
-                          }
-                          placeholder="Upstream model ID (e.g. gpt-4o-mini)"
-                          className="w-full rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] px-1.5 py-0.5 text-[10.5px]"
-                        />
-                      )}
-
-                      {otherMembers.length > 0 && (
-                        <div className="pt-0.5">
-                          <div className="text-[9.5px] text-[var(--text-muted,#808080)]">
-                            Handoff from:
-                          </div>
-                          <div className="mt-0.5 flex flex-wrap gap-1.5">
-                            {otherMembers.map((other) => {
-                              const checked = member.handoffFrom.includes(other.id);
-                              return (
-                                <label
-                                  key={other.id}
-                                  className="inline-flex cursor-pointer items-center gap-1 text-[10px] text-[var(--text-weak,#5c5c5c)]"
-                                >
-                                  <input
-                                    type="checkbox"
-                                    data-testid={`team-member-handoff-${index}-${other.id}`}
-                                    checked={checked}
-                                    onChange={() => toggleHandoffSource(index, other.id)}
-                                  />
-                                  <span>{other.name || other.id}</span>
-                                </label>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {draft.members.length < 12 && (
-                <button
-                  type="button"
-                  data-testid="team-preset-add-member"
-                  onClick={handleAddMember}
-                  className="w-full cursor-pointer rounded border border-dashed border-[var(--border-weak,rgba(0,0,0,0.18))] bg-transparent py-1 text-[10.5px] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)]"
-                >
-                  + Add member
-                </button>
-              )}
-
-              <div className="flex items-center justify-end gap-1.5 pt-1">
-                <button
-                  type="button"
-                  data-testid="team-preset-cancel"
-                  onClick={closeForm}
-                  className="cursor-pointer rounded border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-transparent px-2 py-0.5 text-[10.5px] text-[var(--text-weak,#5c5c5c)]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  data-testid="team-preset-save"
-                  disabled={busy}
-                  className="cursor-pointer rounded border-0 bg-[var(--text-strong,#171717)] px-2 py-0.5 text-[10.5px] font-medium text-white disabled:opacity-50"
-                >
-                  {draft.editingId ? "Update" : "Save"}
-                </button>
-              </div>
-            </form>
-          ) : presets.length === 0 ? (
+          {presets.length === 0 ? (
             <div className="py-1 text-[10.5px] text-[var(--text-muted,#808080)]">
               No saved teams yet. Create one to route roles across providers.
             </div>
@@ -539,6 +303,332 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
           )}
         </div>
       )}
+      {draft &&
+        (() => {
+          const modalNode = (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={draft.editingId ? "Edit team preset" : "New team preset"}
+              onClick={closeForm}
+              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/25 p-4 backdrop-blur-[1px]"
+            >
+              <form
+                onSubmit={(event) => void handleSave(event)}
+                onClick={(event) => event.stopPropagation()}
+                data-testid="team-preset-form"
+                className="flex max-h-[88vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[8px] bg-[var(--surface-base,#ffffff)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_20px_50px_rgba(0,0,0,0.18)]"
+              >
+                <div className="flex items-center justify-between border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-5 py-3.5">
+                  <div>
+                    <h2 className="text-[14.5px] font-semibold text-[var(--text-strong,#161616)]">
+                      {draft.editingId ? "Edit team preset" : "New team preset"}
+                    </h2>
+                    <p className="mt-0.5 text-[11.5px] text-[var(--text-muted,#808080)]">
+                      Mixed-model role presets for reusable swarm runs
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={closeForm}
+                    aria-label="Close team modal"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-neutral-100 hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                  >
+                    <X size={15} strokeWidth={1.85} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto px-5 py-4">
+                  {displayError && (
+                    <div
+                      role="alert"
+                      data-testid="team-preset-error"
+                      className="rounded-[4px] border border-red-300 bg-red-50 px-3 py-2 text-[12px] text-red-700"
+                    >
+                      {displayError}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <label className="block text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)]">
+                      Team name
+                      <input
+                        type="text"
+                        data-testid="team-preset-name-input"
+                        value={draft.name}
+                        onChange={(event) =>
+                          setDraft((prev) => (prev ? { ...prev, name: event.target.value } : prev))
+                        }
+                        placeholder="e.g. Research & Review Squad"
+                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-2.5 text-[12.5px] text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none"
+                      />
+                    </label>
+                    <label className="block text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)]">
+                      Description (optional)
+                      <input
+                        type="text"
+                        data-testid="team-preset-description-input"
+                        value={draft.description}
+                        onChange={(event) =>
+                          setDraft((prev) =>
+                            prev ? { ...prev, description: event.target.value } : prev
+                          )
+                        }
+                        placeholder="When to use this team"
+                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-2.5 text-[12.5px] text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {draft.members.map((member, index) => {
+                      const providerModels = member.providerId
+                        ? getCuratedModelsForProvider(member.providerId)
+                        : [];
+                      const otherMembers = draft.members.filter((_, idx) => idx !== index);
+                      return (
+                        <div
+                          key={index}
+                          data-testid={`team-member-card-${index}`}
+                          className="space-y-2.5 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] p-3"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[12px] font-semibold text-[var(--text-strong,#161616)]">
+                              Member {index + 1}
+                            </span>
+                            {draft.members.length > 1 && (
+                              <button
+                                type="button"
+                                data-testid={`team-member-remove-${index}`}
+                                onClick={() => handleRemoveMember(index)}
+                                className="cursor-pointer border-0 bg-transparent p-0 text-[11px] text-red-600 hover:underline"
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <label className="block text-[11px] text-[var(--text-muted,#808080)]">
+                              ID
+                              <input
+                                type="text"
+                                aria-label={`Member ${index + 1} ID`}
+                                data-testid={`team-member-id-${index}`}
+                                value={member.id}
+                                onChange={(event) =>
+                                  updateMember(index, { id: event.target.value })
+                                }
+                                placeholder="id (e.g. researcher)"
+                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                              />
+                            </label>
+                            <label className="block text-[11px] text-[var(--text-muted,#808080)]">
+                              Name
+                              <input
+                                type="text"
+                                aria-label={`Member ${index + 1} name`}
+                                data-testid={`team-member-name-${index}`}
+                                value={member.name}
+                                onChange={(event) =>
+                                  updateMember(index, { name: event.target.value })
+                                }
+                                placeholder="Name"
+                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                              />
+                            </label>
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <label className="block text-[11px] text-[var(--text-muted,#808080)]">
+                              Archetype
+                              <select
+                                aria-label={`Member ${index + 1} type`}
+                                data-testid={`team-member-type-${index}`}
+                                value={member.typeName}
+                                onChange={(event) =>
+                                  updateMember(index, {
+                                    typeName: event.target.value as TeamPresetMemberType,
+                                  })
+                                }
+                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                              >
+                                {TEAM_PRESET_MEMBER_TYPES.map((typeName) => (
+                                  <option key={typeName} value={typeName}>
+                                    {TEAM_MEMBER_TYPE_LABELS[typeName]}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                            <label className="block text-[11px] text-[var(--text-muted,#808080)]">
+                              Role
+                              <input
+                                type="text"
+                                aria-label={`Member ${index + 1} role`}
+                                data-testid={`team-member-role-${index}`}
+                                value={member.role}
+                                onChange={(event) =>
+                                  updateMember(index, { role: event.target.value })
+                                }
+                                placeholder="Role"
+                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                              />
+                            </label>
+                          </div>
+
+                          <label className="block text-[11px] text-[var(--text-muted,#808080)]">
+                            Objective
+                            <input
+                              type="text"
+                              aria-label={`Member ${index + 1} objective`}
+                              data-testid={`team-member-objective-${index}`}
+                              value={member.objective}
+                              onChange={(event) =>
+                                updateMember(index, { objective: event.target.value })
+                              }
+                              placeholder="Objective"
+                              className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                            />
+                          </label>
+
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <label className="block text-[11px] text-[var(--text-muted,#808080)]">
+                              Provider
+                              <select
+                                aria-label={`Member ${index + 1} provider`}
+                                data-testid={`team-member-provider-${index}`}
+                                value={member.providerId}
+                                onChange={(event) => {
+                                  const nextProvider = event.target.value as "" | ProviderId;
+                                  updateMember(index, {
+                                    providerId: nextProvider,
+                                    modelId: "",
+                                    customModel: "",
+                                  });
+                                }}
+                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                              >
+                                <option value="">Inherit provider</option>
+                                {ROUTABLE_PROVIDERS.map((providerId) => (
+                                  <option key={providerId} value={providerId}>
+                                    {PROVIDER_CATALOG[providerId].name}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                            <label className="block text-[11px] text-[var(--text-muted,#808080)]">
+                              Model
+                              <select
+                                aria-label={`Member ${index + 1} model`}
+                                data-testid={`team-member-model-${index}`}
+                                value={member.modelId}
+                                onChange={(event) =>
+                                  updateMember(index, {
+                                    modelId: event.target.value,
+                                    ...(event.target.value !== "custom-model"
+                                      ? { customModel: "" }
+                                      : {}),
+                                  })
+                                }
+                                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                              >
+                                <option value="">
+                                  {member.providerId ? "Choose a model" : "Lead's model"}
+                                </option>
+                                {providerModels.map((model) => (
+                                  <option key={model.id} value={model.id}>
+                                    {model.name}
+                                  </option>
+                                ))}
+                                {member.providerId && (
+                                  <option value="custom-model">Custom model…</option>
+                                )}
+                              </select>
+                            </label>
+                          </div>
+
+                          {member.modelId === "custom-model" && (
+                            <input
+                              type="text"
+                              aria-label={`Member ${index + 1} custom model ID`}
+                              data-testid={`team-member-custom-model-${index}`}
+                              value={member.customModel}
+                              onChange={(event) =>
+                                updateMember(index, { customModel: event.target.value })
+                              }
+                              placeholder="Upstream model ID (e.g. gpt-4o-mini)"
+                              className="h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                            />
+                          )}
+
+                          {otherMembers.length > 0 && (
+                            <div className="pt-0.5">
+                              <div className="text-[11px] text-[var(--text-muted,#808080)]">
+                                Handoff from:
+                              </div>
+                              <div className="mt-1 flex flex-wrap gap-2">
+                                {otherMembers.map((other) => {
+                                  const checked = member.handoffFrom.includes(other.id);
+                                  return (
+                                    <label
+                                      key={other.id}
+                                      className="inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] text-[var(--text-weak,#5c5c5c)]"
+                                    >
+                                      <input
+                                        type="checkbox"
+                                        data-testid={`team-member-handoff-${index}-${other.id}`}
+                                        checked={checked}
+                                        onChange={() => toggleHandoffSource(index, other.id)}
+                                      />
+                                      <span>{other.name || other.id}</span>
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {draft.members.length < 12 && (
+                    <button
+                      type="button"
+                      data-testid="team-preset-add-member"
+                      onClick={handleAddMember}
+                      className="h-8 w-full cursor-pointer rounded-[4px] border border-dashed border-[var(--border-weak,rgba(0,0,0,0.18))] bg-transparent text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)]"
+                    >
+                      + Add member
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-end gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-5 py-3">
+                  <button
+                    type="button"
+                    data-testid="team-preset-cancel"
+                    onClick={closeForm}
+                    className="h-8 cursor-pointer rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white px-3.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    data-testid="team-preset-save"
+                    disabled={busy}
+                    className="h-8 cursor-pointer rounded-[4px] border-0 bg-[var(--text-strong,#171717)] px-4 text-[12px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
+                  >
+                    {draft.editingId ? "Update team" : "Save team"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          );
+          return typeof document !== "undefined"
+            ? createPortal(modalNode, document.body)
+            : modalNode;
+        })()}
     </section>
   );
 };
