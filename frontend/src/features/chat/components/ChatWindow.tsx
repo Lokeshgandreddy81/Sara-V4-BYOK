@@ -3169,9 +3169,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         );
         setInspectedSubagents([]);
         setConversations((prev) => [branched, ...prev.filter((item) => item.id !== branched.id)]);
-        setSideBranchedIds((prev) =>
-          [branched.id, ...prev.filter((id) => id !== branched.id)].slice(0, 4)
-        );
+        setSideBranchedIds((prev) => [branched.id, ...prev.filter((id) => id !== branched.id)]);
         setActiveSideBranchedId(branched.id);
         pushToast(`Branched into “${result.title}”`, "success");
       } finally {
