@@ -225,10 +225,10 @@ Non-blocking findings from the Item 15 (P4) review (follow-ups, not fixed):
 
 Non-blocking findings from the Item 18 (P1) review (follow-ups, not fixed):
 
-- `create` and `update` on team presets accept any `projectId` without checking that the user owns that project. Rows stay owner-scoped, so nothing leaks, but a preset can carry a `projectId` that is not the user's. Validate project ownership when presets are bound to projects.
+- ~~`create` and `update` on team presets accept any `projectId` without checking that the user owns that project. Rows stay owner-scoped, so nothing leaks, but a preset can carry a `projectId` that is not the user's. Validate project ownership when presets are bound to projects.~~ Resolved: create/update now return 404 unless the user owns the project (`TeamPresetRepository.ownsProject`, the same `project_snapshots` check skills use, so no new cross-domain edge).
 
 Non-blocking findings from the Item 18 (P2) review (follow-ups, not fixed):
 
-- `matchTeamMemberRoute` falls back to a unique `typeName`, so an ad-hoc child of that type (for example default `"self"`) silently gets that member's model and provider.
-- A member with only `providerId` (no `modelId`) gets the first verified tool-capable model in `MODEL_REGISTRY` for that provider (registry order decides which one).
+- ~~`matchTeamMemberRoute` falls back to a unique `typeName`, so an ad-hoc child of that type (for example default `"self"`) silently gets that member's model and provider.~~ Resolved: the type-only fallback is removed; a call matches a member only by `TeamMemberId` or the member's exact id, name or role.
+- ~~A member with only `providerId` (no `modelId`) gets the first verified tool-capable model in `MODEL_REGISTRY` for that provider (registry order decides which one).~~ Resolved: the contract requires `modelId` whenever a member sets `providerId`, the panel shows "Choose a model" instead of a default, and the backend no longer guesses from registry order.
 - Item 20 (P4, non-blocking): the double-submit Chromium case proves the active-stream guard (Send is replaced by Stop/Queue, one stream call, one save, one message after reload) but never attempts a second submit. Deduplication under real concurrent sends is covered by the backend P3 tests (`conversationRepository.test.ts` Test 20, `acceptanceMatrix.p3.test.ts`).

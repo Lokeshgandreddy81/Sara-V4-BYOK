@@ -831,6 +831,14 @@ export const TeamPresetMemberSchema = z
         path: ["customModel"],
       });
     }
+    // A provider without a model has no deterministic default, so the model must be explicit.
+    if (member.providerId && !member.modelId) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Choose a model for a member that sets a provider.",
+        path: ["modelId"],
+      });
+    }
     if (member.customModel && !member.providerId) {
       context.addIssue({
         code: z.ZodIssueCode.custom,

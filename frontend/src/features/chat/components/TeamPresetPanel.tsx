@@ -161,13 +161,13 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
           {activePreset ? (
             <span
               data-testid="team-preset-active-badge"
-              className="max-w-[110px] truncate rounded-full bg-[var(--accent-soft,rgba(24,24,27,0.08))] px-1.5 py-0.2 text-[10px] font-semibold text-[var(--text-strong,#171717)] normal-case"
+              className="max-w-[110px] truncate rounded-full bg-[var(--accent-soft,rgba(24,24,27,0.08))] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-strong,#171717)] normal-case"
               title={`Active team: ${activePreset.name}`}
             >
               {activePreset.name}
             </span>
           ) : (
-            <span className="rounded-full bg-[var(--surface-inset,#ededed)] px-1.5 py-0.2 text-[10px] font-semibold text-[var(--text-weak,#5c5c5c)] tabular-nums normal-case">
+            <span className="rounded-full bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-weak,#5c5c5c)] tabular-nums normal-case">
               {presets.length}
             </span>
           )}
@@ -367,7 +367,9 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
                           }
                           className="rounded border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-1 py-0.5 text-[10.5px]"
                         >
-                          <option value="">Default model</option>
+                          <option value="">
+                            {member.providerId ? "Choose a model" : "Lead's model"}
+                          </option>
                           {providerModels.map((model) => (
                             <option key={model.id} value={model.id}>
                               {model.name}

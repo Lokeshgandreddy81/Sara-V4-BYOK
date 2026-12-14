@@ -875,6 +875,24 @@ test("TeamPreset schemas enforce unique member IDs, workspace mode rules, and cu
     false
   );
 
+  // A member that sets a provider must also choose its model (no registry-order default)
+  assert.equal(
+    CreateTeamPresetRequestSchema.safeParse({
+      name: "Provider only",
+      members: [
+        {
+          id: "m1",
+          name: "Worker",
+          typeName: "self",
+          role: "Worker",
+          objective: "Work",
+          providerId: "openai",
+        },
+      ],
+    }).success,
+    false
+  );
+
   // handoffFrom must name another member, and handoffs must not form a cycle
   const member = (id: string, handoffFrom?: string[]) => ({
     id,

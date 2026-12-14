@@ -274,6 +274,7 @@ test("item 18: reusable mixed-model team presets, chat stream routing, and selec
   await page.getByTestId("team-member-role-0").fill("Researcher");
   await page.getByTestId("team-member-objective-0").fill("Check architecture constraints");
   await page.getByTestId("team-member-provider-0").selectOption("anthropic");
+  await page.getByTestId("team-member-model-0").selectOption("claude-sonnet-5.5");
 
   await page.getByTestId("team-preset-add-member").click();
   await page.getByTestId("team-member-id-1").fill("analyst");
@@ -289,6 +290,7 @@ test("item 18: reusable mixed-model team presets, chat stream routing, and selec
   await page.getByTestId("team-member-role-2").fill("Verifier");
   await page.getByTestId("team-member-objective-2").fill("Verify researcher output");
   await page.getByTestId("team-member-provider-2").selectOption("openai");
+  await page.getByTestId("team-member-model-2").selectOption("gpt-6.2-sol");
   await page.getByTestId("team-member-handoff-2-researcher").check();
 
   await page.getByTestId("team-preset-save").click();

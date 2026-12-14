@@ -217,29 +217,13 @@ export async function resolveTeamPresetMemberCredentials(params: {
       upstreamModelId = meta.upstreamModelId;
       catalogModelId = meta.id;
     } else {
-      // Only providerId was specified: inherit primary model if same provider, else pick a verified tool-capable model.
-      provider = member.providerId!;
-      if (provider === primaryProvider) {
-        upstreamModelId = primaryUpstreamModelId;
-        catalogModelId = primaryCatalogModelId;
-      } else {
-        const candidate = Object.values(MODEL_REGISTRY).find(
-          (entry) =>
-            entry.provider === provider &&
-            entry.isChatModel === true &&
-            entry.catalogStatus === "verified" &&
-            entry.supportsTools !== false
-        );
-        if (!candidate) {
-          return {
-            ok: false,
-            status: 400,
-            error: `Team member "${member.name}" specifies provider "${provider}" without a modelId and no verified tool-capable default model is available.`,
-          };
-        }
-        upstreamModelId = candidate.upstreamModelId;
-        catalogModelId = candidate.id;
-      }
+      // The contract requires a model whenever a member sets a provider; stored rows that
+      // predate that rule fail clearly instead of guessing a model from registry order.
+      return {
+        ok: false,
+        status: 400,
+        error: `Team member "${member.name}" sets provider "${member.providerId}" without a model. Choose a model for this member.`,
+      };
     }
 
     const providerMeta = PROVIDER_CATALOG[provider];
