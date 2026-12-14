@@ -863,6 +863,17 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           >
             {messages.map((message, messageIndex) => {
               if (message.role === "user") {
+                const nextMsg = messages[messageIndex + 1];
+                if (
+                  nextMsg?.role === "user" &&
+                  nextMsg.content.trim() === message.content.trim() &&
+                  !message.attachments?.length &&
+                  !nextMsg.attachments?.length &&
+                  !message.quotes?.length &&
+                  !nextMsg.quotes?.length
+                ) {
+                  return null;
+                }
                 // Keep user prompts visually distinct while preserving a compact conversation rhythm.
                 const prevIsUser = messages[messageIndex - 1]?.role === "user";
                 const nextIsUser = messages[messageIndex + 1]?.role === "user";

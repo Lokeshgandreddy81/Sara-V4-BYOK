@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
 import type { WorkspaceChildSession, WorkspaceSessionFilter } from "@charan-interiors/contracts";
 import {
   WORKSPACE_BUCKET_LABELS,
@@ -29,6 +29,122 @@ export interface WorkspaceActivitySectionProps {
   initialStatus?: WorkspaceSessionFilter | undefined;
   initialProjectId?: WorkspaceProjectFilter | undefined;
   now?: number | undefined;
+}
+
+interface FilterOption {
+  value: string;
+  label: string;
+}
+
+function FilterDropdown({
+  testId,
+  ariaLabel,
+  value,
+  options,
+  onChange,
+  tabular = false,
+}: {
+  testId: string;
+  ariaLabel: string;
+  value: string;
+  options: readonly FilterOption[];
+  onChange: (next: string) => void;
+  tabular?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const selected = options.find((opt) => opt.value === value) ?? options[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [open]);
+
+  return (
+    <div
+      ref={rootRef}
+      className="relative min-w-0"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.stopPropagation();
+          setOpen(false);
+        }
+      }}
+    >
+      <button
+        type="button"
+        data-testid={testId}
+        aria-label={ariaLabel}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`flex h-7 w-full items-center justify-between gap-1 rounded-[4px] border bg-[var(--surface-base,#ffffff)] px-2 text-[11.5px] font-medium transition-colors focus:outline-none cursor-pointer ${
+          tabular ? "tabular-nums" : ""
+        } ${
+          open
+            ? "border-neutral-900 text-[var(--text-strong,#171717)]"
+            : "border-[var(--border-weak,rgba(0,0,0,0.12))] text-[var(--text-weak,#5c5c5c)] hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#171717)] focus-visible:border-neutral-900"
+        }`}
+      >
+        <span className="min-w-0 truncate">{selected?.label ?? ""}</span>
+        <ChevronDown
+          size={12}
+          strokeWidth={2}
+          aria-hidden="true"
+          className={`shrink-0 text-[var(--text-muted,#808080)] transition-transform duration-150 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      {open && (
+        <div
+          role="menu"
+          aria-label={ariaLabel}
+          className={`absolute left-0 top-full z-50 mt-1 min-w-full w-max max-w-[200px] rounded-[4px] bg-[var(--surface-base,#ffffff)] p-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] space-y-0.5 select-none ${
+            tabular ? "tabular-nums" : ""
+          }`}
+        >
+          {options.map((opt) => {
+            const isActive = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="menuitemradio"
+                aria-checked={isActive}
+                data-filter-value={opt.value}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between gap-2 rounded-[3px] border-0 px-2 py-1 text-left text-[11.5px] transition-colors cursor-pointer focus:outline-none ${
+                  isActive
+                    ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
+                    : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {isActive && (
+                  <Check
+                    size={12}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="shrink-0 text-[var(--text-strong,#161616)]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /**
@@ -90,50 +206,28 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
       {expanded && (
         <div className="space-y-1.5 px-1">
           <div className="grid grid-cols-2 gap-1.5">
-            <div className="relative min-w-0">
-              <select
-                aria-label="Status filter"
-                data-testid="workspace-status-filter"
-                value={status}
-                onChange={(event) => setStatus(event.target.value as WorkspaceSessionFilter)}
-                className="h-7 w-full appearance-none truncate rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums transition-colors hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none focus-visible:border-neutral-900 focus-visible:outline-none cursor-pointer"
-              >
-                {WORKSPACE_STATUS_FILTERS.map((filter) => (
-                  <option key={filter.value} value={filter.value}>
-                    {filter.label} ({counts[filter.value]})
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                size={12}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted,#808080)]"
-              />
-            </div>
-            <div className="relative min-w-0">
-              <select
-                aria-label="Project filter"
-                data-testid="workspace-project-filter"
-                value={projectId}
-                onChange={(event) => setProjectId(event.target.value)}
-                className="h-7 w-full appearance-none truncate rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] pl-2.5 pr-6 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none focus-visible:border-neutral-900 focus-visible:outline-none cursor-pointer"
-              >
-                <option value="all">All projects</option>
-                {projects.map((project) => (
-                  <option key={project.id} value={project.id}>
-                    {project.name}
-                  </option>
-                ))}
-                <option value="unassigned">Unassigned</option>
-              </select>
-              <ChevronDown
-                size={12}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted,#808080)]"
-              />
-            </div>
+            <FilterDropdown
+              testId="workspace-status-filter"
+              ariaLabel="Status filter"
+              value={status}
+              tabular
+              options={WORKSPACE_STATUS_FILTERS.map((filter) => ({
+                value: filter.value,
+                label: `${filter.label} (${counts[filter.value]})`,
+              }))}
+              onChange={(next) => setStatus(next as WorkspaceSessionFilter)}
+            />
+            <FilterDropdown
+              testId="workspace-project-filter"
+              ariaLabel="Project filter"
+              value={projectId}
+              options={[
+                { value: "all", label: "All projects" },
+                ...projects.map((project) => ({ value: project.id, label: project.name })),
+                { value: "unassigned", label: "Unassigned" },
+              ]}
+              onChange={setProjectId}
+            />
           </div>
           {visible.length === 0 ? (
             <p className="px-1 py-1 text-[12px] text-[var(--text-muted,#808080)]">
