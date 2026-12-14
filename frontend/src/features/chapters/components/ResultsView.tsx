@@ -291,6 +291,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     | "benchmarks"
     | "chapters"
     | "roadmaps"
+    | "teams"
     | "scheduled"
     | "archived"
     | "feedback"
@@ -307,6 +308,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
         window.location.search.includes("tab=roadmap")
       )
         return "roadmaps";
+      if (window.location.search.includes("tab=teams")) return "teams";
     }
     return "chat";
   });

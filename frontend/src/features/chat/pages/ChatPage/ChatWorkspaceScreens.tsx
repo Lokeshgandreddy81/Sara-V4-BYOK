@@ -6,6 +6,12 @@ import type { CustomizeCategory } from "../../../customize";
 import type { ChatConversation } from "../../components/chatTypes";
 import { ArchivedChatsScreen } from "../../components/ArchivedChatsScreen";
 import { FeedbackScreen } from "../../components/FeedbackScreen";
+import { TeamsWorkspaceView } from "../../components/TeamPresetPanel";
+import type {
+  CreateTeamPresetRequest,
+  TeamPreset,
+  UpdateTeamPresetRequest,
+} from "@charan-interiors/contracts";
 
 const ProjectsScreen = lazyWithRetry(() =>
   import("../../../projects").then((feature) => ({ default: feature.ProjectsScreen }))
@@ -37,6 +43,7 @@ export type ChatWorkspaceView =
   | "benchmarks"
   | "chapters"
   | "roadmaps"
+  | "teams"
   | "scheduled"
   | "archived"
   | "feedback";
@@ -59,6 +66,14 @@ export interface ChatWorkspaceScreensProps {
   onOpenPlugins: () => void;
   onOpenBenchmarks: () => void;
   onOpenArtifacts: () => void;
+  teamPresets?: readonly TeamPreset[];
+  activeTeamPresetId?: string | null;
+  teamPresetBusy?: boolean;
+  teamPresetError?: string | null;
+  onSelectTeamPreset?: (presetId: string | null) => void;
+  onCreateTeamPreset?: (input: CreateTeamPresetRequest) => Promise<boolean>;
+  onUpdateTeamPreset?: (teamId: string, input: UpdateTeamPresetRequest) => Promise<boolean>;
+  onDeleteTeamPreset?: (teamId: string) => Promise<boolean>;
 }
 
 export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
@@ -79,6 +94,14 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   onOpenPlugins,
   onOpenBenchmarks,
   onOpenArtifacts,
+  teamPresets = [],
+  activeTeamPresetId = null,
+  teamPresetBusy = false,
+  teamPresetError = null,
+  onSelectTeamPreset,
+  onCreateTeamPreset,
+  onUpdateTeamPreset,
+  onDeleteTeamPreset,
 }) => {
   let screen: React.ReactNode = null;
 
@@ -177,6 +200,23 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
           fallback={<ChatScreenLoading name="Roadmaps" />}
         >
           <RoadmapsScreen onBack={() => onSelectView("chat")} onNavigateToChat={onNavigateToChat} />
+        </PageRoute>
+      );
+      break;
+    case "teams":
+      screen = (
+        <PageRoute key={activeView} name="Teams" fallback={<ChatScreenLoading name="Teams" />}>
+          <TeamsWorkspaceView
+            presets={teamPresets}
+            activePresetId={activeTeamPresetId}
+            busy={teamPresetBusy}
+            error={teamPresetError}
+            onSelectPreset={onSelectTeamPreset ?? (() => undefined)}
+            onCreatePreset={onCreateTeamPreset ?? (async () => false)}
+            onUpdatePreset={onUpdateTeamPreset ?? (async () => false)}
+            onDeletePreset={onDeleteTeamPreset ?? (async () => false)}
+            onBack={() => onSelectView("chat")}
+          />
         </PageRoute>
       );
       break;

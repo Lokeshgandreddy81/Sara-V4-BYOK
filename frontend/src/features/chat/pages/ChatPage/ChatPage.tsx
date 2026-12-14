@@ -24,6 +24,7 @@ export const ChatPageContent: React.FC<ChatPageProps> = ({ chapters = [] }) => {
     "benchmarks",
     "chapters",
     "roadmaps",
+    "teams",
     "scheduled",
     "archived",
     "feedback",
@@ -50,6 +51,7 @@ export const ChatPageContent: React.FC<ChatPageProps> = ({ chapters = [] }) => {
       | "benchmarks"
       | "chapters"
       | "roadmaps"
+      | "teams"
       | "scheduled"
       | "archived"
       | "feedback"

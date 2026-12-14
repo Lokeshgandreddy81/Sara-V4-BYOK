@@ -173,6 +173,7 @@ import { getConversationSkills, type SkillItem } from "../../skills";
 import { getStoredArtifacts, type ArtifactItem } from "../../artifacts";
 import { getLocalProjects, type ProjectItem } from "../../projects";
 import { SubagentLifecycleDock } from "./SubagentLifecycleDock";
+import { ActiveTeamPresetPill } from "./TeamPresetPanel";
 import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
 import { chatConversationStore } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
@@ -429,6 +430,7 @@ export interface ChatWindowProps {
     | "benchmarks"
     | "chapters"
     | "roadmaps"
+    | "teams"
     | "scheduled"
     | "archived"
     | "feedback";
@@ -442,6 +444,7 @@ export interface ChatWindowProps {
       | "benchmarks"
       | "chapters"
       | "roadmaps"
+      | "teams"
       | "scheduled"
       | "archived"
       | "feedback"
@@ -477,6 +480,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     | "benchmarks"
     | "chapters"
     | "roadmaps"
+    | "teams"
     | "scheduled"
     | "archived"
     | "feedback"
@@ -492,7 +496,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         initialView === "scheduled" ||
         initialView === "benchmarks" ||
         initialView === "chapters" ||
-        initialView === "roadmaps"
+        initialView === "roadmaps" ||
+        initialView === "teams"
       )
   );
   const { isOpen: isWelcomeIntroOpen, closeIntro: handleCloseWelcomeIntro } =
@@ -723,7 +728,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (view === "benchmarks") {
         setBenchmarksNavKey((key) => key + 1);
       }
-      const dualViews: ChatWorkspaceView[] = ["scheduled", "benchmarks", "chapters", "roadmaps"];
+      const dualViews: ChatWorkspaceView[] = [
+        "scheduled",
+        "benchmarks",
+        "chapters",
+        "roadmaps",
+        "teams",
+      ];
       if (dualViews.includes(view)) {
         setIsSidebarOpen(false);
       } else if (dualViews.includes(activeView)) {
@@ -2371,7 +2382,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           return false;
         }
         setTeamPresets((prev) => [result.team, ...prev]);
-        setActiveTeamPresetId(result.team.id);
         return true;
       } finally {
         setTeamPresetBusy(false);
@@ -3720,14 +3730,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenWorkspaceApproval={handleOpenWorkspaceApproval}
         workspaceSpend={workspaceSpend}
         onOpenSpendRun={handleOpenSpendRun}
-        teamPresets={teamPresets}
-        activeTeamPresetId={activeTeamPresetId}
-        teamPresetBusy={teamPresetBusy}
-        teamPresetError={teamPresetError}
-        onSelectTeamPreset={setActiveTeamPresetId}
-        onCreateTeamPreset={handleCreateTeamPreset}
-        onUpdateTeamPreset={handleUpdateTeamPreset}
-        onDeleteTeamPreset={handleDeleteTeamPreset}
         activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
         initialWorkspaceFilter={initialWorkspaceFilter}
         initialWorkspaceProjectId={initialWorkspaceProjectId}
@@ -3773,6 +3775,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenPlugins={() => handleSelectView("plugins")}
         onOpenBenchmarks={() => handleSelectView("benchmarks")}
         onOpenArtifacts={() => handleSelectView("artifacts")}
+        teamPresets={teamPresets}
+        activeTeamPresetId={activeTeamPresetId}
+        teamPresetBusy={teamPresetBusy}
+        teamPresetError={teamPresetError}
+        onSelectTeamPreset={setActiveTeamPresetId}
+        onCreateTeamPreset={handleCreateTeamPreset}
+        onUpdateTeamPreset={handleUpdateTeamPreset}
+        onDeleteTeamPreset={handleDeleteTeamPreset}
       />
 
       {isSidebarOpen && (
@@ -4339,26 +4349,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   ) : (
                     <>
                       {activeTeamPreset && (
-                        <div
-                          data-testid="active-team-preset-pill"
-                          className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] text-neutral-700"
-                        >
-                          <span className="truncate">
-                            Team preset:{" "}
-                            <strong className="font-semibold text-neutral-900">
-                              {activeTeamPreset.name}
-                            </strong>{" "}
-                            ({activeTeamPreset.members.length} members)
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setActiveTeamPresetId(null)}
-                            data-testid="active-team-preset-clear"
-                            className="shrink-0 text-[11px] font-medium text-neutral-500 hover:text-neutral-900"
-                          >
-                            Clear
-                          </button>
-                        </div>
+                        <ActiveTeamPresetPill
+                          preset={activeTeamPreset}
+                          onClear={() => setActiveTeamPresetId(null)}
+                        />
                       )}
                       <ChatInput
                         landingMode
@@ -4429,6 +4423,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         contextUsage={contextUsage}
                         sandboxPolicy={sandboxPolicy}
                         onChangeSandboxPolicy={setSandboxPolicy}
+                        teamPresets={teamPresets}
+                        activeTeamPresetId={activeTeamPresetId}
+                        onSelectTeamPreset={setActiveTeamPresetId}
+                        onOpenTeams={() => handleSelectView("teams")}
                         enabledSkills={enabledSkills}
                         projects={mentionProjects}
                         artifacts={mentionArtifacts}
@@ -5111,26 +5109,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           </div>
                         )}
                         {activeTeamPreset && (
-                          <div
-                            data-testid="active-team-preset-pill"
-                            className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-[11px] text-neutral-700"
-                          >
-                            <span className="truncate">
-                              Team preset:{" "}
-                              <strong className="font-semibold text-neutral-900">
-                                {activeTeamPreset.name}
-                              </strong>{" "}
-                              ({activeTeamPreset.members.length} members)
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setActiveTeamPresetId(null)}
-                              data-testid="active-team-preset-clear"
-                              className="shrink-0 text-[11px] font-medium text-neutral-500 hover:text-neutral-900"
-                            >
-                              Clear
-                            </button>
-                          </div>
+                          <ActiveTeamPresetPill
+                            preset={activeTeamPreset}
+                            onClear={() => setActiveTeamPresetId(null)}
+                          />
                         )}
                         <ChatInput
                           draftScopeId={composerDraftScopeId}
@@ -5218,6 +5200,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           contextUsage={contextUsage}
                           sandboxPolicy={sandboxPolicy}
                           onChangeSandboxPolicy={setSandboxPolicy}
+                          teamPresets={teamPresets}
+                          activeTeamPresetId={activeTeamPresetId}
+                          onSelectTeamPreset={setActiveTeamPresetId}
+                          onOpenTeams={() => handleSelectView("teams")}
                           enabledSkills={enabledSkills}
                           projects={mentionProjects}
                           artifacts={mentionArtifacts}
@@ -5606,6 +5592,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onNewChat={handleNewChat}
                       sandboxPolicy={sandboxPolicy}
                       onChangeSandboxPolicy={setSandboxPolicy}
+                      teamPresets={teamPresets}
+                      activeTeamPresetId={activeTeamPresetId}
+                      onSelectTeamPreset={setActiveTeamPresetId}
+                      onOpenTeams={() => handleSelectView("teams")}
                       enabledSkills={enabledSkills}
                       projects={mentionProjects}
                       artifacts={mentionArtifacts}

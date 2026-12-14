@@ -24,12 +24,10 @@ import {
   ChevronDown,
   Folder,
   GitBranch,
+  Users,
 } from "lucide-react";
 import type {
   ConversationSearchHit,
-  CreateTeamPresetRequest,
-  TeamPreset,
-  UpdateTeamPresetRequest,
   WorkspaceApprovalItem,
   WorkspaceChildSession,
   WorkspaceSessionFilter,
@@ -37,7 +35,6 @@ import type {
   WorkspaceSpendEntry,
 } from "@charan-interiors/contracts";
 import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInboxPanel";
-import { TeamPresetPanel } from "./TeamPresetPanel";
 import { WorkspaceActivitySection } from "./WorkspaceActivitySection";
 import { WorkspaceSpendPanel } from "./WorkspaceSpendPanel";
 import type { ChatConversation } from "./chatTypes";
@@ -127,14 +124,6 @@ interface ChatSidebarProps {
   onOpenWorkspaceApproval?: (item: WorkspaceApprovalItem) => void;
   workspaceSpend?: WorkspaceSpendDashboard | null;
   onOpenSpendRun?: (entry: WorkspaceSpendEntry) => void;
-  teamPresets?: readonly TeamPreset[];
-  activeTeamPresetId?: string | null;
-  teamPresetBusy?: boolean;
-  teamPresetError?: string | null;
-  onSelectTeamPreset?: (presetId: string | null) => void;
-  onCreateTeamPreset?: (payload: CreateTeamPresetRequest) => Promise<boolean>;
-  onUpdateTeamPreset?: (presetId: string, payload: UpdateTeamPresetRequest) => Promise<boolean>;
-  onDeleteTeamPreset?: (presetId: string) => Promise<boolean>;
   activeWorkspaceChildId?: string | null;
   initialWorkspaceFilter?: WorkspaceSessionFilter | undefined;
   initialWorkspaceProjectId?: string | undefined;
@@ -152,6 +141,7 @@ interface ChatSidebarProps {
     | "benchmarks"
     | "chapters"
     | "roadmaps"
+    | "teams"
     | "scheduled"
     | "archived"
     | "feedback";
@@ -165,6 +155,7 @@ interface ChatSidebarProps {
       | "benchmarks"
       | "chapters"
       | "roadmaps"
+      | "teams"
       | "scheduled"
       | "archived"
       | "feedback"
@@ -284,14 +275,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onOpenWorkspaceApproval,
     workspaceSpend = null,
     onOpenSpendRun,
-    teamPresets = [],
-    activeTeamPresetId = null,
-    teamPresetBusy = false,
-    teamPresetError = null,
-    onSelectTeamPreset,
-    onCreateTeamPreset,
-    onUpdateTeamPreset,
-    onDeleteTeamPreset,
     activeWorkspaceChildId,
     initialWorkspaceFilter,
     initialWorkspaceProjectId,
@@ -586,6 +569,12 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
         icon: GitFork,
         onClick: () => onSelectView?.("roadmaps"),
       },
+      {
+        key: "teams" as const,
+        label: "Teams",
+        icon: Users,
+        onClick: () => onSelectView?.("teams"),
+      },
     ];
 
     const workspaceNavItems = [
@@ -609,6 +598,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
               <button
                 key={item.key}
                 type="button"
+                data-testid={`primary-rail-${item.key}`}
                 onClick={item.onClick}
                 aria-label={item.label}
                 data-tooltip={item.label}
@@ -829,22 +819,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
               {workspaceSpend && !trimmedSearchQuery && (
                 <WorkspaceSpendPanel spend={workspaceSpend} onOpenRun={onOpenSpendRun} />
               )}
-              {!trimmedSearchQuery &&
-                onSelectTeamPreset &&
-                onCreateTeamPreset &&
-                onUpdateTeamPreset &&
-                onDeleteTeamPreset && (
-                  <TeamPresetPanel
-                    presets={teamPresets}
-                    activePresetId={activeTeamPresetId}
-                    busy={teamPresetBusy}
-                    error={teamPresetError}
-                    onSelectPreset={onSelectTeamPreset}
-                    onCreatePreset={onCreateTeamPreset}
-                    onUpdatePreset={onUpdateTeamPreset}
-                    onDeletePreset={onDeleteTeamPreset}
-                  />
-                )}
               <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[#a3a3a3] select-none">
                 <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
                 {trimmedSearchQuery && isSearchingRemote && (
@@ -1459,10 +1433,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.isSearchingRemote !== next.isSearchingRemote) return false;
     if (prev.workspaceApprovals !== next.workspaceApprovals) return false;
     if (prev.workspaceSpend !== next.workspaceSpend) return false;
-    if (prev.teamPresets !== next.teamPresets) return false;
-    if (prev.activeTeamPresetId !== next.activeTeamPresetId) return false;
-    if (prev.teamPresetBusy !== next.teamPresetBusy) return false;
-    if (prev.teamPresetError !== next.teamPresetError) return false;
     if (prev.approvalBusyId !== next.approvalBusyId) return false;
     if (prev.approvalError !== next.approvalError) return false;
     if (prev.workspaceSessions !== next.workspaceSessions) return false;

@@ -262,8 +262,12 @@ test("item 18: reusable mixed-model team presets, chat stream routing, and selec
 
   await page.goto(`/chat?conversation=${CONVERSATION_ID}`);
 
-  // 1. Create a mixed-model 3-member team preset (researcher -> verifier, independent analyst).
-  await page.getByTestId("team-preset-toggle").click();
+  // 1. Open Teams from the primary navigation rail (after Roadmaps) and create a 3-member team.
+  await expect(page.getByRole("complementary", { name: "Chat history" })).not.toContainText(
+    "Mixed-model role presets"
+  );
+  await page.getByTestId("primary-rail-teams").click();
+  await expect(page.getByTestId("teams-workspace-view")).toBeVisible();
   await page.getByTestId("team-preset-new-button").click();
   await page.getByTestId("team-preset-name-input").fill("Release Squad");
   await page.getByTestId("team-preset-description-input").fill("Mixed-model audit team");
@@ -300,8 +304,29 @@ test("item 18: reusable mixed-model team presets, chat stream routing, and selec
 
   await page.getByTestId("team-preset-save").click();
 
-  // Created preset is automatically activated and shown in the composer pill.
+  // Created preset appears in the Teams workspace without forcibly connecting it.
   await expect(page.getByTestId(`team-preset-row-${CREATED_PRESET_ID}`)).toBeVisible();
+  await page.getByTestId("teams-back-to-chat").click();
+  await expect(page.getByTestId("active-team-preset-pill")).toHaveCount(0);
+
+  // Connect the team via the composer + menu -> Teams cascading submenu.
+  await page.getByRole("button", { name: "Add context" }).click();
+  await page.getByTestId("plus-menu-teams-trigger").click();
+  await expect(page.getByTestId("plus-menu-teams-submenu")).toBeVisible();
+  await page.getByTestId(`plus-menu-team-option-${CREATED_PRESET_ID}`).click();
+  await expect(page.getByTestId("active-team-preset-pill")).toContainText("Release Squad");
+  await expect(page.getByTestId("active-team-preset-pill")).toContainText("3 members");
+
+  // Clear from pill, jump to Teams via Manage teams…, connect via Use, and return to chat.
+  await page.getByTestId("active-team-preset-clear").click();
+  await expect(page.getByTestId("active-team-preset-pill")).toHaveCount(0);
+  await page.getByRole("button", { name: "Add context" }).click();
+  await page.getByTestId("plus-menu-teams-trigger").click();
+  await page.getByTestId("plus-menu-manage-teams").click();
+  await expect(page.getByTestId("teams-workspace-view")).toBeVisible();
+  await page.getByTestId(`team-preset-select-${CREATED_PRESET_ID}`).click();
+  await expect(page.getByTestId(`team-preset-select-${CREATED_PRESET_ID}`)).toHaveText("Active");
+  await page.getByRole("button", { name: "Open in chat" }).click();
   await expect(page.getByTestId("active-team-preset-pill")).toContainText("Release Squad");
 
   // 2. Sending a message forwards teamPresetId in /api/chat/stream.
