@@ -1,0 +1,523 @@
+import { expect, test, type Page } from "@playwright/test";
+import type {
+  ChatSubagentNode,
+  ChatSwarmState,
+  WorkspaceChildSession,
+} from "@charan-interiors/contracts";
+
+const OWNER = "e2e-sara-mobile-user";
+const T0 = 1_765_000_000_000;
+
+interface ChildSeed {
+  id: string;
+  conversationId: string;
+  runId: string;
+  projectId: string | null;
+  name: string;
+  status: ChatSubagentNode["status"];
+  bucket: WorkspaceChildSession["statusBucket"];
+}
+
+const CHILDREN: ChildSeed[] = [
+  {
+    id: "child-active",
+    conversationId: "conv-alpha",
+    runId: "run-alpha",
+    projectId: "proj-alpha",
+    name: "Schema mapper",
+    status: "running",
+    bucket: "active",
+  },
+  {
+    id: "child-approval",
+    conversationId: "conv-alpha",
+    runId: "run-alpha",
+    projectId: "proj-alpha",
+    name: "Patch writer",
+    status: "completed",
+    bucket: "awaiting_approval",
+  },
+  {
+    id: "child-interrupted",
+    conversationId: "conv-beta",
+    runId: "run-beta",
+    projectId: "proj-beta",
+    name: "Tokenizer fixer",
+    status: "failed",
+    bucket: "interrupted",
+  },
+  {
+    id: "child-finished",
+    conversationId: "conv-beta",
+    runId: "run-beta",
+    projectId: "proj-beta",
+    name: "Docs reviewer",
+    status: "completed",
+    bucket: "finished",
+  },
+];
+
+const CONVERSATIONS = [
+  { id: "conv-alpha", title: "Alpha migration", projectId: "proj-alpha", runId: "run-alpha" },
+  { id: "conv-beta", title: "Beta parser", projectId: "proj-beta", runId: "run-beta" },
+];
+
+function agentNode(child: ChildSeed): ChatSubagentNode {
+  return {
+    id: child.id,
+    name: child.name,
+    role: "Implementer",
+    objective: `Objective for ${child.name}.`,
+    status: child.status,
+    startedAt: T0,
+    ...(child.status === "failed" ? { error: "Provider rejected the request" } : {}),
+    modelId: "claude-sonnet-5-5",
+    catalogModelId: "claude-sonnet-5.5",
+    providerId: "anthropic",
+    contextManifest: {
+      workspaceMode: "snapshot",
+      baseRevision: "89abcdef0123456789abcdef0123456789abcdef",
+      uncommittedChanges: "copied",
+      attachedDocuments: ["design-notes.md"],
+      delegatedInstruction: `Only touch files owned by ${child.name}.`,
+    },
+    effectiveAccess: {
+      tools: ["read_file", "apply_patch"],
+      workspace: "isolated-preview",
+      canRunCommands: false,
+      changesApplied: "after-review",
+      browsing: "none",
+    },
+    steeringReceipts: [
+      {
+        id: `steer-${child.id}`,
+        message: "Prefer the smallest diff",
+        status: "applied",
+        createdAt: T0 + 1_000,
+      },
+    ],
+  };
+}
+
+function swarmFor(runId: string): ChatSwarmState {
+  return {
+    swarmId: runId,
+    goal: "Coordinate child sessions",
+    phase: "completed",
+    agents: CHILDREN.filter((child) => child.runId === runId).map(agentNode),
+    messages: [],
+    toolEvents: CHILDREN.filter((child) => child.runId === runId).map((child) => ({
+      id: `tool-${child.id}`,
+      agentId: child.id,
+      toolName: "read_file",
+      status: "completed" as const,
+      summary: `Read sources for ${child.name}`,
+      startedAt: T0 + 500,
+      durationMs: 120,
+    })),
+  };
+}
+
+function storedConversation(conversation: (typeof CONVERSATIONS)[number]) {
+  return {
+    id: conversation.id,
+    title: conversation.title,
+    model: "claude-sonnet-5.5",
+    projectId: conversation.projectId,
+    isPinned: false,
+    isArchived: false,
+    createdAt: T0,
+    updatedAt: T0 + 10_000,
+    messages: [
+      {
+        id: `${conversation.id}-user`,
+        role: "user",
+        content: `Kick off ${conversation.title}`,
+        createdAt: T0,
+        sequence: 1,
+        metadata: {},
+      },
+      {
+        id: `${conversation.id}-assistant`,
+        role: "assistant",
+        content: `Coordinated ${conversation.title}.`,
+        createdAt: T0 + 5_000,
+        sequence: 2,
+        metadata: { swarmState: swarmFor(conversation.runId) },
+      },
+    ],
+  };
+}
+
+function session(child: ChildSeed): WorkspaceChildSession {
+  const conversation = CONVERSATIONS.find((item) => item.id === child.conversationId)!;
+  const node = agentNode(child);
+  return {
+    id: child.id,
+    conversationId: child.conversationId,
+    conversationTitle: conversation.title,
+    projectId: child.projectId,
+    ownerId: OWNER,
+    parentRunId: child.runId,
+    parentAgentId: null,
+    role: node.role,
+    typeName: "implementer",
+    objective: node.objective,
+    status: child.status as WorkspaceChildSession["status"],
+    statusBucket: child.bucket,
+    ...(child.bucket === "awaiting_approval"
+      ? { awaitingApprovalReason: "patch_review" as const, pendingPatchFilesCount: 2 }
+      : {}),
+    modelId: "claude-sonnet-5-5",
+    catalogModelId: "claude-sonnet-5.5",
+    providerId: "anthropic",
+    toolEventsCount: 1,
+    attemptCount: child.status === "failed" ? 2 : 1,
+    startedAt: T0,
+    updatedAt: T0 + 5_000,
+    finishedAt: child.status === "running" ? null : T0 + 5_000,
+    deepLink: `/chat?conversation=${child.conversationId}&run=${child.runId}&child=${child.id}`,
+  };
+}
+
+function persistedRun(child: ChildSeed) {
+  const node = agentNode(child);
+  return {
+    id: child.id,
+    conversationId: child.conversationId,
+    parentRunId: child.runId,
+    parentAgentId: null,
+    role: node.role,
+    typeName: "implementer",
+    objective: node.objective,
+    status: child.status,
+    toolEvents: [],
+    messages: [],
+    startedAt: T0,
+    // Older than the snapshot so the stored swarm status stays authoritative.
+    updatedAt: T0,
+    finishedAt: null,
+    metadata: {
+      modelId: node.modelId,
+      catalogModelId: node.catalogModelId,
+      providerId: node.providerId,
+      contextManifest: node.contextManifest,
+      effectiveAccess: node.effectiveAccess,
+      steeringReceipts: node.steeringReceipts,
+    },
+  };
+}
+
+function attemptsFor(child: ChildSeed) {
+  const initial = {
+    id: child.id,
+    attemptNumber: 1,
+    kind: "initial",
+    status: child.status,
+    startedAt: T0,
+    modelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    ...(child.status === "failed" ? { error: "Provider rejected the request" } : {}),
+  };
+  if (child.status !== "failed") return [initial];
+  return [
+    initial,
+    {
+      id: `followup-${child.id}`,
+      attemptNumber: 2,
+      kind: "followup",
+      status: "failed",
+      startedAt: T0 + 2_000,
+      finishedAt: T0 + 4_000,
+      error: "Retry hit the same tokenizer bug",
+    },
+  ];
+}
+
+interface Calls {
+  cancel: string[];
+  retry: Array<{ subagentId: string; message: string }>;
+  branch: string[];
+}
+
+async function mockApi(page: Page, calls: Calls) {
+  await page.addInitScript(() => {
+    localStorage.setItem("sara-e2e-signed-out", "false");
+    localStorage.setItem("sara_welcome_screen_intro_v7_e2e-sara-mobile-user", "true");
+    for (const key of [
+      "projects",
+      "artifacts",
+      "customize",
+      "benchmarks",
+      "roadmaps",
+      "chapters",
+      "scheduled_tasks",
+    ]) {
+      localStorage.setItem(`sara_${key}_intro_v7_e2e-sara-mobile-user`, "true");
+    }
+  });
+
+  const branchConversation = {
+    id: "conv-branch",
+    title: "Branch: Tokenizer fixer",
+    model: "claude-sonnet-5.5",
+    projectId: "proj-beta",
+    isPinned: false,
+    isArchived: false,
+    createdAt: T0 + 20_000,
+    updatedAt: T0 + 20_000,
+    messages: [
+      {
+        id: "branch-seed",
+        role: "assistant",
+        content: "Branched from Tokenizer fixer with its objective and findings.",
+        createdAt: T0 + 20_000,
+        sequence: 1,
+        metadata: {},
+      },
+    ],
+  };
+  let branched = false;
+
+  await page.route(
+    (url) => new URL(url).pathname.startsWith("/api/"),
+    async (route) => {
+      const request = route.request();
+      const url = new URL(request.url());
+      const { pathname } = url;
+      const method = request.method();
+
+      if (pathname === "/api/conversations" && method === "GET") {
+        const summaries = CONVERSATIONS.map(storedConversation).map(
+          ({ messages: _messages, ...summary }) => summary
+        );
+        if (branched) {
+          const { messages: _messages, ...summary } = branchConversation;
+          summaries.unshift(summary);
+        }
+        await route.fulfill({ json: { conversations: summaries } });
+        return;
+      }
+      const conversationMatch = /^\/api\/conversations\/([^/]+)$/.exec(pathname);
+      if (conversationMatch && method === "GET") {
+        const id = decodeURIComponent(conversationMatch[1]!);
+        const conversation =
+          id === branchConversation.id
+            ? branchConversation
+            : CONVERSATIONS.find((item) => item.id === id);
+        if (!conversation) {
+          await route.fulfill({ status: 404, json: { error: "Not found" } });
+          return;
+        }
+        await route.fulfill({
+          json: {
+            conversation: "runId" in conversation ? storedConversation(conversation) : conversation,
+          },
+        });
+        return;
+      }
+      if (pathname === "/api/projects" && method === "GET") {
+        await route.fulfill({
+          json: {
+            projects: [
+              {
+                id: "proj-alpha",
+                name: "Alpha project",
+                colorTag: "indigo",
+                createdAt: T0,
+                updatedAt: T0,
+                sessionCount: 1,
+              },
+              {
+                id: "proj-beta",
+                name: "Beta project",
+                colorTag: "emerald",
+                createdAt: T0,
+                updatedAt: T0,
+                sessionCount: 1,
+              },
+            ],
+          },
+        });
+        return;
+      }
+      if (pathname === "/api/chat/workspace/sessions" && method === "GET") {
+        await route.fulfill({ json: { sessions: CHILDREN.map(session) } });
+        return;
+      }
+
+      const subagentsMatch = /^\/api\/chat\/conversations\/([^/]+)\/subagents$/.exec(pathname);
+      if (subagentsMatch && method === "GET") {
+        const id = decodeURIComponent(subagentsMatch[1]!);
+        await route.fulfill({
+          json: {
+            runs: CHILDREN.filter((child) => child.conversationId === id).map(persistedRun),
+          },
+        });
+        return;
+      }
+      const childMatch =
+        /^\/api\/chat\/conversations\/([^/]+)\/subagents\/([^/]+)(?:\/(message|branch))?$/.exec(
+          pathname
+        );
+      if (childMatch) {
+        const conversationId = decodeURIComponent(childMatch[1]!);
+        const childId = decodeURIComponent(childMatch[2]!);
+        const action = childMatch[3];
+        const child = CHILDREN.find(
+          (item) => item.id === childId && item.conversationId === conversationId
+        );
+        if (!child) {
+          await route.fulfill({ status: 404, json: { error: "Child session not found." } });
+          return;
+        }
+        if (!action && method === "GET") {
+          await route.fulfill({
+            json: {
+              run: persistedRun(child),
+              attempts: attemptsFor(child),
+              statusBucket: child.bucket,
+              deepLink: session(child).deepLink,
+            },
+          });
+          return;
+        }
+        if (action === "message" && method === "POST") {
+          const body = request.postDataJSON() as { message?: string };
+          calls.retry.push({ subagentId: childId, message: body.message ?? "" });
+          await route.fulfill({
+            json: { ok: true, status: "replied", reply: "Retry succeeded: tokenizer fixed." },
+          });
+          return;
+        }
+        if (action === "branch" && method === "POST") {
+          calls.branch.push(childId);
+          branched = true;
+          await route.fulfill({
+            status: 201,
+            json: {
+              conversation: branchConversation,
+              branchUrl: `/chat?conversation=${branchConversation.id}`,
+            },
+          });
+          return;
+        }
+      }
+      const cancelMatch = /^\/api\/chat\/swarm\/([^/]+)\/agents\/([^/]+)\/cancel$/.exec(pathname);
+      if (cancelMatch && method === "POST") {
+        calls.cancel.push(decodeURIComponent(cancelMatch[2]!));
+        await route.fulfill({ json: { status: "pending" } });
+        return;
+      }
+      if (/\/patches$/.test(pathname) && method === "GET") {
+        await route.fulfill({ json: { patches: [] } });
+        return;
+      }
+
+      await route.fulfill({ json: {} });
+    }
+  );
+}
+
+function sessionRow(page: Page, childId: string) {
+  return page.locator(`[data-testid="workspace-session-row"][data-child-id="${childId}"]`);
+}
+
+test("workspace navigation: sidebar filters, deep links, reload, detail pane and child actions", async ({
+  page,
+}) => {
+  const calls: Calls = { cancel: [], retry: [], branch: [] };
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await mockApi(page, calls);
+
+  await page.goto("/chat", { waitUntil: "domcontentloaded" });
+  const section = page.getByTestId("workspace-activity");
+  await expect(section).toBeVisible();
+  await expect(page.getByTestId("workspace-session-row")).toHaveCount(4);
+
+  // Status filters narrow the list to one bucket each.
+  for (const [filter, childId] of [
+    ["awaiting_approval", "child-approval"],
+    ["interrupted", "child-interrupted"],
+    ["finished", "child-finished"],
+    ["active", "child-active"],
+  ] as const) {
+    await section.getByTestId(`workspace-filter-${filter}`).click();
+    await expect(page.getByTestId("workspace-session-row")).toHaveCount(1);
+    await expect(sessionRow(page, childId)).toBeVisible();
+  }
+
+  // Project filter composes with the status filter.
+  await section.getByTestId("workspace-filter-all").click();
+  await section.getByTestId("workspace-project-filter").selectOption("proj-beta");
+  await expect(page.getByTestId("workspace-session-row")).toHaveCount(2);
+  await expect(sessionRow(page, "child-active")).toHaveCount(0);
+
+  // Opening a filtered row deep-links to the exact child and opens its detail pane.
+  await section.getByTestId("workspace-filter-interrupted").click();
+  await sessionRow(page, "child-interrupted").click();
+  const drawer = page.getByTestId("agent-inspector-drawer");
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
+  await expect(page).toHaveURL(/conversation=conv-beta/);
+  await expect(page).toHaveURL(/run=run-beta/);
+  await expect(page).toHaveURL(/child=child-interrupted/);
+  await expect(sessionRow(page, "child-interrupted")).toHaveAttribute("aria-current", "true");
+
+  // The chat canvas keeps the compact task list.
+  await expect(page.getByTestId("compact-task-list").first()).toBeVisible();
+
+  // Reloading the deep link restores the same child detail pane.
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
+
+  // Every detail section renders.
+  await expect(drawer.getByTestId("child-model-provider")).toHaveText(
+    "anthropic · claude-sonnet-5.5"
+  );
+  await expect(drawer.getByTestId("child-objective")).toHaveText("Objective for Tokenizer fixer.");
+  const manifest = drawer.getByRole("region", { name: "Context manifest" });
+  await expect(manifest).toContainText("Snapshot");
+  await expect(manifest).toContainText("89abcdef0123");
+  await expect(manifest).toContainText("design-notes.md");
+  await expect(manifest).not.toContainText("/Users/");
+  const access = drawer.getByRole("region", { name: "Effective access" });
+  await expect(access).toContainText("Isolated preview");
+  await expect(access).toContainText("After review");
+  await expect(access).toContainText("apply_patch");
+  const attempts = drawer.getByRole("region", { name: "Attempt history" });
+  await expect(attempts.getByTestId("child-attempt")).toHaveCount(2);
+  await expect(attempts).toContainText("#2 follow-up");
+  await expect(attempts).toContainText("Retry hit the same tokenizer bug");
+  await expect(drawer.getByRole("region", { name: "Agent response" })).toBeVisible();
+  await expect(drawer.getByRole("region", { name: "Tool results" })).toContainText(
+    "Read sources for Tokenizer fixer"
+  );
+  const receipts = drawer.getByRole("region", { name: "Steering receipts" });
+  await expect(receipts).toContainText("Applied");
+  await expect(receipts).toContainText("Prefer the smallest diff");
+
+  // Retry sends the retry prompt to the interrupted child.
+  await drawer.getByTestId("retry-agent-button").click();
+  await expect.poll(() => calls.retry.length).toBe(1);
+  expect(calls.retry[0]).toMatchObject({ subagentId: "child-interrupted" });
+  expect(calls.retry[0]!.message).toMatch(/Retry your assignment/);
+
+  // Branch creates a new conversation and navigates to it.
+  await drawer.getByTestId("branch-agent-button").click();
+  await expect.poll(() => calls.branch).toEqual(["child-interrupted"]);
+  await expect(page).toHaveURL(/conversation=conv-branch/);
+  await expect(page).not.toHaveURL(/child=/);
+  await expect(
+    page.getByText("Branched from Tokenizer fixer with its objective and findings.")
+  ).toBeVisible();
+
+  // Stop the running child from its detail pane.
+  await page.goto("/chat?conversation=conv-alpha&run=run-alpha&child=child-active", {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(drawer.getByRole("heading", { name: "Schema mapper" })).toBeVisible();
+  await drawer.getByRole("button", { name: "Stop agent" }).click();
+  await expect.poll(() => calls.cancel).toEqual(["child-active"]);
+});

@@ -266,7 +266,14 @@ export async function branchConversationSubagent(
   getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
   fetcher: typeof fetch = fetch
 ): Promise<
-  | { ok: true; conversationId: string; title: string; branchUrl: string }
+  | {
+      ok: true;
+      conversationId: string;
+      title: string;
+      branchUrl: string;
+      /** The stored conversation as the server returned it, messages included. */
+      conversation: Record<string, unknown>;
+    }
   | { ok: false; error: string }
 > {
   try {
@@ -282,7 +289,8 @@ export async function branchConversationSubagent(
       fetcher
     );
     const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
-    const conversation = payload?.conversation as { id?: unknown; title?: unknown } | undefined;
+    const conversation = payload?.conversation as
+      (Record<string, unknown> & { id?: unknown; title?: unknown }) | undefined;
     if (!response.ok || typeof conversation?.id !== "string") {
       return {
         ok: false,
@@ -300,6 +308,7 @@ export async function branchConversationSubagent(
         typeof payload?.branchUrl === "string"
           ? payload.branchUrl
           : `/chat?conversation=${encodeURIComponent(conversation.id)}`,
+      conversation,
     };
   } catch (error) {
     return {

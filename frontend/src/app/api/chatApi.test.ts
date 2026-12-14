@@ -917,6 +917,7 @@ test("workspace clients build filtered URLs, validate payloads and fail closed",
     conversationId: "conv-2",
     title: "Researcher · branch",
     branchUrl: "/chat?conversation=conv-2",
+    conversation: { id: "conv-2", title: "Researcher · branch" },
   });
 
   const failing: typeof fetch = async () =>

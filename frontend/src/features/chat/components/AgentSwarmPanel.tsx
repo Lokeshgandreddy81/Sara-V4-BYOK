@@ -14,6 +14,7 @@ import type { LiveChatActivity } from "./thinkingProgress";
 import {
   WORKSPACE_BUCKET_LABELS,
   classifyChildSessionStatusBucket,
+  formatModelProviderTag,
   type WorkspaceStatusBucket,
 } from "../state/workspaceNavigation";
 
@@ -114,12 +115,6 @@ const BUCKET_DOT_CLASSES: Record<WorkspaceStatusBucket, string> = {
   interrupted: "bg-rose-500",
   finished: "bg-neutral-400",
 };
-
-function compactModelTag(agent: ChatSubagentNode): string | null {
-  const model = agent.catalogModelId ?? agent.modelId;
-  if (!model) return null;
-  return agent.providerId ? `${agent.providerId} · ${model}` : model;
-}
 
 function coordinationAgentName(agentId: string, agents: ChatSubagentNode[]) {
   if (agentId === "coordinator") return "Coordinator";
@@ -407,7 +402,7 @@ export function AgentSwarmPanel({
                   const bucket = classifyChildSessionStatusBucket(agent.status, {
                     hasPendingPatch: awaitingApprovalAgentIds?.has(agent.id) ?? false,
                   });
-                  const modelTag = compactModelTag(agent);
+                  const modelTag = formatModelProviderTag(agent);
                   const isLive = agent.status === "running" || agent.status === "queued";
                   return (
                     <li key={agent.id} className="flex min-w-0 items-center gap-1">

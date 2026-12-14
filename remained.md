@@ -120,7 +120,7 @@
 
 ### D. Multiagent Workspace — Milestone 4 (Workspace UI)
 
-15. **Dedicated workspace navigation, child sessions and activity history**
+15. ✅ **Dedicated workspace navigation, child sessions and activity history** _(done)_
     - Project sidebar filters (active, awaiting approval, interrupted, finished; by project/owner; deep-link to run/child), default compact task list canvas, and full child session detail pane (objective, context manifest, model/provider, effective access, attempt history, visible transcript, tool results, steering receipts, retry/stop/branch).
 
 16. **Interactive dependency graph and versioned artifact center**

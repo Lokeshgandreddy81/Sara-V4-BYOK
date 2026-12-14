@@ -82,11 +82,13 @@ import { useChatAuth } from "../../../app/auth/useChatAuth";
 import {
   applyConversationPatch,
   authenticatedChatFetch,
+  branchConversationSubagent,
   cancelActiveRun,
   cancelSubagent,
   commentConversationPatch,
   fetchConversationPatchDetail,
   fetchConversationPatches,
+  fetchConversationSubagentDetail,
   fetchConversationSubagents,
   fetchWorkspaceSessions,
   mergePatchPreviewPreservingDiffs,
@@ -98,8 +100,13 @@ import {
   type PersistedSubagentRun,
 } from "../../../app/api/chatApi";
 import type { PatchReviewActionState } from "./PatchReviewCard";
-import type { WorkspaceChildSession, WorkspaceSessionFilter } from "@charan-interiors/contracts";
+import type {
+  SubagentAttemptRecord,
+  WorkspaceChildSession,
+  WorkspaceSessionFilter,
+} from "@charan-interiors/contracts";
 import {
+  CHILD_RETRY_PROMPT,
   buildFallbackSwarmForPersistedChild,
   findSwarmIdForChild,
   updateWorkspaceSearch,
@@ -526,6 +533,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     Record<string, PatchReviewActionState>
   >({});
   const [sendingSubagentKey, setSendingSubagentKey] = useState<string | null>(null);
+  const [branchingSubagentKey, setBranchingSubagentKey] = useState<string | null>(null);
+  // Attempt history per `${conversationId}:${agentId}`, hydrated from the child detail endpoint.
+  const [childAttemptsByKey, setChildAttemptsByKey] = useState<
+    Record<string, SubagentAttemptRecord[]>
+  >({});
   const [subagentFollowUpError, setSubagentFollowUpError] = useState<string | null>(null);
   const [agentPreviewWidth, setAgentPreviewWidth] = useState(560);
   const isMountedRef = useRef(true);
@@ -2132,6 +2144,36 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     workspaceSessions,
   ]);
   const inspectedSwarm = openAgentEntries[0]?.swarm ?? null;
+  // Refetch a child's attempt history whenever an open child changes status, so retries and
+  // follow-ups appear in the detail pane without a reload.
+  const openChildDetailKeys = useMemo(
+    () =>
+      !isTemporaryChat && activeConversationId && !isDraftConversationId(activeConversationId)
+        ? openAgentEntries.map(({ agent }) => `${activeConversationId}:${agent.id}:${agent.status}`)
+        : [],
+    [activeConversationId, isTemporaryChat, openAgentEntries]
+  );
+  const openChildDetailSignature = openChildDetailKeys.join("|");
+  useEffect(() => {
+    const userId = user?.uid;
+    if (!userId || openChildDetailKeys.length === 0) return;
+    let cancelled = false;
+    for (const key of openChildDetailKeys) {
+      const [conversationId, agentId] = key.split(":") as [string, string];
+      void fetchConversationSubagentDetail(conversationId, agentId, userId).then((detail) => {
+        if (cancelled || !detail || currentUserIdRef.current !== userId) return;
+        setChildAttemptsByKey((prev) => ({
+          ...prev,
+          [`${conversationId}:${agentId}`]: detail.attempts,
+        }));
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+    // openChildDetailSignature captures openChildDetailKeys by value.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openChildDetailSignature, user?.uid]);
   const inspectedAgent = openAgentEntries[0]?.agent ?? null;
   const inspectedAgentId = inspectedAgent?.id ?? null;
   const hasMultiAgentWorkspace =
@@ -2711,6 +2753,61 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       persistedSubagentsByConversation,
       selectedModel,
       sendingSubagentKey,
+      user?.uid,
+    ]
+  );
+  const handleRetryAgent = useCallback(
+    (swarmId: string, agentId: string) => {
+      const liveSwarm =
+        thinkingProgress?.mode === "swarm" && thinkingProgress.swarm.swarmId === swarmId
+          ? thinkingProgress.swarm
+          : null;
+      const swarm = liveSwarm ?? latestSwarmSnapshot(currentMessages, swarmId).message?.swarmState;
+      const agent = swarm?.agents.find((candidate) => candidate.id === agentId);
+      if (agent) handleMessageInspectedAgent(agent, CHILD_RETRY_PROMPT);
+    },
+    [currentMessages, handleMessageInspectedAgent, thinkingProgress]
+  );
+  const handleBranchInspectedAgent = useCallback(
+    async (agent: ChatSubagentNode) => {
+      const conversationId = activeConversationId;
+      const userId = user?.uid;
+      if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
+        pushToast("Save this conversation before branching a child session.", "error");
+        return;
+      }
+      const branchKey = `${conversationId}:${agent.id}`;
+      if (branchingSubagentKey === branchKey) return;
+      setBranchingSubagentKey(branchKey);
+      try {
+        const result = await branchConversationSubagent(conversationId, agent.id, {}, userId);
+        if (currentUserIdRef.current !== userId) return;
+        if (!result.ok) {
+          pushToast(result.error, "error");
+          return;
+        }
+        const branched = mapStoredConversationToChatConversation(
+          result.conversation as unknown as StoredConversationInput,
+          getSelectableChatModel
+        );
+        setInspectedSubagents([]);
+        setConversations((prev) => [branched, ...prev.filter((item) => item.id !== branched.id)]);
+        setIsTemporaryChat(false);
+        setActiveConversationId(branched.id);
+        setSelectedModel(getSelectableChatModel(branched.model));
+        pushToast(`Branched into “${result.title}”`, "success");
+      } finally {
+        setBranchingSubagentKey((current) => (current === branchKey ? null : current));
+      }
+    },
+    [
+      activeConversationId,
+      branchingSubagentKey,
+      isTemporaryChat,
+      pushToast,
+      setActiveConversationId,
+      setConversations,
+      setIsTemporaryChat,
       user?.uid,
     ]
   );
@@ -3873,6 +3970,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onInspectAgent={handleInspectAgent}
                       onCloseInspector={handleCloseAgentInspector}
                       onCancelAgent={handleCancelAgent}
+                      onRetryAgent={handleRetryAgent}
                       awaitingApprovalAgentIds={pendingPatchAgentIds}
                       onResizeAgentPreview={handleAgentPreviewResizeStart}
                       showInlineAgentPreview={false}
@@ -4758,6 +4856,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 currentMessages
               )}
               toolEvents={openAgentEntries[0]!.persistedRun?.toolEvents}
+              attempts={
+                childAttemptsByKey[`${activeConversationId}:${openAgentEntries[0]!.agent.id}`]
+              }
+              onBranchAgent={handleBranchInspectedAgent}
+              isBranching={
+                branchingSubagentKey === `${activeConversationId}:${openAgentEntries[0]!.agent.id}`
+              }
               isSendingFollowUp={Boolean(
                 !isTemporaryChat &&
                 activeConversationId &&
@@ -4884,6 +4989,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           currentMessages
                         )}
                         toolEvents={entry.persistedRun?.toolEvents}
+                        attempts={childAttemptsByKey[`${activeConversationId}:${entry.agent.id}`]}
+                        onBranchAgent={handleBranchInspectedAgent}
+                        isBranching={
+                          branchingSubagentKey === `${activeConversationId}:${entry.agent.id}`
+                        }
                         isSendingFollowUp={Boolean(
                           !isTemporaryChat &&
                           activeConversationId &&

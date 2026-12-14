@@ -277,3 +277,18 @@ export function formatActivityAge(timestamp: number, now: number): string {
   if (seconds < 86_400) return `${Math.floor(seconds / 3_600)}h`;
   return `${Math.floor(seconds / 86_400)}d`;
 }
+
+/** Compact "provider · model" tag for a child session; null when no model is known. */
+export function formatModelProviderTag(source: {
+  modelId?: string | undefined;
+  catalogModelId?: string | undefined;
+  providerId?: string | null | undefined;
+}): string | null {
+  const model = source.catalogModelId ?? source.modelId;
+  if (!model) return null;
+  return source.providerId ? `${source.providerId} · ${model}` : model;
+}
+
+/** Prompt sent to a child session when the user retries it. */
+export const CHILD_RETRY_PROMPT =
+  "Retry your assignment from the beginning and provide your complete findings.";

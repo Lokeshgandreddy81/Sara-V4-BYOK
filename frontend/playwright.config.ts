@@ -20,6 +20,7 @@ export default defineConfig({
     "frontend/e2e/agent-swarm-tools.spec.ts",
     "frontend/e2e/multi-chat-concurrency.spec.ts",
     "frontend/e2e/patch-review.spec.ts",
+    "frontend/e2e/workspace-navigation.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,

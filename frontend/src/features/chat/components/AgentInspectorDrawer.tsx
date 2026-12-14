@@ -5,6 +5,7 @@ import {
   Check,
   Circle,
   CornerDownRight,
+  GitBranch,
   LoaderCircle,
   RotateCcw,
   X,
@@ -13,13 +14,22 @@ import type {
   ChatAgentToolEvent,
   ChatSubagentNode,
   ChatSwarmState,
+  SubagentAttemptRecord,
   SubagentPatchPreviewRecord,
 } from "@charan-interiors/contracts";
 import { AssistantResponse } from "./AssistantResponse";
+import {
+  AttemptHistorySection,
+  ContextManifestSection,
+  EffectiveAccessSection,
+  ModelProviderPill,
+  SteeringReceiptsSection,
+} from "./ChildSessionDetailSections";
 import { OPENCODE_QUESTION_NEUTRAL_BTN } from "./intelligent-ui/OpenCodeQuestionCard";
 import { PatchReviewCard, type PatchReviewActionState } from "./PatchReviewCard";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 import { formatSubagentDuration } from "./subagentDuration";
+import { CHILD_RETRY_PROMPT } from "../state/workspaceNavigation";
 import { useSwarmHistory } from "./useSwarmHistory";
 
 interface AgentInspectorDrawerProps {
@@ -40,6 +50,10 @@ interface AgentInspectorDrawerProps {
   previewMaxWidth?: number;
   embedded?: boolean;
   headerActions?: React.ReactNode;
+  /** Persisted attempt history (initial run, retries, follow-ups) from the child detail endpoint. */
+  attempts?: readonly SubagentAttemptRecord[];
+  onBranchAgent?: (agent: ChatSubagentNode) => void | Promise<void>;
+  isBranching?: boolean;
   patchPreview?: SubagentPatchPreviewRecord;
   patchActionState?: PatchReviewActionState;
   onLoadPatchDetail?: (subagentId: string) => void;
@@ -147,6 +161,9 @@ export function AgentInspectorDrawer({
   previewMaxWidth = 900,
   embedded = false,
   headerActions,
+  attempts,
+  onBranchAgent,
+  isBranching = false,
   patchPreview,
   patchActionState,
   onLoadPatchDetail,
@@ -449,6 +466,21 @@ export function AgentInspectorDrawer({
             </h2>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
+            {onBranchAgent ? (
+              <button
+                type="button"
+                data-testid="branch-agent-button"
+                aria-label={`Branch ${agent.name} into a new conversation`}
+                title="Branch into a new conversation"
+                disabled={isBranching}
+                aria-busy={isBranching || undefined}
+                onClick={() => void onBranchAgent(agent)}
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-2 text-[12px] text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 disabled:opacity-60 sm:h-7"
+              >
+                <GitBranch size={13} strokeWidth={1.85} aria-hidden="true" />
+                <span>{isBranching ? "Branching…" : "Branch"}</span>
+              </button>
+            ) : null}
             {headerActions}
             <button
               ref={closeRef}
@@ -465,6 +497,11 @@ export function AgentInspectorDrawer({
 
         <div className="mt-0.5 flex min-w-0 items-center gap-1.5 pl-6 text-[11.5px] leading-4 text-neutral-500">
           <span className="truncate">{agent.role}</span>
+          <ModelProviderPill
+            modelId={agent.modelId}
+            catalogModelId={agent.catalogModelId}
+            providerId={agent.providerId}
+          />
           <span className="flex shrink-0 items-center gap-1 whitespace-nowrap tabular-nums">
             <span aria-hidden="true">·</span>
             <span>{statusLabel(agent)}</span>
@@ -506,7 +543,11 @@ export function AgentInspectorDrawer({
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 dark:text-neutral-800 sm:px-8">
         <div className="mx-auto max-w-3xl space-y-4">
           <div className="flex justify-end">
-            <div className="max-w-[88%] rounded-2xl bg-neutral-100 px-4 py-2.5 text-neutral-800 dark:bg-neutral-100 dark:text-neutral-800">
+            <div
+              data-testid="child-objective"
+              aria-label="Objective"
+              className="max-w-[88%] rounded-2xl bg-neutral-100 px-4 py-2.5 text-neutral-800 dark:bg-neutral-100 dark:text-neutral-800"
+            >
               {agent.objective}
             </div>
           </div>
@@ -523,6 +564,13 @@ export function AgentInspectorDrawer({
               </ul>
             </section>
           ) : null}
+
+          <ContextManifestSection
+            manifest={agent.contextManifest}
+            resolveAgentName={resolveAgentDisplayName}
+          />
+          <EffectiveAccessSection access={agent.effectiveAccess} />
+          <AttemptHistorySection attempts={attempts ?? agent.attempts} />
 
           <section className="space-y-2.5" aria-label="Agent response" aria-live="polite">
             {agent.status === "running" && (
@@ -644,7 +692,7 @@ export function AgentInspectorDrawer({
             </section>
           )}
           {displayedToolEvents.length > 0 && (
-            <section aria-label="Recent agent activity" className="space-y-2">
+            <section aria-label="Tool results" className="space-y-2">
               <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
                 Recent activity
               </h3>
@@ -689,6 +737,7 @@ export function AgentInspectorDrawer({
               {activity.controls}
             </section>
           )}
+          <SteeringReceiptsSection receipts={agent.steeringReceipts} />
           {coordinationNotes.length > 0 && (
             <section aria-label="Peer and coordination notes" className="space-y-1.5">
               <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
@@ -841,12 +890,7 @@ export function AgentInspectorDrawer({
                         type="button"
                         disabled={isSendingFollowUp}
                         data-testid="retry-agent-button"
-                        onClick={() =>
-                          onMessageAgent(
-                            agent,
-                            "Retry your assignment from the beginning and provide your complete findings."
-                          )
-                        }
+                        onClick={() => onMessageAgent(agent, CHILD_RETRY_PROMPT)}
                         className={`${OPENCODE_QUESTION_NEUTRAL_BTN} gap-1 px-2.5 py-1 text-[12px]`}
                       >
                         <RotateCcw size={11} aria-hidden="true" />

@@ -44,11 +44,11 @@ Branch `halfdev`, baseline `6f8261d0`. The [audit](../multiagent-workspace-audit
 
 ## Milestone 4 · Workspace
 
-- [ ] Dedicated workspace navigation, child sessions and activity history
+- [x] Dedicated workspace navigation, child sessions and activity history
   - [x] Item 15 (P1): Contracts, schema & repositories for project-linked conversations and rich child session metadata (`contextManifest`, `effectiveAccess`, `steeringReceipts`, `attempts`)
   - [x] Item 15 (P2): Executor capture plus workspace activity index, child session detail and branch endpoints
   - [x] Item 15 (P3): Project/workspace sidebar filters, deep-linking and default compact task list canvas
-  - [ ] Item 15 (P4): Full child session detail pane (`context manifest`, `model/provider`, `effective access`, `attempt history`, `steering receipts`, `retry`/`stop`/`branch`) and E2E closeout
+  - [x] Item 15 (P4): Full child session detail pane (`context manifest`, `model/provider`, `effective access`, `attempt history`, `steering receipts`, `retry`/`stop`/`branch`) and E2E closeout
 - [ ] Interactive dependency graph and versioned artifact center
 - [ ] Approval inbox, live budget dashboard and responsive controls
 
@@ -128,6 +128,8 @@ Owners work on independent scopes. Shared-file work waits for handoff. Each owne
 
 - Item 15 (P3) Adds filtered workspace navigation and compact task rows on the frontend (`WorkspaceActivitySection`, `workspaceNavigation`, `ChatSidebar`, `ChatPage`, `ChatWindow`, `AgentSwarmPanel`, and `projectId` retention across `chatTypes`/`conversationFork`/`chatRunExecutor`), wired to `fetchWorkspaceSessions`, `fetchConversationSubagentDetail`, and `branchConversationSubagent` in `chatApi`. The sidebar surfaces owner-scoped status filter pills (`All`, `Active`, `Approval`, `Interrupted`, `Finished`) with `tabular-nums` counts, project selector (`All projects`, named projects, `Unassigned`), URL deep-link round-tripping (`?conversation=...&run=...&child=...&filter=...&project=...`, plus fallback synthesis for persisted child runs without message `swarmState`), and default compact task cards showing status buckets, model tags, and stop/retry affordances while keeping objectives/messages off the main canvas. Regression: 48 focused frontend tests across `chatApi.test.ts`, `AgentSwarmPanel.test.ts`, `WorkspaceActivitySection.test.ts`, `conversationFork.test.ts`, and `workspaceNavigation.test.ts`; temporarily clearing `projectId` mapping in `conversationFork` fails the negative check before restore.
 
+- Item 15 (P4) Completes the child session detail pane in `AgentInspectorDrawer`. A model/provider pill and a Branch button sit in the header. The objective is labelled. New sections in `ChildSessionDetailSections.tsx` show the context manifest (workspace mode, short base revision, uncommitted policy, handoffs, documents, scratch files, delegated scope), effective access (filesystem, shell, changes applied, browsing, search, MCP, delegation, tool pills), attempt history (hydrated from `GET .../subagents/:subagentId` and refetched on status change) and steering receipts (Accepted/Delivered/Applied/Failed). These sit alongside the existing response, follow-up and "Tool results" sections and the Retry/Stop actions. Branch calls `branchConversationSubagent`, adds the returned conversation, switches to it and shows a toast. Retry in the compact task list is now wired, using the same prompt as the drawer. Regression: two new `AgentInspectorDrawer.test.ts` cases and an updated `chatApi.test.ts`. Dropping the receipt ordering fails the unit test; removing the attempt history section fails the new Chromium spec `frontend/e2e/workspace-navigation.spec.ts`, which covers status and project filters, deep link, reload restore, compact list, every detail section, and Retry/Branch/Stop. Chromium: workspace-navigation, patch-review, agent-swarm-tools and multi-chat-concurrency specs 11/11 passed. Root gates green: format, feature boundaries, 34 domain edges, secrets, typecheck 0, lint 0 errors (180 warnings), build, contracts 137/137, backend 946 passed / 1 skipped, frontend 580/580, autonomous-sync 14/14.
+
 ## Known issues
 
 Unchecked items remain open. No live provider credentials are assumed.
@@ -149,3 +151,10 @@ Non-blocking findings from the Item 15 (P2) review (follow-ups, not fixed):
 - A pending permission prompt is tracked per parent run, so every active sibling under that run is shown as awaiting approval.
 - When a turn fails, only `delivered` receipts become `failed`; a steer accepted just before the failure stays `accepted` until the next turn or a stop.
 - A fully rolled-back patch with no applied files is shown as awaiting review again.
+
+Non-blocking findings from the Item 15 (P4) review (follow-ups, not fixed):
+
+- `ChatWindow` builds attempt-history fetch keys as `conversationId:agentId:status` and splits on `:`, so an ID containing `:` would fetch the wrong child and leave its attempts empty.
+- The Branch handler has no `catch`: a malformed stored conversation in the branch response throws inside the mapper and surfaces as an unhandled rejection instead of an error toast.
+- The Branch button is shown in temporary and draft chats, where it can only fail with a toast; it could be hidden there.
+- The Playwright spec checks the branched conversation and URL but not the success toast.

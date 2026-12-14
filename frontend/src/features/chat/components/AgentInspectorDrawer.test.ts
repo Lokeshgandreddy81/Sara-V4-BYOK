@@ -529,3 +529,118 @@ test("compact subagent navbar uses arrow-only back button and omits sibling pill
   assert.doesNotMatch(markup, /aria-label="Child agent sessions"/);
   assert.doesNotMatch(markup, /aria-current="page"/);
 });
+
+test("child session detail pane renders model, context, access, attempts, receipts and branch", () => {
+  const swarm: ChatSwarmState = {
+    swarmId: "run-1",
+    goal: "Fix the parser",
+    phase: "deliberating",
+    agents: [
+      {
+        id: "child-1",
+        name: "Parser fixer",
+        role: "Implementer",
+        objective: "Fix the tokenizer edge case.",
+        status: "failed",
+        startedAt: 1_000,
+        modelId: "claude-sonnet-5-5",
+        catalogModelId: "claude-sonnet-5.5",
+        providerId: "anthropic",
+        contextManifest: {
+          workspaceMode: "snapshot",
+          baseRevision: "0123456789abcdef0123",
+          uncommittedChanges: "copied",
+          attachedDocuments: ["spec.md"],
+          delegatedInstruction: "Only touch the tokenizer.",
+        },
+        effectiveAccess: {
+          tools: ["read_file", "apply_patch"],
+          workspace: "isolated-preview",
+          canRunCommands: false,
+          changesApplied: "after-review",
+          browsing: "none",
+        },
+        steeringReceipts: [
+          { id: "steer-2", message: "Add a test", status: "failed", createdAt: 3_000 },
+          { id: "steer-1", message: "Focus on unicode", status: "applied", createdAt: 2_000 },
+        ],
+      },
+    ],
+    messages: [],
+    toolEvents: [],
+  };
+  const markup = renderToStaticMarkup(
+    createElement(AgentInspectorDrawer, {
+      swarm,
+      agent: swarm.agents[0]!,
+      onClose: () => undefined,
+      onMessageAgent: () => undefined,
+      onBranchAgent: () => undefined,
+      attempts: [
+        {
+          id: "followup-1",
+          attemptNumber: 2,
+          kind: "followup",
+          status: "failed",
+          startedAt: 5_000,
+          finishedAt: 9_000,
+          error: "Provider rejected the request",
+        },
+        { id: "child-1", attemptNumber: 1, kind: "initial", status: "completed", startedAt: 1_000 },
+      ],
+    })
+  );
+
+  assert.match(markup, /data-testid="child-model-provider"[^>]*>anthropic · claude-sonnet-5\.5</);
+  assert.match(markup, /data-testid="child-objective"[^>]*>Fix the tokenizer edge case\.</);
+  assert.match(markup, /aria-label="Context manifest"/);
+  assert.match(markup, /Snapshot/);
+  assert.match(markup, />0123456789ab</);
+  assert.match(markup, /spec\.md/);
+  assert.match(markup, /Only touch the tokenizer\./);
+  assert.match(markup, /aria-label="Effective access"/);
+  assert.match(markup, /Isolated preview/);
+  assert.match(markup, /Shell commands<\/dt><dd[^>]*>Disabled/);
+  assert.match(markup, /After review/);
+  assert.match(markup, />apply_patch</);
+  assert.match(markup, /aria-label="Attempt history"/);
+  const attemptOrder = [...markup.matchAll(/#(\d) (initial|follow-up)/g)].map((m) => m[0]);
+  assert.deepEqual(attemptOrder, ["#1 initial", "#2 follow-up"]);
+  assert.match(markup, /Provider rejected the request/);
+  assert.match(markup, /aria-label="Steering receipts"/);
+  const receiptOrder = [...markup.matchAll(/data-receipt-status="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(receiptOrder, ["applied", "failed"]);
+  assert.match(markup, /aria-label="Agent response"/);
+  assert.match(markup, /data-testid="branch-agent-button"/);
+  assert.match(markup, /data-testid="retry-agent-button"/);
+  assert.doesNotMatch(markup, /basePath|\/Users\//);
+});
+
+test("child session detail pane omits empty metadata sections and the branch button without a handler", () => {
+  const swarm: ChatSwarmState = {
+    swarmId: "run-2",
+    goal: "Legacy",
+    phase: "completed",
+    agents: [
+      { id: "legacy", name: "Legacy", role: "Analyst", objective: "Old run", status: "completed" },
+    ],
+    messages: [],
+    toolEvents: [],
+  };
+  const markup = renderToStaticMarkup(
+    createElement(AgentInspectorDrawer, {
+      swarm,
+      agent: swarm.agents[0]!,
+      onClose: () => undefined,
+    })
+  );
+  for (const label of [
+    "Context manifest",
+    "Effective access",
+    "Attempt history",
+    "Steering receipts",
+  ]) {
+    assert.doesNotMatch(markup, new RegExp(`aria-label="${label}"`));
+  }
+  assert.doesNotMatch(markup, /branch-agent-button|child-model-provider/);
+});
