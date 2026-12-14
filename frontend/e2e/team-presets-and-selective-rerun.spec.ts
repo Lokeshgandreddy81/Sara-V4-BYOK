@@ -75,7 +75,7 @@ test("item 18: reusable mixed-model team presets, chat stream routing, and selec
   const conversation = {
     id: CONVERSATION_ID,
     title: "Release audit",
-    model: "gemini-2.5-flash",
+    model: "claude-sonnet-5.5",
     projectId: null,
     isPinned: false,
     isArchived: false,
