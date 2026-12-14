@@ -456,6 +456,12 @@ export const UpdateConversationRequestSchema = z.object({
   model: z.string().trim().min(1).max(200).optional(),
   isPinned: z.boolean().optional(),
   isArchived: z.boolean().optional(),
+  projectId: z.string().trim().min(1).max(200).nullable().optional(),
+});
+
+export const BranchSubagentRequestSchema = z.object({
+  title: z.string().trim().min(1).max(120).optional(),
+  prompt: z.string().trim().min(1).max(12_000).optional(),
 });
 
 export const ForkConversationRequestSchema = z.object({
@@ -496,6 +502,124 @@ const ChatSwarmSpecialistResultSchema = z.object({
   gaps: z.array(z.string().max(400)).max(6),
   parseStatus: z.enum(["strict_json", "repaired_json", "prose_fallback"]),
   rawFallbackText: z.string().max(4_000).optional(),
+});
+
+export const SubagentContextManifestSchema = z.object({
+  workspaceMode: z.enum(["inherit", "snapshot", "worktree"]).optional(),
+  baseRevision: z.string().max(120).optional(),
+  uncommittedChanges: z.enum(["shared", "copied", "excluded"]).optional(),
+  handoffFrom: z.array(z.string().max(120)).max(20).optional(),
+  attachedDocuments: z.array(z.string().max(260)).max(50).optional(),
+  scratchFiles: z.array(z.string().max(260)).max(50).optional(),
+  delegatedInstruction: z.string().max(4_000).optional(),
+});
+
+export const SubagentEffectiveAccessSchema = z.object({
+  tools: z.array(z.string().max(120)).max(120),
+  workspace: z.enum(["inherit", "isolated-preview", "read-only", "none"]).optional(),
+  documents: z.enum(["read-only", "none"]).optional(),
+  canWriteFiles: z.boolean().optional(),
+  canRunCommands: z.boolean().optional(),
+  changesApplied: z.enum(["after-review", "none"]).optional(),
+  canSearchWeb: z.boolean().optional(),
+  canBrowse: z.boolean().optional(),
+  browsing: z.enum(["approval-per-origin", "none"]).optional(),
+  canUseMcp: z.boolean().optional(),
+  canDelegate: z.boolean().optional(),
+});
+
+export const SubagentSteeringReceiptSchema = z.object({
+  id: z.string().min(1).max(120),
+  message: z.string().max(1_000),
+  status: z.enum(["accepted", "delivered", "applied", "failed"]),
+  createdAt: z.number().nonnegative().finite(),
+  updatedAt: z.number().nonnegative().finite().optional(),
+  detail: z.string().max(400).optional(),
+});
+
+export const SubagentAttemptRecordSchema = z.object({
+  id: z.string().min(1).max(120),
+  attemptNumber: z.number().int().min(1),
+  kind: z.enum(["initial", "retry", "followup", "recovery"]),
+  status: z.enum([
+    "queued",
+    "running",
+    "idle",
+    "closed",
+    "aborted",
+    "completed",
+    "released",
+    "failed",
+    "timed_out",
+    "cancelled",
+  ]),
+  startedAt: z.number().nonnegative().finite(),
+  finishedAt: z.number().nonnegative().finite().nullable().optional(),
+  modelId: z.string().max(200).optional(),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  summary: z.string().max(1_000).optional(),
+  error: z.string().max(1_000).optional(),
+});
+
+export const SubagentRunMetadataSchema = z.object({
+  modelId: z.string().trim().min(1).max(200).optional(),
+  catalogModelId: z.string().trim().min(1).max(200).optional(),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  modelTier: z.enum(["inherit", "flash_lite", "flash", "pro"]).optional(),
+  contextManifest: SubagentContextManifestSchema.optional(),
+  effectiveAccess: SubagentEffectiveAccessSchema.optional(),
+  steeringReceipts: z.array(SubagentSteeringReceiptSchema).max(50).optional(),
+});
+
+export const WorkspaceSessionFilterSchema = z.enum([
+  "all",
+  "active",
+  "awaiting_approval",
+  "interrupted",
+  "finished",
+]);
+
+export const WorkspaceChildSessionSchema = z.object({
+  id: z.string(),
+  conversationId: z.string(),
+  conversationTitle: z.string(),
+  projectId: z.string().nullable(),
+  ownerId: z.string(),
+  parentRunId: z.string().nullable(),
+  parentAgentId: z.string().nullable(),
+  role: z.string(),
+  typeName: z.string(),
+  objective: z.string(),
+  status: z.enum([
+    "queued",
+    "running",
+    "idle",
+    "closed",
+    "aborted",
+    "completed",
+    "released",
+    "failed",
+    "timed_out",
+    "cancelled",
+  ]),
+  statusBucket: z.enum(["active", "awaiting_approval", "interrupted", "finished"]),
+  awaitingApprovalReason: z.enum(["permission", "patch_review"]).optional(),
+  pendingPatchDigest: z.string().optional(),
+  pendingPatchFilesCount: z.number().int().nonnegative().optional(),
+  modelId: z.string().optional(),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  catalogModelId: z.string().optional(),
+  contextManifest: SubagentContextManifestSchema.optional(),
+  effectiveAccess: SubagentEffectiveAccessSchema.optional(),
+  steeringReceiptsCount: z.number().int().nonnegative().optional(),
+  attemptCount: z.number().int().min(1).optional(),
+  toolEventsCount: z.number().int().nonnegative(),
+  startedAt: z.number().nonnegative().finite(),
+  updatedAt: z.number().nonnegative().finite(),
+  finishedAt: z.number().nonnegative().finite().nullable(),
+  summary: z.string().nullable().optional(),
+  error: z.string().nullable().optional(),
+  deepLink: z.string(),
 });
 
 // Token counters and costs are cumulative per worker. A missing estimate is unknown, even
@@ -584,6 +708,10 @@ const ChatSwarmStateSchema = z.object({
         summary: z.string().max(4_000).optional(),
         releaseReason: z.string().max(400).optional(),
         durationMs: z.number().nonnegative().finite().optional(),
+        contextManifest: SubagentContextManifestSchema.optional(),
+        effectiveAccess: SubagentEffectiveAccessSchema.optional(),
+        steeringReceipts: z.array(SubagentSteeringReceiptSchema).max(50).optional(),
+        attempts: z.array(SubagentAttemptRecordSchema).max(30).optional(),
       })
     )
     .max(CHAT_SWARM_LIMITS.agents),
@@ -1120,7 +1248,15 @@ export type ChatPreferences = z.infer<typeof ChatPreferencesSchema>;
 export type UpdateChatPreferencesRequest = z.infer<typeof UpdateChatPreferencesRequestSchema>;
 export type CreateConversationRequest = z.infer<typeof CreateConversationRequestSchema>;
 export type UpdateConversationRequest = z.infer<typeof UpdateConversationRequestSchema>;
+export type BranchSubagentRequest = z.infer<typeof BranchSubagentRequestSchema>;
 export type ForkConversationRequest = z.infer<typeof ForkConversationRequestSchema>;
+export type SubagentContextManifest = z.infer<typeof SubagentContextManifestSchema>;
+export type SubagentEffectiveAccess = z.infer<typeof SubagentEffectiveAccessSchema>;
+export type SubagentSteeringReceipt = z.infer<typeof SubagentSteeringReceiptSchema>;
+export type SubagentAttemptRecord = z.infer<typeof SubagentAttemptRecordSchema>;
+export type SubagentRunMetadata = z.infer<typeof SubagentRunMetadataSchema>;
+export type WorkspaceSessionFilter = z.infer<typeof WorkspaceSessionFilterSchema>;
+export type WorkspaceChildSession = z.infer<typeof WorkspaceChildSessionSchema>;
 export type ConversationSearchQuery = z.infer<typeof ConversationSearchQuerySchema>;
 
 export interface ConversationSearchHit {

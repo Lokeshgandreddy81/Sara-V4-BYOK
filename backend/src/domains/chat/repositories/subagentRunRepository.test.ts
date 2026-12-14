@@ -584,3 +584,200 @@ test("schema upgrade adds lease columns to an existing subagent_runs table", asy
     assert.ok(columns.includes(name), `missing ${name}`);
   }
 });
+
+test("metadata merges across status updates, appendSteeringReceipt updates status, and listAttempts returns ordered chain", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  const repo = new SubagentRunRepository(db);
+  parent(db, "conv-meta");
+
+  await repo.upsertRun("user-a", {
+    id: "sub-root",
+    conversationId: "conv-meta",
+    parentRunId: "swarm-meta",
+    role: "Repo Reader",
+    typeName: "repo-reader",
+    objective: "Check routing",
+    status: "running",
+    startedAt: 1000,
+    updatedAt: 1000,
+    metadata: {
+      modelId: "claude-sonnet-5.5",
+      providerId: "anthropic",
+      modelTier: "pro",
+      contextManifest: {
+        workspaceMode: "worktree",
+        baseRevision: "deadbeef1234",
+        uncommittedChanges: "excluded",
+        attachedDocuments: ["design.md"],
+      },
+      effectiveAccess: {
+        tools: ["list_files", "read_file"],
+        workspace: "read-only",
+        canWriteFiles: false,
+      },
+      steeringReceipts: [
+        {
+          id: "steer-1",
+          message: "Also check mobile layout.",
+          status: "accepted",
+          createdAt: 1050,
+        },
+      ],
+    },
+  });
+
+  // Subsequent status settle without metadata must preserve recorded metadata.
+  const settled = await repo.upsertRun("user-a", {
+    id: "sub-root",
+    conversationId: "conv-meta",
+    role: "Repo Reader",
+    status: "completed",
+    summary: "Checked routing cleanly.",
+    updatedAt: 2000,
+    finishedAt: 2000,
+  });
+  assert.equal(settled.metadata.modelId, "claude-sonnet-5.5");
+  assert.equal(settled.metadata.contextManifest?.workspaceMode, "worktree");
+  assert.deepEqual(settled.metadata.effectiveAccess?.tools, ["list_files", "read_file"]);
+  assert.equal(settled.metadata.steeringReceipts?.[0]?.status, "accepted");
+
+  // Updating receipt status by ID preserves original createdAt while recording applied state.
+  await repo.appendSteeringReceipt("user-a", "sub-root", {
+    id: "steer-1",
+    message: "Also check mobile layout.",
+    status: "applied",
+    createdAt: 1800,
+    updatedAt: 1800,
+    detail: "Applied before final answer.",
+  });
+
+  // Follow-up row links to sub-root via parentAgentId and joins listAttempts chronologically.
+  await repo.upsertRun("user-a", {
+    id: "followup-1",
+    conversationId: "conv-meta",
+    parentRunId: "swarm-meta",
+    parentAgentId: "sub-root",
+    role: "Repo Reader",
+    typeName: "repo-reader",
+    objective: "Check routing",
+    status: "completed",
+    summary: "Mobile layout verified.",
+    startedAt: 3000,
+    updatedAt: 3500,
+    finishedAt: 3500,
+  });
+
+  const attempts = await repo.listAttempts("user-a", "conv-meta", "sub-root");
+  assert.deepEqual(
+    attempts.map((a) => a.id),
+    ["sub-root", "followup-1"]
+  );
+  assert.equal(attempts[0]?.metadata.steeringReceipts?.length, 1);
+  assert.equal(attempts[0]?.metadata.steeringReceipts?.[0]?.status, "applied");
+  assert.equal(attempts[0]?.metadata.steeringReceipts?.[0]?.createdAt, 1050);
+
+  // Other user receives nothing.
+  assert.deepEqual(await repo.listAttempts("user-b", "conv-meta", "sub-root"), []);
+});
+
+test("listWorkspaceRuns filters by projectId, unassigned, wildcard-escaped query, and owner isolation", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  const repo = new SubagentRunRepository(db);
+
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, project_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  ).run("conv-p1", "user-a", "Alpha Rollout", "claude-sonnet-5.5", "proj-alpha", 100, 100);
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, project_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  ).run("conv-none", "user-a", "Adhoc Investigation", "claude-sonnet-5.5", null, 200, 200);
+  db.prepare(
+    "INSERT INTO conversations (id, user_id, title, model, project_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  ).run("conv-other", "user-b", "Alpha Rollout", "claude-sonnet-5.5", "proj-alpha", 300, 300);
+
+  await repo.upsertRun("user-a", {
+    id: "sub-alpha",
+    conversationId: "conv-p1",
+    parentRunId: "run-1",
+    role: "Implementer",
+    objective: "Handle 50% discount",
+    status: "completed",
+    updatedAt: 500,
+  });
+  await repo.upsertRun("user-a", {
+    id: "sub-none",
+    conversationId: "conv-none",
+    parentRunId: "run-2",
+    role: "Explorer",
+    objective: "Handle 500 items",
+    status: "running",
+    updatedAt: 600,
+  });
+  await repo.upsertRun("user-b", {
+    id: "sub-other",
+    conversationId: "conv-other",
+    parentRunId: "run-b",
+    role: "Implementer",
+    objective: "Other user task",
+    status: "completed",
+    updatedAt: 700,
+  });
+
+  const allA = await repo.listWorkspaceRuns("user-a");
+  assert.deepEqual(
+    allA.map((entry) => ({
+      id: entry.run.id,
+      projectId: entry.projectId,
+      conversationTitle: entry.conversationTitle,
+    })),
+    [
+      { id: "sub-none", projectId: null, conversationTitle: "Adhoc Investigation" },
+      { id: "sub-alpha", projectId: "proj-alpha", conversationTitle: "Alpha Rollout" },
+    ]
+  );
+
+  const projOnly = await repo.listWorkspaceRuns("user-a", { projectId: "proj-alpha" });
+  assert.deepEqual(
+    projOnly.map((e) => e.run.id),
+    ["sub-alpha"]
+  );
+
+  const unassignedOnly = await repo.listWorkspaceRuns("user-a", { projectId: null });
+  assert.deepEqual(
+    unassignedOnly.map((e) => e.run.id),
+    ["sub-none"]
+  );
+
+  // Wildcard literal % matches only "50%", not "500".
+  const pctQuery = await repo.listWorkspaceRuns("user-a", { query: "50%" });
+  assert.deepEqual(
+    pctQuery.map((e) => e.run.id),
+    ["sub-alpha"]
+  );
+});
+
+test("schema upgrade adds conversations.project_id and subagent_runs.metadata_json cleanly", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "workspace-meta-upgrade-"));
+  const filename = join(dir, "chat.sqlite");
+  let db = openChatDatabase(filename);
+  t.after(() => {
+    db.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  db.exec(
+    "DROP INDEX IF EXISTS conversations_user_project_updated; ALTER TABLE conversations DROP COLUMN project_id; ALTER TABLE subagent_runs DROP COLUMN metadata_json"
+  );
+  db.close();
+
+  db = openChatDatabase(filename);
+  const convCols = (db.pragma("table_info(conversations)") as Array<{ name: string }>).map(
+    (c) => c.name
+  );
+  const subCols = (db.pragma("table_info(subagent_runs)") as Array<{ name: string }>).map(
+    (c) => c.name
+  );
+  assert.ok(convCols.includes("project_id"));
+  assert.ok(subCols.includes("metadata_json"));
+});

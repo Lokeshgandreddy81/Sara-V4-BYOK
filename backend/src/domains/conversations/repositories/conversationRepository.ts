@@ -32,6 +32,7 @@ export interface StoredConversation {
   id: string;
   title: string;
   model: string;
+  projectId: string | null;
   isPinned: boolean;
   isArchived: boolean;
   createdAt: number;
@@ -115,7 +116,7 @@ export class ConversationRepository {
 
   async list(userId: string): Promise<StoredConversation[]> {
     const rows = await this.db.all(
-      `SELECT id, title, model, is_pinned, is_archived, created_at, updated_at
+      `SELECT id, title, model, project_id, is_pinned, is_archived, created_at, updated_at
        FROM conversations WHERE user_id = ? ORDER BY is_pinned DESC, updated_at DESC`,
       [userId]
     );
@@ -201,7 +202,7 @@ export class ConversationRepository {
 
   async get(userId: string, id: string): Promise<StoredConversation | null> {
     const row = await this.db.get(
-      `SELECT id, title, model, is_pinned, is_archived, created_at, updated_at
+      `SELECT id, title, model, project_id, is_pinned, is_archived, created_at, updated_at
        FROM conversations WHERE user_id = ? AND id = ?`,
       [userId, id]
     );
@@ -282,9 +283,9 @@ export class ConversationRepository {
     const id = randomUUID();
     await this.db.transaction(async (tx) => {
       await tx.run(
-        `INSERT INTO conversations(id, user_id, title, model, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [id, userId, title, model, now, now]
+        `INSERT INTO conversations(id, user_id, title, model, project_id, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [id, userId, title, model, projectId ?? null, now, now]
       );
       if (projectId && projectSkillInheritance) {
         await projectSkillInheritance.inheritProjectSkills(tx, {
@@ -300,6 +301,7 @@ export class ConversationRepository {
       id,
       title,
       model,
+      projectId: projectId ?? null,
       isPinned: false,
       isArchived: false,
       createdAt: now,
@@ -317,12 +319,17 @@ export class ConversationRepository {
       model?: string | undefined;
       isPinned?: boolean | undefined;
       isArchived?: boolean | undefined;
+      projectId?: string | null | undefined;
     }
   ): Promise<boolean> {
+    const updateProject = patch.projectId !== undefined ? 1 : 0;
+    const normalizedProjectId =
+      typeof patch.projectId === "string" ? patch.projectId.trim() || null : null;
     const result = await this.db.run(
       `UPDATE conversations SET
         title = COALESCE(?, title),
         model = COALESCE(?, model),
+        project_id = CASE WHEN ? = 1 THEN ? ELSE project_id END,
         is_pinned = COALESCE(?, is_pinned),
         is_archived = COALESCE(?, is_archived),
         updated_at = ?
@@ -330,6 +337,8 @@ export class ConversationRepository {
       [
         patch.title ?? null,
         patch.model ?? null,
+        updateProject,
+        normalizedProjectId,
         patch.isPinned === undefined ? null : Number(patch.isPinned),
         patch.isArchived === undefined ? null : Number(patch.isArchived),
         Date.now(),
@@ -517,7 +526,7 @@ export class ConversationRepository {
   ): Promise<StoredConversation | null> {
     return this.db.transaction(async (tx) => {
       const sourceRow = await tx.get(
-        `SELECT id, title, model FROM conversations WHERE user_id = ? AND id = ?`,
+        `SELECT id, title, model, project_id FROM conversations WHERE user_id = ? AND id = ?`,
         [userId, sourceConversationId]
       );
       if (!sourceRow) return null;
@@ -556,11 +565,15 @@ export class ConversationRepository {
       const now = Date.now();
       const forkTitle = buildForkTitle(String(sourceRow["title"]), customTitle);
       const model = String(sourceRow["model"]);
+      const projectId =
+        typeof sourceRow["project_id"] === "string" && sourceRow["project_id"].trim()
+          ? sourceRow["project_id"]
+          : null;
 
       await tx.run(
-        `INSERT INTO conversations(id, user_id, title, model, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [newId, userId, forkTitle, model, now, now]
+        `INSERT INTO conversations(id, user_id, title, model, project_id, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [newId, userId, forkTitle, model, projectId, now, now]
       );
 
       const messages: StoredMessage[] = [];
@@ -635,6 +648,7 @@ export class ConversationRepository {
         id: newId,
         title: forkTitle,
         model,
+        projectId,
         isPinned: false,
         isArchived: false,
         createdAt: now,
@@ -650,6 +664,10 @@ export class ConversationRepository {
       id: String(row["id"]),
       title: String(row["title"]),
       model: String(row["model"]),
+      projectId:
+        typeof row["project_id"] === "string" && row["project_id"].trim()
+          ? row["project_id"]
+          : null,
       isPinned: Boolean(row["is_pinned"]),
       isArchived: Boolean(row["is_archived"]),
       createdAt: Number(row["created_at"]),

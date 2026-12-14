@@ -1,4 +1,11 @@
-import type { ChatAgentToolEvent, ChatSubagentStatus } from "@charan-interiors/contracts";
+import {
+  SubagentRunMetadataSchema,
+  type ChatAgentToolEvent,
+  type ChatSubagentStatus,
+  type SubagentContextManifest,
+  type SubagentRunMetadata,
+  type SubagentSteeringReceipt,
+} from "@charan-interiors/contracts";
 import type { Database as BetterSqliteDatabase } from "better-sqlite3";
 import {
   asDatabaseClient,
@@ -7,6 +14,7 @@ import {
 
 export const MAX_SUBAGENT_TOOL_EVENTS = 50;
 export const MAX_SUBAGENT_TRANSCRIPT_MESSAGES = 50;
+export const MAX_SUBAGENT_STEERING_RECEIPTS = 50;
 
 const DEFAULT_LIST_LIMIT = 50;
 const MAX_LIST_LIMIT = 200;
@@ -40,6 +48,7 @@ export interface SubagentRunRecordInput {
   startedAt?: number | undefined;
   updatedAt?: number | undefined;
   finishedAt?: number | null | undefined;
+  metadata?: SubagentRunMetadata | undefined;
   /** Owning worker; recorded with `leaseExpiresAt` on queued/running writes. */
   workerId?: string | undefined;
   leaseExpiresAt?: number | undefined;
@@ -58,11 +67,18 @@ export interface StoredSubagentRun {
   cancelRequested: boolean;
   toolEvents: ChatAgentToolEvent[];
   messages: SubagentRunTranscriptMessage[];
+  metadata: SubagentRunMetadata;
   summary: string | null;
   error: string | null;
   startedAt: number;
   updatedAt: number;
   finishedAt: number | null;
+}
+
+export interface WorkspaceSubagentRunEntry {
+  run: StoredSubagentRun;
+  conversationTitle: string;
+  projectId: string | null;
 }
 
 /** Error recorded on active rows whose worker disappeared before settling them. */
@@ -85,6 +101,7 @@ interface SubagentRunRow extends Record<string, unknown> {
   cancel_requested: number | string | boolean;
   tool_events_json: string;
   messages_json: string;
+  metadata_json: string | null;
   summary: string | null;
   error: string | null;
   started_at: number | string;
@@ -94,7 +111,10 @@ interface SubagentRunRow extends Record<string, unknown> {
 
 const SUBAGENT_RUN_COLUMNS = `id, user_id, conversation_id, parent_run_id, parent_agent_id,
   role, type_name, objective, status, cancel_requested, tool_events_json, messages_json,
-  summary, error, started_at, updated_at, finished_at`;
+  COALESCE(metadata_json, '{}') AS metadata_json, summary, error, started_at, updated_at, finished_at`;
+const SUBAGENT_JOINED_COLUMNS = `s.id, s.user_id, s.conversation_id, s.parent_run_id, s.parent_agent_id,
+  s.role, s.type_name, s.objective, s.status, s.cancel_requested, s.tool_events_json, s.messages_json,
+  COALESCE(s.metadata_json, '{}') AS metadata_json, s.summary, s.error, s.started_at, s.updated_at, s.finished_at`;
 // Worker IDs and lease times stay internal: runs are returned to clients as stored.
 
 // Legacy rows without an owned conversation stay quarantined, including on
@@ -236,6 +256,104 @@ function normalizeLimit(limit: number | undefined, fallback: number): number {
   return Math.min(MAX_LIST_LIMIT, Math.max(1, raw));
 }
 
+function escapeLikePattern(input: string): string {
+  return input.replace(/[!%_]/g, (char) => `!${char}`);
+}
+
+function mergeDistinctStrings(
+  existing: readonly string[] | undefined,
+  incoming: readonly string[] | undefined,
+  maxItems: number
+): string[] | undefined {
+  const merged = Array.from(new Set([...(existing ?? []), ...(incoming ?? [])])).slice(0, maxItems);
+  return merged.length > 0 ? merged : undefined;
+}
+
+function mergeContextManifest(
+  existing: SubagentContextManifest | undefined,
+  incoming: SubagentContextManifest | undefined
+): SubagentContextManifest | undefined {
+  if (!existing && !incoming) return undefined;
+  const handoffFrom = mergeDistinctStrings(existing?.handoffFrom, incoming?.handoffFrom, 20);
+  const attachedDocuments = mergeDistinctStrings(
+    existing?.attachedDocuments,
+    incoming?.attachedDocuments,
+    50
+  );
+  const scratchFiles = mergeDistinctStrings(existing?.scratchFiles, incoming?.scratchFiles, 50);
+  const merged: SubagentContextManifest = {
+    ...(existing ?? {}),
+    ...(incoming ?? {}),
+    ...(handoffFrom ? { handoffFrom } : {}),
+    ...(attachedDocuments ? { attachedDocuments } : {}),
+    ...(scratchFiles ? { scratchFiles } : {}),
+  };
+  return Object.keys(merged).length > 0 ? merged : undefined;
+}
+
+function mergeSteeringReceipts(
+  existing: readonly SubagentSteeringReceipt[] | undefined,
+  incoming: readonly SubagentSteeringReceipt[] | undefined
+): SubagentSteeringReceipt[] | undefined {
+  const combined = [...(existing ?? []), ...(incoming ?? [])];
+  if (combined.length === 0) return undefined;
+  const byId = new Map<string, SubagentSteeringReceipt>();
+  for (const receipt of combined) {
+    const prev = byId.get(receipt.id);
+    if (!prev) {
+      byId.set(receipt.id, receipt);
+      continue;
+    }
+    byId.set(receipt.id, {
+      ...prev,
+      ...receipt,
+      createdAt: Math.min(prev.createdAt, receipt.createdAt),
+    });
+  }
+  const merged = Array.from(byId.values()).sort((a, b) => a.createdAt - b.createdAt);
+  return merged.length > MAX_SUBAGENT_STEERING_RECEIPTS
+    ? merged.slice(-MAX_SUBAGENT_STEERING_RECEIPTS)
+    : merged;
+}
+
+export function mergeSubagentMetadata(
+  existing: SubagentRunMetadata,
+  incoming: SubagentRunMetadata
+): SubagentRunMetadata {
+  const contextManifest = mergeContextManifest(existing.contextManifest, incoming.contextManifest);
+  const steeringReceipts = mergeSteeringReceipts(
+    existing.steeringReceipts,
+    incoming.steeringReceipts
+  );
+  const effectiveAccess = incoming.effectiveAccess ?? existing.effectiveAccess;
+  const merged: SubagentRunMetadata = {
+    ...(existing.modelId !== undefined ? { modelId: existing.modelId } : {}),
+    ...(incoming.modelId !== undefined ? { modelId: incoming.modelId } : {}),
+    ...(existing.catalogModelId !== undefined ? { catalogModelId: existing.catalogModelId } : {}),
+    ...(incoming.catalogModelId !== undefined ? { catalogModelId: incoming.catalogModelId } : {}),
+    ...(existing.providerId !== undefined ? { providerId: existing.providerId } : {}),
+    ...(incoming.providerId !== undefined ? { providerId: incoming.providerId } : {}),
+    ...(existing.modelTier !== undefined ? { modelTier: existing.modelTier } : {}),
+    ...(incoming.modelTier !== undefined ? { modelTier: incoming.modelTier } : {}),
+    ...(contextManifest ? { contextManifest } : {}),
+    ...(effectiveAccess ? { effectiveAccess } : {}),
+    ...(steeringReceipts ? { steeringReceipts } : {}),
+  };
+  const parsed = SubagentRunMetadataSchema.safeParse(merged);
+  return parsed.success ? parsed.data : {};
+}
+
+function parseSubagentMetadata(raw: string | null | undefined): SubagentRunMetadata {
+  if (!raw || raw.trim() === "" || raw.trim() === "{}") return {};
+  try {
+    const parsedJson: unknown = JSON.parse(raw);
+    const validated = SubagentRunMetadataSchema.safeParse(parsedJson);
+    return validated.success ? validated.data : {};
+  } catch {
+    return {};
+  }
+}
+
 function mapSubagentRunRow(row: SubagentRunRow): StoredSubagentRun {
   return {
     id: row.id,
@@ -250,6 +368,7 @@ function mapSubagentRunRow(row: SubagentRunRow): StoredSubagentRun {
     cancelRequested: Number(row.cancel_requested) !== 0,
     toolEvents: parseToolEvents(row.tool_events_json),
     messages: parseTranscriptMessages(row.messages_json),
+    metadata: parseSubagentMetadata(row.metadata_json),
     summary: row.summary,
     error: row.error,
     startedAt: Number(row.started_at),
@@ -308,6 +427,9 @@ export class SubagentRunRepository {
     if (record.messages !== undefined) {
       updateAssignments.push("messages_json = excluded.messages_json");
     }
+    if (record.metadata !== undefined) {
+      updateAssignments.push("metadata_json = excluded.metadata_json");
+    }
     if (record.summary !== undefined) {
       updateAssignments.push("summary = excluded.summary");
     }
@@ -340,13 +462,24 @@ export class SubagentRunRepository {
     );
 
     return this.db.transaction(async (tx) => {
+      let metadataJson = "{}";
+      if (record.metadata !== undefined) {
+        const existingMetaRow = await tx.get<{ metadata_json: string | null }>(
+          `SELECT metadata_json FROM subagent_runs
+           WHERE id = ? AND user_id = ? AND conversation_id = ?`,
+          [record.id, userId, record.conversationId]
+        );
+        const existingMeta = parseSubagentMetadata(existingMetaRow?.metadata_json);
+        metadataJson = JSON.stringify(mergeSubagentMetadata(existingMeta, record.metadata));
+      }
+
       const result = await tx.run(
         `INSERT INTO subagent_runs (
           id, user_id, conversation_id, parent_run_id, parent_agent_id,
           role, type_name, objective, status, cancel_requested,
-          tool_events_json, messages_json, summary, error,
+          tool_events_json, messages_json, metadata_json, summary, error,
           started_at, updated_at, finished_at, worker_id, heartbeat_at, lease_expires_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
           ${updateAssignments.join(",\n          ")}
         WHERE subagent_runs.user_id = excluded.user_id
@@ -365,6 +498,7 @@ export class SubagentRunRepository {
           record.cancelRequested ? 1 : 0,
           toolEventsJson,
           messagesJson,
+          metadataJson,
           record.summary ?? null,
           record.error ?? null,
           startedAt,
@@ -597,5 +731,103 @@ export class SubagentRunRepository {
       [userId, parentRunId, MAX_LIST_LIMIT]
     );
     return rows.map(mapSubagentRunRow);
+  }
+
+  /** Appends or updates a durable steering delivery receipt without altering status or transcript. */
+  async appendSteeringReceipt(
+    userId: string,
+    runId: string,
+    receipt: SubagentSteeringReceipt
+  ): Promise<void> {
+    await this.db.transaction(async (tx) => {
+      const row = await tx.get<{ metadata_json: string | null }>(
+        `SELECT metadata_json
+         FROM subagent_runs
+         WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
+        [userId, runId]
+      );
+      if (!row) return;
+      const merged = mergeSubagentMetadata(parseSubagentMetadata(row.metadata_json), {
+        steeringReceipts: [receipt],
+      });
+      await tx.run(
+        `UPDATE subagent_runs
+         SET metadata_json = ?, updated_at = ?
+         WHERE user_id = ? AND id = ? AND ${HAS_OWNED_PARENT}`,
+        [JSON.stringify(merged), Date.now(), userId, runId]
+      );
+    })();
+  }
+
+  /** Returns the chronological attempt chain (root run + follow-ups linked by parentAgentId). */
+  async listAttempts(
+    userId: string,
+    conversationId: string,
+    subagentId: string
+  ): Promise<StoredSubagentRun[]> {
+    const rows = await this.db.all<SubagentRunRow>(
+      `SELECT ${SUBAGENT_RUN_COLUMNS}
+       FROM subagent_runs
+       WHERE user_id = ? AND conversation_id = ? AND (id = ? OR parent_agent_id = ?)
+         AND ${HAS_OWNED_PARENT}
+       ORDER BY started_at ASC, updated_at ASC, id ASC
+       LIMIT ?`,
+      [userId, conversationId, subagentId, subagentId, MAX_LIST_LIMIT]
+    );
+    return rows.map(mapSubagentRunRow);
+  }
+
+  /**
+   * Lists persisted subagent runs across owned conversations, optionally scoped by
+   * project (`null` = unassigned conversations) or free-text query.
+   */
+  async listWorkspaceRuns(
+    userId: string,
+    options?: {
+      projectId?: string | null | undefined;
+      query?: string | undefined;
+      limit?: number | undefined;
+    }
+  ): Promise<WorkspaceSubagentRunEntry[]> {
+    const boundedLimit = normalizeLimit(options?.limit, DEFAULT_LIST_LIMIT);
+    const clauses = ["s.user_id = ?", "c.user_id = ?"];
+    const args: Array<string | number> = [userId, userId];
+
+    if (options?.projectId === null) {
+      clauses.push("c.project_id IS NULL");
+    } else if (typeof options?.projectId === "string" && options.projectId.trim()) {
+      clauses.push("c.project_id = ?");
+      args.push(options.projectId.trim());
+    }
+
+    const queryText = options?.query?.trim().toLowerCase();
+    if (queryText) {
+      const pattern = `%${escapeLikePattern(queryText)}%`;
+      clauses.push(
+        "(LOWER(s.role) LIKE ? ESCAPE '!' OR LOWER(s.objective) LIKE ? ESCAPE '!' OR LOWER(c.title) LIKE ? ESCAPE '!')"
+      );
+      args.push(pattern, pattern, pattern);
+    }
+
+    const rows = await this.db.all<
+      SubagentRunRow & { conversation_title: string; project_id: string | null }
+    >(
+      `SELECT ${SUBAGENT_JOINED_COLUMNS},
+              c.title AS conversation_title,
+              c.project_id AS project_id
+       FROM subagent_runs s
+       INNER JOIN conversations c ON c.id = s.conversation_id AND c.user_id = s.user_id
+       WHERE ${clauses.join(" AND ")}
+       ORDER BY s.updated_at DESC, s.started_at DESC, s.id ASC
+       LIMIT ?`,
+      [...args, boundedLimit]
+    );
+
+    return rows.map((row) => ({
+      run: mapSubagentRunRow(row),
+      conversationTitle: String(row.conversation_title),
+      projectId:
+        typeof row.project_id === "string" && row.project_id.trim() ? row.project_id : null,
+    }));
   }
 }

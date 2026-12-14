@@ -15,6 +15,9 @@ import {
   MAX_CUSTOM_INSTRUCTIONS_LENGTH,
   CreateConversationRequestSchema,
   UpdateConversationRequestSchema,
+  BranchSubagentRequestSchema,
+  SubagentRunMetadataSchema,
+  WorkspaceChildSessionSchema,
   ForkConversationRequestSchema,
   ConversationSearchQuerySchema,
   ArtifactRequestSchema,
@@ -578,5 +581,75 @@ test("assistant message metadata keeps bounded turn sources", () => {
       metadata: { sources: Array.from({ length: 25 }, () => ({ title: "x" })) },
     }).success,
     false
+  );
+});
+
+test("workspace child session and metadata schemas accept rich details and strip internal fields", () => {
+  const parsedMeta = SubagentRunMetadataSchema.parse({
+    modelId: "claude-sonnet-5.5",
+    providerId: "anthropic",
+    catalogModelId: "claude-sonnet-5.5",
+    modelTier: "pro",
+    contextManifest: {
+      workspaceMode: "snapshot",
+      baseRevision: "abc123def",
+      basePath: "/Users/secret/path",
+      handoffFrom: ["sub-reader"],
+      attachedDocuments: ["spec.pdf"],
+      scratchFiles: ["notes.md"],
+    },
+    effectiveAccess: {
+      tools: ["list_files", "read_file", "Write", "Edit", "Bash"],
+      workspace: "isolated-preview",
+      canWriteFiles: true,
+      canRunCommands: true,
+      changesApplied: "after-review",
+      browsing: "none",
+    },
+    steeringReceipts: [
+      {
+        id: "steer-1",
+        message: "Focus on tests",
+        status: "applied",
+        createdAt: 1000,
+        updatedAt: 1500,
+      },
+    ],
+  });
+  assert.equal("basePath" in (parsedMeta.contextManifest ?? {}), false);
+  assert.equal(parsedMeta.modelId, "claude-sonnet-5.5");
+  assert.equal(parsedMeta.effectiveAccess?.changesApplied, "after-review");
+
+  assert.equal(UpdateConversationRequestSchema.parse({ projectId: "proj-1" }).projectId, "proj-1");
+  assert.equal(UpdateConversationRequestSchema.parse({ projectId: null }).projectId, null);
+  assert.equal(
+    BranchSubagentRequestSchema.safeParse({ title: "Branched task", prompt: "Verify edge case" })
+      .success,
+    true
+  );
+  assert.equal(
+    WorkspaceChildSessionSchema.safeParse({
+      id: "sub-1",
+      conversationId: "conv-1",
+      conversationTitle: "Fix build",
+      projectId: "proj-1",
+      ownerId: "user-1",
+      parentRunId: "run-1",
+      parentAgentId: null,
+      role: "Implementer",
+      typeName: "implementer",
+      objective: "Update parser",
+      status: "completed",
+      statusBucket: "awaiting_approval",
+      awaitingApprovalReason: "patch_review",
+      pendingPatchDigest: "a".repeat(64),
+      pendingPatchFilesCount: 2,
+      toolEventsCount: 4,
+      startedAt: 100,
+      updatedAt: 200,
+      finishedAt: 200,
+      deepLink: "/chat?conversation=conv-1&run=run-1&child=sub-1",
+    }).success,
+    true
   );
 });

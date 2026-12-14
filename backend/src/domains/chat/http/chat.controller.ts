@@ -1188,6 +1188,14 @@ function findSwarmAgentSnapshotInMessages(
         ? swarm.toolEvents.filter((event) => event.agentId === subagentId).slice(-50)
         : [],
       messages: swarmTranscript,
+      metadata: {
+        ...(matched.modelId ? { modelId: matched.modelId } : {}),
+        ...(matched.catalogModelId ? { catalogModelId: matched.catalogModelId } : {}),
+        ...(matched.providerId ? { providerId: matched.providerId } : {}),
+        ...(matched.contextManifest ? { contextManifest: matched.contextManifest } : {}),
+        ...(matched.effectiveAccess ? { effectiveAccess: matched.effectiveAccess } : {}),
+        ...(matched.steeringReceipts ? { steeringReceipts: matched.steeringReceipts } : {}),
+      },
       summary: buildSummaryFromSwarmAgent(matched),
       error: matched.status === "failed" ? (matched.summary ?? "Subagent failed") : null,
       startedAt: ts,
@@ -1244,6 +1252,7 @@ function parseSubagentFallbackContext(
     cancelRequested: false,
     toolEvents: [],
     messages,
+    metadata: {},
     summary,
     error: null,
     startedAt: now,

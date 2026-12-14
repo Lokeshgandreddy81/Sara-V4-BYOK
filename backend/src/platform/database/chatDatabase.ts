@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS conversations (
   user_id TEXT NOT NULL,
   title TEXT NOT NULL,
   model TEXT NOT NULL,
+  project_id TEXT,
   is_pinned INTEGER NOT NULL DEFAULT 0,
   is_archived INTEGER NOT NULL DEFAULT 0,
   created_at INTEGER NOT NULL,
@@ -67,6 +68,7 @@ CREATE TABLE IF NOT EXISTS subagent_runs (
   cancel_requested INTEGER NOT NULL DEFAULT 0,
   tool_events_json TEXT NOT NULL DEFAULT '[]',
   messages_json TEXT NOT NULL DEFAULT '[]',
+  metadata_json TEXT NOT NULL DEFAULT '{}',
   summary TEXT,
   error TEXT,
   started_at INTEGER NOT NULL,
@@ -464,8 +466,26 @@ function migrateChatDatabase(database: ChatDatabase): void {
     if (!subagentColumns.has("lease_expires_at")) {
       database.exec("ALTER TABLE subagent_runs ADD COLUMN lease_expires_at INTEGER");
     }
+    if (!subagentColumns.has("metadata_json")) {
+      database.exec(
+        "ALTER TABLE subagent_runs ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'"
+      );
+    }
     database.exec(
       "CREATE INDEX IF NOT EXISTS idx_subagent_runs_active_lease ON subagent_runs(status, lease_expires_at)"
+    );
+  }
+  const conversationColumns = new Set(
+    (database.pragma("table_info(conversations)") as Array<{ name: string }>).map(
+      (column) => column.name
+    )
+  );
+  if (conversationColumns.size > 0) {
+    if (!conversationColumns.has("project_id")) {
+      database.exec("ALTER TABLE conversations ADD COLUMN project_id TEXT");
+    }
+    database.exec(
+      "CREATE INDEX IF NOT EXISTS conversations_user_project_updated ON conversations(user_id, project_id, updated_at DESC) WHERE project_id IS NOT NULL"
     );
   }
 

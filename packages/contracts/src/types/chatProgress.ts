@@ -1,4 +1,10 @@
-import type { ChatSubagentAccounting } from "../schemas/index.js";
+import type {
+  ChatSubagentAccounting,
+  SubagentAttemptRecord,
+  SubagentContextManifest,
+  SubagentEffectiveAccess,
+  SubagentSteeringReceipt,
+} from "../schemas/index.js";
 
 export type ChatTaskStatus = "pending" | "in_progress" | "completed";
 
@@ -106,6 +112,10 @@ export interface ChatSubagentNode extends ChatSubagentAccounting {
   summary?: string;
   releaseReason?: string;
   durationMs?: number;
+  contextManifest?: SubagentContextManifest;
+  effectiveAccess?: SubagentEffectiveAccess;
+  steeringReceipts?: SubagentSteeringReceipt[];
+  attempts?: SubagentAttemptRecord[];
 }
 
 export interface ChatAgentContextMessage {

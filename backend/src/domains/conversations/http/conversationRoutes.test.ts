@@ -354,3 +354,83 @@ test("GET /api/conversations/search enforces auth, validates query params, searc
   const limitedBody = (await limitedRes.json()) as { results: unknown[] };
   assert.equal(limitedBody.results.length, 1);
 });
+
+test("conversations persist projectId across create, update, get, list, and fork", async (t) => {
+  const app = createApp();
+  const server: Server = createServer(app);
+  mockSupabaseUserLookup(t);
+
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  t.after(async () => {
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve()))
+    );
+  });
+
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+  const baseUrl = `http://127.0.0.1:${address.port}/api/conversations`;
+  const headers = {
+    Authorization: `Bearer ${tokenFor("conv-project-owner")}`,
+    "Content-Type": "application/json",
+  };
+
+  const createdRes = await nativeFetch(baseUrl, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      title: "Project Conversation",
+      model: "claude-sonnet-5.5",
+      projectId: "proj-workspace-1",
+    }),
+  });
+  assert.equal(createdRes.status, 201);
+  const created = (await createdRes.json()) as {
+    conversation: { id: string; projectId: string | null };
+  };
+  assert.equal(created.conversation.projectId, "proj-workspace-1");
+
+  const msgRes = await nativeFetch(`${baseUrl}/${created.conversation.id}/messages`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ role: "user", content: "Seed message", status: "complete" }),
+  });
+  assert.equal(msgRes.status, 201);
+  const { message } = (await msgRes.json()) as { message: { id: string } };
+
+  // Fork inherits source conversation's projectId.
+  const forkRes = await nativeFetch(`${baseUrl}/${created.conversation.id}/fork`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ throughMessageId: message.id }),
+  });
+  assert.equal(forkRes.status, 201);
+  const forked = (await forkRes.json()) as {
+    conversation: { id: string; projectId: string | null };
+  };
+  assert.equal(forked.conversation.projectId, "proj-workspace-1");
+
+  // PATCH updates and clears projectId cleanly.
+  const patchRes = await nativeFetch(`${baseUrl}/${created.conversation.id}`, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify({ projectId: null }),
+  });
+  assert.equal(patchRes.status, 200);
+  const patched = (await patchRes.json()) as { conversation: { projectId: string | null } };
+  assert.equal(patched.conversation.projectId, null);
+
+  const listRes = await nativeFetch(baseUrl, { headers });
+  assert.equal(listRes.status, 200);
+  const listed = (await listRes.json()) as {
+    conversations: Array<{ id: string; projectId: string | null }>;
+  };
+  assert.equal(listed.conversations.find((c) => c.id === created.conversation.id)?.projectId, null);
+  assert.equal(
+    listed.conversations.find((c) => c.id === forked.conversation.id)?.projectId,
+    "proj-workspace-1"
+  );
+});
