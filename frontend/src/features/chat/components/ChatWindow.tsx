@@ -3712,54 +3712,29 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onSelectSearchResult={handleSelectSearchResult}
       />
 
-      {(() => {
-        const workspaceScreens = (
-          <ChatWorkspaceScreens
-            activeView={activeView}
-            customizeInitialCategory={customizeInitialCategory}
-            projectsNavKey={projectsNavKey}
-            benchmarksNavKey={benchmarksNavKey}
-            isScheduledTasksOpen={isScheduledTasksInternalOpen}
-            conversations={conversationsWithRunStatus}
-            onSelectView={handleSelectView}
-            onRestoreConversation={handleRestoreConversation}
-            onOpenArchivedConversation={handleOpenArchivedConversation}
-            onNavigateToChat={(prompt) => {
-              setComposerDraftPrompt(prompt || "");
-              setComposerDraftNonce((n) => n + 1);
-              handleSelectView("chat");
-            }}
-            onCloseScheduledTasks={() => setIsScheduledTasksInternalOpen(false)}
-            onOpenProviders={handleOpenProvidersTab}
-            onOpenSkills={handleOpenSkillsTab}
-            onOpenProjects={() => handleSelectView("projects")}
-            onOpenPlugins={() => handleSelectView("plugins")}
-            onOpenBenchmarks={() => handleSelectView("benchmarks")}
-            onOpenArtifacts={() => handleSelectView("artifacts")}
-          />
-        );
-        if (activeView === "chat") {
-          return workspaceScreens;
-        }
-        return (
-          <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-            {!isSidebarOpen && activeView !== "chapters" && (
-              <div className="flex h-12 shrink-0 items-center border-b border-neutral-100 bg-white px-3 md:h-10">
-                <button
-                  type="button"
-                  onClick={() => setIsSidebarOpen(true)}
-                  title="Open sidebar"
-                  aria-label="Open sidebar"
-                  className="flex h-11 w-11 md:h-7 md:w-7 items-center justify-center rounded-[7px] border-0 bg-transparent text-neutral-500 transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
-                >
-                  <PanelLeft size={16} strokeWidth={1.75} />
-                </button>
-              </div>
-            )}
-            {workspaceScreens}
-          </div>
-        );
-      })()}
+      <ChatWorkspaceScreens
+        activeView={activeView}
+        customizeInitialCategory={customizeInitialCategory}
+        projectsNavKey={projectsNavKey}
+        benchmarksNavKey={benchmarksNavKey}
+        isScheduledTasksOpen={isScheduledTasksInternalOpen}
+        conversations={conversationsWithRunStatus}
+        onSelectView={handleSelectView}
+        onRestoreConversation={handleRestoreConversation}
+        onOpenArchivedConversation={handleOpenArchivedConversation}
+        onNavigateToChat={(prompt) => {
+          setComposerDraftPrompt(prompt || "");
+          setComposerDraftNonce((n) => n + 1);
+          handleSelectView("chat");
+        }}
+        onCloseScheduledTasks={() => setIsScheduledTasksInternalOpen(false)}
+        onOpenProviders={handleOpenProvidersTab}
+        onOpenSkills={handleOpenSkillsTab}
+        onOpenProjects={() => handleSelectView("projects")}
+        onOpenPlugins={() => handleSelectView("plugins")}
+        onOpenBenchmarks={() => handleSelectView("benchmarks")}
+        onOpenArtifacts={() => handleSelectView("artifacts")}
+      />
 
       {isSidebarOpen && (
         <button
@@ -3768,6 +3743,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           aria-label="Close navigation"
           className="absolute inset-0 z-30 bg-neutral-950/20 backdrop-blur-[1px] md:hidden"
         />
+      )}
+
+      {!isSidebarOpen && activeView !== "chat" && activeView !== "chapters" && (
+        <button
+          type="button"
+          onClick={() => setIsSidebarOpen(true)}
+          title="Open sidebar"
+          aria-label="Open sidebar"
+          className="fixed top-2.5 left-3 md:left-[54px] z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+        >
+          <PanelLeft size={16} strokeWidth={1.75} />
+        </button>
       )}
 
       {activeView === "chat" ? (
