@@ -1,5 +1,13 @@
 import { randomUUID } from "node:crypto";
-import { CHAT_SWARM_LIMITS, ChatSubagentAccountingSchema } from "@charan-interiors/contracts";
+import {
+  CHAT_SWARM_LIMITS,
+  ChatSubagentAccountingSchema,
+  SubagentAttemptRecordSchema,
+  SubagentContextManifestSchema,
+  SubagentEffectiveAccessSchema,
+  SubagentRunMetadataSchema,
+  SubagentSteeringReceiptSchema,
+} from "@charan-interiors/contracts";
 import type {
   ChatAgentMessage,
   ChatAgentToolEvent,
@@ -9,9 +17,74 @@ import type {
   ChatSubagentAccounting,
   ChatSwarmPhase,
   ChatSwarmState,
+  SubagentAttemptRecord,
+  SubagentContextManifest,
+  SubagentEffectiveAccess,
+  SubagentRunMetadata,
+  SubagentSteeringReceipt,
 } from "@charan-interiors/contracts";
 import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
 import { SUBAGENT_WORKER_ID, subagentLeaseExpiry } from "./subagentWorkerLease.js";
+
+const MAX_NODE_STEERING_RECEIPTS = 50;
+const MAX_NODE_ATTEMPTS = 30;
+
+/** Child session details shown in the inspector and persisted as run metadata. */
+export interface SubagentSessionDetails {
+  contextManifest?: SubagentContextManifest | undefined;
+  effectiveAccess?: SubagentEffectiveAccess | undefined;
+  steeringReceipts?: SubagentSteeringReceipt[] | undefined;
+  attempts?: SubagentAttemptRecord[] | undefined;
+}
+
+/**
+ * Validates session details against the shared schemas. Unknown keys (such as a
+ * server `basePath`) are stripped, and an invalid field is dropped on its own.
+ */
+export function sanitizeSubagentSessionDetails(
+  input: SubagentSessionDetails
+): Partial<Pick<ChatSubagentNode, keyof SubagentSessionDetails>> {
+  const contextManifest = input.contextManifest
+    ? SubagentContextManifestSchema.safeParse(input.contextManifest)
+    : undefined;
+  const effectiveAccess = input.effectiveAccess
+    ? SubagentEffectiveAccessSchema.safeParse(input.effectiveAccess)
+    : undefined;
+  const steeringReceipts = input.steeringReceipts
+    ?.slice(-MAX_NODE_STEERING_RECEIPTS)
+    .map((receipt) => SubagentSteeringReceiptSchema.safeParse(receipt))
+    .flatMap((parsed) => (parsed.success ? [parsed.data] : []));
+  const attempts = input.attempts
+    ?.slice(-MAX_NODE_ATTEMPTS)
+    .map((attempt) => SubagentAttemptRecordSchema.safeParse(attempt))
+    .flatMap((parsed) => (parsed.success ? [parsed.data] : []));
+  return {
+    ...(contextManifest?.success ? { contextManifest: contextManifest.data } : {}),
+    ...(effectiveAccess?.success ? { effectiveAccess: effectiveAccess.data } : {}),
+    ...(steeringReceipts?.length ? { steeringReceipts } : {}),
+    ...(attempts?.length ? { attempts } : {}),
+  };
+}
+
+/** Run metadata for a projected node; each field is validated on its own. */
+function nodeRunMetadata(node: ChatSubagentNode): SubagentRunMetadata {
+  const candidate: Record<string, unknown> = {
+    modelId: node.modelId,
+    catalogModelId: node.catalogModelId,
+    providerId: node.providerId,
+    contextManifest: node.contextManifest,
+    effectiveAccess: node.effectiveAccess,
+    steeringReceipts: node.steeringReceipts,
+  };
+  const metadata: Record<string, unknown> = {};
+  const shape = SubagentRunMetadataSchema.shape;
+  for (const [key, value] of Object.entries(candidate)) {
+    if (value === undefined) continue;
+    const parsed = shape[key as keyof typeof shape].safeParse(value);
+    if (parsed.success && parsed.data !== undefined) metadata[key] = parsed.data;
+  }
+  return metadata as SubagentRunMetadata;
+}
 
 const TERMINAL_SUBAGENT_STATUSES = new Set<ChatSubagentStatus>([
   "completed",
@@ -34,19 +107,22 @@ export interface SubagentUiProjector {
   setGoal: (goal: string) => void;
   setPhase: (phase: ChatSwarmPhase) => void;
   upsertAgent: (
-    agent: ChatSubagentAccounting & {
-      id: string;
-      name: string;
-      role: string;
-      objective: string;
-      status: ChatSubagentStatus;
-      handoffFrom?: string[];
-      startedAt?: number;
-      durationMs?: number;
-      summary?: string;
-      skipPersistence?: boolean;
-    }
+    agent: ChatSubagentAccounting &
+      SubagentSessionDetails & {
+        id: string;
+        name: string;
+        role: string;
+        objective: string;
+        status: ChatSubagentStatus;
+        handoffFrom?: string[];
+        startedAt?: number;
+        durationMs?: number;
+        summary?: string;
+        skipPersistence?: boolean;
+      }
   ) => void;
+  /** Adds or advances a steering receipt on a projected child and persists it. */
+  recordSteeringReceipt: (agentId: string, receipt: SubagentSteeringReceipt) => void;
   appendMessage: (message: {
     id?: string;
     from: string;
@@ -132,6 +208,7 @@ export function createSubagentUiProjector(params: {
             ? { summary: null }
             : {}),
         ...(node.status === "failed" && node.summary !== undefined ? { error: node.summary } : {}),
+        metadata: nodeRunMetadata(node),
       });
     });
   };
@@ -199,6 +276,7 @@ export function createSubagentUiProjector(params: {
       ...(input.startedAt !== undefined ? { startedAt: input.startedAt } : {}),
       ...(input.durationMs !== undefined ? { durationMs: input.durationMs } : {}),
       ...(input.summary !== undefined ? { summary: input.summary.slice(0, 4_000) } : {}),
+      ...sanitizeSubagentSessionDetails(input),
     };
 
     if (existingIndex >= 0) {
@@ -225,6 +303,38 @@ export function createSubagentUiProjector(params: {
     if (!input.skipPersistence) {
       persistAgentNode(savedAgent);
     }
+  };
+
+  const recordSteeringReceipt: SubagentUiProjector["recordSteeringReceipt"] = (
+    agentId,
+    receipt
+  ) => {
+    if (finalized) return;
+    const index = state.agents.findIndex((agent) => agent.id === agentId);
+    const parsed = SubagentSteeringReceiptSchema.safeParse(receipt);
+    if (index < 0 || !parsed.success) return;
+    const agent = state.agents[index]!;
+    const receipts = [...(agent.steeringReceipts ?? [])];
+    const existing = receipts.findIndex((item) => item.id === parsed.data.id);
+    if (existing >= 0) {
+      receipts[existing] = {
+        ...receipts[existing]!,
+        ...parsed.data,
+        createdAt: Math.min(receipts[existing]!.createdAt, parsed.data.createdAt),
+      };
+    } else {
+      receipts.push(parsed.data);
+    }
+    const updated: ChatSubagentNode = {
+      ...agent,
+      steeringReceipts: receipts.slice(-MAX_NODE_STEERING_RECEIPTS),
+    };
+    state.agents[index] = updated;
+    params.onProgress?.({ type: "swarm_agent_update", swarmId: state.swarmId, agent: updated });
+    const stored = updated.steeringReceipts!.find((item) => item.id === parsed.data.id)!;
+    enqueuePersistence((repo, persistence) =>
+      repo.appendSteeringReceipt(persistence.userId, agentId, stored)
+    );
   };
 
   const appendMessage: SubagentUiProjector["appendMessage"] = (input) => {
@@ -351,6 +461,7 @@ export function createSubagentUiProjector(params: {
       if (!finalized) setPhase(phase);
     },
     upsertAgent,
+    recordSteeringReceipt,
     appendMessage,
     recordToolEvent,
     finalize,

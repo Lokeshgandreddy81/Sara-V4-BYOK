@@ -21,10 +21,20 @@ getChatDatabase()
 
 // Every provider generation goes through fetch; a live steer must make none.
 let providerCalls = 0;
+// Set by a test that expects one continuation reply from the provider.
+let providerReply: string | null = null;
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async () => {
   providerCalls += 1;
-  throw new Error("Unexpected provider call");
+  if (providerReply === null) throw new Error("Unexpected provider call");
+  return new Response(
+    JSON.stringify({
+      content: [{ type: "text", text: providerReply }],
+      stop_reason: "end_turn",
+      usage: { input_tokens: 5, output_tokens: 5 },
+    }),
+    { status: 200, headers: { "content-type": "application/json" } }
+  );
 }) as typeof fetch;
 
 test.after(() => {
@@ -33,9 +43,14 @@ test.after(() => {
 });
 test.beforeEach(() => {
   providerCalls = 0;
+  providerReply = null;
 });
 
-async function send(subagentId: string, body: Record<string, unknown>) {
+async function send(
+  subagentId: string,
+  body: Record<string, unknown>,
+  headers: Record<string, string> = {}
+) {
   const result: { statusCode: number; body?: Record<string, unknown> } = { statusCode: 200 };
   const res = {
     writableEnded: false,
@@ -53,7 +68,7 @@ async function send(subagentId: string, body: Record<string, unknown>) {
       id: "req-1",
       params: { conversationId: "conv-1", subagentId },
       body,
-      headers: {},
+      headers,
       principal: { uid: "owner" },
     } as unknown as Request,
     res
@@ -143,4 +158,52 @@ test("an active row with no reachable worker, or settled work without explicit c
   assert.notEqual(continued.body?.["status"], "continuation_required");
   assert.notEqual(continued.statusCode, 200);
   assert.equal(providerCalls, 0);
+});
+
+test("a continuation reply records its model, carries the child's context and an applied receipt", async () => {
+  const repo = new SubagentRunRepository();
+  await repo.upsertRun("owner", {
+    id: "settled-meta",
+    conversationId: "conv-1",
+    parentRunId: "run-meta",
+    role: "Researcher",
+    status: "completed",
+    summary: "Found three vendors.",
+    metadata: {
+      modelId: "claude-haiku-5-5",
+      providerId: "anthropic",
+      contextManifest: { workspaceMode: "snapshot", delegatedInstruction: "Find vendors" },
+      effectiveAccess: { tools: ["web_search"], canSearchWeb: true },
+    },
+  });
+  providerReply = "The cheapest is Vendor B.";
+  const result = await send(
+    "settled-meta",
+    { message: "Which is cheapest?", mode: "continue", model: "claude-sonnet-5.5" },
+    { "x-provider-key": "sk-ant-fixture-key-0000000000" }
+  );
+  assert.equal(result.statusCode, 200, JSON.stringify(result.body));
+  assert.equal(providerCalls, 1);
+  const run = result.body?.["run"] as {
+    id: string;
+    parentAgentId: string;
+    metadata: {
+      modelId?: string;
+      providerId?: string;
+      contextManifest?: { delegatedInstruction?: string };
+      effectiveAccess?: { tools: string[] };
+      steeringReceipts?: Array<{ message: string; status: string }>;
+    };
+  };
+  assert.match(run.id, /^followup-/);
+  assert.equal(run.parentAgentId, "settled-meta");
+  assert.equal(run.metadata.providerId, "anthropic");
+  assert.ok(run.metadata.modelId);
+  assert.notEqual(run.metadata.modelId, "claude-haiku-5-5");
+  assert.equal(run.metadata.contextManifest?.delegatedInstruction, "Find vendors");
+  assert.deepEqual(run.metadata.effectiveAccess?.tools, ["web_search"]);
+  assert.deepEqual(
+    run.metadata.steeringReceipts?.map((receipt) => [receipt.message, receipt.status]),
+    [["Which is cheapest?", "applied"]]
+  );
 });

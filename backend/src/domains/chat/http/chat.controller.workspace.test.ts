@@ -1,0 +1,444 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import test from "node:test";
+import type { Request, Response } from "express";
+import { BranchSubagentRequestSchema } from "@charan-interiors/contracts";
+
+// Isolated database and sandbox root: tests never touch the user's real data.
+const dir = mkdtempSync(path.join(tmpdir(), "workspace-sessions-route-"));
+process.env["CHAT_DB_PATH"] = path.join(dir, "chat.sqlite");
+process.env["SANDBOX_BASE_DIR"] = path.join(dir, "sandboxes");
+
+const { handleListWorkspaceSessions, handleGetSubagentSession, handleBranchSubagentSession } =
+  await import("./chat.controller.js");
+const { conversationSandboxDirs } = await import("../application/chat.service.js");
+const { createRunPermissionCoordinator } = await import("../application/toolPermissionGate.js");
+const { SubagentRunRepository } = await import("../repositories/subagentRunRepository.js");
+const { ConversationRepository } =
+  await import("../../conversations/repositories/conversationRepository.js");
+const { getChatDatabase } = await import("../../../platform/database/chatDatabase.js");
+
+const db = getChatDatabase();
+const insertConversation = db.prepare(
+  "INSERT INTO conversations (id, user_id, title, model, project_id, created_at, updated_at) VALUES (?, ?, ?, 'claude-sonnet-5-5', ?, 1, 1)"
+);
+insertConversation.run("conv-alpha", "owner", "Alpha planning", "project-alpha");
+insertConversation.run("conv-beta", "owner", "Beta build", "project-beta");
+insertConversation.run("conv-loose", "owner", "Loose notes", null);
+insertConversation.run("conv-intruder", "intruder", "Intruder chat", "project-alpha");
+db.prepare(
+  "INSERT INTO skills (id, name, description, scope, owner_id, org_id, storage_path, version, is_active, created_at, updated_at) VALUES ('skill-x', 'Skill X', 'Fixture', 'user', 'owner', NULL, 'skills/x', 1, 1, 1, 1)"
+).run();
+db.prepare(
+  "INSERT INTO conversation_skills (conversation_id, skill_id, enabled_at, enabled_by, explicitly_selected, preloaded_at, source) VALUES ('conv-alpha', 'skill-x', 1, 'owner', 1, NULL, 'direct')"
+).run();
+
+test.after(() => rmSync(dir, { recursive: true, force: true }));
+
+const repo = new SubagentRunRepository();
+const t0 = 1_000_000;
+await repo.upsertRun("owner", {
+  id: "child-active",
+  conversationId: "conv-alpha",
+  parentRunId: "run-alpha",
+  role: "Researcher",
+  typeName: "research",
+  objective: "Survey vendors",
+  status: "running",
+  startedAt: t0,
+  updatedAt: t0 + 10,
+  workerId: "worker-secret",
+  leaseExpiresAt: t0 + 30_000,
+  metadata: {
+    modelId: "claude-haiku-5-5",
+    providerId: "anthropic",
+    contextManifest: { workspaceMode: "snapshot", baseRevision: "abc1234" },
+    effectiveAccess: { tools: ["read_file"], workspace: "read-only" },
+    steeringReceipts: [{ id: "steer-1", message: "Focus", status: "delivered", createdAt: t0 }],
+  },
+});
+await repo.upsertRun("owner", {
+  id: "child-patch",
+  conversationId: "conv-alpha",
+  parentRunId: "run-alpha",
+  role: "Implementer",
+  typeName: "implementer",
+  objective: "Edit the config",
+  status: "completed",
+  startedAt: t0 + 1,
+  updatedAt: t0 + 20,
+  finishedAt: t0 + 20,
+  summary: "Patched config.",
+});
+await repo.upsertRun("owner", {
+  id: "child-failed",
+  conversationId: "conv-beta",
+  parentRunId: "run-beta",
+  role: "Tester",
+  typeName: "self",
+  objective: "Run the suite",
+  status: "timed_out",
+  startedAt: t0 + 2,
+  updatedAt: t0 + 30,
+  finishedAt: t0 + 30,
+  error: "Timed out.",
+});
+await repo.upsertRun("owner", {
+  id: "child-done",
+  conversationId: "conv-loose",
+  parentRunId: "run-loose",
+  role: "Writer",
+  typeName: "self",
+  objective: "Draft release notes",
+  status: "completed",
+  startedAt: t0 + 3,
+  updatedAt: t0 + 40,
+  finishedAt: t0 + 40,
+  summary: "Drafted notes.",
+  messages: [
+    { role: "user", content: "Draft release notes", createdAt: t0 + 3 },
+    { role: "assistant", content: "Drafted notes.", createdAt: t0 + 40 },
+  ],
+  metadata: { contextManifest: { workspaceMode: "inherit", delegatedInstruction: "Draft notes" } },
+});
+await repo.upsertRun("owner", {
+  id: "followup-1",
+  conversationId: "conv-loose",
+  parentRunId: "run-loose",
+  parentAgentId: "child-done",
+  role: "Writer",
+  typeName: "self",
+  objective: "Draft release notes",
+  status: "completed",
+  startedAt: t0 + 50,
+  updatedAt: t0 + 60,
+  finishedAt: t0 + 60,
+  summary: "Shortened notes.",
+  metadata: { modelId: "gpt-5", providerId: "openai" },
+});
+await repo.upsertRun("intruder", {
+  id: "child-intruder",
+  conversationId: "conv-intruder",
+  parentRunId: "run-intruder",
+  role: "Spy",
+  typeName: "self",
+  objective: "Intruder secret objective",
+  status: "running",
+});
+
+// An unreviewed implementer patch makes child-patch await approval.
+const patchDir = path.join(
+  conversationSandboxDirs("conv-alpha").sandboxBaseDir,
+  "subagent-exports",
+  "child-patch"
+);
+await fs.mkdir(patchDir, { recursive: true });
+await fs.writeFile(
+  path.join(patchDir, "preview.json"),
+  JSON.stringify({
+    subagentId: "child-patch",
+    role: "Implementer",
+    typeName: "implementer",
+    exportPath: "subagent-exports/child-patch",
+    provenance: { requestedMode: "snapshot", mode: "snapshot", uncommittedChanges: "copied" },
+    changedFiles: [
+      { path: "a.ts", status: "modified" },
+      { path: "b.ts", status: "added" },
+    ],
+    commandRuns: [],
+    digest: "digest-1",
+    exportedAt: t0 + 20,
+    applied: false,
+    appliedFiles: ["a.ts"],
+  })
+);
+
+type Handler = (req: Request, res: Response) => Promise<void>;
+async function call(
+  handler: Handler,
+  input: {
+    params?: Record<string, string>;
+    query?: Record<string, string>;
+    body?: Record<string, unknown>;
+    uid?: string | null;
+  } = {}
+) {
+  const result: { statusCode: number; body: Record<string, unknown> } = {
+    statusCode: 200,
+    body: {},
+  };
+  const res = {
+    status(code: number) {
+      result.statusCode = code;
+      return res;
+    },
+    json(payload: Record<string, unknown>) {
+      result.body = payload;
+      return res;
+    },
+  } as unknown as Response;
+  const uid = input.uid === undefined ? "owner" : input.uid;
+  await handler(
+    {
+      id: "req-1",
+      params: input.params ?? {},
+      query: input.query ?? {},
+      body: input.body ?? {},
+      headers: {},
+      ...(uid ? { principal: { uid } } : {}),
+    } as unknown as Request,
+    res
+  );
+  return result;
+}
+
+type Session = {
+  id: string;
+  statusBucket: string;
+  ownerId: string;
+  projectId: string | null;
+  deepLink: string;
+  attemptCount: number;
+  awaitingApprovalReason?: string;
+  pendingPatchFilesCount?: number;
+};
+const ids = (body: Record<string, unknown>) =>
+  (body["sessions"] as Session[]).map((session) => session.id).sort();
+
+const LEAKED_FIELDS = /worker-secret|workerId|heartbeat|leaseExpires|basePath|Intruder/;
+
+test("workspace sessions require sign-in and validate filters", async () => {
+  assert.equal((await call(handleListWorkspaceSessions, { uid: null })).statusCode, 401);
+  assert.equal(
+    (await call(handleListWorkspaceSessions, { query: { status: "paused" } })).statusCode,
+    400
+  );
+  assert.equal(
+    (await call(handleListWorkspaceSessions, { query: { limit: "0" } })).statusCode,
+    400
+  );
+  assert.equal(
+    (await call(handleListWorkspaceSessions, { query: { q: "x".repeat(201) } })).statusCode,
+    400
+  );
+});
+
+test("workspace sessions list only the caller's children, folding follow-ups into attempts", async () => {
+  const all = await call(handleListWorkspaceSessions);
+  assert.equal(all.statusCode, 200);
+  assert.deepEqual(ids(all.body), ["child-active", "child-done", "child-failed", "child-patch"]);
+  const sessions = all.body["sessions"] as Session[];
+  assert.ok(sessions.every((session) => session.ownerId === "owner"));
+  assert.doesNotMatch(JSON.stringify(all.body), LEAKED_FIELDS);
+  const done = sessions.find((session) => session.id === "child-done")!;
+  assert.equal(done.attemptCount, 2);
+  assert.equal(done.projectId, null);
+  assert.equal(done.deepLink, "/chat?conversation=conv-loose&run=run-loose&child=child-done");
+
+  const intruder = await call(handleListWorkspaceSessions, { uid: "intruder" });
+  assert.deepEqual(ids(intruder.body), ["child-intruder"]);
+  const otherOwner = await call(handleListWorkspaceSessions, { query: { owner: "intruder" } });
+  assert.deepEqual(ids(otherOwner.body), []);
+});
+
+test("workspace sessions filter by status bucket, project and search text", async () => {
+  const bucket = async (status: string) =>
+    ids((await call(handleListWorkspaceSessions, { query: { status } })).body);
+  assert.deepEqual(await bucket("active"), ["child-active"]);
+  assert.deepEqual(await bucket("awaiting_approval"), ["child-patch"]);
+  assert.deepEqual(await bucket("interrupted"), ["child-failed"]);
+  assert.deepEqual(await bucket("finished"), ["child-done"]);
+
+  const awaiting = (
+    await call(handleListWorkspaceSessions, { query: { status: "awaiting_approval" } })
+  ).body["sessions"] as Session[];
+  assert.equal(awaiting[0]?.awaitingApprovalReason, "patch_review");
+  assert.equal(awaiting[0]?.pendingPatchFilesCount, 1);
+
+  assert.deepEqual(
+    ids((await call(handleListWorkspaceSessions, { query: { projectId: "project-alpha" } })).body),
+    ["child-active", "child-patch"]
+  );
+  assert.deepEqual(
+    ids((await call(handleListWorkspaceSessions, { query: { projectId: "unassigned" } })).body),
+    ["child-done"]
+  );
+  assert.deepEqual(
+    ids((await call(handleListWorkspaceSessions, { query: { q: "vendors" } })).body),
+    ["child-active"]
+  );
+  assert.deepEqual(ids((await call(handleListWorkspaceSessions, { query: { q: "%" } })).body), []);
+});
+
+test("a pending permission prompt on the parent run marks an active child as awaiting approval", async () => {
+  const coordinator = createRunPermissionCoordinator({
+    runId: "run-alpha",
+    ownerId: "owner",
+    onAskPermission: () => undefined,
+  });
+  try {
+    const decision = coordinator.evaluateToolCall("Write", { path: "out.txt", content: "x" });
+    const awaiting = await call(handleListWorkspaceSessions, {
+      query: { status: "awaiting_approval" },
+    });
+    const active = (awaiting.body["sessions"] as Session[]).find(
+      (session) => session.id === "child-active"
+    );
+    assert.equal(active?.awaitingApprovalReason, "permission");
+    coordinator.dispose();
+    await decision.catch(() => undefined);
+  } finally {
+    coordinator.dispose();
+  }
+});
+
+test("child session detail returns metadata, attempts and patch, and never another owner's run", async () => {
+  const detail = await call(handleGetSubagentSession, {
+    params: { conversationId: "conv-loose", subagentId: "child-done" },
+  });
+  assert.equal(detail.statusCode, 200);
+  const attempts = detail.body["attempts"] as Array<{ id: string; kind: string; modelId?: string }>;
+  assert.deepEqual(
+    attempts.map((attempt) => [attempt.id, attempt.kind]),
+    [
+      ["child-done", "initial"],
+      ["followup-1", "followup"],
+    ]
+  );
+  assert.equal(attempts[1]?.modelId, "gpt-5");
+  assert.equal(detail.body["statusBucket"], "finished");
+  assert.equal(
+    (detail.body["run"] as { metadata: { contextManifest?: { workspaceMode?: string } } }).metadata
+      .contextManifest?.workspaceMode,
+    "inherit"
+  );
+
+  const active = await call(handleGetSubagentSession, {
+    params: { conversationId: "conv-alpha", subagentId: "child-active" },
+  });
+  const run = active.body["run"] as {
+    metadata: { effectiveAccess?: unknown; steeringReceipts?: unknown[] };
+  };
+  assert.deepEqual(run.metadata.effectiveAccess, { tools: ["read_file"], workspace: "read-only" });
+  assert.equal(run.metadata.steeringReceipts?.length, 1);
+  assert.doesNotMatch(JSON.stringify(active.body), LEAKED_FIELDS);
+
+  const patched = await call(handleGetSubagentSession, {
+    params: { conversationId: "conv-alpha", subagentId: "child-patch" },
+  });
+  assert.equal(patched.body["statusBucket"], "awaiting_approval");
+  assert.equal(patched.body["awaitingApprovalReason"], "patch_review");
+  assert.equal((patched.body["patchPreview"] as { digest: string }).digest, "digest-1");
+
+  assert.equal(
+    (
+      await call(handleGetSubagentSession, {
+        params: { conversationId: "conv-alpha", subagentId: "child-active" },
+        uid: null,
+      })
+    ).statusCode,
+    401
+  );
+  assert.equal(
+    (
+      await call(handleGetSubagentSession, {
+        params: { conversationId: "conv-alpha", subagentId: "../etc" },
+      })
+    ).statusCode,
+    400
+  );
+  // Cross-owner: the intruder cannot open the owner's conversation, nor the owner the intruder's run.
+  assert.equal(
+    (
+      await call(handleGetSubagentSession, {
+        params: { conversationId: "conv-alpha", subagentId: "child-active" },
+        uid: "intruder",
+      })
+    ).statusCode,
+    404
+  );
+  assert.equal(
+    (
+      await call(handleGetSubagentSession, {
+        params: { conversationId: "conv-alpha", subagentId: "child-intruder" },
+      })
+    ).statusCode,
+    404
+  );
+  // A run from another of the caller's conversations is not served under this one.
+  assert.equal(
+    (
+      await call(handleGetSubagentSession, {
+        params: { conversationId: "conv-beta", subagentId: "child-active" },
+      })
+    ).statusCode,
+    404
+  );
+});
+
+test("branching a child creates a new conversation in the same project and leaves the source alone", async () => {
+  const conversations = new ConversationRepository();
+  const before = await conversations.get("owner", "conv-alpha");
+  const body = BranchSubagentRequestSchema.parse({ prompt: "Compare the two cheapest vendors." });
+  const branched = await call(handleBranchSubagentSession, {
+    params: { conversationId: "conv-alpha", subagentId: "child-active" },
+    body,
+  });
+  assert.equal(branched.statusCode, 201);
+  const conversation = branched.body["conversation"] as {
+    id: string;
+    projectId: string | null;
+    title: string;
+    messages: Array<{ role: string; content: string }>;
+  };
+  assert.notEqual(conversation.id, "conv-alpha");
+  assert.equal(conversation.projectId, "project-alpha");
+  assert.equal(conversation.title, "Researcher · branch");
+  assert.equal(
+    branched.body["branchUrl"],
+    `/chat?conversation=${encodeURIComponent(conversation.id)}`
+  );
+  assert.match(conversation.messages[0]?.content ?? "", /Survey vendors/);
+  assert.match(conversation.messages[0]?.content ?? "", /Compare the two cheapest vendors/);
+  assert.doesNotMatch(JSON.stringify(branched.body), LEAKED_FIELDS);
+
+  const stored = await conversations.get("owner", conversation.id);
+  assert.equal(stored?.projectId, "project-alpha");
+  assert.equal(stored?.messages.length, 1);
+  const skills = db
+    .prepare("SELECT skill_id FROM conversation_skills WHERE conversation_id = ?")
+    .all(conversation.id);
+  assert.deepEqual(skills, [{ skill_id: "skill-x" }]);
+  const after = await conversations.get("owner", "conv-alpha");
+  assert.deepEqual(after, before);
+
+  assert.equal(
+    (
+      await call(handleBranchSubagentSession, {
+        params: { conversationId: "conv-alpha", subagentId: "child-active" },
+        uid: "intruder",
+      })
+    ).statusCode,
+    404
+  );
+  assert.equal(
+    (
+      await call(handleBranchSubagentSession, {
+        params: { conversationId: "conv-alpha", subagentId: "missing" },
+      })
+    ).statusCode,
+    404
+  );
+  assert.equal(
+    (
+      await call(handleBranchSubagentSession, {
+        params: { conversationId: "conv-alpha", subagentId: "child-active" },
+        uid: null,
+      })
+    ).statusCode,
+    401
+  );
+});

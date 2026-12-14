@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   ApplySubagentPatchRequestSchema,
+  BranchSubagentRequestSchema,
   ChapterChatRequestSchema,
   ChatRequestSchema,
   CommentSubagentPatchRequestSchema,
@@ -22,6 +23,9 @@ import {
   handleCancelSwarmAgent,
   handleListSubagentRuns,
   handleMessageSubagentRun,
+  handleListWorkspaceSessions,
+  handleGetSubagentSession,
+  handleBranchSubagentSession,
   handleListSubagentPatches,
   handleGetSubagentPatch,
   handleApplySubagentPatch,
@@ -85,6 +89,25 @@ chatRouter.get(
   "/chat/conversations/:conversationId/subagents",
   requireSupabaseUser,
   asyncHandler(handleListSubagentRuns)
+);
+chatRouter.get(
+  "/chat/workspace/sessions",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListWorkspaceSessions)
+);
+chatRouter.get(
+  "/chat/conversations/:conversationId/subagents/:subagentId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleGetSubagentSession)
+);
+chatRouter.post(
+  "/chat/conversations/:conversationId/subagents/:subagentId/branch",
+  requireSupabaseUser,
+  chatRateLimiter,
+  validateBody(BranchSubagentRequestSchema),
+  asyncHandler(handleBranchSubagentSession)
 );
 chatRouter.post(
   "/chat/conversations/:conversationId/subagents/:subagentId/message",

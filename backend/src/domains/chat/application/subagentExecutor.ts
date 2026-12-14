@@ -13,6 +13,9 @@ import {
   type ChatProgressEvent,
   type ChatSwarmState,
   type ProviderId,
+  type SubagentContextManifest,
+  type SubagentEffectiveAccess,
+  type SubagentSteeringReceipt,
 } from "@charan-interiors/contracts";
 import { createAgentScratchTools } from "./swarmWorkspaceTools.js";
 import { registerActiveSwarm } from "./activeSwarmRegistry.js";
@@ -501,6 +504,12 @@ interface ManagedSubagentInstance extends SteerableSubagentInstance {
   workspaceReads?: { calls: number; chars: number };
   /** Sandbox commands run by an isolated implementer, recorded with exit status. */
   commandRuns?: SubagentCommandRun[];
+  /** What the child was given at launch (no server paths). */
+  contextManifest?: SubagentContextManifest;
+  /** The tools and access the child actually received. */
+  effectiveAccess?: SubagentEffectiveAccess;
+  /** Delivery lifecycle of messages sent to this child. */
+  steeringReceipts?: SubagentSteeringReceipt[];
 }
 
 /** Per-specialist ceiling on workspace reads, so a reader cannot walk the whole repository. */
@@ -1478,6 +1487,12 @@ export function createSubagentToolCoordinator(
   };
 
   const stopInstance = (inst: ManagedSubagentInstance) => {
+    advanceSteeringReceipts(
+      inst,
+      ["accepted", "delivered"],
+      "failed",
+      "The subagent was stopped before applying this message."
+    );
     inst.controller?.abort("subagent_killed");
     inst.pendingMessages.length = 0;
     inst.steeringQueue.length = 0;
@@ -1557,6 +1572,75 @@ export function createSubagentToolCoordinator(
     ...(record.billedCostUsd !== undefined ? { billedCostUsd: record.billedCostUsd } : {}),
   });
 
+  const projectsToUi = (inst: ManagedSubagentInstance): boolean =>
+    inst.record.parentAgentId === null && !inst.suppressParentWakeup;
+
+  const sessionDetailsPayload = (inst: ManagedSubagentInstance) => ({
+    ...(inst.contextManifest ? { contextManifest: inst.contextManifest } : {}),
+    ...(inst.effectiveAccess ? { effectiveAccess: inst.effectiveAccess } : {}),
+  });
+
+  /** Moves this child's receipts in `from` to `to` and reports each change. */
+  const advanceSteeringReceipts = (
+    inst: ManagedSubagentInstance,
+    from: ReadonlyArray<SubagentSteeringReceipt["status"]>,
+    to: SubagentSteeringReceipt["status"],
+    detail: string
+  ): void => {
+    const receipts = inst.steeringReceipts;
+    if (!receipts?.length) return;
+    const now = Date.now();
+    for (const [index, receipt] of receipts.entries()) {
+      if (!from.includes(receipt.status)) continue;
+      const next: SubagentSteeringReceipt = { ...receipt, status: to, updatedAt: now, detail };
+      receipts[index] = next;
+      if (projectsToUi(inst)) {
+        uiProjector.recordSteeringReceipt(inst.record.conversationId, next);
+      }
+    }
+  };
+
+  /** Drains steering notes for the next model call and marks their receipts delivered. */
+  const drainSteeringNotes = (inst: ManagedSubagentInstance): string[] => {
+    const notes = inst.steeringQueue.splice(0, inst.steeringQueue.length);
+    if (notes.length > 0) {
+      advanceSteeringReceipts(inst, ["accepted"], "delivered", "Delivered to the running turn.");
+    }
+    return notes;
+  };
+
+  /**
+   * Sends a message to a child and records a steering receipt: `accepted` when
+   * it waits for the running turn, `delivered` when it starts a new turn.
+   */
+  const deliverMessageWithReceipt = (
+    inst: ManagedSubagentInstance,
+    message: string,
+    options: { requireRunningStatusForSteer?: boolean; detailPrefix?: string } = {}
+  ): "steered" | "queued" | "killed" => {
+    const result = sendMessageToInstance({
+      instance: inst,
+      message,
+      runTurn: runInstanceTurn,
+      ...options,
+    });
+    if (result === "killed") return result;
+    const now = Date.now();
+    const receipt: SubagentSteeringReceipt = {
+      id: `steer-${randomUUID().slice(0, 12)}`,
+      message: message.slice(0, 1_000),
+      status: result === "steered" ? "accepted" : "delivered",
+      createdAt: now,
+      updatedAt: now,
+      detail: result === "steered" ? "Queued for the running turn." : "Started a new turn.",
+    };
+    inst.steeringReceipts = [...(inst.steeringReceipts ?? []), receipt].slice(-50);
+    if (projectsToUi(inst)) {
+      uiProjector.recordSteeringReceipt(inst.record.conversationId, receipt);
+    }
+    return result;
+  };
+
   const runInstanceTurn = (inst: ManagedSubagentInstance): void => {
     if (inst.activeRunPromise || inst.record.status === "killed" || disposed) return;
 
@@ -1595,6 +1679,7 @@ export function createSubagentToolCoordinator(
         status: inst.record.status,
         ...(inst.record.handoffFrom?.length ? { handoffFrom: inst.record.handoffFrom } : {}),
         ...agentAccountingPayload(inst.record),
+        ...sessionDetailsPayload(inst),
         startedAt: inst.record.startedAt,
       });
     }
@@ -1679,7 +1764,7 @@ export function createSubagentToolCoordinator(
           const nextUserPrompt =
             inst.pendingMessages.length > 0
               ? inst.pendingMessages.shift()!
-              : `[Mid-turn steering from parent]:\n${inst.steeringQueue.splice(0, inst.steeringQueue.length).join("\n\n")}`;
+              : `[Mid-turn steering from parent]:\n${drainSteeringNotes(inst).join("\n\n")}`;
           inst.messages.push({ role: "user", content: nextUserPrompt });
           if (inst.messages.length > MAX_HISTORY_MESSAGES) {
             inst.messages.splice(0, inst.messages.length - MAX_HISTORY_MESSAGES);
@@ -1753,8 +1838,7 @@ export function createSubagentToolCoordinator(
                           }),
                       }
                     : {}),
-                  consumeSteeringNotes: () =>
-                    inst.steeringQueue.splice(0, inst.steeringQueue.length),
+                  consumeSteeringNotes: () => drainSteeringNotes(inst),
                   consumePendingNotifications: () => drainNotifications(inst.record.conversationId),
                   waitForPendingWakeup: (sig) => waitForWakeup(inst.record.conversationId, sig),
                   executeCustomTool: async (toolName, toolInput) => {
@@ -2231,6 +2315,7 @@ export function createSubagentToolCoordinator(
         inst.record.status = "completed";
         inst.record.finishedAt = Date.now();
         inst.record.updatedAt = inst.record.finishedAt;
+        advanceSteeringReceipts(inst, ["delivered"], "applied", "Applied in the completed turn.");
         inst.record.logs.push({
           timestamp: inst.record.finishedAt,
           event: "completed",
@@ -2328,6 +2413,7 @@ export function createSubagentToolCoordinator(
             : "failed";
         inst.record.status = "failed";
         inst.record.error = message;
+        advanceSteeringReceipts(inst, ["delivered"], "failed", message.slice(0, 400));
         inst.record.finishedAt = Date.now();
         inst.record.updatedAt = inst.record.finishedAt;
         inst.record.logs.push({
@@ -2871,6 +2957,23 @@ export function createSubagentToolCoordinator(
         wakeupWaiters: new Set(),
         completionWaiters: new Set(),
         ...(input["_suppressParentWakeup"] === true ? { suppressParentWakeup: true } : {}),
+        contextManifest: {
+          workspaceMode: workspaceHandle.provenance.mode,
+          ...(workspaceHandle.provenance.baseRevision
+            ? { baseRevision: workspaceHandle.provenance.baseRevision }
+            : {}),
+          uncommittedChanges: workspaceHandle.provenance.uncommittedChanges,
+          ...(handoffIds.length > 0 ? { handoffFrom: handoffIds } : {}),
+          ...(capabilities.documents === "read-only"
+            ? {
+                attachedDocuments: usableDocuments(params.documents ?? [])
+                  .map((document) => document.name.slice(0, 260))
+                  .slice(0, 50),
+              }
+            : {}),
+          delegatedInstruction: prompt.slice(0, 4_000),
+        },
+        effectiveAccess: capabilities,
       };
       instances.set(subagentConvId, instance);
       if (
@@ -3063,10 +3166,13 @@ export function createSubagentToolCoordinator(
         }
       }
 
-      const deliveryStatus = sendMessageToInstance({
-        instance: target,
-        message,
-        runTurn: runInstanceTurn,
+      if (requestedTypeSwitch) {
+        target.effectiveAccess = await describeSpecialistCapabilities(
+          target.definition,
+          target.record.depth
+        );
+      }
+      const deliveryStatus = deliverMessageWithReceipt(target, message, {
         requireRunningStatusForSteer: true,
         ...(requestedTypeSwitch || requestedModelSwitch
           ? {
@@ -3865,11 +3971,7 @@ export function createSubagentToolCoordinator(
           const inst = instances.get(agentId);
           if (!inst) return "not_found";
           if (disposed || inst.record.status === "killed") return "killed";
-          return sendMessageToInstance({
-            instance: inst,
-            message,
-            runTurn: runInstanceTurn,
-          });
+          return deliverMessageWithReceipt(inst, message);
         },
       })
     : undefined;

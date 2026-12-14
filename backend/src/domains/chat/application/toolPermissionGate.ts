@@ -749,6 +749,7 @@ interface ActivePermissionRunEntry {
     rememberScope: PermissionRememberScope
   ) => ResolvePermissionStatus;
   disposePending: () => void;
+  hasPending: () => boolean;
 }
 
 const activePermissionRuns = new Map<string, ActivePermissionRunEntry>();
@@ -764,6 +765,12 @@ export function resolveRunPermission(params: ResolveRunPermissionParams): Resolv
     return "unauthorized";
   }
   return entry.resolvePending(params.permissionId, params.approved, params.rememberScope ?? "once");
+}
+
+/** True while the owner's active run is waiting on a permission prompt. */
+export function hasPendingRunPermission(ownerId: string, runId: string): boolean {
+  const entry = activePermissionRuns.get(runId);
+  return entry !== undefined && entry.ownerId === ownerId && entry.hasPending();
 }
 
 /** Alias for `resolveRunPermission`. */
@@ -847,6 +854,7 @@ export function createRunPermissionCoordinator(
     ...(params.steerToken ? { steerToken: params.steerToken } : {}),
     resolvePending,
     disposePending,
+    hasPending: () => pending.size > 0,
   };
   activePermissionRuns.set(params.runId, registryEntry);
 

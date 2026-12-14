@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import type {
   ApplySubagentPatchRequest,
+  BranchSubagentRequest,
   ChapterChatRequest,
   ChatRequest,
   ChatSubagentNode,
@@ -44,6 +45,7 @@ import {
   getUnsupportedInputMessage,
   modelSupportsInput,
   PROVIDER_CATALOG,
+  WorkspaceSessionFilterSchema,
   type ProviderId,
 } from "@charan-interiors/contracts";
 import {
@@ -84,9 +86,18 @@ import {
 
 recoverInterruptedBackgroundRuns();
 import {
+  hasPendingRunPermission,
   resolveRunPermission,
   type PermissionRememberScope,
 } from "../application/toolPermissionGate.js";
+import {
+  buildAttemptRecords,
+  buildWorkspaceDeepLink,
+  classifyWorkspaceStatusBucket,
+  isFollowUpRun,
+  pendingPatchReview,
+  toWorkspaceChildSession,
+} from "../application/workspaceSessions.js";
 import {
   SubagentRunRepository,
   type StoredSubagentRun,
@@ -1476,10 +1487,29 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
     if (abortController.signal.aborted || res.writableEnded) return;
 
     const assistantTs = Date.now();
+    const followUpId = `followup-${randomUUID()}`;
+    // The reply's own model, plus the context and access the child was launched with.
+    const followUpMetadata = {
+      modelId: reply.modelUsed,
+      providerId: reply.providerUsed,
+      ...(credentialPayload.customModel ? {} : { catalogModelId: credentialPayload.model }),
+      ...(run.metadata.contextManifest ? { contextManifest: run.metadata.contextManifest } : {}),
+      ...(run.metadata.effectiveAccess ? { effectiveAccess: run.metadata.effectiveAccess } : {}),
+      steeringReceipts: [
+        {
+          id: `steer-${followUpId.slice("followup-".length, "followup-".length + 12)}`,
+          message: message.slice(0, 1_000),
+          status: "applied" as const,
+          createdAt: userTs,
+          updatedAt: assistantTs,
+          detail: "Answered as a continuation of the finished child.",
+        },
+      ],
+    };
     // Persist the turn atomically under a fresh ID. Historical snapshots and
     // client-supplied labels must never become writable primary keys.
     const updatedRun = await repo.upsertRun(userId, {
-      id: `followup-${randomUUID()}`,
+      id: followUpId,
       conversationId,
       parentRunId: run.parentRunId,
       parentAgentId: subagentId,
@@ -1491,6 +1521,7 @@ export async function handleMessageSubagentRun(req: Request, res: Response): Pro
       startedAt: userTs,
       updatedAt: assistantTs,
       finishedAt: assistantTs,
+      metadata: followUpMetadata,
       messages: [
         ...run.messages,
         { role: "user", content: message, createdAt: userTs },
@@ -1957,5 +1988,242 @@ export async function handleRollbackSubagentPatch(req: Request, res: Response): 
     restoredFiles: result.restoredFiles ?? [],
     removedFiles: result.removedFiles ?? [],
     patch: result.preview ? summarizePatch(result.preview) : undefined,
+  });
+}
+
+const SAFE_ROUTE_ID_RE = /^[a-zA-Z0-9._-]{1,200}$/;
+const WORKSPACE_LIST_DEFAULT_LIMIT = 50;
+const WORKSPACE_LIST_MAX_LIMIT = 200;
+
+function isSafeRouteId(value: string): boolean {
+  return SAFE_ROUTE_ID_RE.test(value) && !value.includes("..");
+}
+
+function readQueryString(req: Request, name: string): string | undefined {
+  const raw = req.query?.[name];
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return typeof value === "string" ? value.trim() : undefined;
+}
+
+/** Unreviewed patches for one conversation, keyed by subagent ID. */
+async function pendingPatchesByChild(
+  conversationId: string
+): Promise<Map<string, { digest: string; filesCount: number }>> {
+  const pending = new Map<string, { digest: string; filesCount: number }>();
+  if (!isSafeRouteId(conversationId)) return pending;
+  const previews = await listSubagentPatchPreviews(
+    conversationSandboxDirs(conversationId).sandboxBaseDir
+  ).catch(() => []);
+  for (const preview of previews) {
+    const review = pendingPatchReview(preview);
+    if (review) pending.set(preview.subagentId, review);
+  }
+  return pending;
+}
+
+function isActiveRunStatus(status: ChatSubagentStatus): boolean {
+  return status === "queued" || status === "running" || status === "idle";
+}
+
+/**
+ * Child sessions across the caller's conversations, with live approval state
+ * (pending permission prompts, unreviewed patches) folded into each status.
+ */
+export async function handleListWorkspaceSessions(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view workspace sessions.", requestId: req.id });
+    return;
+  }
+  const status = WorkspaceSessionFilterSchema.safeParse(readQueryString(req, "status") || "all");
+  if (!status.success) {
+    res.status(400).json({ error: "Invalid status filter.", requestId: req.id });
+    return;
+  }
+  const rawProject = readQueryString(req, "projectId") || "all";
+  if (rawProject.length > 200) {
+    res.status(400).json({ error: "Invalid projectId.", requestId: req.id });
+    return;
+  }
+  const query = readQueryString(req, "q") ?? "";
+  if (query.length > 200) {
+    res.status(400).json({ error: "Search text cannot exceed 200 characters.", requestId: req.id });
+    return;
+  }
+  const rawLimit = readQueryString(req, "limit");
+  const limit = rawLimit ? Number(rawLimit) : WORKSPACE_LIST_DEFAULT_LIMIT;
+  if (!Number.isInteger(limit) || limit < 1 || limit > WORKSPACE_LIST_MAX_LIMIT) {
+    res.status(400).json({ error: "limit must be an integer from 1 to 200.", requestId: req.id });
+    return;
+  }
+  // Sessions are only ever the caller's own; another owner matches nothing.
+  const owner = readQueryString(req, "owner");
+  if (owner && owner !== "me" && owner !== userId) {
+    res.status(200).json({ sessions: [], ownerId: userId });
+    return;
+  }
+
+  const repo = new SubagentRunRepository();
+  const entries = await repo.listWorkspaceRuns(userId, {
+    projectId: rawProject === "all" ? undefined : rawProject === "unassigned" ? null : rawProject,
+    ...(query ? { query } : {}),
+    limit: WORKSPACE_LIST_MAX_LIMIT,
+  });
+
+  const followUpsByChild = new Map<string, number>();
+  for (const { run } of entries) {
+    if (isFollowUpRun(run) && run.parentAgentId) {
+      followUpsByChild.set(run.parentAgentId, (followUpsByChild.get(run.parentAgentId) ?? 0) + 1);
+    }
+  }
+  const patchesByConversation = new Map<
+    string,
+    Map<string, { digest: string; filesCount: number }>
+  >();
+  const sessions = [];
+  for (const entry of entries) {
+    if (isFollowUpRun(entry.run)) continue;
+    const { run } = entry;
+    let patches = patchesByConversation.get(run.conversationId);
+    if (!patches) {
+      patches = await pendingPatchesByChild(run.conversationId);
+      patchesByConversation.set(run.conversationId, patches);
+    }
+    const session = toWorkspaceChildSession(entry, {
+      ownerId: userId,
+      hasPendingPermission:
+        isActiveRunStatus(run.status) && run.parentRunId !== null
+          ? hasPendingRunPermission(userId, run.parentRunId)
+          : false,
+      pendingPatch: patches.get(run.id) ?? null,
+      attemptCount: 1 + (followUpsByChild.get(run.id) ?? 0),
+    });
+    if (status.data !== "all" && session.statusBucket !== status.data) continue;
+    sessions.push(session);
+    if (sessions.length >= limit) break;
+  }
+  res.status(200).json({ sessions, ownerId: userId });
+}
+
+/** Resolves an owned conversation and one of its child runs, or answers 400/401/404. */
+async function resolveOwnedChildRun(
+  req: Request,
+  res: Response,
+  action: string
+): Promise<{
+  userId: string;
+  owned: NonNullable<Awaited<ReturnType<ConversationRepository["get"]>>>;
+  run: StoredSubagentRun;
+  repo: SubagentRunRepository;
+} | null> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: `Sign in to ${action}.`, requestId: req.id });
+    return null;
+  }
+  const conversationId = req.params["conversationId"]?.trim() ?? "";
+  const subagentId = req.params["subagentId"]?.trim() ?? "";
+  if (!isSafeRouteId(conversationId) || !isSafeRouteId(subagentId)) {
+    res.status(400).json({ error: "Invalid conversationId or subagentId.", requestId: req.id });
+    return null;
+  }
+  const owned = await new ConversationRepository().get(userId, conversationId);
+  if (!owned) {
+    res.status(404).json({ error: "Conversation not found.", requestId: req.id });
+    return null;
+  }
+  const repo = new SubagentRunRepository();
+  const persisted = await repo.getRun(userId, subagentId);
+  const run =
+    persisted ??
+    findSwarmAgentSnapshotInMessages(owned.messages, userId, conversationId, subagentId);
+  if (!run || run.conversationId !== conversationId) {
+    res.status(404).json({ error: "Subagent run not found.", requestId: req.id });
+    return null;
+  }
+  return { userId, owned, run, repo };
+}
+
+/** Full child session: run, metadata, attempt history, live approval state and patch. */
+export async function handleGetSubagentSession(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedChildRun(req, res, "view this child session");
+  if (!scope) return;
+  const { userId, run, repo } = scope;
+  const attemptRuns = await repo.listAttempts(userId, run.conversationId, run.id);
+  const attempts = buildAttemptRecords(attemptRuns.length > 0 ? attemptRuns : [run], run.id);
+  const preview = await readSubagentPatchPreview(
+    conversationSandboxDirs(run.conversationId).sandboxBaseDir,
+    run.id
+  ).catch(() => null);
+  const pendingPatch = pendingPatchReview(preview);
+  const hasPendingPermission =
+    isActiveRunStatus(run.status) && run.parentRunId !== null
+      ? hasPendingRunPermission(userId, run.parentRunId)
+      : false;
+  const statusBucket = classifyWorkspaceStatusBucket(run.status, {
+    hasPendingPermission,
+    hasPendingPatch: pendingPatch !== null,
+  });
+  res.status(200).json({
+    run,
+    attempts,
+    statusBucket,
+    ...(statusBucket === "awaiting_approval"
+      ? { awaitingApprovalReason: hasPendingPermission ? "permission" : "patch_review" }
+      : {}),
+    ...(preview ? { patchPreview: summarizePatch(preview) } : {}),
+    deepLink: buildWorkspaceDeepLink({
+      conversationId: run.conversationId,
+      parentRunId: run.parentRunId,
+      childId: run.id,
+    }),
+  });
+}
+
+const BRANCH_TRANSCRIPT_MESSAGES = 8;
+const BRANCH_SEED_MAX_CHARS = 8_000;
+
+function buildBranchSeed(run: StoredSubagentRun, prompt: string | undefined): string {
+  const lines = [
+    `Branched from child session "${run.role}" (${run.typeName || "specialist"}).`,
+    run.objective ? `Objective: ${run.objective}` : "",
+    run.summary ? `Latest result:\n${run.summary}` : "",
+    run.messages.length > 0
+      ? `Recent transcript:\n${run.messages
+          .slice(-BRANCH_TRANSCRIPT_MESSAGES)
+          .map((message) => `- ${message.role}: ${message.content.slice(0, 600)}`)
+          .join("\n")}`
+      : "",
+    prompt ? `Follow-up focus: ${prompt}` : "",
+  ];
+  return lines.filter(Boolean).join("\n\n").slice(0, BRANCH_SEED_MAX_CHARS);
+}
+
+/**
+ * Starts a new conversation from a child session, in the same project, seeded
+ * with the child's objective, result and recent transcript. The source is unchanged.
+ */
+export async function handleBranchSubagentSession(req: Request, res: Response): Promise<void> {
+  const scope = await resolveOwnedChildRun(req, res, "branch a child session");
+  if (!scope) return;
+  const { userId, owned, run } = scope;
+  const body = req.body as BranchSubagentRequest;
+  const conversation = await new ConversationRepository().createBranch(userId, owned.id, {
+    title: body.title ?? `${run.role} · branch`.slice(0, 120),
+    messages: [
+      {
+        role: "assistant",
+        content: buildBranchSeed(run, body.prompt),
+        metadata: { branchedFrom: { conversationId: owned.id, subagentId: run.id } },
+      },
+    ],
+  });
+  if (!conversation) {
+    res.status(404).json({ error: "Conversation not found.", requestId: req.id });
+    return;
+  }
+  res.status(201).json({
+    conversation,
+    branchUrl: `/chat?conversation=${encodeURIComponent(conversation.id)}`,
   });
 }

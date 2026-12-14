@@ -554,13 +554,6 @@ export class ConversationRepository {
         [userId, sourceConversationId, targetSequence]
       );
 
-      const skillRows = await tx.all(
-        `SELECT skill_id, enabled_at, enabled_by, explicitly_selected, preloaded_at, source
-         FROM conversation_skills
-         WHERE conversation_id = ?`,
-        [sourceConversationId]
-      );
-
       const newId = randomUUID();
       const now = Date.now();
       const forkTitle = buildForkTitle(String(sourceRow["title"]), customTitle);
@@ -623,26 +616,7 @@ export class ConversationRepository {
         };
       }
 
-      for (const skillRow of skillRows) {
-        const preloadedAt =
-          skillRow["preloaded_at"] === null || skillRow["preloaded_at"] === undefined
-            ? null
-            : Number(skillRow["preloaded_at"]);
-
-        await tx.run(
-          `INSERT INTO conversation_skills(conversation_id, skill_id, enabled_at, enabled_by, explicitly_selected, preloaded_at, source)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`,
-          [
-            newId,
-            String(skillRow["skill_id"]),
-            Number(skillRow["enabled_at"]),
-            String(skillRow["enabled_by"]),
-            Number(skillRow["explicitly_selected"]),
-            preloadedAt,
-            String(skillRow["source"]),
-          ]
-        );
-      }
+      await copyConversationSkills(tx, sourceConversationId, newId);
 
       return {
         id: newId,
@@ -655,6 +629,84 @@ export class ConversationRepository {
         updatedAt: now,
         messages,
         checkpoint,
+      };
+    })();
+  }
+
+  /**
+   * Starts a new conversation from an owned source, keeping its model, project
+   * and enabled skills, seeded with the given messages. The source is unchanged.
+   */
+  async createBranch(
+    userId: string,
+    sourceConversationId: string,
+    input: {
+      title: string;
+      messages: Array<Pick<StoredMessage, "role" | "content" | "metadata">>;
+    }
+  ): Promise<StoredConversation | null> {
+    return this.db.transaction(async (tx) => {
+      const sourceRow = await tx.get(
+        `SELECT id, model, project_id FROM conversations WHERE user_id = ? AND id = ?`,
+        [userId, sourceConversationId]
+      );
+      if (!sourceRow) return null;
+
+      const newId = randomUUID();
+      const now = Date.now();
+      const title = input.title.trim().slice(0, MAX_FORK_TITLE_LENGTH) || "New chat";
+      const model = String(sourceRow["model"]);
+      const projectId =
+        typeof sourceRow["project_id"] === "string" && sourceRow["project_id"].trim()
+          ? sourceRow["project_id"]
+          : null;
+      await tx.run(
+        `INSERT INTO conversations(id, user_id, title, model, project_id, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [newId, userId, title, model, projectId, now, now]
+      );
+      await copyConversationSkills(tx, sourceConversationId, newId);
+
+      const messages: StoredMessage[] = [];
+      for (const [index, message] of input.messages.entries()) {
+        const stored: StoredMessage = {
+          id: randomUUID(),
+          role: message.role,
+          content: message.content,
+          status: "complete",
+          metadata: message.metadata,
+          createdAt: now + index,
+          sequence: index + 1,
+        };
+        await tx.run(
+          `INSERT INTO chat_messages(id, conversation_id, user_id, role, content, status, metadata_json, sequence, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            stored.id,
+            newId,
+            userId,
+            stored.role,
+            stored.content,
+            stored.status,
+            JSON.stringify(stored.metadata),
+            stored.sequence,
+            stored.createdAt,
+          ]
+        );
+        messages.push(stored);
+      }
+
+      return {
+        id: newId,
+        title,
+        model,
+        projectId,
+        isPinned: false,
+        isArchived: false,
+        createdAt: now,
+        updatedAt: now,
+        messages,
+        checkpoint: null,
       };
     })();
   }
@@ -675,5 +727,37 @@ export class ConversationRepository {
       messages: [],
       checkpoint: null,
     };
+  }
+}
+
+async function copyConversationSkills(
+  tx: DatabaseClient,
+  sourceConversationId: string,
+  targetConversationId: string
+): Promise<void> {
+  const skillRows = await tx.all(
+    `SELECT skill_id, enabled_at, enabled_by, explicitly_selected, preloaded_at, source
+     FROM conversation_skills
+     WHERE conversation_id = ?`,
+    [sourceConversationId]
+  );
+  for (const skillRow of skillRows) {
+    const preloadedAt =
+      skillRow["preloaded_at"] === null || skillRow["preloaded_at"] === undefined
+        ? null
+        : Number(skillRow["preloaded_at"]);
+    await tx.run(
+      `INSERT INTO conversation_skills(conversation_id, skill_id, enabled_at, enabled_by, explicitly_selected, preloaded_at, source)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        targetConversationId,
+        String(skillRow["skill_id"]),
+        Number(skillRow["enabled_at"]),
+        String(skillRow["enabled_by"]),
+        Number(skillRow["explicitly_selected"]),
+        preloadedAt,
+        String(skillRow["source"]),
+      ]
+    );
   }
 }
