@@ -719,6 +719,68 @@ export const WorkspaceApprovalItemSchema = z.object({
   deepLink: z.string(),
 });
 
+export const WorkspaceSpendBoundsSchema = z.object({
+  hardDollarMode: z.boolean(),
+  maxRunCostUsd: z.number().finite().positive().optional(),
+  maxRunTokens: z.number().int().positive().optional(),
+});
+
+export const WorkspaceSpendEntrySchema = z.object({
+  id: z.string(),
+  conversationId: z.string(),
+  conversationTitle: z.string(),
+  projectId: z.string().nullable(),
+  role: z.string(),
+  status: z.enum([
+    "queued",
+    "running",
+    "idle",
+    "closed",
+    "aborted",
+    "completed",
+    "released",
+    "failed",
+    "timed_out",
+    "cancelled",
+    "unknown",
+  ]),
+  providerId: z.enum(PROVIDER_IDS).optional(),
+  modelId: z.string().optional(),
+  catalogModelId: z.string().optional(),
+  usage: z
+    .object({
+      inputTokens: z.number().int().nonnegative(),
+      outputTokens: z.number().int().nonnegative(),
+      totalTokens: z.number().int().nonnegative(),
+    })
+    .optional(),
+  pricingStatus: z.enum(["estimated", "unpriced", "partial"]).optional(),
+  pricingVersion: z.string().trim().min(1).max(120).optional(),
+  estimatedCostUsd: z.number().finite().nonnegative().optional(),
+  unpricedTokens: z.number().int().nonnegative().optional(),
+  billedCostUsd: z.number().finite().nonnegative().optional(),
+  updatedAt: z.number().nonnegative().finite(),
+  deepLink: z.string(),
+});
+
+export const WorkspaceSpendDashboardSchema = z.object({
+  ownerId: z.string(),
+  totals: z.object({
+    inputTokens: z.number().int().nonnegative(),
+    outputTokens: z.number().int().nonnegative(),
+    totalTokens: z.number().int().nonnegative(),
+    unpricedTokens: z.number().int().nonnegative(),
+    estimatedCostUsd: z.number().finite().nonnegative().optional(),
+    billedCostUsd: z.number().finite().nonnegative().optional(),
+    runsCount: z.number().int().nonnegative(),
+    measuredRunsCount: z.number().int().nonnegative(),
+    unpricedRunsCount: z.number().int().nonnegative(),
+    activeRunsCount: z.number().int().nonnegative(),
+  }),
+  bounds: WorkspaceSpendBoundsSchema.optional(),
+  entries: z.array(WorkspaceSpendEntrySchema),
+});
+
 // Token counters and costs are cumulative per worker. A missing estimate is unknown, even
 // when the catalog happens to contain an identically named model on another provider.
 export const ChatSubagentAccountingSchema = z.object({
@@ -1361,6 +1423,9 @@ export type WorkspaceSessionFilter = z.infer<typeof WorkspaceSessionFilterSchema
 export type WorkspaceChildSession = z.infer<typeof WorkspaceChildSessionSchema>;
 export type WorkspaceApprovalSpend = z.infer<typeof WorkspaceApprovalSpendSchema>;
 export type WorkspaceApprovalItem = z.infer<typeof WorkspaceApprovalItemSchema>;
+export type WorkspaceSpendBounds = z.infer<typeof WorkspaceSpendBoundsSchema>;
+export type WorkspaceSpendEntry = z.infer<typeof WorkspaceSpendEntrySchema>;
+export type WorkspaceSpendDashboard = z.infer<typeof WorkspaceSpendDashboardSchema>;
 export type ConversationSearchQuery = z.infer<typeof ConversationSearchQuerySchema>;
 
 export interface ConversationSearchHit {

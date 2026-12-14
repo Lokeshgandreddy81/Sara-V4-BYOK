@@ -29,9 +29,12 @@ import type {
   WorkspaceApprovalItem,
   WorkspaceChildSession,
   WorkspaceSessionFilter,
+  WorkspaceSpendDashboard,
+  WorkspaceSpendEntry,
 } from "@charan-interiors/contracts";
 import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInboxPanel";
 import { WorkspaceActivitySection } from "./WorkspaceActivitySection";
+import { WorkspaceSpendPanel } from "./WorkspaceSpendPanel";
 import type { ChatConversation } from "./chatTypes";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import type { ConversationExportFormat } from "../state/conversationExport";
@@ -116,6 +119,8 @@ interface ChatSidebarProps {
   onApplyWorkspacePatch?: (item: WorkspaceApprovalItem) => void;
   onRejectWorkspacePatch?: (item: WorkspaceApprovalItem) => void;
   onOpenWorkspaceApproval?: (item: WorkspaceApprovalItem) => void;
+  workspaceSpend?: WorkspaceSpendDashboard | null;
+  onOpenSpendRun?: (entry: WorkspaceSpendEntry) => void;
   activeWorkspaceChildId?: string | null;
   initialWorkspaceFilter?: WorkspaceSessionFilter | undefined;
   initialWorkspaceProjectId?: string | undefined;
@@ -261,6 +266,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onApplyWorkspacePatch,
     onRejectWorkspacePatch,
     onOpenWorkspaceApproval,
+    workspaceSpend = null,
+    onOpenSpendRun,
     activeWorkspaceChildId,
     initialWorkspaceFilter,
     initialWorkspaceProjectId,
@@ -757,6 +764,9 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   initialStatus={initialWorkspaceFilter}
                   initialProjectId={initialWorkspaceProjectId}
                 />
+              )}
+              {workspaceSpend && !trimmedSearchQuery && (
+                <WorkspaceSpendPanel spend={workspaceSpend} onOpenRun={onOpenSpendRun} />
               )}
               <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[#a3a3a3] select-none">
                 <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
@@ -1286,6 +1296,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.activeView !== next.activeView) return false;
     if (prev.isSearchingRemote !== next.isSearchingRemote) return false;
     if (prev.workspaceApprovals !== next.workspaceApprovals) return false;
+    if (prev.workspaceSpend !== next.workspaceSpend) return false;
     if (prev.approvalBusyId !== next.approvalBusyId) return false;
     if (prev.approvalError !== next.approvalError) return false;
     if (prev.workspaceSessions !== next.workspaceSessions) return false;

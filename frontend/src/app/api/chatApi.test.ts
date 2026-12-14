@@ -13,6 +13,7 @@ import {
   fetchConversationSubagents,
   fetchWorkspaceApprovals,
   fetchWorkspaceSessions,
+  fetchWorkspaceSpend,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
   rollbackConversationPatch,
@@ -1010,4 +1011,56 @@ test("fetchWorkspaceApprovals validates grouped permission and patch items and h
     approvals: [],
     counts: { total: 0, permission: 0, patchReview: 0 },
   });
+});
+
+test("fetchWorkspaceSpend validates dashboard response and falls back cleanly on error", async () => {
+  const token = async () => "tok";
+  const urls: string[] = [];
+  const fetcher: typeof fetch = async (input, init) => {
+    urls.push(`${init?.method ?? "GET"} ${String(input)}`);
+    return new Response(
+      JSON.stringify({
+        ownerId: "u1",
+        totals: {
+          inputTokens: 100,
+          outputTokens: 50,
+          totalTokens: 150,
+          unpricedTokens: 0,
+          estimatedCostUsd: 0.0012,
+          runsCount: 1,
+          measuredRunsCount: 1,
+          unpricedRunsCount: 0,
+          activeRunsCount: 0,
+        },
+        entries: [
+          {
+            id: "r1",
+            conversationId: "c1",
+            conversationTitle: "Plan",
+            projectId: "p1",
+            role: "Researcher",
+            status: "completed",
+            providerId: "anthropic",
+            modelId: "claude-sonnet-5.5",
+            usage: { inputTokens: 100, outputTokens: 50, totalTokens: 150 },
+            estimatedCostUsd: 0.0012,
+            updatedAt: 100,
+            deepLink: "/chat?conversation=c1&child=r1",
+          },
+        ],
+      }),
+      { status: 200 }
+    );
+  };
+
+  const result = await fetchWorkspaceSpend({ projectId: "p1", q: "plan" }, "u1", token, fetcher);
+  assert.equal(urls[0], "GET /api/chat/workspace/spend?projectId=p1&q=plan");
+  assert.equal(result.totals.totalTokens, 150);
+  assert.equal(result.totals.estimatedCostUsd, 0.0012);
+  assert.equal(result.bounds, undefined);
+
+  const failing: typeof fetch = async () => new Response("err", { status: 500 });
+  const fallback = await fetchWorkspaceSpend({}, "u1", token, failing);
+  assert.equal(fallback.totals.runsCount, 0);
+  assert.deepEqual(fallback.entries, []);
 });

@@ -103,6 +103,7 @@ import {
   pendingPatchReview,
   toWorkspaceChildSession,
 } from "../application/workspaceSessions.js";
+import { buildWorkspaceSpendDashboard } from "../application/workspaceSpend.js";
 import {
   SubagentRunRepository,
   type StoredSubagentRun,
@@ -2344,6 +2345,42 @@ export async function handleListWorkspaceApprovals(req: Request, res: Response):
     .filter((item) => rawKind === "all" || item.kind === rawKind)
     .slice(0, limit);
   res.status(200).json({ approvals, ownerId: userId, counts });
+}
+
+/**
+ * Live spend & budget dashboard across the caller's owned runs, surfacing only
+ * recorded usage/cost fields and operator-configured hard-dollar bounds.
+ */
+export async function handleGetWorkspaceSpend(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view workspace spend.", requestId: req.id });
+    return;
+  }
+  const rawProject = readQueryString(req, "projectId") || "all";
+  if (rawProject.length > 200) {
+    res.status(400).json({ error: "Invalid projectId.", requestId: req.id });
+    return;
+  }
+  const query = readQueryString(req, "q") ?? "";
+  if (query.length > 200) {
+    res.status(400).json({ error: "Search text cannot exceed 200 characters.", requestId: req.id });
+    return;
+  }
+  const rawLimit = readQueryString(req, "limit");
+  const limit = rawLimit ? Number(rawLimit) : WORKSPACE_LIST_DEFAULT_LIMIT;
+  if (!Number.isInteger(limit) || limit < 1 || limit > WORKSPACE_LIST_MAX_LIMIT) {
+    res.status(400).json({ error: "limit must be an integer from 1 to 200.", requestId: req.id });
+    return;
+  }
+
+  const repo = new SubagentRunRepository();
+  const entries = await repo.listWorkspaceRuns(userId, {
+    projectId: rawProject === "all" ? undefined : rawProject === "unassigned" ? null : rawProject,
+    ...(query ? { query } : {}),
+    limit: WORKSPACE_LIST_MAX_LIMIT,
+  });
+  res.status(200).json(buildWorkspaceSpendDashboard(entries, { ownerId: userId, limit }));
 }
 
 /** Resolves an owned conversation and one of its child runs, or answers 400/401/404. */

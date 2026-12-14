@@ -19,6 +19,7 @@ import {
   SubagentRunMetadataSchema,
   WorkspaceChildSessionSchema,
   WorkspaceApprovalItemSchema,
+  WorkspaceSpendDashboardSchema,
   ForkConversationRequestSchema,
   ConversationSearchQuerySchema,
   ArtifactRequestSchema,
@@ -709,6 +710,48 @@ test("workspace child session and metadata schemas accept rich details and strip
       verificationPassed: true,
       createdAt: 2345,
       deepLink: "/chat?conversation=conv-1&run=run-1&child=sub-1",
+    }).success,
+    true
+  );
+
+  assert.equal(
+    WorkspaceSpendDashboardSchema.safeParse({
+      ownerId: "user-1",
+      totals: {
+        inputTokens: 1000,
+        outputTokens: 500,
+        totalTokens: 1500,
+        unpricedTokens: 300,
+        estimatedCostUsd: 0.012,
+        billedCostUsd: 0.01,
+        runsCount: 2,
+        measuredRunsCount: 1,
+        unpricedRunsCount: 1,
+        activeRunsCount: 0,
+      },
+      bounds: {
+        hardDollarMode: true,
+        maxRunCostUsd: 2.5,
+        maxRunTokens: 100_000,
+      },
+      entries: [
+        {
+          id: "sub-1",
+          conversationId: "conv-1",
+          conversationTitle: "Fix build",
+          projectId: null,
+          role: "Implementer",
+          status: "completed",
+          providerId: "openai",
+          modelId: "gpt-5",
+          usage: { inputTokens: 800, outputTokens: 400, totalTokens: 1200 },
+          pricingStatus: "estimated",
+          estimatedCostUsd: 0.012,
+          billedCostUsd: 0.01,
+          updatedAt: 2000,
+          deepLink: "/chat?conversation=conv-1&run=run-1&child=sub-1",
+        },
+      ],
     }).success,
     true
   );

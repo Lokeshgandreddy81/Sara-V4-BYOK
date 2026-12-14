@@ -92,6 +92,7 @@ import {
   fetchConversationSubagents,
   fetchWorkspaceApprovals,
   fetchWorkspaceSessions,
+  fetchWorkspaceSpend,
   mergePatchPreviewPreservingDiffs,
   rejectConversationPatch,
   requestConversationPatchRevision,
@@ -108,6 +109,8 @@ import type {
   WorkspaceApprovalItem,
   WorkspaceChildSession,
   WorkspaceSessionFilter,
+  WorkspaceSpendDashboard,
+  WorkspaceSpendEntry,
 } from "@charan-interiors/contracts";
 import {
   CHILD_RETRY_PROMPT,
@@ -529,6 +532,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
   const [workspaceSessions, setWorkspaceSessions] = useState<WorkspaceChildSession[]>([]);
   const [workspaceApprovals, setWorkspaceApprovals] = useState<WorkspaceApprovalItem[]>([]);
+  const [workspaceSpend, setWorkspaceSpend] = useState<WorkspaceSpendDashboard | null>(null);
   const [approvalBusyId, setApprovalBusyId] = useState<string | null>(null);
   const [approvalError, setApprovalError] = useState<string | null>(null);
   const [persistedSubagentsByConversation, setPersistedSubagentsByConversation] = useState<
@@ -2259,13 +2263,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, [activeConversationId, inspectedSubagent, isTemporaryChat, pendingChildOpen]);
 
   const refreshWorkspaceInbox = useCallback(async (userId: string) => {
-    const [sessions, approvalsResult] = await Promise.all([
+    const [sessions, approvalsResult, spendDashboard] = await Promise.all([
       fetchWorkspaceSessions({ limit: 100 }, userId),
       fetchWorkspaceApprovals({ limit: 100 }, userId),
+      fetchWorkspaceSpend({ limit: 100 }, userId),
     ]);
     if (!isMountedRef.current || currentUserIdRef.current !== userId) return;
     setWorkspaceSessions(sessions);
     setWorkspaceApprovals(approvalsResult.approvals);
+    setWorkspaceSpend(spendDashboard);
   }, []);
 
   useEffect(() => {
@@ -2273,16 +2279,19 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     if (!userId) {
       setWorkspaceSessions([]);
       setWorkspaceApprovals([]);
+      setWorkspaceSpend(null);
       return;
     }
     let cancelled = false;
     void Promise.all([
       fetchWorkspaceSessions({ limit: 100 }, userId),
       fetchWorkspaceApprovals({ limit: 100 }, userId),
-    ]).then(([sessions, approvalsResult]) => {
+      fetchWorkspaceSpend({ limit: 100 }, userId),
+    ]).then(([sessions, approvalsResult, spendDashboard]) => {
       if (cancelled || !isMountedRef.current || currentUserIdRef.current !== userId) return;
       setWorkspaceSessions(sessions);
       setWorkspaceApprovals(approvalsResult.approvals);
+      setWorkspaceSpend(spendDashboard);
     });
     return () => {
       cancelled = true;
@@ -2322,6 +2331,17 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           childId: item.subagentId,
         });
       }
+      if (activeView !== "chat") handleSelectView("chat");
+    },
+    [activeView, handleSelectView, setActiveConversationId, setIsTemporaryChat]
+  );
+
+  const handleOpenSpendRun = useCallback(
+    (entry: WorkspaceSpendEntry) => {
+      if (!entry.conversationId) return;
+      setIsTemporaryChat(false);
+      chatRunStore.clearUnread(entry.conversationId);
+      setActiveConversationId(entry.conversationId);
       if (activeView !== "chat") handleSelectView("chat");
     },
     [activeView, handleSelectView, setActiveConversationId, setIsTemporaryChat]
@@ -3433,6 +3453,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onApplyWorkspacePatch={(item) => void handleApplyWorkspacePatch(item)}
         onRejectWorkspacePatch={(item) => void handleRejectWorkspacePatch(item)}
         onOpenWorkspaceApproval={handleOpenWorkspaceApproval}
+        workspaceSpend={workspaceSpend}
+        onOpenSpendRun={handleOpenSpendRun}
         activeWorkspaceChildId={inspectedSubagent?.agentId ?? null}
         initialWorkspaceFilter={initialWorkspaceFilter}
         initialWorkspaceProjectId={initialWorkspaceProjectId}

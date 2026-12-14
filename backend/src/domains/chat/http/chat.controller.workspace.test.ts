@@ -15,6 +15,7 @@ process.env["SANDBOX_BASE_DIR"] = path.join(dir, "sandboxes");
 const {
   handleListWorkspaceApprovals,
   handleListWorkspaceSessions,
+  handleGetWorkspaceSpend,
   handleGetSubagentSession,
   handleBranchSubagentSession,
   handleResolvePermission,
@@ -596,4 +597,58 @@ test("a signed-in session cannot resolve another owner's prompt through dev head
   } finally {
     coord.dispose();
   }
+});
+
+test("handleGetWorkspaceSpend aggregates recorded usage/cost per owner and surfaces bounds only when configured", async (t) => {
+  assert.equal((await call(handleGetWorkspaceSpend, { uid: null })).statusCode, 401);
+  assert.equal((await call(handleGetWorkspaceSpend, { query: { limit: "0" } })).statusCode, 400);
+  assert.equal(
+    (await call(handleGetWorkspaceSpend, { query: { q: "x".repeat(201) } })).statusCode,
+    400
+  );
+
+  const prevHard = process.env["SWARM_HARD_DOLLAR_MODE"];
+  const prevCost = process.env["SWARM_MAX_RUN_COST_USD"];
+  const prevTokens = process.env["SWARM_MAX_RUN_TOKENS"];
+  delete process.env["SWARM_HARD_DOLLAR_MODE"];
+  delete process.env["SWARM_MAX_RUN_COST_USD"];
+  delete process.env["SWARM_MAX_RUN_TOKENS"];
+  t.after(() => {
+    if (prevHard === undefined) delete process.env["SWARM_HARD_DOLLAR_MODE"];
+    else process.env["SWARM_HARD_DOLLAR_MODE"] = prevHard;
+    if (prevCost === undefined) delete process.env["SWARM_MAX_RUN_COST_USD"];
+    else process.env["SWARM_MAX_RUN_COST_USD"] = prevCost;
+    if (prevTokens === undefined) delete process.env["SWARM_MAX_RUN_TOKENS"];
+    else process.env["SWARM_MAX_RUN_TOKENS"] = prevTokens;
+  });
+
+  const unconfigured = await call(handleGetWorkspaceSpend);
+  assert.equal(unconfigured.statusCode, 200);
+  assert.equal(unconfigured.body["ownerId"], "owner");
+  assert.equal(unconfigured.body["bounds"], undefined);
+  assert.doesNotMatch(JSON.stringify(unconfigured.body), LEAKED_FIELDS);
+  assert.doesNotMatch(JSON.stringify(unconfigured.body), /exportPath|basePath|sandboxes/);
+  const totals = unconfigured.body["totals"] as Record<string, unknown>;
+  assert.equal(totals["totalTokens"], 1250);
+  assert.equal(totals["estimatedCostUsd"], 0.0042);
+  assert.equal(totals["billedCostUsd"], undefined);
+  assert.equal(totals["runsCount"], 4);
+
+  const beta = await call(handleGetWorkspaceSpend, { query: { projectId: "project-beta" } });
+  assert.equal((beta.body["totals"] as Record<string, unknown>)["runsCount"], 1);
+  assert.equal((beta.body["totals"] as Record<string, unknown>)["totalTokens"], 0);
+  assert.equal((beta.body["totals"] as Record<string, unknown>)["estimatedCostUsd"], undefined);
+
+  const intruder = await call(handleGetWorkspaceSpend, { uid: "intruder" });
+  assert.equal((intruder.body["totals"] as Record<string, unknown>)["runsCount"], 1);
+
+  process.env["SWARM_HARD_DOLLAR_MODE"] = "true";
+  process.env["SWARM_MAX_RUN_COST_USD"] = "1.5";
+  process.env["SWARM_MAX_RUN_TOKENS"] = "120000";
+  const configured = await call(handleGetWorkspaceSpend);
+  assert.deepEqual(configured.body["bounds"], {
+    hardDollarMode: true,
+    maxRunCostUsd: 1.5,
+    maxRunTokens: 120000,
+  });
 });
