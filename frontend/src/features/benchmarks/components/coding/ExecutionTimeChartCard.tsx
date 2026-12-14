@@ -6,7 +6,8 @@ import {
   type CodingAgentModelItem,
 } from "../data/codingAgentBenchmarks";
 import { ChartModelLabels } from "../ui/ChartModelLabels";
-import { chartLabelSlotWidth } from "../ui/chartModelLabelLayout";
+import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
+import { useChartContainerWidth } from "../ui/useChartContainerWidth";
 import { ModelsFilterControl } from "../ui/ChartCardControls";
 
 type TimeTab = "executionTime" | "turns";
@@ -64,8 +65,8 @@ const BASELINE_Y = 198;
 const MAX_BAR_HEIGHT = 145;
 const TIME_MAX_MINUTES = 100;
 const TURNS_MAX = 100;
-const SVG_MIN_WIDTH = 1140;
 const EXECUTION_TIME_PAGE_SIZE = 9;
+const EXECUTION_TIME_MIN_SLOT_WIDTH = 112;
 
 const formatTurns = (value: number): string => `${value}`;
 
@@ -82,6 +83,13 @@ export const ExecutionTimeChartCard: React.FC = () => {
   const [page, setPage] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const chartWidth = useChartContainerWidth(chartRef);
+  const { pageSize, svgWidth: SVG_TOTAL_WIDTH } = computeResponsiveBarChartLayout(
+    chartWidth,
+    EXECUTION_TIME_PAGE_SIZE,
+    EXECUTION_TIME_MIN_SLOT_WIDTH
+  );
 
   const metricRows = useMemo(
     () =>
@@ -107,10 +115,10 @@ export const ExecutionTimeChartCard: React.FC = () => {
     activeTab === "turns" ? TURNS_MAX : TIME_MAX_MINUTES,
     ...metricRows.map((r) => r.value)
   );
-  const pageCount = Math.max(1, Math.ceil(metricRows.length / EXECUTION_TIME_PAGE_SIZE));
+  const pageCount = Math.max(1, Math.ceil(metricRows.length / pageSize));
   const safePage = Math.min(page, pageCount - 1);
-  const pageStart = safePage * EXECUTION_TIME_PAGE_SIZE;
-  const pageRows = metricRows.slice(pageStart, pageStart + EXECUTION_TIME_PAGE_SIZE);
+  const pageStart = safePage * pageSize;
+  const pageRows = metricRows.slice(pageStart, pageStart + pageSize);
   const header = TAB_HEADERS[activeTab];
 
   React.useEffect(() => setPage(0), [activeTab, selectedModelIds]);
@@ -126,12 +134,8 @@ export const ExecutionTimeChartCard: React.FC = () => {
     setOpenNoteIds([...DEFAULT_OPEN_NOTE_IDS[tab]]);
   };
 
-  const slotWidth = Math.max(
-    chartLabelSlotWidth(pageRows.map((row) => row.model)),
-    SVG_MIN_WIDTH / Math.max(1, pageRows.length)
-  );
-  const SVG_TOTAL_WIDTH = slotWidth * Math.max(1, pageRows.length);
-  const barWidth = Math.min(46, Math.max(36, slotWidth - 28));
+  const slotWidth = SVG_TOTAL_WIDTH / Math.max(1, pageRows.length);
+  const barWidth = Math.min(46, Math.max(28, slotWidth - 28));
 
   const yForValue = (value: number, maxValue: number): number =>
     BASELINE_Y - (value / maxValue) * MAX_BAR_HEIGHT;
@@ -166,7 +170,7 @@ export const ExecutionTimeChartCard: React.FC = () => {
     <svg
       viewBox={`0 0 ${SVG_TOTAL_WIDTH} ${SVG_HEIGHT}`}
       className="block w-full overflow-visible select-none"
-      style={{ height: SVG_HEIGHT, minWidth: SVG_TOTAL_WIDTH }}
+      style={{ height: SVG_HEIGHT, width: SVG_TOTAL_WIDTH }}
       preserveAspectRatio="none"
     >
       <defs>
@@ -301,98 +305,99 @@ export const ExecutionTimeChartCard: React.FC = () => {
           </div>
 
           {/* ── Chart ── */}
-          {metricRows.length === 0 ? (
-            <div className="flex items-center justify-center h-[320px]">
-              <p className="text-[13px] text-neutral-500">
-                {selectedModelIds.length === 0
-                  ? "No models selected."
-                  : "Execution measurements are unavailable for the selected models."}
-              </p>
-            </div>
-          ) : (
-            <div className="w-full overflow-x-auto no-scrollbar">
-              {renderBarChart(pageRows, metricMax, "time-clip", 12.5)}
+          <div ref={chartRef} className="w-full">
+            {metricRows.length === 0 ? (
+              <div className="flex items-center justify-center h-[320px]">
+                <p className="text-[13px] text-neutral-500">
+                  {selectedModelIds.length === 0
+                    ? "No models selected."
+                    : "Execution measurements are unavailable for the selected models."}
+                </p>
+              </div>
+            ) : (
+              <div className="w-full">
+                {renderBarChart(pageRows, metricMax, "time-clip", 12.5)}
 
-              {/* Interactive Tooltip Card */}
-              {hoveredModel && tooltipPos && (
-                <div
-                  className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
-                  style={{
-                    left: `${Math.min(
-                      (containerRef.current?.clientWidth || 900) - 260,
-                      Math.max(20, tooltipPos.x - 120)
-                    )}px`,
-                    top: `${Math.max(20, tooltipPos.y - 130)}px`,
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
-                    <span className="text-[13px] font-bold text-neutral-900 leading-snug">
-                      {hoveredModel.agentName}
-                    </span>
-                    <span className="text-[11.5px] text-neutral-400 font-mono">
-                      {hoveredModel.creatorName}
-                    </span>
-                  </div>
-
-                  <div className="text-[12px] font-medium text-neutral-700 mt-1">
-                    {hoveredModel.name}
-                  </div>
-
-                  <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
-                    {activeTab === "turns" ? (
-                      <>
-                        <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">Turns per Task:</span>
-                          <span className="font-bold text-neutral-900 font-mono text-sm">
-                            {formatTurns(hoveredModel.turnsPerTask)}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">Execution Time:</span>
-                          <span className="font-semibold text-neutral-800 font-mono">
-                            {hoveredModel.timeDisplay}
-                          </span>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">Execution Time:</span>
-                          <span className="font-bold text-neutral-900 font-mono text-sm">
-                            {hoveredModel.timeDisplay}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">Turns per Task:</span>
-                          <span className="font-semibold text-neutral-800 font-mono">
-                            {formatTurns(hoveredModel.turnsPerTask)}
-                          </span>
-                        </div>
-                      </>
-                    )}
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Coding Agent Index:</span>
-                      <span className="font-semibold text-neutral-800 font-mono">
-                        {hoveredModel.indexScore}
+                {/* Interactive Tooltip Card */}
+                {hoveredModel && tooltipPos && (
+                  <div
+                    className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
+                    style={{
+                      left: `${Math.min(
+                        (containerRef.current?.clientWidth || 900) - 260,
+                        Math.max(20, tooltipPos.x - 120)
+                      )}px`,
+                      top: `${Math.max(20, tooltipPos.y - 130)}px`,
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
+                      <span className="text-[13px] font-bold text-neutral-900 leading-snug">
+                        {hoveredModel.agentName}
+                      </span>
+                      <span className="text-[11.5px] text-neutral-400 font-mono">
+                        {hoveredModel.creatorName}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Cost per Task:</span>
-                      <span className="font-semibold text-neutral-800 font-mono">
-                        {hoveredModel.costDisplay ?? "N/A"}
-                      </span>
+
+                    <div className="text-[12px] font-medium text-neutral-700 mt-1">
+                      {hoveredModel.name}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
+                      {activeTab === "turns" ? (
+                        <>
+                          <div className="flex items-center justify-between">
+                            <span className="text-neutral-500">Turns per Task:</span>
+                            <span className="font-bold text-neutral-900 font-mono text-sm">
+                              {formatTurns(hoveredModel.turnsPerTask)}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-neutral-500">Execution Time:</span>
+                            <span className="font-semibold text-neutral-800 font-mono">
+                              {hoveredModel.timeDisplay}
+                            </span>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex items-center justify-between">
+                            <span className="text-neutral-500">Execution Time:</span>
+                            <span className="font-bold text-neutral-900 font-mono text-sm">
+                              {hoveredModel.timeDisplay}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-neutral-500">Turns per Task:</span>
+                            <span className="font-semibold text-neutral-800 font-mono">
+                              {formatTurns(hoveredModel.turnsPerTask)}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Coding Agent Index:</span>
+                        <span className="font-semibold text-neutral-800 font-mono">
+                          {hoveredModel.indexScore}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Cost per Task:</span>
+                        <span className="font-semibold text-neutral-800 font-mono">
+                          {hoveredModel.costDisplay ?? "N/A"}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
-            </div>
-          )}
+                )}
+              </div>
+            )}
+          </div>
 
           {pageCount > 1 && metricRows.length > 0 && (
             <div className="flex items-center justify-between gap-4 mt-5 text-[12px] text-neutral-500">
               <span className="tabular-nums">
-                Showing {pageStart + 1}–
-                {Math.min(pageStart + EXECUTION_TIME_PAGE_SIZE, metricRows.length)} of{" "}
+                Showing {pageStart + 1}–{Math.min(pageStart + pageSize, metricRows.length)} of{" "}
                 {metricRows.length} measured configurations
               </span>
               <div className="flex shrink-0 items-center gap-2">

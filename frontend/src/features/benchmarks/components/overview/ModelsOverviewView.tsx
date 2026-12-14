@@ -630,12 +630,8 @@ export const BenchmarkBarCard: React.FC<{
       </div>
 
       {/* Chart Canvas Area */}
-      <div
-        className="mt-3 w-full overflow-x-auto"
-        role="group"
-        aria-label={`${title} chart and model labels`}
-      >
-        <div className="relative w-full min-w-[540px] sm:min-w-0">
+      <div className="mt-3 w-full" role="group" aria-label={`${title} chart and model labels`}>
+        <div className="relative w-full">
           {/* Vertical Bars */}
           <div
             className="gap-2 sm:gap-2.5 pt-4 pb-1 relative w-full"
@@ -713,7 +709,7 @@ export const BenchmarkBarCard: React.FC<{
                 className="flex flex-col items-center text-center px-1"
                 title={item.name.replace(/\n/g, " ")}
               >
-                <span className="text-[10px] leading-[1.3] text-neutral-700 font-medium whitespace-normal break-normal [overflow-wrap:normal] w-full select-none text-center block">
+                <span className="text-[10px] leading-[1.3] text-neutral-700 font-medium whitespace-normal break-words [overflow-wrap:anywhere] w-full select-none text-center block">
                   {item.name
                     .replace(/\n/g, " ")
                     .replace(/\s+/g, " ")
@@ -721,6 +717,8 @@ export const BenchmarkBarCard: React.FC<{
                     .split(/(\s+)/)
                     .map((part, partIndex) =>
                       /^\s+$/.test(part) ? (
+                        <React.Fragment key={partIndex}>{part}</React.Fragment>
+                      ) : part.includes("-") || part.length > 10 ? (
                         <React.Fragment key={partIndex}>{part}</React.Fragment>
                       ) : (
                         <span key={partIndex} className="whitespace-nowrap">

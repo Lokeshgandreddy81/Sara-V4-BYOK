@@ -16,6 +16,7 @@ import {
   buildAaCodingAgentSummaryCardDatasets,
   type ArtificialAnalysisCodingAgentLeaderboardRow,
 } from "./components/data/aaCodingAgentLeaderboard.js";
+import { computeResponsiveBarChartLayout } from "./components/ui/chartModelLabelLayout.js";
 import {
   buildAaCodingAgentFullChartItems,
   CODING_AGENT_TOKEN_USAGE_MODELS,
@@ -412,6 +413,31 @@ test("coding-agent top summary cards and full index chart derive all AA v2.1 met
     (model) => model.id === "6e872dc3aa0bc90635d8ae831e28f074"
   );
   assert.deepEqual(qwenTokenRow?.catalogModelIds, ["qwen3-8-max-0902"]);
+});
+
+test("computeResponsiveBarChartLayout fits SVG width inside container without desktop or mobile overflow", () => {
+  // Desktop 1056px inner card width fits 8 or 9 bars cleanly without forcing a 1140px scrollbar.
+  const desktopToken = computeResponsiveBarChartLayout(1056, 8, 112);
+  assert.equal(desktopToken.svgWidth, 1056);
+  assert.equal(desktopToken.pageSize, 8);
+
+  const desktopCost = computeResponsiveBarChartLayout(1056, 9, 112);
+  assert.equal(desktopCost.svgWidth, 1056);
+  assert.equal(desktopCost.pageSize, 9);
+
+  // Tablet and phone containers reduce bars per page so slot width stays readable and svgWidth matches.
+  const tablet = computeResponsiveBarChartLayout(680, 9, 112);
+  assert.equal(tablet.svgWidth, 680);
+  assert.equal(tablet.pageSize, 6);
+
+  const mobile = computeResponsiveBarChartLayout(320, 8, 112);
+  assert.equal(mobile.svgWidth, 320);
+  assert.equal(mobile.pageSize, 2);
+
+  // Clamps sub-240 measurements safely to the minimum readable chart width.
+  const tiny = computeResponsiveBarChartLayout(0, 8, 112);
+  assert.equal(tiny.svgWidth, 240);
+  assert.equal(tiny.pageSize, 2);
 });
 
 test("BENCHMARK_MODELS & CREATOR_METADATA: calibration, pricing, and metadata consistency", () => {

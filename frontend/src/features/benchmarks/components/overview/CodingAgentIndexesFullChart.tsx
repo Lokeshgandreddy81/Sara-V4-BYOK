@@ -9,6 +9,8 @@ import {
 import { buildAaCodingAgentFullChartItems } from "../data/codingAgentTokenUsage";
 import { BENCHMARK_CATALOG_FILTER_ITEMS } from "../ui/ChartCardControls";
 import { BenchmarkModelsFilterDropdown } from "../ui/BenchmarkModelsFilterDropdown";
+import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
+import { useChartContainerWidth } from "../ui/useChartContainerWidth";
 import { SaraLogoMark } from "../ui/SaraLogoMark";
 import { getBenchmarkChartColor } from "../ui/creatorBranding";
 import { CreatorLogo } from "../ui/CreatorLogo";
@@ -243,13 +245,16 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
 
   // ── Chart Geometry ──
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(12);
-  const [chartWidth, setChartWidth] = useState(912);
+  const measuredWidth = useChartContainerWidth(chartRef);
+  const { pageSize, svgWidth: SVG_TOTAL_WIDTH } = computeResponsiveBarChartLayout(
+    measuredWidth,
+    12,
+    76
+  );
   const pageCount = Math.max(1, Math.ceil(activeModels.length / pageSize));
   const safePage = Math.min(page, pageCount - 1);
   const pageItems = activeModels.slice(safePage * pageSize, (safePage + 1) * pageSize);
   const SVG_HEIGHT = 320;
-  const SVG_TOTAL_WIDTH = Math.max(1, chartWidth);
   const BASELINE_Y = 198;
   const MAX_BAR_HEIGHT = 145;
   const slotGap = 12;
@@ -257,25 +262,6 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
     (SVG_TOTAL_WIDTH - slotGap * Math.max(0, pageItems.length - 1)) / Math.max(1, pageItems.length);
   const slotX = (index: number) => index * (slotWidth + slotGap);
   const slotCenter = (index: number) => slotX(index) + slotWidth / 2;
-
-  useEffect(() => {
-    const updateLayout = () => {
-      const width = Math.max(
-        240,
-        Math.round(chartRef.current?.clientWidth ?? window.innerWidth - 96)
-      );
-      setChartWidth(width);
-      setPageSize(Math.max(3, Math.min(12, Math.floor(width / 76))));
-    };
-    updateLayout();
-    const observer = new ResizeObserver(updateLayout);
-    if (chartRef.current) observer.observe(chartRef.current);
-    window.addEventListener("resize", updateLayout);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateLayout);
-    };
-  }, []);
 
   useEffect(() => setPage(0), [metricTab, selectedCatalogIds]);
   const barWidth = Math.max(16, slotWidth - 12);

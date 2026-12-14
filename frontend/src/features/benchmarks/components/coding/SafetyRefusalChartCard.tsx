@@ -8,7 +8,8 @@ import {
   type SafetyRefusalBreakdown,
 } from "../data/codingAgentBenchmarks";
 import { ChartModelLabels } from "../ui/ChartModelLabels";
-import { chartLabelSlotWidth } from "../ui/chartModelLabelLayout";
+import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
+import { useChartContainerWidth } from "../ui/useChartContainerWidth";
 import { ModelsFilterControl } from "../ui/ChartCardControls";
 
 type SafetyTab = "index" | "deepSwe" | "terminalBench" | "sweAtlas";
@@ -82,10 +83,10 @@ const BASELINE_Y = 198;
 const MAX_BAR_HEIGHT = 145;
 const MIN_BAR_HEIGHT = 18;
 const MIN_SEGMENT_LABEL_HEIGHT = 13;
-const SVG_MIN_WIDTH = 1140;
-// Keep the nine currently measured configurations together on one page while
-// leaving room for pagination if the refusal dataset grows.
-const SAFETY_REFUSAL_PAGE_SIZE = 12;
+const SAFETY_REFUSAL_MIN_SLOT_WIDTH = 104;
+// Keep the nine currently measured configurations together on one page on desktop
+// while paginating cleanly on narrower screens so bars never overflow.
+const SAFETY_REFUSAL_PAGE_SIZE = 10;
 
 const SCALE_STEPS = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 75, 100];
 
@@ -115,6 +116,13 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
   const [page, setPage] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const chartWidth = useChartContainerWidth(chartRef);
+  const { pageSize, svgWidth: SVG_TOTAL_WIDTH } = computeResponsiveBarChartLayout(
+    chartWidth,
+    SAFETY_REFUSAL_PAGE_SIZE,
+    SAFETY_REFUSAL_MIN_SLOT_WIDTH
+  );
 
   const metricRows = useMemo(
     () =>
@@ -142,14 +150,11 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
   const visibleCategories = CATEGORY_ORDER.filter((category) =>
     metricRows.some((row) => row.breakdown[category] > 0)
   );
-  const pageCount = Math.max(1, Math.ceil(metricRows.length / SAFETY_REFUSAL_PAGE_SIZE));
+  const pageCount = Math.max(1, Math.ceil(metricRows.length / pageSize));
   const safePage = Math.min(page, pageCount - 1);
-  const pageRows = metricRows.slice(
-    safePage * SAFETY_REFUSAL_PAGE_SIZE,
-    (safePage + 1) * SAFETY_REFUSAL_PAGE_SIZE
-  );
-  const firstVisibleResult = metricRows.length === 0 ? 0 : safePage * SAFETY_REFUSAL_PAGE_SIZE + 1;
-  const lastVisibleResult = Math.min((safePage + 1) * SAFETY_REFUSAL_PAGE_SIZE, metricRows.length);
+  const pageRows = metricRows.slice(safePage * pageSize, (safePage + 1) * pageSize);
+  const firstVisibleResult = metricRows.length === 0 ? 0 : safePage * pageSize + 1;
+  const lastVisibleResult = Math.min((safePage + 1) * pageSize, metricRows.length);
 
   useEffect(() => setPage(0), [activeTab, selectedModelIds]);
 
@@ -161,12 +166,8 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
     );
   };
 
-  const slotWidth = Math.max(
-    chartLabelSlotWidth(pageRows.map((row) => row.model)),
-    SVG_MIN_WIDTH / Math.max(1, pageRows.length)
-  );
-  const SVG_TOTAL_WIDTH = slotWidth * Math.max(1, pageRows.length);
-  const barWidth = Math.min(46, Math.max(36, slotWidth - 28));
+  const slotWidth = SVG_TOTAL_WIDTH / Math.max(1, pageRows.length);
+  const barWidth = Math.min(46, Math.max(28, slotWidth - 28));
 
   const yForValue = (value: number): number => BASELINE_Y - (value / scaleMax) * MAX_BAR_HEIGHT;
 
@@ -283,231 +284,233 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
           </div>
 
           {/* ── Chart ── */}
-          {metricRows.length === 0 ? (
-            <div className="flex items-center justify-center h-[320px]">
-              <p className="text-[13px] text-neutral-500">
-                {selectedModelIds.length === 0
-                  ? "No models selected."
-                  : "No refusal measurements are available for the selected models."}
-              </p>
-            </div>
-          ) : (
-            <div className="w-full overflow-x-auto no-scrollbar">
-              <svg
-                viewBox={`0 0 ${SVG_TOTAL_WIDTH} ${SVG_HEIGHT}`}
-                className="block w-full overflow-visible select-none"
-                style={{ height: SVG_HEIGHT, minWidth: SVG_TOTAL_WIDTH }}
-                preserveAspectRatio="none"
-              >
-                <defs>
-                  <pattern
-                    id="safety-blocked-hatch"
-                    width="7"
-                    height="7"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <rect width="7" height="7" fill={CATEGORY_COLORS.blocked} />
-                    <path d="M-2 8 L8 -2" stroke="#F1C5C1" strokeWidth="2" />
-                  </pattern>
-                </defs>
+          <div ref={chartRef} className="w-full">
+            {metricRows.length === 0 ? (
+              <div className="flex items-center justify-center h-[320px]">
+                <p className="text-[13px] text-neutral-500">
+                  {selectedModelIds.length === 0
+                    ? "No models selected."
+                    : "No refusal measurements are available for the selected models."}
+                </p>
+              </div>
+            ) : (
+              <div className="w-full">
+                <svg
+                  viewBox={`0 0 ${SVG_TOTAL_WIDTH} ${SVG_HEIGHT}`}
+                  className="block w-full overflow-visible select-none"
+                  style={{ height: SVG_HEIGHT, width: SVG_TOTAL_WIDTH }}
+                  preserveAspectRatio="none"
+                >
+                  <defs>
+                    <pattern
+                      id="safety-blocked-hatch"
+                      width="7"
+                      height="7"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <rect width="7" height="7" fill={CATEGORY_COLORS.blocked} />
+                      <path d="M-2 8 L8 -2" stroke="#F1C5C1" strokeWidth="2" />
+                    </pattern>
+                  </defs>
 
-                {/* Baseline */}
-                <line
-                  x1={0}
-                  x2={SVG_TOTAL_WIDTH}
-                  y1={BASELINE_Y}
-                  y2={BASELINE_Y}
-                  stroke="#E5E5E5"
-                  strokeWidth={1}
-                />
+                  {/* Baseline */}
+                  <line
+                    x1={0}
+                    x2={SVG_TOTAL_WIDTH}
+                    y1={BASELINE_Y}
+                    y2={BASELINE_Y}
+                    stroke="#E5E5E5"
+                    strokeWidth={1}
+                  />
 
-                {pageRows.map(({ model, breakdown, total }, index) => {
-                  const cx = index * slotWidth + slotWidth / 2;
-                  const bx = cx - barWidth / 2;
-                  const totalHeight =
-                    total > 0 ? Math.max(MIN_BAR_HEIGHT, (total / scaleMax) * MAX_BAR_HEIGHT) : 0;
-                  const topY = BASELINE_Y - totalHeight;
+                  {pageRows.map(({ model, breakdown, total }, index) => {
+                    const cx = index * slotWidth + slotWidth / 2;
+                    const bx = cx - barWidth / 2;
+                    const totalHeight =
+                      total > 0 ? Math.max(MIN_BAR_HEIGHT, (total / scaleMax) * MAX_BAR_HEIGHT) : 0;
+                    const topY = BASELINE_Y - totalHeight;
 
-                  const segments = STACK_ORDER.map((category) => ({
-                    category,
-                    value: breakdown[category],
-                  })).filter((segment) => segment.value > 0);
+                    const segments = STACK_ORDER.map((category) => ({
+                      category,
+                      value: breakdown[category],
+                    })).filter((segment) => segment.value > 0);
 
-                  let cursor = BASELINE_Y;
+                    let cursor = BASELINE_Y;
 
-                  return (
-                    <g key={model.id}>
-                      {total === 0 && (
-                        <circle
-                          cx={cx}
-                          cy={BASELINE_Y - 2}
-                          r={3}
-                          fill="#A3A3A3"
-                          stroke="#FFFFFF"
-                          strokeWidth={1}
+                    return (
+                      <g key={model.id}>
+                        {total === 0 && (
+                          <circle
+                            cx={cx}
+                            cy={BASELINE_Y - 2}
+                            r={3}
+                            fill="#A3A3A3"
+                            stroke="#FFFFFF"
+                            strokeWidth={1}
+                          />
+                        )}
+                        {segments.map((segment, segmentIndex) => {
+                          const height = total > 0 ? (segment.value / total) * totalHeight : 0;
+                          const y = cursor - height;
+                          cursor = y;
+                          const isTop = segmentIndex === segments.length - 1;
+
+                          return (
+                            <g key={segment.category}>
+                              <rect
+                                x={bx}
+                                y={y}
+                                width={barWidth}
+                                height={height}
+                                rx={isTop ? 2.5 : 0}
+                                fill={
+                                  segment.category === "blocked"
+                                    ? "url(#safety-blocked-hatch)"
+                                    : CATEGORY_COLORS[segment.category]
+                                }
+                              />
+                              {segments.length > 1 && height >= MIN_SEGMENT_LABEL_HEIGHT && (
+                                <text
+                                  x={cx}
+                                  y={y + height / 2 + 4}
+                                  textAnchor="middle"
+                                  fill="#FFFFFF"
+                                  fontSize={11.5}
+                                  fontWeight={700}
+                                  className="select-none font-sans pointer-events-none"
+                                >
+                                  {formatPercent(segment.value)}
+                                </text>
+                              )}
+                            </g>
+                          );
+                        })}
+
+                        {/* Total label above bar */}
+                        <text
+                          x={cx}
+                          y={topY - 8}
+                          textAnchor="middle"
+                          fill="#0F172A"
+                          fontSize={11.5}
+                          fontWeight={600}
+                          className="select-none font-sans pointer-events-none"
+                        >
+                          {formatPercent(total)}
+                        </text>
+
+                        <ChartModelLabels model={model} cx={cx} />
+
+                        {/* Full column invisible hover hit area */}
+                        <rect
+                          x={index * slotWidth}
+                          y={0}
+                          width={slotWidth}
+                          height={SVG_HEIGHT}
+                          fill="transparent"
+                          className="cursor-pointer"
+                          onMouseEnter={(event) => handleHoverStart(event, model, topY)}
+                          onMouseLeave={handleHoverEnd}
                         />
-                      )}
-                      {segments.map((segment, segmentIndex) => {
-                        const height = total > 0 ? (segment.value / total) * totalHeight : 0;
-                        const y = cursor - height;
-                        cursor = y;
-                        const isTop = segmentIndex === segments.length - 1;
+                      </g>
+                    );
+                  })}
+                </svg>
 
-                        return (
-                          <g key={segment.category}>
-                            <rect
-                              x={bx}
-                              y={y}
-                              width={barWidth}
-                              height={height}
-                              rx={isTop ? 2.5 : 0}
-                              fill={
-                                segment.category === "blocked"
-                                  ? "url(#safety-blocked-hatch)"
-                                  : CATEGORY_COLORS[segment.category]
-                              }
-                            />
-                            {segments.length > 1 && height >= MIN_SEGMENT_LABEL_HEIGHT && (
-                              <text
-                                x={cx}
-                                y={y + height / 2 + 4}
-                                textAnchor="middle"
-                                fill="#FFFFFF"
-                                fontSize={11.5}
-                                fontWeight={700}
-                                className="select-none font-sans pointer-events-none"
-                              >
-                                {formatPercent(segment.value)}
-                              </text>
-                            )}
-                          </g>
-                        );
-                      })}
-
-                      {/* Total label above bar */}
-                      <text
-                        x={cx}
-                        y={topY - 8}
-                        textAnchor="middle"
-                        fill="#0F172A"
-                        fontSize={11.5}
-                        fontWeight={600}
-                        className="select-none font-sans pointer-events-none"
+                <div className="mt-5 flex min-h-8 items-center justify-between gap-4 text-sm text-neutral-500">
+                  <span className="text-xs tabular-nums" aria-live="polite">
+                    Showing {firstVisibleResult}–{lastVisibleResult} of {metricRows.length} measured
+                    configurations · {selectedModelIds.length} selected
+                  </span>
+                  {pageCount > 1 && (
+                    <div className="flex shrink-0 items-center gap-2 text-neutral-600">
+                      <button
+                        type="button"
+                        aria-label="Previous Safety Refusals results"
+                        disabled={safePage === 0}
+                        onClick={() => setPage(safePage - 1)}
+                        className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
                       >
-                        {formatPercent(total)}
-                      </text>
+                        <ChevronLeft size={16} />
+                      </button>
+                      <span className="tabular-nums">
+                        {safePage + 1} / {pageCount}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Next Safety Refusals results"
+                        disabled={safePage >= pageCount - 1}
+                        onClick={() => setPage(safePage + 1)}
+                        className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </div>
+                  )}
+                </div>
 
-                      <ChartModelLabels model={model} cx={cx} />
+                {/* Interactive Tooltip Card */}
+                {hoveredModel && tooltipPos && hoveredBreakdown && (
+                  <div
+                    className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
+                    style={{
+                      left: `${Math.min(
+                        (containerRef.current?.clientWidth || 900) - 260,
+                        Math.max(20, tooltipPos.x - 120)
+                      )}px`,
+                      top: `${Math.max(20, tooltipPos.y - 130)}px`,
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
+                      <span className="text-[13px] font-bold text-neutral-900 leading-snug">
+                        {hoveredModel.agentName}
+                      </span>
+                      <span className="text-[11.5px] text-neutral-400 font-mono">
+                        {hoveredModel.creatorName}
+                      </span>
+                    </div>
 
-                      {/* Full column invisible hover hit area */}
-                      <rect
-                        x={index * slotWidth}
-                        y={0}
-                        width={slotWidth}
-                        height={SVG_HEIGHT}
-                        fill="transparent"
-                        className="cursor-pointer"
-                        onMouseEnter={(event) => handleHoverStart(event, model, topY)}
-                        onMouseLeave={handleHoverEnd}
-                      />
-                    </g>
-                  );
-                })}
-              </svg>
+                    <div className="text-[12px] font-medium text-neutral-700 mt-1">
+                      {hoveredModel.name}
+                    </div>
 
-              <div className="mt-5 flex min-h-8 items-center justify-between gap-4 text-sm text-neutral-500">
-                <span className="text-xs tabular-nums" aria-live="polite">
-                  Showing {firstVisibleResult}–{lastVisibleResult} of {metricRows.length} measured
-                  configurations · {selectedModelIds.length} selected
-                </span>
-                {pageCount > 1 && (
-                  <div className="flex shrink-0 items-center gap-2 text-neutral-600">
-                    <button
-                      type="button"
-                      aria-label="Previous Safety Refusals results"
-                      disabled={safePage === 0}
-                      onClick={() => setPage(safePage - 1)}
-                      className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
-                    >
-                      <ChevronLeft size={16} />
-                    </button>
-                    <span className="tabular-nums">
-                      {safePage + 1} / {pageCount}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="Next Safety Refusals results"
-                      disabled={safePage >= pageCount - 1}
-                      onClick={() => setPage(safePage + 1)}
-                      className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
-                    >
-                      <ChevronRight size={16} />
-                    </button>
+                    <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Safety Refusal Rate:</span>
+                        <span className="font-bold text-neutral-900 font-mono text-sm">
+                          {formatPercent(refusalTotal(hoveredBreakdown))}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Blocked:</span>
+                        <span className="font-semibold text-neutral-800 font-mono">
+                          {formatPercent(hoveredBreakdown.blocked)}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Fallback Opus 4.8:</span>
+                        <span className="font-semibold text-neutral-800 font-mono">
+                          {formatPercent(hoveredBreakdown.fallbackOpus48)}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Fallback Opus 5:</span>
+                        <span className="font-semibold text-neutral-800 font-mono">
+                          {formatPercent(hoveredBreakdown.fallbackOpus5)}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Coding Agent Index:</span>
+                        <span className="font-semibold text-neutral-800 font-mono">
+                          {hoveredModel.indexScore}
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
-
-              {/* Interactive Tooltip Card */}
-              {hoveredModel && tooltipPos && hoveredBreakdown && (
-                <div
-                  className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
-                  style={{
-                    left: `${Math.min(
-                      (containerRef.current?.clientWidth || 900) - 260,
-                      Math.max(20, tooltipPos.x - 120)
-                    )}px`,
-                    top: `${Math.max(20, tooltipPos.y - 130)}px`,
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
-                    <span className="text-[13px] font-bold text-neutral-900 leading-snug">
-                      {hoveredModel.agentName}
-                    </span>
-                    <span className="text-[11.5px] text-neutral-400 font-mono">
-                      {hoveredModel.creatorName}
-                    </span>
-                  </div>
-
-                  <div className="text-[12px] font-medium text-neutral-700 mt-1">
-                    {hoveredModel.name}
-                  </div>
-
-                  <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Safety Refusal Rate:</span>
-                      <span className="font-bold text-neutral-900 font-mono text-sm">
-                        {formatPercent(refusalTotal(hoveredBreakdown))}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Blocked:</span>
-                      <span className="font-semibold text-neutral-800 font-mono">
-                        {formatPercent(hoveredBreakdown.blocked)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Fallback Opus 4.8:</span>
-                      <span className="font-semibold text-neutral-800 font-mono">
-                        {formatPercent(hoveredBreakdown.fallbackOpus48)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Fallback Opus 5:</span>
-                      <span className="font-semibold text-neutral-800 font-mono">
-                        {formatPercent(hoveredBreakdown.fallbackOpus5)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Coding Agent Index:</span>
-                      <span className="font-semibold text-neutral-800 font-mono">
-                        {hoveredModel.indexScore}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+            )}
+          </div>
 
           {/* ── Notes footer ── */}
           <div className="mt-6">

@@ -6,7 +6,8 @@ import {
   type CodingAgentModelItem,
 } from "../data/codingAgentBenchmarks";
 import { ChartModelLabels } from "../ui/ChartModelLabels";
-import { chartLabelSlotWidth } from "../ui/chartModelLabelLayout";
+import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
+import { useChartContainerWidth } from "../ui/useChartContainerWidth";
 import { ModelsFilterControl } from "../ui/ChartCardControls";
 
 type CostTab = "costToRun" | "costDistribution" | "totalCost";
@@ -66,8 +67,8 @@ const BASELINE_Y = 198;
 const MAX_BAR_HEIGHT = 145;
 const COST_MAX_USD = 16;
 const FOLD_SIZE = 10;
-const SVG_MIN_WIDTH = 1140;
 const COST_CHART_PAGE_SIZE = 9;
+const COST_CHART_MIN_SLOT_WIDTH = 112;
 
 const formatUsd = (value: number): string => `$${value.toFixed(2)}`;
 const formatTotalUsd = (value: number): string => `$${Math.round(value).toLocaleString("en-US")}`;
@@ -113,6 +114,13 @@ export const CostChartCard: React.FC = () => {
   const [page, setPage] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const chartWidth = useChartContainerWidth(chartRef);
+  const { pageSize, svgWidth: SVG_TOTAL_WIDTH } = computeResponsiveBarChartLayout(
+    chartWidth,
+    COST_CHART_PAGE_SIZE,
+    COST_CHART_MIN_SLOT_WIDTH
+  );
 
   const chartModels = useMemo(
     () =>
@@ -152,12 +160,12 @@ export const CostChartCard: React.FC = () => {
     return Math.ceil(rawMax / step) * step;
   }, [totalCostRows]);
 
-  const pageCount = Math.max(1, Math.ceil(chartModels.length / COST_CHART_PAGE_SIZE));
+  const pageCount = Math.max(1, Math.ceil(chartModels.length / pageSize));
   const safePage = Math.min(page, pageCount - 1);
-  const pageStart = safePage * COST_CHART_PAGE_SIZE;
-  const pageModels = chartModels.slice(pageStart, pageStart + COST_CHART_PAGE_SIZE);
-  const pageDistributionRows = distributionRows.slice(pageStart, pageStart + COST_CHART_PAGE_SIZE);
-  const pageTotalCostRows = totalCostRows.slice(pageStart, pageStart + COST_CHART_PAGE_SIZE);
+  const pageStart = safePage * pageSize;
+  const pageModels = chartModels.slice(pageStart, pageStart + pageSize);
+  const pageDistributionRows = distributionRows.slice(pageStart, pageStart + pageSize);
+  const pageTotalCostRows = totalCostRows.slice(pageStart, pageStart + pageSize);
 
   React.useEffect(() => setPage(0), [activeTab, selectedModelIds]);
 
@@ -167,12 +175,8 @@ export const CostChartCard: React.FC = () => {
     );
   };
 
-  const slotWidth = Math.max(
-    chartLabelSlotWidth(pageModels),
-    SVG_MIN_WIDTH / Math.max(1, pageModels.length)
-  );
-  const SVG_TOTAL_WIDTH = slotWidth * Math.max(1, pageModels.length);
-  const barWidth = Math.min(46, Math.max(36, slotWidth - 28));
+  const slotWidth = SVG_TOTAL_WIDTH / Math.max(1, pageModels.length);
+  const barWidth = Math.min(46, Math.max(28, slotWidth - 28));
 
   const header = TAB_HEADERS[activeTab];
   const hasEstimatedCost = chartModels.some((model) => (model.costDisplay ?? "").includes("*"));
@@ -211,7 +215,7 @@ export const CostChartCard: React.FC = () => {
     <svg
       viewBox={`0 0 ${SVG_TOTAL_WIDTH} ${SVG_HEIGHT}`}
       className="block w-full overflow-visible select-none"
-      style={{ height: SVG_HEIGHT, minWidth: SVG_TOTAL_WIDTH }}
+      style={{ height: SVG_HEIGHT, width: SVG_TOTAL_WIDTH }}
       preserveAspectRatio="none"
     >
       <defs>
@@ -311,7 +315,7 @@ export const CostChartCard: React.FC = () => {
     <svg
       viewBox={`0 0 ${SVG_TOTAL_WIDTH} ${SVG_HEIGHT}`}
       className="block w-full overflow-visible select-none"
-      style={{ height: SVG_HEIGHT, minWidth: SVG_TOTAL_WIDTH }}
+      style={{ height: SVG_HEIGHT, width: SVG_TOTAL_WIDTH }}
       preserveAspectRatio="none"
     >
       {/* Baseline */}
@@ -461,174 +465,176 @@ export const CostChartCard: React.FC = () => {
           </div>
 
           {/* ── Charts ── */}
-          {chartModels.length === 0 ? (
-            <div className="flex items-center justify-center h-[320px]">
-              <p className="text-[13px] text-neutral-500">
-                {selectedModelIds.length === 0
-                  ? "No models selected."
-                  : "Cost measurements are unavailable for the selected models."}
-              </p>
-            </div>
-          ) : (
-            <div className="w-full overflow-x-auto no-scrollbar">
-              {activeTab === "costToRun" &&
-                renderBarChart(
-                  pageModels.map((model) => ({
-                    model,
-                    value: model.costUsd ?? 0,
-                    label: model.costDisplay ?? formatUsd(model.costUsd ?? 0),
-                  })),
-                  Math.max(COST_MAX_USD, ...chartModels.map((m) => m.costUsd ?? 0)),
-                  "cost-clip",
-                  12.5,
-                  true
+          <div ref={chartRef} className="w-full">
+            {chartModels.length === 0 ? (
+              <div className="flex items-center justify-center h-[320px]">
+                <p className="text-[13px] text-neutral-500">
+                  {selectedModelIds.length === 0
+                    ? "No models selected."
+                    : "Cost measurements are unavailable for the selected models."}
+                </p>
+              </div>
+            ) : (
+              <div className="w-full">
+                {activeTab === "costToRun" &&
+                  renderBarChart(
+                    pageModels.map((model) => ({
+                      model,
+                      value: model.costUsd ?? 0,
+                      label: model.costDisplay ?? formatUsd(model.costUsd ?? 0),
+                    })),
+                    Math.max(COST_MAX_USD, ...chartModels.map((m) => m.costUsd ?? 0)),
+                    "cost-clip",
+                    12.5,
+                    true
+                  )}
+
+                {activeTab === "costDistribution" && renderDistributionChart()}
+
+                {activeTab === "totalCost" &&
+                  renderBarChart(
+                    pageTotalCostRows.map(({ model, total }) => ({
+                      model,
+                      value: total,
+                      label: formatTotalUsd(total),
+                    })),
+                    totalCostMax,
+                    "cost-total-clip",
+                    11.5,
+                    false
+                  )}
+
+                {/* Interactive Tooltip Card */}
+                {hoveredModel && tooltipPos && (
+                  <div
+                    className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
+                    style={{
+                      left: `${Math.min(
+                        (containerRef.current?.clientWidth || 900) - 260,
+                        Math.max(20, tooltipPos.x - 120)
+                      )}px`,
+                      top: `${Math.max(20, tooltipPos.y - 130)}px`,
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
+                      <span className="text-[13px] font-bold text-neutral-900 leading-snug">
+                        {hoveredModel.agentName}
+                      </span>
+                      <span className="text-[11.5px] text-neutral-400 font-mono">
+                        {hoveredModel.creatorName}
+                      </span>
+                    </div>
+
+                    <div className="text-[12px] font-medium text-neutral-700 mt-1">
+                      {hoveredModel.name}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
+                      {activeTab === "costDistribution" ? (
+                        (() => {
+                          const percentiles = costPercentilesFor(hoveredModel);
+                          return (
+                            <>
+                              <div className="flex items-center justify-between">
+                                <span className="text-neutral-500">Median Cost:</span>
+                                <span className="font-bold text-neutral-900 font-mono text-sm">
+                                  {formatUsd(percentiles.p50)}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-neutral-500">P5:</span>
+                                <span className="font-semibold text-neutral-800 font-mono">
+                                  {formatUsd(percentiles.p5)}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-neutral-500">P95:</span>
+                                <span className="font-semibold text-neutral-800 font-mono">
+                                  {formatUsd(percentiles.p95)}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-neutral-500">Average:</span>
+                                <span className="font-semibold text-neutral-800 font-mono">
+                                  {hoveredModel.costDisplay ?? formatUsd(hoveredModel.costUsd ?? 0)}
+                                </span>
+                              </div>
+                            </>
+                          );
+                        })()
+                      ) : (
+                        <>
+                          <div className="flex items-center justify-between">
+                            <span className="text-neutral-500">
+                              {activeTab === "totalCost" ? "Total Cost:" : "Cost per Task:"}
+                            </span>
+                            <span className="font-bold text-neutral-900 font-mono text-sm">
+                              {activeTab === "totalCost"
+                                ? formatTotalUsd((hoveredModel.costUsd ?? 0) * TOTAL_INDEX_TASKS)
+                                : (hoveredModel.costDisplay ??
+                                  formatUsd(hoveredModel.costUsd ?? 0))}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-neutral-500">
+                              {activeTab === "totalCost" ? "Tasks:" : "Coding Agent Index:"}
+                            </span>
+                            <span className="font-semibold text-neutral-800 font-mono">
+                              {activeTab === "totalCost"
+                                ? TOTAL_INDEX_TASKS
+                                : hoveredModel.indexScore}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-neutral-500">
+                              {activeTab === "totalCost" ? "Cost per Task:" : "Execution Time:"}
+                            </span>
+                            <span className="font-semibold text-neutral-800 font-mono">
+                              {activeTab === "totalCost"
+                                ? (hoveredModel.costDisplay ?? formatUsd(hoveredModel.costUsd ?? 0))
+                                : hoveredModel.timeDisplay}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 )}
 
-              {activeTab === "costDistribution" && renderDistributionChart()}
-
-              {activeTab === "totalCost" &&
-                renderBarChart(
-                  pageTotalCostRows.map(({ model, total }) => ({
-                    model,
-                    value: total,
-                    label: formatTotalUsd(total),
-                  })),
-                  totalCostMax,
-                  "cost-total-clip",
-                  11.5,
-                  false
+                {pageCount > 1 && (
+                  <div className="flex items-center justify-between gap-4 mt-5 text-[12px] text-neutral-500">
+                    <span className="tabular-nums">
+                      Showing {pageStart + 1}–{Math.min(pageStart + pageSize, chartModels.length)}{" "}
+                      of {chartModels.length} measured configurations
+                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="Previous cost chart page"
+                        disabled={safePage === 0}
+                        onClick={() => setPage(safePage - 1)}
+                        className="p-1 text-neutral-400 hover:text-neutral-900 disabled:opacity-35 disabled:cursor-default cursor-pointer"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <span className="min-w-[2.5rem] text-center tabular-nums">
+                        {safePage + 1} / {pageCount}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Next cost chart page"
+                        disabled={safePage >= pageCount - 1}
+                        onClick={() => setPage(safePage + 1)}
+                        className="p-1 text-neutral-600 hover:text-neutral-900 disabled:opacity-35 disabled:cursor-default cursor-pointer"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  </div>
                 )}
-
-              {/* Interactive Tooltip Card */}
-              {hoveredModel && tooltipPos && (
-                <div
-                  className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
-                  style={{
-                    left: `${Math.min(
-                      (containerRef.current?.clientWidth || 900) - 260,
-                      Math.max(20, tooltipPos.x - 120)
-                    )}px`,
-                    top: `${Math.max(20, tooltipPos.y - 130)}px`,
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
-                    <span className="text-[13px] font-bold text-neutral-900 leading-snug">
-                      {hoveredModel.agentName}
-                    </span>
-                    <span className="text-[11.5px] text-neutral-400 font-mono">
-                      {hoveredModel.creatorName}
-                    </span>
-                  </div>
-
-                  <div className="text-[12px] font-medium text-neutral-700 mt-1">
-                    {hoveredModel.name}
-                  </div>
-
-                  <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
-                    {activeTab === "costDistribution" ? (
-                      (() => {
-                        const percentiles = costPercentilesFor(hoveredModel);
-                        return (
-                          <>
-                            <div className="flex items-center justify-between">
-                              <span className="text-neutral-500">Median Cost:</span>
-                              <span className="font-bold text-neutral-900 font-mono text-sm">
-                                {formatUsd(percentiles.p50)}
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-neutral-500">P5:</span>
-                              <span className="font-semibold text-neutral-800 font-mono">
-                                {formatUsd(percentiles.p5)}
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-neutral-500">P95:</span>
-                              <span className="font-semibold text-neutral-800 font-mono">
-                                {formatUsd(percentiles.p95)}
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-neutral-500">Average:</span>
-                              <span className="font-semibold text-neutral-800 font-mono">
-                                {hoveredModel.costDisplay ?? formatUsd(hoveredModel.costUsd ?? 0)}
-                              </span>
-                            </div>
-                          </>
-                        );
-                      })()
-                    ) : (
-                      <>
-                        <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">
-                            {activeTab === "totalCost" ? "Total Cost:" : "Cost per Task:"}
-                          </span>
-                          <span className="font-bold text-neutral-900 font-mono text-sm">
-                            {activeTab === "totalCost"
-                              ? formatTotalUsd((hoveredModel.costUsd ?? 0) * TOTAL_INDEX_TASKS)
-                              : (hoveredModel.costDisplay ?? formatUsd(hoveredModel.costUsd ?? 0))}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">
-                            {activeTab === "totalCost" ? "Tasks:" : "Coding Agent Index:"}
-                          </span>
-                          <span className="font-semibold text-neutral-800 font-mono">
-                            {activeTab === "totalCost"
-                              ? TOTAL_INDEX_TASKS
-                              : hoveredModel.indexScore}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">
-                            {activeTab === "totalCost" ? "Cost per Task:" : "Execution Time:"}
-                          </span>
-                          <span className="font-semibold text-neutral-800 font-mono">
-                            {activeTab === "totalCost"
-                              ? (hoveredModel.costDisplay ?? formatUsd(hoveredModel.costUsd ?? 0))
-                              : hoveredModel.timeDisplay}
-                          </span>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {pageCount > 1 && (
-                <div className="flex items-center justify-between gap-4 mt-5 text-[12px] text-neutral-500">
-                  <span className="tabular-nums">
-                    Showing {pageStart + 1}–
-                    {Math.min(pageStart + COST_CHART_PAGE_SIZE, chartModels.length)} of{" "}
-                    {chartModels.length} measured configurations
-                  </span>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label="Previous cost chart page"
-                      disabled={safePage === 0}
-                      onClick={() => setPage(safePage - 1)}
-                      className="p-1 text-neutral-400 hover:text-neutral-900 disabled:opacity-35 disabled:cursor-default cursor-pointer"
-                    >
-                      <ChevronLeft size={18} />
-                    </button>
-                    <span className="min-w-[2.5rem] text-center tabular-nums">
-                      {safePage + 1} / {pageCount}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="Next cost chart page"
-                      disabled={safePage >= pageCount - 1}
-                      onClick={() => setPage(safePage + 1)}
-                      className="p-1 text-neutral-600 hover:text-neutral-900 disabled:opacity-35 disabled:cursor-default cursor-pointer"
-                    >
-                      <ChevronRight size={18} />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
 
           {/* ── Asterisk footnote ── */}
           {activeTab === "costToRun" && hasEstimatedCost && (

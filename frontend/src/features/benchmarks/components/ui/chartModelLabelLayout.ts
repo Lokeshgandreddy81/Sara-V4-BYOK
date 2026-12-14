@@ -56,4 +56,26 @@ export const chartLabelSlotWidth = (models: CodingAgentModelItem[]): number =>
     )
   );
 
+export interface ResponsiveBarChartLayout {
+  pageSize: number;
+  svgWidth: number;
+}
+
+/**
+ * Computes responsive bar-chart page size and SVG width so bars always fit inside
+ * the card container without horizontal overflow or cut-off edge columns.
+ */
+export function computeResponsiveBarChartLayout(
+  containerWidth: number,
+  maxPageSize: number,
+  minSlotWidth = 112
+): ResponsiveBarChartLayout {
+  const safeWidth = Math.max(240, Math.round(containerWidth));
+  const pageSize = Math.max(2, Math.min(maxPageSize, Math.floor(safeWidth / minSlotWidth)));
+  return {
+    pageSize,
+    svgWidth: safeWidth,
+  };
+}
+
 export { AGENT_LOGO_GAP, AGENT_LOGO_SIZE, AGENT_NAME_FONT_SIZE, BASELINE_Y };

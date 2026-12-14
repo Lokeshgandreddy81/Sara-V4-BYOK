@@ -6,9 +6,12 @@ import {
   filterCodingAgentTokenUsageModels,
 } from "../data/codingAgentTokenUsage";
 import { ModelsFilterControl } from "../ui/ChartCardControls";
+import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
+import { useChartContainerWidth } from "../ui/useChartContainerWidth";
 import { getBenchmarkChartColor } from "../ui/creatorBranding";
 const MAX_TOTAL_TOKENS_M = 30;
 const TOKEN_USAGE_PAGE_SIZE = 8;
+const TOKEN_USAGE_MIN_SLOT_WIDTH = 112;
 
 const formatM = (value: number): string => {
   if (value < 1) return `${Math.round(value * 1000)}k`;
@@ -32,17 +35,21 @@ export const TokenUsageChartCard: React.FC = () => {
   const [page, setPage] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const chartWidth = useChartContainerWidth(chartRef);
+  const { pageSize, svgWidth: SVG_TOTAL_WIDTH } = computeResponsiveBarChartLayout(
+    chartWidth,
+    TOKEN_USAGE_PAGE_SIZE,
+    TOKEN_USAGE_MIN_SLOT_WIDTH
+  );
 
   const chartModels = useMemo(
     () => filterCodingAgentTokenUsageModels(CODING_AGENT_TOKEN_USAGE_MODELS, selectedModelIds),
     [selectedModelIds]
   );
-  const pageCount = Math.max(1, Math.ceil(chartModels.length / TOKEN_USAGE_PAGE_SIZE));
+  const pageCount = Math.max(1, Math.ceil(chartModels.length / pageSize));
   const safePage = Math.min(page, pageCount - 1);
-  const pageModels = chartModels.slice(
-    safePage * TOKEN_USAGE_PAGE_SIZE,
-    (safePage + 1) * TOKEN_USAGE_PAGE_SIZE
-  );
+  const pageModels = chartModels.slice(safePage * pageSize, (safePage + 1) * pageSize);
 
   useEffect(() => setPage(0), [selectedModelIds]);
 
@@ -51,17 +58,12 @@ export const TokenUsageChartCard: React.FC = () => {
     return Math.max(MAX_TOTAL_TOKENS_M, Math.ceil(maxObserved / 5) * 5);
   }, [chartModels]);
 
-  const SVG_TOTAL_WIDTH = Math.max(1140, pageModels.length * 100);
   const slotWidth = SVG_TOTAL_WIDTH / Math.max(1, pageModels.length);
-  const barWidth = Math.min(46, Math.max(36, slotWidth - 28));
+  const barWidth = Math.min(46, Math.max(28, slotWidth - 28));
 
   return (
     <div className="w-full max-w-[1560px] mx-auto font-sans">
-      <div
-        ref={containerRef}
-        className="w-full bg-white relative select-none overflow-x-auto"
-        data-mobile-horizontal-scroll="intentional"
-      >
+      <div ref={containerRef} className="w-full bg-white relative select-none">
         <div className="p-6 sm:p-10 lg:p-12">
           {/* ── Title, Subtitle & Action Controls Row ── */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 mb-8">
@@ -86,258 +88,262 @@ export const TokenUsageChartCard: React.FC = () => {
           </div>
 
           {/* ── Chart ── */}
-          {chartModels.length === 0 ? (
-            <div className="flex items-center justify-center h-[320px]">
-              <p className="text-[13px] text-neutral-500">
-                {selectedModelIds.length === 0
-                  ? "No models selected."
-                  : "No token measurements are available for the selected models."}
-              </p>
-            </div>
-          ) : (
-            <div className="w-full overflow-x-auto no-scrollbar">
-              <svg
-                role="img"
-                aria-labelledby="coding-agent-token-chart-title coding-agent-token-chart-description"
-                viewBox={`0 0 ${SVG_TOTAL_WIDTH} ${SVG_HEIGHT}`}
-                className="block w-full overflow-visible select-none"
-                style={{ height: SVG_HEIGHT, minWidth: SVG_TOTAL_WIDTH }}
-                preserveAspectRatio="none"
-              >
-                <title id="coding-agent-token-chart-title">Mean tokens per coding task</title>
-                <desc id="coding-agent-token-chart-description">
-                  Bar chart comparing the mean total tokens per task for selected coding-agent
-                  configurations. Exact values are available in the data table after the chart.
-                </desc>
-                <line
-                  x1={0}
-                  x2={SVG_TOTAL_WIDTH}
-                  y1={BASELINE_Y}
-                  y2={BASELINE_Y}
-                  stroke="#E5E5E5"
-                  strokeWidth={1}
-                />
-
-                {pageModels.map((model, index) => {
-                  const cx = index * slotWidth + slotWidth / 2;
-                  const bx = cx - barWidth / 2;
-
-                  const totalHeight = (model.totalTokens / effectiveMaxTokens) * MAX_BAR_HEIGHT;
-                  const topY = BASELINE_Y - totalHeight;
-
-                  return (
-                    <g key={model.id}>
-                      <rect
-                        x={bx}
-                        y={topY}
-                        width={barWidth}
-                        height={totalHeight}
-                        rx={2.5}
-                        fill={getBenchmarkChartColor(model.modelColor)}
-                      />
-
-                      <text
-                        x={cx}
-                        y={totalHeight >= 20 ? topY + Math.min(20, totalHeight / 2 + 4) : topY - 7}
-                        textAnchor="middle"
-                        fill={totalHeight >= 20 ? "#FFFFFF" : "#404040"}
-                        fontSize={11.5}
-                        fontWeight={600}
-                        className="select-none font-sans tabular-nums pointer-events-none"
-                      >
-                        {formatM(model.totalTokens)}
-                      </text>
-
-                      {/* ── Labels below Baseline ── */}
-
-                      {/* Line 1: Agent Name */}
-                      <text
-                        x={cx}
-                        y={BASELINE_Y + 19}
-                        textAnchor="middle"
-                        fill="#0F172A"
-                        fontSize={11.5}
-                        fontWeight={600}
-                        className="select-none font-sans pointer-events-none"
-                      >
-                        {model.agentName}
-                      </text>
-
-                      {/* Line 2: Model Name line 1 */}
-                      <text
-                        x={cx}
-                        y={BASELINE_Y + 34}
-                        textAnchor="middle"
-                        fill="#334155"
-                        fontSize={11}
-                        fontWeight={500}
-                        className="select-none font-sans pointer-events-none"
-                      >
-                        {model.modelLines[0] || ""}
-                      </text>
-
-                      {/* Line 3: Model Name line 2 */}
-                      {model.modelLines[1] && (
-                        <text
-                          x={cx}
-                          y={BASELINE_Y + 48}
-                          textAnchor="middle"
-                          fill="#64748B"
-                          fontSize={10.5}
-                          fontWeight={400}
-                          className="select-none font-sans pointer-events-none"
-                        >
-                          {model.modelLines[1]}
-                        </text>
-                      )}
-
-                      {/* Line 4: Model Name line 3 */}
-                      {model.modelLines[2] && (
-                        <text
-                          x={cx}
-                          y={BASELINE_Y + 62}
-                          textAnchor="middle"
-                          fill="#94A3B8"
-                          fontSize={10}
-                          fontWeight={400}
-                          className="select-none font-sans pointer-events-none"
-                        >
-                          {model.modelLines[2]}
-                        </text>
-                      )}
-
-                      {/* Provider */}
-                      {model.providerDisplay && (
-                        <text
-                          x={cx}
-                          y={BASELINE_Y + 34 + 14 * model.modelLines.length}
-                          textAnchor="middle"
-                          fill="#94A3B8"
-                          fontSize={10}
-                          fontWeight={400}
-                          className="select-none font-sans pointer-events-none"
-                        >
-                          {model.providerDisplay}
-                        </text>
-                      )}
-
-                      {/* Full column invisible hover hit area */}
-                      <rect
-                        x={index * slotWidth}
-                        y={0}
-                        width={slotWidth}
-                        height={SVG_HEIGHT}
-                        fill="transparent"
-                        className="cursor-pointer"
-                        onMouseEnter={(e) => {
-                          const rect = containerRef.current?.getBoundingClientRect();
-                          const clientRect = e.currentTarget.getBoundingClientRect();
-                          if (rect) {
-                            setTooltipPos({
-                              x: clientRect.left - rect.left + clientRect.width / 2,
-                              y: clientRect.top - rect.top + topY,
-                            });
-                          }
-                          setHoveredModel(model);
-                        }}
-                        onMouseLeave={() => {
-                          setHoveredModel(null);
-                          setTooltipPos(null);
-                        }}
-                      />
-                    </g>
-                  );
-                })}
-              </svg>
-
-              {pageCount > 1 && (
-                <div className="mt-5 flex items-center justify-end gap-2 text-sm text-neutral-600">
-                  <button
-                    type="button"
-                    aria-label="Previous Token Usage results"
-                    disabled={safePage === 0}
-                    onClick={() => setPage(safePage - 1)}
-                    className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
-                  <span className="tabular-nums">
-                    {safePage + 1} / {pageCount}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Next Token Usage results"
-                    disabled={safePage >= pageCount - 1}
-                    onClick={() => setPage(safePage + 1)}
-                    className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              )}
-
-              <table className="sr-only">
-                <caption>
-                  Mean total tokens per task for the selected coding-agent configurations
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Agent</th>
-                    <th scope="col">Configuration</th>
-                    <th scope="col">Mean total tokens per task</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {chartModels.map((model) => (
-                    <tr key={model.id}>
-                      <th scope="row">{model.agentName}</th>
-                      <td>{model.name}</td>
-                      <td>{Math.round(model.totalTokens * 1_000_000)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-
-              {/* Interactive Tooltip Card */}
-              {hoveredModel && tooltipPos && (
-                <div
-                  className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
-                  style={{
-                    left: `${Math.min(
-                      (containerRef.current?.clientWidth || 900) - 260,
-                      Math.max(20, tooltipPos.x - 120)
-                    )}px`,
-                    top: `${Math.max(20, tooltipPos.y - 130)}px`,
-                  }}
+          <div ref={chartRef} className="w-full">
+            {chartModels.length === 0 ? (
+              <div className="flex items-center justify-center h-[320px]">
+                <p className="text-[13px] text-neutral-500">
+                  {selectedModelIds.length === 0
+                    ? "No models selected."
+                    : "No token measurements are available for the selected models."}
+                </p>
+              </div>
+            ) : (
+              <div className="w-full">
+                <svg
+                  role="img"
+                  aria-labelledby="coding-agent-token-chart-title coding-agent-token-chart-description"
+                  viewBox={`0 0 ${SVG_TOTAL_WIDTH} ${SVG_HEIGHT}`}
+                  className="block w-full overflow-visible select-none"
+                  style={{ height: SVG_HEIGHT, width: SVG_TOTAL_WIDTH }}
+                  preserveAspectRatio="none"
                 >
-                  <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
-                    <span className="text-[13px] font-bold text-neutral-900 leading-snug">
-                      {hoveredModel.agentName}
-                    </span>
-                    <span className="text-[11.5px] text-neutral-400 font-mono">
-                      {hoveredModel.creatorName}
-                    </span>
-                  </div>
+                  <title id="coding-agent-token-chart-title">Mean tokens per coding task</title>
+                  <desc id="coding-agent-token-chart-description">
+                    Bar chart comparing the mean total tokens per task for selected coding-agent
+                    configurations. Exact values are available in the data table after the chart.
+                  </desc>
+                  <line
+                    x1={0}
+                    x2={SVG_TOTAL_WIDTH}
+                    y1={BASELINE_Y}
+                    y2={BASELINE_Y}
+                    stroke="#E5E5E5"
+                    strokeWidth={1}
+                  />
 
-                  <div className="text-[12px] font-medium text-neutral-700 mt-1">
-                    {hoveredModel.name}
-                  </div>
+                  {pageModels.map((model, index) => {
+                    const cx = index * slotWidth + slotWidth / 2;
+                    const bx = cx - barWidth / 2;
 
-                  <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-500">Total Tokens:</span>
-                      <span className="font-bold text-neutral-900 font-mono tabular-nums text-sm">
-                        {formatM(hoveredModel.totalTokens)}
+                    const totalHeight = (model.totalTokens / effectiveMaxTokens) * MAX_BAR_HEIGHT;
+                    const topY = BASELINE_Y - totalHeight;
+
+                    return (
+                      <g key={model.id}>
+                        <rect
+                          x={bx}
+                          y={topY}
+                          width={barWidth}
+                          height={totalHeight}
+                          rx={2.5}
+                          fill={getBenchmarkChartColor(model.modelColor)}
+                        />
+
+                        <text
+                          x={cx}
+                          y={
+                            totalHeight >= 20 ? topY + Math.min(20, totalHeight / 2 + 4) : topY - 7
+                          }
+                          textAnchor="middle"
+                          fill={totalHeight >= 20 ? "#FFFFFF" : "#404040"}
+                          fontSize={11.5}
+                          fontWeight={600}
+                          className="select-none font-sans tabular-nums pointer-events-none"
+                        >
+                          {formatM(model.totalTokens)}
+                        </text>
+
+                        {/* ── Labels below Baseline ── */}
+
+                        {/* Line 1: Agent Name */}
+                        <text
+                          x={cx}
+                          y={BASELINE_Y + 19}
+                          textAnchor="middle"
+                          fill="#0F172A"
+                          fontSize={11.5}
+                          fontWeight={600}
+                          className="select-none font-sans pointer-events-none"
+                        >
+                          {model.agentName}
+                        </text>
+
+                        {/* Line 2: Model Name line 1 */}
+                        <text
+                          x={cx}
+                          y={BASELINE_Y + 34}
+                          textAnchor="middle"
+                          fill="#334155"
+                          fontSize={11}
+                          fontWeight={500}
+                          className="select-none font-sans pointer-events-none"
+                        >
+                          {model.modelLines[0] || ""}
+                        </text>
+
+                        {/* Line 3: Model Name line 2 */}
+                        {model.modelLines[1] && (
+                          <text
+                            x={cx}
+                            y={BASELINE_Y + 48}
+                            textAnchor="middle"
+                            fill="#64748B"
+                            fontSize={10.5}
+                            fontWeight={400}
+                            className="select-none font-sans pointer-events-none"
+                          >
+                            {model.modelLines[1]}
+                          </text>
+                        )}
+
+                        {/* Line 4: Model Name line 3 */}
+                        {model.modelLines[2] && (
+                          <text
+                            x={cx}
+                            y={BASELINE_Y + 62}
+                            textAnchor="middle"
+                            fill="#94A3B8"
+                            fontSize={10}
+                            fontWeight={400}
+                            className="select-none font-sans pointer-events-none"
+                          >
+                            {model.modelLines[2]}
+                          </text>
+                        )}
+
+                        {/* Provider */}
+                        {model.providerDisplay && (
+                          <text
+                            x={cx}
+                            y={BASELINE_Y + 34 + 14 * model.modelLines.length}
+                            textAnchor="middle"
+                            fill="#94A3B8"
+                            fontSize={10}
+                            fontWeight={400}
+                            className="select-none font-sans pointer-events-none"
+                          >
+                            {model.providerDisplay}
+                          </text>
+                        )}
+
+                        {/* Full column invisible hover hit area */}
+                        <rect
+                          x={index * slotWidth}
+                          y={0}
+                          width={slotWidth}
+                          height={SVG_HEIGHT}
+                          fill="transparent"
+                          className="cursor-pointer"
+                          onMouseEnter={(e) => {
+                            const rect = containerRef.current?.getBoundingClientRect();
+                            const clientRect = e.currentTarget.getBoundingClientRect();
+                            if (rect) {
+                              setTooltipPos({
+                                x: clientRect.left - rect.left + clientRect.width / 2,
+                                y: clientRect.top - rect.top + topY,
+                              });
+                            }
+                            setHoveredModel(model);
+                          }}
+                          onMouseLeave={() => {
+                            setHoveredModel(null);
+                            setTooltipPos(null);
+                          }}
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                {pageCount > 1 && (
+                  <div className="mt-5 flex items-center justify-end gap-2 text-sm text-neutral-600">
+                    <button
+                      type="button"
+                      aria-label="Previous Token Usage results"
+                      disabled={safePage === 0}
+                      onClick={() => setPage(safePage - 1)}
+                      className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <span className="tabular-nums">
+                      {safePage + 1} / {pageCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Next Token Usage results"
+                      disabled={safePage >= pageCount - 1}
+                      onClick={() => setPage(safePage + 1)}
+                      className="p-1.5 text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                )}
+
+                <table className="sr-only top-0 left-0">
+                  <caption>
+                    Mean total tokens per task for the selected coding-agent configurations
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Agent</th>
+                      <th scope="col">Configuration</th>
+                      <th scope="col">Mean total tokens per task</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {chartModels.map((model) => (
+                      <tr key={model.id}>
+                        <th scope="row">{model.agentName}</th>
+                        <td>{model.name}</td>
+                        <td>{Math.round(model.totalTokens * 1_000_000)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                {/* Interactive Tooltip Card */}
+                {hoveredModel && tooltipPos && (
+                  <div
+                    className="absolute z-50 bg-white border border-neutral-200/80 p-3.5 shadow-xl pointer-events-none transition-all duration-75 min-w-[240px]"
+                    style={{
+                      left: `${Math.min(
+                        (containerRef.current?.clientWidth || 900) - 260,
+                        Math.max(20, tooltipPos.x - 120)
+                      )}px`,
+                      top: `${Math.max(20, tooltipPos.y - 130)}px`,
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-1.5">
+                      <span className="text-[13px] font-bold text-neutral-900 leading-snug">
+                        {hoveredModel.agentName}
+                      </span>
+                      <span className="text-[11.5px] text-neutral-400 font-mono">
+                        {hoveredModel.creatorName}
                       </span>
                     </div>
-                    <span className="text-[10.5px] text-neutral-400">
-                      Artificial Analysis · mean per task
-                    </span>
+
+                    <div className="text-[12px] font-medium text-neutral-700 mt-1">
+                      {hoveredModel.name}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 mt-2.5 text-[11.5px] pt-1.5 border-t border-neutral-100">
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-500">Total Tokens:</span>
+                        <span className="font-bold text-neutral-900 font-mono tabular-nums text-sm">
+                          {formatM(hoveredModel.totalTokens)}
+                        </span>
+                      </div>
+                      <span className="text-[10.5px] text-neutral-400">
+                        Artificial Analysis · mean per task
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          )}
+                )}
+              </div>
+            )}
+          </div>
 
           {/* ── Source and methodology ── */}
           <div className="mt-6">
