@@ -80,7 +80,10 @@ import { AppError } from "../../../platform/errors/errors.js";
 import { getRequestIdentity } from "../../../platform/auth/identity.js";
 import { checkAdminAccess } from "../../../platform/auth/adminAuth.js";
 import { CredentialDecryptionError } from "../../credentials/application/credentialVault.js";
-import { loadPriorSwarmContext } from "../application/priorSwarmDigest.js";
+import {
+  extractPriorSwarmContextFromConversation,
+  loadPriorSwarmContext,
+} from "../application/priorSwarmDigest.js";
 import {
   cancelActiveSwarmAgent,
   messageActiveSwarmAgent,
@@ -527,6 +530,24 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
   }
 }
 
+function configureSseResponse(res: Response): void {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
+  res.socket?.setNoDelay?.(true);
+  res.flushHeaders();
+}
+
+function safeWriteSse(res: Response, chunk: string): void {
+  if (res.destroyed || res.writableEnded) return;
+  try {
+    res.write(chunk);
+  } catch {
+    // Ignore EPIPE / reset errors when the peer closes mid-write.
+  }
+}
+
 export async function handleChatStream(
   req: Request,
   res: Response,
@@ -561,30 +582,34 @@ export async function handleChatStream(
 
   let credential: Awaited<ReturnType<typeof resolveRequestProviderCredential>>;
   let priorSwarmContext: Awaited<ReturnType<typeof loadPriorSwarmContext>> = { threads: [] };
+  let crossProviderFallbacks: Awaited<ReturnType<typeof resolveCrossProviderFallbackCredentials>> =
+    [];
   try {
-    payload = await resolveStoredChatImages(req, res, payload);
+    const [resolvedPayload, ownedConversation, resolvedCredential, resolvedFallbacks] =
+      await Promise.all([
+        resolveStoredChatImages(req, res, payload),
+        req.principal?.uid && payload.conversationId
+          ? new ConversationRepository().get(req.principal.uid, payload.conversationId)
+          : Promise.resolve(undefined),
+        resolveRequestProviderCredential(req, payload),
+        resolveCrossProviderFallbackCredentials(req, payload),
+      ]);
+    payload = resolvedPayload;
     if (earlyAbortController.signal.aborted) {
       activeRun?.unregister();
       if (!res.destroyed && !res.writableEnded) res.status(499).end();
       return;
     }
     if (req.principal?.uid && payload.conversationId) {
-      const owned = await new ConversationRepository().get(
-        req.principal.uid,
-        payload.conversationId
-      );
-      if (!owned) {
+      if (!ownedConversation) {
         activeRun?.unregister();
         res.status(404).json({ error: "Conversation not found.", requestId: req.id });
         return;
       }
+      priorSwarmContext = extractPriorSwarmContextFromConversation(ownedConversation);
     }
-    credential = await resolveRequestProviderCredential(req, payload);
-    priorSwarmContext = await loadPriorSwarmContext(
-      new ConversationRepository(),
-      req.principal?.uid,
-      payload.conversationId
-    );
+    credential = resolvedCredential;
+    crossProviderFallbacks = resolvedFallbacks;
   } catch (error: unknown) {
     activeRun?.unregister();
     logEvent("ERROR /api/chat/stream credential lookup", {
@@ -642,18 +667,7 @@ export async function handleChatStream(
     if (!res.destroyed && !res.writableEnded) res.status(499).end();
     return;
   }
-  const crossProviderFallbacks = await resolveCrossProviderFallbackCredentials(req, payload);
-  if (earlyAbortController.signal.aborted) {
-    activeRun?.unregister();
-    if (!res.destroyed && !res.writableEnded) res.status(499).end();
-    return;
-  }
-
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache, no-transform");
-  res.setHeader("Connection", "keep-alive");
-  res.setHeader("X-Accel-Buffering", "no");
-  res.flushHeaders();
+  configureSseResponse(res);
   let emittedAnyDelta = false;
   const rawPermissionMode = readHeaderValue(req, "x-sara-permission-mode")?.toLowerCase();
   const permissionMode: "ask" | "auto" = rawPermissionMode === "auto" ? "auto" : "ask";
@@ -685,7 +699,13 @@ export async function handleChatStream(
         ...(steerToken ? { steerToken } : {}),
       })
     : null;
+  const pingInterval = setInterval(() => {
+    safeWriteSse(res, ": ping\n\n");
+  }, 15000);
+  pingInterval.unref?.();
+
   res.on("close", () => {
+    clearInterval(pingInterval);
     if (res.writableEnded) return;
     // Decoupled runs survive browser disconnects/reloads and run to completion or explicit cancel.
     if (decoupledRun && replayStream) {
@@ -693,12 +713,6 @@ export async function handleChatStream(
     }
     abortController.abort();
   });
-
-  const pingInterval = setInterval(() => {
-    if (!res.destroyed && !res.writableEnded) {
-      res.write(": ping\n\n");
-    }
-  }, 15000);
 
   let fallbackEventSeq = 0;
   let lastRecordedSeq = 0;
@@ -716,9 +730,7 @@ export async function handleChatStream(
           : undefined;
       decoupledRun.updateProgress({ lastEventSeq: seq, ...(phase ? { phase } : {}) });
     }
-    if (!res.destroyed && !res.writableEnded) {
-      res.write(`id: ${seq}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
-    }
+    safeWriteSse(res, `id: ${seq}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
   };
 
   try {
@@ -979,9 +991,10 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
     Number.isSafeInteger(parsedLastEventId) && parsedLastEventId >= 0 ? parsedLastEventId : 0;
 
   const writeBufferedEvent = (event: { id: number; event: string; data: unknown }) => {
-    if (!res.destroyed && !res.writableEnded) {
-      res.write(`id: ${event.id}\nevent: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`);
-    }
+    safeWriteSse(
+      res,
+      `id: ${event.id}\nevent: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`
+    );
   };
 
   const pingRef: { timer?: ReturnType<typeof setInterval> } = {};
@@ -1011,11 +1024,7 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
   }
 
   const unsubscribe = outcome.unsubscribe;
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache, no-transform");
-  res.setHeader("Connection", "keep-alive");
-  res.setHeader("X-Accel-Buffering", "no");
-  res.flushHeaders();
+  configureSseResponse(res);
 
   for (const buffered of outcome.replayed) {
     writeBufferedEvent(buffered);
@@ -1027,10 +1036,9 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
   }
 
   pingRef.timer = setInterval(() => {
-    if (!res.destroyed && !res.writableEnded) {
-      res.write(": ping\n\n");
-    }
+    safeWriteSse(res, ": ping\n\n");
   }, 15000);
+  pingRef.timer.unref?.();
 
   res.on("close", () => {
     if (pingRef.timer) clearInterval(pingRef.timer);
@@ -1771,11 +1779,7 @@ export async function handleChapterChatStream(
   }
   if (!requireUserCredential(req, res, request, credential.apiKey)) return;
 
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache, no-transform");
-  res.setHeader("Connection", "keep-alive");
-  res.setHeader("X-Accel-Buffering", "no");
-  res.flushHeaders();
+  configureSseResponse(res);
 
   const abortController = new AbortController();
   const timeoutSignal = AbortSignal.timeout(CHAT_GENERATION_TIMEOUT_MS);
@@ -1785,15 +1789,12 @@ export async function handleChapterChatStream(
   });
 
   const pingInterval = setInterval(() => {
-    if (!res.destroyed && !res.writableEnded) {
-      res.write(": ping\n\n");
-    }
+    safeWriteSse(res, ": ping\n\n");
   }, 15000);
+  pingInterval.unref?.();
 
   const sendEvent = (event: string, data: unknown) => {
-    if (!res.destroyed && !res.writableEnded) {
-      res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
-    }
+    safeWriteSse(res, `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
   };
 
   sendEvent("phase", { phase: "thinking" });

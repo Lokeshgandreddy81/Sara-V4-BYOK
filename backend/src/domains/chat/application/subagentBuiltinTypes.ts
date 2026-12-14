@@ -521,14 +521,19 @@ async function createPlaywrightBrowserDriver(): Promise<BrowserSubagentDriver> {
     chromium?: {
       launch: (opts: { headless: boolean }) => Promise<{
         newPage: () => Promise<{
+          on: (event: string, listener: (arg: { dismiss: () => Promise<void> }) => void) => void;
           goto: (u: string, opts: { waitUntil: string; timeout: number }) => Promise<unknown>;
           title: () => Promise<string>;
           url: () => string;
           click: (s: string, opts: { timeout: number }) => Promise<void>;
           fill: (s: string, t: string, opts: { timeout: number }) => Promise<void>;
           setInputFiles: (s: string, files: string, opts: { timeout: number }) => Promise<void>;
-          innerText: (s: string) => Promise<string>;
-          screenshot: (opts: { path: string; fullPage: boolean }) => Promise<void>;
+          innerText: (s: string, opts?: { timeout?: number }) => Promise<string>;
+          screenshot: (opts: {
+            path: string;
+            fullPage: boolean;
+            timeout?: number;
+          }) => Promise<void>;
         }>;
         close: () => Promise<void>;
       }>;
@@ -541,28 +546,87 @@ async function createPlaywrightBrowserDriver(): Promise<BrowserSubagentDriver> {
 
   const browser = await pwModule.chromium.launch({ headless: true });
   const page = await browser.newPage();
+  // Auto-dismiss unexpected JS alert/confirm/prompt dialogs so websites cannot deadlock CDP.
+  page.on("dialog", (dialog) => {
+    void dialog.dismiss().catch(() => undefined);
+  });
+
+  const raceWithSignal = async <T>(
+    operation: Promise<T>,
+    signal: AbortSignal,
+    timeoutMs: number
+  ): Promise<T> => {
+    if (signal.aborted) {
+      throw new Error("Browser operation aborted.");
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        operation,
+        new Promise<never>((_resolve, reject) => {
+          const onAbort = () => reject(new Error("Browser operation aborted."));
+          signal.addEventListener("abort", onAbort, { once: true });
+          timer = setTimeout(() => {
+            signal.removeEventListener("abort", onAbort);
+            reject(new Error(`Browser operation timed out after ${timeoutMs}ms.`));
+          }, timeoutMs);
+          timer.unref?.();
+        }),
+      ]);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  };
 
   return {
-    async navigate(url) {
-      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 15_000 });
-      return { url: page.url(), title: await page.title() };
+    async navigate(url, signal) {
+      await raceWithSignal(
+        page.goto(url, { waitUntil: "domcontentloaded", timeout: 15_000 }),
+        signal,
+        16_000
+      );
+      const title = await raceWithSignal(
+        page.title().catch(() => ""),
+        signal,
+        5_000
+      );
+      return { url: page.url(), title };
     },
-    async click(selector) {
-      await page.click(selector, { timeout: 10_000 });
+    async click(selector, signal) {
+      await raceWithSignal(page.click(selector, { timeout: 10_000 }), signal, 11_000);
     },
-    async type(selector, text) {
-      await page.fill(selector, text, { timeout: 10_000 });
+    async type(selector, text, signal) {
+      await raceWithSignal(page.fill(selector, text, { timeout: 10_000 }), signal, 11_000);
     },
-    async uploadFile(selector, filePath) {
-      await page.setInputFiles(selector, filePath, { timeout: 10_000 });
+    async uploadFile(selector, filePath, signal) {
+      await raceWithSignal(
+        page.setInputFiles(selector, filePath, { timeout: 10_000 }),
+        signal,
+        11_000
+      );
     },
-    async snapshot() {
-      const text = (await page.innerText("body").catch(() => "")).slice(0, 6_000);
-      return { url: page.url(), title: await page.title(), text };
+    async snapshot(signal) {
+      const text = (
+        await raceWithSignal(
+          page.innerText("body", { timeout: 10_000 }).catch(() => ""),
+          signal,
+          11_000
+        )
+      ).slice(0, 6_000);
+      const title = await raceWithSignal(
+        page.title().catch(() => ""),
+        signal,
+        5_000
+      );
+      return { url: page.url(), title, text };
     },
-    async screenshot(destPath, fullPage) {
+    async screenshot(destPath, fullPage, signal) {
       await fs.mkdir(path.dirname(destPath), { recursive: true });
-      await page.screenshot({ path: destPath, fullPage });
+      await raceWithSignal(
+        page.screenshot({ path: destPath, fullPage, timeout: 15_000 }),
+        signal,
+        16_000
+      );
       const stat = await fs.stat(destPath);
       return { path: destPath, bytes: stat.size };
     },

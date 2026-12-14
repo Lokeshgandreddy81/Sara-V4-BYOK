@@ -26,8 +26,12 @@ function labelVisualFence(rawLanguage: string): { kind: "visual" | "code"; title
   return { kind: "code", title: `${clean.toUpperCase()} block` };
 }
 
+const turnDiffCache = new WeakMap<ChatMessage, TurnDiffItem[]>();
+
 export function extractTurnDiffs(message: ChatMessage): TurnDiffItem[] {
   if (message.role !== "assistant" || message.isStreaming) return [];
+  const cached = turnDiffCache.get(message);
+  if (cached) return cached;
 
   const items: TurnDiffItem[] = [];
   const seenTitles = new Set<string>();
@@ -88,6 +92,7 @@ export function extractTurnDiffs(message: ChatMessage): TurnDiffItem[] {
     }
   }
 
+  turnDiffCache.set(message, items);
   return items;
 }
 

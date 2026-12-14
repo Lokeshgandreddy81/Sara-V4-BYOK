@@ -34,7 +34,12 @@ export async function consumeAiSdkUiMessageStream(
   response: Response,
   onDelta: (delta: string) => void,
   onEvent: (event: StreamEvent) => void = () => undefined,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  options?: {
+    idleTimeoutMs?: number;
+    onActivity?: () => void;
+    createStallError?: () => Error;
+  }
 ): Promise<string> {
   if (!response.body) throw new Error("Chat service did not return a response stream.");
   if (signal?.aborted) {
@@ -164,29 +169,61 @@ export async function consumeAiSdkUiMessageStream(
     // Tool, reasoning, source, and unknown data parts are deliberately not rendered or executed.
   };
 
+  const idleTimeoutMs = options?.idleTimeoutMs ?? 0;
+  const readNextChunk = (): Promise<ReadableStreamReadResult<Uint8Array>> => {
+    if (!signal && !(idleTimeoutMs > 0)) return reader.read();
+    if (signal?.aborted) {
+      return Promise.reject(new DOMException("Aborted", "AbortError"));
+    }
+    return new Promise<ReadableStreamReadResult<Uint8Array>>((resolve, reject) => {
+      let settled = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const cleanup = () => {
+        if (timer !== undefined) clearTimeout(timer);
+        signal?.removeEventListener("abort", onAbort);
+      };
+      const onAbort = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new DOMException("Aborted", "AbortError"));
+      };
+      if (idleTimeoutMs > 0) {
+        timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(
+            options?.createStallError?.() ??
+              new Error("Stream stalled with no data or heartbeat received.")
+          );
+        }, idleTimeoutMs);
+      }
+      signal?.addEventListener("abort", onAbort, { once: true });
+      reader.read().then(
+        (result) => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve(result);
+        },
+        (err) => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(err);
+        }
+      );
+    });
+  };
+
   let completed = false;
   try {
     while (true) {
-      const { value, done } = signal
-        ? await new Promise<ReadableStreamReadResult<Uint8Array>>((resolve, reject) => {
-            if (signal.aborted) {
-              reject(new DOMException("Aborted", "AbortError"));
-              return;
-            }
-            const onAbort = () => reject(new DOMException("Aborted", "AbortError"));
-            signal.addEventListener("abort", onAbort, { once: true });
-            reader.read().then(
-              (result) => {
-                signal.removeEventListener("abort", onAbort);
-                resolve(result);
-              },
-              (err) => {
-                signal.removeEventListener("abort", onAbort);
-                reject(err);
-              }
-            );
-          })
-        : await reader.read();
+      const { value, done } = await readNextChunk();
+      if (value && value.byteLength > 0) {
+        options?.onActivity?.();
+      }
       pending += decoder.decode(value, { stream: !done });
       const events = pending.split(/\r?\n\r?\n/);
       pending = events.pop() ?? "";

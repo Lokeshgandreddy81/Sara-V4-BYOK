@@ -292,11 +292,14 @@ export function parseSseJsonPayload(
 }
 
 /** Stream-decode an SSE HTTP response into framed `{ event, data }` events with abort support. */
+const DEFAULT_INITIAL_SSE_CHUNK_TIMEOUT_MS = 90_000;
+const DEFAULT_MID_STREAM_SSE_CHUNK_TIMEOUT_MS = 45_000;
+
 export async function consumeSseFrames(
   response: Response,
   signal: AbortSignal,
   onFrame: (frame: SseFrame) => void,
-  chunkTimeoutMs = 90_000
+  chunkTimeoutMs?: number
 ): Promise<{ aborted: boolean }> {
   if (signal.aborted) {
     await response.body?.cancel().catch(() => undefined);
@@ -390,9 +393,16 @@ export async function consumeSseFrames(
     }
   );
 
+  let receivedAnyChunk = false;
   try {
     while (true) {
       if (signal.aborted) return { aborted: true };
+      const effectiveTimeoutMs =
+        chunkTimeoutMs !== undefined
+          ? chunkTimeoutMs
+          : receivedAnyChunk
+            ? DEFAULT_MID_STREAM_SSE_CHUNK_TIMEOUT_MS
+            : DEFAULT_INITIAL_SSE_CHUNK_TIMEOUT_MS;
       let chunkTimer: ReturnType<typeof setTimeout> | undefined;
       const readPromise = reader.read().then(
         (chunk) => ({ ...chunk, abortedBySignal: false as const }),
@@ -404,7 +414,7 @@ export async function consumeSseFrames(
         }
       );
       const timeoutPromise =
-        chunkTimeoutMs > 0
+        effectiveTimeoutMs > 0
           ? new Promise<never>((_resolve, reject) => {
               chunkTimer = setTimeout(() => {
                 const err = new Error("Provider stream stalled (no data received).") as Error & {
@@ -412,7 +422,7 @@ export async function consumeSseFrames(
                 };
                 err.code = "ETIMEDOUT";
                 reject(err);
-              }, chunkTimeoutMs);
+              }, effectiveTimeoutMs);
             })
           : null;
       const readOutcome = await Promise.race(
@@ -423,6 +433,7 @@ export async function consumeSseFrames(
       if (readOutcome.abortedBySignal || signal.aborted) {
         return { aborted: true };
       }
+      receivedAnyChunk = true;
       const { value, done } = readOutcome;
       pending += decoder.decode(value, { stream: !done });
       drainLines(done);

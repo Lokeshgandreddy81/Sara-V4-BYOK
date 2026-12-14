@@ -634,6 +634,23 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     });
     const followScrollRafRef = React.useRef<number | null>(null);
     const isProgrammaticScrollRef = React.useRef(false);
+    const touchStartYRef = React.useRef<number | null>(null);
+
+    const disengageAutoFollow = React.useCallback(() => {
+      if (!followLatestRef.current.shouldFollow) return;
+      if (followScrollRafRef.current !== null) {
+        window.cancelAnimationFrame(followScrollRafRef.current);
+        followScrollRafRef.current = null;
+      }
+      isProgrammaticScrollRef.current = false;
+      followLatestRef.current = { ...followLatestRef.current, shouldFollow: false };
+      const scrollContainer = scrollContainerRef.current;
+      const contentColumn = contentColumnRef.current;
+      if (scrollContainer && contentColumn) {
+        manualScrollAnchorRef.current = captureVisibleScrollAnchor(scrollContainer, contentColumn);
+      }
+      setShowJumpToLatest(true);
+    }, []);
 
     const scheduleFollowBottom = React.useCallback(() => {
       if (followScrollRafRef.current !== null) return;
@@ -641,6 +658,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         followScrollRafRef.current = null;
         const scrollContainer = scrollContainerRef.current;
         if (!scrollContainer || !followLatestRef.current.shouldFollow) return;
+        const distanceFromBottom =
+          scrollContainer.scrollHeight - scrollContainer.clientHeight - scrollContainer.scrollTop;
+        if (distanceFromBottom <= 1) {
+          setShowJumpToLatest((prev) => (prev ? false : prev));
+          return;
+        }
         isProgrammaticScrollRef.current = true;
         scrollContainer.scrollTop = scrollContainer.scrollHeight;
         setShowJumpToLatest((prev) => (prev ? false : prev));
@@ -861,6 +884,25 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           ref={scrollContainerRef}
           data-testid="chat-message-scroll-container"
           onScroll={handleMessagesScroll}
+          onWheel={(event) => {
+            if (event.deltaY < 0) disengageAutoFollow();
+          }}
+          onTouchStart={(event) => {
+            touchStartYRef.current = event.touches[0]?.clientY ?? null;
+          }}
+          onTouchMove={(event) => {
+            const y = event.touches[0]?.clientY;
+            if (
+              touchStartYRef.current !== null &&
+              y !== undefined &&
+              y > touchStartYRef.current + 6
+            ) {
+              disengageAutoFollow();
+            }
+          }}
+          onTouchEnd={() => {
+            touchStartYRef.current = null;
+          }}
           onMouseUp={updateSelectedResponse}
           onKeyUp={updateSelectedResponse}
           role="log"

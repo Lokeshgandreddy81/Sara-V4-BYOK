@@ -257,103 +257,108 @@ interface SpeechPlaybackControlProps {
   runtimeOverride?: SpeechRuntime | null;
 }
 
-export const SpeechPlaybackControl: React.FC<SpeechPlaybackControlProps> = ({
-  content,
-  isStreaming,
-  runtimeOverride,
-}) => {
-  const statusId = useId();
-  const speakableText = extractSpeakableAssistantProse(content);
-  const runtime = useMemo(
-    () => (runtimeOverride !== undefined ? runtimeOverride : getBrowserSpeechRuntime()),
-    [runtimeOverride]
-  );
-  const isSupported = runtime !== null;
+export const SpeechPlaybackControl: React.FC<SpeechPlaybackControlProps> = React.memo(
+  function SpeechPlaybackControl({ content, isStreaming, runtimeOverride }) {
+    const statusId = useId();
+    const speakableText = useMemo(
+      () => (isStreaming ? "" : extractSpeakableAssistantProse(content)),
+      [content, isStreaming]
+    );
+    const runtime = useMemo(
+      () => (runtimeOverride !== undefined ? runtimeOverride : getBrowserSpeechRuntime()),
+      [runtimeOverride]
+    );
+    const isSupported = runtime !== null;
 
-  const [playbackState, setPlaybackState] = useState<{
-    isPlaying: boolean;
-    statusMessage: string;
-    errorMessage: string | null;
-  }>({
-    isPlaying: false,
-    statusMessage: "",
-    errorMessage: null,
-  });
+    const [playbackState, setPlaybackState] = useState<{
+      isPlaying: boolean;
+      statusMessage: string;
+      errorMessage: string | null;
+    }>({
+      isPlaying: false,
+      statusMessage: "",
+      errorMessage: null,
+    });
 
-  const controllerRef = useRef<SpeechPlaybackController | null>(null);
+    const controllerRef = useRef<SpeechPlaybackController | null>(null);
 
-  useEffect(() => {
+    useEffect(() => {
+      if (isStreaming || !speakableText) {
+        controllerRef.current?.stop();
+        controllerRef.current = null;
+        setPlaybackState((prev) =>
+          prev.isPlaying || prev.statusMessage || prev.errorMessage
+            ? { isPlaying: false, statusMessage: "", errorMessage: null }
+            : prev
+        );
+        return;
+      }
+
+      const controller = createSpeechPlaybackController({
+        text: speakableText,
+        runtime,
+        onStateChange: (next) => setPlaybackState(next),
+      });
+      controllerRef.current = controller;
+
+      return () => {
+        controller.stop();
+        if (controllerRef.current === controller) {
+          controllerRef.current = null;
+        }
+      };
+    }, [isStreaming, speakableText, runtime]);
+
     if (isStreaming || !speakableText) {
-      controllerRef.current?.stop();
-      controllerRef.current = null;
-      setPlaybackState({ isPlaying: false, statusMessage: "", errorMessage: null });
-      return;
+      return null;
     }
 
-    const controller = createSpeechPlaybackController({
-      text: speakableText,
-      runtime,
-      onStateChange: (next) => setPlaybackState(next),
-    });
-    controllerRef.current = controller;
+    const label = !isSupported
+      ? "Read aloud unavailable"
+      : playbackState.isPlaying
+        ? "Stop reading"
+        : "Read aloud";
 
-    return () => {
-      controller.stop();
-      if (controllerRef.current === controller) {
-        controllerRef.current = null;
-      }
-    };
-  }, [isStreaming, speakableText, runtime]);
+    return (
+      <div className="mt-3 flex flex-wrap items-center gap-2" data-testid="speech-playback-control">
+        <button
+          type="button"
+          disabled={!isSupported}
+          aria-pressed={isSupported ? playbackState.isPlaying : undefined}
+          aria-label={!isSupported ? "Read aloud unavailable in this browser" : label}
+          aria-describedby={playbackState.errorMessage || !isSupported ? statusId : undefined}
+          onClick={() => controllerRef.current?.toggle()}
+          style={{ outline: "none" }}
+          className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border-0 px-3 py-1 text-xs font-medium transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-500 focus-visible:ring-offset-0 ${
+            !isSupported
+              ? "cursor-not-allowed bg-neutral-50 text-neutral-400"
+              : playbackState.isPlaying
+                ? "bg-neutral-100 text-neutral-900 hover:bg-neutral-200/70"
+                : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-900"
+          }`}
+        >
+          {playbackState.isPlaying ? (
+            <Square size={12} strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <Volume2 size={13} strokeWidth={2} aria-hidden="true" />
+          )}
+          <span>{label}</span>
+        </button>
 
-  if (isStreaming || !speakableText) {
-    return null;
-  }
-
-  const label = !isSupported
-    ? "Read aloud unavailable"
-    : playbackState.isPlaying
-      ? "Stop reading"
-      : "Read aloud";
-
-  return (
-    <div className="mt-3 flex flex-wrap items-center gap-2" data-testid="speech-playback-control">
-      <button
-        type="button"
-        disabled={!isSupported}
-        aria-pressed={isSupported ? playbackState.isPlaying : undefined}
-        aria-label={!isSupported ? "Read aloud unavailable in this browser" : label}
-        aria-describedby={playbackState.errorMessage || !isSupported ? statusId : undefined}
-        onClick={() => controllerRef.current?.toggle()}
-        style={{ outline: "none" }}
-        className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border-0 px-3 py-1 text-xs font-medium transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-500 focus-visible:ring-offset-0 ${
-          !isSupported
-            ? "cursor-not-allowed bg-neutral-50 text-neutral-400"
-            : playbackState.isPlaying
-              ? "bg-neutral-100 text-neutral-900 hover:bg-neutral-200/70"
-              : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-900"
-        }`}
-      >
-        {playbackState.isPlaying ? (
-          <Square size={12} strokeWidth={2} aria-hidden="true" />
+        {!isSupported ? (
+          <span id={statusId} className="text-xs text-neutral-500">
+            Speech synthesis is unavailable in this browser.
+          </span>
+        ) : playbackState.errorMessage ? (
+          <span id={statusId} role="status" aria-live="polite" className="text-xs text-neutral-600">
+            {playbackState.errorMessage}
+          </span>
         ) : (
-          <Volume2 size={13} strokeWidth={2} aria-hidden="true" />
+          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {playbackState.statusMessage}
+          </span>
         )}
-        <span>{label}</span>
-      </button>
-
-      {!isSupported ? (
-        <span id={statusId} className="text-xs text-neutral-500">
-          Speech synthesis is unavailable in this browser.
-        </span>
-      ) : playbackState.errorMessage ? (
-        <span id={statusId} role="status" aria-live="polite" className="text-xs text-neutral-600">
-          {playbackState.errorMessage}
-        </span>
-      ) : (
-        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-          {playbackState.statusMessage}
-        </span>
-      )}
-    </div>
-  );
-};
+      </div>
+    );
+  }
+);

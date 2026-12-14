@@ -76,7 +76,10 @@ function getSseProviderError(
   return { message: redactSecretsString(fullMessage), ...(status ? { status } : {}) };
 }
 
-const DEFAULT_SSE_CHUNK_TIMEOUT_MS = 90_000;
+const DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS = 90_000;
+const DEFAULT_SSE_CHUNK_TIMEOUT_MS = 45_000;
+const PROVIDER_CONNECT_TIMEOUT_MS = 15_000;
+const PROVIDER_HEADERS_TIMEOUT_MS = 90_000;
 
 function cancelStreamReaderBounded(reader: ReadableStreamDefaultReader<Uint8Array>): Promise<void> {
   return Promise.race([
@@ -204,13 +207,18 @@ async function consumeSseResponse(
       onDelta(delta);
     }
   };
+  let receivedAnyChunk = false;
   try {
     while (true) {
+      const effectiveTimeoutMs =
+        options?.chunkTimeoutMs ??
+        (receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS);
       const { value, done } = await readStreamChunkWithTimeout(
         reader,
         options?.signal,
-        options?.chunkTimeoutMs
+        effectiveTimeoutMs
       );
+      receivedAnyChunk = true;
       pending += decoder.decode(value, { stream: !done });
       const events = pending.split(/\r?\n\r?\n/);
       pending = events.pop() || "";
@@ -560,6 +568,7 @@ export async function generateMultiProviderChatStream(
     });
     try {
       const iterator = stream[Symbol.asyncIterator]();
+      let receivedAnyChunk = false;
       while (true) {
         const nextPromise = iterator.next();
         const step = await new Promise<Awaited<typeof nextPromise>>((resolve, reject) => {
@@ -587,17 +596,20 @@ export async function generateMultiProviderChatStream(
                 : new DOMException("The provider request was aborted.", "AbortError")
             );
           };
-          const timer = setTimeout(() => {
-            if (settled) return;
-            settled = true;
-            cleanup();
-            void iterator.return?.(undefined).catch(() => undefined);
-            const err = new Error("Provider stream stalled (no data received).") as Error & {
-              code?: string;
-            };
-            err.code = "ETIMEDOUT";
-            reject(err);
-          }, DEFAULT_SSE_CHUNK_TIMEOUT_MS);
+          const timer = setTimeout(
+            () => {
+              if (settled) return;
+              settled = true;
+              cleanup();
+              void iterator.return?.(undefined).catch(() => undefined);
+              const err = new Error("Provider stream stalled (no data received).") as Error & {
+                code?: string;
+              };
+              err.code = "ETIMEDOUT";
+              reject(err);
+            },
+            receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
+          );
           params.signal?.addEventListener("abort", onAbort, { once: true });
           nextPromise.then(
             (result) => {
@@ -615,6 +627,7 @@ export async function generateMultiProviderChatStream(
           );
         });
         if (step.done) break;
+        receivedAnyChunk = true;
         const chunk = step.value;
         const candidates = (chunk as { candidates?: Array<{ finishReason?: unknown }> }).candidates;
         const nextFinishReason = safeProviderReason(candidates?.[0]?.finishReason);
@@ -1278,7 +1291,12 @@ async function fetchProviderAttempt(
     if (options?.all) callback(null, addresses);
     else callback(null, preferredAddress.address, preferredAddress.family);
   }) as LookupFunction;
-  const dispatcher = new Agent({ connect: { lookup: pinnedLookup } });
+  const dispatcher = new Agent({
+    connectTimeout: PROVIDER_CONNECT_TIMEOUT_MS,
+    headersTimeout: PROVIDER_HEADERS_TIMEOUT_MS,
+    bodyTimeout: 0,
+    connect: { lookup: pinnedLookup },
+  });
   let response: Response;
   try {
     response = await fetch(url, { ...init, redirect: "error", dispatcher } as RequestInit);

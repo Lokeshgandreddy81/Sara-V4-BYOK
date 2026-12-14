@@ -130,14 +130,35 @@ export function usePacedText(text: string, active: boolean): string {
     if (state.phase !== "pacing" || !state.active) {
       return;
     }
-    const timer = window.setInterval(() => {
+    const runTick = () => {
       setState((prev) => {
         const next = transitionPacedText(prev, { type: "tick" });
         return isSameState(prev, next) ? prev : next;
       });
-    }, TEXT_RENDER_PACE_MS);
+    };
+    if (typeof window.requestAnimationFrame !== "function") {
+      const timer = window.setInterval(runTick, TEXT_RENDER_PACE_MS);
+      return () => {
+        window.clearInterval(timer);
+      };
+    }
+    let rafId = 0;
+    let lastTickAt = 0;
+    let cancelled = false;
+    const step = (now: number) => {
+      if (cancelled) return;
+      if (lastTickAt === 0) {
+        lastTickAt = now;
+      } else if (now - lastTickAt >= TEXT_RENDER_PACE_MS) {
+        lastTickAt = now;
+        runTick();
+      }
+      rafId = window.requestAnimationFrame(step);
+    };
+    rafId = window.requestAnimationFrame(step);
     return () => {
-      window.clearInterval(timer);
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
     };
   }, [state.phase, state.active]);
 

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import fsPromises from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
@@ -117,6 +118,27 @@ export function writeBackgroundRunCheckpoint(
   }
 }
 
+async function writeBackgroundRunCheckpointAsync(
+  checkpoint: BackgroundRunCheckpoint,
+  checkpointDir?: string
+): Promise<void> {
+  const resolved = resolveSafeCheckpointPaths(checkpoint.runId, checkpointDir);
+  if (!resolved) return;
+  const tmpFileName = `${checkpoint.runId}.run.json.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 6)}.tmp`;
+  const tmpPath = path.resolve(resolved.dir, tmpFileName);
+  if (!tmpPath.startsWith(resolved.dir + path.sep)) return;
+  try {
+    await fsPromises.mkdir(resolved.dir, { recursive: true, mode: 0o700 });
+    await fsPromises.writeFile(tmpPath, JSON.stringify(checkpoint, null, 2), {
+      encoding: "utf8",
+      mode: 0o600,
+    });
+    await fsPromises.rename(tmpPath, resolved.filePath);
+  } catch {
+    await fsPromises.unlink(tmpPath).catch(() => undefined);
+  }
+}
+
 export function getBackgroundRunCheckpoint(params: {
   runId: string;
   ownerId: string;
@@ -230,11 +252,33 @@ export function createDecoupledChatRun(params: {
   writeBackgroundRunCheckpoint(checkpoint, params.checkpointDir);
 
   let lastCheckpointFlushAt = startedAt;
-  const flush = (force = false) => {
+  let asyncWriteInFlight = false;
+  let pendingAsyncSnapshot: BackgroundRunCheckpoint | null = null;
+  let terminalWritten = false;
+
+  const drainAsyncCheckpoints = () => {
+    if (asyncWriteInFlight || terminalWritten || !pendingAsyncSnapshot) return;
+    const snapshot = pendingAsyncSnapshot;
+    pendingAsyncSnapshot = null;
+    asyncWriteInFlight = true;
+    void writeBackgroundRunCheckpointAsync(snapshot, params.checkpointDir).finally(() => {
+      asyncWriteInFlight = false;
+      if (terminalWritten) {
+        // Re-assert terminal state in case an in-flight async rename landed right before markTerminal.
+        writeBackgroundRunCheckpoint(checkpoint, params.checkpointDir);
+        return;
+      }
+      drainAsyncCheckpoints();
+    });
+  };
+
+  const flushAsync = (force = false) => {
+    if (terminalWritten) return;
     const now = Date.now();
     if (!force && now - lastCheckpointFlushAt < 1_000) return;
     lastCheckpointFlushAt = now;
-    writeBackgroundRunCheckpoint(checkpoint, params.checkpointDir);
+    pendingAsyncSnapshot = checkpoint;
+    drainAsyncCheckpoints();
   };
 
   return {
@@ -252,10 +296,12 @@ export function createDecoupledChatRun(params: {
         ...(typeof patch.lastEventSeq === "number" ? { lastEventSeq: patch.lastEventSeq } : {}),
         updatedAt: Date.now(),
       };
-      flush(phaseChanged);
+      flushAsync(phaseChanged);
     },
     markTerminal(status, details) {
       const now = Date.now();
+      terminalWritten = true;
+      pendingAsyncSnapshot = null;
       checkpoint = {
         ...checkpoint,
         status,
@@ -267,7 +313,7 @@ export function createDecoupledChatRun(params: {
         updatedAt: now,
         finishedAt: now,
       };
-      flush(true);
+      writeBackgroundRunCheckpoint(checkpoint, params.checkpointDir);
     },
   };
 }
