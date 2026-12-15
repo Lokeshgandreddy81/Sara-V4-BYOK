@@ -640,37 +640,39 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       : "Connect external tools, integrations, and services."}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div
-              data-testid="customize-prompt-genie-card"
-              className="flex items-center gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[12.5px] font-medium text-[var(--text-strong)]">
-                    Prompt Refine
-                  </span>
-                  <span className="rounded-full bg-[var(--theme-picker-badge-bg)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--theme-picker-badge-fg)]">
-                    {activePromptGeniePresetLabel}
-                  </span>
-                </div>
-                <p className="text-[11px] text-[var(--text-muted)] tabular-nums">
-                  {promptGeniePrefs.customPresets.length} custom
-                  {promptGeniePrefs.customPresets.length === 1 ? " preset" : " presets"}
-                  {promptGeniePrefs.customSystemTemplate?.trim() ? " · Custom template" : ""}
-                </p>
-              </div>
-              <button
-                type="button"
-                data-testid="customize-prompt-genie-trigger"
-                onClick={() => setIsPromptGenieSettingsOpen(true)}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[var(--border-weak)] bg-[var(--surface-base)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-inset)] cursor-pointer"
+          {activeCategory !== "Themes" && (
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div
+                data-testid="customize-prompt-genie-card"
+                className="flex items-center gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2"
               >
-                <SlidersHorizontal size={12.5} strokeWidth={1.8} aria-hidden="true" />
-                <span>Configure</span>
-              </button>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[12.5px] font-medium text-[var(--text-strong)]">
+                      Prompt Refine
+                    </span>
+                    <span className="rounded-full bg-[var(--theme-picker-badge-bg)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--theme-picker-badge-fg)]">
+                      {activePromptGeniePresetLabel}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                    {promptGeniePrefs.customPresets.length} custom
+                    {promptGeniePrefs.customPresets.length === 1 ? " preset" : " presets"}
+                    {promptGeniePrefs.customSystemTemplate?.trim() ? " · Custom template" : ""}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-testid="customize-prompt-genie-trigger"
+                  onClick={() => setIsPromptGenieSettingsOpen(true)}
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[var(--border-weak)] bg-[var(--surface-base)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-inset)] cursor-pointer"
+                >
+                  <SlidersHorizontal size={12.5} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Configure</span>
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Navigation & Controls Toolbar */}
