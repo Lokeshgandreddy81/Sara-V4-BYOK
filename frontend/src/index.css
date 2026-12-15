@@ -4390,3 +4390,36 @@ select:focus-visible,
 [data-color-scheme="dark"] .assistant-markdown pre .token.variable {
   color: #9cdcfe;
 }
+
+@keyframes sara-refine-hairline {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(330%);
+    opacity: 0.25;
+  }
+}
+
+.sara-refine-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--text-strong, #161616) 42%, transparent),
+    transparent
+  );
+  animation: sara-refine-hairline 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sara-refine-hairline {
+    width: 100%;
+    transform: none;
+    animation: none;
+    opacity: 0.55;
+  }
+}

@@ -2098,6 +2098,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               : "border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--theme-focus-ring,#dcdcdc)]"
           } ${isFileDragActive ? "bg-blue-500/10 ring-2 ring-blue-500/40 border-blue-400" : ""}`}
         >
+          {genieState.isUpgrading && (
+            <div
+              aria-hidden="true"
+              data-testid="composer-refine-hairline-track"
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[1.5px] overflow-hidden rounded-t-xl"
+            >
+              <div
+                data-testid="composer-refine-hairline"
+                className="sara-refine-hairline h-full w-1/3"
+              />
+            </div>
+          )}
           {/* Hidden file input for plus/attachment */}
           <input
             type="file"
