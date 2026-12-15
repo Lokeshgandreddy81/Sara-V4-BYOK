@@ -3489,8 +3489,16 @@ select:focus-visible,
   filter: invert(93%);
 }
 
+[data-color-scheme="light"] .sara-home-wordmark-backing {
+  fill: #f7f7f7;
+}
+
 [data-color-scheme="dark"] .sara-home-wordmark-img {
   filter: invert(24%);
+}
+
+[data-color-scheme="dark"] .sara-home-wordmark-backing {
+  fill: #252526;
 }
 
 [data-color-scheme="dark"] .sara-monochrome-dark-logo {

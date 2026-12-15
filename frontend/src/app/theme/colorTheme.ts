@@ -101,7 +101,7 @@ export interface ColorThemeSnapshot {
   readonly settingsByTheme: Readonly<Record<string, PerThemeSettings>>;
 }
 
-export const DEFAULT_COLOR_THEME_ID: ColorThemeId = "dark-modern";
+export const DEFAULT_COLOR_THEME_ID: ColorThemeId = "total-default";
 export const COLOR_THEME_STORAGE_KEY = "sara_color_theme_v1";
 export const COLOR_THEME_SETTINGS_STORAGE_KEY = "sara_color_theme_settings_v1";
 

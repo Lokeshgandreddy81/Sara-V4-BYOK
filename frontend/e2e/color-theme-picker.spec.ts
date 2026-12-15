@@ -43,22 +43,22 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
 
     await openColorThemePicker(page);
 
-    // A1: Dark Modern is active by default on empty preference store.
-    await expect(page.locator("html")).toHaveAttribute("data-color-theme", "dark-modern");
-    await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "dark");
+    // A1: Total Default (white default) is active by default on empty preference store.
+    await expect(page.locator("html")).toHaveAttribute("data-color-theme", "total-default");
+    await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light");
 
-    const darkRow = page.getByTestId("color-theme-row-dark-modern");
-    await expect(darkRow).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByTestId("color-theme-name-dark-modern")).toHaveText("Dark Modern");
-    await expect(page.getByTestId("color-theme-description-dark-modern")).toHaveText(
-      "Default Dark Modern"
+    const defaultRow = page.getByTestId("color-theme-row-total-default");
+    await expect(defaultRow).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("color-theme-name-total-default")).toHaveText("Total Default");
+    await expect(page.getByTestId("color-theme-description-total-default")).toHaveText(
+      "Antigravity Default Light"
     );
 
     // A3: Row geometry (44-52px), gear hit target >= 32x32, description never wraps.
-    const rowBox = await darkRow.boundingBox();
-    const gearBox = await page.getByTestId("color-theme-gear-dark-modern").boundingBox();
+    const rowBox = await defaultRow.boundingBox();
+    const gearBox = await page.getByTestId("color-theme-gear-total-default").boundingBox();
     const descriptionBox = await page
-      .getByTestId("color-theme-description-dark-modern")
+      .getByTestId("color-theme-description-total-default")
       .boundingBox();
     expect(rowBox).not.toBeNull();
     expect(gearBox).not.toBeNull();
