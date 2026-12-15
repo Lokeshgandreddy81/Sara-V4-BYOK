@@ -19,11 +19,14 @@ import {
   resetPerThemeSettings,
   resolveNextListboxIndex,
   setActiveColorTheme,
+  setColorThemeSystemSync,
+  setColorThemeTextScale,
   subscribeColorTheme,
   updatePerThemeSettings,
   type ColorThemeDefinition,
   type ColorThemeId,
   type PerThemeSettings,
+  type ThemeTextScale,
 } from "./colorTheme";
 
 const TYPEAHEAD_RESET_MS = 550;
@@ -370,7 +373,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           className={
             isVirtualized
               ? "max-h-[384px] overflow-y-auto cool-scrollbar"
-              : "space-y-1 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-1.5"
+              : "space-y-1 rounded-xl border-0 bg-[var(--surface-raised)] p-1.5"
           }
         >
           {visibleThemes.length === 0 ? (
@@ -435,15 +438,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                           : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
                       }`}
                     >
-                      <div className="min-w-0 flex-1 flex items-center gap-3 overflow-hidden">
-                        <span
-                          data-preview-theme={theme.id}
-                          aria-hidden="true"
-                          className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--swatch-border)] bg-[var(--swatch-canvas)]"
-                        >
-                          <span className="absolute inset-y-0 right-0 w-3 bg-[var(--swatch-base)]" />
-                          <span className="relative h-2 w-2 rounded-full bg-[var(--swatch-accent)]" />
-                        </span>
+                      <div className="min-w-0 flex-1 flex items-center overflow-hidden">
                         <div className="min-w-0 flex-1 flex items-baseline gap-2.5 overflow-hidden">
                           <span
                             data-testid={`color-theme-name-${theme.id}`}
@@ -527,7 +522,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
         <aside
           aria-label="Live theme preview"
           data-preview-theme={activeThemeDefinition.id}
-          className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-4 space-y-4"
+          className="rounded-xl border-0 bg-[var(--surface-raised)] p-4 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
@@ -569,54 +564,68 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
             </div>
           </div>
 
-          <div className="space-y-2 border-t border-[var(--border-weak)] pt-3">
+          <div className="space-y-2.5 border-t border-[var(--border-weak)] pt-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted)]">
-                Display &amp; Accessibility
+                Appearance
               </span>
               <button
                 type="button"
-                onClick={() => resetPerThemeSettings(activeThemeDefinition.id)}
+                onClick={() => {
+                  resetPerThemeSettings(activeThemeDefinition.id);
+                  setColorThemeSystemSync(false);
+                  setColorThemeTextScale("default");
+                }}
                 className="inline-flex items-center gap-1 rounded-[4px] border-0 bg-transparent px-1.5 py-0.5 text-[11px] text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
               >
                 <RotateCcw size={11} aria-hidden="true" />
                 <span>Reset</span>
               </button>
             </div>
+            <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)]">
+              <span>Text size</span>
+              <div
+                role="group"
+                aria-label="Text size"
+                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+              >
+                {(["compact", "default", "large"] as readonly ThemeTextScale[]).map((scale) => {
+                  const active = snapshot.textScale === scale;
+                  return (
+                    <button
+                      key={scale}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setColorThemeTextScale(scale)}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                      }`}
+                    >
+                      {scale}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
             <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
-              <span>High-contrast borders</span>
+              <span>Match OS theme</span>
+              <input
+                type="checkbox"
+                checked={snapshot.systemSync}
+                onChange={(event) => setColorThemeSystemSync(event.target.checked)}
+                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+              />
+            </label>
+            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
+              <span>Crisp borders</span>
               <input
                 type="checkbox"
                 checked={activeSettings.highContrastBorders}
                 onChange={(event) =>
                   updatePerThemeSettings(activeThemeDefinition.id, {
                     highContrastBorders: event.target.checked,
-                  })
-                }
-                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
-              />
-            </label>
-            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
-              <span>Show descriptions</span>
-              <input
-                type="checkbox"
-                checked={activeSettings.showDescriptions}
-                onChange={(event) =>
-                  updatePerThemeSettings(activeThemeDefinition.id, {
-                    showDescriptions: event.target.checked,
-                  })
-                }
-                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
-              />
-            </label>
-            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
-              <span>Reduce motion</span>
-              <input
-                type="checkbox"
-                checked={activeSettings.reduceMotion}
-                onChange={(event) =>
-                  updatePerThemeSettings(activeThemeDefinition.id, {
-                    reduceMotion: event.target.checked,
                   })
                 }
                 className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"

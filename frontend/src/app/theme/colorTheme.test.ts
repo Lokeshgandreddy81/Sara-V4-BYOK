@@ -35,17 +35,17 @@ function createMemoryStorage(): StorageLike & { store: Map<string, string> } {
   };
 }
 
-test("Dark Modern is the default theme on first load with an empty preference store", () => {
+test("Total Default is the default theme on first load with an empty preference store", () => {
   const storage = createMemoryStorage();
   const loadedId = loadPersistedColorThemeId(storage);
-  assert.equal(loadedId, "dark-modern");
-  assert.equal(DEFAULT_COLOR_THEME_ID, "dark-modern");
+  assert.equal(loadedId, "total-default");
+  assert.equal(DEFAULT_COLOR_THEME_ID, "total-default");
 
   const resolved = resolveColorTheme(null);
-  assert.equal(resolved.id, "dark-modern");
-  assert.equal(resolved.name, "Dark Modern");
-  assert.equal(resolved.description, "Default Dark Modern");
-  assert.equal(resolved.scheme, "dark");
+  assert.equal(resolved.id, "total-default");
+  assert.equal(resolved.name, "Total Default");
+  assert.equal(resolved.description, "Antigravity Default Light");
+  assert.equal(resolved.scheme, "light");
 });
 
 test("Every built-in theme defines the complete token set including light-mode fallback", () => {
@@ -67,7 +67,7 @@ test("Every built-in theme defines the complete token set including light-mode f
 test("Selecting a theme persists across reload and reverting to Dark Modern restores the exact palette", () => {
   const storage = createMemoryStorage();
   initializeColorTheme(storage);
-  assert.equal(getColorThemeSnapshot().activeThemeId, "dark-modern");
+  assert.equal(getColorThemeSnapshot().activeThemeId, "total-default");
 
   let notifications = 0;
   const unsubscribe = subscribeColorTheme(() => {

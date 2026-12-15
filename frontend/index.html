@@ -101,19 +101,19 @@
     <script>
       (function () {
         try {
-          var id = window.localStorage.getItem("sara_color_theme_v1") || "dark-modern";
+          var id = window.localStorage.getItem("sara_color_theme_v1") || "total-default";
           var lightIds = {
             "total-default": "#fbfcfe",
             "light-visual-studio": "#ffffff",
-            "light-modern": "#f8f8f8",
-            "light-plus": "#f5f5f5",
+            "light-modern": "#f3f5f8",
+            "light-plus": "#f4f1ea",
           };
           var darkIds = {
             "dark-modern": "#181818",
           };
           var isLight = Object.prototype.hasOwnProperty.call(lightIds, id);
           var isDark = Object.prototype.hasOwnProperty.call(darkIds, id);
-          var resolvedId = isLight || isDark ? id : "dark-modern";
+          var resolvedId = isLight || isDark ? id : "total-default";
           var scheme = isLight ? "light" : "dark";
           var bg = isLight ? lightIds[resolvedId] : darkIds[resolvedId];
           var root = document.documentElement;
@@ -123,10 +123,10 @@
           root.style.setProperty("color-scheme", scheme);
         } catch (_e) {
           var fallbackRoot = document.documentElement;
-          fallbackRoot.setAttribute("data-color-theme", "dark-modern");
-          fallbackRoot.setAttribute("data-color-scheme", "dark");
-          fallbackRoot.style.setProperty("--theme-bg-canvas", "#181818");
-          fallbackRoot.style.setProperty("color-scheme", "dark");
+          fallbackRoot.setAttribute("data-color-theme", "total-default");
+          fallbackRoot.setAttribute("data-color-scheme", "light");
+          fallbackRoot.style.setProperty("--theme-bg-canvas", "#fbfcfe");
+          fallbackRoot.style.setProperty("color-scheme", "light");
         }
       })();
     </script>

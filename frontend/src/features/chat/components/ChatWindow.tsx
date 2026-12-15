@@ -4521,7 +4521,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           className="pointer-events-none absolute inset-0 h-full w-full"
                         >
                           <path
-                            fill="var(--surface-raised,#f7f7f7)"
+                            className="sara-home-wordmark-backing"
                             d="M 62 179 L 190 179 L 186 206 L 62 206 Z M 340 114 L 427 114 L 483 219 L 285 219 Z M 582 114 L 685 114 L 722 219 L 582 219 Z M 870 114 L 957 114 L 1012 219 L 814 219 Z"
                           />
                         </svg>
@@ -5150,7 +5150,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         {banner}
                       </p>
                     ))}
-                  <div className="chat-preview-composer relative z-10 w-full min-w-0 shrink-0 animate-in fade-in duration-150 pt-3 pb-2 sm:pb-2.5 bg-gradient-to-t from-white from-70% via-white/95 to-transparent">
+                  <div className="chat-preview-composer relative z-10 w-full min-w-0 shrink-0 animate-in fade-in duration-150 pt-3 pb-2 sm:pb-2.5 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent">
                     {activeConversationId && (
                       <ContextCompactionControls
                         temporary={isTemporaryChat}

@@ -893,7 +893,7 @@ export function AgentInspectorDrawer({
       </div>
 
       {canCancel || onMessageAgent ? (
-        <footer className="relative z-10 w-full min-w-0 shrink-0 bg-gradient-to-t from-white from-70% via-white/95 to-transparent px-5 pt-3 pb-2 dark:from-white dark:via-white/95 sm:px-7 sm:pb-2.5">
+        <footer className="relative z-10 w-full min-w-0 shrink-0 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent px-5 pt-3 pb-2 sm:px-7 sm:pb-2.5">
           <div className="mx-auto max-w-3xl">
             {followUpError ? (
               <p
@@ -1063,7 +1063,7 @@ export function AgentInspectorDrawer({
           </div>
         </footer>
       ) : (
-        <footer className="relative z-10 w-full min-w-0 shrink-0 bg-gradient-to-t from-white from-70% via-white/95 to-transparent px-5 pt-3 pb-2 dark:from-white dark:via-white/95 sm:px-7 sm:pb-2.5">
+        <footer className="relative z-10 w-full min-w-0 shrink-0 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent px-5 pt-3 pb-2 sm:px-7 sm:pb-2.5">
           <div className="mx-auto max-w-3xl rounded-[10px] bg-[var(--surface-raised,#fafafa)] px-4 py-3 shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
             <p className="text-[13px] font-[440] leading-[20px] text-[var(--text-muted,#8c8c8c)]">
               This agent&apos;s preview is read-only.
