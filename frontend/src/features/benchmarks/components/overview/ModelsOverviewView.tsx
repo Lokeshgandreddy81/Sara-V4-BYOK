@@ -288,7 +288,7 @@ export const IntelligenceIndexFullChart: React.FC = () => {
           {filterTab === "weights" && (
             <>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#111111] inline-block shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--text-strong,#111111)] inline-block shrink-0" />
                 <span>Proprietary</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -309,7 +309,7 @@ export const IntelligenceIndexFullChart: React.FC = () => {
                 <span>Multimodal</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#111111] inline-block shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--text-strong,#111111)] inline-block shrink-0" />
                 <span>Text Only</span>
               </div>
             </>

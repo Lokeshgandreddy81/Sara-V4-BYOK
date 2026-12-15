@@ -92,7 +92,7 @@ export const ModelsFilterControl = <M extends FilterableModel>({
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer border-0 shadow-2xs ${
             isOpen
               ? "bg-neutral-300 text-neutral-900"
-              : "text-neutral-700 bg-[#F1F3F5] hover:bg-neutral-200/70"
+              : "text-[var(--text-weak,#404040)] bg-[var(--surface-inset,#F1F3F5)] hover:bg-[var(--surface-raised,#e5e5e5)]"
           }`}
         >
           <span>
@@ -190,7 +190,7 @@ export const ModelsFilterControl = <M extends FilterableModel>({
         className={`p-1.5 transition-colors cursor-pointer border-0 shadow-2xs ${
           isOpen
             ? "bg-neutral-300 text-neutral-900"
-            : "text-neutral-600 bg-[#F1F3F5] hover:bg-neutral-200/70"
+            : "text-[var(--text-weak,#525252)] bg-[var(--surface-inset,#F1F3F5)] hover:bg-[var(--surface-raised,#e5e5e5)]"
         }`}
       >
         <SlidersHorizontal size={14} />
