@@ -163,3 +163,17 @@ test("ColorThemePicker.tsx contains zero raw hex literals and zero inline color 
     "ColorThemePicker.tsx must not use inline style objects for theme colors"
   );
 });
+
+test("ColorThemePicker renders Zoom size options 75%, 85%, 100%, 110%", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(ColorThemePicker, {
+      selectedThemeId: "dark-modern",
+    })
+  );
+
+  assert.match(html, /aria-label="Zoom size"/);
+  for (const zoom of ["75", "85", "100", "110"]) {
+    assert.match(html, new RegExp(`data-testid="theme-zoom-option-${zoom}"`));
+    assert.match(html, new RegExp(`>${zoom}%<`));
+  }
+});

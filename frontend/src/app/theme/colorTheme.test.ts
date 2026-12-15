@@ -5,6 +5,7 @@ import {
   COLOR_THEMES,
   COLOR_THEME_STORAGE_KEY,
   COLOR_THEME_TOKEN_KEYS,
+  COLOR_THEME_ZOOM_SCALE_KEY,
   DEFAULT_COLOR_THEME_ID,
   applyColorThemeToElement,
   getColorThemeSnapshot,
@@ -14,6 +15,7 @@ import {
   resetPerThemeSettings,
   resolveColorTheme,
   setActiveColorTheme,
+  setColorThemeZoomScale,
   subscribeColorTheme,
   updatePerThemeSettings,
   type StorageLike,
@@ -241,4 +243,23 @@ test("index.html pre-paint bootstrap stays in sync with every built-in theme", (
     );
   }
   assert.equal(lightIds.size + darkIds.size, COLOR_THEMES.length, "no stale theme entries");
+});
+
+test("zoomScale defaults to 100, persists across reload, and ignores invalid values", () => {
+  const storage = createMemoryStorage();
+  initializeColorTheme(storage);
+  assert.equal(getColorThemeSnapshot().zoomScale, "100");
+
+  for (const zoom of ["75", "85", "110", "100"] as const) {
+    setColorThemeZoomScale(zoom, storage);
+    assert.equal(storage.getItem(COLOR_THEME_ZOOM_SCALE_KEY), zoom);
+    assert.equal(getColorThemeSnapshot().zoomScale, zoom);
+
+    initializeColorTheme(storage);
+    assert.equal(getColorThemeSnapshot().zoomScale, zoom);
+  }
+
+  storage.setItem(COLOR_THEME_ZOOM_SCALE_KEY, "999");
+  initializeColorTheme(storage);
+  assert.equal(getColorThemeSnapshot().zoomScale, "100");
 });

@@ -12,6 +12,7 @@ import {
   PICKER_ROW_HEIGHT_PX,
   PICKER_VIRTUALIZE_THRESHOLD,
   PICKER_VIRTUAL_VIEWPORT_PX,
+  THEME_ZOOM_SCALES,
   computeVirtualWindow,
   findTypeaheadMatchIndex,
   getColorThemeSnapshot,
@@ -21,12 +22,14 @@ import {
   setActiveColorTheme,
   setColorThemeSystemSync,
   setColorThemeTextScale,
+  setColorThemeZoomScale,
   subscribeColorTheme,
   updatePerThemeSettings,
   type ColorThemeDefinition,
   type ColorThemeId,
   type PerThemeSettings,
   type ThemeTextScale,
+  type ThemeZoomScale,
 } from "./colorTheme";
 
 const TYPEAHEAD_RESET_MS = 550;
@@ -575,6 +578,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                   resetPerThemeSettings(activeThemeDefinition.id);
                   setColorThemeSystemSync(false);
                   setColorThemeTextScale("default");
+                  setColorThemeZoomScale("100");
                 }}
                 className="inline-flex items-center gap-1 rounded-[4px] border-0 bg-transparent px-1.5 py-0.5 text-[11px] text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
               >
@@ -604,6 +608,34 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       }`}
                     >
                       {scale}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)]">
+              <span>Zoom size</span>
+              <div
+                role="group"
+                aria-label="Zoom size"
+                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+              >
+                {THEME_ZOOM_SCALES.map((zoom: ThemeZoomScale) => {
+                  const active = snapshot.zoomScale === zoom;
+                  return (
+                    <button
+                      key={zoom}
+                      type="button"
+                      aria-pressed={active}
+                      data-testid={`theme-zoom-option-${zoom}`}
+                      onClick={() => setColorThemeZoomScale(zoom)}
+                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium tabular-nums cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                          : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
+                      }`}
+                    >
+                      {zoom}%
                     </button>
                   );
                 })}
