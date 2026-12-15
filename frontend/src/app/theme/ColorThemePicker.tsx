@@ -370,7 +370,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           className={
             isVirtualized
               ? "max-h-[384px] overflow-y-auto cool-scrollbar"
-              : "space-y-1 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-1.5"
+              : "space-y-1 rounded-xl border-0 bg-[var(--surface-raised)] p-1.5"
           }
         >
           {visibleThemes.length === 0 ? (
@@ -435,15 +435,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                           : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
                       }`}
                     >
-                      <div className="min-w-0 flex-1 flex items-center gap-3 overflow-hidden">
-                        <span
-                          data-preview-theme={theme.id}
-                          aria-hidden="true"
-                          className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--swatch-border)] bg-[var(--swatch-canvas)]"
-                        >
-                          <span className="absolute inset-y-0 right-0 w-3 bg-[var(--swatch-base)]" />
-                          <span className="relative h-2 w-2 rounded-full bg-[var(--swatch-accent)]" />
-                        </span>
+                      <div className="min-w-0 flex-1 flex items-center overflow-hidden">
                         <div className="min-w-0 flex-1 flex items-baseline gap-2.5 overflow-hidden">
                           <span
                             data-testid={`color-theme-name-${theme.id}`}
@@ -527,7 +519,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
         <aside
           aria-label="Live theme preview"
           data-preview-theme={activeThemeDefinition.id}
-          className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-4 space-y-4"
+          className="rounded-xl border-0 bg-[var(--surface-raised)] p-4 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
