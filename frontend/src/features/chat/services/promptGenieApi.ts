@@ -1,8 +1,12 @@
 import {
   ChatPreferencesSchema,
+  PROMPT_GENIE_MAX_ATTACHMENTS,
+  PROMPT_GENIE_MAX_QUOTES,
+  PROMPT_GENIE_MAX_QUOTE_PREVIEW_LENGTH,
   PromptGenieDefaultsResponseSchema,
   PromptGenieResponseSchema,
   type ChatPreferences,
+  type PromptGenieComposerContext,
   type PromptGenieDefaultsResponse,
   type PromptGeniePreferences,
   type PromptGenieRequest,
@@ -38,6 +42,116 @@ export function isAbortError(error: unknown): boolean {
     (error instanceof DOMException && error.name === "AbortError") ||
     (error instanceof Error && error.name === "AbortError")
   );
+}
+
+function sanitizeClientAttachmentName(rawName: string): string {
+  const normalized = rawName.replace(/[\r\n\t\0]+/g, " ").replace(/\\/g, "/");
+  const base = normalized.split("/").filter(Boolean).pop() ?? normalized;
+  return base.trim().slice(0, 120) || "attachment";
+}
+
+function normalizeInlineText(raw: string, maxLength: number): string {
+  return raw
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+export interface BuildComposerContextInput {
+  swarmMode?: "auto" | "swarm" | "off" | "plan" | undefined;
+  sandboxPolicy?: "ask" | "auto" | undefined;
+  includeAttachedContext: boolean;
+  attachments?: readonly {
+    name: string;
+    mimeType?: string | undefined;
+    size?: number | undefined;
+  }[];
+  quotes?: readonly { text: string; sourceLabel?: string | undefined }[];
+  projectName?: string | null | undefined;
+  chapterTitle?: string | null | undefined;
+  activeTeamName?: string | null | undefined;
+  activeTeamRoles?: readonly string[] | undefined;
+}
+
+export function buildPromptGenieComposerContext(
+  input: BuildComposerContextInput
+): PromptGenieComposerContext {
+  const attachmentsRaw = input.attachments ?? [];
+  const quotesRaw = input.quotes ?? [];
+
+  const base: PromptGenieComposerContext = {
+    ...(input.swarmMode ? { swarmMode: input.swarmMode } : {}),
+    ...(input.sandboxPolicy ? { sandboxPolicy: input.sandboxPolicy } : {}),
+    hasAttachments: attachmentsRaw.length > 0,
+    quoteCount: Math.min(50, quotesRaw.length),
+    includeAttachedContext: input.includeAttachedContext,
+  };
+
+  if (!input.includeAttachedContext) {
+    return base;
+  }
+
+  const attachments = attachmentsRaw.slice(0, PROMPT_GENIE_MAX_ATTACHMENTS).map((item) => {
+    const name = sanitizeClientAttachmentName(item.name);
+    const mimeType = item.mimeType ? normalizeInlineText(item.mimeType, 120) : undefined;
+    const size =
+      typeof item.size === "number" && Number.isFinite(item.size) && item.size >= 0
+        ? Math.min(500_000_000, Math.floor(item.size))
+        : undefined;
+    return {
+      name,
+      ...(mimeType ? { mimeType } : {}),
+      ...(size !== undefined ? { size } : {}),
+    };
+  });
+
+  const quotes = quotesRaw
+    .slice(0, PROMPT_GENIE_MAX_QUOTES)
+    .map((quote) => {
+      const textPreview = normalizeInlineText(quote.text, PROMPT_GENIE_MAX_QUOTE_PREVIEW_LENGTH);
+      if (!textPreview) return null;
+      const sourceLabel = quote.sourceLabel
+        ? normalizeInlineText(quote.sourceLabel, 120)
+        : undefined;
+      return {
+        textPreview,
+        ...(sourceLabel ? { sourceLabel } : {}),
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+
+  const projectName = input.projectName ? normalizeInlineText(input.projectName, 120) : undefined;
+  const chapterTitle = input.chapterTitle
+    ? normalizeInlineText(input.chapterTitle, 160)
+    : undefined;
+  const activeTeamName = input.activeTeamName
+    ? normalizeInlineText(input.activeTeamName, 80)
+    : undefined;
+  const activeTeamRoles = (input.activeTeamRoles ?? [])
+    .map((role) => normalizeInlineText(role, 60))
+    .filter(Boolean)
+    .slice(0, 12);
+
+  const hasWorkspaceContext = Boolean(
+    projectName || chapterTitle || activeTeamName || activeTeamRoles.length > 0
+  );
+
+  return {
+    ...base,
+    ...(attachments.length > 0 ? { attachments } : {}),
+    ...(quotes.length > 0 ? { quotes } : {}),
+    ...(hasWorkspaceContext
+      ? {
+          workspaceContext: {
+            ...(projectName ? { projectName } : {}),
+            ...(chapterTitle ? { chapterTitle } : {}),
+            ...(activeTeamName ? { activeTeamName } : {}),
+            ...(activeTeamRoles.length > 0 ? { activeTeamRoles } : {}),
+          },
+        }
+      : {}),
+  };
 }
 
 export async function upgradePromptWithGenieApi(

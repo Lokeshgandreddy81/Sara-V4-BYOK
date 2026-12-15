@@ -143,6 +143,7 @@ export const ChatWindowModals: React.FC<ChatWindowModalsProps> = React.memo(
             onClose={onClosePromptGenieSettings}
             preferences={promptGeniePrefs}
             onSavePreferences={onSavePromptGeniePrefs}
+            userId={userId ?? null}
           />
         )}
       </React.Suspense>

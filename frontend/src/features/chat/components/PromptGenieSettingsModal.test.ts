@@ -86,3 +86,38 @@ test("PromptGenieSettingsModal reflects customized template badge, default custo
   assert.match(html, /data-testid="prompt-genie-delete-preset-pr-checklist"/);
   assert.match(html, /PR Checklist/);
 });
+
+test("PromptGenieSettingsModal T18 renders Learned Rules controls and candidate suggestions", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(PromptGenieSettingsModal, {
+      isOpen: true,
+      onClose: () => {},
+      preferences: {
+        defaultPresetId: "balanced",
+        defaultCustomPresetId: null,
+        preferredModelId: null,
+        preferredProviderId: null,
+        customSystemTemplate: null,
+        customPresets: [],
+      },
+      onSavePreferences: () => {},
+      userId: "user-taste-1",
+      initialTasteProfile: {
+        enabled: true,
+        verboseReverts: 3,
+        shorteningEdits: 0,
+        presetUsage: {},
+        dismissedSuggestionIds: [],
+        approvedSuggestionIds: [],
+      },
+    })
+  );
+
+  assert.match(html, /data-testid="prompt-genie-taste-section"/);
+  assert.match(html, /data-testid="prompt-genie-taste-toggle"/);
+  assert.match(html, /data-testid="prompt-genie-taste-clear"/);
+  assert.match(html, /data-testid="prompt-genie-taste-suggestion-concise-no-preamble"/);
+  assert.match(html, /data-testid="prompt-genie-taste-approve-concise-no-preamble"/);
+  assert.match(html, /data-testid="prompt-genie-taste-edit-concise-no-preamble"/);
+  assert.match(html, /data-testid="prompt-genie-taste-dismiss-concise-no-preamble"/);
+});

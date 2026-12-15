@@ -441,3 +441,60 @@ test("ChatMessages collapses consecutive unanswered user prompts even when wordi
   assert.doesNotMatch(markup, /explain in multistep what is cpu scheduling/);
   assert.match(markup, /tell me about cpu scheduling/);
 });
+
+test("ChatMessages renders Refine prompt trigger only on completed non-error assistant replies with an originating user prompt", async () => {
+  registerHooks({
+    load(url, context, nextLoad) {
+      if (url.endsWith("katex/dist/katex.min.css")) {
+        return { format: "module", source: "export default {};", shortCircuit: true };
+      }
+      return nextLoad(url, context);
+    },
+  });
+  const { ChatMessages } = await import("./ChatMessages.js");
+
+  const withOriginatingUser = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [
+        { id: "u-1", role: "user", content: "Summarize Q4 metrics in 3 bullets" },
+        { id: "a-1", role: "assistant", content: "Here is a 5-paragraph essay on Q4..." },
+      ],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+      onRefinePromptFromMiss: () => {},
+    })
+  );
+  assert.match(withOriginatingUser, /data-testid="chat-refine-from-miss-trigger"/);
+  assert.match(withOriginatingUser, /aria-label="Refine prompt"/);
+
+  const errorAssistant = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [
+        { id: "u-1", role: "user", content: "Summarize Q4 metrics" },
+        {
+          id: "a-err",
+          role: "assistant",
+          content: "Error output",
+          generationStatus: "error",
+        },
+      ],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+      onRefinePromptFromMiss: () => {},
+    })
+  );
+  assert.doesNotMatch(errorAssistant, /chat-refine-from-miss-trigger/);
+
+  const orphanAssistant = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [{ id: "a-orphan", role: "assistant", content: "Welcome message" }],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+      onRefinePromptFromMiss: () => {},
+    })
+  );
+  assert.doesNotMatch(orphanAssistant, /chat-refine-from-miss-trigger/);
+});

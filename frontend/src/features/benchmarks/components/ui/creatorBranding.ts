@@ -60,7 +60,6 @@ export const CREATOR_BRAND_COLORS: Record<string, string> = {
   aws: "#FF9900",
   cloudflare: "#F38020",
   ollama: "#000000",
-  github: "#181717",
   servicenow: "#80B6A1",
   openbmb: "#3B62EC",
   inception: "#021B30",
@@ -110,7 +109,6 @@ export const CREATOR_DISPLAY_NAMES: Record<string, string> = {
   stepfun: "StepFun",
   cloudflare: "Cloudflare",
   ollama: "Ollama",
-  github: "GitHub",
   upstage: "Upstage",
   ai21: "AI21 Labs",
   ai2: "Allen Institute for AI",
@@ -227,7 +225,6 @@ export const CREATOR_LOGO_MAP: Record<string, string> = {
   novita: "/img/logos/novita.svg",
   cloudflare: "/img/logos/cloudflare.svg",
   ollama: "/img/logos/ollama.svg",
-  github: "/img/logos/github.svg",
   scaleway: "/img/logos/scaleway.svg",
 
   // Multimodal & Media AI

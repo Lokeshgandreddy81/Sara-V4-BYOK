@@ -177,7 +177,7 @@ import { ActiveTeamPresetPill } from "./TeamPresetPanel";
 import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
 import { chatConversationStore } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
-import type { PromptGeniePreferences } from "@charan-interiors/contracts";
+import type { PromptGenieMissFeedback, PromptGeniePreferences } from "@charan-interiors/contracts";
 import {
   loadPersistedSessionMeta,
   resolveSessionSandboxPolicy,
@@ -3595,6 +3595,125 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     ]
   );
 
+  const [pendingMissRefineRequest, setPendingMissRefineRequest] = useState<{
+    id: number;
+    prompt: string;
+    missFeedback: PromptGenieMissFeedback;
+  } | null>(null);
+
+  const handleRefinePromptFromMiss = useCallback(
+    (originatingPrompt: string, missFeedback: PromptGenieMissFeedback) => {
+      setPendingMissRefineRequest({
+        id: Date.now(),
+        prompt: originatingPrompt,
+        missFeedback,
+      });
+    },
+    []
+  );
+
+  const handleComparePromptOutputs = useCallback(
+    (payload: {
+      originalPrompt: string;
+      upgradedPrompt: string;
+      model: AiModelId;
+      effort: EffortLevel;
+      attachments: ChatAttachmentFile[];
+      swarmMode: SwarmMode;
+      sandboxPolicy?: SandboxPolicyMode;
+    }) => {
+      const nowIso = new Date().toISOString();
+      const existingParent = !isTemporaryChat && activeConversation ? activeConversation : null;
+      const parentConv: ChatConversation = existingParent ?? {
+        id: `draft:${crypto.randomUUID()}`,
+        title: "Bake-off · Original",
+        messages: [],
+        lastUpdated: nowIso,
+        model: payload.model,
+        projectId: null,
+      };
+      const sideConv: ChatConversation = {
+        id: `draft:${crypto.randomUUID()}`,
+        title: "Bake-off · Upgraded",
+        messages: parentConv.messages.map((message) => ({ ...message })),
+        lastUpdated: nowIso,
+        model: payload.model,
+        projectId: parentConv.projectId ?? null,
+      };
+
+      const nextConversations = [
+        sideConv,
+        ...(existingParent ? [] : [parentConv]),
+        ...conversations.filter((item) => item.id !== sideConv.id && item.id !== parentConv.id),
+      ];
+
+      setIsTemporaryChat(false);
+      setConversations(nextConversations);
+      setActiveConversationId(parentConv.id);
+      setForkLineageById((prev) => ({
+        ...prev,
+        [sideConv.id]: {
+          parentId: parentConv.id,
+          parentTitle: parentConv.title || "Original prompt",
+        },
+      }));
+      setSideBranchesByParent((prev) => {
+        const entry = prev[parentConv.id] ?? { ids: [], activeId: null };
+        return {
+          ...prev,
+          [parentConv.id]: {
+            ids: [sideConv.id, ...entry.ids.filter((id) => id !== sideConv.id)],
+            activeId: sideConv.id,
+          },
+        };
+      });
+      setBranchComposerNotice("Bake-off · Upgraded prompt");
+
+      const sharedOptions = {
+        model: payload.model,
+        effort: payload.effort,
+        attachments: payload.attachments,
+        swarmMode: payload.swarmMode,
+        ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
+        sandboxPolicy: payload.sandboxPolicy ?? sandboxPolicy,
+        conversations: nextConversations,
+        docTitle,
+        enabledSkills,
+        isTemporaryChat: false,
+        temporaryMessages: [],
+        temporaryRunKey: "",
+        user: user?.uid ? { uid: user.uid } : null,
+        chapters,
+      };
+
+      void chatRunStore.executeRun({
+        ...sharedOptions,
+        dispatchRunKey: parentConv.id,
+        text: payload.originalPrompt,
+        activeConversation: parentConv,
+        activeConversationId: parentConv.id,
+      });
+      void chatRunStore.executeRun({
+        ...sharedOptions,
+        dispatchRunKey: sideConv.id,
+        text: payload.upgradedPrompt,
+        activeConversation: sideConv,
+        activeConversationId: sideConv.id,
+      });
+    },
+    [
+      activeConversation,
+      activeTeamPresetId,
+      chapters,
+      conversations,
+      docTitle,
+      enabledSkills,
+      isTemporaryChat,
+      sandboxPolicy,
+      user,
+    ]
+  );
+
   const resolveStreamPermission = useCallback(
     (streamPermission: ChatPermissionRequest, decision: PermissionDecision) => {
       if (!currentRunKey) return;
@@ -3751,7 +3870,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     <div
       ref={chatRootRef}
       data-chat-surface="opencode"
-      className="fixed inset-0 z-50 bg-white md:bg-[var(--surface-raised,#fafafa)] flex font-sans select-none overflow-hidden text-[var(--text-strong,#161616)] animate-in fade-in duration-150 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-0 z-50 bg-[var(--surface-raised,#fafafa)] flex font-sans select-none overflow-hidden text-[var(--text-strong,#161616)] animate-in fade-in duration-150 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
     >
       {/* Left history and navigation drawer */}
       <ChatSidebar
@@ -3930,7 +4049,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 } as React.CSSProperties)
               : undefined
           }
-          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-white md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${
+          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-[var(--surface-base,#ffffff)] md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${
             !isSidebarOpen ? "md:ml-2" : ""
           } ${
             openAgentEntries.length > 0 ||
@@ -3946,7 +4065,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           } ${diagramPreviewFullscreen ? "!z-[150] !overflow-visible" : "overflow-hidden"}`}
         >
           {/* Top Header Bar: Responsive Navigation, Brand, Temporary Chat Indicator & Profile */}
-          <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-white border-b-0">
+          <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-[var(--surface-base,#ffffff)] border-b-0">
             {/* Left: Sidebar toggle (when sidebar closed) + Conversation Title with subtle dropdown chevron */}
             <div className="flex items-center gap-2 min-w-0">
               {!isSidebarOpen && (
@@ -4396,20 +4515,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       data-testid="chat-home-wordmark"
                     >
                       <span className="relative block w-[clamp(16rem,30vw,23rem)]">
-                        <svg
-                          viewBox="0 0 1083 288"
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 h-full w-full"
-                        >
-                          <path
-                            fill="#f7f7f7"
-                            d="M 62 179 L 190 179 L 186 206 L 62 206 Z M 340 114 L 427 114 L 483 219 L 285 219 Z M 582 114 L 685 114 L 722 219 L 582 219 Z M 870 114 L 957 114 L 1012 219 L 814 219 Z"
-                          />
-                        </svg>
                         <img
                           src="/logos/sara-wordmark.svg"
                           alt=""
-                          className="relative z-10 block h-auto w-full [filter:invert(93%)]"
+                          className="sara-home-wordmark-img relative z-10 block h-auto w-full"
                         />
                       </span>
                     </h1>
@@ -4519,6 +4628,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
                         promptGeniePrefs={promptGeniePrefs}
                         onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
+                        onComparePromptOutputs={handleComparePromptOutputs}
                         onOpenSchedulePrompt={handleOpenSchedulePrompt}
                         onNewChat={handleNewChat}
                         onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
@@ -4836,6 +4946,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         );
                       }}
                       onForkFromMessage={(messageId) => void handleForkFromMessage(messageId)}
+                      onRefinePromptFromMiss={handleRefinePromptFromMiss}
                       retryState={currentRun?.retry ?? null}
                       onStopRetry={() => {
                         void stopGeneration();
@@ -5292,6 +5403,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
                           promptGeniePrefs={promptGeniePrefs}
                           onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
+                          onComparePromptOutputs={handleComparePromptOutputs}
+                          pendingMissRefineRequest={pendingMissRefineRequest}
                           onOpenSchedulePrompt={handleOpenSchedulePrompt}
                           onNewChat={handleNewChat}
                           onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}

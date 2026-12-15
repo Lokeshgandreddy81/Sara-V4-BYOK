@@ -1,7 +1,9 @@
 import {
   PromptGeniePreferencesSchema,
+  type PromptGenieClarificationChip,
   type PromptGeniePreferences,
   type PromptGeniePresetId,
+  type PromptGenieUsage,
 } from "@charan-interiors/contracts";
 
 export const DEFAULT_PROMPT_GENIE_PREFERENCES: PromptGeniePreferences = {
@@ -21,12 +23,18 @@ export interface PromptGenieRevisionState {
   isUpgrading: boolean;
   error: string | null;
   lastNotes: string[];
+  lastImprovementTags: string[];
+  lastClarifications: PromptGenieClarificationChip[];
+  lastSwarmStructured: boolean;
+  lastUsage: PromptGenieUsage | null;
   appliedPresetId: PromptGeniePresetId | null;
   appliedPresetLabel: string | null;
   activePresetId: PromptGeniePresetId;
   activeCustomPresetId: string | null;
   oneOffInstruction: string;
+  includeAttachedContext: boolean;
   showingOriginalPreview: boolean;
+  showingDiffView: boolean;
   bannerDismissed: boolean;
 }
 
@@ -36,6 +44,10 @@ export type PromptGenieAction =
       type: "UPGRADE_SUCCEEDED";
       upgradedPrompt: string;
       notes?: string[] | undefined;
+      improvementTags?: string[] | undefined;
+      clarifications?: PromptGenieClarificationChip[] | undefined;
+      swarmStructured?: boolean | undefined;
+      usage?: PromptGenieUsage | undefined;
       appliedPresetId: PromptGeniePresetId;
       appliedPresetLabel?: string | undefined;
     }
@@ -45,6 +57,8 @@ export type PromptGenieAction =
   | { type: "REVERT_TO_ORIGINAL" }
   | { type: "STEP_BACK" }
   | { type: "TOGGLE_ORIGINAL_PREVIEW" }
+  | { type: "TOGGLE_DIFF_VIEW" }
+  | { type: "DISMISS_CLARIFICATION"; clarificationId: string }
   | { type: "DISMISS_BANNER" }
   | {
       type: "SET_PRESET";
@@ -52,6 +66,7 @@ export type PromptGenieAction =
       customPresetId?: string | null | undefined;
     }
   | { type: "SET_ONE_OFF_INSTRUCTION"; instruction: string }
+  | { type: "SET_INCLUDE_ATTACHED_CONTEXT"; include: boolean }
   | { type: "CLEAR_ON_SUBMIT_OR_CLEAR" }
   | { type: "SWITCH_SCOPE"; scopeId: string };
 
@@ -67,12 +82,18 @@ export function createInitialPromptGenieState(
     isUpgrading: false,
     error: null,
     lastNotes: [],
+    lastImprovementTags: [],
+    lastClarifications: [],
+    lastSwarmStructured: false,
+    lastUsage: null,
     appliedPresetId: null,
     appliedPresetLabel: null,
     activePresetId: defaultPresetId,
     activeCustomPresetId: defaultPresetId === "custom" ? defaultCustomPresetId : null,
     oneOffInstruction: "",
+    includeAttachedContext: true,
     showingOriginalPreview: false,
+    showingDiffView: false,
     bannerDismissed: false,
   };
 }
@@ -105,9 +126,14 @@ function resetRevisionFields(
     isUpgrading: false,
     error: null,
     lastNotes: [],
+    lastImprovementTags: [],
+    lastClarifications: [],
+    lastSwarmStructured: false,
+    lastUsage: null,
     appliedPresetId: null,
     appliedPresetLabel: null,
     showingOriginalPreview: false,
+    showingDiffView: false,
     bannerDismissed: false,
     ...overrides,
   };
@@ -129,6 +155,7 @@ export function promptGenieReducer(
         isUpgrading: true,
         error: null,
         showingOriginalPreview: false,
+        showingDiffView: false,
         bannerDismissed: false,
       };
     }
@@ -151,9 +178,14 @@ export function promptGenieReducer(
         isUpgrading: false,
         error: null,
         lastNotes: action.notes?.slice(0, 3) ?? [],
+        lastImprovementTags: action.improvementTags?.slice(0, 3) ?? [],
+        lastClarifications: action.clarifications?.slice(0, 3) ?? [],
+        lastSwarmStructured: Boolean(action.swarmStructured),
+        lastUsage: action.usage ?? null,
         appliedPresetId: action.appliedPresetId,
         appliedPresetLabel: action.appliedPresetLabel ?? null,
         showingOriginalPreview: false,
+        showingDiffView: false,
         bannerDismissed: false,
       };
     }
@@ -213,15 +245,37 @@ export function promptGenieReducer(
         ...state,
         activeIndex: nextIndex,
         showingOriginalPreview: false,
+        showingDiffView: false,
         error: null,
       };
     }
 
     case "TOGGLE_ORIGINAL_PREVIEW": {
       if (state.history.length <= 1) return state;
+      const next = !state.showingOriginalPreview;
       return {
         ...state,
-        showingOriginalPreview: !state.showingOriginalPreview,
+        showingOriginalPreview: next,
+        showingDiffView: next ? false : state.showingDiffView,
+      };
+    }
+
+    case "TOGGLE_DIFF_VIEW": {
+      if (state.history.length <= 1) return state;
+      const next = !state.showingDiffView;
+      return {
+        ...state,
+        showingDiffView: next,
+        showingOriginalPreview: next ? false : state.showingOriginalPreview,
+      };
+    }
+
+    case "DISMISS_CLARIFICATION": {
+      return {
+        ...state,
+        lastClarifications: state.lastClarifications.filter(
+          (chip) => chip.id !== action.clarificationId
+        ),
       };
     }
 
@@ -230,6 +284,7 @@ export function promptGenieReducer(
         ...state,
         bannerDismissed: true,
         showingOriginalPreview: false,
+        showingDiffView: false,
         error: null,
       };
     }
@@ -246,6 +301,13 @@ export function promptGenieReducer(
       return {
         ...state,
         oneOffInstruction: action.instruction,
+      };
+    }
+
+    case "SET_INCLUDE_ATTACHED_CONTEXT": {
+      return {
+        ...state,
+        includeAttachedContext: action.include,
       };
     }
 

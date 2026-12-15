@@ -177,3 +177,257 @@ test("buildPromptGenieSystemInstruction includes plan/swarm and sandboxPolicy co
   assert.ok(planSystem.includes("Edit policy is Ask edits"));
   assert.ok(planSystem.includes("attached files"));
 });
+
+test("T9: buildPromptGenieSystemInstruction strips local paths and respects includeAttachedContext toggle", () => {
+  const withContext = buildPromptGenieSystemInstruction(
+    PromptGenieRequestSchema.parse({
+      draftPrompt: "review auth migration",
+      presetId: "code_spec",
+      composerContext: {
+        includeAttachedContext: true,
+        attachments: [
+          { name: "/Users/alice/secret/schema.sql", mimeType: "text/plain" },
+          { name: "C:\\work\\private\\auth.ts", mimeType: "text/typescript" },
+        ],
+        quotes: [{ textPreview: "ALTER TABLE users ADD COLUMN role text;", sourceLabel: "msg-4" }],
+        workspaceContext: {
+          projectName: "Sara Core",
+          chapterTitle: "Auth Hardening",
+        },
+      },
+    })
+  );
+
+  assert.ok(withContext.includes("schema.sql"));
+  assert.ok(withContext.includes("auth.ts"));
+  assert.equal(withContext.includes("/Users/alice"), false);
+  assert.equal(withContext.includes("C:\\work"), false);
+  assert.ok(withContext.includes("ALTER TABLE users ADD COLUMN role text;"));
+  assert.ok(withContext.includes("Active project: Sara Core"));
+  assert.ok(withContext.includes("Active chapter: Auth Hardening"));
+
+  const withoutContext = buildPromptGenieSystemInstruction(
+    PromptGenieRequestSchema.parse({
+      draftPrompt: "review auth migration",
+      presetId: "code_spec",
+      composerContext: {
+        swarmMode: "plan",
+        sandboxPolicy: "ask",
+        includeAttachedContext: false,
+        hasAttachments: true,
+        attachments: [{ name: "schema.sql", mimeType: "text/plain" }],
+        quotes: [{ textPreview: "ALTER TABLE users ADD COLUMN role text;" }],
+        workspaceContext: {
+          projectName: "Sara Core",
+          activeTeamName: "Security",
+          activeTeamRoles: ["Auditor"],
+        },
+      },
+    })
+  );
+
+  assert.equal(withoutContext.includes("schema.sql"), false);
+  assert.equal(withoutContext.includes("ALTER TABLE"), false);
+  assert.equal(withoutContext.includes("Sara Core"), false);
+  assert.equal(withoutContext.includes("Auditor"), false);
+  assert.ok(withoutContext.includes("Active mode is Plan (read-only)"));
+  assert.ok(withoutContext.includes("Edit policy is Ask edits"));
+});
+
+test("T11 & T13: upgradePromptWithGenie clamps clarifications, improvementTags, and records latencyMs", async () => {
+  const request = PromptGenieRequestSchema.parse({
+    draftPrompt: "build a dashboard",
+    presetId: "balanced",
+    modelId: "gemini-3.8-flash",
+  });
+
+  const response = await upgradePromptWithGenie(request, {
+    apiKey: "AIzaSyFakeTestKey1234567890",
+    generateChat: async (params) => {
+      assert.ok((params.maxOutputTokens ?? 0) <= 2048);
+      return {
+        text: JSON.stringify({
+          upgradedPrompt: "Design and build an interactive analytics dashboard...",
+          notes: ["Clarified goal"],
+          improvementTags: ["Clarity", "Constraints", "Output format", "Extra tag ignored"],
+          clarifications: [
+            { id: "Target Stack!", label: "Target stack?", suggestion: "Use React + TypeScript." },
+            { id: "target-stack", label: "Data source?", suggestion: "Connect to REST API." },
+            { id: "audience", label: "Target users?", suggestion: "Optimize for ops engineers." },
+            { id: "extra", label: "Ignored?", suggestion: "Should be clamped out." },
+          ],
+        }),
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+        usage: { inputTokens: 60, outputTokens: 90, totalTokens: 150 },
+      };
+    },
+  });
+
+  assert.deepEqual(response.improvementTags, ["Clarity", "Constraints", "Output format"]);
+  assert.equal(response.clarifications?.length, 3);
+  assert.equal(response.clarifications?.[0]?.id, "target-stack");
+  assert.equal(response.clarifications?.[1]?.id, "target-stack-2");
+  assert.equal(typeof response.usage?.latencyMs, "number");
+  assert.ok((response.usage?.latencyMs ?? -1) >= 0);
+});
+
+test("T12: Swarm mode and active Team Preset roles shape system prompt and set swarmStructured", async () => {
+  let capturedSystem = "";
+  const request = PromptGenieRequestSchema.parse({
+    draftPrompt: "migrate billing service to idempotent webhooks",
+    presetId: "swarm_ready",
+    modelId: "gemini-3.8-flash",
+    composerContext: {
+      swarmMode: "swarm",
+      sandboxPolicy: "ask",
+      includeAttachedContext: true,
+      workspaceContext: {
+        activeTeamName: "Payments Squad",
+        activeTeamRoles: ["Architect", "Backend Engineer", "QA Verifier"],
+      },
+    },
+  });
+
+  const response = await upgradePromptWithGenie(request, {
+    apiKey: "AIzaSyFakeTestKey1234567890",
+    generateChat: async (params) => {
+      capturedSystem = params.systemInstruction;
+      return {
+        text: JSON.stringify({
+          upgradedPrompt:
+            "Objective: Migrate billing webhooks.\nRole Allocation: Architect, Backend Engineer, QA Verifier.",
+          improvementTags: ["Swarm roles", "Verification"],
+        }),
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+      };
+    },
+  });
+
+  assert.equal(response.swarmStructured, true);
+  assert.ok(capturedSystem.includes("Payments Squad"));
+  assert.ok(capturedSystem.includes("Architect, Backend Engineer, QA Verifier"));
+  assert.ok(capturedSystem.includes("Edit policy is Ask edits"));
+});
+
+test("T13: upgradePromptWithGenie enforces hard timeout guardrail cleanly", async () => {
+  const request = PromptGenieRequestSchema.parse({
+    draftPrompt: "analyze latency bottlenecks",
+    presetId: "balanced",
+    modelId: "gemini-3.8-flash",
+  });
+
+  await assert.rejects(
+    () =>
+      upgradePromptWithGenie(request, {
+        apiKey: "AIzaSyFakeTestKey1234567890",
+        timeoutMs: 60,
+        generateChat: ({ signal }) =>
+          new Promise<LlmGenerateResult>((_resolve, reject) => {
+            signal?.addEventListener(
+              "abort",
+              () => reject(signal.reason ?? new DOMException("Aborted", "AbortError")),
+              { once: true }
+            );
+          }),
+      }),
+    (error: unknown) => {
+      assert.ok(error instanceof PromptGenieError);
+      assert.equal(error.statusCode, 504);
+      assert.equal(error.code, "TIMEOUT");
+      return true;
+    }
+  );
+});
+
+test("T16: [[lock]] blocks and lockedSegments survive byte-for-byte without delimiter leaks even if model drops placeholder", async () => {
+  let sentUserMessage = "";
+  const lockedCode = "  const EXACT_SQL = 'SELECT id FROM invoices WHERE status = $1';  ";
+
+  // Case 1: Model preserves placeholder cleanly
+  const normalResult = await upgradePromptWithGenie(
+    {
+      draftPrompt: `Optimize this query:\n[[lock]]${lockedCode}[[/lock]]\nand explain indexes.`,
+      presetId: "code_spec",
+      modelId: "gemini-3.8-flash",
+    },
+    {
+      apiKey: "test-byok-key-1234567890",
+      generateChat: async (params) => {
+        sentUserMessage = String(params.messages[0]?.content ?? "");
+        return {
+          text: JSON.stringify({
+            upgradedPrompt: "Optimize the SQL query below:\n__SARA_LOCK_0__\nDocument index plan.",
+            notes: ["Preserved locked SQL"],
+          }),
+          modelUsed: "gemini-3.8-flash",
+          providerUsed: "google",
+        };
+      },
+    }
+  );
+
+  assert.match(sentUserMessage, /__SARA_LOCK_0__/);
+  assert.doesNotMatch(sentUserMessage, /\[\[lock\]\]/);
+  assert.ok(normalResult.upgradedPrompt.includes(lockedCode));
+  assert.doesNotMatch(normalResult.upgradedPrompt, /\[\[\/?lock\]\]/);
+  assert.doesNotMatch(normalResult.upgradedPrompt, /__SARA_LOCK_0__/);
+
+  // Case 2: Misbehaving model drops placeholder -> deterministic repair restores exact bytes
+  const repairedResult = await upgradePromptWithGenie(
+    {
+      draftPrompt: "Update Sara-V4-BYOK docs for BrandTerm™.",
+      lockedSegments: ["BrandTerm™"],
+      presetId: "balanced",
+      modelId: "gemini-3.8-flash",
+    },
+    {
+      apiKey: "test-byok-key-1234567890",
+      generateChat: async () => ({
+        text: JSON.stringify({
+          upgradedPrompt: "Update Sara-V4-BYOK documentation clearly.",
+        }),
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+      }),
+    }
+  );
+
+  assert.ok(repairedResult.upgradedPrompt.includes("BrandTerm™"));
+  assert.doesNotMatch(repairedResult.upgradedPrompt, /__SARA_LOCK_0__/);
+});
+
+test("T19: missFeedback injects targeted corrective refinement guidance into system prompt", async () => {
+  let capturedSystem = "";
+  const request = PromptGenieRequestSchema.parse({
+    draftPrompt: "List deployment steps for Sara.",
+    presetId: "structured",
+    modelId: "gemini-3.8-flash",
+    missFeedback: {
+      reason: "missed_constraint",
+      note: "Must include rollback verification",
+    },
+  });
+
+  const response = await upgradePromptWithGenie(request, {
+    apiKey: "test-byok-key-1234567890",
+    generateChat: async (params) => {
+      capturedSystem = params.systemInstruction;
+      return {
+        text: JSON.stringify({
+          upgradedPrompt:
+            "Objective: List deployment steps.\nNon-negotiable Constraints: Include rollback verification.",
+          improvementTags: ["Constraints", "Verification"],
+        }),
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+      };
+    },
+  });
+
+  assert.ok(capturedSystem.includes("POST-MISS CORRECTIVE REFINEMENT"));
+  assert.ok(capturedSystem.includes("Diagnosed miss (missed_constraint)"));
+  assert.ok(capturedSystem.includes("Must include rollback verification"));
+  assert.match(response.upgradedPrompt, /rollback verification/i);
+});

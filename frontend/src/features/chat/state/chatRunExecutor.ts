@@ -125,31 +125,33 @@ function clearResumableChatRun(conversationId: string): void {
 }
 
 /**
- * Throttles synchronous sessionStorage writes during high-frequency SSE token
- * streams so the main thread is not blocked on every event ID.
+ * Coalesces bursty SSE event-id writes onto the next macrotask so a token-heavy
+ * stream does not issue one synchronous sessionStorage write per event, while
+ * still persisting every cursor before it can be superseded (a dropped cursor
+ * would replay already-applied events on reload).
  */
-function createThrottledResumableChatRunSaver(intervalMs = 1000) {
-  let lastSavedAt = 0;
+function createThrottledResumableChatRunSaver(delayMs = 0) {
   let latestPointer: ResumableChatRunPointer | null = null;
-  let dirty = false;
+  let pendingWrite: ReturnType<typeof setTimeout> | null = null;
+
+  const writeNow = () => {
+    pendingWrite = null;
+    if (latestPointer) saveResumableChatRun(latestPointer);
+  };
 
   return {
     schedule(pointer: ResumableChatRunPointer) {
       latestPointer = pointer;
-      const now = Date.now();
-      if (lastSavedAt === 0 || now - lastSavedAt >= intervalMs) {
-        saveResumableChatRun(pointer);
-        lastSavedAt = now;
-        dirty = false;
-      } else {
-        dirty = true;
+      if (pendingWrite === null) {
+        pendingWrite = setTimeout(writeNow, delayMs);
       }
     },
     flush() {
-      if (!dirty || !latestPointer) return;
-      saveResumableChatRun(latestPointer);
-      lastSavedAt = Date.now();
-      dirty = false;
+      if (pendingWrite !== null) {
+        clearTimeout(pendingWrite);
+        pendingWrite = null;
+      }
+      if (latestPointer) saveResumableChatRun(latestPointer);
     },
   };
 }
@@ -2071,6 +2073,9 @@ export async function resumeActiveChatRun(params: {
         }
       }
       resumeTextPacer.flush();
+      // Stream settled: persist the final cursor before the recovery pointer
+      // is cleared, otherwise a fast resume leaves a stale lastEventId behind.
+      resumePointerSaver.flush();
 
       const elapsedSec = Math.max(1, Math.ceil((Date.now() - pointer.startedAt) / 1000));
       const rawResolved = finalContent || assistantMessage.content;

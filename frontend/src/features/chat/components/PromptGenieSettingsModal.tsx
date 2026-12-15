@@ -20,6 +20,17 @@ import {
   formatPresetPreviewSnippet,
   readMarkdownImportFile,
 } from "../state/promptGenieMarkdownImport";
+import {
+  appendTasteRuleToTemplate,
+  approvePromptGenieTasteSuggestion,
+  clearPromptGenieTasteProfile,
+  derivePromptGenieTasteSuggestions,
+  dismissPromptGenieTasteSuggestion,
+  loadPromptGenieTasteProfile,
+  setPromptGenieTasteEnabled,
+  type PromptGenieTasteProfile,
+  type PromptGenieTasteSuggestion,
+} from "../state/promptGenieTasteStorage";
 
 const FALLBACK_DEFAULT_TEMPLATE =
   "Rewrite the user's rough draft into a clear, actionable prompt that preserves intent, adds explicit constraints and output structure, and never invents facts.";
@@ -32,6 +43,8 @@ export interface PromptGenieSettingsModalProps {
   onClose: () => void;
   preferences: PromptGeniePreferences;
   onSavePreferences: (next: PromptGeniePreferences) => Promise<void> | void;
+  userId?: string | null;
+  initialTasteProfile?: PromptGenieTasteProfile;
 }
 
 function createCustomPresetId(name: string, existingIds: Set<string>): string {
@@ -71,6 +84,8 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
   onClose,
   preferences,
   onSavePreferences,
+  userId = null,
+  initialTasteProfile,
 }) => {
   const initialDefault = resolveInitialDefaultPreset(preferences);
   const [defaults, setDefaults] = useState<PromptGenieDefaultsResponse | null>(null);
@@ -111,6 +126,9 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
   const [formError, setFormError] = useState<string | null>(null);
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [tasteProfile, setTasteProfile] = useState<PromptGenieTasteProfile>(
+    () => initialTasteProfile ?? loadPromptGenieTasteProfile(userId)
+  );
 
   const templateFileInputRef = useRef<HTMLInputElement | null>(null);
   const presetFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -146,7 +164,8 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
     setEditorTab("write");
     setImportedFileLabel(null);
     setIsDraggingFile(false);
-  }, [isOpen, preferences]);
+    setTasteProfile(initialTasteProfile ?? loadPromptGenieTasteProfile(userId));
+  }, [initialTasteProfile, isOpen, preferences, userId]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -501,6 +520,40 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
     }
   };
 
+  const tasteSuggestions = derivePromptGenieTasteSuggestions(tasteProfile);
+
+  const handleToggleTasteLearning = () => {
+    const next = setPromptGenieTasteEnabled(userId, !tasteProfile.enabled);
+    setTasteProfile(next);
+  };
+
+  const handleClearTasteMemory = () => {
+    const cleared = clearPromptGenieTasteProfile(userId);
+    setTasteProfile(cleared);
+  };
+
+  const handleApproveTasteSuggestion = (
+    suggestion: PromptGenieTasteSuggestion,
+    openEditor: boolean
+  ) => {
+    const baseTemplate = templateDraft.trim() ? templateDraft : canonicalDefaultTemplate;
+    const updatedTemplate = appendTasteRuleToTemplate(baseTemplate, suggestion.ruleText);
+    hasEditedTemplateRef.current = true;
+    setHasCustomTemplate(true);
+    setTemplateDraft(updatedTemplate);
+    const nextProfile = approvePromptGenieTasteSuggestion(userId, suggestion.id);
+    setTasteProfile(nextProfile);
+    if (openEditor) {
+      setEditorTab("write");
+      setEditorMode({ kind: "template" });
+    }
+  };
+
+  const handleDismissTasteSuggestion = (suggestionId: string) => {
+    const nextProfile = dismissPromptGenieTasteSuggestion(userId, suggestionId);
+    setTasteProfile(nextProfile);
+  };
+
   const isCustomTemplateActive =
     hasCustomTemplate && templateDraft.trim() !== canonicalDefaultTemplate.trim();
   const templateCharCount = templateDraft.length;
@@ -840,6 +893,90 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
                         </div>
                       );
                     })}
+                  </div>
+                )}
+              </section>
+
+              {/* Section 5: Learned Taste Memory (Explicit User Approval) */}
+              <section data-testid="prompt-genie-taste-section" className="pt-2.5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                    Learned Rules
+                  </h3>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={tasteProfile.enabled}
+                      data-testid="prompt-genie-taste-toggle"
+                      onClick={handleToggleTasteLearning}
+                      className={`inline-flex h-6 items-center rounded-[4px] border px-2 text-[10.5px] font-medium transition-colors cursor-pointer ${
+                        tasteProfile.enabled
+                          ? "border-neutral-900 bg-neutral-900 text-white"
+                          : "border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)]"
+                      }`}
+                    >
+                      {tasteProfile.enabled ? "Learning on" : "Paused"}
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="prompt-genie-taste-clear"
+                      onClick={handleClearTasteMemory}
+                      className="inline-flex h-6 items-center rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                {tasteSuggestions.length === 0 ? (
+                  <p className="text-[11px] leading-[15px] text-[var(--text-muted,#808080)]">
+                    {tasteProfile.enabled
+                      ? "Signals stay local to this account. Suggestions appear after repeated patterns and require approval."
+                      : "Learning is paused. Resume anytime to collect local edit signals."}
+                  </p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {tasteSuggestions.map((suggestion) => (
+                      <div
+                        key={suggestion.id}
+                        data-testid={`prompt-genie-taste-suggestion-${suggestion.id}`}
+                        className="rounded-[5px] border border-[var(--border-weak,rgba(0,0,0,0.11))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 space-y-1.5"
+                      >
+                        <div className="text-[11.5px] font-medium text-[var(--text-strong,#161616)]">
+                          {suggestion.title}
+                        </div>
+                        <p className="text-[11px] leading-[15px] text-[var(--text-weak,#5c5c5c)]">
+                          {suggestion.rationale}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-1">
+                          <button
+                            type="button"
+                            data-testid={`prompt-genie-taste-approve-${suggestion.id}`}
+                            onClick={() => handleApproveTasteSuggestion(suggestion, false)}
+                            className="rounded-[4px] border-0 bg-neutral-900 px-2 py-0.5 text-[10.5px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
+                          >
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            data-testid={`prompt-genie-taste-edit-${suggestion.id}`}
+                            onClick={() => handleApproveTasteSuggestion(suggestion, true)}
+                            className="rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)] cursor-pointer"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            data-testid={`prompt-genie-taste-dismiss-${suggestion.id}`}
+                            onClick={() => handleDismissTasteSuggestion(suggestion.id)}
+                            className="rounded-[4px] border-0 bg-transparent px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                          >
+                            Dismiss
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
               </section>

@@ -667,6 +667,7 @@ export async function handleChatStream(
     if (!res.destroyed && !res.writableEnded) res.status(499).end();
     return;
   }
+
   configureSseResponse(res);
   let emittedAnyDelta = false;
   const rawPermissionMode = readHeaderValue(req, "x-sara-permission-mode")?.toLowerCase();
@@ -1868,7 +1869,7 @@ export async function handlePromptGenieUpgrade(
   const userId = req.principal?.uid;
   if (!userId) {
     res.setHeader("WWW-Authenticate", "Bearer");
-    res.status(401).json({ error: "Sign in to use Prompt Refine.", requestId: req.id });
+    res.status(401).json({ error: "Sign in to use Prompt Genie.", requestId: req.id });
     return;
   }
 
@@ -1957,7 +1958,7 @@ export async function handlePromptGenieUpgrade(
         : 502;
     res.status(status).json({
       error: timeoutSignal.aborted
-        ? "Prompt Refine timed out. Try a faster model or try again."
+        ? "Prompt Genie timed out. Try a faster model or try again."
         : status === 502
           ? publicProviderError(message)
           : redactSecretsString(message),

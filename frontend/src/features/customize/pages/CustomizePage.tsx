@@ -10,6 +10,7 @@ import {
   X,
   KeyRound,
   Check,
+  SlidersHorizontal,
 } from "lucide-react";
 import {
   PROVIDER_CATALOG,
@@ -18,16 +19,26 @@ import {
   DEFAULT_MODEL_ID,
   type ProviderId,
   type ModelMetadata,
+  type PromptGeniePreferences,
 } from "@charan-interiors/contracts";
 import { CreatorLogo } from "../../benchmarks/publicApi";
+import {
+  PromptGenieSettingsModal,
+  fetchPromptGeniePreferences,
+  loadLocalPromptGeniePreferences,
+  resolvePromptGeniePresetLabel,
+  saveLocalPromptGeniePreferences,
+  savePromptGeniePreferences,
+} from "../../chat/publicApi";
 import { useProviderKeys } from "../services/keyStore";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
+import { ColorThemePicker } from "../../../app/theme/ColorThemePicker";
 
 import { CustomizeSkillsTab } from "../../skills";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 
-export type CustomizeCategory = "Skills" | "Connectors" | "Plugins" | "Providers";
+export type CustomizeCategory = "Skills" | "Connectors" | "Plugins" | "Providers" | "Themes";
 export type CustomizeSubTab = "Yours" | "Discover";
 
 export interface CustomizeScreenProps {
@@ -179,6 +190,48 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     setProviderVerifyState({});
     setProviderModelTests({});
   }, [userId]);
+
+  // Prompt Genie (Refine) synced preferences & settings modal
+  const [isPromptGenieSettingsOpen, setIsPromptGenieSettingsOpen] = useState(false);
+  const [promptGeniePrefs, setPromptGeniePrefs] = useState<PromptGeniePreferences>(() =>
+    loadLocalPromptGeniePreferences(userId ?? null)
+  );
+  useEffect(() => {
+    const uid = userId ?? null;
+    setPromptGeniePrefs(loadLocalPromptGeniePreferences(uid));
+    if (!uid) return;
+    let active = true;
+    void fetchPromptGeniePreferences(uid)
+      .then((remote) => {
+        if (!active || !remote) return;
+        setPromptGeniePrefs(remote);
+        saveLocalPromptGeniePreferences(uid, remote);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [userId]);
+  const handleSavePromptGeniePrefs = useCallback(
+    async (nextPrefs: PromptGeniePreferences) => {
+      const uid = userId ?? null;
+      setPromptGeniePrefs(nextPrefs);
+      saveLocalPromptGeniePreferences(uid, nextPrefs);
+      if (uid) {
+        const saved = await savePromptGeniePreferences(nextPrefs, uid);
+        if (saved.promptGenie) {
+          setPromptGeniePrefs(saved.promptGenie);
+          saveLocalPromptGeniePreferences(uid, saved.promptGenie);
+        }
+      }
+    },
+    [userId]
+  );
+  const activePromptGeniePresetLabel = resolvePromptGeniePresetLabel(
+    promptGeniePrefs.defaultPresetId,
+    promptGeniePrefs.defaultCustomPresetId ?? null,
+    promptGeniePrefs.customPresets
+  );
 
   // Skills synchronization
   const [skillsCount, setSkillsCount] = useState<number>(0);
@@ -561,27 +614,62 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   }, [filteredProviders, expandedProviderId]);
 
   return (
-    <div className="flex-1 w-full h-full min-w-0 bg-white flex flex-col font-sans select-none overflow-y-auto overflow-x-hidden">
+    <div className="flex-1 w-full h-full min-w-0 bg-[var(--surface-base)] text-[var(--text-strong)] flex flex-col font-sans select-none overflow-y-auto overflow-x-hidden">
       <div className="w-full px-4 sm:px-8 md:px-10 lg:px-12 max-md:px-4 pt-6 sm:pt-7 md:pt-8 pb-12 flex flex-col min-w-0">
         {/* Title in Editorial Serif font matching design */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-neutral-900 font-normal tracking-tight truncate">
+            <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-[var(--text-strong)] font-normal tracking-tight truncate">
               {activeCategory === "Providers"
                 ? "AI Providers & BYOK"
                 : activeCategory === "Skills"
                   ? "Skills"
-                  : activeCategory}
+                  : activeCategory === "Themes"
+                    ? "Color Themes"
+                    : activeCategory}
             </h1>
-            <p className="mt-1 text-[13px] text-neutral-500 line-clamp-2 sm:line-clamp-none">
+            <p className="mt-1 text-[13px] text-[var(--text-muted)] line-clamp-2 sm:line-clamp-none">
               {activeCategory === "Providers"
                 ? "Bring your own API keys for frontier reasoning, coding, and multimodal intelligence."
                 : activeCategory === "Skills"
                   ? "Extend model capabilities with specialized tools, workflows, and domain intelligence."
-                  : activeCategory === "Plugins"
-                    ? "Extend your chat and workspace workflows with modular extensions."
-                    : "Connect external tools, integrations, and services."}
+                  : activeCategory === "Themes"
+                    ? "Switch workspace color themes and customize per-theme accessibility preferences."
+                    : activeCategory === "Plugins"
+                      ? "Extend your chat and workspace workflows with modular extensions."
+                      : "Connect external tools, integrations, and services."}
             </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div
+              data-testid="customize-prompt-genie-card"
+              className="flex items-center gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2"
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[12.5px] font-medium text-[var(--text-strong)]">
+                    Prompt Refine
+                  </span>
+                  <span className="rounded-full bg-[var(--theme-picker-badge-bg)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--theme-picker-badge-fg)]">
+                    {activePromptGeniePresetLabel}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                  {promptGeniePrefs.customPresets.length} custom
+                  {promptGeniePrefs.customPresets.length === 1 ? " preset" : " presets"}
+                  {promptGeniePrefs.customSystemTemplate?.trim() ? " · Custom template" : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                data-testid="customize-prompt-genie-trigger"
+                onClick={() => setIsPromptGenieSettingsOpen(true)}
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[var(--border-weak)] bg-[var(--surface-base)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-inset)] cursor-pointer"
+              >
+                <SlidersHorizontal size={12.5} strokeWidth={1.8} aria-hidden="true" />
+                <span>Configure</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -589,49 +677,49 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         <div className="mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 w-full">
           {/* Left: Category tabs & segment toggle */}
           <div className="flex flex-wrap items-center gap-2 max-w-full">
-            {/* Category tabs: Skills, Connectors, Plugins, Providers */}
+            {/* Category tabs: Skills, Connectors, Plugins, Providers, Themes */}
             <div className="flex flex-wrap items-center gap-1">
-              {(["Skills", "Connectors", "Plugins", "Providers"] as CustomizeCategory[]).map(
-                (cat) => {
-                  const isActive = activeCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setActiveCategory(cat)}
-                      className={`text-[11px] sm:text-[12px] transition-colors cursor-pointer flex items-center gap-1.5 border-0 rounded-full px-3 py-1 ${
-                        isActive
-                          ? "bg-neutral-900 text-white font-medium"
-                          : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-normal"
-                      }`}
-                    >
-                      <span>{cat}</span>
-                      {cat === "Providers" && (
-                        <span
-                          className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
-                            isActive
-                              ? "bg-white/20 text-white"
-                              : connectedCount > 0
-                                ? "bg-neutral-900 text-white"
-                                : "bg-neutral-200 text-neutral-700"
-                          }`}
-                        >
-                          {connectedCount > 0 ? connectedCount : PROVIDER_ORDER.length}
-                        </span>
-                      )}
-                      {cat === "Plugins" && pluginsInstalledCount > 0 && (
-                        <span
-                          className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
-                            isActive ? "bg-white/20 text-white" : "bg-neutral-200 text-neutral-700"
-                          }`}
-                        >
-                          {pluginsInstalledCount}
-                        </span>
-                      )}
-                    </button>
-                  );
-                }
-              )}
+              {(
+                ["Skills", "Connectors", "Plugins", "Providers", "Themes"] as CustomizeCategory[]
+              ).map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`text-[11px] sm:text-[12px] transition-colors cursor-pointer flex items-center gap-1.5 border-0 rounded-full px-3 py-1 ${
+                      isActive
+                        ? "bg-neutral-900 text-white font-medium"
+                        : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-normal"
+                    }`}
+                  >
+                    <span>{cat}</span>
+                    {cat === "Providers" && (
+                      <span
+                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : connectedCount > 0
+                              ? "bg-neutral-900 text-white"
+                              : "bg-neutral-200 text-neutral-700"
+                        }`}
+                      >
+                        {connectedCount > 0 ? connectedCount : PROVIDER_ORDER.length}
+                      </span>
+                    )}
+                    {cat === "Plugins" && pluginsInstalledCount > 0 && (
+                      <span
+                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
+                          isActive ? "bg-white/20 text-white" : "bg-neutral-200 text-neutral-700"
+                        }`}
+                      >
+                        {pluginsInstalledCount}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Sub-tab segmented control: Yours | Discover */}
@@ -1796,6 +1884,10 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
               })}
             </div>
           </div>
+        ) : activeCategory === "Themes" ? (
+          <div className="mt-7 w-full">
+            <ColorThemePicker />
+          </div>
         ) : activeCategory === "Skills" ? (
           <CustomizeSkillsTab
             subTab={subTab}
@@ -1828,6 +1920,13 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
       {/* First-Time Welcome Intro Modal */}
       <CustomizeIntroModal isOpen={isIntroOpen} onClose={handleCloseIntro} />
+      <PromptGenieSettingsModal
+        isOpen={isPromptGenieSettingsOpen}
+        onClose={() => setIsPromptGenieSettingsOpen(false)}
+        preferences={promptGeniePrefs}
+        onSavePreferences={handleSavePromptGeniePrefs}
+        userId={userId ?? null}
+      />
     </div>
   );
 };

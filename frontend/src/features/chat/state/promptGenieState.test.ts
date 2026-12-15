@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  PROMPT_GENIE_MAX_ATTACHMENTS,
+  PROMPT_GENIE_MAX_QUOTES,
+  PROMPT_GENIE_MAX_QUOTE_PREVIEW_LENGTH,
+} from "@charan-interiors/contracts";
+import {
   canUndoPromptGenie,
   createInitialPromptGenieState,
   getActivePromptGenieDraft,
@@ -11,6 +16,7 @@ import {
   saveLocalPromptGeniePreferences,
 } from "./promptGenieState";
 import {
+  buildPromptGenieComposerContext,
   fetchPromptGenieDefaults,
   isAbortError,
   savePromptGeniePreferences,
@@ -289,4 +295,108 @@ test("promptGenieApi forwards BYOK headers, validates responses, and propagates 
     }
   );
   assert.equal(saved.promptGenie?.defaultPresetId, "structured");
+});
+
+test("promptGenieReducer V2 handles diff/original mutual exclusion, clarifications, quality signals, and context toggle", () => {
+  let state = createInitialPromptGenieState("saved:conv-v2");
+  assert.equal(state.includeAttachedContext, true);
+
+  state = promptGenieReducer(state, { type: "SET_INCLUDE_ATTACHED_CONTEXT", include: false });
+  assert.equal(state.includeAttachedContext, false);
+
+  state = promptGenieReducer(state, { type: "START_UPGRADE", originalDraft: "plan migration" });
+  state = promptGenieReducer(state, {
+    type: "UPGRADE_SUCCEEDED",
+    upgradedPrompt: "1. Audit schema\n2. Run migration\n3. Verify rollback",
+    notes: ["Added rollback verification"],
+    improvementTags: ["Added constraints", "Structured phases", "Rollback safety"],
+    clarifications: [
+      { id: "downtime", label: "Zero downtime?", suggestion: "Require zero-downtime migration." },
+      { id: "db-engine", label: "Postgres 16?", suggestion: "Target PostgreSQL 16." },
+    ],
+    swarmStructured: true,
+    usage: { inputTokens: 80, outputTokens: 160, totalTokens: 240, latencyMs: 620 },
+    appliedPresetId: "swarm_ready",
+    appliedPresetLabel: "Swarm Ready",
+  });
+
+  assert.equal(state.lastSwarmStructured, true);
+  assert.deepEqual(state.lastImprovementTags, [
+    "Added constraints",
+    "Structured phases",
+    "Rollback safety",
+  ]);
+  assert.equal(state.lastClarifications.length, 2);
+  assert.equal(state.lastUsage?.totalTokens, 240);
+
+  // Toggling diff view opens diff and closes original preview
+  state = promptGenieReducer(state, { type: "TOGGLE_ORIGINAL_PREVIEW" });
+  assert.equal(state.showingOriginalPreview, true);
+  assert.equal(state.showingDiffView, false);
+
+  state = promptGenieReducer(state, { type: "TOGGLE_DIFF_VIEW" });
+  assert.equal(state.showingDiffView, true);
+  assert.equal(state.showingOriginalPreview, false);
+
+  state = promptGenieReducer(state, { type: "TOGGLE_ORIGINAL_PREVIEW" });
+  assert.equal(state.showingOriginalPreview, true);
+  assert.equal(state.showingDiffView, false);
+
+  // Dismissing a clarification chip removes only that chip
+  state = promptGenieReducer(state, { type: "DISMISS_CLARIFICATION", clarificationId: "downtime" });
+  assert.deepEqual(
+    state.lastClarifications.map((chip) => chip.id),
+    ["db-engine"]
+  );
+});
+
+test("buildPromptGenieComposerContext omits attached metadata when includeAttachedContext is false and caps oversized inputs", () => {
+  const excluded = buildPromptGenieComposerContext({
+    swarmMode: "plan",
+    sandboxPolicy: "ask",
+    includeAttachedContext: false,
+    attachments: [{ name: "spec.pdf", mimeType: "application/pdf", size: 4096 }],
+    quotes: [{ text: "Quoted requirement", sourceLabel: "Chat #1" }],
+    projectName: "Sara V4",
+    chapterTitle: "Chapter 2",
+    activeTeamName: "Core Team",
+    activeTeamRoles: ["Architect (System design)", "QA (Verification)"],
+  });
+
+  assert.equal(excluded.includeAttachedContext, false);
+  assert.equal(excluded.hasAttachments, true);
+  assert.equal(excluded.quoteCount, 1);
+  assert.equal(excluded.attachments, undefined);
+  assert.equal(excluded.quotes, undefined);
+  assert.equal(excluded.workspaceContext, undefined);
+
+  const included = buildPromptGenieComposerContext({
+    swarmMode: "auto",
+    includeAttachedContext: true,
+    attachments: Array.from({ length: PROMPT_GENIE_MAX_ATTACHMENTS + 3 }, (_, idx) => ({
+      name: `/Users/secret/path/file-${idx}.ts`,
+      mimeType: "text/typescript",
+      size: 100 + idx,
+    })),
+    quotes: Array.from({ length: PROMPT_GENIE_MAX_QUOTES + 3 }, (_, idx) => ({
+      text: `Quote ${idx}: ` + "x".repeat(PROMPT_GENIE_MAX_QUOTE_PREVIEW_LENGTH + 100),
+      sourceLabel: `Source ${idx}`,
+    })),
+    projectName: "Sara V4",
+    activeTeamName: "Core Team",
+    activeTeamRoles: Array.from({ length: 15 }, (_, idx) => `Role ${idx}`),
+  });
+
+  assert.equal(included.includeAttachedContext, true);
+  assert.equal(included.hasAttachments, true);
+  assert.equal(included.quoteCount, PROMPT_GENIE_MAX_QUOTES + 3);
+  assert.equal(included.attachments?.length, PROMPT_GENIE_MAX_ATTACHMENTS);
+  assert.equal(included.attachments?.[0]?.name, "file-0.ts");
+  assert.equal(included.quotes?.length, PROMPT_GENIE_MAX_QUOTES);
+  assert.ok(
+    (included.quotes?.[0]?.textPreview.length ?? 0) <= PROMPT_GENIE_MAX_QUOTE_PREVIEW_LENGTH
+  );
+  assert.equal(included.workspaceContext?.projectName, "Sara V4");
+  assert.equal(included.workspaceContext?.activeTeamName, "Core Team");
+  assert.equal(included.workspaceContext?.activeTeamRoles?.length, 12);
 });

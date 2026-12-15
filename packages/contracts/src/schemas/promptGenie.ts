@@ -15,15 +15,62 @@ export const PROMPT_GENIE_MAX_DRAFT_LENGTH = 20_000;
 export const PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH = 16_000;
 export const PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH = 16_000;
 export const PROMPT_GENIE_MAX_CUSTOM_PRESETS = 20;
+export const PROMPT_GENIE_MAX_ATTACHMENTS = 10;
+export const PROMPT_GENIE_MAX_QUOTES = 5;
+export const PROMPT_GENIE_MAX_QUOTE_PREVIEW_LENGTH = 240;
+export const PROMPT_GENIE_MAX_CLARIFICATIONS = 3;
+export const PROMPT_GENIE_MAX_IMPROVEMENT_TAGS = 3;
+export const PROMPT_GENIE_MAX_LOCKED_SEGMENTS = 8;
+export const PROMPT_GENIE_MAX_LOCKED_SEGMENT_LENGTH = 4_000;
+export const PROMPT_GENIE_MAX_MISS_NOTE_LENGTH = 300;
+
+export const PROMPT_GENIE_MISS_REASONS = [
+  "too_verbose",
+  "missed_constraint",
+  "wrong_format",
+  "ignored_attachment",
+  "too_shallow",
+] as const;
 
 export const PromptGenieBuiltInPresetIdSchema = z.enum(PROMPT_GENIE_BUILTIN_PRESET_IDS);
 export const PromptGeniePresetIdSchema = z.enum(PROMPT_GENIE_PRESET_IDS);
+export const PromptGenieMissReasonSchema = z.enum(PROMPT_GENIE_MISS_REASONS);
+
+export const PromptGenieMissFeedbackSchema = z.object({
+  reason: PromptGenieMissReasonSchema,
+  note: z.string().trim().min(1).max(PROMPT_GENIE_MAX_MISS_NOTE_LENGTH).optional(),
+});
+
+export const PromptGenieAttachmentMetaSchema = z.object({
+  name: z.string().trim().min(1).max(160),
+  mimeType: z.string().trim().min(1).max(120).optional(),
+  size: z.number().int().nonnegative().max(500_000_000).optional(),
+});
+
+export const PromptGenieQuoteMetaSchema = z.object({
+  textPreview: z.string().trim().min(1).max(PROMPT_GENIE_MAX_QUOTE_PREVIEW_LENGTH),
+  sourceLabel: z.string().trim().min(1).max(120).optional(),
+});
+
+export const PromptGenieWorkspaceContextSchema = z.object({
+  projectName: z.string().trim().min(1).max(120).optional(),
+  chapterTitle: z.string().trim().min(1).max(160).optional(),
+  activeTeamName: z.string().trim().min(1).max(80).optional(),
+  activeTeamRoles: z.array(z.string().trim().min(1).max(60)).max(12).optional(),
+});
 
 export const PromptGenieComposerContextSchema = z.object({
   swarmMode: z.enum(["auto", "swarm", "off", "plan"]).optional(),
   sandboxPolicy: z.enum(["ask", "auto"]).optional(),
   hasAttachments: z.boolean().optional(),
   quoteCount: z.number().int().nonnegative().max(50).optional(),
+  includeAttachedContext: z.boolean().optional(),
+  attachments: z
+    .array(PromptGenieAttachmentMetaSchema)
+    .max(PROMPT_GENIE_MAX_ATTACHMENTS)
+    .optional(),
+  quotes: z.array(PromptGenieQuoteMetaSchema).max(PROMPT_GENIE_MAX_QUOTES).optional(),
+  workspaceContext: PromptGenieWorkspaceContextSchema.optional(),
 });
 
 export const PromptGenieRequestSchema = z
@@ -54,6 +101,17 @@ export const PromptGenieRequestSchema = z
     modelId: z.string().trim().min(1).max(200).optional(),
     customModel: z.string().trim().min(1).max(200).optional(),
     composerContext: PromptGenieComposerContextSchema.optional(),
+    lockedSegments: z
+      .array(
+        z
+          .string()
+          .min(1)
+          .max(PROMPT_GENIE_MAX_LOCKED_SEGMENT_LENGTH)
+          .refine((value) => value.trim().length > 0, "Locked segment cannot be blank.")
+      )
+      .max(PROMPT_GENIE_MAX_LOCKED_SEGMENTS)
+      .optional(),
+    missFeedback: PromptGenieMissFeedbackSchema.optional(),
   })
   .superRefine((request, context) => {
     if (request.modelId === "custom-model" && (!request.customModel || !request.providerId)) {
@@ -77,6 +135,13 @@ export const PromptGenieUsageSchema = z.object({
   outputTokens: z.number().int().nonnegative().optional(),
   totalTokens: z.number().int().nonnegative().optional(),
   cachedTokens: z.number().int().nonnegative().optional(),
+  latencyMs: z.number().int().nonnegative().max(300_000).optional(),
+});
+
+export const PromptGenieClarificationChipSchema = z.object({
+  id: z.string().trim().min(1).max(40),
+  label: z.string().trim().min(1).max(48),
+  suggestion: z.string().trim().min(1).max(200),
 });
 
 export const PromptGenieResponseSchema = z.object({
@@ -84,6 +149,15 @@ export const PromptGenieResponseSchema = z.object({
   originalPrompt: z.string().min(1).max(PROMPT_GENIE_MAX_DRAFT_LENGTH),
   appliedPresetId: PromptGeniePresetIdSchema,
   notes: z.array(z.string().trim().min(1).max(160)).max(3).optional(),
+  improvementTags: z
+    .array(z.string().trim().min(1).max(32))
+    .max(PROMPT_GENIE_MAX_IMPROVEMENT_TAGS)
+    .optional(),
+  clarifications: z
+    .array(PromptGenieClarificationChipSchema)
+    .max(PROMPT_GENIE_MAX_CLARIFICATIONS)
+    .optional(),
+  swarmStructured: z.boolean().optional(),
   providerId: z.enum(PROVIDER_IDS),
   modelId: z.string().min(1).max(200),
   usage: PromptGenieUsageSchema.optional(),
@@ -141,9 +215,15 @@ export const PromptGenieDefaultsResponseSchema = z.object({
 
 export type PromptGenieBuiltInPresetId = z.infer<typeof PromptGenieBuiltInPresetIdSchema>;
 export type PromptGeniePresetId = z.infer<typeof PromptGeniePresetIdSchema>;
+export type PromptGenieMissReason = z.infer<typeof PromptGenieMissReasonSchema>;
+export type PromptGenieMissFeedback = z.infer<typeof PromptGenieMissFeedbackSchema>;
+export type PromptGenieAttachmentMeta = z.infer<typeof PromptGenieAttachmentMetaSchema>;
+export type PromptGenieQuoteMeta = z.infer<typeof PromptGenieQuoteMetaSchema>;
+export type PromptGenieWorkspaceContext = z.infer<typeof PromptGenieWorkspaceContextSchema>;
 export type PromptGenieComposerContext = z.infer<typeof PromptGenieComposerContextSchema>;
 export type PromptGenieRequest = z.infer<typeof PromptGenieRequestSchema>;
 export type PromptGenieUsage = z.infer<typeof PromptGenieUsageSchema>;
+export type PromptGenieClarificationChip = z.infer<typeof PromptGenieClarificationChipSchema>;
 export type PromptGenieResponse = z.infer<typeof PromptGenieResponseSchema>;
 export type PromptGenieCustomPreset = z.infer<typeof PromptGenieCustomPresetSchema>;
 export type PromptGeniePreferences = z.infer<typeof PromptGeniePreferencesSchema>;

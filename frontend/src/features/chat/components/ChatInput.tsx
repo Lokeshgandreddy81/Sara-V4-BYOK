@@ -39,6 +39,8 @@ import {
   getModelMeta,
   modelSupportsInput,
   PROVIDER_CATALOG,
+  type PromptGenieClarificationChip,
+  type PromptGenieMissFeedback,
   type PromptGeniePreferences,
   type PromptGeniePresetId,
   type ProviderId,
@@ -58,7 +60,21 @@ import {
   loadLocalPromptGeniePreferences,
   promptGenieReducer,
 } from "../state/promptGenieState";
-import { isAbortError, upgradePromptWithGenieApi } from "../services/promptGenieApi";
+import {
+  buildPromptGenieComposerContext,
+  isAbortError,
+  upgradePromptWithGenieApi,
+} from "../services/promptGenieApi";
+import {
+  analyzeDraftPrompt,
+  applyDraftLintQuickFix,
+  type DraftLintQuickFix,
+} from "../state/promptGenieLint";
+import { extractLockedSegments, wrapSelectionWithLock } from "../state/promptGenieLock";
+import {
+  recordPromptGenieRevertSignal,
+  recordPromptGenieSubmitSignal,
+} from "../state/promptGenieTasteStorage";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { useSpeechInput } from "../../../app/hooks/useSpeechInput";
 import {
@@ -195,6 +211,20 @@ interface ChatInputProps {
   onOpenTeams?: () => void;
   promptGeniePrefs?: PromptGeniePreferences;
   onOpenPromptGenieSettings?: () => void;
+  onComparePromptOutputs?: (payload: {
+    originalPrompt: string;
+    upgradedPrompt: string;
+    model: AiModelId;
+    effort: EffortLevel;
+    attachments: ChatAttachmentFile[];
+    swarmMode: SwarmMode;
+    sandboxPolicy?: SandboxPolicyMode;
+  }) => void;
+  pendingMissRefineRequest?: {
+    id: number;
+    prompt: string;
+    missFeedback: PromptGenieMissFeedback;
+  } | null;
 }
 
 interface EffortOption {
@@ -339,6 +369,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onOpenTeams,
   promptGeniePrefs,
   onOpenPromptGenieSettings,
+  onComparePromptOutputs,
+  pendingMissRefineRequest = null,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -992,11 +1024,65 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     dispatchGenie({ type: "UPGRADE_CANCELLED" });
   }, []);
 
+  const [dismissedLintDraft, setDismissedLintDraft] = useState<string | null>(null);
+  const draftLintResult = useMemo(() => {
+    if (chapterContextLabel || hasActivePromptGenieReview(genieState)) return null;
+    return analyzeDraftPrompt(visibleText, {
+      attachmentNames: visibleAttachments.map((file) => file.name),
+    });
+  }, [chapterContextLabel, genieState, visibleAttachments, visibleText]);
+  const isDraftLintDismissed = dismissedLintDraft === visibleText;
+  const handleApplyLintFix = useCallback(
+    (fix: DraftLintQuickFix) => {
+      const nextText = applyDraftLintQuickFix(visibleText, fix);
+      setTextForCurrentDraft(nextText);
+      setDismissedLintDraft(null);
+      window.requestAnimationFrame(() => {
+        textareaRef.current?.focus();
+      });
+    },
+    [setTextForCurrentDraft, visibleText]
+  );
+  const lockedSegments = useMemo(() => extractLockedSegments(visibleText), [visibleText]);
+  const handleLockSelection = useCallback(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    const result = wrapSelectionWithLock(visibleText, el.selectionStart ?? 0, el.selectionEnd ?? 0);
+    if (!result.changed) return;
+    setTextForCurrentDraft(result.nextDraft);
+    window.requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(result.selectionStart, result.selectionEnd);
+    });
+  }, [setTextForCurrentDraft, visibleText]);
+
+  const activeTeamPreset = useMemo(
+    () => teamPresets.find((preset) => preset.id === activeTeamPresetId) ?? null,
+    [teamPresets, activeTeamPresetId]
+  );
+  const activeTeamRoles = useMemo(
+    () =>
+      (activeTeamPreset?.members ?? [])
+        .map((member) =>
+          member.role?.trim() ? `${member.name} (${member.role.trim()})` : member.name
+        )
+        .slice(0, 12),
+    [activeTeamPreset]
+  );
+  const attachedContextCount =
+    visibleAttachments.length + quotes.length + (activeTeamPreset ? 1 : 0);
+  const swarmContextActive =
+    swarmMode === "swarm" ||
+    genieState.activePresetId === "swarm_ready" ||
+    Boolean(activeTeamPreset && activeTeamPreset.members.length > 0);
+
   const runPromptGenieUpgrade = useCallback(
     async (options?: {
       presetId?: PromptGeniePresetId;
       customPresetId?: string | null;
       sourceDraftOverride?: string;
+      extraInstruction?: string;
+      missFeedback?: PromptGenieMissFeedback;
     }) => {
       if (chapterContextLabel) return;
       const rawPrompt = (options?.sourceDraftOverride ?? text).trim();
@@ -1021,7 +1107,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       const presetId =
         requestedPresetId === "custom" && !customPreset ? "balanced" : requestedPresetId;
       const customPresetId = customPreset ? customPreset.id : null;
-      const combinedInstruction = [customPreset?.instruction, genieState.oneOffInstruction.trim()]
+      const combinedInstruction = [
+        customPreset?.instruction,
+        genieState.oneOffInstruction.trim(),
+        options?.extraInstruction?.trim(),
+      ]
         .filter((part): part is string => Boolean(part && part.trim()))
         .join("\n\n");
       const effectiveModel = effectivePromptGeniePrefs.preferredModelId || selectedModel;
@@ -1053,12 +1143,27 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               : effectivePromptGeniePrefs.preferredProviderId
                 ? { providerId: effectivePromptGeniePrefs.preferredProviderId }
                 : {}),
-            composerContext: {
+            composerContext: buildPromptGenieComposerContext({
               swarmMode,
               ...(sandboxPolicy ? { sandboxPolicy } : {}),
-              hasAttachments: attachments.length > 0,
-              quoteCount: quotes.length,
-            },
+              includeAttachedContext: genieState.includeAttachedContext,
+              attachments: visibleAttachments.map((file) => ({
+                name: file.name,
+                mimeType: file.mimeType || file.type,
+                size: file.size,
+              })),
+              quotes: quotes.map((quote) => ({
+                text: quote.text,
+                sourceLabel: formatQuoteLocationLabel(quote) ?? undefined,
+              })),
+              chapterTitle: chapterContextLabel ?? null,
+              activeTeamName: activeTeamPreset?.name ?? null,
+              activeTeamRoles,
+            }),
+            ...(extractLockedSegments(rawPrompt).length > 0
+              ? { lockedSegments: extractLockedSegments(rawPrompt) }
+              : {}),
+            ...(options?.missFeedback ? { missFeedback: options.missFeedback } : {}),
           },
           extraHeaders: providerConfig.headers,
           expectedUserId: userId ?? undefined,
@@ -1070,6 +1175,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           type: "UPGRADE_SUCCEEDED",
           upgradedPrompt: response.upgradedPrompt,
           notes: response.notes,
+          improvementTags: response.improvementTags,
+          clarifications: response.clarifications,
+          swarmStructured: response.swarmStructured,
+          usage: response.usage,
           appliedPresetId: response.appliedPresetId,
           appliedPresetLabel: presetLabel,
         });
@@ -1098,24 +1207,66 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       }
     },
     [
-      attachments.length,
+      activeTeamPreset,
+      activeTeamRoles,
       chapterContextLabel,
       effectivePromptGeniePrefs,
-      enabledSkills,
       genieState.activeCustomPresetId,
       genieState.activePresetId,
+      genieState.includeAttachedContext,
       genieState.oneOffInstruction,
-      quotes.length,
+      quotes,
       sandboxPolicy,
       selectedModel,
       swarmMode,
       text,
       userId,
+      visibleAttachments,
     ]
   );
 
+  const handleApplyClarification = useCallback(
+    (chip: PromptGenieClarificationChip) => {
+      dispatchGenie({ type: "DISMISS_CLARIFICATION", clarificationId: chip.id });
+      void runPromptGenieUpgrade({
+        sourceDraftOverride: text,
+        extraInstruction: chip.suggestion,
+      });
+    },
+    [runPromptGenieUpgrade, text]
+  );
+
+  const lastHandledMissRefineIdRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (
+      !pendingMissRefineRequest ||
+      pendingMissRefineRequest.id === lastHandledMissRefineIdRef.current ||
+      chapterContextLabel
+    ) {
+      return;
+    }
+    lastHandledMissRefineIdRef.current = pendingMissRefineRequest.id;
+    setTextForCurrentDraft(pendingMissRefineRequest.prompt);
+    window.requestAnimationFrame(() => {
+      textareaRef.current?.focus();
+    });
+    void runPromptGenieUpgrade({
+      sourceDraftOverride: pendingMissRefineRequest.prompt,
+      missFeedback: pendingMissRefineRequest.missFeedback,
+    });
+  }, [
+    chapterContextLabel,
+    pendingMissRefineRequest,
+    runPromptGenieUpgrade,
+    setTextForCurrentDraft,
+  ]);
+
   const handleRevertPromptGenie = useCallback(() => {
     const original = getOriginalPromptDraft(genieState);
+    if (original !== null && visibleText.trim()) {
+      recordPromptGenieRevertSignal(userId, original, visibleText);
+    }
     genieAbortControllerRef.current?.abort();
     genieAbortControllerRef.current = null;
     dispatchGenie({ type: "REVERT_TO_ORIGINAL" });
@@ -1125,7 +1276,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         textareaRef.current?.focus();
       });
     }
-  }, [genieState]);
+  }, [genieState, userId, visibleText]);
 
   // Support Cmd+U / Ctrl+U to attach files and Cmd+Shift+U / Ctrl+Shift+U for Prompt Genie
   useEffect(() => {
@@ -1644,6 +1795,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         return next;
       });
     }
+    if (hasActivePromptGenieReview(genieState)) {
+      const latestUpgraded = genieState.history[genieState.history.length - 1] ?? null;
+      recordPromptGenieSubmitSignal(userId, genieState.appliedPresetId, latestUpgraded, trimmed);
+    }
     genieAbortControllerRef.current?.abort();
     genieAbortControllerRef.current = null;
     dispatchGenie({ type: "CLEAR_ON_SUBMIT_OR_CLEAR" });
@@ -1915,11 +2070,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             void handleFilesSelected(event.dataTransfer.files);
           }}
           data-testid="chat-composer-shell"
-          className={`relative flex flex-col gap-0 rounded-xl bg-white transition-colors duration-150 sm:min-h-[88px] ${
+          className={`relative flex flex-col gap-0 rounded-xl bg-[var(--surface-raised,#ffffff)] transition-colors duration-150 sm:min-h-[88px] ${
             chapterContextLabel
-              ? "border-0 bg-neutral-50/70 shadow-none"
-              : "border border-[#e7e7e7] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[#dcdcdc]"
-          } ${isFileDragActive ? "bg-blue-50 ring-2 ring-blue-500/40 border-blue-400" : ""}`}
+              ? "border-0 bg-[var(--surface-inset,#f5f5f5)] shadow-none"
+              : "border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--theme-focus-ring,#dcdcdc)]"
+          } ${isFileDragActive ? "bg-blue-500/10 ring-2 ring-blue-500/40 border-blue-400" : ""}`}
         >
           {/* Hidden file input for plus/attachment */}
           <input
@@ -2129,10 +2284,38 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               error={genieState.error}
               presetLabel={genieState.appliedPresetLabel}
               notes={genieState.lastNotes}
+              improvementTags={genieState.lastImprovementTags}
+              clarifications={genieState.lastClarifications}
+              swarmStructured={genieState.lastSwarmStructured}
+              usage={genieState.lastUsage}
               originalDraft={getOriginalPromptDraft(genieState)}
+              upgradedDraft={visibleText}
               showingOriginalPreview={genieState.showingOriginalPreview}
+              showingDiffView={genieState.showingDiffView}
               isUpgrading={genieState.isUpgrading}
               onToggleOriginalPreview={() => dispatchGenie({ type: "TOGGLE_ORIGINAL_PREVIEW" })}
+              onToggleDiffView={() => dispatchGenie({ type: "TOGGLE_DIFF_VIEW" })}
+              onApplyClarification={handleApplyClarification}
+              onCompareOutputs={
+                onComparePromptOutputs
+                  ? () => {
+                      const original = getOriginalPromptDraft(genieState);
+                      if (!original || !visibleText.trim()) return;
+                      onComparePromptOutputs({
+                        originalPrompt: original,
+                        upgradedPrompt: visibleText,
+                        model: selectedModel,
+                        effort: selectedEffort,
+                        attachments: visibleAttachments,
+                        swarmMode,
+                        sandboxPolicy,
+                      });
+                      setTextForCurrentDraft("");
+                      setAttachments([]);
+                      dispatchGenie({ type: "CLEAR_ON_SUBMIT_OR_CLEAR" });
+                    }
+                  : undefined
+              }
               onReroll={() => {
                 const original = getOriginalPromptDraft(genieState);
                 void runPromptGenieUpgrade({
@@ -2227,12 +2410,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   aria-label="Add context"
                   aria-expanded={isPlusMenuOpen}
                   disabled={visibleIsReadingFiles}
-                  className={`h-11 w-11 sm:h-[28px] sm:w-[28px] rounded-md transition-all duration-150 cursor-pointer flex items-center justify-center disabled:cursor-wait disabled:opacity-40 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                  className={`h-11 w-11 sm:h-[28px] sm:w-[28px] rounded-md transition-all duration-150 cursor-pointer flex items-center justify-center disabled:cursor-wait disabled:opacity-40 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] ${
                     isPlusMenuOpen
-                      ? "bg-neutral-100 text-neutral-900"
-                      : landingMode
-                        ? "text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100"
-                        : "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-100"
+                      ? "bg-[var(--surface-inset,#f5f5f5)] text-[var(--text-strong,#161616)]"
+                      : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)]"
                   }`}
                 >
                   <Plus size={16} strokeWidth={2} />
@@ -2784,13 +2965,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   aria-expanded={isModelDropdownOpen}
                   aria-label={`Select model. Current model: ${currentModelName}`}
                   title={currentModelName}
-                  className={`h-[28px] min-w-0 flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-neutral-900 transition-all duration-150 cursor-pointer hover:text-neutral-950 hover:bg-neutral-100/80 hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 sm:gap-2 ${
+                  className={`h-[28px] min-w-0 flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-[var(--text-strong,#161616)] transition-all duration-150 cursor-pointer hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)] hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] sm:gap-2 ${
                     chapterContextLabel
                       ? "max-w-[min(56vw,360px)]"
                       : "max-w-[min(44vw,360px)] max-lg:max-w-[min(28vw,180px)] max-[340px]:max-w-[64px]"
                   } ${
                     isModelDropdownOpen
-                      ? "bg-neutral-100 text-neutral-950 shadow-none"
+                      ? "bg-[var(--surface-inset,#f5f5f5)] text-[var(--text-strong,#161616)] shadow-none"
                       : "bg-transparent shadow-none"
                   }`}
                 >
@@ -2804,7 +2985,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   <ChevronDown
                     size={12}
                     strokeWidth={2}
-                    className={`text-neutral-500 transition-transform duration-150 ${
+                    className={`text-[var(--text-muted,#737373)] transition-transform duration-150 ${
                       isModelDropdownOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -3550,6 +3731,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   activeCustomPresetId={genieState.activeCustomPresetId}
                   customPresets={effectivePromptGeniePrefs.customPresets}
                   oneOffInstruction={genieState.oneOffInstruction}
+                  includeAttachedContext={genieState.includeAttachedContext}
+                  attachedContextCount={attachedContextCount}
+                  swarmContextActive={swarmContextActive}
+                  activeTeamLabel={activeTeamPreset?.name ?? null}
+                  lintResult={draftLintResult}
+                  lintDismissed={isDraftLintDismissed}
+                  lockedSegmentCount={lockedSegments.length}
                   isMenuOpen={isPromptGenieMenuOpen}
                   menuDirection={promptGenieMenuDirection}
                   menuRef={promptGenieMenuRef}
@@ -3583,6 +3771,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   }}
                   onChangeOneOffInstruction={(instruction) => {
                     dispatchGenie({ type: "SET_ONE_OFF_INSTRUCTION", instruction });
+                  }}
+                  onApplyLintFix={handleApplyLintFix}
+                  onDismissLint={() => setDismissedLintDraft(visibleText)}
+                  onLockSelection={handleLockSelection}
+                  onToggleIncludeAttachedContext={(include) => {
+                    dispatchGenie({ type: "SET_INCLUDE_ATTACHED_CONTEXT", include });
                   }}
                   onUpgradeWithCurrentOptions={() => void runPromptGenieUpgrade()}
                   onOpenSettings={
