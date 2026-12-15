@@ -2070,11 +2070,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             void handleFilesSelected(event.dataTransfer.files);
           }}
           data-testid="chat-composer-shell"
-          className={`relative flex flex-col gap-0 rounded-xl bg-white transition-colors duration-150 sm:min-h-[88px] ${
+          className={`relative flex flex-col gap-0 rounded-xl bg-[var(--surface-raised,#ffffff)] transition-colors duration-150 sm:min-h-[88px] ${
             chapterContextLabel
-              ? "border-0 bg-neutral-50/70 shadow-none"
-              : "border border-[#e7e7e7] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[#dcdcdc]"
-          } ${isFileDragActive ? "bg-blue-50 ring-2 ring-blue-500/40 border-blue-400" : ""}`}
+              ? "border-0 bg-[var(--surface-inset,#f5f5f5)] shadow-none"
+              : "border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--theme-focus-ring,#dcdcdc)]"
+          } ${isFileDragActive ? "bg-blue-500/10 ring-2 ring-blue-500/40 border-blue-400" : ""}`}
         >
           {/* Hidden file input for plus/attachment */}
           <input
@@ -2410,12 +2410,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   aria-label="Add context"
                   aria-expanded={isPlusMenuOpen}
                   disabled={visibleIsReadingFiles}
-                  className={`h-11 w-11 sm:h-[28px] sm:w-[28px] rounded-md transition-all duration-150 cursor-pointer flex items-center justify-center disabled:cursor-wait disabled:opacity-40 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                  className={`h-11 w-11 sm:h-[28px] sm:w-[28px] rounded-md transition-all duration-150 cursor-pointer flex items-center justify-center disabled:cursor-wait disabled:opacity-40 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] ${
                     isPlusMenuOpen
-                      ? "bg-neutral-100 text-neutral-900"
-                      : landingMode
-                        ? "text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100"
-                        : "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-100"
+                      ? "bg-[var(--surface-inset,#f5f5f5)] text-[var(--text-strong,#161616)]"
+                      : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)]"
                   }`}
                 >
                   <Plus size={16} strokeWidth={2} />
@@ -2967,13 +2965,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   aria-expanded={isModelDropdownOpen}
                   aria-label={`Select model. Current model: ${currentModelName}`}
                   title={currentModelName}
-                  className={`h-[28px] min-w-0 flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-neutral-900 transition-all duration-150 cursor-pointer hover:text-neutral-950 hover:bg-neutral-100/80 hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 sm:gap-2 ${
+                  className={`h-[28px] min-w-0 flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-[var(--text-strong,#161616)] transition-all duration-150 cursor-pointer hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)] hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] sm:gap-2 ${
                     chapterContextLabel
                       ? "max-w-[min(56vw,360px)]"
                       : "max-w-[min(44vw,360px)] max-lg:max-w-[min(28vw,180px)] max-[340px]:max-w-[64px]"
                   } ${
                     isModelDropdownOpen
-                      ? "bg-neutral-100 text-neutral-950 shadow-none"
+                      ? "bg-[var(--surface-inset,#f5f5f5)] text-[var(--text-strong,#161616)] shadow-none"
                       : "bg-transparent shadow-none"
                   }`}
                 >
@@ -2987,7 +2985,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   <ChevronDown
                     size={12}
                     strokeWidth={2}
-                    className={`text-neutral-500 transition-transform duration-150 ${
+                    className={`text-[var(--text-muted,#737373)] transition-transform duration-150 ${
                       isModelDropdownOpen ? "rotate-180" : ""
                     }`}
                   />

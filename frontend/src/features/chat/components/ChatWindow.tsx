@@ -3870,7 +3870,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     <div
       ref={chatRootRef}
       data-chat-surface="opencode"
-      className="fixed inset-0 z-50 bg-white md:bg-[var(--surface-raised,#fafafa)] flex font-sans select-none overflow-hidden text-[var(--text-strong,#161616)] animate-in fade-in duration-150 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-0 z-50 bg-[var(--surface-raised,#fafafa)] flex font-sans select-none overflow-hidden text-[var(--text-strong,#161616)] animate-in fade-in duration-150 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
     >
       {/* Left history and navigation drawer */}
       <ChatSidebar
@@ -4049,7 +4049,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 } as React.CSSProperties)
               : undefined
           }
-          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-white md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${
+          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-[var(--surface-base,#ffffff)] md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${
             !isSidebarOpen ? "md:ml-2" : ""
           } ${
             openAgentEntries.length > 0 ||
@@ -4065,7 +4065,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           } ${diagramPreviewFullscreen ? "!z-[150] !overflow-visible" : "overflow-hidden"}`}
         >
           {/* Top Header Bar: Responsive Navigation, Brand, Temporary Chat Indicator & Profile */}
-          <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-white border-b-0">
+          <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-[var(--surface-base,#ffffff)] border-b-0">
             {/* Left: Sidebar toggle (when sidebar closed) + Conversation Title with subtle dropdown chevron */}
             <div className="flex items-center gap-2 min-w-0">
               {!isSidebarOpen && (
