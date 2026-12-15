@@ -160,11 +160,24 @@ test("Per-theme settings persist independently and reset cleanly", () => {
   });
 });
 
-test("Catalog contains all 5 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
-  assert.equal(COLOR_THEMES.length, 5);
+test("Catalog contains all 12 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
+  assert.equal(COLOR_THEMES.length, 12);
   assert.deepEqual(
     COLOR_THEMES.map((t) => t.id),
-    ["total-default", "dark-modern", "light-visual-studio", "light-modern", "light-plus"]
+    [
+      "total-default",
+      "dark-modern",
+      "light-visual-studio",
+      "light-modern",
+      "light-plus",
+      "tokyo-night",
+      "solarized-dark",
+      "monokai-dimmed",
+      "monokai",
+      "dark-plus",
+      "tokyo-night-light",
+      "kimbie-dark",
+    ]
   );
 
   const totalDefault = resolveColorTheme("total-default");
@@ -188,9 +201,65 @@ test("Catalog contains all 5 Antigravity appearances with distinct palettes and 
   assert.equal(lightPlus.description, "Default Light+");
   assert.equal(lightPlus.scheme, "light");
 
-  // All 5 appearances have distinct canvas colors
+  const tokyoNight = resolveColorTheme("tokyo-night");
+  assert.equal(tokyoNight.name, "Tokyo Night");
+  assert.equal(tokyoNight.description, "Tokyo Night");
+  assert.equal(tokyoNight.scheme, "dark");
+  assert.equal(tokyoNight.tokens["--theme-bg-canvas"], "#16161e");
+  assert.equal(tokyoNight.tokens["--surface-base"], "#1a1b26");
+  assert.equal(tokyoNight.tokens["--accent-brand"], "#7aa2f7");
+
+  const solarizedDark = resolveColorTheme("solarized-dark");
+  assert.equal(solarizedDark.name, "Solarized Dark");
+  assert.equal(solarizedDark.description, "Solarized Dark");
+  assert.equal(solarizedDark.scheme, "dark");
+  assert.equal(solarizedDark.tokens["--theme-bg-canvas"], "#00212b");
+  assert.equal(solarizedDark.tokens["--surface-base"], "#002b36");
+  assert.equal(solarizedDark.tokens["--accent-brand"], "#2aa198");
+
+  const monokaiDimmed = resolveColorTheme("monokai-dimmed");
+  assert.equal(monokaiDimmed.name, "Monokai Dimmed");
+  assert.equal(monokaiDimmed.description, "Monokai Dimmed");
+  assert.equal(monokaiDimmed.scheme, "dark");
+  assert.equal(monokaiDimmed.tokens["--theme-bg-canvas"], "#1e1e1e");
+  assert.equal(monokaiDimmed.tokens["--surface-base"], "#272727");
+  assert.equal(monokaiDimmed.tokens["--accent-brand"], "#6b96d6");
+
+  const monokai = resolveColorTheme("monokai");
+  assert.equal(monokai.name, "Monokai");
+  assert.equal(monokai.description, "Monokai");
+  assert.equal(monokai.scheme, "dark");
+  assert.equal(monokai.tokens["--theme-bg-canvas"], "#1e1f1c");
+  assert.equal(monokai.tokens["--surface-base"], "#272822");
+  assert.equal(monokai.tokens["--accent-brand"], "#a6e22e");
+
+  const darkPlus = resolveColorTheme("dark-plus");
+  assert.equal(darkPlus.name, "Dark+");
+  assert.equal(darkPlus.description, "Default Dark+");
+  assert.equal(darkPlus.scheme, "dark");
+  assert.equal(darkPlus.tokens["--theme-bg-canvas"], "#252526");
+  assert.equal(darkPlus.tokens["--surface-base"], "#1e1e1e");
+  assert.equal(darkPlus.tokens["--accent-brand"], "#007acc");
+
+  const tokyoNightLight = resolveColorTheme("tokyo-night-light");
+  assert.equal(tokyoNightLight.name, "Tokyo Night Light");
+  assert.equal(tokyoNightLight.description, "Tokyo Night Light");
+  assert.equal(tokyoNightLight.scheme, "light");
+  assert.equal(tokyoNightLight.tokens["--theme-bg-canvas"], "#e6e7ed");
+  assert.equal(tokyoNightLight.tokens["--surface-base"], "#dfe0e6");
+  assert.equal(tokyoNightLight.tokens["--accent-brand"], "#2e7de9");
+
+  const kimbieDark = resolveColorTheme("kimbie-dark");
+  assert.equal(kimbieDark.name, "Kimbie Dark");
+  assert.equal(kimbieDark.description, "Kimbie Dark");
+  assert.equal(kimbieDark.scheme, "dark");
+  assert.equal(kimbieDark.tokens["--theme-bg-canvas"], "#362712");
+  assert.equal(kimbieDark.tokens["--surface-base"], "#221a0f");
+  assert.equal(kimbieDark.tokens["--accent-brand"], "#dc9656");
+
+  // All 12 appearances have distinct canvas colors
   const canvases = new Set(COLOR_THEMES.map((t) => t.tokens["--theme-bg-canvas"]));
-  assert.equal(canvases.size, 5);
+  assert.equal(canvases.size, 12);
 
   // Each screenshot appearance reproduces the measured reference picker & accent values
   for (const theme of [vsLight, lightModern, lightPlus]) {
@@ -217,6 +286,20 @@ test("Catalog contains all 5 Antigravity appearances with distinct palettes and 
   assert.equal(initializeColorTheme(storage).id, "light-plus");
   setActiveColorTheme("total-default", storage);
   assert.equal(initializeColorTheme(storage).id, "total-default");
+  setActiveColorTheme("tokyo-night", storage);
+  assert.equal(initializeColorTheme(storage).id, "tokyo-night");
+  setActiveColorTheme("solarized-dark", storage);
+  assert.equal(initializeColorTheme(storage).id, "solarized-dark");
+  setActiveColorTheme("monokai-dimmed", storage);
+  assert.equal(initializeColorTheme(storage).id, "monokai-dimmed");
+  setActiveColorTheme("monokai", storage);
+  assert.equal(initializeColorTheme(storage).id, "monokai");
+  setActiveColorTheme("dark-plus", storage);
+  assert.equal(initializeColorTheme(storage).id, "dark-plus");
+  setActiveColorTheme("tokyo-night-light", storage);
+  assert.equal(initializeColorTheme(storage).id, "tokyo-night-light");
+  setActiveColorTheme("kimbie-dark", storage);
+  assert.equal(initializeColorTheme(storage).id, "kimbie-dark");
   assert.equal(setActiveColorTheme("dark-modern", storage).id, "dark-modern");
 });
 
@@ -224,8 +307,8 @@ test("index.html pre-paint bootstrap stays in sync with every built-in theme", (
   const html = fs.readFileSync(new URL("../../../index.html", import.meta.url), "utf8");
   const parseBlock = (block: string | undefined) => {
     const map = new Map<string, string>();
-    for (const match of (block ?? "").matchAll(/"([^"]+)":\s*"([^"]+)"/g)) {
-      map.set(match[1]!, match[2]!);
+    for (const match of (block ?? "").matchAll(/(?:"([^"]+)"|([a-zA-Z0-9_-]+)):\s*"([^"]+)"/g)) {
+      map.set((match[1] ?? match[2])!, match[3]!);
     }
     return map;
   };

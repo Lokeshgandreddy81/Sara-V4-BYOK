@@ -103,6 +103,13 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
       "light-visual-studio",
       "light-modern",
       "light-plus",
+      "tokyo-night",
+      "solarized-dark",
+      "monokai-dimmed",
+      "monokai",
+      "dark-plus",
+      "tokyo-night-light",
+      "kimbie-dark",
     ]) {
       await expect(page.getByTestId(`color-theme-row-${id}`)).toBeVisible();
     }

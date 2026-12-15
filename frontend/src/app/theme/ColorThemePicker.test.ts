@@ -130,6 +130,27 @@ test("ColorThemePicker renders all 5 appearances including right-aligned light t
   assert.match(html, /data-testid="color-theme-row-light-plus"/);
   assert.match(html, />Light\+<\/span>/);
   assert.match(html, />Default Light\+<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-tokyo-night"/);
+  assert.match(html, />Tokyo Night<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-solarized-dark"/);
+  assert.match(html, />Solarized Dark<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-monokai-dimmed"/);
+  assert.match(html, />Monokai Dimmed<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-monokai"/);
+  assert.match(html, />Monokai<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-dark-plus"/);
+  assert.match(html, />Dark\+<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-tokyo-night-light"/);
+  assert.match(html, />Tokyo Night Light<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-kimbie-dark"/);
+  assert.match(html, />Kimbie Dark<\/span>/);
 });
 
 test("keyboard navigation helpers handle ArrowDown, ArrowUp, Home, End, and type-ahead", () => {
