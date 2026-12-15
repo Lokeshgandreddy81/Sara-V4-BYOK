@@ -158,11 +158,18 @@ test("Per-theme settings persist independently and reset cleanly", () => {
   });
 });
 
-test("Catalog contains all 5 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
-  assert.equal(COLOR_THEMES.length, 5);
+test("Catalog contains all 6 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
+  assert.equal(COLOR_THEMES.length, 6);
   assert.deepEqual(
     COLOR_THEMES.map((t) => t.id),
-    ["total-default", "dark-modern", "light-visual-studio", "light-modern", "light-plus"]
+    [
+      "total-default",
+      "dark-modern",
+      "light-visual-studio",
+      "light-modern",
+      "light-plus",
+      "tokyo-night",
+    ]
   );
 
   const totalDefault = resolveColorTheme("total-default");
@@ -186,9 +193,17 @@ test("Catalog contains all 5 Antigravity appearances with distinct palettes and 
   assert.equal(lightPlus.description, "Default Light+");
   assert.equal(lightPlus.scheme, "light");
 
-  // All 5 appearances have distinct canvas colors
+  const tokyoNight = resolveColorTheme("tokyo-night");
+  assert.equal(tokyoNight.name, "Tokyo Night");
+  assert.equal(tokyoNight.description, "Tokyo Night");
+  assert.equal(tokyoNight.scheme, "dark");
+  assert.equal(tokyoNight.tokens["--theme-bg-canvas"], "#16161e");
+  assert.equal(tokyoNight.tokens["--surface-base"], "#1a1b26");
+  assert.equal(tokyoNight.tokens["--accent-brand"], "#7aa2f7");
+
+  // All 6 appearances have distinct canvas colors
   const canvases = new Set(COLOR_THEMES.map((t) => t.tokens["--theme-bg-canvas"]));
-  assert.equal(canvases.size, 5);
+  assert.equal(canvases.size, 6);
 
   // Each screenshot appearance reproduces the measured reference picker & accent values
   for (const theme of [vsLight, lightModern, lightPlus]) {
@@ -215,6 +230,8 @@ test("Catalog contains all 5 Antigravity appearances with distinct palettes and 
   assert.equal(initializeColorTheme(storage).id, "light-plus");
   setActiveColorTheme("total-default", storage);
   assert.equal(initializeColorTheme(storage).id, "total-default");
+  setActiveColorTheme("tokyo-night", storage);
+  assert.equal(initializeColorTheme(storage).id, "tokyo-night");
   assert.equal(setActiveColorTheme("dark-modern", storage).id, "dark-modern");
 });
 

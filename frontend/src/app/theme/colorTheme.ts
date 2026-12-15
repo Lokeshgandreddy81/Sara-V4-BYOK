@@ -9,7 +9,12 @@
 export type ColorScheme = "dark" | "light";
 
 export type ColorThemeId =
-  "total-default" | "dark-modern" | "light-visual-studio" | "light-modern" | "light-plus";
+  | "total-default"
+  | "dark-modern"
+  | "light-visual-studio"
+  | "light-modern"
+  | "light-plus"
+  | "tokyo-night";
 
 export interface ColorThemeTokens {
   /** Primary page canvas background. */
@@ -317,6 +322,46 @@ export const COLOR_THEMES: readonly ColorThemeDefinition[] = [
       "--theme-picker-popover-border": "#d0d0d0",
       "--theme-picker-badge-bg": "#e8e8e8",
       "--theme-picker-badge-fg": "#2e2e2e",
+    },
+  },
+  {
+    id: "tokyo-night",
+    name: "Tokyo Night",
+    description: "Tokyo Night",
+    scheme: "dark",
+    tokens: {
+      "--theme-bg-canvas": "#16161e",
+      "--theme-fg-default": "#c0caf5",
+      "--surface-base": "#1a1b26",
+      "--surface-raised": "#1f2335",
+      "--surface-inset": "#292e42",
+      "--border-weak": "rgba(169, 177, 214, 0.14)",
+      "--text-strong": "#c0caf5",
+      "--text-weak": "#a9b1d6",
+      "--text-muted": "#565f89",
+      "--accent-brand": "#7aa2f7",
+      "--accent-brand-hover": "#89b4fa",
+      "--theme-focus-ring": "#7aa2f7",
+      "--theme-code-bg": "#16161e",
+      "--theme-code-border": "#292e42",
+      "--theme-picker-bg": "#1a1b26",
+      "--theme-picker-border": "rgba(169, 177, 214, 0.14)",
+      "--theme-picker-row-hover": "rgba(122, 162, 247, 0.08)",
+      "--theme-picker-row-selected-bg": "#283457",
+      "--theme-picker-row-selected-border": "#3d59a1",
+      "--theme-picker-row-name": "#a9b1d6",
+      "--theme-picker-row-selected-name": "#c0caf5",
+      "--theme-picker-row-description": "#565f89",
+      "--theme-picker-row-selected-description": "#a9b1d6",
+      "--theme-picker-row-meta": "#565f89",
+      "--theme-picker-gear": "#565f89",
+      "--theme-picker-gear-selected": "#c0caf5",
+      "--theme-picker-gear-hover": "#c0caf5",
+      "--theme-picker-gear-hover-bg": "rgba(122, 162, 247, 0.14)",
+      "--theme-picker-popover-bg": "#1f2335",
+      "--theme-picker-popover-border": "rgba(169, 177, 214, 0.18)",
+      "--theme-picker-badge-bg": "rgba(122, 162, 247, 0.16)",
+      "--theme-picker-badge-fg": "#c0caf5",
     },
   },
 ];
