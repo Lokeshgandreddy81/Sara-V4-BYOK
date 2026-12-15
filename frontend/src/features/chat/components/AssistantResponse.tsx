@@ -822,7 +822,15 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
                   if (!targetId) return;
                   event.currentTarget.closest("details")?.removeAttribute("open");
                   window.requestAnimationFrame(() => {
-                    document.getElementById(targetId)?.scrollIntoView({
+                    const targetEl = document.getElementById(targetId);
+                    if (!targetEl) return;
+                    document
+                      .querySelectorAll('.assistant-section[data-section-jump-active="true"]')
+                      .forEach((node) => node.removeAttribute("data-section-jump-active"));
+                    // Force reflow so re-clicking the same section replays the highlight cleanly.
+                    void targetEl.offsetWidth;
+                    targetEl.setAttribute("data-section-jump-active", "true");
+                    targetEl.scrollIntoView({
                       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
                         ? "instant"
                         : "smooth",

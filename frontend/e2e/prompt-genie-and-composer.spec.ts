@@ -376,6 +376,21 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
     await expect(sandboxPill).toContainText("Ask edits");
     await sandboxPill.click();
     await page.getByTestId("sandbox-policy-option-auto").click();
+
+    // Option 3 Dock Bar asks for approval; canceling keeps Ask edits unchanged.
+    const confirmDock = page.getByTestId("sandbox-policy-confirm-dock");
+    await expect(confirmDock).toBeVisible();
+    await expect(confirmDock).toContainText("Switch to Auto edits?");
+    await expect(sandboxPill).toContainText("Ask edits");
+    await page.getByTestId("sandbox-policy-confirm-cancel").click();
+    await expect(confirmDock).toHaveCount(0);
+    await expect(sandboxPill).toContainText("Ask edits");
+
+    // Re-select Auto edits and approve via Dock Bar.
+    await sandboxPill.click();
+    await page.getByTestId("sandbox-policy-option-auto").click();
+    await page.getByTestId("sandbox-policy-confirm-approve").click();
+    await expect(confirmDock).toHaveCount(0);
     await expect(sandboxPill).toContainText("Auto edits");
 
     // Reload on desktop and verify persistence.
@@ -383,7 +398,7 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
     await expect(page.getByTestId("chat-swarm-mode-trigger")).toContainText("Plan");
     await expect(page.getByTestId("chat-sandbox-policy-pill")).toContainText("Auto edits");
 
-    // Mobile (390x844): Ask/Auto edits pill moves inside + menu and toggles cleanly.
+    // Mobile (390x844): Ask/Auto edits toggle in + menu also uses the Dock Bar confirmation.
     await page.getByRole("button", { name: "Collapse sidebar" }).click();
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.getByTestId("chat-sandbox-policy-pill")).toBeHidden();
@@ -392,6 +407,10 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
     await expect(mobileToggle).toBeVisible();
     await expect(mobileToggle).toContainText("Auto edits");
     await mobileToggle.click();
+    await expect(confirmDock).toBeVisible();
+    await expect(confirmDock).toContainText("Switch to Ask edits?");
+    await page.getByTestId("sandbox-policy-confirm-approve").click();
+    await expect(confirmDock).toHaveCount(0);
 
     // Reload on mobile and verify Ask edits persisted.
     await page.reload();

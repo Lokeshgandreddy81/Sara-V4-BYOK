@@ -572,6 +572,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const [contextMenuDirection, setContextMenuDirection] = useState<"up" | "down">("up");
   const [isSandboxPolicyMenuOpen, setIsSandboxPolicyMenuOpen] = useState(false);
   const [sandboxPolicyMenuDirection, setSandboxPolicyMenuDirection] = useState<"up" | "down">("up");
+  const [pendingSandboxPolicy, setPendingSandboxPolicy] = useState<"ask" | "auto" | null>(null);
   const [isPromptGenieMenuOpen, setIsPromptGenieMenuOpen] = useState(false);
   const [promptGenieMenuDirection, setPromptGenieMenuDirection] = useState<"up" | "down">("up");
   const effectivePromptGeniePrefs = useMemo(
@@ -628,8 +629,23 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   useEffect(() => {
     genieAbortControllerRef.current?.abort();
     genieAbortControllerRef.current = null;
+    setPendingSandboxPolicy(null);
     dispatchGenie({ type: "SWITCH_SCOPE", scopeId: draftScopeId });
   }, [draftScopeId]);
+
+  useEffect(() => {
+    if (pendingSandboxPolicy && sandboxPolicy === pendingSandboxPolicy) {
+      setPendingSandboxPolicy(null);
+    }
+  }, [pendingSandboxPolicy, sandboxPolicy]);
+
+  const requestSandboxPolicyChange = (nextPolicy: "ask" | "auto") => {
+    if (nextPolicy === sandboxPolicy) {
+      setPendingSandboxPolicy(null);
+      return;
+    }
+    setPendingSandboxPolicy(nextPolicy);
+  };
 
   const lastAppliedGenieDefaultRef = useRef(
     `${effectivePromptGeniePrefs.defaultPresetId}:${effectivePromptGeniePrefs.defaultCustomPresetId ?? ""}`
@@ -2064,6 +2080,49 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             />
           )}
 
+          {pendingSandboxPolicy && onChangeSandboxPolicy && (
+            <div
+              role="region"
+              aria-label="Confirm edit approval change"
+              data-testid="sandbox-policy-confirm-dock"
+              className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[12px] text-[var(--text-strong,#161616)]"
+            >
+              <div className="min-w-0">
+                <div className="font-medium leading-[16px]">
+                  {pendingSandboxPolicy === "auto"
+                    ? "Switch to Auto edits?"
+                    : "Switch to Ask edits?"}
+                </div>
+                <div className="text-[11px] leading-[15px] text-[var(--text-weak,#5c5c5c)]">
+                  {pendingSandboxPolicy === "auto"
+                    ? "Workspace changes in this chat will apply without asking first."
+                    : "Sara will ask before updating projects, chapters, or artifacts."}
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-testid="sandbox-policy-confirm-cancel"
+                  onClick={() => setPendingSandboxPolicy(null)}
+                  className="rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  data-testid="sandbox-policy-confirm-approve"
+                  onClick={() => {
+                    onChangeSandboxPolicy(pendingSandboxPolicy);
+                    setPendingSandboxPolicy(null);
+                  }}
+                  className="rounded-[4px] border-0 bg-neutral-900 px-3 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+                >
+                  Approve
+                </button>
+              </div>
+            </div>
+          )}
+
           {!chapterContextLabel && (
             <PromptGenieReviewBanner
               visible={hasActivePromptGenieReview(genieState)}
@@ -2362,7 +2421,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                               type="button"
                               data-testid="plus-menu-sandbox-policy-toggle"
                               onClick={() => {
-                                onChangeSandboxPolicy(sandboxPolicy === "ask" ? "auto" : "ask");
+                                requestSandboxPolicyChange(
+                                  sandboxPolicy === "ask" ? "auto" : "ask"
+                                );
                                 closePlusMenu();
                               }}
                               className="sm:hidden max-lg:min-h-[44px] lg:!min-h-0 w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
@@ -3175,8 +3236,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     }
                     title={
                       sandboxPolicy === "ask"
-                        ? "Ask before file or workspace edits"
-                        : "Auto-approve file or workspace edits for this session"
+                        ? "Ask before workspace changes"
+                        : "Auto-approve workspace changes for this session"
                     }
                     onClick={(e) => {
                       e.stopPropagation();
@@ -3224,12 +3285,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         {
                           value: "ask" as const,
                           label: "Ask edits",
-                          description: "Ask before file or workspace edits",
+                          description: "Ask before workspace changes",
                         },
                         {
                           value: "auto" as const,
                           label: "Auto edits",
-                          description: "Auto-approve edits for this session",
+                          description: "Auto-approve workspace changes",
                         },
                       ].map((option) => {
                         const isActive = sandboxPolicy === option.value;
@@ -3241,7 +3302,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             aria-checked={isActive}
                             data-testid={`sandbox-policy-option-${option.value}`}
                             onClick={() => {
-                              onChangeSandboxPolicy(option.value);
+                              requestSandboxPolicyChange(option.value);
                               setIsSandboxPolicyMenuOpen(false);
                             }}
                             className={`w-full text-left px-2 py-1.5 rounded-[3px] flex items-start justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
