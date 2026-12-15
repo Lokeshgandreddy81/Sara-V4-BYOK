@@ -3652,6 +3652,22 @@ select:focus-visible,
   -webkit-text-fill-color: transparent;
 }
 
+[data-text-scale="compact"] {
+  font-size: 14.5px;
+}
+
+[data-text-scale="large"] {
+  font-size: 17.5px;
+}
+
+[data-text-scale="compact"] .assistant-markdown {
+  font-size: 13.5px;
+}
+
+[data-text-scale="large"] .assistant-markdown {
+  font-size: 16px;
+}
+
 [data-theme-reduce-motion="true"] *,
 [data-theme-reduce-motion="true"] *::before,
 [data-theme-reduce-motion="true"] *::after {
