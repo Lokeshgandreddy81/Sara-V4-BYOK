@@ -1297,7 +1297,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
         {canScrollTableRight && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-4 top-0 bottom-12 z-10 flex w-9 items-start justify-end bg-gradient-to-l from-white via-white/80 to-transparent pr-1.5 pt-3 text-neutral-400 sm:right-6 lg:right-8"
+            className="pointer-events-none absolute right-4 top-0 bottom-12 z-10 flex w-9 items-start justify-end bg-gradient-to-l from-[var(--surface-base)] via-[var(--surface-base)]/80 to-transparent pr-1.5 pt-3 text-neutral-400 sm:right-6 lg:right-8"
           >
             <ChevronRight size={16} strokeWidth={1.75} />
           </div>

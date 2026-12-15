@@ -5150,7 +5150,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         {banner}
                       </p>
                     ))}
-                  <div className="chat-preview-composer relative z-10 w-full min-w-0 shrink-0 animate-in fade-in duration-150 pt-3 pb-2 sm:pb-2.5 bg-gradient-to-t from-white from-70% via-white/95 to-transparent">
+                  <div className="chat-preview-composer relative z-10 w-full min-w-0 shrink-0 animate-in fade-in duration-150 pt-3 pb-2 sm:pb-2.5 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent">
                     {activeConversationId && (
                       <ContextCompactionControls
                         temporary={isTemporaryChat}
