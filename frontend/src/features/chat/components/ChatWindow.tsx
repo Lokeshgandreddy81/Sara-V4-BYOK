@@ -4515,20 +4515,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       data-testid="chat-home-wordmark"
                     >
                       <span className="relative block w-[clamp(16rem,30vw,23rem)]">
-                        <svg
-                          viewBox="0 0 1083 288"
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 h-full w-full"
-                        >
-                          <path
-                            fill="#f7f7f7"
-                            d="M 62 179 L 190 179 L 186 206 L 62 206 Z M 340 114 L 427 114 L 483 219 L 285 219 Z M 582 114 L 685 114 L 722 219 L 582 219 Z M 870 114 L 957 114 L 1012 219 L 814 219 Z"
-                          />
-                        </svg>
                         <img
                           src="/logos/sara-wordmark.svg"
                           alt=""
-                          className="relative z-10 block h-auto w-full [filter:invert(93%)]"
+                          className="sara-home-wordmark-img relative z-10 block h-auto w-full"
                         />
                       </span>
                     </h1>
