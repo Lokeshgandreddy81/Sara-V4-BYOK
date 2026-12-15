@@ -1,0 +1,312 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const SLASH_COMMANDS_TO_VERIFY = [
+  "/btw",
+  "/goal",
+  "/compact",
+  "/schedule",
+  "/browser",
+  "/plan",
+  "/grill-me",
+  "/teamwork",
+  "/learn",
+  "/boost",
+  "/model",
+  "/review",
+  "/diff",
+] as const;
+
+async function seedSignedInSession(page: Page, themeId: "total-default" | "dark-modern") {
+  await page.addInitScript((selectedTheme) => {
+    localStorage.setItem("sara-e2e-signed-out", "false");
+    localStorage.setItem("sara_color_theme_v1", selectedTheme);
+    localStorage.setItem("sara_welcome_screen_intro_v7_e2e-sara-mobile-user", "true");
+    for (const key of [
+      "projects",
+      "artifacts",
+      "customize",
+      "benchmarks",
+      "roadmaps",
+      "chapters",
+      "scheduled_tasks",
+    ]) {
+      localStorage.setItem(`sara_${key}_intro_v7_e2e-sara-mobile-user`, "true");
+    }
+  }, themeId);
+}
+
+async function mockWorkspaceApis(page: Page) {
+  await page.route(
+    (url) => new URL(url).pathname.startsWith("/api/"),
+    async (route) => {
+      const pathname = new URL(route.request().url()).pathname;
+      if (pathname === "/api/conversations") {
+        await route.fulfill({ json: { conversations: [] } });
+        return;
+      }
+      if (pathname === "/api/projects") {
+        await route.fulfill({ json: { projects: [] } });
+        return;
+      }
+      if (pathname === "/api/artifacts") {
+        await route.fulfill({ json: { artifacts: [] } });
+        return;
+      }
+      if (pathname === "/api/chat/workspace/teams") {
+        await route.fulfill({ json: { teams: [] } });
+        return;
+      }
+      if (pathname === "/api/chat/workspace/sessions") {
+        await route.fulfill({ json: { sessions: [] } });
+        return;
+      }
+      if (pathname === "/api/chat/workspace/approvals") {
+        await route.fulfill({
+          json: { approvals: [], counts: { total: 0, permission: 0, patchReview: 0 } },
+        });
+        return;
+      }
+      if (pathname === "/api/chat/preferences") {
+        await route.fulfill({ status: 200, json: { customInstructions: "" } });
+        return;
+      }
+      await route.fulfill({ json: {} });
+    }
+  );
+}
+
+async function measureMenuContrast(page: Page) {
+  return page.evaluate(() => {
+    function parseRgb(color: string): [number, number, number, number] {
+      const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i);
+      if (!match) {
+        return [0, 0, 0, 0];
+      }
+      return [
+        Number(match[1]),
+        Number(match[2]),
+        Number(match[3]),
+        match[4] !== undefined ? Number(match[4]) : 1,
+      ];
+    }
+
+    function linearize(channel: number): number {
+      const s = channel / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    }
+
+    function luminance([r, g, b]: [number, number, number, number]): number {
+      return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
+    }
+
+    const menu = document.querySelector<HTMLElement>('[data-testid="composer-autocomplete-menu"]');
+    if (!menu) {
+      throw new Error("composer-autocomplete-menu not found");
+    }
+
+    const menuBg = parseRgb(getComputedStyle(menu).backgroundColor);
+    const firstOption = menu.querySelector<HTMLElement>('[role="option"]');
+    if (!firstOption) {
+      throw new Error("No option rendered inside composer-autocomplete-menu");
+    }
+
+    const labelEl = firstOption.querySelector<HTMLElement>("div.truncate") ?? firstOption;
+    const optionBg = parseRgb(getComputedStyle(firstOption).backgroundColor);
+    const effectiveBg: [number, number, number, number] = optionBg[3] > 0.5 ? optionBg : menuBg;
+    const textColor = parseRgb(getComputedStyle(labelEl).color);
+
+    const l1 = luminance(effectiveBg);
+    const l2 = luminance(textColor);
+    const contrastRatio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+
+    return {
+      menuBackground: getComputedStyle(menu).backgroundColor,
+      menuBgAlpha: menuBg[3],
+      textColor: getComputedStyle(labelEl).color,
+      contrastRatio,
+    };
+  });
+}
+
+test.describe("Slash Commands Popover & Execution", () => {
+  test("opens on '/', filters all expected commands, and supports ArrowDown + Escape keyboard navigation", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seedSignedInSession(page, "total-default");
+    await mockWorkspaceApis(page);
+
+    await page.goto("/chat");
+    const composer = page.getByTestId("chat-composer");
+    await expect(composer).toBeVisible();
+
+    // Typing "/" opens the autocomplete popover
+    await composer.click();
+    await composer.fill("/");
+
+    const menu = page.getByTestId("composer-autocomplete-menu");
+    await expect(menu).toBeVisible();
+
+    const options = menu.getByRole("option");
+    expect(await options.count()).toBeGreaterThan(1);
+    await expect(options.nth(0)).toHaveAttribute("aria-selected", "true");
+
+    // Keyboard navigation: ArrowDown moves selection, Escape closes popover
+    await page.keyboard.press("ArrowDown");
+    await expect(options.nth(0)).toHaveAttribute("aria-selected", "false");
+    await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
+
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+    await composer.fill("");
+
+    // Filtering works for every expected slash command
+    for (const command of SLASH_COMMANDS_TO_VERIFY) {
+      await composer.fill(command);
+      await expect(menu).toBeVisible();
+      await expect(menu.getByRole("option").filter({ hasText: command }).first()).toBeVisible();
+    }
+  });
+
+  test("selecting prompt-priming directives inserts prefixes while preserving surrounding draft text", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seedSignedInSession(page, "total-default");
+    await mockWorkspaceApis(page);
+
+    await page.goto("/chat");
+    const composer = page.getByTestId("chat-composer");
+    const menu = page.getByTestId("composer-autocomplete-menu");
+    await expect(composer).toBeVisible();
+    await composer.click();
+
+    const directiveCases: Array<{
+      command: string;
+      input: string;
+      cursorAt?: number;
+      expectedPrefix: string;
+      expectedPreserved?: string;
+    }> = [
+      {
+        command: "/btw",
+        input: "main task /btw quick check",
+        cursorAt: "main task /btw".length,
+        expectedPrefix: "Quick side question (keep the main thread focused):\n",
+        expectedPreserved: "main task  quick check",
+      },
+      {
+        command: "/goal",
+        input: "ship release /goal",
+        expectedPrefix:
+          "Run autonomously and verify each step until this goal is completely finished:\n",
+        expectedPreserved: "ship release",
+      },
+      {
+        command: "/browser",
+        input: "/browser verify staging login",
+        cursorAt: "/browser".length,
+        expectedPrefix: "Use web/browser tools to complete this task:\n",
+        expectedPreserved: "verify staging login",
+      },
+      {
+        command: "/grill-me",
+        input: "design auth flow /grill-me",
+        expectedPrefix:
+          "Interview me with focused questions to align on requirements and edge cases before planning:\n",
+        expectedPreserved: "design auth flow",
+      },
+      {
+        command: "/learn",
+        input: "always run typecheck /learn",
+        expectedPrefix: "Save this correction or setup as reusable guidance for future tasks:\n",
+        expectedPreserved: "always run typecheck",
+      },
+      {
+        command: "/boost",
+        input: "/boost",
+        expectedPrefix:
+          "Think deeply, plan strategically, and rigorously verify every step before concluding:\n",
+      },
+    ];
+
+    for (const entry of directiveCases) {
+      await composer.fill(entry.input);
+      if (entry.cursorAt !== undefined) {
+        const cursorPos = entry.cursorAt;
+        await composer.evaluate((el: HTMLTextAreaElement, pos: number) => {
+          el.setSelectionRange(pos, pos);
+        }, cursorPos);
+        await composer.dispatchEvent("keyup");
+      }
+
+      await expect(menu).toBeVisible();
+      const option = menu.getByRole("option").filter({ hasText: entry.command }).first();
+      await expect(option).toBeVisible();
+      await option.click();
+      await expect(menu).toHaveCount(0);
+
+      const value = await composer.inputValue();
+      expect(value.slice(0, entry.expectedPrefix.length)).toBe(entry.expectedPrefix);
+      if (entry.expectedPreserved) {
+        expect(value).toContain(entry.expectedPreserved);
+      }
+    }
+  });
+
+  test("selecting /plan switches to Plan mode, /teamwork switches to Swarm mode, and /clear clears draft", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seedSignedInSession(page, "total-default");
+    await mockWorkspaceApis(page);
+
+    await page.goto("/chat");
+    const composer = page.getByTestId("chat-composer");
+    const menu = page.getByTestId("composer-autocomplete-menu");
+    const swarmTrigger = page.getByTestId("chat-swarm-mode-trigger");
+
+    await composer.click();
+    await composer.fill("/plan");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").filter({ hasText: "/plan" }).first().click();
+    await expect(swarmTrigger).toContainText("Plan");
+
+    await composer.fill("/teamwork");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").filter({ hasText: "/teamwork" }).first().click();
+    await expect(swarmTrigger).toContainText("Swarm");
+
+    await composer.fill("draft to discard /clear");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").filter({ hasText: "/clear" }).first().click();
+    await expect(composer).toHaveValue("");
+  });
+
+  for (const themeId of ["total-default", "dark-modern"] as const) {
+    test(`maintains readable background/text contrast for '/' and '@' menus in ${themeId} theme`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await seedSignedInSession(page, themeId);
+      await mockWorkspaceApis(page);
+
+      await page.goto("/chat");
+      await expect(page.locator("html")).toHaveAttribute("data-color-theme", themeId);
+
+      const composer = page.getByTestId("chat-composer");
+      const menu = page.getByTestId("composer-autocomplete-menu");
+
+      for (const trigger of ["/", "@"] as const) {
+        await composer.click();
+        await composer.fill(trigger);
+        await expect(menu).toBeVisible();
+
+        const contrast = await measureMenuContrast(page);
+        expect(contrast.menuBgAlpha).toBeGreaterThan(0);
+        expect(contrast.menuBackground).not.toBe(contrast.textColor);
+        expect(contrast.contrastRatio).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+});

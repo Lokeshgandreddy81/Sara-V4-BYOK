@@ -96,6 +96,11 @@ import {
   type ComposerSlashCommand,
 } from "./composerAutocomplete";
 import { ComposerAutocompleteMenu } from "./ComposerAutocompleteMenu";
+import {
+  SLASH_DIRECTIVE_IDS,
+  buildSlashDirectivePrompt,
+  type SlashDirectiveId,
+} from "./slashCommandDirectives";
 import { describeModelCapabilities, ModelCatalogModal } from "./ModelCatalogModal";
 import { formatContextMeterSummary } from "../state/contextCompaction";
 import {
@@ -1308,8 +1313,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
   const rawTrigger = useMemo(() => {
     if (chapterContextLabel) return null;
-    const detected = detectComposerTrigger(visibleText, cursorPosition);
-    return detected?.kind === "mention" ? detected : null;
+    return detectComposerTrigger(visibleText, cursorPosition);
   }, [chapterContextLabel, visibleText, cursorPosition]);
 
   const rawTriggerKey = rawTrigger ? `${rawTrigger.kind}:${rawTrigger.replaceStart}` : null;
@@ -1340,6 +1344,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         hasOpenCustomInstructions: Boolean(onOpenCustomInstructions),
         hasPlan: true,
         hasSchedule: Boolean(onOpenSchedulePrompt),
+        hasBoost: Boolean(onChangeEffort),
         hasDraftContent: visibleText.trim().length > 0 || visibleAttachments.length > 0,
       }),
     [
@@ -1352,6 +1357,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       compactDisabledReason,
       onChangeSwarmMode,
       swarmMode,
+      onChangeEffort,
       onOpenSkillsModal,
       onOpenSkills,
       onOpenProjects,
@@ -1418,12 +1424,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   ) => {
     const nextCursor = target.selectionStart ?? nextText.length;
     setCursorPosition(nextCursor);
-    const nextTrigger = chapterContextLabel
-      ? null
-      : (() => {
-          const detected = detectComposerTrigger(nextText, nextCursor);
-          return detected?.kind === "mention" ? detected : null;
-        })();
+    const nextTrigger = chapterContextLabel ? null : detectComposerTrigger(nextText, nextCursor);
     const nextTriggerKey = nextTrigger ? `${nextTrigger.kind}:${nextTrigger.replaceStart}` : null;
     if (dismissedTriggerKey !== null && nextTriggerKey !== dismissedTriggerKey) {
       setDismissedTriggerKey(null);
@@ -1474,6 +1475,23 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         textareaRef.current.style.height = "auto";
       }
       focusComposerAt(0, true);
+      return;
+    }
+
+    if ((SLASH_DIRECTIVE_IDS as readonly string[]).includes(command.id)) {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
+      const directive = buildSlashDirectivePrompt(command.id as SlashDirectiveId, stripped);
+      if (directive.recommendedSwarmMode) {
+        onChangeSwarmMode?.(directive.recommendedSwarmMode);
+      }
+      if (directive.recommendedReasoningBoost) {
+        onChangeEffort?.("High");
+      }
+      setTextForCurrentDraft(directive.text);
+      setCursorPosition(directive.cursor);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      focusComposerAt(directive.cursor, true);
       return;
     }
 
@@ -1551,6 +1569,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       case "providers":
         opensExternalUi = true;
         onOpenProviders?.();
+        break;
+      case "model":
+        opensExternalUi = true;
+        setIsModelCatalogOpen(true);
         break;
       case "plugins":
         opensExternalUi = true;

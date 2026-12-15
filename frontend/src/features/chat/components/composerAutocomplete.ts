@@ -14,12 +14,16 @@ export interface ComposerTriggerMatch {
 }
 
 export type ComposerSlashCommandId =
+  | "btw"
+  | "goal"
   | "new"
   | "temp"
   | "compact"
   | "auto"
   | "swarm"
+  | "teamwork"
   | "direct"
+  | "browser"
   | "files"
   | "skills"
   | "projects"
@@ -29,7 +33,13 @@ export type ComposerSlashCommandId =
   | "export"
   | "find"
   | "instructions"
+  | "learn"
+  | "boost"
+  | "model"
+  | "review"
+  | "diff"
   | "plan"
+  | "grill-me"
   | "schedule"
   | "clear";
 
@@ -63,6 +73,7 @@ export interface BuildSlashCommandsOptions {
   hasOpenCustomInstructions?: boolean;
   hasPlan?: boolean;
   hasSchedule?: boolean;
+  hasBoost?: boolean;
   hasDraftContent: boolean;
 }
 
@@ -169,6 +180,23 @@ export function detectComposerTrigger(
 export function buildSlashCommands(options: BuildSlashCommandsOptions): ComposerSlashCommand[] {
   const commands: ComposerSlashCommand[] = [];
 
+  commands.push(
+    {
+      id: "btw",
+      command: "/btw",
+      label: "btw",
+      description: "Ask a quick question without interrupting the main conversation.",
+      keywords: ["quick", "question", "side", "aside", "ephemeral"],
+    },
+    {
+      id: "goal",
+      command: "/goal",
+      label: "goal",
+      description: "Run until the specified goal is completely finished.",
+      keywords: ["autonomous", "complete", "finish", "objective", "loop"],
+    }
+  );
+
   if (options.hasNewChat) {
     commands.push({
       id: "new",
@@ -195,8 +223,9 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
     commands.push({
       id: "compact",
       command: "/compact",
-      label: "Compact context",
-      description: "Summarize earlier turns to free up context window",
+      label: "compact",
+      description:
+        "Compact the conversation now (summarize history to free up the context window).",
       keywords: ["summarize", "compress", "memory", "context"],
       disabled: !options.canCompact,
       disabledReason: !options.canCompact
@@ -228,6 +257,13 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
         keywords: ["agents", "parallel", "orchestrate"],
       },
       {
+        id: "teamwork",
+        command: "/teamwork",
+        label: "teamwork",
+        description: "Invoke a team of agents to autonomously tackle large projects.",
+        keywords: ["team", "agents", "swarm", "parallel", "orchestrate"],
+      },
+      {
         id: "direct",
         command: "/direct",
         label: "Direct mode",
@@ -243,16 +279,24 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
             {
               id: "plan" as const,
               command: "/plan",
-              label: "Plan mode",
+              label: "plan",
               description:
                 options.swarmMode === "plan"
-                  ? "Active · Read-only planning before acting"
-                  : "Switch to Plan mode (read-only planning before acting)",
+                  ? "Active · Plan carefully before executing a task."
+                  : "Plan carefully before executing a task.",
               keywords: ["steps", "roadmap", "checklist", "blueprint", "readonly"],
             },
           ])
     );
   }
+
+  commands.push({
+    id: "browser",
+    command: "/browser",
+    label: "browser",
+    description: "Invoke a browser agent for web tasks.",
+    keywords: ["web", "browse", "url", "scrape", "navigate"],
+  });
 
   if (options.hasOpenFiles) {
     commands.push({
@@ -348,22 +392,82 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
     commands.push({
       id: "plan",
       command: "/plan",
-      label: "Plan workflow",
+      label: "plan",
       description:
         options.swarmMode === "plan"
-          ? "Active · Read-only planning before acting"
-          : "Outline a step-by-step plan and ask approval before acting",
+          ? "Active · Plan carefully before executing a task."
+          : "Plan carefully before executing a task.",
       keywords: ["steps", "roadmap", "checklist", "blueprint"],
     });
   }
+
+  commands.push({
+    id: "grill-me",
+    command: "/grill-me",
+    label: "grill-me",
+    description: "Interview me to align on a plan.",
+    keywords: ["interview", "clarify", "questions", "align", "spec"],
+  });
+
+  if (!options.hasSwarmMode) {
+    commands.push({
+      id: "teamwork",
+      command: "/teamwork",
+      label: "teamwork",
+      description: "Invoke a team of agents to autonomously tackle large projects.",
+      keywords: ["team", "agents", "swarm", "parallel", "orchestrate"],
+    });
+  }
+
+  commands.push({
+    id: "learn",
+    command: "/learn",
+    label: "learn",
+    description: "Persist a correction or reusable setup for future tasks.",
+    keywords: ["memory", "rule", "preference", "instructions", "persist"],
+  });
+
+  if (options.hasBoost !== false) {
+    commands.push({
+      id: "boost",
+      command: "/boost",
+      label: "boost",
+      description: "Engage deep thinking, strategic planning, and rigorous verification.",
+      keywords: ["deep", "thinking", "reasoning", "verify", "rigorous"],
+    });
+  }
+
+  commands.push(
+    {
+      id: "model",
+      command: "/model",
+      label: "model",
+      description: "Switch the active AI model or reasoning effort mid-session.",
+      keywords: ["llm", "provider", "switch", "catalog", "reasoning"],
+    },
+    {
+      id: "review",
+      command: "/review",
+      label: "review",
+      description: "Review recent changes for bugs, edge cases, and code quality.",
+      keywords: ["audit", "bugs", "quality", "inspect", "code"],
+    },
+    {
+      id: "diff",
+      command: "/diff",
+      label: "diff",
+      description: "Inspect recent file changes and patches.",
+      keywords: ["patch", "changes", "git", "modified"],
+    }
+  );
 
   if (options.hasSchedule) {
     commands.push({
       id: "schedule",
       command: "/schedule",
-      label: "Schedule prompt",
-      description: "Turn a prompt into a recurring background run",
-      keywords: ["cron", "automation", "timer", "recurring"],
+      label: "schedule",
+      description: "Run an instruction on a recurring schedule or as a one-time timer.",
+      keywords: ["cron", "automation", "timer", "recurring", "one-time"],
     });
   }
 

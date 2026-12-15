@@ -247,7 +247,7 @@ test("buildSlashCommands includes /auto, /swarm, and /direct when hasSwarmMode i
   assert.equal(planActive.find((cmd) => cmd.id === "plan")?.command, "/plan");
   assert.equal(
     planActive.find((cmd) => cmd.id === "plan")?.description,
-    "Active · Read-only planning before acting"
+    "Active · Plan carefully before executing a task."
   );
 });
 
@@ -503,11 +503,45 @@ test("buildSlashCommands exposes /plan and /schedule workflow shortcuts when ena
   const scheduleCmd = withWorkflows.find((cmd) => cmd.id === "schedule");
   assert.ok(planCmd);
   assert.equal(planCmd.command, "/plan");
-  assert.equal(planCmd.label, "Plan workflow");
+  assert.equal(planCmd.label, "plan");
   assert.ok(scheduleCmd);
   assert.equal(scheduleCmd.command, "/schedule");
-  assert.equal(scheduleCmd.label, "Schedule prompt");
+  assert.equal(scheduleCmd.label, "schedule");
 
   const scheduleMatches = filterSlashCommands(withWorkflows, "sched");
   assert.equal(scheduleMatches[0]?.id, "schedule");
+});
+
+test("buildSlashCommands exposes all 10 Antigravity slash commands and filters them cleanly", () => {
+  const commands = buildSlashCommands(
+    makeSlashOptions({
+      hasSwarmMode: true,
+      hasPlan: true,
+      hasSchedule: true,
+      hasBoost: true,
+    })
+  );
+
+  const expectedCommands = [
+    "/btw",
+    "/goal",
+    "/compact",
+    "/schedule",
+    "/browser",
+    "/plan",
+    "/grill-me",
+    "/teamwork",
+    "/learn",
+    "/boost",
+    "/model",
+    "/review",
+    "/diff",
+  ];
+
+  for (const expected of expectedCommands) {
+    const found = commands.find((cmd) => cmd.command === expected);
+    assert.ok(found, `Expected slash command ${expected} to be registered`);
+    const matches = filterSlashCommands(commands, expected.slice(1));
+    assert.equal(matches[0]?.command, expected);
+  }
 });
