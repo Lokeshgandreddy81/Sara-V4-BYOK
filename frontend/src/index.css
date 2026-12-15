@@ -3712,8 +3712,12 @@ select:focus-visible,
   color: #c0caf5;
 }
 
+[data-color-theme="tokyo-night"] .sara-home-wordmark-img {
+  filter: invert(24%) sepia(22%) saturate(950%) hue-rotate(194deg) brightness(96%) contrast(94%);
+}
+
 [data-color-theme="tokyo-night"] .sara-home-wordmark-backing {
-  fill: #1a1b26;
+  fill: #1f2335;
 }
 
 [data-color-theme="tokyo-night"] .token.comment,
