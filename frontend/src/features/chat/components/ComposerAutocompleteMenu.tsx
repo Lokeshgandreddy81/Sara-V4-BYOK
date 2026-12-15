@@ -249,10 +249,10 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${
+                  className={`shrink-0 px-1.5 py-0.5 font-mono text-[10px] font-medium border-0 bg-transparent ${
                     isActive
-                      ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.1))]"
-                      : "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-muted,#808080)]"
+                      ? "text-[var(--text-strong,#161616)]"
+                      : "text-[var(--text-muted,#808080)]"
                   }`}
                 >
                   {command.command}
@@ -297,10 +297,10 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-[5px] px-2 py-0.5 text-[10px] font-medium ${
+                  className={`shrink-0 px-1.5 py-0.5 text-[10px] font-medium border-0 bg-transparent ${
                     isActive
-                      ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.1))]"
-                      : "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-muted,#808080)]"
+                      ? "text-[var(--text-weak,#5c5c5c)]"
+                      : "text-[var(--text-muted,#808080)]"
                   }`}
                 >
                   {MENTION_CATEGORY_LABELS[item.category]}
