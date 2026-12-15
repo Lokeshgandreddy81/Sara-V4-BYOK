@@ -6,7 +6,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { RotateCcw, Search, Settings, X } from "lucide-react";
+import { RotateCcw, Settings, X } from "lucide-react";
 import {
   COLOR_THEMES,
   PICKER_ROW_HEIGHT_PX,
@@ -180,7 +180,6 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
   const activeThemeId = selectedThemeId ?? snapshot.activeThemeId;
   const activeSettings = getPerThemeSettings(activeThemeId, snapshot);
 
-  const [filterQuery, setFilterQuery] = useState("");
   const [settingsOpenThemeId, setSettingsOpenThemeId] = useState<ColorThemeId | null>(null);
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -190,15 +189,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
   const typeaheadBufferRef = useRef("");
   const typeaheadTimerRef = useRef<number | null>(null);
 
-  const visibleThemes = useMemo(() => {
-    const q = filterQuery.trim().toLowerCase();
-    if (!q) return themes;
-    return themes.filter((theme) => {
-      const text =
-        `${theme.name} ${theme.description ?? ""} ${theme.metaLabel ?? ""} ${theme.scheme}`.toLowerCase();
-      return text.includes(q);
-    });
-  }, [themes, filterQuery]);
+  const visibleThemes = themes;
 
   const initialFocusedIndex = useMemo(() => {
     const selectedIdx = visibleThemes.findIndex((t) => t.id === activeThemeId);
@@ -310,9 +301,6 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           event.preventDefault();
           event.stopPropagation();
           closeSettingsPopover();
-        } else if (filterQuery) {
-          event.preventDefault();
-          setFilterQuery("");
         }
         return;
       }
@@ -346,14 +334,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
         }
       }
     },
-    [
-      closeSettingsPopover,
-      commitSelection,
-      filterQuery,
-      focusOptionAtIndex,
-      settingsOpenThemeId,
-      visibleThemes,
-    ]
+    [closeSettingsPopover, commitSelection, focusOptionAtIndex, settingsOpenThemeId, visibleThemes]
   );
 
   const settingsTheme = useMemo(
@@ -365,56 +346,18 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
     <section
       data-color-theme-picker-root="true"
       data-testid="color-theme-picker"
-      className="w-full rounded-[8px] border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] p-4 text-[var(--text-strong)]"
+      className="w-full border-0 bg-transparent p-0 text-[var(--text-strong)]"
     >
       {heading ? (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h2 className="font-serif text-[20px] font-medium tracking-[-0.01em] text-[var(--text-strong)]">
-              {heading}
-            </h2>
-            <p className="text-[13px] text-[var(--text-muted)]">
-              Select a workspace color theme or configure per-theme display preferences.
-            </p>
-          </div>
-          <span
-            data-testid="color-theme-count-badge"
-            className="rounded-full bg-[var(--theme-picker-badge-bg)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--theme-picker-badge-fg)] tabular-nums"
-          >
-            {visibleThemes.length} themes
-          </span>
+        <div className="mb-3 min-w-0">
+          <h2 className="font-serif text-[20px] font-medium tracking-[-0.01em] text-[var(--text-strong)]">
+            {heading}
+          </h2>
+          <p className="text-[13px] text-[var(--text-muted)]">
+            Select a workspace color theme or configure per-theme display preferences.
+          </p>
         </div>
       ) : null}
-
-      <div className="relative mb-3">
-        <Search
-          size={15}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
-        />
-        <input
-          type="text"
-          value={filterQuery}
-          onChange={(event) => {
-            setFilterQuery(event.target.value);
-            setScrollTop(0);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "ArrowDown" && visibleThemes.length > 0) {
-              event.preventDefault();
-              focusOptionAtIndex(0);
-            } else if (event.key === "Escape" && filterQuery) {
-              event.preventDefault();
-              event.stopPropagation();
-              setFilterQuery("");
-            }
-          }}
-          placeholder="Select Color Theme (Up/Down keys to navigate)"
-          aria-label="Filter color themes"
-          data-testid="color-theme-filter-input"
-          className="h-9 w-full rounded-[6px] border border-[var(--border-weak)] bg-[var(--surface-inset)] pl-9 pr-3 text-[13px] text-[var(--text-strong)] placeholder:text-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--theme-focus-ring)]"
-        />
-      </div>
 
       <div
         ref={listboxRef}

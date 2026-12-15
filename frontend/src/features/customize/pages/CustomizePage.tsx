@@ -1,12 +1,5 @@
 import { useModelCatalog } from "../services/modelCatalog";
-import React, {
-  useState,
-  useEffect,
-  useMemo,
-  useRef,
-  useCallback,
-  useSyncExternalStore,
-} from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import {
   Search,
   ChevronDown,
@@ -18,7 +11,6 @@ import {
   KeyRound,
   Check,
   SlidersHorizontal,
-  Palette,
 } from "lucide-react";
 import {
   PROVIDER_CATALOG,
@@ -41,7 +33,6 @@ import {
 import { useProviderKeys } from "../services/keyStore";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { ColorThemePicker } from "../../../app/theme/ColorThemePicker";
-import { getColorThemeSnapshot, subscribeColorTheme } from "../../../app/theme/colorTheme";
 
 import { CustomizeSkillsTab } from "../../skills";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
@@ -116,11 +107,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   const userId = user?.uid;
   const currentUserIdRef = useRef<string | undefined>(userId);
   currentUserIdRef.current = userId;
-  const colorThemeSnapshot = useSyncExternalStore(
-    subscribeColorTheme,
-    getColorThemeSnapshot,
-    getColorThemeSnapshot
-  );
   const [activeCategory, setActiveCategory] = useState<CustomizeCategory>(initialCategory);
   const [subTab, setSubTab] = useState<CustomizeSubTab>("Discover");
   const [expandedProviderId, setExpandedProviderId] = useState<ProviderId | null>("anthropic");
@@ -655,33 +641,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <div
-              data-testid="customize-color-theme-card"
-              className="flex items-center gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[12.5px] font-medium text-[var(--text-strong)]">
-                    Color Theme
-                  </span>
-                  <span className="rounded-full bg-[var(--theme-picker-badge-bg)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--theme-picker-badge-fg)] capitalize">
-                    {colorThemeSnapshot.activeTheme.scheme}
-                  </span>
-                </div>
-                <p className="text-[11px] text-[var(--text-muted)] truncate">
-                  {colorThemeSnapshot.activeTheme.name}
-                </p>
-              </div>
-              <button
-                type="button"
-                data-testid="customize-color-theme-trigger"
-                onClick={() => setActiveCategory("Themes")}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[var(--border-weak)] bg-[var(--surface-base)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-inset)] cursor-pointer"
-              >
-                <Palette size={12.5} strokeWidth={1.8} aria-hidden="true" />
-                <span>Switch</span>
-              </button>
-            </div>
             <div
               data-testid="customize-prompt-genie-card"
               className="flex items-center gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2"
@@ -1926,7 +1885,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             </div>
           </div>
         ) : activeCategory === "Themes" ? (
-          <div className="mt-7 max-w-2xl">
+          <div className="mt-7 w-full">
             <ColorThemePicker />
           </div>
         ) : activeCategory === "Skills" ? (

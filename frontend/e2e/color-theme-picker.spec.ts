@@ -22,7 +22,7 @@ async function seedSignedInSession(page: Page) {
 async function openColorThemePicker(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Customize", exact: true }).click();
-  await page.getByTestId("customize-color-theme-trigger").click();
+  await page.getByRole("button", { name: "Themes", exact: true }).click();
   await expect(page.getByTestId("color-theme-picker")).toBeVisible();
 }
 
