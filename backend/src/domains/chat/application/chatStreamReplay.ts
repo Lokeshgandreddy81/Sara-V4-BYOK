@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import fs from "node:fs";
+import fsPromises from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { SAFE_RUN_ID_RE } from "./activeRunSteering.js";
@@ -40,6 +41,9 @@ interface ReplayEntry {
   onAttachCallbacks: Set<() => void>;
   logDir?: string;
   logPath?: string;
+  pendingDiskLines: string[];
+  flushTimer?: ReturnType<typeof setTimeout> | undefined;
+  writeChain: Promise<void>;
 }
 
 const MAX_BUFFERED_EVENTS = 1_500;
@@ -96,20 +100,61 @@ function resolveSafeReplayPaths(
   return { dir: rootDir, filePath };
 }
 
-function appendJsonlLine(
-  fileDir: string | undefined,
-  filePath: string | undefined,
-  line: unknown
-): void {
-  if (!fileDir || !filePath) return;
-  try {
-    ensureSecureDir(fileDir);
-    fs.appendFileSync(filePath, `${JSON.stringify(line)}\n`, {
-      encoding: "utf8",
-      mode: SECURE_FILE_MODE,
+const DISK_FLUSH_INTERVAL_MS = 250;
+const DISK_FLUSH_BATCH_SIZE = 64;
+const DEFAULT_DISK_SWEEP_INTERVAL_MS = 30_000;
+let lastDefaultDiskSweepAt = 0;
+
+function flushPendingDiskLines(entry: ReplayEntry, sync = false): void {
+  if (entry.flushTimer) {
+    clearTimeout(entry.flushTimer);
+    entry.flushTimer = undefined;
+  }
+  if (!entry.logPath || entry.pendingDiskLines.length === 0) return;
+  const logPath = entry.logPath;
+  const payload = entry.pendingDiskLines.join("");
+  entry.pendingDiskLines = [];
+  if (sync) {
+    try {
+      fs.appendFileSync(logPath, payload, {
+        encoding: "utf8",
+        mode: SECURE_FILE_MODE,
+      });
+    } catch {
+      // Best-effort durable log: in-memory replay continues even if disk is unavailable.
+    }
+    return;
+  }
+  entry.writeChain = entry.writeChain
+    .then(() =>
+      fsPromises.appendFile(logPath, payload, {
+        encoding: "utf8",
+        mode: SECURE_FILE_MODE,
+      })
+    )
+    .catch(() => {
+      // Best-effort durable log: in-memory replay continues even if disk is unavailable.
     });
-  } catch {
-    // Best-effort durable log: in-memory replay continues even if disk is unavailable.
+}
+
+function queueJsonlLine(
+  entry: ReplayEntry,
+  line: unknown,
+  flushImmediately = false,
+  sync = false
+): void {
+  if (!entry.logPath) return;
+  entry.pendingDiskLines.push(`${JSON.stringify(line)}\n`);
+  if (flushImmediately || entry.pendingDiskLines.length >= DISK_FLUSH_BATCH_SIZE) {
+    flushPendingDiskLines(entry, sync);
+    return;
+  }
+  if (!entry.flushTimer) {
+    entry.flushTimer = setTimeout(() => {
+      entry.flushTimer = undefined;
+      flushPendingDiskLines(entry, false);
+    }, DISK_FLUSH_INTERVAL_MS);
+    entry.flushTimer.unref?.();
   }
 }
 
@@ -163,6 +208,8 @@ function hydrateReplayFromDisk(runId: string, persistDir?: string): ReplayEntry 
       onAttachCallbacks: new Set(),
       logDir: paths.dir,
       logPath: paths.filePath,
+      pendingDiskLines: [],
+      writeChain: Promise.resolve(),
     };
   } catch {
     return null;
@@ -182,7 +229,8 @@ export function pruneExpiredReplays(now = Date.now(), persistDir?: string): void
     }
   }
   const dir = resolvePersistDir(persistDir);
-  if (dir && fs.existsSync(dir)) {
+  const shouldSweepSync = persistDir !== undefined;
+  if (dir && shouldSweepSync && fs.existsSync(dir)) {
     try {
       for (const fileName of fs.readdirSync(dir)) {
         if (!fileName.endsWith(".jsonl")) continue;
@@ -198,6 +246,26 @@ export function pruneExpiredReplays(now = Date.now(), persistDir?: string): void
     } catch {
       // Ignore sweep failures on unavailable/concurrently modified dirs.
     }
+  } else if (dir && now - lastDefaultDiskSweepAt >= DEFAULT_DISK_SWEEP_INTERVAL_MS) {
+    lastDefaultDiskSweepAt = now;
+    void (async () => {
+      try {
+        const files = await fsPromises.readdir(dir);
+        for (const fileName of files) {
+          if (!fileName.endsWith(".jsonl")) continue;
+          const runId = fileName.slice(0, -".jsonl".length);
+          const active = replayEntries.get(runId);
+          if (active && (!active.finished || active.subscribers.size > 0)) continue;
+          const fullPath = path.join(dir, fileName);
+          const stat = await fsPromises.stat(fullPath).catch(() => null);
+          if (stat?.isFile() && Date.now() - stat.mtimeMs >= COMPLETED_RUN_TTL_MS) {
+            await fsPromises.unlink(fullPath).catch(() => undefined);
+          }
+        }
+      } catch {
+        // Ignore sweep failures on unavailable/concurrently modified dirs.
+      }
+    })();
   }
   while (replayEntries.size > MAX_TRACKED_RUNS) {
     let oldestRunId: string | null = null;
@@ -239,6 +307,8 @@ export function createChatStreamReplay(params: {
     subscribers: new Set(),
     onAttachCallbacks: new Set(),
     ...(paths ? { logDir: paths.dir, logPath: paths.filePath } : {}),
+    pendingDiskLines: [],
+    writeChain: Promise.resolve(),
   };
   replayEntries.set(params.runId, entry);
   if (paths) {
@@ -271,7 +341,7 @@ export function createChatStreamReplay(params: {
         else entry.events.shift();
       }
       entry.events.push(item);
-      appendJsonlLine(entry.logDir, entry.logPath, { kind: "event", ...item });
+      queueJsonlLine(entry, { kind: "event", ...item }, event !== "token");
       for (const subscriber of entry.subscribers) {
         subscriber(item);
       }
@@ -281,10 +351,15 @@ export function createChatStreamReplay(params: {
       if (entry.finished) return;
       entry.finished = true;
       entry.finishedAt = Date.now();
-      appendJsonlLine(entry.logDir, entry.logPath, {
-        kind: "finish",
-        finishedAt: entry.finishedAt,
-      });
+      queueJsonlLine(
+        entry,
+        {
+          kind: "finish",
+          finishedAt: entry.finishedAt,
+        },
+        true,
+        true
+      );
       for (const subscriber of entry.subscribers) {
         subscriber(null);
       }

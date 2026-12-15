@@ -6,7 +6,7 @@ import { ProjectsPageErrorBoundary } from "./ErrorBoundary";
 export const ProjectsPageContent: React.FC = () => {
   const navigate = useNavigate();
   return (
-    <div className="w-screen h-screen">
+    <div className="w-full h-dvh">
       <ProjectsScreen
         onOpenProviders={() => navigate("/chat?view=customize&category=Providers")}
         onOpenProjects={() => navigate("/projects")}

@@ -55,6 +55,8 @@ interface AgentInspectorDrawerProps {
   attempts?: readonly SubagentAttemptRecord[];
   onBranchAgent?: (agent: ChatSubagentNode) => void | Promise<void>;
   isBranching?: boolean;
+  openBranchesCount?: number;
+  onReturnToOpenBranches?: () => void;
   patchPreview?: SubagentPatchPreviewRecord;
   patchActionState?: PatchReviewActionState;
   onLoadPatchDetail?: (subagentId: string) => void;
@@ -180,6 +182,8 @@ export function AgentInspectorDrawer({
   attempts,
   onBranchAgent,
   isBranching = false,
+  openBranchesCount = 0,
+  onReturnToOpenBranches,
   patchPreview,
   patchActionState,
   onLoadPatchDetail,
@@ -546,6 +550,24 @@ export function AgentInspectorDrawer({
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
+            {openBranchesCount > 0 && onReturnToOpenBranches ? (
+              <button
+                type="button"
+                data-testid="inspector-open-branches-pill"
+                onClick={onReturnToOpenBranches}
+                aria-label={`Back to ${openBranchesCount} open branched ${openBranchesCount === 1 ? "chat" : "chats"}`}
+                title={`Back to ${openBranchesCount} open branched ${openBranchesCount === 1 ? "chat" : "chats"}`}
+                className="mr-1 inline-flex h-6 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums transition-colors hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#161616)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40"
+              >
+                <GitBranch
+                  size={12}
+                  strokeWidth={1.85}
+                  aria-hidden="true"
+                  className="text-[var(--text-muted,#808080)]"
+                />
+                <span>{openBranchesCount}</span>
+              </button>
+            ) : null}
             {canSwitchSiblings && prevSiblingAgent && nextSiblingAgent ? (
               <div
                 role="group"

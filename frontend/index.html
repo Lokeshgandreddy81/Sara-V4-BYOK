@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fbfcfe" />
+    <meta name="theme-color" content="#181818" />
 
     <!-- Favicon and branding -->
     <link rel="icon" type="image/svg+xml" href="/sara-favicon-v8.svg" sizes="any" />
@@ -71,18 +71,18 @@
 
     <style>
       @font-face {
-        font-family: 'Geist';
+        font-family: "Geist";
         font-style: normal;
         font-weight: 100 900;
         font-display: swap;
-        src: url('/fonts/Geist-var.woff2') format('woff2');
+        src: url("/fonts/Geist-var.woff2") format("woff2");
       }
       @font-face {
-        font-family: 'Geist Mono';
+        font-family: "Geist Mono";
         font-style: normal;
         font-weight: 100 900;
         font-display: swap;
-        src: url('/fonts/GeistMono-var.woff2') format('woff2');
+        src: url("/fonts/GeistMono-var.woff2") format("woff2");
       }
     </style>
 
@@ -98,12 +98,43 @@
       rel="stylesheet"
     />
 
+    <script>
+      (function () {
+        try {
+          var id = window.localStorage.getItem("sara_color_theme_v1") || "dark-modern";
+          var lightIds = {
+            "total-default": "#fbfcfe",
+            "light-visual-studio": "#ffffff",
+            "light-modern": "#f8f8f8",
+            "light-plus": "#f5f5f5",
+          };
+          var darkIds = {
+            "dark-modern": "#181818",
+          };
+          var isLight = Object.prototype.hasOwnProperty.call(lightIds, id);
+          var isDark = Object.prototype.hasOwnProperty.call(darkIds, id);
+          var resolvedId = isLight || isDark ? id : "dark-modern";
+          var scheme = isLight ? "light" : "dark";
+          var bg = isLight ? lightIds[resolvedId] : darkIds[resolvedId];
+          var root = document.documentElement;
+          root.setAttribute("data-color-theme", resolvedId);
+          root.setAttribute("data-color-scheme", scheme);
+          root.style.setProperty("--theme-bg-canvas", bg);
+          root.style.setProperty("color-scheme", scheme);
+        } catch (_e) {
+          document.documentElement.setAttribute("data-color-theme", "dark-modern");
+          document.documentElement.setAttribute("data-color-scheme", "dark");
+        }
+      })();
+    </script>
+
     <style>
       html,
       body {
         margin: 0;
         min-height: 100%;
-        background: #fbfcfe;
+        background: var(--theme-bg-canvas, #181818);
+        color: var(--theme-fg-default, #e6edf3);
       }
     </style>
   </head>

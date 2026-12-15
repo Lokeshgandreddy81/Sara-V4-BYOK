@@ -34,6 +34,10 @@ if (!isVercel || isVercelContainer) {
   const server = app.listen(PORT, "0.0.0.0", () => {
     logger.info(`Backend API server running on http://0.0.0.0:${PORT}`);
   });
+  // Disable Node's default 5-minute requestTimeout so long-running SSE streams
+  // are governed by their per-route AbortSignal budgets instead of abrupt socket drops.
+  server.requestTimeout = 0;
+  server.headersTimeout = 60_000;
 
   function handleShutdown(signal: string): void {
     logger.info(`Received ${signal}. Gracefully shutting down...`);

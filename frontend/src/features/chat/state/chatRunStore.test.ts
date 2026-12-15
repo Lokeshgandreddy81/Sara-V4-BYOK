@@ -417,11 +417,15 @@ test("clearClarificationRequest dismisses panel after stream completion and supp
 test("resumeActiveChatRun surfaces permission prompts, formats clarifications, and clears timer on early fetch error", async () => {
   const storage = new Map<string, string>();
   const previousWindow = (globalThis as Record<string, unknown>).window;
+  const cursors: string[] = [];
   (globalThis as Record<string, unknown>).window = {
     sessionStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => {
         storage.set(key, value);
+        if (key.startsWith("sara:active-stream:")) {
+          cursors.push((JSON.parse(value) as { lastEventId: string }).lastEventId);
+        }
       },
       removeItem: (key: string) => {
         storage.delete(key);
@@ -538,11 +542,15 @@ test("setSaveMessageWarning accepts stopped runs so cancel warnings are preserve
 test("resumeActiveChatRun settles as stopped and clears pointer when user stops", async () => {
   const storage = new Map<string, string>();
   const previousWindow = (globalThis as Record<string, unknown>).window;
+  const cursors: string[] = [];
   (globalThis as Record<string, unknown>).window = {
     sessionStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => {
         storage.set(key, value);
+        if (key.startsWith("sara:active-stream:")) {
+          cursors.push((JSON.parse(value) as { lastEventId: string }).lastEventId);
+        }
       },
       removeItem: (key: string) => {
         storage.delete(key);
@@ -625,11 +633,15 @@ test("resumeActiveChatRun settles as stopped and clears pointer when user stops"
 test("resumeActiveChatRun rehydrates swarm progress so post-cursor updates render before done", async () => {
   const storage = new Map<string, string>();
   const previousWindow = (globalThis as Record<string, unknown>).window;
+  const cursors: string[] = [];
   (globalThis as Record<string, unknown>).window = {
     sessionStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => {
         storage.set(key, value);
+        if (key.startsWith("sara:active-stream:")) {
+          cursors.push((JSON.parse(value) as { lastEventId: string }).lastEventId);
+        }
       },
       removeItem: (key: string) => {
         storage.delete(key);
@@ -672,7 +684,6 @@ test("resumeActiveChatRun rehydrates swarm progress so post-cursor updates rende
   let push: (chunk: string) => void = () => undefined;
   let close: () => void = () => undefined;
   let requestHeaders: Headers | undefined;
-  const cursors: string[] = [];
   let renderedBeforeDone = false;
   let sawPermission = false;
   const unsubscribe = chatRunStore.subscribe(() => {
@@ -778,11 +789,15 @@ test("resumeActiveChatRun rehydrates swarm progress so post-cursor updates rende
 function installSessionStorage() {
   const storage = new Map<string, string>();
   const previousWindow = (globalThis as Record<string, unknown>).window;
+  const cursors: string[] = [];
   (globalThis as Record<string, unknown>).window = {
     sessionStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => {
         storage.set(key, value);
+        if (key.startsWith("sara:active-stream:")) {
+          cursors.push((JSON.parse(value) as { lastEventId: string }).lastEventId);
+        }
       },
       removeItem: (key: string) => {
         storage.delete(key);

@@ -1,9 +1,13 @@
 import React from "react";
+import type { PromptGeniePreferences } from "@charan-interiors/contracts";
 import { SkillsMenuModal, type SkillItem } from "../../skills";
 import type { AiModelId, ChatConversation } from "./chatTypes";
 
 const LazyCustomInstructionsModal = React.lazy(() =>
   import("./CustomInstructionsModal").then((m) => ({ default: m.CustomInstructionsModal }))
+);
+const LazyPromptGenieSettingsModal = React.lazy(() =>
+  import("./PromptGenieSettingsModal").then((m) => ({ default: m.PromptGenieSettingsModal }))
 );
 const LazyQuickScheduleModal = React.lazy(() =>
   import("./QuickScheduleModal").then((m) => ({ default: m.QuickScheduleModal }))
@@ -50,6 +54,11 @@ interface ChatWindowModalsProps {
 
   isShortcutsOpen: boolean;
   onCloseShortcuts: () => void;
+
+  isPromptGenieSettingsOpen: boolean;
+  onClosePromptGenieSettings: () => void;
+  promptGeniePrefs: PromptGeniePreferences;
+  onSavePromptGeniePrefs: (next: PromptGeniePreferences) => Promise<void> | void;
 }
 
 export const ChatWindowModals: React.FC<ChatWindowModalsProps> = React.memo(
@@ -78,6 +87,10 @@ export const ChatWindowModals: React.FC<ChatWindowModalsProps> = React.memo(
     onQuickSwitcherToggleSidebar,
     isShortcutsOpen,
     onCloseShortcuts,
+    isPromptGenieSettingsOpen,
+    onClosePromptGenieSettings,
+    promptGeniePrefs,
+    onSavePromptGeniePrefs,
   }) => (
     <>
       <SkillsMenuModal
@@ -123,6 +136,15 @@ export const ChatWindowModals: React.FC<ChatWindowModalsProps> = React.memo(
         )}
         {isShortcutsOpen && (
           <LazyKeyboardShortcutsModal isOpen={isShortcutsOpen} onClose={onCloseShortcuts} />
+        )}
+        {isPromptGenieSettingsOpen && (
+          <LazyPromptGenieSettingsModal
+            isOpen={isPromptGenieSettingsOpen}
+            onClose={onClosePromptGenieSettings}
+            preferences={promptGeniePrefs}
+            onSavePreferences={onSavePromptGeniePrefs}
+            userId={userId ?? null}
+          />
         )}
       </React.Suspense>
     </>

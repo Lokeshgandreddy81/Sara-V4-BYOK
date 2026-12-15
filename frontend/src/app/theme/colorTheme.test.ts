@@ -1,0 +1,244 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import test from "node:test";
+import {
+  COLOR_THEMES,
+  COLOR_THEME_STORAGE_KEY,
+  COLOR_THEME_TOKEN_KEYS,
+  DEFAULT_COLOR_THEME_ID,
+  applyColorThemeToElement,
+  getColorThemeSnapshot,
+  getPerThemeSettings,
+  initializeColorTheme,
+  loadPersistedColorThemeId,
+  resetPerThemeSettings,
+  resolveColorTheme,
+  setActiveColorTheme,
+  subscribeColorTheme,
+  updatePerThemeSettings,
+  type StorageLike,
+} from "./colorTheme.js";
+
+function createMemoryStorage(): StorageLike & { store: Map<string, string> } {
+  const store = new Map<string, string>();
+  return {
+    store,
+    getItem(key: string) {
+      return store.get(key) ?? null;
+    },
+    setItem(key: string, value: string) {
+      store.set(key, value);
+    },
+    removeItem(key: string) {
+      store.delete(key);
+    },
+  };
+}
+
+test("Dark Modern is the default theme on first load with an empty preference store", () => {
+  const storage = createMemoryStorage();
+  const loadedId = loadPersistedColorThemeId(storage);
+  assert.equal(loadedId, "dark-modern");
+  assert.equal(DEFAULT_COLOR_THEME_ID, "dark-modern");
+
+  const resolved = resolveColorTheme(null);
+  assert.equal(resolved.id, "dark-modern");
+  assert.equal(resolved.name, "Dark Modern");
+  assert.equal(resolved.description, "Default Dark Modern");
+  assert.equal(resolved.scheme, "dark");
+});
+
+test("Every built-in theme defines the complete token set including light-mode fallback", () => {
+  const lightTheme = resolveColorTheme("light-modern");
+  assert.equal(lightTheme.scheme, "light");
+
+  for (const theme of COLOR_THEMES) {
+    for (const key of COLOR_THEME_TOKEN_KEYS) {
+      const value = theme.tokens[key];
+      assert.equal(
+        typeof value === "string" && value.trim().length > 0,
+        true,
+        `Theme ${theme.id} is missing token ${key}`
+      );
+    }
+  }
+});
+
+test("Selecting a theme persists across reload and reverting to Dark Modern restores the exact palette", () => {
+  const storage = createMemoryStorage();
+  initializeColorTheme(storage);
+  assert.equal(getColorThemeSnapshot().activeThemeId, "dark-modern");
+
+  let notifications = 0;
+  const unsubscribe = subscribeColorTheme(() => {
+    notifications += 1;
+  });
+
+  setActiveColorTheme("light-modern", storage);
+  assert.equal(storage.getItem(COLOR_THEME_STORAGE_KEY), "light-modern");
+  assert.equal(loadPersistedColorThemeId(storage), "light-modern");
+  assert.equal(getColorThemeSnapshot().activeThemeId, "light-modern");
+  assert.equal(notifications, 1);
+
+  // Simulate reload by re-initializing from the same storage
+  const reloaded = initializeColorTheme(storage);
+  assert.equal(reloaded.id, "light-modern");
+
+  // Revert to Dark Modern
+  const reverted = setActiveColorTheme("dark-modern", storage);
+  assert.equal(reverted.id, "dark-modern");
+  assert.equal(reverted.tokens["--theme-picker-row-selected-bg"], "#16385b");
+  assert.equal(reverted.tokens["--theme-picker-row-selected-name"], "#ffffff");
+  assert.equal(reverted.tokens["--theme-picker-row-selected-description"], "#d0d7de");
+
+  unsubscribe();
+});
+
+test("applyColorThemeToElement writes all documented CSS custom properties and data attributes", () => {
+  const attrs = new Map<string, string>();
+  const props = new Map<string, string>();
+  const target = {
+    setAttribute(name: string, value: string) {
+      attrs.set(name, value);
+    },
+    style: {
+      setProperty(name: string, value: string) {
+        props.set(name, value);
+      },
+    },
+  };
+
+  applyColorThemeToElement(target, "dark-modern", {
+    highContrastBorders: true,
+    showDescriptions: true,
+    reduceMotion: true,
+  });
+
+  assert.equal(attrs.get("data-color-theme"), "dark-modern");
+  assert.equal(attrs.get("data-color-scheme"), "dark");
+  assert.equal(attrs.get("data-theme-high-contrast-borders"), "true");
+  assert.equal(attrs.get("data-theme-reduce-motion"), "true");
+  assert.equal(props.get("color-scheme"), "dark");
+  for (const key of COLOR_THEME_TOKEN_KEYS) {
+    assert.equal(props.get(key), resolveColorTheme("dark-modern").tokens[key]);
+  }
+});
+
+test("Per-theme settings persist independently and reset cleanly", () => {
+  const storage = createMemoryStorage();
+  initializeColorTheme(storage);
+
+  updatePerThemeSettings(
+    "dark-modern",
+    { highContrastBorders: true, showDescriptions: false },
+    storage
+  );
+  assert.deepEqual(getPerThemeSettings("dark-modern"), {
+    highContrastBorders: true,
+    showDescriptions: false,
+    reduceMotion: false,
+  });
+  // Unmodified theme still uses defaults
+  assert.deepEqual(getPerThemeSettings("light-modern"), {
+    highContrastBorders: false,
+    showDescriptions: true,
+    reduceMotion: false,
+  });
+
+  // Reload from storage verifies persistence
+  initializeColorTheme(storage);
+  assert.equal(getPerThemeSettings("dark-modern").highContrastBorders, true);
+  assert.equal(getPerThemeSettings("dark-modern").showDescriptions, false);
+
+  resetPerThemeSettings("dark-modern", storage);
+  assert.deepEqual(getPerThemeSettings("dark-modern"), {
+    highContrastBorders: false,
+    showDescriptions: true,
+    reduceMotion: false,
+  });
+});
+
+test("Catalog contains all 5 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
+  assert.equal(COLOR_THEMES.length, 5);
+  assert.deepEqual(
+    COLOR_THEMES.map((t) => t.id),
+    ["total-default", "dark-modern", "light-visual-studio", "light-modern", "light-plus"]
+  );
+
+  const totalDefault = resolveColorTheme("total-default");
+  assert.equal(totalDefault.name, "Total Default");
+  assert.equal(totalDefault.description, "Antigravity Default Light");
+  assert.equal(totalDefault.scheme, "light");
+
+  const vsLight = resolveColorTheme("light-visual-studio");
+  assert.equal(vsLight.name, "Light (Visual Studio)");
+  assert.equal(vsLight.description, "Visual Studio Light");
+  assert.equal(vsLight.metaLabel, "light themes");
+  assert.equal(vsLight.scheme, "light");
+
+  const lightModern = resolveColorTheme("light-modern");
+  assert.equal(lightModern.name, "Light Modern");
+  assert.equal(lightModern.description, "Default Light Modern");
+  assert.equal(lightModern.scheme, "light");
+
+  const lightPlus = resolveColorTheme("light-plus");
+  assert.equal(lightPlus.name, "Light+");
+  assert.equal(lightPlus.description, "Default Light+");
+  assert.equal(lightPlus.scheme, "light");
+
+  // All 5 appearances have distinct canvas colors
+  const canvases = new Set(COLOR_THEMES.map((t) => t.tokens["--theme-bg-canvas"]));
+  assert.equal(canvases.size, 5);
+
+  // Each screenshot appearance reproduces the measured reference picker & accent values
+  for (const theme of [vsLight, lightModern, lightPlus]) {
+    assert.equal(theme.tokens["--theme-picker-bg"], "#f8f8f8");
+    assert.equal(theme.tokens["--surface-base"], "#ffffff");
+    assert.equal(theme.tokens["--theme-picker-row-selected-bg"], "#e8e8e8");
+    assert.equal(theme.tokens["--accent-brand"], "#275eb2");
+    assert.equal(theme.tokens["--theme-focus-ring"], "#275eb2");
+    assert.equal(theme.tokens["--theme-picker-row-name"], "#3b3b3b");
+    assert.equal(theme.tokens["--theme-picker-row-description"], "#616161");
+    assert.equal(theme.tokens["--theme-picker-row-meta"], "#8d949d");
+    assert.equal(theme.tokens["--theme-picker-gear"], "#bdbdbd");
+    assert.equal(theme.tokens["--theme-picker-gear-selected"], "#000000");
+    assert.equal(theme.tokens["--theme-picker-row-selected-name"], "#000000");
+    assert.equal(theme.tokens["--theme-picker-row-selected-description"], "#2e2e2e");
+  }
+
+  // Verify switch -> reload -> revert for newly added screenshot appearances
+  const storage = createMemoryStorage();
+  initializeColorTheme(storage);
+  setActiveColorTheme("light-visual-studio", storage);
+  assert.equal(initializeColorTheme(storage).id, "light-visual-studio");
+  setActiveColorTheme("light-plus", storage);
+  assert.equal(initializeColorTheme(storage).id, "light-plus");
+  setActiveColorTheme("total-default", storage);
+  assert.equal(initializeColorTheme(storage).id, "total-default");
+  assert.equal(setActiveColorTheme("dark-modern", storage).id, "dark-modern");
+});
+
+test("index.html pre-paint bootstrap stays in sync with every built-in theme", () => {
+  const html = fs.readFileSync(new URL("../../../index.html", import.meta.url), "utf8");
+  const parseBlock = (block: string | undefined) => {
+    const map = new Map<string, string>();
+    for (const match of (block ?? "").matchAll(/"([^"]+)":\s*"([^"]+)"/g)) {
+      map.set(match[1]!, match[2]!);
+    }
+    return map;
+  };
+  const lightIds = parseBlock(/var lightIds = \{([\s\S]*?)\};/.exec(html)?.[1]);
+  const darkIds = parseBlock(/var darkIds = \{([\s\S]*?)\};/.exec(html)?.[1]);
+
+  assert.ok(lightIds.size > 0 && darkIds.size > 0, "index.html must define both bootstrap maps");
+
+  for (const theme of COLOR_THEMES) {
+    const bootstrapMap = theme.scheme === "light" ? lightIds : darkIds;
+    assert.equal(
+      bootstrapMap.get(theme.id),
+      theme.tokens["--theme-bg-canvas"],
+      `${theme.id} canvas color must match the pre-paint bootstrap in index.html`
+    );
+  }
+  assert.equal(lightIds.size + darkIds.size, COLOR_THEMES.length, "no stale theme entries");
+});

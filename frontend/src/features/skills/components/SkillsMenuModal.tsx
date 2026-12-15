@@ -447,7 +447,7 @@ const SkillRow: React.FC<SkillRowProps> = ({ skill, isEnabled, onToggle, onDelet
             type="button"
             title="Delete custom skill"
             onClick={onDelete}
-            className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-200/60 transition-all opacity-0 group-hover:opacity-100 cursor-pointer"
+            className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-200/60 transition-all opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 cursor-pointer"
           >
             <Trash2 size={13} />
           </button>

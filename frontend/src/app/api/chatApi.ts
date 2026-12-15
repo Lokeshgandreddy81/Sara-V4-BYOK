@@ -751,26 +751,55 @@ function cancelReaderBounded(reader: ReadableStreamDefaultReader<Uint8Array>): P
   ]);
 }
 
+export class StreamStallError extends Error {
+  constructor(message = "Stream stalled with no data or heartbeat received.") {
+    super(message);
+    this.name = "StreamStallError";
+  }
+}
+
 function readChunkWithSignal(
   reader: ReadableStreamDefaultReader<Uint8Array>,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  idleTimeoutMs = 0
 ): Promise<ReadableStreamReadResult<Uint8Array>> {
-  if (!signal) return reader.read();
-  if (signal.aborted) {
+  if (!signal && !(idleTimeoutMs > 0)) return reader.read();
+  if (signal?.aborted) {
     return Promise.reject(new DOMException("Aborted", "AbortError"));
   }
   return new Promise<ReadableStreamReadResult<Uint8Array>>((resolve, reject) => {
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const cleanup = () => {
+      if (timer !== undefined) clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+    };
     const onAbort = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
       reject(new DOMException("Aborted", "AbortError"));
     };
-    signal.addEventListener("abort", onAbort, { once: true });
+    if (idleTimeoutMs > 0) {
+      timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new StreamStallError());
+      }, idleTimeoutMs);
+    }
+    signal?.addEventListener("abort", onAbort, { once: true });
     reader.read().then(
       (result) => {
-        signal.removeEventListener("abort", onAbort);
+        if (settled) return;
+        settled = true;
+        cleanup();
         resolve(result);
       },
       (err) => {
-        signal.removeEventListener("abort", onAbort);
+        if (settled) return;
+        settled = true;
+        cleanup();
         reject(err);
       }
     );
@@ -783,6 +812,8 @@ export async function consumeChatStream(
   onEvent: (event: { type: string; data: Record<string, unknown> }) => void = () => undefined,
   options?: {
     onEventId?: (eventId: string) => void;
+    onActivity?: () => void;
+    idleTimeoutMs?: number;
     initialContent?: string;
     signal?: AbortSignal;
   }
@@ -796,7 +827,11 @@ export async function consumeChatStream(
     throw new DOMException("Aborted", "AbortError");
   }
   if (response.headers.get("x-vercel-ai-ui-message-stream") === "v1") {
-    return consumeAiSdkUiMessageStream(response, onDelta, onEvent, options?.signal);
+    return consumeAiSdkUiMessageStream(response, onDelta, onEvent, options?.signal, {
+      ...(options?.idleTimeoutMs !== undefined ? { idleTimeoutMs: options.idleTimeoutMs } : {}),
+      ...(options?.onActivity ? { onActivity: options.onActivity } : {}),
+      createStallError: () => new StreamStallError(),
+    });
   }
   if (!response.body) throw new Error("Chat service did not return a response stream.");
   const reader = response.body.getReader();
@@ -992,7 +1027,14 @@ export async function consumeChatStream(
   let completed = false;
   try {
     while (true) {
-      const { value, done } = await readChunkWithSignal(reader, options?.signal);
+      const { value, done } = await readChunkWithSignal(
+        reader,
+        options?.signal,
+        options?.idleTimeoutMs ?? 0
+      );
+      if (value && value.byteLength > 0) {
+        options?.onActivity?.();
+      }
       pending += decoder.decode(value, { stream: !done });
       const events = pending.split(/\r?\n\r?\n/);
       pending = events.pop() || "";

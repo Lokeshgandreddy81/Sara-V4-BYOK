@@ -162,20 +162,16 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
 }) => {
   const [expanded, setExpanded] = useState(true);
   const [status, setStatus] = useState<WorkspaceSessionFilter>(initialStatus);
-  const [projectId, setProjectId] = useState<WorkspaceProjectFilter>(initialProjectId);
   useEffect(() => {
     setStatus(initialStatus);
   }, [initialStatus]);
-  useEffect(() => {
-    setProjectId(initialProjectId);
-  }, [initialProjectId]);
   const projectNames = useMemo(
     () => new Map(projects.map((project) => [project.id, project.name])),
     [projects]
   );
   const inProject = useMemo(
-    () => filterWorkspaceSessions(sessions, { projectId }),
-    [sessions, projectId]
+    () => filterWorkspaceSessions(sessions, { projectId: initialProjectId }),
+    [sessions, initialProjectId]
   );
   const counts = useMemo(() => countWorkspaceSessionsByStatus(inProject), [inProject]);
   const visible = useMemo(
@@ -205,30 +201,17 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
       </button>
       {expanded && (
         <div className="space-y-1.5 px-1">
-          <div className="grid grid-cols-2 gap-1.5">
-            <FilterDropdown
-              testId="workspace-status-filter"
-              ariaLabel="Status filter"
-              value={status}
-              tabular
-              options={WORKSPACE_STATUS_FILTERS.map((filter) => ({
-                value: filter.value,
-                label: `${filter.label} (${counts[filter.value]})`,
-              }))}
-              onChange={(next) => setStatus(next as WorkspaceSessionFilter)}
-            />
-            <FilterDropdown
-              testId="workspace-project-filter"
-              ariaLabel="Project filter"
-              value={projectId}
-              options={[
-                { value: "all", label: "All projects" },
-                ...projects.map((project) => ({ value: project.id, label: project.name })),
-                { value: "unassigned", label: "Unassigned" },
-              ]}
-              onChange={setProjectId}
-            />
-          </div>
+          <FilterDropdown
+            testId="workspace-status-filter"
+            ariaLabel="Status filter"
+            value={status}
+            tabular
+            options={WORKSPACE_STATUS_FILTERS.map((filter) => ({
+              value: filter.value,
+              label: `${filter.label} (${counts[filter.value]})`,
+            }))}
+            onChange={(next) => setStatus(next as WorkspaceSessionFilter)}
+          />
           {visible.length === 0 ? (
             <p className="px-1 py-1 text-[12px] text-[var(--text-muted,#808080)]">
               No child sessions match these filters.

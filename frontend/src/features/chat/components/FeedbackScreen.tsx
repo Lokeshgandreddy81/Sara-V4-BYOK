@@ -878,7 +878,7 @@ export const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ onBack }) => {
                             value={editText}
                             onChange={(e) => setEditText(e.target.value)}
                             rows={3}
-                            className="w-full rounded-xl border border-neutral-200 p-2.5 text-[13px] text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                            className="w-full rounded-xl border border-neutral-200 p-2.5 text-[16px] md:text-[13px] text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-900"
                           />
                           <div className="flex items-center gap-2">
                             <button

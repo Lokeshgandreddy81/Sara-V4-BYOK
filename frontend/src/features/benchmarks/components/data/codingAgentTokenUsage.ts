@@ -78,21 +78,30 @@ const modelLinesFor = (configuration: string, modelBase: string) => {
   return lines.flatMap((line) => wrapModelLabel(line)).slice(0, 3);
 };
 
+const AGENT_BRANDING_FALLBACKS: Record<
+  string,
+  { creatorName: string; modelColor: string; providerDisplay?: string }
+> = {
+  "GitHub Copilot": { creatorName: "GitHub", modelColor: "#181717", providerDisplay: "[GitHub]" },
+  ZCode: { creatorName: "Z AI", modelColor: "#1C7FF8", providerDisplay: "(Z.ai)" },
+};
+
 export const CODING_AGENT_TOKEN_USAGE_MODELS: CodingAgentTokenUsageModel[] =
   ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD.map((row) => {
     const configuration = row.label.replace(`${row.agent} - `, "");
     const modelBase = configuration.split(" (")[0] ?? configuration;
     const modelNames = configuration.includes(" + ") ? configuration.split(" + ") : [modelBase];
     const representative = ALL_CODING_AGENT_MODELS.find((model) => model.agentName === row.agent);
+    const fallback = AGENT_BRANDING_FALLBACKS[row.agent];
 
     return {
       id: row.id,
       name: configuration,
       agentName: row.agent,
-      creatorName: representative?.creatorName ?? row.agent,
-      modelColor: representative?.modelColor ?? "#64748B",
+      creatorName: representative?.creatorName ?? fallback?.creatorName ?? row.agent,
+      modelColor: representative?.modelColor ?? fallback?.modelColor ?? "#64748B",
       modelLines: modelLinesFor(configuration, modelBase).slice(0, 3),
-      providerDisplay: representative?.providerDisplay,
+      providerDisplay: representative?.providerDisplay ?? fallback?.providerDisplay,
       totalTokens: row.totalTokens / 1_000_000,
       catalogModelIds: catalogIdsForArtificialAnalysisRow(row.agent, configuration, modelNames),
     };

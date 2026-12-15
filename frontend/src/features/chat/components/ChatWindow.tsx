@@ -177,6 +177,7 @@ import { ActiveTeamPresetPill } from "./TeamPresetPanel";
 import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
 import { chatConversationStore } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
+import type { PromptGenieMissFeedback, PromptGeniePreferences } from "@charan-interiors/contracts";
 import {
   loadPersistedSessionMeta,
   resolveSessionSandboxPolicy,
@@ -185,6 +186,14 @@ import {
   type ForkLineageEntry,
   type SessionRevertStack,
 } from "../state/sessionMetaStorage";
+import {
+  loadLocalPromptGeniePreferences,
+  saveLocalPromptGeniePreferences,
+} from "../state/promptGenieState";
+import {
+  fetchPromptGeniePreferences,
+  savePromptGeniePreferences,
+} from "../services/promptGenieApi";
 import { createQueuedRunRequest, pendingUserMessageSaves } from "../state/chatRunStore";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 import {
@@ -1176,6 +1185,47 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [mentionArtifacts, setMentionArtifacts] = useState<ArtifactItem[]>([]);
   const [isSkillsModalOpen, setIsSkillsModalOpen] = useState(false);
   const [isCustomInstructionsOpen, setIsCustomInstructionsOpen] = useState(false);
+  const [isPromptGenieSettingsOpen, setIsPromptGenieSettingsOpen] = useState(false);
+  const [promptGeniePrefs, setPromptGeniePrefs] = useState<PromptGeniePreferences>(() =>
+    loadLocalPromptGeniePreferences(currentUserId)
+  );
+  useEffect(() => {
+    const localPrefs = loadLocalPromptGeniePreferences(currentUserId);
+    setPromptGeniePrefs(localPrefs);
+    if (!currentUserId) return;
+    let cancelled = false;
+    void fetchPromptGeniePreferences(currentUserId)
+      .then((remotePrefs) => {
+        if (cancelled || !remotePrefs) return;
+        setPromptGeniePrefs(remotePrefs);
+        saveLocalPromptGeniePreferences(currentUserId, remotePrefs);
+      })
+      .catch(() => {
+        // Keep local preferences when backend preferences are unavailable.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUserId]);
+  const handleSavePromptGeniePrefs = useCallback(
+    async (nextPrefs: PromptGeniePreferences) => {
+      setPromptGeniePrefs(nextPrefs);
+      saveLocalPromptGeniePreferences(currentUserId, nextPrefs);
+      if (currentUserId) {
+        try {
+          const saved = await savePromptGeniePreferences(nextPrefs, currentUserId);
+          if (saved.promptGenie) {
+            setPromptGeniePrefs(saved.promptGenie);
+            saveLocalPromptGeniePreferences(currentUserId, saved.promptGenie);
+          }
+        } catch {
+          // Local preferences remain saved if offline or unauthenticated.
+        }
+      }
+      pushToast("Prompt Refine settings saved", "success");
+    },
+    [currentUserId, pushToast]
+  );
   useEffect(() => {
     setComposerDraftPrompt("");
     setComposerQuotes([]);
@@ -3545,6 +3595,125 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     ]
   );
 
+  const [pendingMissRefineRequest, setPendingMissRefineRequest] = useState<{
+    id: number;
+    prompt: string;
+    missFeedback: PromptGenieMissFeedback;
+  } | null>(null);
+
+  const handleRefinePromptFromMiss = useCallback(
+    (originatingPrompt: string, missFeedback: PromptGenieMissFeedback) => {
+      setPendingMissRefineRequest({
+        id: Date.now(),
+        prompt: originatingPrompt,
+        missFeedback,
+      });
+    },
+    []
+  );
+
+  const handleComparePromptOutputs = useCallback(
+    (payload: {
+      originalPrompt: string;
+      upgradedPrompt: string;
+      model: AiModelId;
+      effort: EffortLevel;
+      attachments: ChatAttachmentFile[];
+      swarmMode: SwarmMode;
+      sandboxPolicy?: SandboxPolicyMode;
+    }) => {
+      const nowIso = new Date().toISOString();
+      const existingParent = !isTemporaryChat && activeConversation ? activeConversation : null;
+      const parentConv: ChatConversation = existingParent ?? {
+        id: `draft:${crypto.randomUUID()}`,
+        title: "Bake-off · Original",
+        messages: [],
+        lastUpdated: nowIso,
+        model: payload.model,
+        projectId: null,
+      };
+      const sideConv: ChatConversation = {
+        id: `draft:${crypto.randomUUID()}`,
+        title: "Bake-off · Upgraded",
+        messages: parentConv.messages.map((message) => ({ ...message })),
+        lastUpdated: nowIso,
+        model: payload.model,
+        projectId: parentConv.projectId ?? null,
+      };
+
+      const nextConversations = [
+        sideConv,
+        ...(existingParent ? [] : [parentConv]),
+        ...conversations.filter((item) => item.id !== sideConv.id && item.id !== parentConv.id),
+      ];
+
+      setIsTemporaryChat(false);
+      setConversations(nextConversations);
+      setActiveConversationId(parentConv.id);
+      setForkLineageById((prev) => ({
+        ...prev,
+        [sideConv.id]: {
+          parentId: parentConv.id,
+          parentTitle: parentConv.title || "Original prompt",
+        },
+      }));
+      setSideBranchesByParent((prev) => {
+        const entry = prev[parentConv.id] ?? { ids: [], activeId: null };
+        return {
+          ...prev,
+          [parentConv.id]: {
+            ids: [sideConv.id, ...entry.ids.filter((id) => id !== sideConv.id)],
+            activeId: sideConv.id,
+          },
+        };
+      });
+      setBranchComposerNotice("Bake-off · Upgraded prompt");
+
+      const sharedOptions = {
+        model: payload.model,
+        effort: payload.effort,
+        attachments: payload.attachments,
+        swarmMode: payload.swarmMode,
+        ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
+        sandboxPolicy: payload.sandboxPolicy ?? sandboxPolicy,
+        conversations: nextConversations,
+        docTitle,
+        enabledSkills,
+        isTemporaryChat: false,
+        temporaryMessages: [],
+        temporaryRunKey: "",
+        user: user?.uid ? { uid: user.uid } : null,
+        chapters,
+      };
+
+      void chatRunStore.executeRun({
+        ...sharedOptions,
+        dispatchRunKey: parentConv.id,
+        text: payload.originalPrompt,
+        activeConversation: parentConv,
+        activeConversationId: parentConv.id,
+      });
+      void chatRunStore.executeRun({
+        ...sharedOptions,
+        dispatchRunKey: sideConv.id,
+        text: payload.upgradedPrompt,
+        activeConversation: sideConv,
+        activeConversationId: sideConv.id,
+      });
+    },
+    [
+      activeConversation,
+      activeTeamPresetId,
+      chapters,
+      conversations,
+      docTitle,
+      enabledSkills,
+      isTemporaryChat,
+      sandboxPolicy,
+      user,
+    ]
+  );
+
   const resolveStreamPermission = useCallback(
     (streamPermission: ChatPermissionRequest, decision: PermissionDecision) => {
       if (!currentRunKey) return;
@@ -4467,6 +4636,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onOpenProviders={handleOpenProvidersTab}
                         onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                         onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                        promptGeniePrefs={promptGeniePrefs}
+                        onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
+                        onComparePromptOutputs={handleComparePromptOutputs}
                         onOpenSchedulePrompt={handleOpenSchedulePrompt}
                         onNewChat={handleNewChat}
                         onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
@@ -4784,6 +4956,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         );
                       }}
                       onForkFromMessage={(messageId) => void handleForkFromMessage(messageId)}
+                      onRefinePromptFromMiss={handleRefinePromptFromMiss}
                       retryState={currentRun?.retry ?? null}
                       onStopRetry={() => {
                         void stopGeneration();
@@ -5238,6 +5411,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onOpenProviders={handleOpenProvidersTab}
                           onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                           onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                          promptGeniePrefs={promptGeniePrefs}
+                          onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
+                          onComparePromptOutputs={handleComparePromptOutputs}
+                          pendingMissRefineRequest={pendingMissRefineRequest}
                           onOpenSchedulePrompt={handleOpenSchedulePrompt}
                           onNewChat={handleNewChat}
                           onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
@@ -5642,6 +5819,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onOpenProviders={handleOpenProvidersTab}
                       onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                       onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                      promptGeniePrefs={promptGeniePrefs}
+                      onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                       onOpenSchedulePrompt={handleOpenSchedulePrompt}
                       onNewChat={handleNewChat}
                       sandboxPolicy={sandboxPolicy}
@@ -5802,6 +5981,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onSkillsChange={setEnabledSkills}
         isCustomInstructionsOpen={isCustomInstructionsOpen}
         onCloseCustomInstructions={() => setIsCustomInstructionsOpen(false)}
+        isPromptGenieSettingsOpen={isPromptGenieSettingsOpen}
+        onClosePromptGenieSettings={() => setIsPromptGenieSettingsOpen(false)}
+        promptGeniePrefs={promptGeniePrefs}
+        onSavePromptGeniePrefs={handleSavePromptGeniePrefs}
         scheduleModalOpen={scheduleModalOpen}
         onCloseScheduleModal={() => setScheduleModalOpen(false)}
         scheduleInitialPrompt={scheduleInitialPrompt}

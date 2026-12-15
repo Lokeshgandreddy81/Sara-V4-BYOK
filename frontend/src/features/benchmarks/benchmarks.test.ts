@@ -136,6 +136,15 @@ test("ALL_CODING_AGENT_MODELS: data validation and unique IDs", () => {
 test("coding-agent model filters map measured configs to catalog models and omit unavailable safety rows", () => {
   const catalogIds = new Set(BENCHMARK_MODELS.map((model) => model.id));
   assert.deepEqual(resolveCodingAgentToModelIds("muse-code-wonder-full"), ["muse-wonder-full-max"]);
+  assert.deepEqual(resolveCodingAgentToModelIds("antigravity-gemini-4-neon"), [
+    "gemini-4-neon-xhigh",
+  ]);
+  assert.deepEqual(resolveCodingAgentToModelIds("codex-gpt-6-3-astra"), ["gpt-6-3-astra-max"]);
+  assert.deepEqual(resolveCodingAgentToModelIds("codex-gpt-6-3-astra-xhigh"), [
+    "gpt-6-3-astra-xhigh",
+  ]);
+  assert.deepEqual(resolveCodingAgentToModelIds("muse-code-ember-1-1"), ["muse-ember-1-1-max"]);
+  assert.deepEqual(resolveCodingAgentToModelIds("zcode-glm-5-3-flash"), ["glm-5-3-flash"]);
   assert.deepEqual(
     resolveCodingAgentToModelIds("devin-fusion-opus-luna").sort(),
     ["claude-opus-5-5-max-with-fallback", "gpt-6-luna-high"].sort()
@@ -164,9 +173,31 @@ test("coding-agent model filters map measured configs to catalog models and omit
   );
 });
 
-test("AA Coding Agent Index v2.1: 40 unique complete rows and equal-weight index scores", () => {
+test("AA Coding Agent Index v2.1: 48 unique complete rows and equal-weight index scores", () => {
   const rows = ARTIFICIAL_ANALYSIS_CODING_AGENT_LEADERBOARD;
-  assert.equal(rows.length, 40, "Expected all 40 available AA leaderboard configurations");
+  assert.equal(rows.length, 48, "Expected all 48 available AA leaderboard configurations");
+
+  const rowsById = new Map(rows.map((row) => [row.id, row]));
+  assert.equal(
+    rowsById.get("67d0d20f297e10e1de111e2291ceebed")?.label,
+    "GitHub Copilot - Copilot Fusion (max)"
+  );
+  assert.equal(
+    rowsById.get("f547ba043e9627fd184c2e7e5fb35998")?.label,
+    "Antigravity CLI - Gemini 4 Neon (Xhigh)"
+  );
+  assert.equal(
+    rowsById.get("5ed77e67e5fff5913148e72e3ae8da3f")?.label,
+    "Codex - GPT-6.3 Astra (Max)"
+  );
+  assert.equal(
+    rowsById.get("f9ae65b1cb63ed0a2f249b75a6f9d0fc")?.label,
+    "Muse Code - Muse Ember 1.1 (Max)"
+  );
+  assert.equal(
+    rowsById.get("d04b23380964b9c6f01543ad9c6ae5cf")?.label,
+    "ZCode - GLM-5.3-Flash (Max)"
+  );
 
   const seenIds = new Set<string>();
   for (const row of rows) {
@@ -206,7 +237,7 @@ test("AA Coding Agent Index v2.1: 40 unique complete rows and equal-weight index
 });
 
 test("coding-agent token usage maps published source rows and filters selected configurations", () => {
-  assert.equal(CODING_AGENT_TOKEN_USAGE_MODELS.length, 40);
+  assert.equal(CODING_AGENT_TOKEN_USAGE_MODELS.length, 48);
   assert.equal(DEFAULT_CODING_AGENT_TOKEN_USAGE_MODEL_IDS.length, 18);
   assert.deepEqual(
     CODING_AGENT_TOKEN_USAGE_MODELS.map((model) => model.id),
@@ -224,6 +255,32 @@ test("coding-agent token usage maps published source rows and filters selected c
   );
   assert.ok(neon, "Antigravity CLI Gemini 4 Neon coding-agent result must exist");
   assert.deepEqual(neon.catalogModelIds, ["gemini-4-neon-xhigh"]);
+
+  const gpt63Astra = CODING_AGENT_TOKEN_USAGE_MODELS.find(
+    (model) => model.id === "5ed77e67e5fff5913148e72e3ae8da3f"
+  );
+  assert.ok(gpt63Astra, "Codex GPT-6.3 Astra (Max) coding-agent result must exist");
+  assert.deepEqual(gpt63Astra.catalogModelIds, ["gpt-6-3-astra-max"]);
+
+  const museEmber11 = CODING_AGENT_TOKEN_USAGE_MODELS.find(
+    (model) => model.id === "f9ae65b1cb63ed0a2f249b75a6f9d0fc"
+  );
+  assert.ok(museEmber11, "Muse Code Muse Ember 1.1 (Max) coding-agent result must exist");
+  assert.deepEqual(museEmber11.catalogModelIds, ["muse-ember-1-1-max"]);
+
+  const copilotFusion = CODING_AGENT_TOKEN_USAGE_MODELS.find(
+    (model) => model.id === "67d0d20f297e10e1de111e2291ceebed"
+  );
+  assert.ok(copilotFusion, "GitHub Copilot Fusion coding-agent result must exist");
+  assert.equal(copilotFusion.name, "Copilot Fusion (max)");
+  assert.equal(copilotFusion.creatorName, "GitHub");
+
+  const zcodeFlash = CODING_AGENT_TOKEN_USAGE_MODELS.find(
+    (model) => model.id === "d04b23380964b9c6f01543ad9c6ae5cf"
+  );
+  assert.ok(zcodeFlash, "ZCode GLM-5.3-Flash coding-agent result must exist");
+  assert.deepEqual(zcodeFlash.catalogModelIds, ["glm-5-3-flash"]);
+  assert.equal(zcodeFlash.creatorName, "Z AI");
 
   const devin = CODING_AGENT_TOKEN_USAGE_MODELS.find(
     (model) => model.agentName === "Devin Fusion CLI"

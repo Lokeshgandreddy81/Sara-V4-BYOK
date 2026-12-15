@@ -430,31 +430,23 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   await page.setViewportSize({ width: 1440, height: 960 });
   await mockApi(page, calls);
 
-  await page.goto("/chat", { waitUntil: "domcontentloaded" });
+  await page.goto("/chat?conversation=conv-beta", { waitUntil: "domcontentloaded" });
   const section = page.getByTestId("workspace-activity");
   await expect(section).toBeVisible();
-  await expect(page.getByTestId("workspace-session-row")).toHaveCount(4);
+  // Only conv-beta's child sessions are shown in the active-session list.
+  await expect(page.getByTestId("workspace-session-row")).toHaveCount(2);
+  await expect(sessionRow(page, "child-active")).toHaveCount(0);
 
-  // Status filters narrow the list to one bucket each.
+  // Status filters narrow the active chat's list.
   for (const [filter, childId] of [
-    ["awaiting_approval", "child-approval"],
     ["interrupted", "child-interrupted"],
     ["finished", "child-finished"],
-    ["active", "child-active"],
   ] as const) {
     await section.getByTestId("workspace-status-filter").click();
     await section.locator(`[data-filter-value="${filter}"]`).click();
     await expect(page.getByTestId("workspace-session-row")).toHaveCount(1);
     await expect(sessionRow(page, childId)).toBeVisible();
   }
-
-  // Project filter composes with the status filter.
-  await section.getByTestId("workspace-status-filter").click();
-  await section.locator('[data-filter-value="all"]').click();
-  await section.getByTestId("workspace-project-filter").click();
-  await section.locator('[data-filter-value="proj-beta"]').click();
-  await expect(page.getByTestId("workspace-session-row")).toHaveCount(2);
-  await expect(sessionRow(page, "child-active")).toHaveCount(0);
 
   // Opening a filtered row deep-links to the exact child and opens its detail pane.
   await section.getByTestId("workspace-status-filter").click();

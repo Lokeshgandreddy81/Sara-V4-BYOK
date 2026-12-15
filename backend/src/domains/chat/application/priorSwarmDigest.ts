@@ -248,13 +248,9 @@ export function boundedStoredSwarmThreads(swarmState: unknown): PriorSwarmThread
     .slice(0, 4);
 }
 
-export async function loadPriorSwarmContext(
-  reader: StoredConversationReader,
-  authenticatedUserId: string | undefined,
-  conversationId: string | undefined
-): Promise<{ digest?: ChatSwarmDigest; threads: PriorSwarmThreadSnapshot[] }> {
-  if (!authenticatedUserId || !conversationId) return { threads: [] };
-  const conversation = await reader.get(authenticatedUserId, conversationId);
+export function extractPriorSwarmContextFromConversation(
+  conversation: { messages: Array<{ role: string; metadata: Record<string, unknown> }> } | null
+): { digest?: ChatSwarmDigest; threads: PriorSwarmThreadSnapshot[] } {
   const latestSwarmMessage = [...(conversation?.messages ?? [])]
     .reverse()
     .find(
@@ -268,6 +264,16 @@ export async function loadPriorSwarmContext(
   const digest = boundedStoredSwarmDigest((swarmState as Record<string, unknown>)["digest"]);
   const threads = boundedStoredSwarmThreads(swarmState);
   return { ...(digest ? { digest } : {}), threads };
+}
+
+export async function loadPriorSwarmContext(
+  reader: StoredConversationReader,
+  authenticatedUserId: string | undefined,
+  conversationId: string | undefined
+): Promise<{ digest?: ChatSwarmDigest; threads: PriorSwarmThreadSnapshot[] }> {
+  if (!authenticatedUserId || !conversationId) return { threads: [] };
+  const conversation = await reader.get(authenticatedUserId, conversationId);
+  return extractPriorSwarmContextFromConversation(conversation);
 }
 
 export async function loadPriorSwarmDigest(

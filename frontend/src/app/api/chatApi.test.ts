@@ -7,6 +7,7 @@ import {
   createTeamPreset,
   deleteTeamPreset,
   requestConversationPatchRevision,
+  StreamStallError,
   consumeChatStream,
   fetchConversationPatchDetail,
   fetchConversationPatches,
@@ -631,6 +632,96 @@ test("consumeChatStream aborts immediately on AbortSignal even when reader.cance
     (err: unknown) => err instanceof Error && err.name === "AbortError"
   );
   assert.ok(Date.now() - startedAt < 1_000, "abort should not hang on stalled stream/cancel");
+});
+
+test("consumeChatStream throws StreamStallError when no data or heartbeat arrives within idleTimeoutMs", async () => {
+  const response = new Response(
+    new ReadableStream<Uint8Array>({
+      start(streamController) {
+        streamController.enqueue(
+          new TextEncoder().encode('event: token\ndata: {"delta":"Start"}\n\n')
+        );
+      },
+    })
+  );
+
+  const startedAt = Date.now();
+  await assert.rejects(
+    consumeChatStream(
+      response,
+      () => undefined,
+      () => undefined,
+      {
+        idleTimeoutMs: 40,
+      }
+    ),
+    (err: unknown) => err instanceof StreamStallError && err.name === "StreamStallError"
+  );
+  assert.ok(Date.now() - startedAt < 500, "stall timeout should fire promptly");
+});
+
+test("consumeChatStream fires onActivity on SSE ping comments so keepalives prevent false stalls", async () => {
+  let activityCalls = 0;
+  const encoder = new TextEncoder();
+  const response = new Response(
+    new ReadableStream<Uint8Array>({
+      async start(controller) {
+        controller.enqueue(encoder.encode(": ping\n\n"));
+        await new Promise((r) => setTimeout(r, 25));
+        controller.enqueue(encoder.encode(": ping\n\n"));
+        await new Promise((r) => setTimeout(r, 25));
+        controller.enqueue(
+          encoder.encode(
+            'event: token\ndata: {"delta":"Done"}\n\nevent: done\ndata: {"content":"Done"}\n\n'
+          )
+        );
+        controller.close();
+      },
+    })
+  );
+
+  const content = await consumeChatStream(
+    response,
+    () => undefined,
+    () => undefined,
+    {
+      idleTimeoutMs: 60,
+      onActivity: () => {
+        activityCalls += 1;
+      },
+    }
+  );
+  assert.equal(content, "Done");
+  assert.ok(activityCalls >= 3, `expected at least 3 activity callbacks, got ${activityCalls}`);
+});
+
+test("consumeChatStream throws StreamStallError for stalled AI SDK UI streams within idleTimeoutMs", async () => {
+  const response = new Response(
+    new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          new TextEncoder().encode(
+            `${aiSdkChunk("start")}\n\n${aiSdkChunk("text-start", { id: "t1" })}\n\n`
+          )
+        );
+      },
+    }),
+    { headers: { "x-vercel-ai-ui-message-stream": "v1" } }
+  );
+
+  const startedAt = Date.now();
+  await assert.rejects(
+    consumeChatStream(
+      response,
+      () => undefined,
+      () => undefined,
+      {
+        idleTimeoutMs: 40,
+      }
+    ),
+    (err: unknown) => err instanceof StreamStallError && err.name === "StreamStallError"
+  );
+  assert.ok(Date.now() - startedAt < 500, "AI SDK stall timeout should fire promptly");
 });
 
 test("cancelSubagent distinguishes a pending stop from worker confirmation", async () => {

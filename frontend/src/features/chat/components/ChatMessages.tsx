@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import {
   getModelMeta,
   type ComparisonTablePayload,
+  type PromptGenieMissFeedback,
+  type PromptGenieMissReason,
   type TeamPreset,
 } from "@charan-interiors/contracts";
 import type { SelectiveRerunClientResult } from "../../../app/api/chatApi";
@@ -425,6 +427,11 @@ interface ChatMessagesProps {
   retryState?: TurnRetryState | null;
   onStopRetry?: () => void;
   onForkFromMessage?: (messageId: string) => void;
+  onRefinePromptFromMiss?: (
+    originatingPrompt: string,
+    missFeedback: PromptGenieMissFeedback,
+    messageId: string
+  ) => void;
   forkingMessageId?: string | null;
   onLoadAttachmentPreview?: (
     messageId: string,
@@ -453,6 +460,39 @@ interface ChatMessagesProps {
     disputedMemberIds: string[];
     instruction?: string;
   }) => Promise<SelectiveRerunClientResult>;
+}
+
+const REFINE_MISS_OPTIONS: ReadonlyArray<{ reason: PromptGenieMissReason; label: string }> = [
+  { reason: "too_verbose", label: "Too verbose" },
+  { reason: "missed_constraint", label: "Missed constraint" },
+  { reason: "wrong_format", label: "Wrong format" },
+  { reason: "ignored_attachment", label: "Ignored attachment" },
+  { reason: "too_shallow", label: "Too shallow" },
+];
+
+function findOriginatingUserPrompt(
+  messages: readonly ChatMessage[],
+  assistantIndex: number
+): string | null {
+  for (let i = assistantIndex - 1; i >= 0; i -= 1) {
+    const candidate = messages[i];
+    if (candidate?.role === "user" && candidate.content.trim().length > 0) {
+      return candidate.content;
+    }
+  }
+  return null;
+}
+
+function isSupersededUnansweredUserMessage(
+  messages: readonly ChatMessage[],
+  messageIndex: number
+): boolean {
+  const message = messages[messageIndex];
+  const nextMsg = messages[messageIndex + 1];
+  if (!message || message.role !== "user" || nextMsg?.role !== "user") {
+    return false;
+  }
+  return !message.attachments?.length && !message.quotes?.length;
 }
 
 export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
@@ -491,6 +531,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     retryState = null,
     onStopRetry,
     onForkFromMessage,
+    onRefinePromptFromMiss,
     forkingMessageId = null,
     onLoadAttachmentPreview,
     onSaveArtifact,
@@ -519,6 +560,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     const [expandedDiffTurnIds, setExpandedDiffTurnIds] = useState<Record<string, boolean>>({});
     const [showAllDiffTurnIds, setShowAllDiffTurnIds] = useState<Record<string, boolean>>({});
     const [openMoreMenuId, setOpenMoreMenuId] = useState<string | null>(null);
+    const [openRefineMissId, setOpenRefineMissId] = useState<string | null>(null);
     const [feedbackDraftMessageId, setFeedbackDraftMessageId] = useState<string | null>(null);
     const [feedbackDraftText, setFeedbackDraftText] = useState("");
 
@@ -539,6 +581,28 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         document.removeEventListener("keydown", handleKeyDown);
       };
     }, [openMoreMenuId]);
+
+    React.useEffect(() => {
+      if (!openRefineMissId) return;
+      const handlePointerDown = (event: PointerEvent) => {
+        const target = event.target as HTMLElement | null;
+        if (target?.closest("[data-assistant-refine-miss-menu]")) return;
+        setOpenRefineMissId(null);
+      };
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          setOpenRefineMissId(null);
+        }
+      };
+      document.addEventListener("pointerdown", handlePointerDown);
+      document.addEventListener("keydown", handleKeyDown, true);
+      return () => {
+        document.removeEventListener("pointerdown", handlePointerDown);
+        document.removeEventListener("keydown", handleKeyDown, true);
+      };
+    }, [openRefineMissId]);
     const [selectionCopied, setSelectionCopied] = useState(false);
     const [selectionCopyFailed, setSelectionCopyFailed] = useState(false);
     const [selectedResponse, setSelectedResponse] = useState<{
@@ -622,6 +686,23 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     });
     const followScrollRafRef = React.useRef<number | null>(null);
     const isProgrammaticScrollRef = React.useRef(false);
+    const touchStartYRef = React.useRef<number | null>(null);
+
+    const disengageAutoFollow = React.useCallback(() => {
+      if (!followLatestRef.current.shouldFollow) return;
+      if (followScrollRafRef.current !== null) {
+        window.cancelAnimationFrame(followScrollRafRef.current);
+        followScrollRafRef.current = null;
+      }
+      isProgrammaticScrollRef.current = false;
+      followLatestRef.current = { ...followLatestRef.current, shouldFollow: false };
+      const scrollContainer = scrollContainerRef.current;
+      const contentColumn = contentColumnRef.current;
+      if (scrollContainer && contentColumn) {
+        manualScrollAnchorRef.current = captureVisibleScrollAnchor(scrollContainer, contentColumn);
+      }
+      setShowJumpToLatest(true);
+    }, []);
 
     const scheduleFollowBottom = React.useCallback(() => {
       if (followScrollRafRef.current !== null) return;
@@ -629,6 +710,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         followScrollRafRef.current = null;
         const scrollContainer = scrollContainerRef.current;
         if (!scrollContainer || !followLatestRef.current.shouldFollow) return;
+        const distanceFromBottom =
+          scrollContainer.scrollHeight - scrollContainer.clientHeight - scrollContainer.scrollTop;
+        if (distanceFromBottom <= 1) {
+          setShowJumpToLatest((prev) => (prev ? false : prev));
+          return;
+        }
         isProgrammaticScrollRef.current = true;
         scrollContainer.scrollTop = scrollContainer.scrollHeight;
         setShowJumpToLatest((prev) => (prev ? false : prev));
@@ -849,6 +936,25 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           ref={scrollContainerRef}
           data-testid="chat-message-scroll-container"
           onScroll={handleMessagesScroll}
+          onWheel={(event) => {
+            if (event.deltaY < 0) disengageAutoFollow();
+          }}
+          onTouchStart={(event) => {
+            touchStartYRef.current = event.touches[0]?.clientY ?? null;
+          }}
+          onTouchMove={(event) => {
+            const y = event.touches[0]?.clientY;
+            if (
+              touchStartYRef.current !== null &&
+              y !== undefined &&
+              y > touchStartYRef.current + 6
+            ) {
+              disengageAutoFollow();
+            }
+          }}
+          onTouchEnd={() => {
+            touchStartYRef.current = null;
+          }}
           onMouseUp={updateSelectedResponse}
           onKeyUp={updateSelectedResponse}
           role="log"
@@ -863,19 +969,19 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           >
             {messages.map((message, messageIndex) => {
               if (message.role === "user") {
-                const nextMsg = messages[messageIndex + 1];
-                if (
-                  nextMsg?.role === "user" &&
-                  nextMsg.content.trim() === message.content.trim() &&
-                  !message.attachments?.length &&
-                  !nextMsg.attachments?.length &&
-                  !message.quotes?.length &&
-                  !nextMsg.quotes?.length
-                ) {
+                if (isSupersededUnansweredUserMessage(messages, messageIndex)) {
                   return null;
                 }
+                let prevVisibleIndex = messageIndex - 1;
+                while (
+                  prevVisibleIndex >= 0 &&
+                  isSupersededUnansweredUserMessage(messages, prevVisibleIndex)
+                ) {
+                  prevVisibleIndex -= 1;
+                }
                 // Keep user prompts visually distinct while preserving a compact conversation rhythm.
-                const prevIsUser = messages[messageIndex - 1]?.role === "user";
+                const prevIsUser =
+                  prevVisibleIndex >= 0 && messages[prevVisibleIndex]?.role === "user";
                 const nextIsUser = messages[messageIndex + 1]?.role === "user";
                 const nextModelDisplayName = userModelSwitchNames[messageIndex];
                 const showModelSwitchDivider = Boolean(nextModelDisplayName);
@@ -1262,6 +1368,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
               const keepFooterVisible =
                 isLatestAssistant ||
                 openMoreMenuId === message.id ||
+                openRefineMissId === message.id ||
                 copiedId === message.id ||
                 copyFailedId === message.id ||
                 forkingMessageId === message.id ||
@@ -1293,7 +1400,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                     data-navigation-highlight={isNavigationHighlight ? "true" : undefined}
                     data-find-match={isFindMatch ? "true" : undefined}
                     data-find-active={isActiveFind ? "true" : undefined}
-                    className={`scroll-mt-16 group/assistant flex items-start w-full max-w-full ${!message.isStreaming && !isActiveFind && !isNavigationHighlight ? "[content-visibility:auto] [contain-intrinsic-size:auto_180px]" : ""} ${highlightClass}`}
+                    className={`scroll-mt-16 group/assistant flex items-start w-full max-w-full ${!message.isStreaming && !isActiveFind && !isNavigationHighlight && openRefineMissId !== message.id && openMoreMenuId !== message.id ? "[content-visibility:auto] [contain-intrinsic-size:auto_180px]" : ""} ${highlightClass}`}
                   >
                     <div className="min-w-0 flex-1">
                       {((isThinkingOnThisResponse &&
@@ -1631,6 +1738,74 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               >
                                 <ChevronRight size={12} strokeWidth={2} />
                               </button>
+                            </div>
+                          );
+                        })()}
+                        {(() => {
+                          if (!hasCompletedResponse || isError || !onRefinePromptFromMiss) {
+                            return null;
+                          }
+                          const originatingPrompt = findOriginatingUserPrompt(
+                            messages,
+                            messageIndex
+                          );
+                          if (!originatingPrompt) return null;
+                          const isRefineMenuOpen = openRefineMissId === message.id;
+                          return (
+                            <div className="relative" data-assistant-refine-miss-menu>
+                              <button
+                                type="button"
+                                data-testid="chat-refine-from-miss-trigger"
+                                disabled={isThinking}
+                                onClick={() => {
+                                  setOpenMoreMenuId(null);
+                                  setOpenRefineMissId((prev) =>
+                                    prev === message.id ? null : message.id
+                                  );
+                                }}
+                                aria-haspopup="menu"
+                                aria-expanded={isRefineMenuOpen}
+                                aria-label="Refine prompt"
+                                title="Refine prompt"
+                                className={`inline-flex h-7 items-center gap-1 rounded-[4px] px-2 text-[11px] font-medium transition-colors border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                                  isRefineMenuOpen
+                                    ? "bg-[#f2f2f2] text-neutral-900"
+                                    : "text-neutral-500 hover:bg-[#fafafa] hover:text-neutral-900"
+                                }`}
+                              >
+                                <span>Refine prompt</span>
+                              </button>
+                              {isRefineMenuOpen && (
+                                <div
+                                  role="menu"
+                                  data-testid="chat-refine-from-miss-menu"
+                                  aria-label="Why did this miss?"
+                                  className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[4px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
+                                >
+                                  <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.04em] text-neutral-400">
+                                    What missed?
+                                  </div>
+                                  {REFINE_MISS_OPTIONS.map((option) => (
+                                    <button
+                                      key={option.reason}
+                                      type="button"
+                                      role="menuitem"
+                                      data-testid={`chat-refine-miss-reason-${option.reason}`}
+                                      onClick={() => {
+                                        setOpenRefineMissId(null);
+                                        onRefinePromptFromMiss(
+                                          originatingPrompt,
+                                          { reason: option.reason },
+                                          message.id
+                                        );
+                                      }}
+                                      className="w-full flex items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[#fafafa] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                    >
+                                      <span>{option.label}</span>
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
                             </div>
                           );
                         })()}

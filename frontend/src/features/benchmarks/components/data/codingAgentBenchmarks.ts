@@ -76,7 +76,7 @@ export const hasSafetyRefusalMeasurements = (
 
 export interface ArtificialAnalysisCodingAgentResult {
   id: string;
-  agent: "Antigravity CLI" | "Claude Code" | "Codex" | "Muse Code";
+  agent: "Antigravity CLI" | "Claude Code" | "Codex" | "GitHub Copilot" | "Muse Code" | "ZCode";
   model: string;
   effort: "max" | "xhigh" | "high" | "medium" | "low" | "reasoning";
   indexScore: number;
@@ -88,8 +88,21 @@ export interface ArtificialAnalysisCodingAgentResult {
   tokensMillions: number;
 }
 
-/** AA v2.1 comparison page snapshot, checked Nov 20, 2026. */
+/** AA v2.1 comparison page snapshot, checked Dec 14, 2026. */
 export const ARTIFICIAL_ANALYSIS_CODING_AGENT_RESULTS: ArtificialAnalysisCodingAgentResult[] = [
+  {
+    id: "copilot-fusion-max-github-copilot",
+    agent: "GitHub Copilot",
+    model: "Copilot Fusion",
+    effort: "max",
+    indexScore: 60,
+    frontierCodeAa20: 46,
+    terminalBench41: 71,
+    sweAtlasQnaAa: 63,
+    costUsd: 4.13,
+    timeDisplay: "29.8m",
+    tokensMillions: 7.73,
+  },
   {
     id: "gemini-4-neon-xhigh-antigravity-cli",
     agent: "Antigravity CLI",
@@ -102,6 +115,97 @@ export const ARTIFICIAL_ANALYSIS_CODING_AGENT_RESULTS: ArtificialAnalysisCodingA
     costUsd: 6.86,
     timeDisplay: "30.5m",
     tokensMillions: 13.8,
+  },
+  {
+    id: "gpt-6-3-astra-max",
+    agent: "Codex",
+    model: "GPT-6.3 Astra",
+    effort: "max",
+    indexScore: 55,
+    frontierCodeAa20: 45,
+    terminalBench41: 66,
+    sweAtlasQnaAa: 55,
+    costUsd: 6.2,
+    timeDisplay: "22.7m",
+    tokensMillions: 6.58,
+  },
+  {
+    id: "gpt-6-3-astra-xhigh",
+    agent: "Codex",
+    model: "GPT-6.3 Astra",
+    effort: "xhigh",
+    indexScore: 54,
+    frontierCodeAa20: 43,
+    terminalBench41: 66,
+    sweAtlasQnaAa: 52,
+    costUsd: 3.35,
+    timeDisplay: "14.4m",
+    tokensMillions: 3.49,
+  },
+  {
+    id: "gpt-6-3-astra-high",
+    agent: "Codex",
+    model: "GPT-6.3 Astra",
+    effort: "high",
+    indexScore: 54,
+    frontierCodeAa20: 44,
+    terminalBench41: 67,
+    sweAtlasQnaAa: 50,
+    costUsd: 2.15,
+    timeDisplay: "10.5m",
+    tokensMillions: 2.1,
+  },
+  {
+    id: "gpt-6-3-astra-medium",
+    agent: "Codex",
+    model: "GPT-6.3 Astra",
+    effort: "medium",
+    indexScore: 50,
+    frontierCodeAa20: 40,
+    terminalBench41: 63,
+    sweAtlasQnaAa: 47,
+    costUsd: 1.05,
+    timeDisplay: "8.1m",
+    tokensMillions: 0.897,
+  },
+  {
+    id: "gpt-6-3-astra-low",
+    agent: "Codex",
+    model: "GPT-6.3 Astra",
+    effort: "low",
+    indexScore: 34,
+    frontierCodeAa20: 26,
+    terminalBench41: 44,
+    sweAtlasQnaAa: 33,
+    costUsd: 0.52,
+    timeDisplay: "6.1m",
+    tokensMillions: 0.355,
+  },
+  {
+    id: "muse-ember-1-1-max-muse-code",
+    agent: "Muse Code",
+    model: "Muse Ember 1.1",
+    effort: "max",
+    indexScore: 46,
+    frontierCodeAa20: 28,
+    terminalBench41: 49,
+    sweAtlasQnaAa: 61,
+    costUsd: 0.08,
+    timeDisplay: "20.3m",
+    tokensMillions: 12.9,
+  },
+  {
+    id: "glm-5-3-flash-max-zcode",
+    agent: "ZCode",
+    model: "GLM-5.3-Flash",
+    effort: "max",
+    indexScore: 37,
+    frontierCodeAa20: 18,
+    terminalBench41: 38,
+    sweAtlasQnaAa: 55,
+    costUsd: 0.54,
+    timeDisplay: "45.6m",
+    tokensMillions: 15.2,
   },
   {
     id: "muse-wonder-full-max-muse-code",
@@ -865,7 +969,7 @@ export const ALL_CODING_AGENT_MODELS: CodingAgentModelItem[] = [
     id: "opencode-glm-5-3",
     name: "GLM-5.3",
     modelLines: ["GLM-5.3"],
-    agentName: "Opencode",
+    agentName: "OpenCode",
     creatorId: "zai",
     creatorName: "Z.ai",
     modelColor: "#1B7FF8",
@@ -1577,13 +1681,21 @@ export function resolveCodingAgentToModelId(agentModelId: string): string {
   if (agentModelId.includes("haiku-5-5")) return "claude-haiku-5-5-max";
   if (agentModelId.includes("gpt-6-astra")) return "gpt-6-astra-max";
   if (agentModelId.includes("gpt-6-1-sol")) return "gpt-6-1-sol-max";
+  if (agentModelId.includes("gemini-4-neon")) return "gemini-4-neon-xhigh";
   if (agentModelId.includes("gemini-4-carbon")) return "gemini-4-carbon-high";
   if (agentModelId.includes("gemini-4-argon")) return "gemini-4-argon-high";
+  if (agentModelId.includes("gpt-6-3-astra-xhigh")) return "gpt-6-3-astra-xhigh";
+  if (agentModelId.includes("gpt-6-3-astra-high")) return "gpt-6-3-astra-high";
+  if (agentModelId.includes("gpt-6-3-astra-medium")) return "gpt-6-3-astra-medium";
+  if (agentModelId.includes("gpt-6-3-astra-low")) return "gpt-6-3-astra-low";
+  if (agentModelId.includes("gpt-6-3-astra")) return "gpt-6-3-astra-max";
   if (agentModelId.includes("grok-4-7")) return "grok-4-7-xhigh";
+  if (agentModelId.includes("glm-5-3-flash")) return "glm-5-3-flash";
   if (agentModelId.includes("glm-5-3")) return "glm-5-3-max";
   if (agentModelId.includes("kimi-k3-1") || agentModelId.includes("kimi-k3.1"))
     return "kimi-k3-1-pro";
   if (agentModelId.includes("kimi-k3")) return "kimi-k3-max";
+  if (agentModelId.includes("muse-code-ember-1-1")) return "muse-ember-1-1-max";
   if (agentModelId.includes("muse-wonder-full")) return "muse-wonder-full-max";
   if (agentModelId.includes("muse-wonder")) return "muse-wonder-max";
   if (agentModelId.includes("muse-spark-open")) return "muse-spark-open-xhigh";

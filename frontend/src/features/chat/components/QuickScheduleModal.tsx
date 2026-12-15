@@ -7,6 +7,7 @@ import {
   type TaskFrequency,
 } from "../../scheduled";
 import { useModalFocusTrap } from "../hooks/useModalFocusTrap";
+import { SharpSelectDropdown } from "./SharpSelectDropdown";
 
 interface QuickScheduleModalProps {
   isOpen: boolean;
@@ -160,19 +161,21 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
             />
           </label>
           <div className="grid grid-cols-2 gap-3">
-            <label className="block space-y-1">
+            <div className="block space-y-1">
               <span className="font-medium text-[var(--text-weak,#5c5c5c)]">Cadence</span>
-              <select
+              <SharpSelectDropdown
+                ariaLabel="Cadence"
+                testId="quick-schedule-cadence-select"
                 value={frequency}
-                onChange={(e) => setFrequency(e.target.value as TaskFrequency)}
-                className="w-full rounded-[6px] border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 text-xs text-[var(--text-strong,#161616)] focus:border-black/25 focus:bg-[var(--surface-base,#ffffff)] focus:outline-none"
-              >
-                <option value="daily">Daily</option>
-                <option value="weekdays">Weekdays</option>
-                <option value="weekly">Weekly</option>
-                <option value="monthly">Monthly</option>
-              </select>
-            </label>
+                options={[
+                  { value: "daily", label: "Daily" },
+                  { value: "weekdays", label: "Weekdays" },
+                  { value: "weekly", label: "Weekly" },
+                  { value: "monthly", label: "Monthly" },
+                ]}
+                onChange={(next) => setFrequency(next as TaskFrequency)}
+              />
+            </div>
             <label className="block space-y-1">
               <span className="font-medium text-[var(--text-weak,#5c5c5c)]">Time</span>
               <input

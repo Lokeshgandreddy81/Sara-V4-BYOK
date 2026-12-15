@@ -1,22 +1,25 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUp, GitBranch, LoaderCircle, Maximize2, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, GitBranch, Maximize2, X } from "lucide-react";
 import type { ChatConversation } from "./chatTypes";
 import { AssistantResponse } from "./AssistantResponse";
 
 export interface BranchedChatSidePaneProps {
   conversations: readonly ChatConversation[];
   activeConversationId: string;
-  isThinking: boolean;
+  composer: React.ReactNode;
   onSelectConversation: (conversationId: string) => void;
   onCloseConversation: (conversationId: string) => void;
   onCloseAll: () => void;
   onOpenInMain: (conversationId: string) => void;
-  onSendMessage: (conversation: ChatConversation, text: string) => void;
   onResizeStart?: (event: React.PointerEvent<HTMLDivElement>) => void;
   onResizeByKeyboard?: (delta: number) => void;
   previewWidth?: number;
   previewMinWidth?: number;
   previewMaxWidth?: number;
+}
+
+function stripBranchPrefix(title: string): string {
+  return title.replace(/^Branch:\s*/i, "");
 }
 
 /**
@@ -26,45 +29,61 @@ export interface BranchedChatSidePaneProps {
 export const BranchedChatSidePane: React.FC<BranchedChatSidePaneProps> = ({
   conversations,
   activeConversationId,
-  isThinking,
+  composer,
   onSelectConversation,
   onCloseConversation,
   onCloseAll,
   onOpenInMain,
-  onSendMessage,
   onResizeStart,
   onResizeByKeyboard,
   previewWidth,
   previewMinWidth = 360,
   previewMaxWidth = 900,
 }) => {
-  const [draft, setDraft] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const conversation =
     conversations.find((item) => item.id === activeConversationId) ?? conversations[0];
 
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onCloseAll();
+    if (!menuOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
       }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (
+        document.querySelector(
+          '[role="dialog"][aria-modal="true"], [data-testid="agent-inspector-drawer"]'
+        )
+      ) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      if (menuOpen) {
+        setMenuOpen(false);
+        return;
+      }
+      onCloseAll();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onCloseAll]);
+  }, [menuOpen, onCloseAll]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [conversation?.id, conversation?.messages.length]);
 
   if (!conversation) return null;
-
-  const handleSubmit = () => {
-    const trimmed = draft.trim();
-    if (!trimmed || isThinking) return;
-    setDraft("");
-    onSendMessage(conversation, trimmed);
-  };
 
   return (
     <aside
@@ -114,60 +133,114 @@ export const BranchedChatSidePane: React.FC<BranchedChatSidePaneProps> = ({
               className="shrink-0 text-[var(--text-muted,#808080)]"
             />
             <h2 className="truncate text-[13.5px] font-medium leading-5 text-[var(--text-strong,#161616)]">
-              {conversation.title}
+              {stripBranchPrefix(conversation.title)}
             </h2>
           </div>
-          <button
-            type="button"
-            data-testid="branched-pane-open-main"
-            onClick={() => onOpenInMain(conversation.id)}
-            aria-label="Open in main view"
-            title="Open in main view"
-            className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
-          >
-            <Maximize2 size={14} strokeWidth={1.85} aria-hidden="true" />
-          </button>
-        </div>
 
-        {conversations.length > 1 && (
-          <div
-            role="tablist"
-            aria-label="Open branched chats"
-            className="mt-2 flex items-center gap-1 overflow-x-auto pb-0.5"
-          >
-            {conversations.map((item) => {
-              const active = item.id === conversation.id;
-              return (
-                <div
-                  key={item.id}
-                  className={`inline-flex max-w-[160px] shrink-0 items-center gap-1 rounded-[4px] border px-2 py-0.5 text-[11px] font-medium transition-colors ${
-                    active
-                      ? "border-neutral-900 bg-neutral-900 text-white"
-                      : "border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] hover:border-neutral-300 hover:text-[var(--text-strong,#161616)]"
+          <div className="flex shrink-0 items-center gap-1">
+            {conversations.length > 1 && (
+              <div ref={menuRef} className="relative">
+                <button
+                  type="button"
+                  data-testid="branched-pane-switcher"
+                  aria-haspopup="menu"
+                  aria-expanded={menuOpen}
+                  aria-label={`${conversations.length} open branched chats`}
+                  title={`${conversations.length} open branched chats`}
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  className={`inline-flex h-7 items-center gap-1 rounded-[4px] border px-2 text-[11.5px] font-medium tabular-nums transition-colors cursor-pointer focus:outline-none ${
+                    menuOpen
+                      ? "border-neutral-900 bg-neutral-50 text-[var(--text-strong,#161616)]"
+                      : "border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#161616)]"
                   }`}
                 >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => onSelectConversation(item.id)}
-                    className="min-w-0 truncate border-0 bg-transparent p-0 text-left text-inherit cursor-pointer focus:outline-none"
+                  <GitBranch
+                    size={12}
+                    strokeWidth={1.85}
+                    aria-hidden="true"
+                    className="text-[var(--text-muted,#808080)]"
+                  />
+                  <span>{conversations.length}</span>
+                  <ChevronDown
+                    size={12}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className={`text-[var(--text-muted,#808080)] transition-transform duration-150 ${
+                      menuOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {menuOpen && (
+                  <div
+                    role="menu"
+                    aria-label="Open branched chats"
+                    className="absolute right-0 top-full z-50 mt-1 w-56 rounded-[4px] bg-[var(--surface-base,#ffffff)] p-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] space-y-0.5 select-none"
                   >
-                    {item.title}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Close ${item.title}`}
-                    onClick={() => onCloseConversation(item.id)}
-                    className="shrink-0 rounded border-0 bg-transparent p-0 text-inherit opacity-70 hover:opacity-100 cursor-pointer focus:outline-none"
-                  >
-                    <X size={11} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                </div>
-              );
-            })}
+                    {conversations.map((item) => {
+                      const active = item.id === conversation.id;
+                      const label = stripBranchPrefix(item.title);
+                      return (
+                        <div
+                          key={item.id}
+                          className={`flex items-center justify-between gap-1 rounded-[3px] px-2 py-1 text-[12px] transition-colors ${
+                            active
+                              ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
+                              : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={active}
+                            onClick={() => {
+                              onSelectConversation(item.id);
+                              setMenuOpen(false);
+                            }}
+                            className="min-w-0 flex-1 truncate border-0 bg-transparent p-0 text-left text-inherit cursor-pointer focus:outline-none"
+                          >
+                            {label}
+                          </button>
+                          <span className="flex shrink-0 items-center gap-1.5">
+                            {active && (
+                              <Check
+                                size={12}
+                                strokeWidth={2}
+                                aria-hidden="true"
+                                className="text-[var(--text-strong,#161616)]"
+                              />
+                            )}
+                            <button
+                              type="button"
+                              aria-label={`Close ${label}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onCloseConversation(item.id);
+                              }}
+                              className="inline-flex h-4 w-4 items-center justify-center rounded border-0 bg-transparent p-0 text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer focus:outline-none"
+                            >
+                              <X size={11} strokeWidth={2} aria-hidden="true" />
+                            </button>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <button
+              type="button"
+              data-testid="branched-pane-open-main"
+              onClick={() => onOpenInMain(conversation.id)}
+              aria-label="Open in main view"
+              title="Open in main view"
+              className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
+            >
+              <Maximize2 size={14} strokeWidth={1.85} aria-hidden="true" />
+            </button>
           </div>
-        )}
+        </div>
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 sm:px-6">
@@ -181,18 +254,11 @@ export const BranchedChatSidePane: React.FC<BranchedChatSidePaneProps> = ({
               </div>
             ) : (
               <div key={message.id} className="min-w-0">
-                {message.isStreaming && !message.content ? (
-                  <div className="flex items-center gap-2 text-[13px] text-neutral-500">
-                    <LoaderCircle size={14} className="animate-spin" aria-hidden="true" />
-                    <span>Thinking…</span>
-                  </div>
-                ) : (
-                  <AssistantResponse
-                    content={message.content}
-                    isStreaming={Boolean(message.isStreaming)}
-                    showSpeechPlayback={false}
-                  />
-                )}
+                <AssistantResponse
+                  content={message.content}
+                  isStreaming={Boolean(message.isStreaming)}
+                  showSpeechPlayback={false}
+                />
               </div>
             )
           )}
@@ -200,32 +266,8 @@ export const BranchedChatSidePane: React.FC<BranchedChatSidePaneProps> = ({
         </div>
       </div>
 
-      <div className="shrink-0 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-4 py-3 sm:px-5">
-        <div className="flex items-end gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2 focus-within:border-neutral-400">
-          <textarea
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
-                event.preventDefault();
-                handleSubmit();
-              }
-            }}
-            rows={1}
-            placeholder="Continue in branched chat…"
-            aria-label="Continue in branched chat"
-            className="min-h-[24px] max-h-32 flex-1 resize-none border-0 bg-transparent text-[13px] leading-6 text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={handleSubmit}
-            disabled={!draft.trim() || isThinking}
-            aria-label="Send in branched chat"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-0 bg-neutral-900 text-white transition-colors hover:bg-neutral-800 disabled:bg-[#b4b4b4] disabled:cursor-not-allowed cursor-pointer"
-          >
-            <ArrowUp size={14} strokeWidth={2} aria-hidden="true" />
-          </button>
-        </div>
+      <div className="shrink-0 bg-[var(--surface-base,#ffffff)] px-3 pb-3 pt-1.5 sm:px-4">
+        {composer}
       </div>
     </aside>
   );

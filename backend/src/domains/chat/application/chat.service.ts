@@ -1186,25 +1186,6 @@ async function prepareTurnExecution(
   );
   const { model, customModel, customProvider, effort, images } = payload;
   let messages = payload.messages;
-  if (options?.userId && payload.conversationId) {
-    const checkpoint = await new ConversationRepository().getCheckpoint(
-      options.userId,
-      payload.conversationId
-    );
-    let activeSubagents: ReturnType<typeof selectSubagentsForCompaction> = [];
-    try {
-      const runs = await new SubagentRunRepository().listByConversation(
-        options.userId,
-        payload.conversationId,
-        20
-      );
-      activeSubagents = selectSubagentsForCompaction(runs);
-    } catch {
-      // Best-effort: continue context projection if subagent_runs is unavailable.
-    }
-    messages = projectConversationContext(messages, checkpoint, { activeSubagents });
-  }
-
   const imagePages = (
     payload as {
       imagePages?: LlmGenerateParams["imagePages"];
@@ -1223,9 +1204,6 @@ async function prepareTurnExecution(
       : "full");
   const toolTraces = options?.toolTraces ?? runAgenticWorkspaceTools(payload, { promptTier });
   const skills = executeSkills(payload);
-  const { progressiveSkillsPrompt, conversationSkills, skillAgents } =
-    await resolveChatSkillsContext(payload, options);
-  const customInstructionsSection = await loadUserCustomInstructionsSection(options?.userId);
   const isAdaptiveUiOn = adaptiveUiEnabled(payload, options);
 
   const meta = getModelMeta(model);
@@ -1242,18 +1220,38 @@ async function prepareTurnExecution(
     allowLocalHttpForTests: options?.allowLocalHttpForTests,
     ...(options?.signal ? { signal: options.signal } : {}),
   };
-  const swarmRuntime = await createSwarmRuntime({
-    payload,
-    requestParams,
-    provider: effectiveProvider,
-    hasImages,
-    userId: options?.userId,
-    runId: options?.runId,
-    steerToken: options?.steerToken,
-    permissionMode: options?.permissionMode,
-    onProgress: options?.onProgress,
-    ...(options?.signal ? { signal: options.signal } : {}),
-  });
+
+  const [checkpoint, activeSubagents, skillsContext, customInstructionsSection, swarmRuntime] =
+    await Promise.all([
+      options?.userId && payload.conversationId
+        ? new ConversationRepository().getCheckpoint(options.userId, payload.conversationId)
+        : Promise.resolve(null),
+      options?.userId && payload.conversationId
+        ? new SubagentRunRepository()
+            .listByConversation(options.userId, payload.conversationId, 20)
+            .then((runs) => selectSubagentsForCompaction(runs))
+            .catch(() => [] as ReturnType<typeof selectSubagentsForCompaction>)
+        : Promise.resolve([] as ReturnType<typeof selectSubagentsForCompaction>),
+      resolveChatSkillsContext(payload, options),
+      loadUserCustomInstructionsSection(options?.userId),
+      createSwarmRuntime({
+        payload,
+        requestParams,
+        provider: effectiveProvider,
+        hasImages,
+        userId: options?.userId,
+        runId: options?.runId,
+        steerToken: options?.steerToken,
+        permissionMode: options?.permissionMode,
+        onProgress: options?.onProgress,
+        ...(options?.signal ? { signal: options.signal } : {}),
+      }),
+    ]);
+
+  if (options?.userId && payload.conversationId) {
+    messages = projectConversationContext(messages, checkpoint, { activeSubagents });
+  }
+  const { progressiveSkillsPrompt, conversationSkills, skillAgents } = skillsContext;
 
   try {
     const latestUserMessage =

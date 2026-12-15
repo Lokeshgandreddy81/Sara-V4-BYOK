@@ -863,7 +863,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                     aria-label="Search artifacts"
                     aria-keyshortcuts="Control+K Meta+K"
                     placeholder="Search titles and content"
-                    className="h-8 w-full rounded-full border-0 bg-neutral-100 pl-8 pr-8 text-[11px] text-neutral-900 outline-none placeholder:text-neutral-400 focus:bg-neutral-200/60 transition-colors sm:w-56 md:w-60"
+                    className="h-10 md:h-8 w-full rounded-full border-0 bg-neutral-100 pl-8 pr-8 text-[16px] md:text-[11px] text-neutral-900 outline-none placeholder:text-neutral-400 focus:bg-neutral-200/60 transition-colors sm:w-56 md:w-60"
                   />
                   {searchQuery && (
                     <button
@@ -2140,7 +2140,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Artifact title..."
-              className="h-12 w-full shrink-0 rounded-2xl border border-neutral-200/60 bg-neutral-50/60 px-4 text-[14px] text-neutral-900 outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-2 focus:ring-neutral-100"
+              className="h-12 w-full shrink-0 rounded-2xl border border-neutral-200/60 bg-neutral-50/60 px-4 text-[16px] md:text-[14px] text-neutral-900 outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-2 focus:ring-neutral-100"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -2209,7 +2209,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                     value={newContent}
                     onChange={(e) => setNewContent(e.target.value)}
                     placeholder="Write Markdown or notes..."
-                    className="h-[min(36vh,360px)] min-h-[320px] w-full resize-none rounded-2xl border border-neutral-200/60 bg-neutral-50/40 px-4 py-4 font-mono text-[13px] leading-6 text-neutral-900 outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-2 focus:ring-neutral-100"
+                    className="h-[min(36vh,360px)] min-h-[320px] w-full resize-none rounded-2xl border border-neutral-200/60 bg-neutral-50/40 px-4 py-4 font-mono text-[16px] md:text-[13px] leading-6 text-neutral-900 outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-2 focus:ring-neutral-100"
                   />
                 </div>
               )}

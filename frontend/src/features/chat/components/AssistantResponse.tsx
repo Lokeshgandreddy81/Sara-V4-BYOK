@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronUp, Copy, MessageSquarePlus, WrapText } from "lucide-react";
 import {
   classifyVisualFence,
@@ -73,15 +73,15 @@ export const AssistantResponse = React.memo(function AssistantResponse({
   const pacedContent = usePacedText(content, isStreaming);
 
   useEffect(() => {
-    if (!isLatestResponse || isStreaming || !content.trim()) {
-      setIsSettling(false);
+    if (!isLatestResponse || isStreaming || !hasContent) {
+      setIsSettling((prev) => (prev ? false : prev));
       return;
     }
 
     setIsSettling(true);
     const timeout = window.setTimeout(() => setIsSettling(false), 650);
     return () => window.clearTimeout(timeout);
-  }, [content, isLatestResponse, isStreaming]);
+  }, [hasContent, isLatestResponse, isStreaming]);
 
   useEffect(() => {
     const previous = previousStreamState.current;
@@ -134,7 +134,9 @@ export const AssistantResponse = React.memo(function AssistantResponse({
           interactiveUiStateScope={interactiveUiStateScope}
         />
       </div>
-      {showSpeechPlayback && <SpeechPlaybackControl content={content} isStreaming={isStreaming} />}
+      {showSpeechPlayback && !isStreaming && (
+        <SpeechPlaybackControl content={content} isStreaming={false} />
+      )}
     </div>
   );
 });
@@ -740,7 +742,8 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
 
   // Normalize provider fence formatting variations (compact single-line fences,
   // 4+ backticks, indented visual fences, aliases) at the shared contract boundary.
-  const normalizedContent = normalizeVisualFences(content);
+  const normalizedContent =
+    content.includes("`") || content.includes("~") ? normalizeVisualFences(content) : content;
   const lines = normalizedContent.replace(/\r\n/g, "\n").split("\n");
 
   if (isStreaming) {
@@ -819,7 +822,15 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
                   if (!targetId) return;
                   event.currentTarget.closest("details")?.removeAttribute("open");
                   window.requestAnimationFrame(() => {
-                    document.getElementById(targetId)?.scrollIntoView({
+                    const targetEl = document.getElementById(targetId);
+                    if (!targetEl) return;
+                    document
+                      .querySelectorAll('.assistant-section[data-section-jump-active="true"]')
+                      .forEach((node) => node.removeAttribute("data-section-jump-active"));
+                    // Force reflow so re-clicking the same section replays the highlight cleanly.
+                    void targetEl.offsetWidth;
+                    targetEl.setAttribute("data-section-jump-active", "true");
+                    targetEl.scrollIntoView({
                       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
                         ? "instant"
                         : "smooth",
@@ -1198,11 +1209,13 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
   const canCollapse = !isStreaming && lineCount > 18;
   const isCollapsed = canCollapse && !isExpanded;
   const visibleCode = isCollapsed ? codeLines.slice(0, 18).join("\n") : code;
-  const grammar = isCodeComplete
-    ? (Prism.languages[prismLanguage] as Prism.Grammar | undefined)
-    : undefined;
-  const tokens = grammar ? Prism.tokenize(visibleCode, grammar) : [visibleCode];
-  const renderedCodeLines = renderCodeLines(tokens);
+  const renderedCodeLines = useMemo(() => {
+    const grammar = isCodeComplete
+      ? (Prism.languages[prismLanguage] as Prism.Grammar | undefined)
+      : undefined;
+    const tokens = grammar ? Prism.tokenize(visibleCode, grammar) : [visibleCode];
+    return renderCodeLines(tokens);
+  }, [isCodeComplete, prismLanguage, visibleCode]);
 
   const handleSelectLine = (lineNumber: number, shiftKey: boolean) => {
     if (isStreaming || !onAnnotateCodeLines) return;
@@ -1589,10 +1602,22 @@ function renderMarkdownSpan(span: string, isStreaming = false): React.ReactNode 
   });
 }
 
+const KATEX_CACHE_LIMIT = 256;
+const katexRenderCache = new Map<string, string | null>();
+
 function renderKatex(source: string, displayMode: boolean): string | null {
   if (!source.trim()) return null;
+  const cacheKey = `${displayMode ? "D" : "I"}:${source}`;
+  const cached = katexRenderCache.get(cacheKey);
+  if (cached !== undefined) {
+    // Refresh LRU order
+    katexRenderCache.delete(cacheKey);
+    katexRenderCache.set(cacheKey, cached);
+    return cached;
+  }
+  let rendered: string | null = null;
   try {
-    return renderKatexToString(source, {
+    rendered = renderKatexToString(source, {
       displayMode,
       output: "htmlAndMathml",
       throwOnError: false,
@@ -1600,8 +1625,14 @@ function renderKatex(source: string, displayMode: boolean): string | null {
       trust: false,
     });
   } catch {
-    return null;
+    rendered = null;
   }
+  if (katexRenderCache.size >= KATEX_CACHE_LIMIT) {
+    const oldestKey = katexRenderCache.keys().next().value;
+    if (oldestKey !== undefined) katexRenderCache.delete(oldestKey);
+  }
+  katexRenderCache.set(cacheKey, rendered);
+  return rendered;
 }
 
 function InlineMarkdown({

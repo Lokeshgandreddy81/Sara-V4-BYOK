@@ -11,7 +11,7 @@ export const CodingAgentsPageContent: React.FC = () => {
   };
 
   return (
-    <div className="w-screen h-screen">
+    <div className="w-full h-dvh">
       <CodingAgentsView onBackToOverview={handleBack} />
     </div>
   );

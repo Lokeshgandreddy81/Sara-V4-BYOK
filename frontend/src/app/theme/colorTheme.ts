@@ -1,0 +1,679 @@
+/**
+ * Single owner of Sara's color-theme system:
+ * - Theme catalog (with "Dark Modern" as default on empty preference store)
+ * - Documented semantic & picker CSS custom property tokens
+ * - Persistence in localStorage (active theme + per-theme settings)
+ * - DOM application & reactive subscription for UI components
+ */
+
+export type ColorScheme = "dark" | "light";
+
+export type ColorThemeId =
+  "total-default" | "dark-modern" | "light-visual-studio" | "light-modern" | "light-plus";
+
+export interface ColorThemeTokens {
+  /** Primary page canvas background. */
+  "--theme-bg-canvas": string;
+  /** Default foreground text color on canvas. */
+  "--theme-fg-default": string;
+  /** Primary surface background (chat panes, modals, cards). */
+  "--surface-base": string;
+  /** Elevated surface background (hover states, banners, secondary panels). */
+  "--surface-raised": string;
+  /** Inset surface background (inputs, user bubbles, segmented controls). */
+  "--surface-inset": string;
+  /** Hairline border color across panes, cards, and menus. */
+  "--border-weak": string;
+  /** High-emphasis foreground text. */
+  "--text-strong": string;
+  /** Secondary body and label text. */
+  "--text-weak": string;
+  /** Muted metadata and tertiary text. */
+  "--text-muted": string;
+  /** Primary interactive brand accent. */
+  "--accent-brand": string;
+  /** Hover state for primary interactive brand accent. */
+  "--accent-brand-hover": string;
+  /** High-contrast focus ring color meeting WCAG 3:1+ non-text contrast. */
+  "--theme-focus-ring": string;
+  /** Code block container background. */
+  "--theme-code-bg": string;
+  /** Code block hairline border. */
+  "--theme-code-border": string;
+  /** Color theme picker panel background. */
+  "--theme-picker-bg": string;
+  /** Color theme picker panel hairline border. */
+  "--theme-picker-border": string;
+  /** Unselected picker row hover background. */
+  "--theme-picker-row-hover": string;
+  /** Selected picker row fill (sampled from the reference screenshot row). */
+  "--theme-picker-row-selected-bg": string;
+  /** Selected picker row subtle 1px lighter border. */
+  "--theme-picker-row-selected-border": string;
+  /** Unselected picker row theme name text color. */
+  "--theme-picker-row-name": string;
+  /** Selected picker row theme name text color. */
+  "--theme-picker-row-selected-name": string;
+  /** Unselected picker row muted inline description color. */
+  "--theme-picker-row-description": string;
+  /** Selected picker row muted inline description color. */
+  "--theme-picker-row-selected-description": string;
+  /** Right-aligned muted category/meta label color inside a picker row (e.g. "light themes"). */
+  "--theme-picker-row-meta": string;
+  /** Row gear icon resting color on unselected rows. */
+  "--theme-picker-gear": string;
+  /** Row gear icon color on the currently selected picker row. */
+  "--theme-picker-gear-selected": string;
+  /** Row gear icon hover/focus color. */
+  "--theme-picker-gear-hover": string;
+  /** Row gear button hover background. */
+  "--theme-picker-gear-hover-bg": string;
+  /** Per-theme settings popover background. */
+  "--theme-picker-popover-bg": string;
+  /** Per-theme settings popover border. */
+  "--theme-picker-popover-border": string;
+  /** Pill badge background inside theme UI. */
+  "--theme-picker-badge-bg": string;
+  /** Pill badge foreground inside theme UI. */
+  "--theme-picker-badge-fg": string;
+}
+
+export interface ColorThemeDefinition {
+  readonly id: ColorThemeId;
+  readonly name: string;
+  readonly description?: string;
+  /** Optional right-aligned muted category label displayed on the picker row. */
+  readonly metaLabel?: string;
+  readonly scheme: ColorScheme;
+  readonly highContrast?: boolean;
+  readonly tokens: Readonly<ColorThemeTokens>;
+}
+
+export interface PerThemeSettings {
+  readonly highContrastBorders: boolean;
+  readonly showDescriptions: boolean;
+  readonly reduceMotion: boolean;
+}
+
+export interface ColorThemeSnapshot {
+  readonly activeThemeId: ColorThemeId;
+  readonly activeTheme: ColorThemeDefinition;
+  readonly settingsByTheme: Readonly<Record<string, PerThemeSettings>>;
+}
+
+export const DEFAULT_COLOR_THEME_ID: ColorThemeId = "dark-modern";
+export const COLOR_THEME_STORAGE_KEY = "sara_color_theme_v1";
+export const COLOR_THEME_SETTINGS_STORAGE_KEY = "sara_color_theme_settings_v1";
+
+export const DEFAULT_PER_THEME_SETTINGS: Readonly<PerThemeSettings> = {
+  highContrastBorders: false,
+  showDescriptions: true,
+  reduceMotion: false,
+};
+
+export const COLOR_THEMES: readonly ColorThemeDefinition[] = [
+  {
+    id: "total-default",
+    name: "Total Default",
+    description: "Antigravity Default Light",
+    scheme: "light",
+    tokens: {
+      "--theme-bg-canvas": "#fbfcfe",
+      "--theme-fg-default": "#161616",
+      "--surface-base": "#ffffff",
+      "--surface-raised": "#fafafa",
+      "--surface-inset": "#f2f2f2",
+      "--border-weak": "rgba(0, 0, 0, 0.08)",
+      "--text-strong": "#161616",
+      "--text-weak": "#5c5c5c",
+      "--text-muted": "#808080",
+      "--accent-brand": "#3b5cf6",
+      "--accent-brand-hover": "#0b34f4",
+      "--theme-focus-ring": "#005fcc",
+      "--theme-code-bg": "#fafafa",
+      "--theme-code-border": "rgba(0, 0, 0, 0.08)",
+      "--theme-picker-bg": "#ffffff",
+      "--theme-picker-border": "rgba(0, 0, 0, 0.1)",
+      "--theme-picker-row-hover": "rgba(0, 0, 0, 0.04)",
+      "--theme-picker-row-selected-bg": "#16385b",
+      "--theme-picker-row-selected-border": "#3d5167",
+      "--theme-picker-row-name": "#161616",
+      "--theme-picker-row-selected-name": "#ffffff",
+      "--theme-picker-row-description": "#64748b",
+      "--theme-picker-row-selected-description": "#d0d7de",
+      "--theme-picker-row-meta": "#8d949d",
+      "--theme-picker-gear": "#64748b",
+      "--theme-picker-gear-selected": "#ffffff",
+      "--theme-picker-gear-hover": "#161616",
+      "--theme-picker-gear-hover-bg": "rgba(0, 0, 0, 0.07)",
+      "--theme-picker-popover-bg": "#ffffff",
+      "--theme-picker-popover-border": "rgba(0, 0, 0, 0.14)",
+      "--theme-picker-badge-bg": "rgba(0, 0, 0, 0.06)",
+      "--theme-picker-badge-fg": "#161616",
+    },
+  },
+  {
+    id: "dark-modern",
+    name: "Dark Modern",
+    description: "Default Dark Modern",
+    scheme: "dark",
+    tokens: {
+      "--theme-bg-canvas": "#181818",
+      "--theme-fg-default": "#e6edf3",
+      "--surface-base": "#1f1f1f",
+      "--surface-raised": "#252526",
+      "--surface-inset": "#2b2b2b",
+      "--border-weak": "rgba(255, 255, 255, 0.11)",
+      "--text-strong": "#e6edf3",
+      "--text-weak": "#b8c2cc",
+      "--text-muted": "#9aa7b4",
+      "--accent-brand": "#3794ff",
+      "--accent-brand-hover": "#58a6ff",
+      "--theme-focus-ring": "#58a6ff",
+      "--theme-code-bg": "#181818",
+      "--theme-code-border": "rgba(255, 255, 255, 0.12)",
+      "--theme-picker-bg": "#222222",
+      "--theme-picker-border": "rgba(255, 255, 255, 0.12)",
+      "--theme-picker-row-hover": "rgba(255, 255, 255, 0.06)",
+      "--theme-picker-row-selected-bg": "#16385b",
+      "--theme-picker-row-selected-border": "#3d5167",
+      "--theme-picker-row-name": "#d4dce4",
+      "--theme-picker-row-selected-name": "#ffffff",
+      "--theme-picker-row-description": "#8b98a5",
+      "--theme-picker-row-selected-description": "#d0d7de",
+      "--theme-picker-row-meta": "#8d949d",
+      "--theme-picker-gear": "#9aa7b4",
+      "--theme-picker-gear-selected": "#ffffff",
+      "--theme-picker-gear-hover": "#e6edf3",
+      "--theme-picker-gear-hover-bg": "rgba(255, 255, 255, 0.1)",
+      "--theme-picker-popover-bg": "#252526",
+      "--theme-picker-popover-border": "rgba(255, 255, 255, 0.16)",
+      "--theme-picker-badge-bg": "rgba(255, 255, 255, 0.1)",
+      "--theme-picker-badge-fg": "#e6edf3",
+    },
+  },
+  {
+    id: "light-visual-studio",
+    name: "Light (Visual Studio)",
+    description: "Visual Studio Light",
+    metaLabel: "light themes",
+    scheme: "light",
+    tokens: {
+      "--theme-bg-canvas": "#ffffff",
+      "--theme-fg-default": "#3b3b3b",
+      "--surface-base": "#ffffff",
+      "--surface-raised": "#f8f8f8",
+      "--surface-inset": "#e8e8e8",
+      "--border-weak": "rgba(59, 59, 59, 0.12)",
+      "--text-strong": "#000000",
+      "--text-weak": "#3b3b3b",
+      "--text-muted": "#616161",
+      "--accent-brand": "#275eb2",
+      "--accent-brand-hover": "#1e4d94",
+      "--theme-focus-ring": "#275eb2",
+      "--theme-code-bg": "#ffffff",
+      "--theme-code-border": "#e2e2e2",
+      "--theme-picker-bg": "#f8f8f8",
+      "--theme-picker-border": "#e0e0e0",
+      "--theme-picker-row-hover": "rgba(0, 0, 0, 0.04)",
+      "--theme-picker-row-selected-bg": "#e8e8e8",
+      "--theme-picker-row-selected-border": "#d4d4d4",
+      "--theme-picker-row-name": "#3b3b3b",
+      "--theme-picker-row-selected-name": "#000000",
+      "--theme-picker-row-description": "#616161",
+      "--theme-picker-row-selected-description": "#2e2e2e",
+      "--theme-picker-row-meta": "#8d949d",
+      "--theme-picker-gear": "#bdbdbd",
+      "--theme-picker-gear-selected": "#000000",
+      "--theme-picker-gear-hover": "#000000",
+      "--theme-picker-gear-hover-bg": "rgba(0, 0, 0, 0.08)",
+      "--theme-picker-popover-bg": "#ffffff",
+      "--theme-picker-popover-border": "#d4d4d4",
+      "--theme-picker-badge-bg": "#e8e8e8",
+      "--theme-picker-badge-fg": "#3b3b3b",
+    },
+  },
+  {
+    id: "light-modern",
+    name: "Light Modern",
+    description: "Default Light Modern",
+    scheme: "light",
+    tokens: {
+      "--theme-bg-canvas": "#f8f8f8",
+      "--theme-fg-default": "#3b3b3b",
+      "--surface-base": "#ffffff",
+      "--surface-raised": "#f3f3f3",
+      "--surface-inset": "#e8e8e8",
+      "--border-weak": "rgba(59, 59, 59, 0.12)",
+      "--text-strong": "#000000",
+      "--text-weak": "#3b3b3b",
+      "--text-muted": "#616161",
+      "--accent-brand": "#275eb2",
+      "--accent-brand-hover": "#1d4b91",
+      "--theme-focus-ring": "#275eb2",
+      "--theme-code-bg": "#f4f4f4",
+      "--theme-code-border": "#e4e4e4",
+      "--theme-picker-bg": "#f8f8f8",
+      "--theme-picker-border": "#e2e2e2",
+      "--theme-picker-row-hover": "rgba(0, 0, 0, 0.04)",
+      "--theme-picker-row-selected-bg": "#e8e8e8",
+      "--theme-picker-row-selected-border": "#d6d6d6",
+      "--theme-picker-row-name": "#3b3b3b",
+      "--theme-picker-row-selected-name": "#000000",
+      "--theme-picker-row-description": "#616161",
+      "--theme-picker-row-selected-description": "#2e2e2e",
+      "--theme-picker-row-meta": "#8d949d",
+      "--theme-picker-gear": "#bdbdbd",
+      "--theme-picker-gear-selected": "#000000",
+      "--theme-picker-gear-hover": "#000000",
+      "--theme-picker-gear-hover-bg": "rgba(0, 0, 0, 0.08)",
+      "--theme-picker-popover-bg": "#ffffff",
+      "--theme-picker-popover-border": "#d6d6d6",
+      "--theme-picker-badge-bg": "#e8e8e8",
+      "--theme-picker-badge-fg": "#3b3b3b",
+    },
+  },
+  {
+    id: "light-plus",
+    name: "Light+",
+    description: "Default Light+",
+    scheme: "light",
+    tokens: {
+      "--theme-bg-canvas": "#f5f5f5",
+      "--theme-fg-default": "#3b3b3b",
+      "--surface-base": "#ffffff",
+      "--surface-raised": "#efefef",
+      "--surface-inset": "#e8e8e8",
+      "--border-weak": "rgba(59, 59, 59, 0.14)",
+      "--text-strong": "#000000",
+      "--text-weak": "#2e2e2e",
+      "--text-muted": "#616161",
+      "--accent-brand": "#275eb2",
+      "--accent-brand-hover": "#1b4587",
+      "--theme-focus-ring": "#275eb2",
+      "--theme-code-bg": "#f8f8f8",
+      "--theme-code-border": "#d9d9d9",
+      "--theme-picker-bg": "#f8f8f8",
+      "--theme-picker-border": "#dcdcdc",
+      "--theme-picker-row-hover": "rgba(0, 0, 0, 0.04)",
+      "--theme-picker-row-selected-bg": "#e8e8e8",
+      "--theme-picker-row-selected-border": "#d0d0d0",
+      "--theme-picker-row-name": "#3b3b3b",
+      "--theme-picker-row-selected-name": "#000000",
+      "--theme-picker-row-description": "#616161",
+      "--theme-picker-row-selected-description": "#2e2e2e",
+      "--theme-picker-row-meta": "#8d949d",
+      "--theme-picker-gear": "#bdbdbd",
+      "--theme-picker-gear-selected": "#000000",
+      "--theme-picker-gear-hover": "#000000",
+      "--theme-picker-gear-hover-bg": "rgba(0, 0, 0, 0.08)",
+      "--theme-picker-popover-bg": "#ffffff",
+      "--theme-picker-popover-border": "#d0d0d0",
+      "--theme-picker-badge-bg": "#e8e8e8",
+      "--theme-picker-badge-fg": "#2e2e2e",
+    },
+  },
+];
+
+const THEME_BY_ID: ReadonlyMap<ColorThemeId, ColorThemeDefinition> = new Map(
+  COLOR_THEMES.map((theme) => [theme.id, theme])
+);
+
+export const COLOR_THEME_TOKEN_KEYS: readonly (keyof ColorThemeTokens)[] = Object.keys(
+  COLOR_THEMES[0]!.tokens
+) as (keyof ColorThemeTokens)[];
+
+export function isColorThemeId(value: unknown): value is ColorThemeId {
+  return typeof value === "string" && THEME_BY_ID.has(value as ColorThemeId);
+}
+
+export function resolveColorTheme(themeId?: string | null): ColorThemeDefinition {
+  if (isColorThemeId(themeId)) {
+    return THEME_BY_ID.get(themeId)!;
+  }
+  return THEME_BY_ID.get(DEFAULT_COLOR_THEME_ID)!;
+}
+
+export interface StorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem?(key: string): void;
+}
+
+function getDefaultStorage(): StorageLike | null {
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      return window.localStorage;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function loadPersistedColorThemeId(
+  storage: StorageLike | null = getDefaultStorage()
+): ColorThemeId {
+  if (!storage) return DEFAULT_COLOR_THEME_ID;
+  try {
+    const raw = storage.getItem(COLOR_THEME_STORAGE_KEY);
+    return resolveColorTheme(raw).id;
+  } catch {
+    return DEFAULT_COLOR_THEME_ID;
+  }
+}
+
+export function savePersistedColorThemeId(
+  themeId: ColorThemeId,
+  storage: StorageLike | null = getDefaultStorage()
+): ColorThemeId {
+  const resolved = resolveColorTheme(themeId).id;
+  if (!storage) return resolved;
+  try {
+    storage.setItem(COLOR_THEME_STORAGE_KEY, resolved);
+  } catch {
+    // Ignore quota/private-mode storage errors cleanly.
+  }
+  return resolved;
+}
+
+function normalizePerThemeSettings(input: unknown): PerThemeSettings {
+  if (!input || typeof input !== "object") {
+    return { ...DEFAULT_PER_THEME_SETTINGS };
+  }
+  const record = input as Partial<Record<keyof PerThemeSettings, unknown>>;
+  return {
+    highContrastBorders:
+      typeof record.highContrastBorders === "boolean"
+        ? record.highContrastBorders
+        : DEFAULT_PER_THEME_SETTINGS.highContrastBorders,
+    showDescriptions:
+      typeof record.showDescriptions === "boolean"
+        ? record.showDescriptions
+        : DEFAULT_PER_THEME_SETTINGS.showDescriptions,
+    reduceMotion:
+      typeof record.reduceMotion === "boolean"
+        ? record.reduceMotion
+        : DEFAULT_PER_THEME_SETTINGS.reduceMotion,
+  };
+}
+
+export function loadPersistedThemeSettings(
+  storage: StorageLike | null = getDefaultStorage()
+): Record<string, PerThemeSettings> {
+  if (!storage) return {};
+  try {
+    const raw = storage.getItem(COLOR_THEME_SETTINGS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out: Record<string, PerThemeSettings> = {};
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (isColorThemeId(key)) {
+        out[key] = normalizePerThemeSettings(value);
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+export function savePersistedThemeSettings(
+  settingsByTheme: Readonly<Record<string, PerThemeSettings>>,
+  storage: StorageLike | null = getDefaultStorage()
+): void {
+  if (!storage) return;
+  try {
+    storage.setItem(COLOR_THEME_SETTINGS_STORAGE_KEY, JSON.stringify(settingsByTheme));
+  } catch {
+    // Ignore storage errors cleanly.
+  }
+}
+
+export interface StyleTargetLike {
+  setAttribute(name: string, value: string): void;
+  style: {
+    setProperty(name: string, value: string): void;
+  };
+}
+
+export function applyColorThemeToElement(
+  root: StyleTargetLike,
+  themeId: ColorThemeId,
+  settings?: PerThemeSettings
+): ColorThemeDefinition {
+  const theme = resolveColorTheme(themeId);
+  const effectiveSettings = settings ?? DEFAULT_PER_THEME_SETTINGS;
+  root.setAttribute("data-color-theme", theme.id);
+  root.setAttribute("data-color-scheme", theme.scheme);
+  root.setAttribute(
+    "data-theme-high-contrast-borders",
+    effectiveSettings.highContrastBorders || theme.highContrast ? "true" : "false"
+  );
+  root.setAttribute("data-theme-reduce-motion", effectiveSettings.reduceMotion ? "true" : "false");
+
+  for (const tokenKey of COLOR_THEME_TOKEN_KEYS) {
+    root.style.setProperty(tokenKey, theme.tokens[tokenKey]);
+  }
+  root.style.setProperty("color-scheme", theme.scheme);
+  return theme;
+}
+
+export function applyColorThemeToDocument(
+  themeId: ColorThemeId,
+  settings?: PerThemeSettings
+): ColorThemeDefinition {
+  const theme = resolveColorTheme(themeId);
+  if (typeof document === "undefined" || !document.documentElement) {
+    return theme;
+  }
+  applyColorThemeToElement(document.documentElement, theme.id, settings);
+  const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaThemeColor) {
+    metaThemeColor.content = theme.tokens["--theme-bg-canvas"];
+  }
+  return theme;
+}
+
+type ThemeListener = () => void;
+
+const listeners = new Set<ThemeListener>();
+
+function createInitialSnapshot(): ColorThemeSnapshot {
+  const activeThemeId = loadPersistedColorThemeId();
+  const settingsByTheme = loadPersistedThemeSettings();
+  return {
+    activeThemeId,
+    activeTheme: resolveColorTheme(activeThemeId),
+    settingsByTheme,
+  };
+}
+
+let currentSnapshot: ColorThemeSnapshot = createInitialSnapshot();
+
+function notifyListeners() {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+export function getColorThemeSnapshot(): ColorThemeSnapshot {
+  return currentSnapshot;
+}
+
+export function subscribeColorTheme(listener: ThemeListener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function getPerThemeSettings(
+  themeId: ColorThemeId,
+  snapshot: ColorThemeSnapshot = currentSnapshot
+): PerThemeSettings {
+  return snapshot.settingsByTheme[themeId] ?? DEFAULT_PER_THEME_SETTINGS;
+}
+
+export function initializeColorTheme(
+  storage: StorageLike | null = getDefaultStorage()
+): ColorThemeDefinition {
+  const activeThemeId = loadPersistedColorThemeId(storage);
+  const settingsByTheme = loadPersistedThemeSettings(storage);
+  const activeTheme = resolveColorTheme(activeThemeId);
+  currentSnapshot = {
+    activeThemeId: activeTheme.id,
+    activeTheme,
+    settingsByTheme,
+  };
+  applyColorThemeToDocument(activeTheme.id, settingsByTheme[activeTheme.id]);
+  notifyListeners();
+  return activeTheme;
+}
+
+export function setActiveColorTheme(
+  themeId: ColorThemeId,
+  storage: StorageLike | null = getDefaultStorage()
+): ColorThemeDefinition {
+  const resolvedId = savePersistedColorThemeId(themeId, storage);
+  const activeTheme = resolveColorTheme(resolvedId);
+  currentSnapshot = {
+    ...currentSnapshot,
+    activeThemeId: activeTheme.id,
+    activeTheme,
+  };
+  applyColorThemeToDocument(activeTheme.id, currentSnapshot.settingsByTheme[activeTheme.id]);
+  notifyListeners();
+  return activeTheme;
+}
+
+export function updatePerThemeSettings(
+  themeId: ColorThemeId,
+  patch: Partial<PerThemeSettings>,
+  storage: StorageLike | null = getDefaultStorage()
+): PerThemeSettings {
+  const resolvedId = resolveColorTheme(themeId).id;
+  const previous = getPerThemeSettings(resolvedId, currentSnapshot);
+  const next: PerThemeSettings = {
+    ...previous,
+    ...patch,
+  };
+  const nextMap: Record<string, PerThemeSettings> = {
+    ...currentSnapshot.settingsByTheme,
+    [resolvedId]: next,
+  };
+  savePersistedThemeSettings(nextMap, storage);
+  currentSnapshot = {
+    ...currentSnapshot,
+    settingsByTheme: nextMap,
+  };
+  if (currentSnapshot.activeThemeId === resolvedId) {
+    applyColorThemeToDocument(resolvedId, next);
+  }
+  notifyListeners();
+  return next;
+}
+
+export function resetPerThemeSettings(
+  themeId: ColorThemeId,
+  storage: StorageLike | null = getDefaultStorage()
+): PerThemeSettings {
+  const resolvedId = resolveColorTheme(themeId).id;
+  const nextMap: Record<string, PerThemeSettings> = {
+    ...currentSnapshot.settingsByTheme,
+  };
+  delete nextMap[resolvedId];
+  savePersistedThemeSettings(nextMap, storage);
+  currentSnapshot = {
+    ...currentSnapshot,
+    settingsByTheme: nextMap,
+  };
+  if (currentSnapshot.activeThemeId === resolvedId) {
+    applyColorThemeToDocument(resolvedId, DEFAULT_PER_THEME_SETTINGS);
+  }
+  notifyListeners();
+  return { ...DEFAULT_PER_THEME_SETTINGS };
+}
+
+export const PICKER_ROW_HEIGHT_PX = 48;
+export const PICKER_VIRTUALIZE_THRESHOLD = 30;
+export const PICKER_VIRTUAL_VIEWPORT_PX = 384;
+export const PICKER_VIRTUAL_OVERSCAN = 6;
+
+export interface VirtualWindow {
+  readonly startIndex: number;
+  readonly endIndex: number;
+  readonly totalHeight: number;
+  readonly offsetTop: number;
+}
+
+export function computeVirtualWindow(
+  totalCount: number,
+  scrollTop: number,
+  viewportHeight: number = PICKER_VIRTUAL_VIEWPORT_PX,
+  rowHeight: number = PICKER_ROW_HEIGHT_PX,
+  overscan: number = PICKER_VIRTUAL_OVERSCAN
+): VirtualWindow {
+  if (totalCount <= 0) {
+    return { startIndex: 0, endIndex: 0, totalHeight: 0, offsetTop: 0 };
+  }
+  const safeScrollTop = Math.max(0, scrollTop);
+  const safeViewport = Math.max(rowHeight, viewportHeight);
+  const firstVisible = Math.floor(safeScrollTop / rowHeight);
+  const visibleCount = Math.ceil(safeViewport / rowHeight);
+  const startIndex = Math.max(0, firstVisible - overscan);
+  const endIndex = Math.min(totalCount, firstVisible + visibleCount + overscan);
+  return {
+    startIndex,
+    endIndex,
+    totalHeight: totalCount * rowHeight,
+    offsetTop: startIndex * rowHeight,
+  };
+}
+
+export function resolveNextListboxIndex(
+  currentIndex: number,
+  key: string,
+  totalCount: number
+): number | null {
+  if (totalCount <= 0) return null;
+  const clamped = Math.max(0, Math.min(totalCount - 1, currentIndex));
+  switch (key) {
+    case "ArrowDown":
+      return Math.min(totalCount - 1, clamped + 1);
+    case "ArrowUp":
+      return Math.max(0, clamped - 1);
+    case "Home":
+      return 0;
+    case "End":
+      return totalCount - 1;
+    default:
+      return null;
+  }
+}
+
+export function findTypeaheadMatchIndex(
+  themes: readonly Pick<ColorThemeDefinition, "name" | "description">[],
+  query: string,
+  startIndex: number
+): number {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized || themes.length === 0) return -1;
+
+  for (let offset = 0; offset < themes.length; offset += 1) {
+    const idx = (Math.max(0, startIndex) + offset) % themes.length;
+    if (themes[idx]!.name.toLowerCase().startsWith(normalized)) {
+      return idx;
+    }
+  }
+  for (let offset = 0; offset < themes.length; offset += 1) {
+    const idx = (Math.max(0, startIndex) + offset) % themes.length;
+    const item = themes[idx]!;
+    const haystack = `${item.name} ${item.description ?? ""}`.toLowerCase();
+    if (haystack.includes(normalized)) {
+      return idx;
+    }
+  }
+  return -1;
+}

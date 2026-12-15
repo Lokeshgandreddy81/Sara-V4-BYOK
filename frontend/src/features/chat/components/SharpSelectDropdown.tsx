@@ -59,7 +59,10 @@ export const SharpSelectDropdown: React.FC<SharpSelectDropdownProps> = ({
   const optionSizing = size === "sm" ? "py-1 text-[11px]" : "py-1.5 text-[12px]";
 
   return (
-    <div ref={rootRef} className={`relative ${size === "sm" ? "min-w-[160px]" : "mt-1"} ${className}`}>
+    <div
+      ref={rootRef}
+      className={`relative ${size === "sm" ? "min-w-[160px]" : "mt-1"} ${className}`}
+    >
       <button
         type="button"
         aria-label={ariaLabel}
@@ -121,4 +124,3 @@ export const SharpSelectDropdown: React.FC<SharpSelectDropdownProps> = ({
     </div>
   );
 };
-
