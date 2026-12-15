@@ -353,6 +353,7 @@ export function ChapterChatSources({ message, onOpenCitation }: ChapterChatSourc
             typeof document !== "undefined" &&
             createPortal(
               <div
+                data-chat-surface="opencode"
                 role="dialog"
                 aria-modal="true"
                 aria-label="Fullscreen knowledge map"
