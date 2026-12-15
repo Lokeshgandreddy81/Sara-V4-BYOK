@@ -12,8 +12,8 @@ export const PROMPT_GENIE_BUILTIN_PRESET_IDS = [
 export const PROMPT_GENIE_PRESET_IDS = [...PROMPT_GENIE_BUILTIN_PRESET_IDS, "custom"] as const;
 
 export const PROMPT_GENIE_MAX_DRAFT_LENGTH = 20_000;
-export const PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH = 2_000;
-export const PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH = 4_000;
+export const PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH = 16_000;
+export const PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH = 16_000;
 export const PROMPT_GENIE_MAX_CUSTOM_PRESETS = 20;
 
 export const PromptGenieBuiltInPresetIdSchema = z.enum(PROMPT_GENIE_BUILTIN_PRESET_IDS);
@@ -39,7 +39,7 @@ export const PromptGenieRequestSchema = z
       .trim()
       .max(
         PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH,
-        "Custom instruction exceeds the 2,000 character limit."
+        "Custom instruction exceeds the 16,000 character limit."
       )
       .optional(),
     userTemplateOverride: z
@@ -47,7 +47,7 @@ export const PromptGenieRequestSchema = z
       .trim()
       .max(
         PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH,
-        "Template override exceeds the 4,000 character limit."
+        "Template override exceeds the 16,000 character limit."
       )
       .optional(),
     providerId: z.enum(PROVIDER_IDS).optional(),

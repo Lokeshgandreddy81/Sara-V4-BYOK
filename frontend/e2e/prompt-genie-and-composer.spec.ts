@@ -220,10 +220,26 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
       customInstruction: "Include rollback steps",
     });
 
-    // 3. Open Prompt Genie Settings modal, test Reset to default, customize template + custom preset, save & reload.
+    // 3. Open Prompt Refine Settings modal (compact -> split pane on right when clicking System Prompt).
     await page.getByTestId("chat-prompt-genie-menu-trigger").click();
     await page.getByTestId("prompt-genie-open-settings").click();
-    await expect(page.getByTestId("prompt-genie-settings-modal")).toBeVisible();
+    const modal = page.getByTestId("prompt-genie-settings-modal");
+    await expect(modal).toBeVisible();
+    await expect(page.getByTestId("prompt-genie-right-editor-pane")).toHaveCount(0);
+
+    const compactBox = await modal.boundingBox();
+    expect(compactBox).not.toBeNull();
+
+    // Open System Prompt Template editor on the right side (stays cleanly inside screen bounds).
+    await page.getByTestId("prompt-genie-open-template-editor").click();
+    const rightPane = page.getByTestId("prompt-genie-right-editor-pane");
+    await expect(rightPane).toBeVisible();
+
+    const expandedBox = await modal.boundingBox();
+    expect(expandedBox).not.toBeNull();
+    expect(expandedBox!.width).toBeGreaterThan(compactBox!.width);
+    expect(expandedBox!.x).toBeGreaterThanOrEqual(0);
+    expect(expandedBox!.x + expandedBox!.width).toBeLessThanOrEqual(1280);
 
     const templateEditor = page.getByTestId("prompt-genie-template-textarea");
     await expect(templateEditor).toHaveValue(SARA_DEFAULT_TEMPLATE);
@@ -233,16 +249,37 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
     await page.getByTestId("prompt-genie-reset-template").click();
     await expect(templateEditor).toHaveValue(SARA_DEFAULT_TEMPLATE);
 
-    // Now set default preset = structured, customize template, add custom preset, and save.
+    // Now set default preset = structured, customize template, import .md for custom preset, and save.
     await page.getByTestId("prompt-genie-default-preset-structured").click();
     await templateEditor.fill("Always output numbered acceptance criteria.");
     await page.getByTestId("prompt-genie-new-preset-button").click();
-    await page.getByTestId("prompt-genie-preset-name-input").fill("PR Review");
-    await page
-      .getByTestId("prompt-genie-preset-instruction-input")
-      .fill("Check security, edge cases, and regressions.");
+    await page.getByTestId("prompt-genie-preset-md-input").setInputFiles({
+      name: "pr-review-checklist.md",
+      mimeType: "text/markdown",
+      buffer: Buffer.from("# PR Review\n\nCheck security, edge cases, and regressions."),
+    });
+    await expect(page.getByTestId("prompt-genie-preset-name-input")).toHaveValue("PR Review");
+    await expect(page.getByTestId("prompt-genie-preset-instruction-input")).toHaveValue(
+      "# PR Review\n\nCheck security, edge cases, and regressions."
+    );
+    await page.getByTestId("prompt-genie-editor-preview-tab").click();
+    await expect(page.getByTestId("prompt-genie-markdown-preview")).toContainText("PR Review");
+    await page.getByTestId("prompt-genie-editor-write-tab").click();
+
     await page.getByTestId("prompt-genie-add-preset").click();
     await expect(page.getByTestId("prompt-genie-saved-preset-pr-review")).toBeVisible();
+    await page.getByTestId("prompt-genie-delete-preset-pr-review").click();
+    await expect(page.getByTestId("prompt-genie-delete-undo-banner")).toBeVisible();
+    await page.getByTestId("prompt-genie-undo-delete-preset").click();
+    await expect(page.getByTestId("prompt-genie-saved-preset-pr-review")).toBeVisible();
+    await page.getByTestId("prompt-genie-default-custom-pr-review").click();
+    await page.getByTestId("prompt-genie-default-preset-structured").click();
+
+    // Verify unsaved-changes guard blocks accidental Escape discard, then allow saving cleanly.
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("prompt-genie-discard-banner")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("prompt-genie-discard-banner")).toHaveCount(0);
 
     await page.getByTestId("prompt-genie-save-settings").click();
     await expect(page.getByTestId("prompt-genie-settings-modal")).toHaveCount(0);
@@ -253,6 +290,7 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
     await page.getByTestId("chat-prompt-genie-menu-trigger").click();
     await expect(page.getByTestId("prompt-genie-custom-preset-pr-review")).toBeVisible();
     await page.getByTestId("prompt-genie-open-settings").click();
+    await page.getByTestId("prompt-genie-open-template-editor").click();
     await expect(page.getByTestId("prompt-genie-template-textarea")).toHaveValue(
       "Always output numbered acceptance criteria."
     );

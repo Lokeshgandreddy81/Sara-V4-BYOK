@@ -579,7 +579,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     [promptGeniePrefs, userId]
   );
   const [genieState, dispatchGenie] = useReducer(promptGenieReducer, undefined, () =>
-    createInitialPromptGenieState(draftScopeId, effectivePromptGeniePrefs.defaultPresetId)
+    createInitialPromptGenieState(
+      draftScopeId,
+      effectivePromptGeniePrefs.defaultPresetId,
+      effectivePromptGeniePrefs.defaultCustomPresetId ?? null
+    )
   );
   const autocompleteListId = useId();
   const [cursorPosition, setCursorPosition] = useState(initialText.length);
@@ -627,17 +631,26 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     dispatchGenie({ type: "SWITCH_SCOPE", scopeId: draftScopeId });
   }, [draftScopeId]);
 
+  const lastAppliedGenieDefaultRef = useRef(
+    `${effectivePromptGeniePrefs.defaultPresetId}:${effectivePromptGeniePrefs.defaultCustomPresetId ?? ""}`
+  );
+
   useEffect(() => {
-    if (
-      genieState.history.length === 0 &&
-      !genieState.isUpgrading &&
-      !genieState.activeCustomPresetId
-    ) {
-      dispatchGenie({ type: "SET_PRESET", presetId: effectivePromptGeniePrefs.defaultPresetId });
+    const nextDefaultKey = `${effectivePromptGeniePrefs.defaultPresetId}:${
+      effectivePromptGeniePrefs.defaultCustomPresetId ?? ""
+    }`;
+    if (nextDefaultKey === lastAppliedGenieDefaultRef.current) return;
+    lastAppliedGenieDefaultRef.current = nextDefaultKey;
+    if (genieState.history.length === 0 && !genieState.isUpgrading) {
+      dispatchGenie({
+        type: "SET_PRESET",
+        presetId: effectivePromptGeniePrefs.defaultPresetId,
+        customPresetId: effectivePromptGeniePrefs.defaultCustomPresetId ?? null,
+      });
     }
   }, [
+    effectivePromptGeniePrefs.defaultCustomPresetId,
     effectivePromptGeniePrefs.defaultPresetId,
-    genieState.activeCustomPresetId,
     genieState.history.length,
     genieState.isUpgrading,
   ]);
@@ -978,15 +991,20 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       const controller = new AbortController();
       genieAbortControllerRef.current = controller;
       const requestScopeId = genieScopeRef.current;
-      const presetId = options?.presetId ?? genieState.activePresetId;
-      const customPresetId =
+      const requestedPresetId = options?.presetId ?? genieState.activePresetId;
+      const requestedCustomPresetId =
         options?.customPresetId !== undefined
           ? options.customPresetId
           : genieState.activeCustomPresetId;
       const customPreset =
-        presetId === "custom" && customPresetId
-          ? effectivePromptGeniePrefs.customPresets.find((item) => item.id === customPresetId)
+        requestedPresetId === "custom" && requestedCustomPresetId
+          ? effectivePromptGeniePrefs.customPresets.find(
+              (item) => item.id === requestedCustomPresetId
+            )
           : undefined;
+      const presetId =
+        requestedPresetId === "custom" && !customPreset ? "balanced" : requestedPresetId;
+      const customPresetId = customPreset ? customPreset.id : null;
       const combinedInstruction = [customPreset?.instruction, genieState.oneOffInstruction.trim()]
         .filter((part): part is string => Boolean(part && part.trim()))
         .join("\n\n");
@@ -3498,6 +3516,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setIsPromptGenieMenuOpen(true);
                     }
                   }}
+                  onCloseMenu={() => setIsPromptGenieMenuOpen(false)}
                   onSelectPreset={(presetId, customPresetId) => {
                     dispatchGenie({ type: "SET_PRESET", presetId, customPresetId });
                   }}

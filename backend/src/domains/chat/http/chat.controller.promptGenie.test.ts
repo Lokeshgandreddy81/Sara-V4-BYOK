@@ -201,19 +201,24 @@ test("chat preferences round-trip persists promptGenie settings alongside custom
   await handleSaveChatPreferences(saveCustom.req, saveCustom.res);
   assert.equal(saveCustom.getStatus(), 200);
 
+  const longMarkdownInstruction =
+    `# Markdown Preset\n\n${"Ensure strict invariants and test coverage.\n".repeat(300)}`.trim();
+  const longMarkdownTemplate =
+    `# System Template\n\n${"Always preserve user intent cleanly.\n".repeat(300)}`.trim();
+
   const patchGenie = createMockReqRes({
     principal: { uid: "prefs-owner" },
     body: UpdateChatPreferencesRequestSchema.parse({
       promptGenie: {
         defaultPresetId: "structured",
         preferredModelId: "gemini-3.8-flash",
-        customSystemTemplate: "Always add a Verification section.",
+        customSystemTemplate: longMarkdownTemplate,
         customPresets: [
           {
             id: "pr-review",
             name: "PR Review",
             description: "Security + correctness checklist",
-            instruction: "Structure as a PR review prompt.",
+            instruction: longMarkdownInstruction,
           },
         ],
       },
@@ -231,12 +236,13 @@ test("chat preferences round-trip persists promptGenie settings alongside custom
       defaultPresetId: string;
       preferredModelId: string;
       customSystemTemplate: string;
-      customPresets: Array<{ id: string; name: string }>;
+      customPresets: Array<{ id: string; name: string; instruction: string }>;
     };
   };
   assert.equal(loaded.customInstructions, "Use bullet points.");
   assert.equal(loaded.promptGenie?.defaultPresetId, "structured");
   assert.equal(loaded.promptGenie?.preferredModelId, "gemini-3.8-flash");
-  assert.equal(loaded.promptGenie?.customSystemTemplate, "Always add a Verification section.");
+  assert.equal(loaded.promptGenie?.customSystemTemplate, longMarkdownTemplate);
   assert.equal(loaded.promptGenie?.customPresets[0]?.id, "pr-review");
+  assert.equal(loaded.promptGenie?.customPresets[0]?.instruction, longMarkdownInstruction);
 });

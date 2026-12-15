@@ -18,6 +18,14 @@ import {
 } from "../services/promptGenieApi";
 
 test("promptGenieReducer handles multi-round upgrades, stepBack, and 1-click revert to original", () => {
+  const customDefaultState = createInitialPromptGenieState(
+    "saved:conv-custom",
+    "custom",
+    "pr-review"
+  );
+  assert.equal(customDefaultState.activePresetId, "custom");
+  assert.equal(customDefaultState.activeCustomPresetId, "pr-review");
+
   let state = createInitialPromptGenieState("saved:conv-1");
   assert.equal(canUndoPromptGenie(state), false);
   assert.equal(hasActivePromptGenieReview(state), false);

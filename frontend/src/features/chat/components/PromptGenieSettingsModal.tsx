@@ -1,20 +1,31 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronDown, Plus, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ChevronRight, Plus, RotateCcw, Trash2, Upload, X } from "lucide-react";
 import {
   CURATED_MODEL_IDS,
   getModelMeta,
+  PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH,
   PROMPT_GENIE_MAX_CUSTOM_PRESETS,
   PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH,
-  type PromptGenieBuiltInPresetId,
   type PromptGenieCustomPreset,
   type PromptGenieDefaultsResponse,
   type PromptGeniePreferences,
+  type PromptGeniePresetId,
 } from "@charan-interiors/contracts";
 import { BUILTIN_PROMPT_GENIE_PRESETS } from "./PromptGenieControl";
+import { PromptRefineMarkdownPreview } from "./PromptRefineMarkdownPreview";
+import { SharpSelectDropdown, type SharpSelectOption } from "./SharpSelectDropdown";
 import { fetchPromptGenieDefaults } from "../services/promptGenieApi";
+import {
+  estimatePromptTokens,
+  formatPresetPreviewSnippet,
+  readMarkdownImportFile,
+} from "../state/promptGenieMarkdownImport";
 
 const FALLBACK_DEFAULT_TEMPLATE =
   "Rewrite the user's rough draft into a clear, actionable prompt that preserves intent, adds explicit constraints and output structure, and never invents facts.";
+
+type EditorMode = { kind: "template" } | { kind: "preset"; editingId: string | null };
+type EditorTab = "write" | "preview";
 
 export interface PromptGenieSettingsModalProps {
   isOpen: boolean;
@@ -39,15 +50,35 @@ function createCustomPresetId(name: string, existingIds: Set<string>): string {
   return candidate;
 }
 
+function resolveInitialDefaultPreset(prefs: PromptGeniePreferences): {
+  presetId: PromptGeniePresetId;
+  customPresetId: string | null;
+} {
+  if (prefs.defaultPresetId === "custom" && prefs.defaultCustomPresetId) {
+    const exists = prefs.customPresets.some((p) => p.id === prefs.defaultCustomPresetId);
+    if (exists) {
+      return { presetId: "custom", customPresetId: prefs.defaultCustomPresetId };
+    }
+  }
+  return {
+    presetId: prefs.defaultPresetId === "custom" ? "balanced" : prefs.defaultPresetId,
+    customPresetId: null,
+  };
+}
+
 export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> = ({
   isOpen,
   onClose,
   preferences,
   onSavePreferences,
 }) => {
+  const initialDefault = resolveInitialDefaultPreset(preferences);
   const [defaults, setDefaults] = useState<PromptGenieDefaultsResponse | null>(null);
-  const [defaultPresetId, setDefaultPresetId] = useState<PromptGenieBuiltInPresetId>(
-    preferences.defaultPresetId === "custom" ? "balanced" : preferences.defaultPresetId
+  const [defaultPresetId, setDefaultPresetId] = useState<PromptGeniePresetId>(
+    initialDefault.presetId
+  );
+  const [defaultCustomPresetId, setDefaultCustomPresetId] = useState<string | null>(
+    initialDefault.customPresetId
   );
   const [preferredModelId, setPreferredModelId] = useState<string | null>(
     preferences.preferredModelId ?? null
@@ -62,42 +93,60 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
     preferences.customPresets
   );
 
-  // Add custom preset form state
-  const [isAddingPreset, setIsAddingPreset] = useState(false);
-  const [newPresetName, setNewPresetName] = useState("");
-  const [newPresetDescription, setNewPresetDescription] = useState("");
-  const [newPresetInstruction, setNewPresetInstruction] = useState("");
+  // Side-by-side right editor panel mode (null = compact settings view)
+  const [editorMode, setEditorMode] = useState<EditorMode | null>(null);
+  const [editorTab, setEditorTab] = useState<EditorTab>("write");
+  const [importedFileLabel, setImportedFileLabel] = useState<string | null>(null);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+
+  // Add / edit custom preset form state
+  const [presetNameDraft, setPresetNameDraft] = useState("");
+  const [presetDescriptionDraft, setPresetDescriptionDraft] = useState("");
+  const [presetInstructionDraft, setPresetInstructionDraft] = useState("");
+  const [lastDeletedPreset, setLastDeletedPreset] = useState<{
+    preset: PromptGenieCustomPreset;
+    index: number;
+    wasDefault: boolean;
+  } | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  // Custom BYOK model dropdown state (no native OS <select>)
-  const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
-  const modelMenuRef = useRef<HTMLDivElement | null>(null);
+  const templateFileInputRef = useRef<HTMLInputElement | null>(null);
+  const presetFileInputRef = useRef<HTMLInputElement | null>(null);
+  const templateTextareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const presetNameInputRef = useRef<HTMLInputElement | null>(null);
+  const defaultTemplateRef = useRef<string>(FALLBACK_DEFAULT_TEMPLATE);
+  const hasEditedTemplateRef = useRef(false);
 
-  const chatModelOptions = useMemo(() => {
-    return CURATED_MODEL_IDS.map((id) => ({ id, meta: getModelMeta(id) })).filter(
-      (entry) => entry.meta.isChatModel
-    );
+  const modelDropdownOptions = useMemo<SharpSelectOption[]>(() => {
+    const curated = CURATED_MODEL_IDS.map((id) => ({ id, meta: getModelMeta(id) }))
+      .filter((entry) => entry.meta.isChatModel)
+      .map(({ id, meta }) => ({ value: id, label: meta.name }));
+    return [{ value: "", label: "Use active chat model (default)" }, ...curated];
   }, []);
 
   useEffect(() => {
     if (!isOpen) return;
-    setDefaultPresetId(
-      preferences.defaultPresetId === "custom" ? "balanced" : preferences.defaultPresetId
-    );
+    const nextDefault = resolveInitialDefaultPreset(preferences);
+    setDefaultPresetId(nextDefault.presetId);
+    setDefaultCustomPresetId(nextDefault.customPresetId);
     setPreferredModelId(preferences.preferredModelId ?? null);
     setCustomPresets(preferences.customPresets);
     const hasOverride = Boolean(preferences.customSystemTemplate?.trim());
+    hasEditedTemplateRef.current = hasOverride;
     setHasCustomTemplate(hasOverride);
     setTemplateDraft(
-      hasOverride
-        ? (preferences.customSystemTemplate ?? "")
-        : (defaults?.defaultTemplate ?? FALLBACK_DEFAULT_TEMPLATE)
+      hasOverride ? (preferences.customSystemTemplate ?? "") : defaultTemplateRef.current
     );
     setFormError(null);
-    setIsAddingPreset(false);
-    setIsModelMenuOpen(false);
-  }, [defaults?.defaultTemplate, isOpen, preferences]);
+    setShowDiscardConfirm(false);
+    setLastDeletedPreset(null);
+    setEditorMode(null);
+    setEditorTab("write");
+    setImportedFileLabel(null);
+    setIsDraggingFile(false);
+  }, [isOpen, preferences]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -105,7 +154,8 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
     void fetchPromptGenieDefaults({ signal: controller.signal })
       .then((res) => {
         setDefaults(res);
-        if (!preferences.customSystemTemplate?.trim()) {
+        defaultTemplateRef.current = res.defaultTemplate;
+        if (!preferences.customSystemTemplate?.trim() && !hasEditedTemplateRef.current) {
           setTemplateDraft(res.defaultTemplate);
         }
       })
@@ -115,90 +165,328 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
     return () => controller.abort();
   }, [isOpen, preferences.customSystemTemplate]);
 
-  // Capture-phase Escape closes model menu first, then modal.
+  const canonicalDefaultTemplate = defaults?.defaultTemplate ?? FALLBACK_DEFAULT_TEMPLATE;
+
+  const normalizedDraftCustomTemplate = useMemo(() => {
+    const trimmed = templateDraft.trim();
+    if (hasCustomTemplate && trimmed && trimmed !== canonicalDefaultTemplate.trim()) {
+      return trimmed;
+    }
+    return null;
+  }, [canonicalDefaultTemplate, hasCustomTemplate, templateDraft]);
+
+  const hasUnappliedPresetDraft = useMemo(() => {
+    if (editorMode?.kind !== "preset") return false;
+    if (!editorMode.editingId) {
+      return Boolean(
+        presetNameDraft.trim() || presetDescriptionDraft.trim() || presetInstructionDraft.trim()
+      );
+    }
+    const original = customPresets.find((item) => item.id === editorMode.editingId);
+    if (!original) return false;
+    return (
+      presetNameDraft.trim() !== original.name ||
+      presetDescriptionDraft.trim() !== (original.description ?? "") ||
+      presetInstructionDraft.trim() !== original.instruction
+    );
+  }, [customPresets, editorMode, presetDescriptionDraft, presetInstructionDraft, presetNameDraft]);
+
+  const isDirty = useMemo(() => {
+    const baseDefault = resolveInitialDefaultPreset(preferences);
+    if (defaultPresetId !== baseDefault.presetId) return true;
+    if ((defaultCustomPresetId ?? null) !== (baseDefault.customPresetId ?? null)) return true;
+    if ((preferredModelId ?? null) !== (preferences.preferredModelId ?? null)) return true;
+    if ((normalizedDraftCustomTemplate ?? null) !== (preferences.customSystemTemplate ?? null)) {
+      return true;
+    }
+    if (JSON.stringify(customPresets) !== JSON.stringify(preferences.customPresets)) return true;
+    if (hasUnappliedPresetDraft) return true;
+    return false;
+  }, [
+    customPresets,
+    defaultCustomPresetId,
+    defaultPresetId,
+    hasUnappliedPresetDraft,
+    normalizedDraftCustomTemplate,
+    preferences,
+    preferredModelId,
+  ]);
+
+  const requestClose = useCallback(() => {
+    if (isDirty) {
+      setShowDiscardConfirm(true);
+      return;
+    }
+    onClose();
+  }, [isDirty, onClose]);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
       event.stopPropagation();
-      if (isModelMenuOpen) {
-        setIsModelMenuOpen(false);
+      if (showDiscardConfirm) {
+        setShowDiscardConfirm(false);
       } else {
-        onClose();
+        requestClose();
       }
     };
     window.addEventListener("keydown", handleKeyDown, true);
     return () => window.removeEventListener("keydown", handleKeyDown, true);
-  }, [isModelMenuOpen, isOpen, onClose]);
+  }, [isOpen, requestClose, showDiscardConfirm]);
 
   useEffect(() => {
-    if (!isModelMenuOpen) return;
-    const handleOutside = (event: MouseEvent) => {
-      if (modelMenuRef.current && !modelMenuRef.current.contains(event.target as Node)) {
-        setIsModelMenuOpen(false);
+    if (!editorMode || editorTab !== "write") return;
+    const frame = window.requestAnimationFrame(() => {
+      if (editorMode.kind === "template") {
+        templateTextareaRef.current?.focus();
+      } else {
+        presetNameInputRef.current?.focus();
       }
-    };
-    document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
-  }, [isModelMenuOpen]);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [editorMode, editorTab]);
 
   if (!isOpen) return null;
 
-  const canonicalDefaultTemplate = defaults?.defaultTemplate ?? FALLBACK_DEFAULT_TEMPLATE;
+  const isEditorOpen = editorMode !== null;
 
-  const handleResetTemplate = () => {
-    setHasCustomTemplate(false);
-    setTemplateDraft(canonicalDefaultTemplate);
-  };
-
-  const handleAddCustomPreset = () => {
-    const trimmedName = newPresetName.trim();
-    const trimmedInstruction = newPresetInstruction.trim();
+  const resolveUpdatedPresets = (
+    editingId: string | null
+  ): { ok: true; nextPresets: PromptGenieCustomPreset[] } | { ok: false; error: string } => {
+    const trimmedName = presetNameDraft.trim();
+    const trimmedInstruction = presetInstructionDraft.trim();
     if (!trimmedName || !trimmedInstruction) {
-      setFormError("Custom preset requires both a name and an instruction.");
-      return;
+      return { ok: false, error: "Custom preset requires both a name and an instruction." };
+    }
+    if (editingId) {
+      return {
+        ok: true,
+        nextPresets: customPresets.map((item) =>
+          item.id === editingId
+            ? {
+                ...item,
+                name: trimmedName,
+                description: presetDescriptionDraft.trim(),
+                instruction: trimmedInstruction,
+              }
+            : item
+        ),
+      };
     }
     if (customPresets.length >= PROMPT_GENIE_MAX_CUSTOM_PRESETS) {
-      setFormError(`You can save up to ${PROMPT_GENIE_MAX_CUSTOM_PRESETS} custom presets.`);
-      return;
+      return {
+        ok: false,
+        error: `You can save up to ${PROMPT_GENIE_MAX_CUSTOM_PRESETS} custom presets.`,
+      };
     }
     const existingIds = new Set(customPresets.map((item) => item.id));
     const nextPreset: PromptGenieCustomPreset = {
       id: createCustomPresetId(trimmedName, existingIds),
       name: trimmedName,
-      description: newPresetDescription.trim(),
+      description: presetDescriptionDraft.trim(),
       instruction: trimmedInstruction,
     };
-    setCustomPresets((prev) => [...prev, nextPreset]);
-    setNewPresetName("");
-    setNewPresetDescription("");
-    setNewPresetInstruction("");
-    setIsAddingPreset(false);
+    return { ok: true, nextPresets: [...customPresets, nextPreset] };
+  };
+
+  const commitUnappliedPresetBeforeSwitch = (): boolean => {
+    if (editorMode?.kind !== "preset" || !hasUnappliedPresetDraft) return true;
+    const resolved = resolveUpdatedPresets(editorMode.editingId);
+    if (!resolved.ok) {
+      setFormError(resolved.error);
+      return false;
+    }
+    setCustomPresets(resolved.nextPresets);
+    setPresetNameDraft("");
+    setPresetDescriptionDraft("");
+    setPresetInstructionDraft("");
+    return true;
+  };
+
+  const handleOpenTemplateEditor = () => {
+    if (!commitUnappliedPresetBeforeSwitch()) return;
     setFormError(null);
+    setImportedFileLabel(null);
+    setEditorTab("write");
+    setEditorMode({ kind: "template" });
+  };
+
+  const handleOpenNewPresetEditor = () => {
+    if (!commitUnappliedPresetBeforeSwitch()) return;
+    setFormError(null);
+    setImportedFileLabel(null);
+    setPresetNameDraft("");
+    setPresetDescriptionDraft("");
+    setPresetInstructionDraft("");
+    setEditorTab("write");
+    setEditorMode({ kind: "preset", editingId: null });
+  };
+
+  const handleOpenEditPresetEditor = (preset: PromptGenieCustomPreset) => {
+    if (editorMode?.kind === "preset" && editorMode.editingId === preset.id) return;
+    if (!commitUnappliedPresetBeforeSwitch()) return;
+    setFormError(null);
+    setImportedFileLabel(null);
+    setPresetNameDraft(preset.name);
+    setPresetDescriptionDraft(preset.description ?? "");
+    setPresetInstructionDraft(preset.instruction);
+    setEditorTab("write");
+    setEditorMode({ kind: "preset", editingId: preset.id });
+  };
+
+  const handleDiscardPresetDraft = () => {
+    setPresetNameDraft("");
+    setPresetDescriptionDraft("");
+    setPresetInstructionDraft("");
+    setImportedFileLabel(null);
+    setEditorTab("write");
+    setEditorMode(null);
+    setFormError(null);
+  };
+
+  const handleResetTemplate = () => {
+    hasEditedTemplateRef.current = false;
+    setHasCustomTemplate(false);
+    setTemplateDraft(canonicalDefaultTemplate);
+    setImportedFileLabel(null);
+    setFormError(null);
+  };
+
+  const handleControlledTextChange = (
+    rawValue: string,
+    maxChars: number,
+    applyValue: (clamped: string) => void
+  ) => {
+    if (rawValue.length > maxChars) {
+      applyValue(rawValue.slice(0, maxChars));
+      setFormError(
+        `Text exceeded the ${maxChars.toLocaleString("en-US")}-character limit (${rawValue.length.toLocaleString("en-US")} chars) and was trimmed to ${maxChars.toLocaleString("en-US")}.`
+      );
+      return;
+    }
+    applyValue(rawValue);
+    if (formError) setFormError(null);
+  };
+
+  const handleImportMarkdownFile = async (
+    file: File | undefined | null,
+    target: "template" | "preset"
+  ) => {
+    if (!file) return;
+    setFormError(null);
+    const maxChars =
+      target === "template"
+        ? PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH
+        : PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH;
+    const result = await readMarkdownImportFile(file, maxChars);
+    if (!result.ok) {
+      setFormError(result.error);
+      return;
+    }
+
+    if (target === "template") {
+      hasEditedTemplateRef.current = true;
+      setHasCustomTemplate(true);
+      setTemplateDraft(result.content);
+      setImportedFileLabel(result.fileName);
+    } else {
+      setPresetInstructionDraft(result.content);
+      if (!presetNameDraft.trim()) {
+        setPresetNameDraft(result.suggestedName);
+      }
+      setImportedFileLabel(result.fileName);
+    }
+  };
+
+  const handleApplyPresetDraft = (): boolean => {
+    const editingId = editorMode?.kind === "preset" ? editorMode.editingId : null;
+    const result = resolveUpdatedPresets(editingId);
+    if (!result.ok) {
+      setFormError(result.error);
+      return false;
+    }
+
+    setCustomPresets(result.nextPresets);
+    setPresetNameDraft("");
+    setPresetDescriptionDraft("");
+    setPresetInstructionDraft("");
+    setImportedFileLabel(null);
+    setEditorMode(null);
+    setEditorTab("write");
+    setFormError(null);
+    return true;
   };
 
   const handleDeleteCustomPreset = (id: string) => {
+    const targetIndex = customPresets.findIndex((item) => item.id === id);
+    const deletedItem = targetIndex >= 0 ? customPresets[targetIndex] : undefined;
+    const wasDefault = defaultPresetId === "custom" && defaultCustomPresetId === id;
+    if (deletedItem) {
+      setLastDeletedPreset({ preset: deletedItem, index: targetIndex, wasDefault });
+    }
     setCustomPresets((prev) => prev.filter((item) => item.id !== id));
+    if (wasDefault) {
+      setDefaultPresetId("balanced");
+      setDefaultCustomPresetId(null);
+    }
+    if (editorMode?.kind === "preset" && editorMode.editingId === id) {
+      handleDiscardPresetDraft();
+    }
+  };
+
+  const handleUndoDeleteCustomPreset = () => {
+    if (!lastDeletedPreset) return;
+    const { preset, index, wasDefault } = lastDeletedPreset;
+    setCustomPresets((prev) => {
+      if (prev.some((item) => item.id === preset.id)) return prev;
+      const next = [...prev];
+      next.splice(Math.min(index, next.length), 0, preset);
+      return next;
+    });
+    if (wasDefault) {
+      setDefaultPresetId("custom");
+      setDefaultCustomPresetId(preset.id);
+    }
+    setLastDeletedPreset(null);
   };
 
   const handleSave = async () => {
-    setIsSaving(true);
     setFormError(null);
+    let presetsToSave = customPresets;
+    if (
+      editorMode?.kind === "preset" &&
+      (presetNameDraft.trim() || presetInstructionDraft.trim() || presetDescriptionDraft.trim())
+    ) {
+      const resolved = resolveUpdatedPresets(editorMode.editingId);
+      if (!resolved.ok) {
+        setFormError(resolved.error);
+        return;
+      }
+      presetsToSave = resolved.nextPresets;
+      setCustomPresets(presetsToSave);
+    }
+
+    const customDefaultStillExists =
+      defaultPresetId === "custom" &&
+      Boolean(defaultCustomPresetId) &&
+      presetsToSave.some((p) => p.id === defaultCustomPresetId);
+
+    setIsSaving(true);
     try {
-      const trimmedTemplate = templateDraft.trim();
-      const customSystemTemplate =
-        hasCustomTemplate && trimmedTemplate && trimmedTemplate !== canonicalDefaultTemplate.trim()
-          ? trimmedTemplate
-          : null;
       const selectedModelMeta = preferredModelId ? getModelMeta(preferredModelId) : null;
       const nextPreferences: PromptGeniePreferences = {
-        defaultPresetId,
-        defaultCustomPresetId: null,
+        defaultPresetId: customDefaultStillExists
+          ? "custom"
+          : defaultPresetId === "custom"
+            ? "balanced"
+            : defaultPresetId,
+        defaultCustomPresetId: customDefaultStillExists ? defaultCustomPresetId : null,
         preferredModelId,
         preferredProviderId: selectedModelMeta?.provider ?? null,
-        customSystemTemplate,
-        customPresets,
+        customSystemTemplate: normalizedDraftCustomTemplate,
+        customPresets: presetsToSave,
       };
       await onSavePreferences(nextPreferences);
       onClose();
@@ -213,15 +501,27 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
     }
   };
 
-  const selectedModelLabel = preferredModelId
-    ? getModelMeta(preferredModelId).name
-    : "Use active chat model";
+  const isCustomTemplateActive =
+    hasCustomTemplate && templateDraft.trim() !== canonicalDefaultTemplate.trim();
+  const templateCharCount = templateDraft.length;
+  const templateTokenEstimate = estimatePromptTokens(templateDraft);
+  const presetCharCount = presetInstructionDraft.length;
+  const presetTokenEstimate = estimatePromptTokens(presetInstructionDraft);
+
+  const activeCustomDefaultPreset =
+    defaultPresetId === "custom" && defaultCustomPresetId
+      ? customPresets.find((preset) => preset.id === defaultCustomPresetId)
+      : undefined;
+  const activeBuiltInPreset =
+    defaultPresetId !== "custom"
+      ? BUILTIN_PROMPT_GENIE_PRESETS.find((preset) => preset.id === defaultPresetId)
+      : undefined;
 
   return (
     <div
       className="fixed inset-0 z-[120] flex items-center justify-center bg-neutral-950/30 p-3 sm:p-4 backdrop-blur-[1px] animate-in fade-in duration-150"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) requestClose();
       }}
     >
       <div
@@ -229,321 +529,652 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
         aria-modal="true"
         aria-labelledby="prompt-genie-settings-title"
         data-testid="prompt-genie-settings-modal"
-        className="w-full max-w-[560px] max-h-[88vh] flex flex-col rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] shadow-[0_12px_36px_rgba(0,0,0,0.14)] overflow-hidden text-[var(--text-strong,#161616)]"
+        className={`w-full ${
+          isEditorOpen ? "max-w-[980px]" : "max-w-[580px]"
+        } h-[min(545px,85vh)] flex flex-col rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] shadow-[0_12px_36px_rgba(0,0,0,0.14)] overflow-hidden text-[var(--text-strong,#161616)] transition-[max-width] duration-200 ease-out`}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-5 py-3.5 shrink-0">
+        {/* Compact Modal Header */}
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 py-2.5 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Sparkles size={15} strokeWidth={1.85} className="shrink-0 text-neutral-800" />
+            {isEditorOpen && (
+              <button
+                type="button"
+                aria-label="Back to settings"
+                onClick={() => {
+                  setEditorMode(null);
+                  setFormError(null);
+                }}
+                className="min-[920px]:hidden inline-flex h-6 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+              >
+                <ArrowLeft size={12} strokeWidth={1.9} />
+                <span>Back</span>
+              </button>
+            )}
             <h2
               id="prompt-genie-settings-title"
-              className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--text-strong,#161616)] truncate"
+              className="text-[13.5px] font-semibold tracking-[-0.01em] text-[var(--text-strong,#161616)] truncate"
             >
               Prompt Refine Settings
             </h2>
           </div>
+
           <button
             type="button"
             aria-label="Close Prompt Refine settings"
-            onClick={onClose}
-            className="flex h-7 w-7 items-center justify-center rounded-[4px] border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+            onClick={requestClose}
+            className="flex h-6 w-6 items-center justify-center rounded-[4px] border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
           >
-            <X size={15} strokeWidth={1.9} />
+            <X size={14.5} strokeWidth={1.9} />
           </button>
         </div>
 
-        {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
-          {/* Default Preset */}
-          <section className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
-                Default Preset
-              </h3>
-              <span className="text-[11px] text-[var(--text-muted,#808080)]">
-                Used for 1-click Refine upgrades
-              </span>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-              {BUILTIN_PROMPT_GENIE_PRESETS.map((preset) => {
-                const isActive = defaultPresetId === preset.id;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    data-testid={`prompt-genie-default-preset-${preset.id}`}
-                    aria-pressed={isActive}
-                    onClick={() => setDefaultPresetId(preset.id)}
-                    className={`rounded-[4px] border px-2.5 py-2 text-left transition-colors cursor-pointer ${
-                      isActive
-                        ? "border-neutral-900 bg-neutral-900 text-white"
-                        : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
-                    }`}
-                  >
-                    <div className="text-[12px] font-medium">{preset.label}</div>
-                    <div
-                      className={`mt-0.5 text-[10.5px] leading-[14px] line-clamp-2 ${
-                        isActive ? "text-neutral-300" : "text-[var(--text-weak,#5c5c5c)]"
-                      }`}
-                    >
-                      {preset.description}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* BYOK Fast-Model Selector */}
-          <section className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
-                Upgrade Model (BYOK)
-              </h3>
-              <span className="text-[11px] text-[var(--text-muted,#808080)]">
-                Uses your connected provider key
-              </span>
-            </div>
-            <div className="relative" ref={modelMenuRef}>
+        {/* Unsaved Changes Confirmation Strip */}
+        {showDiscardConfirm && (
+          <div
+            data-testid="prompt-genie-discard-banner"
+            role="alert"
+            className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50/90 px-4 py-1.5 text-[11.5px] text-amber-950 shrink-0"
+          >
+            <span className="font-medium">Discard unsaved changes?</span>
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                data-testid="prompt-genie-model-trigger"
-                aria-haspopup="listbox"
-                aria-expanded={isModelMenuOpen}
-                onClick={() => setIsModelMenuOpen((prev) => !prev)}
-                className="w-full flex items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 py-2 text-[12.5px] text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer"
+                onClick={() => setShowDiscardConfirm(false)}
+                className="rounded-[4px] border border-amber-300 bg-white px-2 py-0.5 text-[11px] font-medium text-amber-950 hover:bg-amber-100/60 cursor-pointer"
               >
-                <span className="truncate">{selectedModelLabel}</span>
-                <ChevronDown size={14} className="shrink-0 text-[var(--text-muted,#808080)]" />
+                Keep editing
               </button>
+              <button
+                type="button"
+                data-testid="prompt-genie-confirm-discard"
+                onClick={() => {
+                  setShowDiscardConfirm(false);
+                  onClose();
+                }}
+                className="rounded-[4px] border-0 bg-neutral-900 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
+              >
+                Discard
+              </button>
+            </div>
+          </div>
+        )}
 
-              {isModelMenuOpen && (
-                <div
-                  role="listbox"
-                  aria-label="Prompt Refine model"
-                  className="absolute left-0 right-0 top-full mt-1 max-h-52 overflow-y-auto rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] p-1 shadow-[0_6px_20px_rgba(0,0,0,0.12)] z-30 space-y-0.5"
-                >
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={preferredModelId === null}
-                    onClick={() => {
-                      setPreferredModelId(null);
-                      setIsModelMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center justify-between rounded-[3px] px-2.5 py-1.5 text-left text-[12px] border-0 cursor-pointer ${
-                      preferredModelId === null
-                        ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
-                        : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)]"
-                    }`}
-                  >
-                    <span>Use active chat model (default)</span>
-                    {preferredModelId === null && <Check size={13} strokeWidth={2} />}
-                  </button>
+        {/* Unified Split-Pane Body */}
+        <div className="flex-1 min-h-0 flex flex-col min-[920px]:flex-row overflow-hidden">
+          {/* Left Settings Column */}
+          <div
+            data-testid="prompt-genie-settings-left-pane"
+            className={`${
+              isEditorOpen
+                ? "hidden min-[920px]:flex min-[920px]:w-[430px] shrink-0 border-r border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                : "flex w-full"
+            } flex-col min-h-0 overflow-hidden transition-[width] duration-200 ease-out`}
+          >
+            <div className="flex-1 overflow-y-auto px-4 py-3 divide-y divide-[var(--border-weak,rgba(0,0,0,0.07))]">
+              {/* Section 1: Default Preset */}
+              <section className="pb-2.5 space-y-1.5">
+                <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                  Default Preset
+                </h3>
 
-                  {chatModelOptions.map(({ id, meta }) => {
-                    const isSelected = preferredModelId === id;
+                <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Default preset">
+                  {BUILTIN_PROMPT_GENIE_PRESETS.map((preset) => {
+                    const isActive =
+                      defaultPresetId === preset.id && defaultCustomPresetId === null;
                     return (
                       <button
-                        key={id}
+                        key={preset.id}
                         type="button"
-                        role="option"
-                        aria-selected={isSelected}
+                        role="radio"
+                        aria-checked={isActive}
+                        data-testid={`prompt-genie-default-preset-${preset.id}`}
                         onClick={() => {
-                          setPreferredModelId(id);
-                          setIsModelMenuOpen(false);
+                          setDefaultPresetId(preset.id);
+                          setDefaultCustomPresetId(null);
                         }}
-                        className={`w-full flex items-center justify-between gap-2 rounded-[3px] px-2.5 py-1.5 text-left text-[12px] border-0 cursor-pointer ${
-                          isSelected
-                            ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
-                            : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)]"
+                        className={`h-[26px] rounded-[4px] border px-2 text-[11px] font-medium transition-colors cursor-pointer ${
+                          isActive
+                            ? "border-neutral-900 bg-neutral-900 text-white"
+                            : "border-[var(--border-weak,rgba(0,0,0,0.11))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
                         }`}
                       >
-                        <span className="truncate">{meta.name}</span>
-                        {isSelected && <Check size={13} strokeWidth={2} className="shrink-0" />}
+                        {preset.label}
                       </button>
                     );
                   })}
                 </div>
+
+                <p className="text-[11px] leading-[15px] text-[var(--text-muted,#808080)] truncate">
+                  {activeCustomDefaultPreset
+                    ? `Custom: ${activeCustomDefaultPreset.name}`
+                    : (activeBuiltInPreset?.description ?? "")}
+                </p>
+              </section>
+
+              {/* Section 2: Upgrade Model */}
+              <section className="py-2.5 space-y-1.5">
+                <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                  Upgrade Model
+                </h3>
+                <SharpSelectDropdown
+                  value={preferredModelId ?? ""}
+                  options={modelDropdownOptions}
+                  onChange={(nextValue) => setPreferredModelId(nextValue ? nextValue : null)}
+                  ariaLabel="Prompt Refine model"
+                  testId="prompt-genie-model-trigger"
+                />
+              </section>
+
+              {/* Section 3: System Prompt */}
+              <section className="py-2.5 space-y-1.5">
+                <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                  System Prompt
+                </h3>
+                <button
+                  type="button"
+                  data-testid="prompt-genie-open-template-editor"
+                  aria-expanded={editorMode?.kind === "template"}
+                  onClick={handleOpenTemplateEditor}
+                  className={`w-full rounded-[5px] border px-3 py-2 text-left transition-colors cursor-pointer ${
+                    editorMode?.kind === "template"
+                      ? "border-neutral-900 bg-[var(--surface-raised,#fafafa)]"
+                      : "border-[var(--border-weak,rgba(0,0,0,0.11))] bg-[var(--surface-base,#ffffff)] hover:bg-[var(--surface-raised,#fafafa)]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-[12px] font-medium text-[var(--text-strong,#161616)] truncate">
+                        Sara Meta-Prompt
+                      </span>
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[9.5px] font-medium shrink-0 ${
+                          isCustomTemplateActive
+                            ? "bg-neutral-900 text-white"
+                            : "bg-[var(--surface-inset,#f0f0f0)] text-[var(--text-weak,#5c5c5c)]"
+                        }`}
+                      >
+                        {isCustomTemplateActive ? "Customized" : "Default"}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shrink-0">
+                      <span>{editorMode?.kind === "template" ? "Editing" : "Edit"}</span>
+                      <ChevronRight size={12.5} strokeWidth={1.85} />
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-[15px] text-[var(--text-muted,#808080)] truncate">
+                    {templateDraft.trim() || canonicalDefaultTemplate}
+                  </p>
+                </button>
+              </section>
+
+              {/* Section 4: Custom Presets */}
+              <section className="pt-2.5 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                      Custom Presets
+                    </h3>
+                    <span className="text-[10.5px] text-[var(--text-muted,#808080)] tabular-nums">
+                      {customPresets.length}/{PROMPT_GENIE_MAX_CUSTOM_PRESETS}
+                    </span>
+                  </div>
+                  {customPresets.length < PROMPT_GENIE_MAX_CUSTOM_PRESETS && (
+                    <button
+                      type="button"
+                      data-testid="prompt-genie-new-preset-button"
+                      onClick={handleOpenNewPresetEditor}
+                      className="inline-flex h-6 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer"
+                    >
+                      <Plus size={11} strokeWidth={2} />
+                      <span>Add</span>
+                    </button>
+                  )}
+                </div>
+
+                {lastDeletedPreset && (
+                  <div
+                    data-testid="prompt-genie-delete-undo-banner"
+                    className="flex items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] text-[var(--text-weak,#5c5c5c)]"
+                  >
+                    <span className="truncate">
+                      Removed &ldquo;{lastDeletedPreset.preset.name}&rdquo;
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="prompt-genie-undo-delete-preset"
+                      onClick={handleUndoDeleteCustomPreset}
+                      className="rounded-[3px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#efefef)] cursor-pointer shrink-0"
+                    >
+                      Undo
+                    </button>
+                  </div>
+                )}
+
+                {customPresets.length === 0 ? (
+                  <div className="rounded-[5px] border border-dashed border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)]/50 px-3 py-2 text-[11px] leading-[15px] text-[var(--text-muted,#808080)]">
+                    No custom presets yet.
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    {customPresets.map((preset) => {
+                      const isEditingThis =
+                        editorMode?.kind === "preset" && editorMode.editingId === preset.id;
+                      const isDefaultThis =
+                        defaultPresetId === "custom" && defaultCustomPresetId === preset.id;
+                      return (
+                        <div
+                          key={preset.id}
+                          data-testid={`prompt-genie-saved-preset-${preset.id}`}
+                          className={`group rounded-[5px] border px-3 py-2 transition-colors ${
+                            isEditingThis
+                              ? "border-neutral-900 bg-[var(--surface-raised,#fafafa)]"
+                              : "border-[var(--border-weak,rgba(0,0,0,0.11))] bg-[var(--surface-base,#ffffff)] hover:bg-[var(--surface-raised,#fafafa)]"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <button
+                                type="button"
+                                data-testid={`prompt-genie-edit-preset-${preset.id}`}
+                                onClick={() => handleOpenEditPresetEditor(preset)}
+                                className="min-w-0 truncate text-left border-0 bg-transparent p-0 text-[12px] font-medium text-[var(--text-strong,#161616)] cursor-pointer"
+                              >
+                                {preset.name}
+                              </button>
+                              <button
+                                type="button"
+                                role="radio"
+                                aria-checked={isDefaultThis}
+                                data-testid={`prompt-genie-default-custom-${preset.id}`}
+                                onClick={() => {
+                                  if (isDefaultThis) {
+                                    setDefaultPresetId("balanced");
+                                    setDefaultCustomPresetId(null);
+                                  } else {
+                                    setDefaultPresetId("custom");
+                                    setDefaultCustomPresetId(preset.id);
+                                  }
+                                }}
+                                className={`rounded-full px-1.5 py-0.5 text-[9.5px] font-medium transition-colors cursor-pointer shrink-0 ${
+                                  isDefaultThis
+                                    ? "border border-neutral-900 bg-neutral-900 text-white"
+                                    : "border border-transparent bg-[var(--surface-inset,#f0f0f0)] text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
+                                }`}
+                              >
+                                {isDefaultThis ? "Default" : "Set default"}
+                              </button>
+                            </div>
+
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenEditPresetEditor(preset)}
+                                className="inline-flex items-center gap-0.5 rounded-[4px] border-0 bg-transparent px-1 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                              >
+                                <span>{isEditingThis ? "Editing" : "Edit"}</span>
+                                <ChevronRight size={12} strokeWidth={1.85} />
+                              </button>
+                              <button
+                                type="button"
+                                data-testid={`prompt-genie-delete-preset-${preset.id}`}
+                                aria-label={`Delete preset ${preset.name}`}
+                                onClick={() => handleDeleteCustomPreset(preset.id)}
+                                className="flex h-5 w-5 items-center justify-center rounded-[4px] border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                              >
+                                <Trash2 size={12} strokeWidth={1.8} />
+                              </button>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEditPresetEditor(preset)}
+                            className="mt-0.5 w-full text-left border-0 bg-transparent p-0 text-[11px] leading-[15px] text-[var(--text-muted,#808080)] truncate cursor-pointer"
+                          >
+                            {formatPresetPreviewSnippet(
+                              preset.description,
+                              preset.instruction,
+                              preset.name
+                            )}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+
+              {formError && !isEditorOpen && (
+                <p role="alert" className="pt-2 text-[11px] font-medium text-red-700">
+                  {formError}
+                </p>
               )}
             </div>
-          </section>
 
-          {/* Sara Default Prompt Template */}
-          <section className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
-                  System Prompt Template
-                </h3>
-                {hasCustomTemplate && (
-                  <span className="rounded-[3px] bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-strong,#161616)]">
-                    Customized
+            {/* Compact Left Column Footer */}
+            <div className="flex items-center justify-between gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4 py-2.5 shrink-0">
+              <div className="min-w-0">
+                {isDirty && (
+                  <span
+                    data-testid="prompt-genie-unsaved-indicator"
+                    className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-900"
+                  >
+                    Unsaved
                   </span>
                 )}
               </div>
-              <button
-                type="button"
-                data-testid="prompt-genie-reset-template"
-                onClick={handleResetTemplate}
-                className="inline-flex items-center gap-1 rounded-[3px] border-0 bg-transparent px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-              >
-                <RotateCcw size={11.5} strokeWidth={1.85} />
-                <span>Reset to default</span>
-              </button>
-            </div>
-            <textarea
-              data-testid="prompt-genie-template-textarea"
-              value={templateDraft}
-              maxLength={PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH}
-              onChange={(e) => {
-                setTemplateDraft(e.target.value);
-                setHasCustomTemplate(true);
-              }}
-              rows={5}
-              className="w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] p-2.5 font-mono text-[11.5px] leading-[17px] text-[var(--text-strong,#161616)] focus:bg-[var(--surface-base,#ffffff)] focus:outline-none focus:ring-1 focus:ring-neutral-400 resize-y"
-            />
-            <div className="flex items-center justify-between text-[10.5px] text-[var(--text-muted,#808080)] tabular-nums">
-              <span>Editable Sara meta-prompt used for every upgrade</span>
-              <span>
-                {templateDraft.length} / {PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH}
-              </span>
-            </div>
-          </section>
-
-          {/* Custom Presets CRUD */}
-          <section className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
-                Custom Presets ({customPresets.length})
-              </h3>
-              {!isAddingPreset && customPresets.length < PROMPT_GENIE_MAX_CUSTOM_PRESETS && (
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
-                  data-testid="prompt-genie-new-preset-button"
-                  onClick={() => {
-                    setIsAddingPreset(true);
-                    setFormError(null);
-                  }}
-                  className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer"
+                  onClick={requestClose}
+                  className="rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
                 >
-                  <Plus size={12} strokeWidth={2} />
-                  <span>Add preset</span>
+                  Cancel
                 </button>
-              )}
-            </div>
-
-            {isAddingPreset && (
-              <div className="rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-3 space-y-2">
-                <input
-                  type="text"
-                  data-testid="prompt-genie-preset-name-input"
-                  value={newPresetName}
-                  maxLength={80}
-                  onChange={(e) => setNewPresetName(e.target.value)}
-                  placeholder="Preset name (e.g. Executive Brief)"
-                  className="w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white px-2.5 py-1.5 text-[12px] text-[var(--text-strong,#161616)] focus:outline-none focus:ring-1 focus:ring-neutral-400"
-                />
-                <input
-                  type="text"
-                  value={newPresetDescription}
-                  maxLength={240}
-                  onChange={(e) => setNewPresetDescription(e.target.value)}
-                  placeholder="Short description (optional)"
-                  className="w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white px-2.5 py-1.5 text-[12px] text-[var(--text-strong,#161616)] focus:outline-none focus:ring-1 focus:ring-neutral-400"
-                />
-                <textarea
-                  data-testid="prompt-genie-preset-instruction-input"
-                  value={newPresetInstruction}
-                  maxLength={2000}
-                  rows={3}
-                  onChange={(e) => setNewPresetInstruction(e.target.value)}
-                  placeholder="Upgrade instruction (e.g. Structure as TL;DR, Risks, and Next Steps)"
-                  className="w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white p-2 text-[12px] text-[var(--text-strong,#161616)] focus:outline-none focus:ring-1 focus:ring-neutral-400 resize-y"
-                />
-                <div className="flex items-center justify-end gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsAddingPreset(false);
-                      setFormError(null);
-                    }}
-                    className="rounded-[4px] border-0 bg-transparent px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="prompt-genie-add-preset"
-                    onClick={handleAddCustomPreset}
-                    className="rounded-[4px] border-0 bg-neutral-900 px-2.5 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
-                  >
-                    Save preset
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  data-testid="prompt-genie-save-settings"
+                  disabled={isSaving}
+                  onClick={() => void handleSave()}
+                  className="rounded-[4px] border-0 bg-neutral-900 px-3 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors cursor-pointer"
+                >
+                  {isSaving ? "Saving…" : "Save settings"}
+                </button>
               </div>
-            )}
+            </div>
+          </div>
 
-            {customPresets.length === 0 && !isAddingPreset ? (
-              <p className="text-[11.5px] text-[var(--text-muted,#808080)]">
-                No custom presets yet. Create one for recurring prompt styles.
-              </p>
-            ) : (
-              <div className="space-y-1.5">
-                {customPresets.map((preset) => (
+          {/* Right Editor Panel */}
+          {isEditorOpen && (
+            <section
+              data-testid="prompt-genie-right-editor-pane"
+              aria-label={
+                editorMode.kind === "template"
+                  ? "System Prompt Template editor"
+                  : "Custom Preset editor"
+              }
+              onDragOver={(e) => {
+                e.preventDefault();
+                if (!isDraggingFile) setIsDraggingFile(true);
+              }}
+              onDragLeave={(e) => {
+                if (e.currentTarget === e.target) setIsDraggingFile(false);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDraggingFile(false);
+                const droppedFile = e.dataTransfer.files?.[0];
+                void handleImportMarkdownFile(
+                  droppedFile,
+                  editorMode.kind === "template" ? "template" : "preset"
+                );
+              }}
+              className={`flex-1 min-w-0 min-h-0 flex flex-col bg-[var(--surface-base,#ffffff)] transition-colors ${
+                isDraggingFile
+                  ? "ring-2 ring-inset ring-neutral-900/25 bg-[var(--surface-raised,#fafafa)]"
+                  : ""
+              }`}
+            >
+              {/* Compact Right Subheader */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 py-2 shrink-0">
+                <span className="text-[12px] font-semibold text-[var(--text-strong,#161616)] truncate">
+                  {editorMode.kind === "template"
+                    ? "System Prompt"
+                    : editorMode.editingId
+                      ? "Edit Preset"
+                      : "New Preset"}
+                </span>
+
+                <div className="flex items-center gap-1.5 shrink-0">
                   <div
-                    key={preset.id}
-                    data-testid={`prompt-genie-saved-preset-${preset.id}`}
-                    className="flex items-start justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.09))] bg-[var(--surface-base,#ffffff)] px-3 py-2"
+                    role="tablist"
+                    aria-label="Editor view mode"
+                    className="inline-flex rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.11))] bg-[var(--surface-raised,#fafafa)] p-0.5"
                   >
-                    <div className="min-w-0">
-                      <div className="text-[12px] font-medium text-[var(--text-strong,#161616)] truncate">
-                        {preset.name}
-                      </div>
-                      <div className="text-[11px] text-[var(--text-weak,#5c5c5c)] line-clamp-2">
-                        {preset.instruction}
-                      </div>
-                    </div>
                     <button
                       type="button"
-                      data-testid={`prompt-genie-delete-preset-${preset.id}`}
-                      aria-label={`Delete preset ${preset.name}`}
-                      onClick={() => handleDeleteCustomPreset(preset.id)}
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                      role="tab"
+                      aria-selected={editorTab === "write"}
+                      data-testid="prompt-genie-editor-write-tab"
+                      onClick={() => setEditorTab("write")}
+                      className={`rounded-[3px] px-2 py-0.5 text-[10.5px] font-medium transition-colors border-0 cursor-pointer ${
+                        editorTab === "write"
+                          ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                          : "bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
+                      }`}
                     >
-                      <Trash2 size={13} strokeWidth={1.8} />
+                      Write
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={editorTab === "preview"}
+                      data-testid="prompt-genie-editor-preview-tab"
+                      onClick={() => setEditorTab("preview")}
+                      className={`rounded-[3px] px-2 py-0.5 text-[10.5px] font-medium transition-colors border-0 cursor-pointer ${
+                        editorTab === "preview"
+                          ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                          : "bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
+                      }`}
+                    >
+                      Preview
                     </button>
                   </div>
-                ))}
+
+                  <input
+                    ref={templateFileInputRef}
+                    type="file"
+                    data-testid="prompt-genie-template-md-input"
+                    accept=".md,.markdown,text/markdown,text/plain"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.currentTarget.value = "";
+                      void handleImportMarkdownFile(file, "template");
+                    }}
+                  />
+                  <input
+                    ref={presetFileInputRef}
+                    type="file"
+                    data-testid="prompt-genie-preset-md-input"
+                    accept=".md,.markdown,text/markdown,text/plain"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.currentTarget.value = "";
+                      void handleImportMarkdownFile(file, "preset");
+                    }}
+                  />
+
+                  <button
+                    type="button"
+                    data-testid={
+                      editorMode.kind === "template"
+                        ? "prompt-genie-import-template-md"
+                        : "prompt-genie-import-preset-md"
+                    }
+                    onClick={() => {
+                      if (editorMode.kind === "template") {
+                        templateFileInputRef.current?.click();
+                      } else {
+                        presetFileInputRef.current?.click();
+                      }
+                    }}
+                    className="inline-flex h-6 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer"
+                  >
+                    <Upload size={11} strokeWidth={1.9} />
+                    <span>Import .md</span>
+                  </button>
+
+                  {editorMode.kind === "template" && (
+                    <button
+                      type="button"
+                      data-testid="prompt-genie-reset-template"
+                      onClick={handleResetTemplate}
+                      className="inline-flex h-6 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                    >
+                      <RotateCcw size={11} strokeWidth={1.85} />
+                      <span>Reset</span>
+                    </button>
+                  )}
+                </div>
               </div>
-            )}
-          </section>
 
-          {formError && (
-            <p role="alert" className="text-[11.5px] font-medium text-red-700">
-              {formError}
-            </p>
+              {/* Right Panel Body */}
+              {editorMode.kind === "template" ? (
+                <>
+                  <div className="flex-1 min-h-0 flex flex-col p-3.5 gap-2">
+                    {editorTab === "write" ? (
+                      <textarea
+                        ref={templateTextareaRef}
+                        data-testid="prompt-genie-template-textarea"
+                        value={templateDraft}
+                        onChange={(e) =>
+                          handleControlledTextChange(
+                            e.target.value,
+                            PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH,
+                            (clamped) => {
+                              hasEditedTemplateRef.current = true;
+                              setTemplateDraft(clamped);
+                              setHasCustomTemplate(true);
+                            }
+                          )
+                        }
+                        placeholder="Write instructions or drop a .md file…"
+                        className="flex-1 min-h-[200px] w-full rounded-[5px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)]/50 p-3 font-mono text-[12px] leading-[18px] text-[var(--text-strong,#161616)] !outline-none focus:bg-[var(--surface-base,#ffffff)] focus:border-neutral-400 focus:ring-2 focus:ring-neutral-900/10 resize-none"
+                      />
+                    ) : (
+                      <div
+                        data-testid="prompt-genie-markdown-preview"
+                        className="flex-1 min-h-[200px] overflow-y-auto rounded-[5px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-3.5"
+                      >
+                        <PromptRefineMarkdownPreview source={templateDraft} />
+                      </div>
+                    )}
+
+                    {formError && (
+                      <p role="alert" className="text-[11px] font-medium text-red-700 shrink-0">
+                        {formError}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Unified Matching Footer */}
+                  <div className="flex items-center justify-between gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4 py-2.5 shrink-0">
+                    <span className="text-[11px] text-[var(--text-muted,#808080)] tabular-nums truncate">
+                      {importedFileLabel ? `${importedFileLabel} · ` : ""}
+                      {templateCharCount.toLocaleString("en-US")} /{" "}
+                      {PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH.toLocaleString("en-US")} chars · ~
+                      {templateTokenEstimate.toLocaleString("en-US")}t
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setEditorMode(null)}
+                        className="rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                      >
+                        Done
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isSaving}
+                        onClick={() => void handleSave()}
+                        className="min-[920px]:hidden rounded-[4px] border-0 bg-neutral-900 px-3 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50 cursor-pointer"
+                      >
+                        {isSaving ? "Saving…" : "Save settings"}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex-1 min-h-0 flex flex-col p-3.5 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 shrink-0">
+                      <input
+                        ref={presetNameInputRef}
+                        type="text"
+                        aria-label="Preset name"
+                        data-testid="prompt-genie-preset-name-input"
+                        value={presetNameDraft}
+                        maxLength={80}
+                        onChange={(e) => setPresetNameDraft(e.target.value)}
+                        placeholder="Preset name"
+                        className="w-full h-8 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[12px] text-[var(--text-strong,#161616)] !outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-900/10"
+                      />
+                      <input
+                        type="text"
+                        aria-label="Short description"
+                        data-testid="prompt-genie-preset-description-input"
+                        value={presetDescriptionDraft}
+                        maxLength={240}
+                        onChange={(e) => setPresetDescriptionDraft(e.target.value)}
+                        placeholder="Short description (optional)"
+                        className="w-full h-8 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[12px] text-[var(--text-strong,#161616)] !outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-900/10"
+                      />
+                    </div>
+
+                    {editorTab === "write" ? (
+                      <textarea
+                        aria-label="Upgrade instruction"
+                        data-testid="prompt-genie-preset-instruction-input"
+                        value={presetInstructionDraft}
+                        onChange={(e) =>
+                          handleControlledTextChange(
+                            e.target.value,
+                            PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH,
+                            setPresetInstructionDraft
+                          )
+                        }
+                        placeholder="Write instructions or drop a .md file…"
+                        className="flex-1 min-h-[180px] w-full rounded-[5px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)]/50 p-3 font-mono text-[12px] leading-[18px] text-[var(--text-strong,#161616)] !outline-none focus:bg-[var(--surface-base,#ffffff)] focus:border-neutral-400 focus:ring-2 focus:ring-neutral-900/10 resize-none"
+                      />
+                    ) : (
+                      <div
+                        data-testid="prompt-genie-markdown-preview"
+                        className="flex-1 min-h-[180px] overflow-y-auto rounded-[5px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-3.5"
+                      >
+                        <PromptRefineMarkdownPreview source={presetInstructionDraft} />
+                      </div>
+                    )}
+
+                    {formError && (
+                      <p role="alert" className="text-[11px] font-medium text-red-700 shrink-0">
+                        {formError}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Unified Matching Footer */}
+                  <div className="flex items-center justify-between gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4 py-2.5 shrink-0">
+                    <span className="text-[11px] text-[var(--text-muted,#808080)] tabular-nums truncate">
+                      {importedFileLabel ? `${importedFileLabel} · ` : ""}
+                      {presetCharCount.toLocaleString("en-US")} /{" "}
+                      {PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH.toLocaleString("en-US")} chars · ~
+                      {presetTokenEstimate.toLocaleString("en-US")}t
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        data-testid="prompt-genie-discard-preset-draft"
+                        onClick={handleDiscardPresetDraft}
+                        className="rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                      >
+                        Discard draft
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="prompt-genie-add-preset"
+                        onClick={handleApplyPresetDraft}
+                        className="rounded-[4px] border-0 bg-neutral-900 px-3 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
+                      >
+                        {editorMode.editingId ? "Update list" : "Add to list"}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </section>
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-5 py-3 shrink-0">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            data-testid="prompt-genie-save-settings"
-            disabled={isSaving}
-            onClick={() => void handleSave()}
-            className="rounded-[4px] border-0 bg-neutral-900 px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors cursor-pointer"
-          >
-            {isSaving ? "Saving…" : "Save settings"}
-          </button>
         </div>
       </div>
     </div>

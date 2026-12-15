@@ -1,6 +1,7 @@
 import React from "react";
 import { Check, ChevronDown, LoaderCircle, Settings2 } from "lucide-react";
 import type { PromptGenieCustomPreset, PromptGeniePresetId } from "@charan-interiors/contracts";
+import { formatPresetPreviewSnippet } from "../state/promptGenieMarkdownImport";
 
 export interface BuiltInPromptGeniePresetOption {
   id: Exclude<PromptGeniePresetId, "custom">;
@@ -234,7 +235,11 @@ export const PromptGenieControl: React.FC<PromptGenieControlProps> = ({
                           {preset.name}
                         </div>
                         <div className="text-[11px] text-[var(--text-weak,#5c5c5c)] leading-[15px] truncate">
-                          {preset.instruction}
+                          {formatPresetPreviewSnippet(
+                            preset.description,
+                            preset.instruction,
+                            preset.name
+                          )}
                         </div>
                       </div>
                       {isActive && (

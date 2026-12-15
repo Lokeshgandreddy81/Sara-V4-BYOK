@@ -40,6 +40,14 @@ test("PromptGenieRequestSchema rejects empty/whitespace drafts, oversized inputs
   assert.equal(
     PromptGenieRequestSchema.safeParse({
       draftPrompt: "refactor auth",
+      customInstruction: "x".repeat(PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH),
+      userTemplateOverride: "y".repeat(PROMPT_GENIE_MAX_TEMPLATE_OVERRIDE_LENGTH),
+    }).success,
+    true
+  );
+  assert.equal(
+    PromptGenieRequestSchema.safeParse({
+      draftPrompt: "refactor auth",
       customInstruction: "x".repeat(PROMPT_GENIE_MAX_CUSTOM_INSTRUCTION_LENGTH + 1),
     }).success,
     false

@@ -57,7 +57,8 @@ export type PromptGenieAction =
 
 export function createInitialPromptGenieState(
   scopeId: string,
-  defaultPresetId: PromptGeniePresetId = "balanced"
+  defaultPresetId: PromptGeniePresetId = "balanced",
+  defaultCustomPresetId: string | null = null
 ): PromptGenieRevisionState {
   return {
     scopeId,
@@ -69,7 +70,7 @@ export function createInitialPromptGenieState(
     appliedPresetId: null,
     appliedPresetLabel: null,
     activePresetId: defaultPresetId,
-    activeCustomPresetId: null,
+    activeCustomPresetId: defaultPresetId === "custom" ? defaultCustomPresetId : null,
     oneOffInstruction: "",
     showingOriginalPreview: false,
     bannerDismissed: false,
