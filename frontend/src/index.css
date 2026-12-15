@@ -3727,6 +3727,12 @@ select:focus-visible,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-200\/60,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-200\/80,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-300,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-t-neutral-100,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-t-neutral-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-b-neutral-100,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-b-neutral-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-l-neutral-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-r-neutral-200,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-slate-200,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-slate-300,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-gray-200,
@@ -3734,11 +3740,28 @@ select:focus-visible,
   border-color: var(--border-weak);
 }
 
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .ring-neutral-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .ring-neutral-300 {
+  --tw-ring-color: var(--border-weak);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .focus\:border-neutral-400:focus,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .focus\:border-neutral-900:focus {
+  border-color: var(--theme-focus-ring);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-black\/5 {
+  background-color: var(--surface-inset);
+}
+
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .divide-neutral-100 > :not(:last-child),
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .divide-neutral-200 > :not(:last-child) {
   border-color: var(--border-weak);
 }
 
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-white:hover,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-black\/\[0\.04\]:hover,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-black\/\[0\.06\]:hover,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-neutral-50:hover,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-neutral-100:hover,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-neutral-100\/80:hover,
@@ -3759,4 +3782,60 @@ select:focus-visible,
   [data-chat-surface="opencode"]
   .placeholder\:text-neutral-500::placeholder {
   color: var(--text-muted);
+}
+
+/* Dark Modern PrismJS syntax highlighting */
+[data-color-scheme="dark"] .assistant-markdown pre code {
+  color: #d4d4d4;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.comment,
+[data-color-scheme="dark"] .assistant-markdown pre .token.prolog,
+[data-color-scheme="dark"] .assistant-markdown pre .token.doctype,
+[data-color-scheme="dark"] .assistant-markdown pre .token.cdata {
+  color: #6a9955;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.punctuation {
+  color: #d4d4d4;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.property,
+[data-color-scheme="dark"] .assistant-markdown pre .token.tag,
+[data-color-scheme="dark"] .assistant-markdown pre .token.boolean,
+[data-color-scheme="dark"] .assistant-markdown pre .token.number,
+[data-color-scheme="dark"] .assistant-markdown pre .token.constant,
+[data-color-scheme="dark"] .assistant-markdown pre .token.symbol {
+  color: #b5cea8;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.selector,
+[data-color-scheme="dark"] .assistant-markdown pre .token.attr-name,
+[data-color-scheme="dark"] .assistant-markdown pre .token.string,
+[data-color-scheme="dark"] .assistant-markdown pre .token.char,
+[data-color-scheme="dark"] .assistant-markdown pre .token.builtin {
+  color: #ce9178;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.operator,
+[data-color-scheme="dark"] .assistant-markdown pre .token.entity,
+[data-color-scheme="dark"] .assistant-markdown pre .token.url {
+  color: #d4d4d4;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.atrule,
+[data-color-scheme="dark"] .assistant-markdown pre .token.attr-value,
+[data-color-scheme="dark"] .assistant-markdown pre .token.keyword {
+  color: #c586c0;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.function,
+[data-color-scheme="dark"] .assistant-markdown pre .token.class-name {
+  color: #dcdcaa;
+}
+
+[data-color-scheme="dark"] .assistant-markdown pre .token.regex,
+[data-color-scheme="dark"] .assistant-markdown pre .token.important,
+[data-color-scheme="dark"] .assistant-markdown pre .token.variable {
+  color: #9cdcfe;
 }
