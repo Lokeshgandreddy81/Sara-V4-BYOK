@@ -104,6 +104,7 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
       "light-modern",
       "light-plus",
       "tokyo-night",
+      "solarized-dark",
     ]) {
       await expect(page.getByTestId(`color-theme-row-${id}`)).toBeVisible();
     }

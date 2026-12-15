@@ -133,6 +133,9 @@ test("ColorThemePicker renders all 5 appearances including right-aligned light t
 
   assert.match(html, /data-testid="color-theme-row-tokyo-night"/);
   assert.match(html, />Tokyo Night<\/span>/);
+
+  assert.match(html, /data-testid="color-theme-row-solarized-dark"/);
+  assert.match(html, />Solarized Dark<\/span>/);
 });
 
 test("keyboard navigation helpers handle ArrowDown, ArrowUp, Home, End, and type-ahead", () => {
@@ -165,4 +168,18 @@ test("ColorThemePicker.tsx contains zero raw hex literals and zero inline color 
     /\bstyle=\{\{[^}]*(color|background|borderColor)\b/i,
     "ColorThemePicker.tsx must not use inline style objects for theme colors"
   );
+});
+
+test("ColorThemePicker renders Zoom size options 75%, 85%, 100%, 110%", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(ColorThemePicker, {
+      selectedThemeId: "dark-modern",
+    })
+  );
+
+  assert.match(html, /aria-label="Zoom size"/);
+  for (const zoom of ["75", "85", "100", "110"]) {
+    assert.match(html, new RegExp(`data-testid="theme-zoom-option-${zoom}"`));
+    assert.match(html, new RegExp(`>${zoom}%<`));
+  }
 });

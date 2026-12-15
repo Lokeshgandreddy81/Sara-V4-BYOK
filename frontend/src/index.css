@@ -3566,6 +3566,16 @@ select:focus-visible,
   --swatch-muted: #565f89;
 }
 
+[data-preview-theme="solarized-dark"] {
+  --swatch-canvas: #00212b;
+  --swatch-base: #002b36;
+  --swatch-raised: #073642;
+  --swatch-accent: #2aa198;
+  --swatch-border: rgba(147, 161, 161, 0.16);
+  --swatch-text: #eee8d5;
+  --swatch-muted: #657b83;
+}
+
 [data-color-scheme="dark"] .assistant-markdown p,
 [data-color-scheme="dark"] .assistant-markdown h1,
 [data-color-scheme="dark"] .assistant-markdown h2,
@@ -3761,6 +3771,62 @@ select:focus-visible,
 [data-color-theme="tokyo-night"] .token.tag,
 [data-color-theme="tokyo-night"] .token.deleted {
   color: #f7768e;
+}
+
+[data-color-theme="solarized-dark"] ::selection {
+  background-color: #005a6f;
+  color: #ffffff;
+}
+
+[data-color-theme="solarized-dark"] .sara-home-wordmark-img {
+  filter: invert(26%) sepia(38%) saturate(850%) hue-rotate(155deg) brightness(92%) contrast(94%);
+}
+
+[data-color-theme="solarized-dark"] .sara-home-wordmark-backing {
+  fill: #073642;
+}
+
+[data-color-theme="solarized-dark"] .token.comment,
+[data-color-theme="solarized-dark"] .token.prolog,
+[data-color-theme="solarized-dark"] .token.doctype,
+[data-color-theme="solarized-dark"] .token.cdata {
+  color: #586e75;
+}
+
+[data-color-theme="solarized-dark"] .token.keyword,
+[data-color-theme="solarized-dark"] .token.atrule,
+[data-color-theme="solarized-dark"] .token.important {
+  color: #859900;
+}
+
+[data-color-theme="solarized-dark"] .token.string,
+[data-color-theme="solarized-dark"] .token.char,
+[data-color-theme="solarized-dark"] .token.attr-value,
+[data-color-theme="solarized-dark"] .token.inserted {
+  color: #2aa198;
+}
+
+[data-color-theme="solarized-dark"] .token.function,
+[data-color-theme="solarized-dark"] .token.method {
+  color: #268bd2;
+}
+
+[data-color-theme="solarized-dark"] .token.class-name,
+[data-color-theme="solarized-dark"] .token.builtin,
+[data-color-theme="solarized-dark"] .token.type-definition {
+  color: #b58900;
+}
+
+[data-color-theme="solarized-dark"] .token.number,
+[data-color-theme="solarized-dark"] .token.boolean,
+[data-color-theme="solarized-dark"] .token.constant {
+  color: #d33682;
+}
+
+[data-color-theme="solarized-dark"] .token.operator,
+[data-color-theme="solarized-dark"] .token.tag,
+[data-color-theme="solarized-dark"] .token.deleted {
+  color: #cb4b16;
 }
 
 [data-color-scheme="dark"] .cool-scrollbar {

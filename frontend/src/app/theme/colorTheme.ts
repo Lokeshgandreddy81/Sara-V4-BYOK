@@ -14,7 +14,8 @@ export type ColorThemeId =
   | "light-visual-studio"
   | "light-modern"
   | "light-plus"
-  | "tokyo-night";
+  | "tokyo-night"
+  | "solarized-dark";
 
 export interface ColorThemeTokens {
   /** Primary page canvas background. */
@@ -101,6 +102,9 @@ export interface PerThemeSettings {
 }
 
 export type ThemeTextScale = "compact" | "default" | "large";
+export type ThemeZoomScale = "75" | "85" | "100" | "110";
+
+export const THEME_ZOOM_SCALES: readonly ThemeZoomScale[] = ["75", "85", "100", "110"];
 
 export interface ColorThemeSnapshot {
   readonly activeThemeId: ColorThemeId;
@@ -108,6 +112,7 @@ export interface ColorThemeSnapshot {
   readonly settingsByTheme: Readonly<Record<string, PerThemeSettings>>;
   readonly systemSync: boolean;
   readonly textScale: ThemeTextScale;
+  readonly zoomScale: ThemeZoomScale;
 }
 
 export const DEFAULT_COLOR_THEME_ID: ColorThemeId = "total-default";
@@ -115,6 +120,7 @@ export const COLOR_THEME_STORAGE_KEY = "sara_color_theme_v1";
 export const COLOR_THEME_SETTINGS_STORAGE_KEY = "sara_color_theme_settings_v1";
 export const COLOR_THEME_SYSTEM_SYNC_KEY = "sara_color_theme_system_sync_v1";
 export const COLOR_THEME_TEXT_SCALE_KEY = "sara_color_theme_text_scale_v1";
+export const COLOR_THEME_ZOOM_SCALE_KEY = "sara_color_theme_zoom_scale_v1";
 
 export const DEFAULT_PER_THEME_SETTINGS: Readonly<PerThemeSettings> = {
   highContrastBorders: false,
@@ -364,6 +370,46 @@ export const COLOR_THEMES: readonly ColorThemeDefinition[] = [
       "--theme-picker-badge-fg": "#c0caf5",
     },
   },
+  {
+    id: "solarized-dark",
+    name: "Solarized Dark",
+    description: "Solarized Dark",
+    scheme: "dark",
+    tokens: {
+      "--theme-bg-canvas": "#00212b",
+      "--theme-fg-default": "#eee8d5",
+      "--surface-base": "#002b36",
+      "--surface-raised": "#073642",
+      "--surface-inset": "#0a4150",
+      "--border-weak": "rgba(147, 161, 161, 0.16)",
+      "--text-strong": "#eee8d5",
+      "--text-weak": "#93a1a1",
+      "--text-muted": "#657b83",
+      "--accent-brand": "#2aa198",
+      "--accent-brand-hover": "#35b8ae",
+      "--theme-focus-ring": "#2aa198",
+      "--theme-code-bg": "#00212b",
+      "--theme-code-border": "#0a4150",
+      "--theme-picker-bg": "#00212b",
+      "--theme-picker-border": "rgba(42, 161, 152, 0.3)",
+      "--theme-picker-row-hover": "rgba(42, 161, 152, 0.1)",
+      "--theme-picker-row-selected-bg": "#005a6f",
+      "--theme-picker-row-selected-border": "#2aa198",
+      "--theme-picker-row-name": "#93a1a1",
+      "--theme-picker-row-selected-name": "#ffffff",
+      "--theme-picker-row-description": "#657b83",
+      "--theme-picker-row-selected-description": "#d3e3e6",
+      "--theme-picker-row-meta": "#657b83",
+      "--theme-picker-gear": "#657b83",
+      "--theme-picker-gear-selected": "#ffffff",
+      "--theme-picker-gear-hover": "#eee8d5",
+      "--theme-picker-gear-hover-bg": "rgba(42, 161, 152, 0.18)",
+      "--theme-picker-popover-bg": "#073642",
+      "--theme-picker-popover-border": "rgba(42, 161, 152, 0.35)",
+      "--theme-picker-badge-bg": "rgba(42, 161, 152, 0.2)",
+      "--theme-picker-badge-fg": "#eee8d5",
+    },
+  },
 ];
 
 const THEME_BY_ID: ReadonlyMap<ColorThemeId, ColorThemeDefinition> = new Map(
@@ -551,6 +597,42 @@ function saveTextScale(
   }
 }
 
+function loadZoomScale(storage: StorageLike | null = getDefaultStorage()): ThemeZoomScale {
+  if (!storage) return "100";
+  try {
+    const raw = storage.getItem(COLOR_THEME_ZOOM_SCALE_KEY);
+    return raw === "75" || raw === "85" || raw === "100" || raw === "110" ? raw : "100";
+  } catch {
+    return "100";
+  }
+}
+
+function saveZoomScale(
+  scale: ThemeZoomScale,
+  storage: StorageLike | null = getDefaultStorage()
+): void {
+  if (!storage) return;
+  try {
+    storage.setItem(COLOR_THEME_ZOOM_SCALE_KEY, scale);
+  } catch {
+    // Ignore storage errors cleanly.
+  }
+}
+
+function resolveZoomCssValue(scale: ThemeZoomScale): string {
+  switch (scale) {
+    case "75":
+      return "0.75";
+    case "85":
+      return "0.85";
+    case "110":
+      return "1.1";
+    case "100":
+    default:
+      return "1";
+  }
+}
+
 function resolveSystemThemeId(): ColorThemeId {
   if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
     return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -563,7 +645,8 @@ function resolveSystemThemeId(): ColorThemeId {
 export function applyColorThemeToDocument(
   themeId: ColorThemeId,
   settings?: PerThemeSettings,
-  textScale: ThemeTextScale = currentSnapshot?.textScale ?? "default"
+  textScale: ThemeTextScale = currentSnapshot?.textScale ?? "default",
+  zoomScale: ThemeZoomScale = currentSnapshot?.zoomScale ?? "100"
 ): ColorThemeDefinition {
   const theme = resolveColorTheme(themeId);
   if (typeof document === "undefined" || !document.documentElement) {
@@ -571,6 +654,8 @@ export function applyColorThemeToDocument(
   }
   applyColorThemeToElement(document.documentElement, theme.id, settings);
   document.documentElement.setAttribute("data-text-scale", textScale);
+  document.documentElement.setAttribute("data-zoom-scale", zoomScale);
+  document.documentElement.style.zoom = resolveZoomCssValue(zoomScale);
   const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaThemeColor) {
     metaThemeColor.content = theme.tokens["--theme-bg-canvas"];
@@ -585,6 +670,7 @@ const listeners = new Set<ThemeListener>();
 function createInitialSnapshot(): ColorThemeSnapshot {
   const systemSync = loadSystemSync();
   const textScale = loadTextScale();
+  const zoomScale = loadZoomScale();
   const activeThemeId = systemSync ? resolveSystemThemeId() : loadPersistedColorThemeId();
   const settingsByTheme = loadPersistedThemeSettings();
   return {
@@ -593,6 +679,7 @@ function createInitialSnapshot(): ColorThemeSnapshot {
     settingsByTheme,
     systemSync,
     textScale,
+    zoomScale,
   };
 }
 
@@ -621,7 +708,8 @@ function ensureSystemMediaSubscription() {
     applyColorThemeToDocument(
       nextTheme.id,
       currentSnapshot.settingsByTheme[nextTheme.id],
-      currentSnapshot.textScale
+      currentSnapshot.textScale,
+      currentSnapshot.zoomScale
     );
     notifyListeners();
   };
@@ -658,6 +746,7 @@ export function initializeColorTheme(
 ): ColorThemeDefinition {
   const systemSync = loadSystemSync(storage);
   const textScale = loadTextScale(storage);
+  const zoomScale = loadZoomScale(storage);
   const activeThemeId = systemSync ? resolveSystemThemeId() : loadPersistedColorThemeId(storage);
   const settingsByTheme = loadPersistedThemeSettings(storage);
   const activeTheme = resolveColorTheme(activeThemeId);
@@ -667,9 +756,10 @@ export function initializeColorTheme(
     settingsByTheme,
     systemSync,
     textScale,
+    zoomScale,
   };
   ensureSystemMediaSubscription();
-  applyColorThemeToDocument(activeTheme.id, settingsByTheme[activeTheme.id], textScale);
+  applyColorThemeToDocument(activeTheme.id, settingsByTheme[activeTheme.id], textScale, zoomScale);
   notifyListeners();
   return activeTheme;
 }
@@ -736,6 +826,26 @@ export function setColorThemeTextScale(
   applyColorThemeToDocument(
     currentSnapshot.activeThemeId,
     currentSnapshot.settingsByTheme[currentSnapshot.activeThemeId],
+    scale,
+    currentSnapshot.zoomScale
+  );
+  notifyListeners();
+  return scale;
+}
+
+export function setColorThemeZoomScale(
+  scale: ThemeZoomScale,
+  storage: StorageLike | null = getDefaultStorage()
+): ThemeZoomScale {
+  saveZoomScale(scale, storage);
+  currentSnapshot = {
+    ...currentSnapshot,
+    zoomScale: scale,
+  };
+  applyColorThemeToDocument(
+    currentSnapshot.activeThemeId,
+    currentSnapshot.settingsByTheme[currentSnapshot.activeThemeId],
+    currentSnapshot.textScale,
     scale
   );
   notifyListeners();

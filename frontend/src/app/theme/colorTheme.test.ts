@@ -5,6 +5,7 @@ import {
   COLOR_THEMES,
   COLOR_THEME_STORAGE_KEY,
   COLOR_THEME_TOKEN_KEYS,
+  COLOR_THEME_ZOOM_SCALE_KEY,
   DEFAULT_COLOR_THEME_ID,
   applyColorThemeToElement,
   getColorThemeSnapshot,
@@ -14,6 +15,7 @@ import {
   resetPerThemeSettings,
   resolveColorTheme,
   setActiveColorTheme,
+  setColorThemeZoomScale,
   subscribeColorTheme,
   updatePerThemeSettings,
   type StorageLike,
@@ -158,8 +160,8 @@ test("Per-theme settings persist independently and reset cleanly", () => {
   });
 });
 
-test("Catalog contains all 6 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
-  assert.equal(COLOR_THEMES.length, 6);
+test("Catalog contains all 7 Antigravity appearances with distinct palettes and exact screenshot tokens", () => {
+  assert.equal(COLOR_THEMES.length, 7);
   assert.deepEqual(
     COLOR_THEMES.map((t) => t.id),
     [
@@ -169,6 +171,7 @@ test("Catalog contains all 6 Antigravity appearances with distinct palettes and 
       "light-modern",
       "light-plus",
       "tokyo-night",
+      "solarized-dark",
     ]
   );
 
@@ -201,9 +204,17 @@ test("Catalog contains all 6 Antigravity appearances with distinct palettes and 
   assert.equal(tokyoNight.tokens["--surface-base"], "#1a1b26");
   assert.equal(tokyoNight.tokens["--accent-brand"], "#7aa2f7");
 
-  // All 6 appearances have distinct canvas colors
+  const solarizedDark = resolveColorTheme("solarized-dark");
+  assert.equal(solarizedDark.name, "Solarized Dark");
+  assert.equal(solarizedDark.description, "Solarized Dark");
+  assert.equal(solarizedDark.scheme, "dark");
+  assert.equal(solarizedDark.tokens["--theme-bg-canvas"], "#00212b");
+  assert.equal(solarizedDark.tokens["--surface-base"], "#002b36");
+  assert.equal(solarizedDark.tokens["--accent-brand"], "#2aa198");
+
+  // All 7 appearances have distinct canvas colors
   const canvases = new Set(COLOR_THEMES.map((t) => t.tokens["--theme-bg-canvas"]));
-  assert.equal(canvases.size, 6);
+  assert.equal(canvases.size, 7);
 
   // Each screenshot appearance reproduces the measured reference picker & accent values
   for (const theme of [vsLight, lightModern, lightPlus]) {
@@ -232,6 +243,8 @@ test("Catalog contains all 6 Antigravity appearances with distinct palettes and 
   assert.equal(initializeColorTheme(storage).id, "total-default");
   setActiveColorTheme("tokyo-night", storage);
   assert.equal(initializeColorTheme(storage).id, "tokyo-night");
+  setActiveColorTheme("solarized-dark", storage);
+  assert.equal(initializeColorTheme(storage).id, "solarized-dark");
   assert.equal(setActiveColorTheme("dark-modern", storage).id, "dark-modern");
 });
 
@@ -258,4 +271,23 @@ test("index.html pre-paint bootstrap stays in sync with every built-in theme", (
     );
   }
   assert.equal(lightIds.size + darkIds.size, COLOR_THEMES.length, "no stale theme entries");
+});
+
+test("zoomScale defaults to 100, persists across reload, and ignores invalid values", () => {
+  const storage = createMemoryStorage();
+  initializeColorTheme(storage);
+  assert.equal(getColorThemeSnapshot().zoomScale, "100");
+
+  for (const zoom of ["75", "85", "110", "100"] as const) {
+    setColorThemeZoomScale(zoom, storage);
+    assert.equal(storage.getItem(COLOR_THEME_ZOOM_SCALE_KEY), zoom);
+    assert.equal(getColorThemeSnapshot().zoomScale, zoom);
+
+    initializeColorTheme(storage);
+    assert.equal(getColorThemeSnapshot().zoomScale, zoom);
+  }
+
+  storage.setItem(COLOR_THEME_ZOOM_SCALE_KEY, "999");
+  initializeColorTheme(storage);
+  assert.equal(getColorThemeSnapshot().zoomScale, "100");
 });
