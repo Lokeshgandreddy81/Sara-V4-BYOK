@@ -3489,6 +3489,10 @@ select:focus-visible,
   filter: invert(93%);
 }
 
+[data-color-scheme="dark"] .sara-monochrome-dark-logo {
+  filter: invert(92%);
+}
+
 [data-color-scheme="dark"] .assistant-markdown p,
 [data-color-scheme="dark"] .assistant-markdown h1,
 [data-color-scheme="dark"] .assistant-markdown h2,
