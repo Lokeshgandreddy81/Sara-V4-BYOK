@@ -527,12 +527,12 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
     <RoadmapSplitLayout
       positioning={mode === "modal" ? "fixed" : "relative"}
       mainClassName="overflow-hidden select-none"
-      className={`text-neutral-900 ${mode === "modal" ? "z-50" : ""}`}
+      className={`text-[var(--text-strong)] ${mode === "modal" ? "z-50" : ""}`}
       inspector={inspectorProps}
     >
       {/* Pure Native Scrollable Roadmap Viewport */}
       <div
-        className="flex-1 w-full h-full overflow-y-auto overflow-x-auto min-h-0 bg-[#FFFFFF] no-native-scrollbar no-scrollbar"
+        className="flex-1 w-full h-full overflow-y-auto overflow-x-auto min-h-0 bg-[var(--surface-base)] no-native-scrollbar no-scrollbar"
         onClick={() => setSelectedTopic(null)}
       >
         <div
@@ -543,7 +543,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
             <button
               type="button"
               onClick={() => setIsExploreOpen(true)}
-              className="absolute z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full border-0 bg-neutral-100 hover:bg-neutral-200 text-[11px] font-medium text-neutral-900 transition-colors cursor-pointer"
+              className="absolute z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full border-0 bg-[var(--surface-raised)] hover:bg-[var(--surface-inset)] text-[11px] font-medium text-[var(--text-strong)] transition-colors cursor-pointer"
               style={{
                 top: "5%",
                 right: "0px",
@@ -571,7 +571,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
                 markerHeight="7"
                 orient="auto"
               >
-                <path d="M 0 1 L 9 5 L 0 9 z" fill="#171717" />
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--text-strong)" />
               </marker>
             </defs>
 
@@ -582,7 +582,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
                 y1={layout.headerBottomY}
                 x2={layout.centerX}
                 y2={layout.firstMilestoneY}
-                stroke="#737373"
+                stroke="var(--text-muted)"
                 strokeWidth="2.5"
                 strokeDasharray="4 4"
               />
@@ -596,7 +596,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
                 y1={bb.y1}
                 x2={bb.x2}
                 y2={bb.y2}
-                stroke="#171717"
+                stroke="var(--text-strong)"
                 strokeWidth="3"
                 markerEnd={bb.hasArrow ? "url(#roadmap-spine-arrow)" : undefined}
               />
@@ -613,7 +613,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
                 <path
                   key={br.id}
                   d={d}
-                  stroke={br.isCompleted ? "#171717" : "#a3a3a3"}
+                  stroke={br.isCompleted ? "var(--text-strong)" : "var(--text-muted)"}
                   strokeWidth="2"
                   strokeDasharray="4 4"
                   fill="none"
@@ -627,21 +627,21 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
             ref={headerRef}
             className="w-[680px] flex flex-col items-center text-center select-none pt-2 pb-3 gap-2.5"
           >
-            <h1 className="text-xl md:text-2xl font-normal text-neutral-900 tracking-tight font-serif leading-snug break-words max-w-[620px]">
+            <h1 className="text-xl md:text-2xl font-normal text-[var(--text-strong)] tracking-tight font-serif leading-snug break-words max-w-[620px]">
               {docTitle}
             </h1>
 
             {graph.totalChapters > 0 && (
               <div className="flex flex-col items-center gap-1.5 w-full max-w-[340px]">
-                <div className="flex items-center justify-between w-full text-[11px] text-neutral-500 font-mono tabular-nums">
+                <div className="flex items-center justify-between w-full text-[11px] text-[var(--text-muted)] font-mono tabular-nums">
                   <span>
                     {graph.totalCompleted} of {graph.totalChapters} completed
                   </span>
                   <span>{graph.progressPercent}%</span>
                 </div>
-                <div className="w-full h-1 bg-neutral-100 rounded-full overflow-hidden">
+                <div className="w-full h-1 bg-[var(--surface-inset)] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-neutral-900 rounded-full transition-all duration-300 ease-out"
+                    className="h-full bg-[var(--text-strong)] rounded-full transition-all duration-300 ease-out"
                     style={{ width: `${graph.progressPercent}%` }}
                   />
                 </div>
@@ -652,7 +652,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
             <div
               role="tablist"
               aria-label="Filter chapters by status"
-              className="flex items-center p-0.5 rounded-lg bg-neutral-100 mt-0.5 border-0"
+              className="flex items-center p-0.5 rounded-lg bg-[var(--surface-inset)] mt-0.5 border-0"
             >
               {(
                 [
@@ -678,8 +678,8 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
                     onClick={() => setFilterStatus(id)}
                     className={`px-2.5 py-1 text-[11px] rounded-md transition-all duration-150 cursor-pointer border-0 ${
                       active
-                        ? "bg-neutral-900 text-white font-medium shadow-none"
-                        : "text-neutral-500 hover:text-neutral-900 font-normal"
+                        ? "bg-[var(--text-strong)] text-[var(--surface-base)] font-medium shadow-none"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-strong)] font-normal"
                     }`}
                   >
                     {label}

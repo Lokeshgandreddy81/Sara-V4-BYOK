@@ -78,7 +78,7 @@ export const RoadmapSplitLayout: React.FC<RoadmapSplitLayoutProps> = ({
     <div
       ref={containerRef}
       style={{ "--roadmap-inspector-width": `${inspectorWidth}px` } as React.CSSProperties}
-      className={`roadmap-preview-split ${rootPositionClass} flex overflow-hidden bg-white font-sans text-neutral-900 animate-in fade-in duration-150 ${
+      className={`roadmap-preview-split ${rootPositionClass} flex overflow-hidden bg-[var(--surface-base)] font-sans text-[var(--text-strong)] animate-in fade-in duration-150 ${
         inspector ? "has-roadmap-inspector" : ""
       } ${className}`}
     >
