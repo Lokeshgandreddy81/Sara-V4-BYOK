@@ -3653,11 +3653,13 @@ select:focus-visible,
 }
 
 [data-theme-high-contrast-borders="true"][data-color-scheme="dark"] {
-  --border-weak: rgba(255, 255, 255, 0.28);
+  --border-weak: rgba(255, 255, 255, 0.28) !important;
+  --theme-picker-border: rgba(255, 255, 255, 0.32) !important;
 }
 
 [data-theme-high-contrast-borders="true"][data-color-scheme="light"] {
-  --border-weak: rgba(0, 0, 0, 0.26);
+  --border-weak: rgba(0, 0, 0, 0.26) !important;
+  --theme-picker-border: rgba(0, 0, 0, 0.28) !important;
 }
 
 [data-theme-high-contrast-borders="true"] [data-color-theme-picker-root="true"] {
