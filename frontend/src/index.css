@@ -3485,8 +3485,12 @@ select:focus-visible,
 }
 
 /* Color Theme System: dark-mode typography & per-theme accessibility preferences */
-[data-color-scheme="dark"] .sara-home-wordmark-img {
+[data-color-scheme="light"] .sara-home-wordmark-img {
   filter: invert(93%);
+}
+
+[data-color-scheme="dark"] .sara-home-wordmark-img {
+  filter: invert(24%);
 }
 
 [data-color-scheme="dark"] .sara-monochrome-dark-logo {
