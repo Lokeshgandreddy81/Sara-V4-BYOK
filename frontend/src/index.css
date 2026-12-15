@@ -3611,7 +3611,10 @@ select:focus-visible,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/50,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/60,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/70,
-[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/80 {
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/80,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-slate-50,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-gray-50,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-zinc-50 {
   background-color: var(--surface-raised);
 }
 
@@ -3621,7 +3624,11 @@ select:focus-visible,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-100\/70,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-100\/80,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-200,
-[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-200\/70 {
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-200\/70,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-slate-100,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-slate-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-gray-100,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-zinc-100 {
   background-color: var(--surface-inset);
 }
 
@@ -3640,23 +3647,43 @@ select:focus-visible,
 
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-950,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-900,
-[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-800 {
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-800,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-slate-950,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-slate-900,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-slate-800,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-gray-900,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-zinc-900 {
   color: var(--text-strong);
 }
 
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-700,
-[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-600 {
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-600,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-slate-700,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-slate-600,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-gray-700,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-gray-600,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-zinc-600 {
   color: var(--text-weak);
 }
 
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-500,
-[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-400 {
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-400,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-slate-500,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-slate-400,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-gray-500,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-zinc-500 {
   color: var(--text-muted);
 }
 
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-100,
 [data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-200,
-[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-300 {
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-200\/60,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-200\/80,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-300,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-slate-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-slate-300,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-gray-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-zinc-200 {
   border-color: var(--border-weak);
 }
 

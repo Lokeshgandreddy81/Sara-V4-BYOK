@@ -260,6 +260,7 @@ export function ModelCatalogModal({
 
   const modalContent = (
     <div
+      data-chat-surface="opencode"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in duration-150"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();

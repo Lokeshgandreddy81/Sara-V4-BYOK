@@ -107,6 +107,7 @@ export const CustomInstructionsModal: React.FC<CustomInstructionsModalProps> = (
 
   return createPortal(
     <div
+      data-chat-surface="opencode"
       className="fixed inset-0 z-[130] flex items-center justify-center bg-neutral-950/40 p-4 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={onClose}
     >

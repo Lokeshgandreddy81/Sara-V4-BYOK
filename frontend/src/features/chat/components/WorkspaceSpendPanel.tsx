@@ -60,6 +60,7 @@ export const WorkspaceSpendPanel: React.FC<WorkspaceSpendPanelProps> = ({
 
   const modalContent = open ? (
     <div
+      data-chat-surface="opencode"
       role="dialog"
       aria-modal="true"
       aria-label="Workspace spend"

@@ -239,6 +239,7 @@ function TeamPresetEditorModal({
 }) {
   const modalNode = (
     <div
+      data-chat-surface="opencode"
       role="dialog"
       aria-modal="true"
       aria-label={draft.editingId ? "Edit team preset" : "New team preset"}
@@ -536,7 +537,7 @@ function TeamPresetEditorModal({
             type="submit"
             data-testid="team-preset-save"
             disabled={busy}
-            className="h-8 cursor-pointer rounded-[4px] border-0 bg-[var(--text-strong,#171717)] px-4 text-[12px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
+            className="h-8 cursor-pointer rounded-[4px] border-0 bg-[var(--text-strong,#171717)] px-4 text-[12px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 disabled:opacity-50"
           >
             {draft.editingId ? "Update team" : "Save team"}
           </button>

@@ -105,6 +105,7 @@ const AttachmentSidePreviewPanel: React.FC<AttachmentSidePreviewPanelProps> = ({
 
   return createPortal(
     <aside
+      data-chat-surface="opencode"
       role="dialog"
       aria-modal="false"
       aria-label={`Preview ${file.name}`}
@@ -203,7 +204,7 @@ export const ComposerAttachments: React.FC<ComposerAttachmentsProps> = ({
           return (
             <div
               key={file.id}
-              className="group/chip relative inline-flex w-[184px] max-w-full shrink-0 flex-col rounded-lg border border-[var(--border-weak,#e5e5e5)] bg-[var(--surface-inset,#f5f5f5)] px-3 py-2 text-left transition-colors hover:bg-[#eeeeee]"
+              className="group/chip relative inline-flex w-[184px] max-w-full shrink-0 flex-col rounded-lg border border-[var(--border-weak,#e5e5e5)] bg-[var(--surface-inset,#f5f5f5)] px-3 py-2 text-left transition-colors hover:bg-[var(--surface-raised,#eeeeee)]"
             >
               <button
                 type="button"

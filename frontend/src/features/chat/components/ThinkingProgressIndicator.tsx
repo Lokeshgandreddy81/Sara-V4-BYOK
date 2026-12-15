@@ -143,7 +143,7 @@ export function ThinkingProgressIndicator({
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="flex h-8 w-8 items-center justify-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[#e8e8e8] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-raised,#e8e8e8)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
             aria-expanded={isExpanded}
             aria-label={isExpanded ? "Collapse tasks" : "Expand tasks"}
             title={isExpanded ? "Collapse tasks" : "Expand tasks"}
