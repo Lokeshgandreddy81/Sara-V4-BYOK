@@ -59,7 +59,7 @@ export const RoadmapStickyHeader: React.FC<RoadmapStickyHeaderProps> = ({
         {summary.total > 0 && (
           <div
             data-testid="roadmap-progress-pill"
-            className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-[#f2f2f2] px-2.5 text-[12px] font-[530] leading-4 tracking-[-0.04px] text-[#161616] tabular-nums"
+            className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[12px] font-[530] leading-4 tracking-[-0.04px] text-[var(--text-strong,#161616)] tabular-nums"
             title={`${summary.completed} done, ${summary.inProgress} in progress, ${summary.todo} remaining`}
           >
             <svg
@@ -85,7 +85,7 @@ export const RoadmapStickyHeader: React.FC<RoadmapStickyHeaderProps> = ({
             <span>
               {summary.completed}/{effectiveTotal}
             </span>
-            <span className="font-[440] text-[#5c5c5c]">{percentText}</span>
+            <span className="font-[440] text-[var(--text-weak,#5c5c5c)]">{percentText}</span>
           </div>
         )}
         <span className="hidden items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-wider text-neutral-400 md:inline-flex">

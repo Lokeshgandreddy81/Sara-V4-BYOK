@@ -202,18 +202,18 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
         >
           <div
             data-component="task-tool-surface"
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[#f2f2f2] px-3 py-2 transition-colors group-hover:bg-[#eaeaea]"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 transition-colors group-hover:bg-[var(--surface-raised,#eaeaea)]"
           >
-            <span className="shrink-0 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[#161616]">
+            <span className="shrink-0 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]">
               Explain & trade-offs
             </span>
-            <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[#5c5c5c]">
+            <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]">
               Mental model & pitfalls
             </span>
           </div>
           <div
             data-component="task-tool-action"
-            className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[#808080] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
+            className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
           >
             <ChevronRight size={13} aria-hidden="true" />
           </div>
@@ -228,18 +228,18 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
         >
           <div
             data-component="task-tool-surface"
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[#f2f2f2] px-3 py-2 transition-colors group-hover:bg-[#eaeaea]"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 transition-colors group-hover:bg-[var(--surface-raised,#eaeaea)]"
           >
-            <span className="shrink-0 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[#161616]">
+            <span className="shrink-0 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]">
               Mastery check
             </span>
-            <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[#5c5c5c]">
+            <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]">
               3-question diagnostic quiz
             </span>
           </div>
           <div
             data-component="task-tool-action"
-            className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[#808080] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
+            className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
           >
             <ChevronRight size={13} aria-hidden="true" />
           </div>
@@ -252,7 +252,7 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
           role="status"
           aria-live="polite"
           data-component="task-tool-delegating"
-          className="flex h-9 items-center justify-between gap-2 rounded-[8px] bg-[#f2f2f2] px-3 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[#161616]"
+          className="flex h-9 items-center justify-between gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]"
         >
           <div className="flex min-w-0 items-center gap-2">
             <SubagentProgressIndicator testId="roadmap-tutor-spinner" />
@@ -287,14 +287,14 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
       {quizQuestions.length > 0 && (
         <div
           data-testid="roadmap-mastery-quiz"
-          className="space-y-3 rounded-[8px] border border-neutral-200/80 bg-[#fafafa] p-3.5"
+          className="space-y-3 rounded-[8px] border border-neutral-200/80 bg-[var(--surface-raised,#fafafa)] p-3.5"
         >
           <div className="flex items-center justify-between border-b border-neutral-200/70 pb-2 text-[11px] font-medium text-neutral-500 tabular-nums">
             <span>
               Mastery check · {answeredCount}/{quizQuestions.length} answered
             </span>
             {answeredCount === quizQuestions.length && (
-              <span className="font-[530] text-[#161616]">
+              <span className="font-[530] text-[var(--text-strong,#161616)]">
                 Score {correctCount}/{quizQuestions.length}
               </span>
             )}
@@ -306,7 +306,7 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
               const hasAnswered = typeof chosen === "number";
               return (
                 <div key={question.id} className="space-y-1.5">
-                  <p className="text-[13px] font-[530] leading-5 text-[#161616]">
+                  <p className="text-[13px] font-[530] leading-5 text-[var(--text-strong,#161616)]">
                     <span className="mr-1.5 text-neutral-400 tabular-nums">{qIndex + 1}.</span>
                     {question.question}
                   </p>
@@ -316,7 +316,7 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
                       const isCorrect = optIndex === question.correctIndex;
                       const letter = String.fromCharCode(65 + optIndex);
                       const stateClass = !hasAnswered
-                        ? "bg-white text-[#161616] ring-1 ring-neutral-200/80 hover:bg-[#f2f2f2]"
+                        ? "bg-white text-[var(--text-strong,#161616)] ring-1 ring-neutral-200/80 hover:bg-[var(--surface-inset,#f2f2f2)]"
                         : isCorrect
                           ? "bg-emerald-50 text-emerald-900 ring-1 ring-emerald-300"
                           : isChosen
@@ -377,7 +377,7 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
       {reply && quizQuestions.length === 0 && (mode !== "quiz" || !isStreaming) && (
         <div
           data-testid="roadmap-tutor-reply"
-          className="space-y-2.5 rounded-[8px] border border-neutral-200/80 bg-[#fafafa] px-3.5 py-3 text-[13px] leading-6 text-neutral-800"
+          className="space-y-2.5 rounded-[8px] border border-neutral-200/80 bg-[var(--surface-raised,#fafafa)] px-3.5 py-3 text-[13px] leading-6 text-neutral-800"
         >
           <AssistantResponse content={reply} isStreaming={isStreaming} showSpeechPlayback={false} />
           {!isStreaming && (

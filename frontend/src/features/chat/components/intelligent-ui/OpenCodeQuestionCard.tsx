@@ -168,7 +168,11 @@ export const OpenCodeQuestionProgress: React.FC<OpenCodeQuestionProgressProps> =
             <span
               aria-hidden="true"
               className={`h-[2px] w-[14px] transition-colors ${
-                active ? "bg-[#5c5c5c]" : answered ? "bg-[#3b5cf6]" : "bg-[#dbdbdb]"
+                active
+                  ? "bg-[var(--text-weak,#5c5c5c)]"
+                  : answered
+                    ? "bg-[var(--accent-brand,#3b5cf6)]"
+                    : "bg-[var(--border-weak,#dbdbdb)]"
               }`}
             />
           </button>
@@ -179,10 +183,10 @@ export const OpenCodeQuestionProgress: React.FC<OpenCodeQuestionProgressProps> =
 };
 
 export const OPENCODE_QUESTION_GHOST_BTN =
-  "inline-flex items-center justify-center rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-[13px] font-[530] text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex items-center justify-center rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-[13px] font-[530] text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] disabled:cursor-not-allowed disabled:opacity-45";
 
 export const OPENCODE_QUESTION_NEUTRAL_BTN =
-  "inline-flex items-center justify-center rounded-[6px] border-0 bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[13px] font-[530] text-[var(--text-strong,#161616)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_1px_1.5px_0_rgba(0,0,0,0.10)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] disabled:cursor-not-allowed disabled:bg-[var(--surface-inset,#f2f2f2)] disabled:text-[var(--text-muted,#808080)] disabled:shadow-none";
+  "inline-flex items-center justify-center rounded-[6px] border-0 bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[13px] font-[530] text-[var(--text-strong,#161616)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_1px_1.5px_0_rgba(0,0,0,0.10)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] disabled:cursor-not-allowed disabled:bg-[var(--surface-inset,#f2f2f2)] disabled:text-[var(--text-muted,#808080)] disabled:shadow-none";
 
 export const OPENCODE_QUESTION_CONTRAST_BTN =
-  "inline-flex items-center justify-center rounded-[6px] border-0 bg-[#242424] px-3 py-1.5 text-[13px] font-[530] text-white shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_1px_1.5px_0_rgba(0,0,0,0.10)] transition-colors hover:bg-[#161616] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] disabled:cursor-not-allowed disabled:bg-[var(--surface-inset,#f2f2f2)] disabled:text-[var(--text-muted,#808080)] disabled:shadow-none";
+  "inline-flex items-center justify-center rounded-[6px] border-0 bg-[var(--text-strong,#242424)] px-3 py-1.5 text-[13px] font-[530] text-[var(--surface-base,#ffffff)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_1px_1.5px_0_rgba(0,0,0,0.10)] transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] disabled:cursor-not-allowed disabled:bg-[var(--surface-inset,#f2f2f2)] disabled:text-[var(--text-muted,#808080)] disabled:shadow-none";

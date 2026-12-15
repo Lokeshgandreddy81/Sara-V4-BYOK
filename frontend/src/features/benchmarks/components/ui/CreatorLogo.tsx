@@ -25,6 +25,12 @@ export const CreatorLogo: React.FC<CreatorLogoProps> = ({
   const label = title || getCreatorName(creator as string);
   const accentColor = getCreatorColor(creator as string);
 
+  const isMonochromeDarkSvg =
+    Boolean(logoUrl) &&
+    (logoUrl!.endsWith("/openai.svg") ||
+      logoUrl!.endsWith("/github.svg") ||
+      logoUrl!.endsWith("/ollama.svg"));
+
   const renderContent = () => {
     if (logoUrl && !imgError) {
       return (
@@ -36,7 +42,9 @@ export const CreatorLogo: React.FC<CreatorLogoProps> = ({
           loading="lazy"
           decoding="async"
           onError={() => setImgError(true)}
-          className="object-contain shrink-0 select-none rounded-[4px]"
+          className={`object-contain shrink-0 select-none rounded-[4px] ${
+            isMonochromeDarkSvg ? "sara-monochrome-dark-logo" : ""
+          }`}
           style={{ width: size, height: size, maxWidth: size, maxHeight: size }}
         />
       );

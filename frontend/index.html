@@ -122,8 +122,11 @@
           root.style.setProperty("--theme-bg-canvas", bg);
           root.style.setProperty("color-scheme", scheme);
         } catch (_e) {
-          document.documentElement.setAttribute("data-color-theme", "dark-modern");
-          document.documentElement.setAttribute("data-color-scheme", "dark");
+          var fallbackRoot = document.documentElement;
+          fallbackRoot.setAttribute("data-color-theme", "dark-modern");
+          fallbackRoot.setAttribute("data-color-scheme", "dark");
+          fallbackRoot.style.setProperty("--theme-bg-canvas", "#181818");
+          fallbackRoot.style.setProperty("color-scheme", "dark");
         }
       })();
     </script>

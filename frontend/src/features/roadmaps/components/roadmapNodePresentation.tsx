@@ -101,7 +101,7 @@ export function getCatalogNodeStateClasses(
     return `border-neutral-200 bg-neutral-50 text-neutral-500 ${selectedRing}`;
   }
   if (status === "in_progress") {
-    return `border-neutral-400 bg-[#f2f2f2] text-neutral-950 ${selectedRing}`;
+    return `border-neutral-400 bg-[var(--surface-inset,#f2f2f2)] text-neutral-950 ${selectedRing}`;
   }
   if (status === "skipped") {
     return `border-dashed border-neutral-300 bg-white text-neutral-400 opacity-70 ${selectedRing}`;

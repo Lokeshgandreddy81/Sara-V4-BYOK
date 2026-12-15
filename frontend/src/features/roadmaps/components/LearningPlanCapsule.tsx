@@ -73,7 +73,7 @@ export const LearningPlanCapsule: React.FC<LearningPlanCapsuleProps> = ({
                   setIsOpen(false);
                   onOpenPlan();
                 }}
-                className="cursor-pointer rounded px-1.5 py-0.5 text-[11px] font-medium text-neutral-600 transition-colors hover:bg-[#f2f2f2] hover:text-neutral-950"
+                className="cursor-pointer rounded px-1.5 py-0.5 text-[11px] font-medium text-neutral-600 transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-neutral-950"
               >
                 View plan
               </button>
@@ -90,7 +90,7 @@ export const LearningPlanCapsule: React.FC<LearningPlanCapsuleProps> = ({
                         setIsOpen(false);
                         onJumpToTopic(item.roadmapId, item.nodeId);
                       }}
-                      className="group flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-3 rounded-[6px] px-2 py-1.5 text-left transition-colors hover:bg-[#f2f2f2] focus-visible:bg-[#f2f2f2] focus-visible:outline-none [@media(hover:none)]:min-h-11"
+                      className="group flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-3 rounded-[6px] px-2 py-1.5 text-left transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none [@media(hover:none)]:min-h-11"
                     >
                       <span
                         aria-hidden="true"
@@ -104,13 +104,13 @@ export const LearningPlanCapsule: React.FC<LearningPlanCapsuleProps> = ({
                           <span className="h-1.5 w-1.5 rounded-full bg-neutral-900" />
                         )}
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[#161616]">
+                      <span className="min-w-0 flex-1 truncate text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]">
                         {item.title}
                       </span>
-                      <span className="max-w-[38%] shrink-0 truncate text-[12px] font-[440] leading-5 tracking-[-0.04px] text-[#5c5c5c]">
+                      <span className="max-w-[38%] shrink-0 truncate text-[12px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]">
                         {item.roadmapTitle}
                       </span>
-                      <span className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[#808080] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:w-3.5 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:w-3.5 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:w-3.5 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100">
+                      <span className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:w-3.5 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:w-3.5 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:w-3.5 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100">
                         <ChevronRight size={13} aria-hidden="true" />
                       </span>
                     </button>
@@ -132,7 +132,7 @@ export const LearningPlanCapsule: React.FC<LearningPlanCapsuleProps> = ({
           aria-haspopup="dialog"
           data-testid="learning-plan-capsule-trigger"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="inline-flex h-8 max-w-full cursor-pointer items-center gap-2 rounded-[8px] border-0 bg-[#f2f2f2] px-2.5 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[#161616] shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-colors hover:bg-[#eaeaea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
+          className="inline-flex h-8 max-w-full cursor-pointer items-center gap-2 rounded-[8px] border-0 bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)] shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-colors hover:bg-[var(--surface-raised,#eaeaea)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
         >
           <svg
             width="16"
@@ -155,14 +155,14 @@ export const LearningPlanCapsule: React.FC<LearningPlanCapsuleProps> = ({
             />
           </svg>
           <span className="truncate">{primaryTrack ? primaryTrack.title : "My plan"}</span>
-          <span className="shrink-0 text-[12px] font-[440] text-[#5c5c5c] tabular-nums">
+          <span className="shrink-0 text-[12px] font-[440] text-[var(--text-weak,#5c5c5c)] tabular-nums">
             {overview.completedTopics}/{effectiveTopics} ·{" "}
             {formatRoadmapPercent(overview.completedTopics, overview.percent)}
           </span>
           <ChevronUp
             size={13}
             aria-hidden="true"
-            className={`shrink-0 text-[#5c5c5c] transition-transform duration-150 ${
+            className={`shrink-0 text-[var(--text-weak,#5c5c5c)] transition-transform duration-150 ${
               isOpen ? "rotate-180" : ""
             }`}
           />

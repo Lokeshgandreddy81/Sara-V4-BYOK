@@ -1133,13 +1133,13 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
         {syncError && (
           <div
             role="alert"
-            className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200/60 bg-amber-50/60 px-4 py-3 text-sm text-amber-900"
+            className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-4 py-3 text-sm text-[var(--text-strong)]"
           >
             <p>{syncError}</p>
             <button
               type="button"
               onClick={retrySync}
-              className="shrink-0 rounded-full border border-amber-200/60 bg-white/80 px-3.5 py-1 text-xs font-medium text-amber-900 shadow-2xs transition-all hover:bg-white active:scale-95"
+              className="shrink-0 rounded-full border border-[var(--border-weak)] bg-[var(--surface-base)] px-3.5 py-1 text-xs font-medium text-[var(--text-strong)] shadow-2xs transition-all hover:bg-[var(--surface-inset)] active:scale-95 cursor-pointer"
             >
               Retry sync
             </button>

@@ -169,7 +169,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
   themes = COLOR_THEMES,
   selectedThemeId,
   onSelectTheme,
-  heading = "Color Theme",
+  heading: _heading = "Color Theme",
 }) => {
   const snapshot = useSyncExternalStore(
     subscribeColorTheme,
@@ -342,177 +342,288 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
     [settingsOpenThemeId, themes]
   );
 
+  const activeThemeDefinition = useMemo(
+    () => themes.find((t) => t.id === activeThemeId) ?? themes[0] ?? COLOR_THEMES[0],
+    [activeThemeId, themes]
+  );
+
   return (
     <section
       data-color-theme-picker-root="true"
       data-testid="color-theme-picker"
       className="w-full border-0 bg-transparent p-0 text-[var(--text-strong)]"
     >
-      {heading ? (
-        <div className="mb-3 min-w-0">
-          <h2 className="font-serif text-[20px] font-medium tracking-[-0.01em] text-[var(--text-strong)]">
-            {heading}
-          </h2>
-          <p className="text-[13px] text-[var(--text-muted)]">
-            Select a workspace color theme or configure per-theme display preferences.
-          </p>
-        </div>
-      ) : null}
-
-      <div
-        ref={listboxRef}
-        role="listbox"
-        aria-label="Color Theme"
-        data-testid="color-theme-listbox"
-        data-virtualized={isVirtualized ? "true" : "false"}
-        onScroll={
-          isVirtualized
-            ? (event) => {
-                setScrollTop(event.currentTarget.scrollTop);
-              }
-            : undefined
-        }
-        className={isVirtualized ? "max-h-[384px] overflow-y-auto cool-scrollbar" : "space-y-0.5"}
-      >
-        {visibleThemes.length === 0 ? (
-          <div
-            data-testid="color-theme-empty"
-            className="flex h-[48px] items-center px-[15px] text-[14px] text-[var(--text-muted)]"
-          >
-            No matching color themes
-          </div>
-        ) : (
-          <div
-            style={
-              isVirtualized
-                ? {
-                    height: `${virtualWindow.totalHeight}px`,
-                    position: "relative",
-                  }
-                : undefined
-            }
-          >
+      <div className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div
+          ref={listboxRef}
+          role="listbox"
+          aria-label="Color Theme"
+          data-testid="color-theme-listbox"
+          data-virtualized={isVirtualized ? "true" : "false"}
+          onScroll={
+            isVirtualized
+              ? (event) => {
+                  setScrollTop(event.currentTarget.scrollTop);
+                }
+              : undefined
+          }
+          className={
+            isVirtualized
+              ? "max-h-[384px] overflow-y-auto cool-scrollbar"
+              : "space-y-1 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-1.5"
+          }
+        >
+          {visibleThemes.length === 0 ? (
+            <div
+              data-testid="color-theme-empty"
+              className="flex h-[48px] items-center px-[15px] text-[14px] text-[var(--text-muted)]"
+            >
+              No matching color themes
+            </div>
+          ) : (
             <div
               style={
                 isVirtualized
                   ? {
-                      transform: `translateY(${virtualWindow.offsetTop}px)`,
+                      height: `${virtualWindow.totalHeight}px`,
+                      position: "relative",
                     }
                   : undefined
               }
             >
-              {renderedThemes.map((theme, localIndex) => {
-                const absoluteIndex = virtualWindow.startIndex + localIndex;
-                const isSelected = theme.id === activeThemeId;
-                const isFocused = absoluteIndex === focusedIndex;
-                const showDescription =
-                  Boolean(theme.description) && activeSettings.showDescriptions;
-
-                return (
-                  <div
-                    key={theme.id}
-                    ref={(node) => {
-                      if (node) {
-                        optionRefs.current.set(theme.id, node);
-                      } else {
-                        optionRefs.current.delete(theme.id);
+              <div
+                style={
+                  isVirtualized
+                    ? {
+                        transform: `translateY(${virtualWindow.offsetTop}px)`,
                       }
-                    }}
-                    role="option"
-                    aria-selected={isSelected}
-                    aria-setsize={visibleThemes.length}
-                    aria-posinset={absoluteIndex + 1}
-                    tabIndex={isFocused ? 0 : -1}
-                    data-testid={`color-theme-row-${theme.id}`}
-                    data-selected={isSelected ? "true" : "false"}
-                    onClick={() => {
-                      setFocusedIndex(absoluteIndex);
-                      commitSelection(theme.id);
-                    }}
-                    onKeyDown={(event) => handleOptionKeyDown(event, absoluteIndex, theme)}
-                    className={`group flex h-[48px] w-full items-center justify-between gap-2 rounded-[7px] border pl-[16px] pr-[14px] shadow-none select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
-                      isSelected
-                        ? "border-[var(--theme-picker-row-selected-border)] bg-[var(--theme-picker-row-selected-bg)]"
-                        : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1 flex items-baseline gap-[10px] overflow-hidden">
-                      <span
-                        data-testid={`color-theme-name-${theme.id}`}
-                        className={`min-w-0 shrink truncate text-[18px] font-medium leading-none ${
-                          isSelected
-                            ? "text-[var(--theme-picker-row-selected-name)]"
-                            : "text-[var(--theme-picker-row-name)]"
-                        }`}
-                      >
-                        {theme.name}
-                      </span>
-                      {showDescription ? (
+                    : undefined
+                }
+              >
+                {renderedThemes.map((theme, localIndex) => {
+                  const absoluteIndex = virtualWindow.startIndex + localIndex;
+                  const isSelected = theme.id === activeThemeId;
+                  const isFocused = absoluteIndex === focusedIndex;
+                  const showDescription =
+                    Boolean(theme.description) && activeSettings.showDescriptions;
+
+                  return (
+                    <div
+                      key={theme.id}
+                      ref={(node) => {
+                        if (node) {
+                          optionRefs.current.set(theme.id, node);
+                        } else {
+                          optionRefs.current.delete(theme.id);
+                        }
+                      }}
+                      role="option"
+                      aria-selected={isSelected}
+                      aria-setsize={visibleThemes.length}
+                      aria-posinset={absoluteIndex + 1}
+                      tabIndex={isFocused ? 0 : -1}
+                      data-testid={`color-theme-row-${theme.id}`}
+                      data-selected={isSelected ? "true" : "false"}
+                      onClick={() => {
+                        setFocusedIndex(absoluteIndex);
+                        commitSelection(theme.id);
+                      }}
+                      onKeyDown={(event) => handleOptionKeyDown(event, absoluteIndex, theme)}
+                      className={`group flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border px-3 shadow-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
+                        isSelected
+                          ? "border-[var(--theme-picker-row-selected-border)] bg-[var(--theme-picker-row-selected-bg)]"
+                          : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1 flex items-center gap-3 overflow-hidden">
                         <span
-                          data-testid={`color-theme-description-${theme.id}`}
-                          className={`min-w-0 shrink truncate whitespace-nowrap text-[15px] font-normal leading-none ${
+                          data-preview-theme={theme.id}
+                          aria-hidden="true"
+                          className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[var(--swatch-border)] bg-[var(--swatch-canvas)]"
+                        >
+                          <span className="absolute inset-y-0 right-0 w-3 bg-[var(--swatch-base)]" />
+                          <span className="relative h-2 w-2 rounded-full bg-[var(--swatch-accent)]" />
+                        </span>
+                        <div className="min-w-0 flex-1 flex items-baseline gap-2.5 overflow-hidden">
+                          <span
+                            data-testid={`color-theme-name-${theme.id}`}
+                            className={`min-w-0 shrink truncate text-[15px] font-medium leading-none ${
+                              isSelected
+                                ? "text-[var(--theme-picker-row-selected-name)]"
+                                : "text-[var(--theme-picker-row-name)]"
+                            }`}
+                          >
+                            {theme.name}
+                          </span>
+                          {showDescription ? (
+                            <span
+                              data-testid={`color-theme-description-${theme.id}`}
+                              className={`min-w-0 shrink truncate whitespace-nowrap text-[13px] font-normal leading-none ${
+                                isSelected
+                                  ? "text-[var(--theme-picker-row-selected-description)]"
+                                  : "text-[var(--theme-picker-row-description)]"
+                              }`}
+                            >
+                              {theme.description}
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-2">
+                        {theme.metaLabel ? (
+                          <span
+                            data-testid={`color-theme-meta-${theme.id}`}
+                            className="shrink-0 whitespace-nowrap text-[12px] font-normal leading-none text-[var(--theme-picker-row-meta)]"
+                          >
+                            {theme.metaLabel}
+                          </span>
+                        ) : null}
+                        <button
+                          ref={(node) => {
+                            if (node) {
+                              gearRefs.current.set(theme.id, node);
+                            } else {
+                              gearRefs.current.delete(theme.id);
+                            }
+                          }}
+                          type="button"
+                          aria-label={`Configure ${theme.name} settings`}
+                          aria-haspopup="dialog"
+                          aria-expanded={settingsOpenThemeId === theme.id}
+                          data-testid={`color-theme-gear-${theme.id}`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setSettingsOpenThemeId((prev) => (prev === theme.id ? null : theme.id));
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key === "ArrowLeft") {
+                              event.preventDefault();
+                              event.stopPropagation();
+                              optionRefs.current.get(theme.id)?.focus();
+                            } else if (event.key === "Escape" && settingsOpenThemeId) {
+                              event.preventDefault();
+                              event.stopPropagation();
+                              closeSettingsPopover();
+                            }
+                          }}
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border-0 bg-transparent hover:bg-[var(--theme-picker-gear-hover-bg)] hover:text-[var(--theme-picker-gear-hover)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] cursor-pointer ${
                             isSelected
-                              ? "text-[var(--theme-picker-row-selected-description)]"
-                              : "text-[var(--theme-picker-row-description)]"
+                              ? "text-[var(--theme-picker-gear-selected)]"
+                              : "text-[var(--theme-picker-gear)]"
                           }`}
                         >
-                          {theme.description}
-                        </span>
-                      ) : null}
+                          <Settings size={16} strokeWidth={1.75} aria-hidden="true" />
+                        </button>
+                      </div>
                     </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
 
-                    <div className="flex shrink-0 items-center gap-2.5">
-                      {theme.metaLabel ? (
-                        <span
-                          data-testid={`color-theme-meta-${theme.id}`}
-                          className="shrink-0 whitespace-nowrap text-[14px] font-normal leading-none text-[var(--theme-picker-row-meta)]"
-                        >
-                          {theme.metaLabel}
-                        </span>
-                      ) : null}
-                      <button
-                        ref={(node) => {
-                          if (node) {
-                            gearRefs.current.set(theme.id, node);
-                          } else {
-                            gearRefs.current.delete(theme.id);
-                          }
-                        }}
-                        type="button"
-                        aria-label={`Configure ${theme.name} settings`}
-                        aria-haspopup="dialog"
-                        aria-expanded={settingsOpenThemeId === theme.id}
-                        data-testid={`color-theme-gear-${theme.id}`}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setSettingsOpenThemeId((prev) => (prev === theme.id ? null : theme.id));
-                        }}
-                        onKeyDown={(event) => {
-                          if (event.key === "ArrowLeft") {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            optionRefs.current.get(theme.id)?.focus();
-                          } else if (event.key === "Escape" && settingsOpenThemeId) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            closeSettingsPopover();
-                          }
-                        }}
-                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] border-0 bg-transparent hover:bg-[var(--theme-picker-gear-hover-bg)] hover:text-[var(--theme-picker-gear-hover)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] cursor-pointer ${
-                          isSelected
-                            ? "text-[var(--theme-picker-gear-selected)]"
-                            : "text-[var(--theme-picker-gear)]"
-                        }`}
-                      >
-                        <Settings size={20} strokeWidth={1.75} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+        <aside
+          aria-label="Live theme preview"
+          data-preview-theme={activeThemeDefinition.id}
+          className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-4 space-y-4"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[13px] font-medium text-[var(--text-strong)] truncate">
+                {activeThemeDefinition.name}
+              </div>
+              {activeThemeDefinition.description ? (
+                <div className="text-[11.5px] text-[var(--text-muted)] truncate">
+                  {activeThemeDefinition.description}
+                </div>
+              ) : null}
+            </div>
+            <span className="shrink-0 rounded-full bg-[var(--theme-picker-badge-bg)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--theme-picker-badge-fg)] capitalize">
+              {activeThemeDefinition.scheme}
+            </span>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="grid grid-cols-[76px_minmax(0,1fr)] h-[144px] overflow-hidden rounded-lg border border-[var(--swatch-border)] bg-[var(--swatch-canvas)]"
+          >
+            <div className="flex flex-col gap-1.5 border-r border-[var(--swatch-border)] p-2.5">
+              <div className="h-2 w-10 rounded-full bg-[var(--swatch-text)] opacity-80" />
+              <div className="mt-1 h-2 w-12 rounded-full bg-[var(--swatch-muted)] opacity-50" />
+              <div className="h-2 w-9 rounded-full bg-[var(--swatch-muted)] opacity-35" />
+              <div className="h-2 w-11 rounded-full bg-[var(--swatch-muted)] opacity-35" />
+              <div className="mt-auto h-2 w-8 rounded-full bg-[var(--swatch-accent)] opacity-80" />
+            </div>
+            <div className="flex flex-col justify-between bg-[var(--swatch-base)] p-3">
+              <div className="space-y-1.5">
+                <div className="h-2.5 w-20 rounded-full bg-[var(--swatch-text)] opacity-85" />
+                <div className="h-2 w-36 rounded-full bg-[var(--swatch-muted)] opacity-50" />
+                <div className="h-2 w-28 rounded-full bg-[var(--swatch-muted)] opacity-35" />
+              </div>
+              <div className="flex items-center justify-between rounded-md border border-[var(--swatch-border)] bg-[var(--swatch-raised)] px-2.5 py-2">
+                <div className="h-2 w-24 rounded-full bg-[var(--swatch-muted)] opacity-45" />
+                <div className="h-4 w-4 rounded bg-[var(--swatch-accent)]" />
+              </div>
             </div>
           </div>
-        )}
+
+          <div className="space-y-2 border-t border-[var(--border-weak)] pt-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted)]">
+                Display &amp; Accessibility
+              </span>
+              <button
+                type="button"
+                onClick={() => resetPerThemeSettings(activeThemeDefinition.id)}
+                className="inline-flex items-center gap-1 rounded-[4px] border-0 bg-transparent px-1.5 py-0.5 text-[11px] text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
+              >
+                <RotateCcw size={11} aria-hidden="true" />
+                <span>Reset</span>
+              </button>
+            </div>
+            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
+              <span>High-contrast borders</span>
+              <input
+                type="checkbox"
+                checked={activeSettings.highContrastBorders}
+                onChange={(event) =>
+                  updatePerThemeSettings(activeThemeDefinition.id, {
+                    highContrastBorders: event.target.checked,
+                  })
+                }
+                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+              />
+            </label>
+            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
+              <span>Show descriptions</span>
+              <input
+                type="checkbox"
+                checked={activeSettings.showDescriptions}
+                onChange={(event) =>
+                  updatePerThemeSettings(activeThemeDefinition.id, {
+                    showDescriptions: event.target.checked,
+                  })
+                }
+                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+              />
+            </label>
+            <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
+              <span>Reduce motion</span>
+              <input
+                type="checkbox"
+                checked={activeSettings.reduceMotion}
+                onChange={(event) =>
+                  updatePerThemeSettings(activeThemeDefinition.id, {
+                    reduceMotion: event.target.checked,
+                  })
+                }
+                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+              />
+            </label>
+          </div>
+        </aside>
       </div>
 
       {settingsTheme ? (

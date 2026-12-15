@@ -62,13 +62,13 @@ export const PinnedPlanBanner: React.FC<PinnedPlanBannerProps> = ({ plan }) => {
                 className="flex items-center gap-2 text-[12px] text-[var(--text-weak,#5c5c5c)]"
               >
                 {step.status === "done" ? (
-                  <Check size={12} className="shrink-0 text-[#3b5cf6]" />
+                  <Check size={12} className="shrink-0 text-[var(--accent-brand,#3b5cf6)]" />
                 ) : step.status === "in_progress" ? (
                   <SubagentProgressIndicator />
                 ) : step.status === "failed" ? (
                   <X size={12} className="shrink-0 text-[var(--text-weak,#5c5c5c)]" />
                 ) : (
-                  <Circle size={10} className="shrink-0 text-[#c9c9c9]" />
+                  <Circle size={10} className="shrink-0 text-[var(--text-muted,#c9c9c9)]" />
                 )}
                 <span
                   className={

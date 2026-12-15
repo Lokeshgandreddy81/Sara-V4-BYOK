@@ -326,18 +326,20 @@ export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenRoadmap(entry.id, trackSummary.nextTopic!.nodeId)}
-                        className="group flex min-h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-[#f2f2f2] px-2.5 py-1.5 text-left transition-colors hover:bg-[#eaeaea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
+                        className="group flex min-h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-2.5 py-1.5 text-left transition-colors hover:bg-[var(--surface-raised,#eaeaea)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
                       >
                         <span className="flex min-w-0 flex-1 items-baseline gap-1.5 text-[12.5px] leading-4 tracking-[-0.04px]">
-                          <span className="shrink-0 font-[440] text-[#5c5c5c]">Next</span>
-                          <span className="truncate font-[530] text-[#161616]">
+                          <span className="shrink-0 font-[440] text-[var(--text-weak,#5c5c5c)]">
+                            Next
+                          </span>
+                          <span className="truncate font-[530] text-[var(--text-strong,#161616)]">
                             {trackSummary.nextTopic.title}
                           </span>
                         </span>
                         <ChevronRight
                           size={13}
                           aria-hidden="true"
-                          className="shrink-0 text-[#808080] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#161616]"
+                          className="shrink-0 text-[var(--text-muted,#808080)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--text-strong,#161616)]"
                         />
                       </button>
                     )}

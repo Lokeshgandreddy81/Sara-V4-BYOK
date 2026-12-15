@@ -262,7 +262,7 @@ export const RippleCalculatorSurface: React.FC<{
           onClick={() => {
             openScenarioEditor({ kind: "save" }, nextScenarioName(savedScenarios));
           }}
-          className="inline-flex min-h-8 items-center rounded-full bg-[var(--surface-inset,#f2f2f2)] px-3 py-1 text-[12px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[#242424] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+          className="inline-flex min-h-8 items-center rounded-full bg-[var(--surface-inset,#f2f2f2)] px-3 py-1 text-[12px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--text-strong,#242424)] hover:text-[var(--surface-base,#ffffff)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)]"
         >
           Save scenario
         </button>
@@ -315,7 +315,7 @@ export const RippleCalculatorSurface: React.FC<{
           <button
             type="submit"
             disabled={!canSubmitScenario}
-            className="min-h-8 rounded-full bg-[#242424] px-3.5 py-1 text-[12px] font-medium text-white transition-colors hover:bg-[#161616] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] focus-visible:ring-offset-2"
+            className="min-h-8 rounded-full bg-[var(--text-strong,#242424)] px-3.5 py-1 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] focus-visible:ring-offset-2"
           >
             {editorSubmitLabel}
           </button>

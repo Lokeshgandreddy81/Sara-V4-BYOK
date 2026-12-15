@@ -786,7 +786,7 @@ export function AgentInspectorDrawer({
                           <span
                             role="img"
                             aria-label={`Activity ${statusLabel}`}
-                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${event.status === "running" ? "bg-[#0047ff]" : event.status === "failed" ? "bg-neutral-500" : "bg-neutral-300"}`}
+                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${event.status === "running" ? "bg-[var(--accent-brand,#0047ff)]" : event.status === "failed" ? "bg-neutral-500" : "bg-neutral-300"}`}
                           />
                           <span className="truncate font-medium text-neutral-900">
                             {formatToolName(event.toolName)}
@@ -1005,7 +1005,7 @@ export function AgentInspectorDrawer({
                         className={`flex h-8 w-8 sm:h-[28px] sm:w-[28px] items-center justify-center rounded-md transition-all duration-150 ${
                           hasChildPrompt && !isSendingFollowUp
                             ? "bg-neutral-900 text-white hover:bg-neutral-800 active:scale-95"
-                            : "bg-[#b4b4b4] text-white opacity-100"
+                            : "bg-[var(--text-muted,#b4b4b4)] text-[var(--surface-base,#ffffff)] opacity-100"
                         }`}
                       >
                         {isSendingFollowUp ? (

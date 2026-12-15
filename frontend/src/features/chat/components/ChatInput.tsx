@@ -2795,7 +2795,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         )}
                       </div>
                     );
-                    return window.innerWidth < 768 ? createPortal(menu, document.body) : menu;
+                    return window.innerWidth < 768
+                      ? createPortal(<div data-chat-surface="opencode">{menu}</div>, document.body)
+                      : menu;
                   })()}
               </div>
             )}
@@ -3399,7 +3401,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         </div>
                       </div>
                     );
-                    return window.innerWidth < 768 ? createPortal(menu, document.body) : menu;
+                    return window.innerWidth < 768
+                      ? createPortal(<div data-chat-surface="opencode">{menu}</div>, document.body)
+                      : menu;
                   })()}
               </div>
 
@@ -3920,12 +3924,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       </div>
       {modelHoverCard &&
         createPortal(
-          <ModelDetailsCard
-            model={modelHoverCard.model}
-            style={{ left: modelHoverCard.left, top: modelHoverCard.top }}
-            onMouseEnter={keepModelHoverCardOpen}
-            onMouseLeave={scheduleModelHoverCardClose}
-          />,
+          <div data-chat-surface="opencode">
+            <ModelDetailsCard
+              model={modelHoverCard.model}
+              style={{ left: modelHoverCard.left, top: modelHoverCard.top }}
+              onMouseEnter={keepModelHoverCardOpen}
+              onMouseLeave={scheduleModelHoverCardClose}
+            />
+          </div>,
           document.body
         )}
       {isModelCatalogOpen && (

@@ -341,7 +341,7 @@ export function createChatStreamReplay(params: {
         else entry.events.shift();
       }
       entry.events.push(item);
-      queueJsonlLine(entry, { kind: "event", ...item }, event !== "token");
+      queueJsonlLine(entry, { kind: "event", ...item }, event !== "token", event !== "token");
       for (const subscriber of entry.subscribers) {
         subscriber(item);
       }

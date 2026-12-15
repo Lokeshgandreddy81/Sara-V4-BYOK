@@ -72,7 +72,7 @@ export const RoadmapPathLensBar: React.FC<RoadmapPathLensBarProps> = ({
     <div
       role="tablist"
       aria-label="Filter roadmap focus"
-      className="inline-flex h-8 w-fit flex-wrap items-center gap-0.5 rounded-[8px] bg-[#f2f2f2] p-0.5"
+      className="inline-flex h-8 w-fit flex-wrap items-center gap-0.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-0.5"
     >
       {LENS_OPTIONS.map((option) => {
         const active = lens === option.id;
@@ -86,7 +86,7 @@ export const RoadmapPathLensBar: React.FC<RoadmapPathLensBarProps> = ({
             className={`h-7 cursor-pointer rounded-[6px] px-2.5 text-[12px] leading-4 tracking-[-0.04px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 ${
               active
                 ? "bg-neutral-900 font-[530] text-white"
-                : "font-[440] text-[#5c5c5c] hover:text-[#161616]"
+                : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
             }`}
           >
             {option.label}
@@ -106,7 +106,7 @@ export const RoadmapPathLensBar: React.FC<RoadmapPathLensBarProps> = ({
           {directMatchCount === 0 ? "0 matches" : `${directMatchCount}/${totalCount}`}
         </span>
       )}
-      <label className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-[8px] bg-[#f2f2f2] px-2.5 text-neutral-500 transition-colors focus-within:bg-neutral-200/70 focus-within:text-neutral-950 sm:w-[210px] sm:flex-none">
+      <label className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-neutral-500 transition-colors focus-within:bg-neutral-200/70 focus-within:text-neutral-950 sm:w-[210px] sm:flex-none">
         <Search size={13} aria-hidden="true" className="shrink-0" />
         <input
           type="search"
@@ -114,7 +114,7 @@ export const RoadmapPathLensBar: React.FC<RoadmapPathLensBarProps> = ({
           onChange={(event) => onChangeTreeQuery(event.target.value)}
           placeholder="Filter topics in map"
           aria-label="Filter topics in map"
-          className="min-w-0 flex-1 bg-transparent text-[12px] text-[#161616] placeholder:text-neutral-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent text-[12px] text-[var(--text-strong,#161616)] placeholder:text-neutral-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {treeQuery && (
           <button
@@ -131,7 +131,7 @@ export const RoadmapPathLensBar: React.FC<RoadmapPathLensBarProps> = ({
         <button
           type="button"
           onClick={onReset}
-          className={`h-8 cursor-pointer rounded-[8px] px-2.5 text-[12px] font-medium transition-colors hover:bg-[#f2f2f2] hover:text-neutral-950 ${
+          className={`h-8 cursor-pointer rounded-[8px] px-2.5 text-[12px] font-medium transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-neutral-950 ${
             directMatchCount === 0
               ? "text-neutral-900 underline underline-offset-2"
               : "text-neutral-600"

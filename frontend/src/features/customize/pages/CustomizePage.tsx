@@ -10,7 +10,6 @@ import {
   X,
   KeyRound,
   Check,
-  SlidersHorizontal,
 } from "lucide-react";
 import {
   PROVIDER_CATALOG,
@@ -19,17 +18,8 @@ import {
   DEFAULT_MODEL_ID,
   type ProviderId,
   type ModelMetadata,
-  type PromptGeniePreferences,
 } from "@charan-interiors/contracts";
 import { CreatorLogo } from "../../benchmarks/publicApi";
-import {
-  PromptGenieSettingsModal,
-  fetchPromptGeniePreferences,
-  loadLocalPromptGeniePreferences,
-  resolvePromptGeniePresetLabel,
-  saveLocalPromptGeniePreferences,
-  savePromptGeniePreferences,
-} from "../../chat/publicApi";
 import { useProviderKeys } from "../services/keyStore";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { ColorThemePicker } from "../../../app/theme/ColorThemePicker";
@@ -190,48 +180,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     setProviderVerifyState({});
     setProviderModelTests({});
   }, [userId]);
-
-  // Prompt Genie (Refine) synced preferences & settings modal
-  const [isPromptGenieSettingsOpen, setIsPromptGenieSettingsOpen] = useState(false);
-  const [promptGeniePrefs, setPromptGeniePrefs] = useState<PromptGeniePreferences>(() =>
-    loadLocalPromptGeniePreferences(userId ?? null)
-  );
-  useEffect(() => {
-    const uid = userId ?? null;
-    setPromptGeniePrefs(loadLocalPromptGeniePreferences(uid));
-    if (!uid) return;
-    let active = true;
-    void fetchPromptGeniePreferences(uid)
-      .then((remote) => {
-        if (!active || !remote) return;
-        setPromptGeniePrefs(remote);
-        saveLocalPromptGeniePreferences(uid, remote);
-      })
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [userId]);
-  const handleSavePromptGeniePrefs = useCallback(
-    async (nextPrefs: PromptGeniePreferences) => {
-      const uid = userId ?? null;
-      setPromptGeniePrefs(nextPrefs);
-      saveLocalPromptGeniePreferences(uid, nextPrefs);
-      if (uid) {
-        const saved = await savePromptGeniePreferences(nextPrefs, uid);
-        if (saved.promptGenie) {
-          setPromptGeniePrefs(saved.promptGenie);
-          saveLocalPromptGeniePreferences(uid, saved.promptGenie);
-        }
-      }
-    },
-    [userId]
-  );
-  const activePromptGeniePresetLabel = resolvePromptGeniePresetLabel(
-    promptGeniePrefs.defaultPresetId,
-    promptGeniePrefs.defaultCustomPresetId ?? null,
-    promptGeniePrefs.customPresets
-  );
 
   // Skills synchronization
   const [skillsCount, setSkillsCount] = useState<number>(0);
@@ -639,37 +587,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       ? "Extend your chat and workspace workflows with modular extensions."
                       : "Connect external tools, integrations, and services."}
             </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div
-              data-testid="customize-prompt-genie-card"
-              className="flex items-center gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[12.5px] font-medium text-[var(--text-strong)]">
-                    Prompt Refine
-                  </span>
-                  <span className="rounded-full bg-[var(--theme-picker-badge-bg)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--theme-picker-badge-fg)]">
-                    {activePromptGeniePresetLabel}
-                  </span>
-                </div>
-                <p className="text-[11px] text-[var(--text-muted)] tabular-nums">
-                  {promptGeniePrefs.customPresets.length} custom
-                  {promptGeniePrefs.customPresets.length === 1 ? " preset" : " presets"}
-                  {promptGeniePrefs.customSystemTemplate?.trim() ? " · Custom template" : ""}
-                </p>
-              </div>
-              <button
-                type="button"
-                data-testid="customize-prompt-genie-trigger"
-                onClick={() => setIsPromptGenieSettingsOpen(true)}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[var(--border-weak)] bg-[var(--surface-base)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-inset)] cursor-pointer"
-              >
-                <SlidersHorizontal size={12.5} strokeWidth={1.8} aria-hidden="true" />
-                <span>Configure</span>
-              </button>
-            </div>
           </div>
         </div>
 
@@ -1920,13 +1837,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
       {/* First-Time Welcome Intro Modal */}
       <CustomizeIntroModal isOpen={isIntroOpen} onClose={handleCloseIntro} />
-      <PromptGenieSettingsModal
-        isOpen={isPromptGenieSettingsOpen}
-        onClose={() => setIsPromptGenieSettingsOpen(false)}
-        preferences={promptGeniePrefs}
-        onSavePreferences={handleSavePromptGeniePrefs}
-        userId={userId ?? null}
-      />
     </div>
   );
 };

@@ -1294,7 +1294,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
             </div>
 
             {/* Mobile bottom account footer */}
-            <div className="mt-auto shrink-0 border-t border-[#efefef] px-2 pt-2 md:hidden">
+            <div className="mt-auto shrink-0 border-t border-[var(--border-weak,#efefef)] px-2 pt-2 md:hidden">
               {renderAccountMenu("mobile")}
             </div>
 
