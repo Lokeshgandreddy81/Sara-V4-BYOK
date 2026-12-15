@@ -3597,3 +3597,92 @@ select:focus-visible,
   border-width: 1px;
   border-color: var(--theme-focus-ring);
 }
+
+/* Dark-scheme semantic bridge for signed-in workspace surfaces */
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-white,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-white\/80,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-white\/90,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-white\/95 {
+  background-color: var(--surface-base);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/40,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/50,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/60,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/70,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-50\/80 {
+  background-color: var(--surface-raised);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-100,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-100\/50,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-100\/60,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-100\/70,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-100\/80,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-200\/70 {
+  background-color: var(--surface-inset);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-900,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-950 {
+  background-color: var(--text-strong);
+  color: var(--surface-base);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-900.text-white,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-950.text-white,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-900 .text-white,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .bg-neutral-950 .text-white {
+  color: var(--surface-base);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-950,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-900,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-800 {
+  color: var(--text-strong);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-700,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-600 {
+  color: var(--text-weak);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-500,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .text-neutral-400 {
+  color: var(--text-muted);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-100,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-200,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .border-neutral-300 {
+  border-color: var(--border-weak);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .divide-neutral-100 > :not(:last-child),
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .divide-neutral-200 > :not(:last-child) {
+  border-color: var(--border-weak);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-neutral-50:hover,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-neutral-100:hover,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-neutral-100\/80:hover,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:bg-neutral-200:hover {
+  background-color: var(--surface-inset);
+}
+
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:text-neutral-950:hover,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:text-neutral-900:hover,
+[data-color-scheme="dark"] [data-chat-surface="opencode"] .hover\:text-neutral-800:hover {
+  color: var(--text-strong);
+}
+
+[data-color-scheme="dark"]
+  [data-chat-surface="opencode"]
+  .placeholder\:text-neutral-400::placeholder,
+[data-color-scheme="dark"]
+  [data-chat-surface="opencode"]
+  .placeholder\:text-neutral-500::placeholder {
+  color: var(--text-muted);
+}
