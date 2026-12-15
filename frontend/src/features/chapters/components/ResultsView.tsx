@@ -1489,7 +1489,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
   return (
     <div
-      className="w-full h-dvh min-h-dvh md:h-screen flex flex-col bg-white overflow-hidden animate-view-fade"
+      className="w-full h-dvh min-h-dvh md:h-screen flex flex-col bg-[var(--surface-base)] overflow-hidden animate-view-fade"
       onDragOver={(e) => {
         if (onAddFiles) {
           e.preventDefault();
@@ -1533,7 +1533,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             aria-hidden={!isChaptersDrawerOpen}
             className={`results-sidebar ${
               !isChaptersDrawerOpen ? "is-closed" : ""
-            } md:min-h-0 md:h-full md:relative flex flex-col select-none shrink-0 overflow-hidden z-10 ${isPdfDocument ? "border-r border-neutral-200" : ""}`}
+            } md:min-h-0 md:h-full md:relative flex flex-col select-none shrink-0 overflow-hidden z-10 ${isPdfDocument ? "border-r border-[var(--border-weak)]" : ""}`}
             style={
               {
                 "--sidebar-w": isPdfDocument
@@ -1554,7 +1554,11 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 className={`absolute inset-0 ${
                   activeOpenTile.isForeign && groupingMode === "tile" ? "hatch-white" : ""
                 }`}
-                style={{ backgroundColor: isPdfDocument ? "#fafafa" : "var(--blue-900)" }}
+                style={{
+                  backgroundColor: isPdfDocument
+                    ? "var(--theme-bg-canvas, #fafafa)"
+                    : "var(--blue-900)",
+                }}
               />
 
               {/* FLIP counter-scaled content wrapper with inline-size container query */}
@@ -1562,7 +1566,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 data-flip-content
                 className="relative z-10 flex-1 min-h-0 w-full h-full flex flex-col min-w-0 overflow-hidden"
                 style={{
-                  color: isPdfDocument ? "#0F172A" : "var(--white)",
+                  color: isPdfDocument ? "var(--text-strong, #0F172A)" : "var(--white)",
                   padding: isPdfDocument ? "12px 10px" : "clamp(12px, 4.8cqi, 20px)",
                   containerType: "inline-size",
                 }}
@@ -1582,7 +1586,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                             onClick={handleBackToChat}
                             title="Back to chat"
                             aria-label="Back to chat"
-                            className="w-7 h-7 -ml-1 rounded-lg flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer shrink-0 border-0"
+                            className="w-7 h-7 -ml-1 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-strong)] hover:bg-[var(--surface-raised)] transition-colors cursor-pointer shrink-0 border-0"
                           >
                             <ArrowLeft size={16} strokeWidth={2} aria-hidden={true} />
                           </button>
@@ -1590,7 +1594,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                         <div
                           role="tablist"
                           aria-label="View mode"
-                          className="flex shrink-0 items-center rounded-full bg-neutral-100/80 p-0.5"
+                          className="flex shrink-0 items-center rounded-full bg-[var(--surface-inset)] p-0.5"
                         >
                           <button
                             type="button"
@@ -1599,8 +1603,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                             onClick={() => setActiveNavTab("chapters")}
                             className={`px-3 py-1 text-[11px] rounded-full transition-all duration-150 cursor-pointer border-0 ${
                               activeNavTab === "chapters"
-                                ? "bg-neutral-900 text-white font-medium shadow-2xs"
-                                : "text-neutral-500 hover:text-neutral-900 font-normal hover:bg-neutral-200/50"
+                                ? "bg-[var(--text-strong)] text-[var(--surface-base)] font-medium shadow-2xs"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-strong)] font-normal hover:bg-[var(--surface-raised)]"
                             }`}
                           >
                             Chapters
@@ -1612,8 +1616,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                             onClick={() => setActiveNavTab("roadmap")}
                             className={`px-3 py-1 text-[11px] rounded-full transition-all duration-150 cursor-pointer border-0 ${
                               activeNavTab === "roadmap"
-                                ? "bg-neutral-900 text-white font-medium shadow-2xs"
-                                : "text-neutral-500 hover:text-neutral-900 font-normal hover:bg-neutral-200/50"
+                                ? "bg-[var(--text-strong)] text-[var(--surface-base)] font-medium shadow-2xs"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-strong)] font-normal hover:bg-[var(--surface-raised)]"
                             }`}
                           >
                             Roadmap
@@ -1628,7 +1632,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                           onClick={() => addFilesInputRef.current?.click()}
                           title="Add PDF"
                           aria-label="Add PDF"
-                          className="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer border-0"
+                          className="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-strong)] hover:bg-[var(--surface-raised)] transition-colors cursor-pointer border-0"
                         >
                           <Plus size={16} strokeWidth={2} aria-hidden={true} />
                         </button>
@@ -1638,7 +1642,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                             onClick={() => onRemovePhoto(photos[0].id)}
                             title="Remove PDF"
                             aria-label="Remove PDF"
-                            className="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer border-0"
+                            className="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-strong)] hover:bg-[var(--surface-raised)] transition-colors cursor-pointer border-0"
                           >
                             <X size={15} strokeWidth={1.8} aria-hidden={true} />
                           </button>
@@ -1987,7 +1991,13 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 >
                   {groupingMode !== "tile" ? (
                     groupedSections.length === 0 ? (
-                      <div className="py-6 text-[17px] text-white/80">
+                      <div
+                        className={`py-6 ${
+                          isPdfDocument
+                            ? "text-[13px] text-[var(--text-muted)]"
+                            : "text-[17px] text-white/80"
+                        }`}
+                      >
                         {outlineSearchQuery ? (
                           <>
                             <p className="m-0 text-[13px] font-mono">
@@ -2058,7 +2068,13 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                       </div>
                     )
                   ) : sidebarRows.length === 0 ? (
-                    <div className="py-6 text-[17px] text-white/80">
+                    <div
+                      className={`py-6 ${
+                        isPdfDocument
+                          ? "text-[13px] text-[var(--text-muted)]"
+                          : "text-[17px] text-white/80"
+                      }`}
+                    >
                       {activeOpenTile.id === FLAG_CHECK_TILE_ID
                         ? "All flagged receipts have been checked ✓"
                         : isPdfDocument
@@ -2230,7 +2246,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           className="flex-1 min-w-0 min-h-[420px] md:min-h-0 md:h-full relative overflow-hidden"
           style={{
             backgroundColor: isPdfDocument
-              ? "#ffffff"
+              ? "var(--surface-base, #ffffff)"
               : arrivalStage >= 2
                 ? "var(--blue-900)"
                 : "var(--white)",
@@ -2262,23 +2278,37 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               </div>
             )}
           {isPdfDocument && activeNavTab === "roadmap" ? (
-            <Suspense fallback={null}>
-              <LazyRoadmapCanvas
-                isOpen={true}
-                onClose={() => {
-                  setActiveNavTab("chapters");
-                }}
-                chapters={computedRows}
-                selectedRow={selectedProofRow}
-                onSelectChapter={(rowNum) => {
-                  setSelectedProofRow(rowNum);
-                  setProofPhase("active");
-                  setActiveNavTab("chapters");
-                }}
-                docTitle={sidebarTitle}
-                mode="docked"
-              />
-            </Suspense>
+            <div className="relative flex-1 w-full h-full min-h-0 flex flex-col">
+              <div className="absolute top-3.5 left-3.5 z-40">
+                <button
+                  type="button"
+                  onClick={() => setActiveNavTab("chapters")}
+                  title="Back to Chapters"
+                  aria-label="Back to Chapters"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-weak)] bg-[var(--surface-raised)] px-2.5 text-[12px] font-medium text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer"
+                >
+                  <ArrowLeft size={15} strokeWidth={2} aria-hidden={true} />
+                  <span>Back</span>
+                </button>
+              </div>
+              <Suspense fallback={null}>
+                <LazyRoadmapCanvas
+                  isOpen={true}
+                  onClose={() => {
+                    setActiveNavTab("chapters");
+                  }}
+                  chapters={computedRows}
+                  selectedRow={selectedProofRow}
+                  onSelectChapter={(rowNum) => {
+                    setSelectedProofRow(rowNum);
+                    setProofPhase("active");
+                    setActiveNavTab("chapters");
+                  }}
+                  docTitle={sidebarTitle}
+                  mode="docked"
+                />
+              </Suspense>
+            </div>
           ) : (proofPhase === "entering" || proofPhase === "active" || proofPhase === "exiting") &&
             activeProofRowObj ? (
             <ErrorBoundary
@@ -2338,7 +2368,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               />
             </ErrorBoundary>
           ) : isPdfDocument ? (
-            <div className="flex-1 w-full h-full flex flex-col items-center justify-center p-8 text-center bg-white select-none">
+            <div className="flex-1 w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[var(--surface-base)] select-none">
               {readingPhase !== "idle" ? (
                 <div
                   role="status"

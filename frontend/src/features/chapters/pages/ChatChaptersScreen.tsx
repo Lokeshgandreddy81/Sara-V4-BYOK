@@ -34,7 +34,7 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
   } = useAppContext();
 
   return (
-    <div className="flex-1 w-full h-full min-h-0 overflow-hidden flex flex-col bg-white relative">
+    <div className="flex-1 w-full h-full min-h-0 overflow-hidden flex flex-col bg-[var(--surface-base)] relative">
       <ResultsView
         photos={photos}
         computedRows={engineOutput.computedRows}
