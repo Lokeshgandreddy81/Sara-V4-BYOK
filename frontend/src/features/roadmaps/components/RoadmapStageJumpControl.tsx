@@ -63,15 +63,17 @@ export const RoadmapStageJumpControl: React.FC<RoadmapStageJumpControlProps> = (
         aria-haspopup="dialog"
         data-testid="roadmap-stage-jump-trigger"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#f2f2f2] px-2.5 text-[12px] font-[530] leading-4 tracking-[-0.04px] text-[#161616] transition-colors hover:bg-[#eaeaea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
+        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[12px] font-[530] leading-4 tracking-[-0.04px] text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-raised,#eaeaea)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
       >
-        <List size={13} aria-hidden="true" className="text-[#5c5c5c]" />
+        <List size={13} aria-hidden="true" className="text-[var(--text-weak,#5c5c5c)]" />
         <span className="hidden sm:inline">Sections</span>
-        <span className="text-[11px] font-[440] text-[#5c5c5c] tabular-nums">{outline.length}</span>
+        <span className="text-[11px] font-[440] text-[var(--text-weak,#5c5c5c)] tabular-nums">
+          {outline.length}
+        </span>
         <ChevronDown
           size={12}
           aria-hidden="true"
-          className={`text-[#5c5c5c] transition-transform duration-150 ${
+          className={`text-[var(--text-weak,#5c5c5c)] transition-transform duration-150 ${
             isOpen ? "rotate-180" : ""
           }`}
         />
@@ -99,15 +101,15 @@ export const RoadmapStageJumpControl: React.FC<RoadmapStageJumpControlProps> = (
                       setIsOpen(false);
                       scrollToRoadmapAnchor(entry.anchorId);
                     }}
-                    className="flex min-h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2 py-1.5 text-left transition-colors hover:bg-[#f2f2f2] focus-visible:bg-[#f2f2f2] focus-visible:outline-none [@media(hover:none)]:min-h-11"
+                    className="flex min-h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2 py-1.5 text-left transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none [@media(hover:none)]:min-h-11"
                   >
-                    <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[12.5px] font-[530] leading-5 tracking-[-0.04px] text-[#161616]">
+                    <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[12.5px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]">
                       {isComplete && (
                         <Check size={12} strokeWidth={2.4} className="shrink-0 text-neutral-900" />
                       )}
                       <span className="truncate">{entry.label}</span>
                     </span>
-                    <span className="shrink-0 text-[11px] font-[440] text-[#5c5c5c] tabular-nums">
+                    <span className="shrink-0 text-[11px] font-[440] text-[var(--text-weak,#5c5c5c)] tabular-nums">
                       {entry.completed}/{entry.total}
                     </span>
                   </button>

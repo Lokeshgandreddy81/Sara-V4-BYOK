@@ -269,7 +269,9 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
             <StatusGlyph status={status} />
           </span>
           <div className="flex min-w-0 flex-1 items-center gap-1.5 whitespace-nowrap tabular-nums">
-            <span className="shrink-0 font-[530] text-[#161616]">{statusDisplayLabel(status)}</span>
+            <span className="shrink-0 font-[530] text-[var(--text-strong,#161616)]">
+              {statusDisplayLabel(status)}
+            </span>
             <span aria-hidden="true">·</span>
             <span className="truncate">{roadmapTitle}</span>
             {typeof topicIndex === "number" &&
@@ -295,7 +297,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
             aria-label="Close topic inspector"
             title="Close inspector (Esc)"
             onClick={onClose}
-            className="inline-flex h-7 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-2 text-xs text-neutral-500 transition-colors hover:bg-[#f2f2f2] hover:text-[#161616] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
+            className="inline-flex h-7 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-2 text-xs text-neutral-500 transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
           >
             {isMobileModal ? (
               <>
@@ -366,7 +368,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
           <div
             role="radiogroup"
             aria-label="Topic progress"
-            className={`grid gap-1 rounded-[8px] bg-[#f2f2f2] p-1 ${
+            className={`grid gap-1 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-1 ${
               visibleStatusOptions.length === 3 ? "grid-cols-3" : "grid-cols-4"
             }`}
           >
@@ -382,7 +384,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
                   className={`min-h-8 cursor-pointer rounded-[6px] px-2 py-1 text-[12px] leading-5 tracking-[-0.04px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 ${
                     active
                       ? "bg-neutral-900 font-[530] text-white"
-                      : "font-[440] text-[#5c5c5c] transition-colors hover:bg-white/70 hover:text-[#161616]"
+                      : "font-[440] text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-white/70 hover:text-[var(--text-strong,#161616)]"
                   }`}
                 >
                   {option.label}
@@ -406,18 +408,18 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
             >
               <div
                 data-component="task-tool-surface"
-                className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[#f2f2f2] px-3 py-2 transition-colors group-hover:bg-[#eaeaea]"
+                className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 transition-colors group-hover:bg-[var(--surface-raised,#eaeaea)]"
               >
-                <span className="truncate text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[#161616]">
+                <span className="truncate text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]">
                   {linkedCatalogEntry?.title ?? topic.title}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[#5c5c5c]">
+                <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]">
                   Open dedicated roadmap
                 </span>
               </div>
               <div
                 data-component="task-tool-action"
-                className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[#808080] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
+                className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
               >
                 <ChevronRight size={13} aria-hidden="true" />
               </div>
@@ -501,7 +503,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
               {topic.subTopics.map((sub) => (
                 <li
                   key={sub.id}
-                  className="rounded-[8px] bg-[#f2f2f2] px-3 py-2 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[#161616]"
+                  className="rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]"
                 >
                   {sub.text}
                 </li>
@@ -541,7 +543,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
                 >
                   Proof of work
                 </label>
-                <div className="flex items-center gap-1.5 rounded-[8px] border border-neutral-200/90 bg-[#fafafa] px-2.5 py-1.5 transition-colors focus-within:border-neutral-400 focus-within:bg-white">
+                <div className="flex items-center gap-1.5 rounded-[8px] border border-neutral-200/90 bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 transition-colors focus-within:border-neutral-400 focus-within:bg-white">
                   <input
                     id="roadmap-topic-proof-input"
                     type="url"
@@ -556,7 +558,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Open proof link"
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[#f2f2f2] text-neutral-700 transition-colors hover:bg-[#eaeaea] hover:text-neutral-950"
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[var(--surface-inset,#f2f2f2)] text-neutral-700 transition-colors hover:bg-[var(--surface-raised,#eaeaea)] hover:text-neutral-950"
                     >
                       <ExternalLink size={13} aria-hidden="true" />
                     </a>
@@ -581,7 +583,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
               value={note}
               onChange={(event) => onChangeNote(event.target.value)}
               placeholder="Jot down key takeaways or questions…"
-              className="w-full resize-y rounded-[8px] border border-neutral-200/90 bg-[#fafafa] px-3 py-2 text-[13px] leading-5 text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-400 focus:bg-white focus:outline-none"
+              className="w-full resize-y rounded-[8px] border border-neutral-200/90 bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[13px] leading-5 text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-400 focus:bg-white focus:outline-none"
             />
           </section>
         )}
@@ -608,7 +610,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
               type="button"
               disabled={!hasPrevious}
               onClick={onSelectPrevious}
-              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-[8px] bg-[#f2f2f2] px-2.5 text-[12.5px] font-[530] tracking-[-0.04px] text-[#161616] transition-colors hover:bg-[#eaeaea] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[12.5px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-raised,#eaeaea)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft size={14} aria-hidden="true" />
               <span>Previous</span>
@@ -622,7 +624,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
               type="button"
               disabled={!hasNext}
               onClick={onSelectNext}
-              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-[8px] bg-[#f2f2f2] px-2.5 text-[12.5px] font-[530] tracking-[-0.04px] text-[#161616] transition-colors hover:bg-[#eaeaea] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[12.5px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-raised,#eaeaea)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span>Next</span>
               <ChevronRight size={14} aria-hidden="true" />

@@ -387,7 +387,7 @@ export const BestPracticeRoadmapPage: React.FC<BestPracticeRoadmapPageProps> = (
         </div>
 
         {/* Audit Metrics Bar */}
-        <div className="mt-8 grid grid-cols-2 gap-3 rounded-xl border border-neutral-200 bg-[#fafafa] p-4 md:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 rounded-xl border border-neutral-200 bg-[var(--surface-raised,#fafafa)] p-4 md:grid-cols-4">
           {metrics.map((metric) => (
             <div key={metric.label} className="flex flex-col">
               <span className="font-mono text-[10.5px] uppercase tracking-wider text-neutral-500">

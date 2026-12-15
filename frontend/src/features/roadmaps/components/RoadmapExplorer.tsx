@@ -465,7 +465,7 @@ export const RoadmapExplorer: React.FC<RoadmapExplorerProps> = ({
         <div
           role="tablist"
           aria-label="Filter roadmaps by category"
-          className="mt-6 inline-flex h-8 w-fit flex-wrap items-center gap-0.5 rounded-[8px] bg-[#f2f2f2] p-0.5 select-none border-0"
+          className="mt-6 inline-flex h-8 w-fit flex-wrap items-center gap-0.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-0.5 select-none border-0"
         >
           {(
             [
@@ -486,7 +486,7 @@ export const RoadmapExplorer: React.FC<RoadmapExplorerProps> = ({
                 className={`h-7 cursor-pointer rounded-[6px] px-2.5 text-[12px] leading-4 tracking-[-0.04px] transition-colors border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 ${
                   active
                     ? "bg-neutral-900 text-white font-[530]"
-                    : "text-[#5c5c5c] hover:text-[#161616] font-[440]"
+                    : "text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] font-[440]"
                 }`}
               >
                 {label}
@@ -558,14 +558,14 @@ export const RoadmapExplorer: React.FC<RoadmapExplorerProps> = ({
                     >
                       <div
                         data-component="task-tool-surface"
-                        className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[#f2f2f2] px-3 py-2 transition-colors group-hover:bg-[#eaeaea]"
+                        className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 transition-colors group-hover:bg-[var(--surface-raised,#eaeaea)]"
                       >
                         {status === "completed" && (
                           <Check
                             size={12}
                             strokeWidth={2.4}
                             aria-hidden="true"
-                            className="shrink-0 text-[#161616]"
+                            className="shrink-0 text-[var(--text-strong,#161616)]"
                           />
                         )}
                         {status === "in_progress" && (
@@ -574,17 +574,17 @@ export const RoadmapExplorer: React.FC<RoadmapExplorerProps> = ({
                             className="h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-700"
                           />
                         )}
-                        <span className="truncate text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[#161616]">
+                        <span className="truncate text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]">
                           {match.title}
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[#5c5c5c]">
+                        <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]">
                           in {match.roadmapTitle}
                           {match.context ? ` · ${match.context}` : ""}
                         </span>
                       </div>
                       <div
                         data-component="task-tool-action"
-                        className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[#808080] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
+                        className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
                       >
                         <ChevronRight size={13} aria-hidden="true" />
                       </div>

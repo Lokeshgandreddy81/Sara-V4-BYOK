@@ -1448,7 +1448,7 @@ function ModelTradeoffChart({ creatorFilter }: { creatorFilter: string }) {
                     <p className="mt-1 text-[13px] font-[530] leading-snug tracking-[-0.01em] text-neutral-950">
                       {activePoint.model.name}
                     </p>
-                    <div className="mt-2.5 grid grid-cols-2 gap-2 rounded-[8px] bg-[#f5f5f5] px-2.5 py-1.5 tabular-nums">
+                    <div className="mt-2.5 grid grid-cols-2 gap-2 rounded-[8px] bg-[var(--surface-inset,#f5f5f5)] px-2.5 py-1.5 tabular-nums">
                       <div>
                         <div className="text-[10px] font-medium text-neutral-500">Index</div>
                         <div className="text-[12.5px] font-[530] text-neutral-950">
