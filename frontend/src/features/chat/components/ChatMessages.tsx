@@ -1769,8 +1769,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                 title="Refine prompt"
                                 className={`inline-flex h-7 items-center gap-1 rounded-[4px] px-2 text-[11px] font-medium transition-colors border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
                                   isRefineMenuOpen
-                                    ? "bg-[#f2f2f2] text-neutral-900"
-                                    : "text-neutral-500 hover:bg-[#fafafa] hover:text-neutral-900"
+                                    ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                                    : "text-[var(--text-muted,#808080)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
                                 }`}
                               >
                                 <span>Refine prompt</span>
@@ -1799,7 +1799,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                           message.id
                                         );
                                       }}
-                                      className="w-full flex items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[#fafafa] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                      className="w-full flex items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                                     >
                                       <span>{option.label}</span>
                                     </button>
