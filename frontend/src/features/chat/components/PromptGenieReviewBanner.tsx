@@ -118,24 +118,22 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
   return (
     <div
       data-testid="prompt-genie-review-banner"
-      className="mx-3 mt-2.5 mb-1 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[11.5px] text-[var(--text-weak,#5c5c5c)]"
+      className="mx-3 mt-2 mb-0.5 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.07))] bg-[var(--surface-inset,#f5f5f5)]/55 px-2.5 py-1.5 text-[11px] text-[var(--text-weak,#5c5c5c)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <span className="shrink-0 font-medium text-[var(--text-strong,#161616)]">
-            Prompt upgraded
-          </span>
+          <span className="shrink-0 font-medium text-[var(--text-strong,#161616)]">Refined</span>
           {presetLabel && (
-            <span className="shrink-0 rounded-full bg-[var(--surface-inset,#ededed)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)]">
+            <span className="shrink-0 text-[10.5px] text-[var(--text-muted,#808080)]">
               {presetLabel}
             </span>
           )}
           {swarmStructured && (
             <span
               data-testid="prompt-genie-review-swarm-badge"
-              className="shrink-0 rounded-full bg-neutral-900/10 px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-strong,#161616)]"
+              className="shrink-0 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)]"
             >
-              Swarm-structured
+              · Swarm-structured
             </span>
           )}
           {usageMeta && (
@@ -143,25 +141,36 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
               data-testid="prompt-genie-usage-meta"
               className="shrink-0 text-[10.5px] tabular-nums text-[var(--text-muted,#808080)]"
             >
-              {usageMeta}
+              · {usageMeta}
+            </span>
+          )}
+          {improvementTags.length > 0 && (
+            <span className="hidden sm:inline-flex items-center gap-1 text-[10.5px] text-[var(--text-muted,#808080)]">
+              <span>·</span>
+              {improvementTags.slice(0, 3).map((tag, idx) => (
+                <React.Fragment key={tag}>
+                  {idx > 0 && <span aria-hidden="true">/</span>}
+                  <span data-testid="prompt-genie-improvement-tag">{tag}</span>
+                </React.Fragment>
+              ))}
             </span>
           )}
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-1">
+        <div className="flex shrink-0 flex-wrap items-center gap-0.5">
           {originalDraft !== null && upgradedDraft !== null && onToggleDiffView && (
             <button
               type="button"
               data-testid="prompt-genie-toggle-diff"
               aria-pressed={showingDiffView}
               onClick={onToggleDiffView}
-              className={`inline-flex h-6 cursor-pointer items-center rounded-full border-0 px-2 text-[11px] font-medium transition-colors ${
+              className={`inline-flex h-5.5 cursor-pointer items-center rounded-md border-0 px-1.5 text-[10.5px] font-medium transition-colors ${
                 showingDiffView
-                  ? "bg-[var(--surface-inset,#e8e8e8)] text-[var(--text-strong,#161616)]"
-                  : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                  ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
+                  : "bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
               }`}
             >
-              View diff
+              Diff
             </button>
           )}
 
@@ -171,10 +180,10 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
               data-testid="prompt-genie-toggle-original"
               aria-pressed={showingOriginalPreview}
               onClick={onToggleOriginalPreview}
-              className={`inline-flex h-6 cursor-pointer items-center rounded-full border-0 px-2 text-[11px] font-medium transition-colors ${
+              className={`inline-flex h-5.5 cursor-pointer items-center rounded-md border-0 px-1.5 text-[10.5px] font-medium transition-colors ${
                 showingOriginalPreview
-                  ? "bg-[var(--surface-inset,#e8e8e8)] text-[var(--text-strong,#161616)]"
-                  : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                  ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
+                  : "bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
               }`}
             >
               Original
@@ -191,7 +200,7 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
                 disabled={isUpgrading}
                 title="Compare Original vs Upgraded outputs side-by-side"
                 onClick={onCompareOutputs}
-                className="inline-flex h-6 cursor-pointer items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 text-[11px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] disabled:opacity-40"
+                className="inline-flex h-5.5 cursor-pointer items-center rounded-md border-0 bg-transparent px-1.5 text-[10.5px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)] disabled:opacity-40"
               >
                 Bake-off
               </button>
@@ -202,7 +211,7 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
             data-testid="prompt-genie-reroll"
             disabled={isUpgrading}
             onClick={onReroll}
-            className="inline-flex h-6 cursor-pointer items-center rounded-full border-0 bg-transparent px-2 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] disabled:opacity-40"
+            className="inline-flex h-5.5 cursor-pointer items-center rounded-md border-0 bg-transparent px-1.5 text-[10.5px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)] disabled:opacity-40"
           >
             Re-roll
           </button>
@@ -211,7 +220,7 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
             type="button"
             data-testid="prompt-genie-revert"
             onClick={onRevertToOriginal}
-            className="inline-flex h-6 cursor-pointer items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[11px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)]"
+            className="inline-flex h-5.5 cursor-pointer items-center rounded-md border-0 bg-transparent px-1.5 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)]"
           >
             Revert
           </button>
@@ -221,29 +230,15 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
             data-testid="prompt-genie-dismiss"
             aria-label="Dismiss upgrade banner"
             onClick={onDismiss}
-            className="ml-0.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+            className="ml-0.5 flex h-5.5 w-5.5 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)]"
           >
-            <X size={12} strokeWidth={2} />
+            <X size={11} strokeWidth={2} />
           </button>
         </div>
       </div>
 
-      {improvementTags.length > 0 && (
-        <div className="mt-1.5 flex flex-wrap items-center gap-1">
-          {improvementTags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              data-testid="prompt-genie-improvement-tag"
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {notes.length > 0 && (
-        <p className="mt-1 truncate text-[11px] leading-4 text-[var(--text-muted,#808080)]">
+      {notes.length > 0 && improvementTags.length === 0 && (
+        <p className="mt-1 truncate text-[10.5px] leading-4 text-[var(--text-muted,#808080)]">
           {notes[0]}
         </p>
       )}
@@ -251,11 +246,8 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
       {clarifications.length > 0 && onApplyClarification && (
         <div
           data-testid="prompt-genie-clarifications"
-          className="mt-2 flex flex-wrap items-center gap-1.5"
+          className="mt-1.5 flex flex-wrap items-center gap-1"
         >
-          <span className="text-[10.5px] font-medium text-[var(--text-muted,#808080)]">
-            Optional refine:
-          </span>
           {clarifications.slice(0, 3).map((chip) => (
             <button
               key={chip.id}
@@ -264,7 +256,7 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
               data-testid={`prompt-genie-clarification-chip-${chip.id}`}
               title={chip.suggestion}
               onClick={() => onApplyClarification(chip)}
-              className="inline-flex h-6 cursor-pointer items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[11px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] disabled:opacity-40"
+              className="inline-flex h-5.5 cursor-pointer items-center rounded-md border-0 bg-[var(--surface-base,#ffffff)]/70 px-2 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-base,#ffffff)] hover:text-[var(--text-strong,#161616)] disabled:opacity-40"
             >
               {chip.label}
             </button>

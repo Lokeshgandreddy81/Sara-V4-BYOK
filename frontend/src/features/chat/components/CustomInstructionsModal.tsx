@@ -122,7 +122,7 @@ export const CustomInstructionsModal: React.FC<CustomInstructionsModalProps> = (
       >
         <header className="flex items-start justify-between gap-4 px-6 pt-6">
           <div className="min-w-0">
-            <span className="inline-flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-600">
+            <span className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-weak,#5c5c5c)]">
               Account preference
             </span>
             <h2
@@ -150,9 +150,9 @@ export const CustomInstructionsModal: React.FC<CustomInstructionsModalProps> = (
           {error && (
             <div
               role="alert"
-              className="mb-3 flex items-start gap-2 rounded-[8px] border-[0.5px] border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[12px] leading-5 text-rose-800"
+              className="mb-3 flex items-start gap-2 rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5 text-[12px] leading-5 text-[var(--text-strong,#161616)]"
             >
-              <AlertCircle size={14} className="mt-0.5 shrink-0" />
+              <AlertCircle size={14} className="mt-0.5 shrink-0 text-[var(--text-muted,#808080)]" />
               <span>{error}</span>
             </div>
           )}
@@ -208,7 +208,7 @@ export const CustomInstructionsModal: React.FC<CustomInstructionsModalProps> = (
               type="button"
               onClick={() => void handleSave()}
               disabled={!hasChanges || isSaving || isLoading}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-[6px] border-0 bg-[var(--text-strong,#161616)] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-[6px] border-0 bg-[var(--text-strong,#161616)] px-4 py-2 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#808080)] focus-visible:ring-offset-2"
             >
               {isSaving ? (
                 <LoaderCircle size={13} className="animate-spin" aria-hidden="true" />
