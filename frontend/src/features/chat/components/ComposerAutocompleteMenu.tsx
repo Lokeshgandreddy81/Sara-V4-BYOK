@@ -4,14 +4,22 @@ import {
   Bookmark,
   Boxes,
   CalendarClock,
+  Cpu,
   Download,
+  FileCheck2,
+  FileDiff,
   FileText,
   Ghost,
   GitBranch,
+  Globe,
+  GraduationCap,
   Layers,
   ListChecks,
+  MessageSquarePlus,
+  MessageSquareQuote,
   Minimize2,
   MoveRight,
+  Network,
   Paperclip,
   Plug,
   Puzzle,
@@ -19,7 +27,9 @@ import {
   Search,
   SlidersHorizontal,
   SquarePen,
+  Timer,
   Trash2,
+  Zap,
 } from "lucide-react";
 import type {
   ComposerMentionCategory,
@@ -51,10 +61,16 @@ const MENTION_CATEGORY_LABELS: Record<ComposerMentionCategory, string> = {
 };
 
 function renderSlashIcon(commandId: ComposerSlashCommandId, disabled?: boolean) {
-  const className = `shrink-0 ${disabled ? "text-neutral-400" : "text-neutral-500"}`;
+  const className = `shrink-0 ${
+    disabled ? "text-[var(--text-muted,#808080)] opacity-60" : "text-[var(--text-weak,#5c5c5c)]"
+  }`;
   const props = { size: 15, strokeWidth: 1.75, className, "aria-hidden": true as const };
 
   switch (commandId) {
+    case "btw":
+      return <MessageSquarePlus {...props} />;
+    case "goal":
+      return <Timer {...props} />;
     case "new":
       return <SquarePen {...props} />;
     case "temp":
@@ -65,8 +81,12 @@ function renderSlashIcon(commandId: ComposerSlashCommandId, disabled?: boolean) 
       return <Route {...props} />;
     case "swarm":
       return <GitBranch {...props} />;
+    case "teamwork":
+      return <Network {...props} />;
     case "direct":
       return <MoveRight {...props} />;
+    case "browser":
+      return <Globe {...props} />;
     case "files":
       return <Paperclip {...props} />;
     case "skills":
@@ -85,8 +105,20 @@ function renderSlashIcon(commandId: ComposerSlashCommandId, disabled?: boolean) 
       return <Search {...props} />;
     case "instructions":
       return <SlidersHorizontal {...props} />;
+    case "learn":
+      return <GraduationCap {...props} />;
+    case "boost":
+      return <Zap {...props} />;
+    case "model":
+      return <Cpu {...props} />;
+    case "review":
+      return <FileCheck2 {...props} />;
+    case "diff":
+      return <FileDiff {...props} />;
     case "plan":
       return <ListChecks {...props} />;
+    case "grill-me":
+      return <MessageSquareQuote {...props} />;
     case "schedule":
       return <CalendarClock {...props} />;
     case "clear":
@@ -98,7 +130,7 @@ function renderMentionIcon(item: ComposerMentionItem) {
   const props = {
     size: 15,
     strokeWidth: 1.75,
-    className: "shrink-0 text-neutral-500",
+    className: "shrink-0 text-[var(--text-weak,#5c5c5c)]",
     "aria-hidden": true as const,
   };
 
@@ -140,11 +172,11 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
     <div
       data-testid="composer-autocomplete-menu"
       data-query={query}
-      className={`absolute left-0 right-0 z-50 max-w-md overflow-hidden rounded-[10px] border-0 bg-white text-[12px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] select-none max-md:left-0 max-md:right-0 max-md:max-w-none ${
+      className={`absolute left-0 right-0 z-50 max-w-md overflow-hidden rounded-[10px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#ffffff)] text-[12px] shadow-[0_8px_28px_rgba(0,0,0,0.18)] select-none max-md:left-0 max-md:right-0 max-md:max-w-none ${
         placement === "up" ? "bottom-full mb-2" : "top-full mt-2"
       }`}
     >
-      <div className="px-3 pt-2 pb-1.5 text-[11px] font-medium text-[var(--text-muted,#808080)] border-b border-black/[0.06] flex items-center justify-between">
+      <div className="px-3 pt-2 pb-1.5 text-[11px] font-medium text-[var(--text-muted,#808080)] border-b border-[var(--border-weak,rgba(0,0,0,0.06))] flex items-center justify-between">
         <span>{kind === "slash" ? "Commands" : "Add context"}</span>
       </div>
 
@@ -155,7 +187,7 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
         className="max-h-[min(260px,42dvh)] overflow-y-auto cool-scrollbar space-y-0.5 p-1.5"
       >
         {itemCount === 0 ? (
-          <div className="px-2.5 py-2 text-[12px] text-neutral-500">
+          <div className="px-2.5 py-2 text-[12px] text-[var(--text-muted,#808080)]">
             {kind === "slash" ? "No matching commands" : "No matching context"}
           </div>
         ) : kind === "slash" ? (
@@ -186,11 +218,11 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
                 className={`w-full text-left px-2.5 py-2 rounded-[8px] flex items-center justify-between gap-2.5 transition-colors border-0 focus-visible:outline-none ${
                   isDisabled
                     ? isActive
-                      ? "bg-[var(--surface-raised,#fafafa)] text-[var(--text-muted,#808080)] cursor-not-allowed"
-                      : "text-[var(--text-muted,#808080)] cursor-not-allowed"
+                      ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-muted,#808080)] cursor-not-allowed"
+                      : "text-[var(--text-muted,#808080)] cursor-not-allowed opacity-70"
                     : isActive
                       ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] cursor-pointer"
-                      : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] cursor-pointer"
+                      : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#f2f2f2)]/70 cursor-pointer"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -198,14 +230,18 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
                   <div className="min-w-0 flex-1">
                     <div
                       className={`truncate text-[12px] font-medium ${
-                        isDisabled ? "text-neutral-400" : "text-neutral-900"
+                        isDisabled
+                          ? "text-[var(--text-muted,#808080)]"
+                          : "text-[var(--text-strong,#161616)]"
                       }`}
                     >
                       {command.label}
                     </div>
                     <div
                       className={`truncate text-[11px] ${
-                        isDisabled ? "text-neutral-400" : "text-neutral-500"
+                        isDisabled
+                          ? "text-[var(--text-muted,#808080)]"
+                          : "text-[var(--text-weak,#5c5c5c)]"
                       }`}
                     >
                       {subtitle}
@@ -215,8 +251,8 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${
                     isActive
-                      ? "bg-white text-neutral-600 ring-1 ring-neutral-200/80"
-                      : "bg-neutral-100 text-neutral-500"
+                      ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.1))]"
+                      : "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-muted,#808080)]"
                   }`}
                 >
                   {command.command}
@@ -244,25 +280,27 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
                 className={`w-full text-left px-2.5 py-2 rounded-[8px] flex items-center justify-between gap-2.5 transition-colors border-0 cursor-pointer focus-visible:outline-none ${
                   isActive
                     ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
-                    : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)]"
+                    : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#f2f2f2)]/70"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   {renderMentionIcon(item)}
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[12px] font-medium text-neutral-900">
+                    <div className="truncate text-[12px] font-medium text-[var(--text-strong,#161616)]">
                       {item.label}
                     </div>
                     {item.subtitle && (
-                      <div className="truncate text-[11px] text-neutral-500">{item.subtitle}</div>
+                      <div className="truncate text-[11px] text-[var(--text-weak,#5c5c5c)]">
+                        {item.subtitle}
+                      </div>
                     )}
                   </div>
                 </div>
                 <span
                   className={`shrink-0 rounded-[5px] px-2 py-0.5 text-[10px] font-medium ${
                     isActive
-                      ? "bg-white text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.10)]"
-                      : "bg-[var(--surface-raised,#fafafa)] text-[var(--text-muted,#808080)]"
+                      ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.1))]"
+                      : "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-muted,#808080)]"
                   }`}
                 >
                   {MENTION_CATEGORY_LABELS[item.category]}
@@ -272,7 +310,7 @@ export const ComposerAutocompleteMenu: React.FC<ComposerAutocompleteMenuProps> =
           })
         )}
       </div>
-      <div className="hidden sm:flex items-center justify-between border-t border-black/[0.06] bg-[var(--surface-raised,#fafafa)] px-3 py-1.5 text-[11px] text-[var(--text-muted,#808080)]">
+      <div className="hidden sm:flex items-center justify-between border-t border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-base,#fafafa)] px-3 py-1.5 text-[11px] text-[var(--text-muted,#808080)]">
         <span>↑↓ Navigate · ↵ Select · Esc Close</span>
       </div>
     </div>
