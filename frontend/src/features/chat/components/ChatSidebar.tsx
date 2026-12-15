@@ -589,7 +589,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
         {/* ─── PERMANENT PRIMARY RAIL (46px) — Unified #fafafa OpenCode surface ─── */}
         <div
           data-testid="primary-navigation-rail"
-          className="hidden md:flex h-full w-[46px] shrink-0 flex-col items-center gap-1 border-r border-[#efefef] bg-[var(--surface-raised,#fafafa)] py-3 select-none z-[100]"
+          className="hidden md:flex h-full w-[46px] shrink-0 flex-col items-center gap-1 border-r border-[var(--border-weak,#efefef)] bg-[var(--theme-bg-canvas,#fafafa)] py-3 select-none z-[100]"
         >
           {railItems.map((item) => {
             const Icon = item.icon;
@@ -626,7 +626,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
           <aside
             ref={sidebarRef}
             aria-label="Chat history"
-            className="absolute inset-y-0 left-0 z-40 flex h-full w-[248px] min-w-[248px] max-w-[248px] shrink-0 flex-col border-r border-[var(--border-weak,#ebebeb)] bg-[var(--surface-raised,#fafafa)] py-3 select-none shadow-[12px_0_36px_-28px_rgba(0,0,0,0.12)] transition-all duration-150 md:static md:w-[248px] md:border-r-0 md:bg-[var(--surface-raised,#fafafa)] md:shadow-none"
+            className="absolute inset-y-0 left-0 z-40 flex h-full w-[248px] min-w-[248px] max-w-[248px] shrink-0 flex-col border-r border-[var(--border-weak,#ebebeb)] bg-[var(--theme-bg-canvas,#fafafa)] py-3 select-none shadow-[12px_0_36px_-28px_rgba(0,0,0,0.12)] transition-all duration-150 md:static md:w-[248px] md:border-r-0 md:bg-[var(--theme-bg-canvas,#fafafa)] md:shadow-none"
           >
             {/* Workspace navigation matching OpenCode flat icon+label stack with Collapse aligned on row 1 */}
             <nav aria-label="Workspace navigation" className="px-2 flex flex-col gap-0.5 shrink-0">

@@ -163,7 +163,7 @@ export const COLOR_THEMES: readonly ColorThemeDefinition[] = [
       "--surface-base": "#1f1f1f",
       "--surface-raised": "#252526",
       "--surface-inset": "#2b2b2b",
-      "--border-weak": "rgba(255, 255, 255, 0.11)",
+      "--border-weak": "rgba(255, 255, 255, 0.08)",
       "--text-strong": "#e6edf3",
       "--text-weak": "#b8c2cc",
       "--text-muted": "#9aa7b4",

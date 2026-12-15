@@ -3870,7 +3870,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     <div
       ref={chatRootRef}
       data-chat-surface="opencode"
-      className="fixed inset-0 z-50 bg-[var(--surface-raised,#fafafa)] flex font-sans select-none overflow-hidden text-[var(--text-strong,#161616)] animate-in fade-in duration-150 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-0 z-50 bg-[var(--theme-bg-canvas,#fafafa)] flex font-sans select-none overflow-hidden text-[var(--text-strong,#161616)] animate-in fade-in duration-150 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
     >
       {/* Left history and navigation drawer */}
       <ChatSidebar
