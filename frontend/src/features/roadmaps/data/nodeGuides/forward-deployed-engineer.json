@@ -1,511 +1,1281 @@
 {
-  "javascript-typescript": {
-    "description": "",
+  "introduction": {
+    "description": "Forward Deployed Engineers embed directly with enterprise customers to turn core software platforms into working production solutions inside complex environments. They bridge product engineering, systems integration, and customer outcomes to accelerate adoption.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated JavaScript Roadmap",
-        "roadmapId": "skill-javascript"
+        "kind": "official",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "from-x-to-fde": {
+    "description": "Engineers transition into Forward Deployed roles from backend, full-stack, data engineering, ML, or solutions architecture backgrounds. Succeeding requires pairing strong coding depth with customer discovery, rapid prototyping, and comfort navigating ambiguous enterprise requirements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      }
+    ]
+  },
+  "roles-responsabilities": {
+    "description": "An FDE scopes customer pain points, builds last-mile integrations and bespoke workflows, deploys reliable production systems, and feeds recurring field patterns back to core product teams. Ownership extends from initial prototype through user acceptance and operational handoff.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework Overview",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "fde-tiers": {
+    "description": "FDE career tracks typically progress from executing scoped customer integrations to leading multi-workstream deployments and ultimately shaping technical strategy across strategic accounts. Senior FDEs influence both customer architectures and core platform roadmaps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "learn-a-language": {
+    "description": "Because customer environments vary widely, FDEs need deep fluency in at least one high-velocity language like Python or TypeScript plus the adaptability to read and patch enterprise codebases in JVM, Go, or systems languages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rust for Python Programmers (Microsoft)",
+        "url": "https://microsoft.github.io/RustTraining/python-book/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is the default workhorse for FDEs building data ingestion scripts, AI agent orchestration, evaluation harnesses, and rapid API prototypes. Mastering virtual environments, type annotations, async I/O, and clean packaging keeps customer deliverables maintainable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using Python Environments in VS Code",
+        "url": "https://code.visualstudio.com/docs/python/environments"
+      },
+      {
+        "kind": "official",
+        "title": "Ruff Python Linter & Formatter Docs",
+        "url": "https://docs.astral.sh/ruff/"
+      }
+    ]
+  },
+  "javascript-typescript": {
+    "description": "TypeScript powers customer-facing dashboards, internal operational UIs, and lightweight BFF services where static types prevent runtime integration bugs. Strong command of async patterns, schema validation, and modern bundlers speeds up full-stack field delivery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "typescript-eslint Official Docs",
+        "url": "https://typescript-eslint.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Zod Schema Validation",
+        "url": "https://zod.dev/"
+      }
+    ]
+  },
+  "java-scala": {
+    "description": "Large enterprises run mission-critical backends, banking cores, and Apache Spark pipelines on the JVM using Java and Scala. Being able to navigate JVM build tools, dependency trees, and type systems lets FDEs integrate cleanly into established customer stacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scala Documentation",
+        "url": "https://docs.scala-lang.org/"
       },
       {
         "kind": "docs",
-        "title": "MDN — JavaScript Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        "title": "A Scala Tutorial for Java Programmers",
+        "url": "https://docs.scala-lang.org/tutorials/scala-for-java-programmers.html"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go compiles to small, statically linked binaries with straightforward concurrency, making it popular for cloud-native CLIs, Kubernetes operators, and high-throughput ingestion proxies deployed inside customer VPCs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cobra CLI Framework for Go",
+        "url": "https://cobra.dev/"
       },
       {
-        "kind": "course",
-        "title": "JavaScript.info — The Modern JavaScript Tutorial",
-        "url": "https://javascript.info/"
-      },
+        "kind": "official",
+        "title": "Gin Web Framework",
+        "url": "https://gin-gonic.com/"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust delivers memory safety and predictable native performance without a garbage collector, increasingly showing up in high-throughput data engines, CLI tooling, and security-sensitive edge connectors.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
+        "kind": "official",
+        "title": "Rust Official Documentation",
+        "url": "https://doc.rust-lang.org/"
+      }
+    ]
+  },
+  "c": {
+    "description": "C++ powers latency-critical trading engines, embedded industrial systems, robotics, and custom ML inference kernels that FDEs occasionally interface with via FFI or gRPC bridges in defense, manufacturing, and telecom accounts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Rust Documentation (Systems Programming Reference)",
+        "url": "https://doc.rust-lang.org/"
       }
     ]
   },
   "dsa-system-design": {
-    "description": "",
+    "description": "Solid grounding in data structures, algorithms, and distributed system design helps FDEs diagnose bottlenecks under enterprise data volumes and design fault-tolerant integrations that hold up after pilot launch.",
     "resources": [
       {
         "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
+        "title": "AWS: What is Load Balancing?",
+        "url": "https://aws.amazon.com/what-is/load-balancing/"
       },
       {
+        "kind": "docs",
+        "title": "Google Cloud: Disaster Recovery Planning Guide",
+        "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+      }
+    ]
+  },
+  "dsa-roadmap": {
+    "description": "Understanding hash maps, trees, graphs, sorting, and time-space complexity lets field engineers write efficient transformations and avoid quadratic slowdowns when customer datasets grow by orders of magnitude.",
+    "resources": [
+      {
         "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
+        "title": "Code Smell (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/CodeSmell.html"
       }
     ]
   },
   "system-design-roadmap": {
-    "description": "",
+    "description": "System design for field deployments covers load balancing, caching, message queues, sharding, idempotency, and graceful degradation so custom customer workflows remain resilient under peak enterprise traffic.",
     "resources": [
       {
         "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
+        "title": "AWS: What is Database Sharding?",
+        "url": "https://aws.amazon.com/what-is/database-sharding/"
       },
       {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
       }
     ]
   },
   "git-github": {
-    "description": "",
+    "description": "Disciplined Git branching, pull requests, and repository hygiene let FDEs collaborate smoothly with both internal product teams and customer engineers across separate environments and release branches.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Git & GitHub Roadmap",
-        "roadmapId": "skill-git-github"
-      },
-      {
         "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
+        "title": "Pro Git Book",
         "url": "https://git-scm.com/book/en/v2"
       },
       {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "kind": "official",
+        "title": "GitHub Pull Requests Documentation",
         "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "git-github-roadmap": {
-    "description": "",
+    "description": "Mastering interactive rebasing, cherry-picking, worktrees, pull request reviews, and GitHub CLI automation helps FDEs maintain clean customer forks and backport urgent production patches safely.",
     "resources": [
       {
         "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
+        "title": "GitHub CLI Documentation",
+        "url": "https://docs.github.com/en/github-cli"
       }
     ]
   },
   "linux-skills": {
-    "description": "",
+    "description": "Most enterprise servers, containers, and air-gapped appliances run Linux, so FDEs must comfortably inspect processes, network sockets, permissions, systemd services, and log files from the terminal.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
       }
     ]
   },
   "linux-roadmap": {
-    "description": "",
+    "description": "Building fluency in Linux filesystems, SSH tunneling, networking tools, package managers, and resource diagnostics lets you troubleshoot customer VM and container failures without waiting on infrastructure tickets.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
-      },
-      {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
+        "kind": "article",
+        "title": "AWS: What is the OSI Model?",
+        "url": "https://aws.amazon.com/what-is/osi-model/"
       }
     ]
   },
   "shell-bash-roadmap": {
-    "description": "",
+    "description": "Writing clean, idempotent Bash scripts automates environment bootstrapping, log slicing, data migrations, and repeatable customer deployment checks across staging and production hosts.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
+        "kind": "official",
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    ]
+  },
+  "frontend-skills": {
+    "description": "FDEs frequently build tailored operational dashboards, human-in-the-loop review queues, and executive demos so customer operators can interact directly with backend pipelines and AI models.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How the Web Works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      }
+    ]
+  },
+  "css": {
+    "description": "Practical CSS layout with Flexbox, Grid, custom properties, and responsive breakpoints lets FDEs assemble polished, scannable customer interfaces quickly without getting bogged down in fragile positioning hacks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: CSS Layout",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
       },
       {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
+        "kind": "docs",
+        "title": "MDN: Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+      }
+    ]
+  },
+  "html": {
+    "description": "Semantic HTML landmarks, native form controls, and accessible document structure give customer-facing tools clean keyboard navigation, reliable browser validation, and compatibility with enterprise accessibility standards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML as a Good Basis for Accessibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
       }
     ]
   },
   "javascript": {
-    "description": "",
+    "description": "Core JavaScript mastery—especially the event loop, Fetch API, Promises, streaming responses, and DOM manipulation—underpins every interactive web client and browser debugging session.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated JavaScript Roadmap",
-        "roadmapId": "skill-javascript"
+        "kind": "docs",
+        "title": "MDN: Using the Fetch API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
       },
       {
         "kind": "docs",
-        "title": "MDN — JavaScript Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        "title": "MDN: Introducing Asynchronous JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing"
+      }
+    ]
+  },
+  "react": {
+    "description": "React's component model and rich ecosystem of data tables, charts, and component primitives make it a go-to choice for rapidly shipping interactive customer consoles and AI workflow UIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ark UI Getting Started",
+        "url": "https://ark-ui.com/docs/overview/getting-started"
       },
       {
-        "kind": "course",
-        "title": "JavaScript.info — The Modern JavaScript Tutorial",
-        "url": "https://javascript.info/"
+        "kind": "docs",
+        "title": "Class Variance Authority (CVA)",
+        "url": "https://cva.style/"
+      }
+    ]
+  },
+  "frontend-project-ideas": {
+    "description": "Practicing realistic field builds—such as an AI triage workbench, live telemetry dashboard, or role-gated approval portal—sharpens the UI patterns enterprise customers actually request during deployments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Client-Side Form Validation",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+      }
+    ]
+  },
+  "frontend-roadmap": {
+    "description": "A structured frontend foundation covering semantic markup, responsive layout, state management, network streaming, and browser performance profiling prepares FDEs to own customer interfaces end to end.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Chrome DevTools: Analyze Runtime Performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance"
+      }
+    ]
+  },
+  "backend-skills": {
+    "description": "Backend engineering sits at the core of FDE work: connecting customer data stores, orchestrating external APIs, enforcing tenant permissions, and exposing reliable services with predictable latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Client-Server Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "Node.js enables high-concurrency I/O services, webhook relays, and TypeScript backends that share schemas directly with React frontends during fast-paced customer pilots.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Learn Node.js Official Guides",
+        "url": "https://nodejs.org/learn"
+      }
+    ]
+  },
+  "postgresql": {
+    "description": "PostgreSQL is the versatile relational backbone for transactional customer apps, JSONB metadata storage, row-level security for multi-tenant isolation, and even vector similarity search via extensions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Introduction to Postgres Row-Level Security",
+        "url": "https://dev.to/brianmmdev/an-introduction-to-postgres-row-level-security-rls-306k"
       },
       {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
+        "kind": "official",
+        "title": "CloudNativePG Documentation",
+        "url": "https://cloudnative-pg.io/"
+      }
+    ]
+  },
+  "nosql-dbs": {
+    "description": "Document, key-value, and wide-column NoSQL stores handle semi-structured payloads, high-write event streams, and low-latency session caches when relational schemas would bottleneck customer ingestion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Cassandra: Data Modeling",
+        "url": "https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP NoSQL Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients request exact nested shapes across federated enterprise services through a typed schema, reducing over-fetching in complex operational portals when paired with query complexity limits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Site",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "apis-design": {
+    "description": "Clean API design—predictable resource URLs, explicit OpenAPI contracts, idempotency keys, pagination, and versioned schemas—makes customer integrations easy to consume and safe to evolve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      },
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/"
+      }
+    ]
+  },
+  "backend-project-ideas": {
+    "description": "Building webhook ingestion pipelines, multi-tenant RBAC APIs, and resilient background job processors mirrors the exact backend glue FDEs deliver in customer deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "backend-roadmap": {
+    "description": "Comprehensive backend fluency spans HTTP semantics, relational and NoSQL modeling, caching, authentication, asynchronous queues, and observability for production customer services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "data-engineering-skills": {
+    "description": "Enterprise AI and software deployments succeed or fail on data quality. FDEs routinely clean messy customer feeds, normalize schemas, and build reliable batch or streaming pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Spark Documentation",
+        "url": "https://spark.apache.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Airflow Documentation",
+        "url": "https://airflow.apache.org/docs/"
+      }
+    ]
+  },
+  "data-modeling": {
+    "description": "Effective data modeling translates fragmented ERP, CRM, and log tables into clean, well-keyed entities with clear grain, lineage, and slowly changing dimension history for analytics and AI retrieval.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Cassandra: Data Modeling",
+        "url": "https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/index.html"
+      }
+    ]
+  },
+  "data-pipelines": {
+    "description": "Production data pipelines extract, validate, transform, and load customer records with idempotent retries, schema checks, and dead-letter handling so bad upstream files never corrupt downstream tables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Airflow Documentation",
+        "url": "https://airflow.apache.org/docs/"
+      }
+    ]
+  },
+  "data-warehouses": {
+    "description": "Cloud data warehouses organize petabyte-scale analytical tables for BI reporting, feature generation, and grounded AI retrieval, requiring FDEs to understand partitioning, clustering, and query cost controls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google Cloud: What is Data Sharding?",
+        "url": "https://cloud.google.com/discover/what-is-database-sharding"
       }
     ]
   },
   "spark": {
-    "description": "",
+    "description": "Apache Spark distributes large-scale SQL transformations, batch ETL jobs, and streaming aggregations across clusters using Python (PySpark) or Scala when customer datasets exceed single-node memory.",
     "resources": [
       {
         "kind": "official",
-        "title": "Pandas Official Getting Started Tutorials",
-        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
-      },
-      {
-        "kind": "official",
-        "title": "dbt Developer Documentation",
-        "url": "https://docs.getdbt.com/docs/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
-        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+        "title": "Apache Spark Documentation",
+        "url": "https://spark.apache.org/docs/latest/"
       }
     ]
   },
   "airflow": {
-    "description": "",
+    "description": "Apache Airflow orchestrates scheduled data workflows as Python-defined Directed Acyclic Graphs (DAGs), providing dependency tracking, backfills, retries, and alerting for enterprise ingestion pipelines.",
     "resources": [
       {
         "kind": "official",
-        "title": "Pandas Official Getting Started Tutorials",
-        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+        "title": "Apache Airflow Documentation",
+        "url": "https://airflow.apache.org/docs/"
+      }
+    ]
+  },
+  "data-engineer-roadmap": {
+    "description": "Broad data engineering competence—covering SQL optimization, distributed compute, workflow orchestration, streaming, and data quality testing—equips FDEs to unblock enterprise data onboarding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Spark Documentation",
+        "url": "https://spark.apache.org/docs/latest/"
+      }
+    ]
+  },
+  "ai-engineering-skills": {
+    "description": "Modern FDEs build production LLM applications that ground model outputs in proprietary customer data, enforce strict structured schemas, and measure accuracy systematically before rollout.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic API: Get Started",
+        "url": "https://docs.anthropic.com/en/docs/get-started"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI Cookbook",
+        "url": "https://cookbook.openai.com/"
+      }
+    ]
+  },
+  "llm-fundamentals": {
+    "description": "Understanding tokenization, context windows, temperature, structured outputs, latency vs. capability trade-offs, and failure modes like hallucination lets FDEs architect realistic AI features.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "How to Count Tokens with tiktoken (OpenAI Cookbook)",
+        "url": "https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken"
       },
       {
         "kind": "official",
-        "title": "dbt Developer Documentation",
-        "url": "https://docs.getdbt.com/docs/introduction"
-      },
-      {
-        "kind": "course",
-        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
-        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+        "title": "Claude Models Overview",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
       }
     ]
   },
   "prompt-engineering": {
-    "description": "",
+    "description": "Systematic prompt engineering combines clear role instructions, structured delimiters, few-shot examples, and output schemas to make model behavior consistent across messy real-world enterprise inputs.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Prompt Engineering Roadmap",
-        "roadmapId": "skill-prompt-engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering Guide",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "Anthropic — Prompt Engineering Guide",
+        "kind": "official",
+        "title": "Anthropic Prompt Engineering Overview",
         "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
       },
       {
         "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
-        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+        "title": "Use XML Tags to Structure Prompts (Anthropic)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags"
       }
     ]
   },
   "context-engineering": {
-    "description": "",
+    "description": "Context engineering designs what information enters the model's window at runtime—combining system instructions, retrieved documents, tool definitions, and compacted history—to maximize accuracy within token budgets.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OpenAI — Prompt Engineering Guide",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+        "title": "Context Windows (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
       },
       {
         "kind": "docs",
-        "title": "Anthropic — Prompt Engineering Guide",
-        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+        "title": "Prompt Caching (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+      }
+    ]
+  },
+  "rags": {
+    "description": "Retrieval-Augmented Generation (RAG) indexes proprietary customer documents and injects relevant chunks into prompts with citations so models answer accurately without expensive retraining or stale knowledge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Question Answering Using Embeddings (OpenAI Cookbook)",
+        "url": "https://cookbook.openai.com/examples/question_answering_using_embeddings"
+      },
+      {
+        "kind": "official",
+        "title": "Embeddings (Gemini API)",
+        "url": "https://ai.google.dev/gemini-api/docs/embeddings"
+      }
+    ]
+  },
+  "vector-dbs": {
+    "description": "Vector databases store high-dimensional embeddings alongside metadata filters to run fast approximate nearest-neighbor and hybrid keyword-semantic search across millions of enterprise documents.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vector Databases in the OpenAI Cookbook",
+        "url": "https://cookbook.openai.com/examples/vector_databases/readme"
+      }
+    ]
+  },
+  "choosing-model-providers": {
+    "description": "Selecting model providers for enterprise accounts weighs accuracy, latency, token cost, data residency, zero-data-retention guarantees, VPC deployment options, and fallback routing across vendors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Models Overview",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
       },
       {
         "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
-        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+        "title": "OpenAI Compatibility (Gemini API)",
+        "url": "https://ai.google.dev/gemini-api/docs/openai"
+      }
+    ]
+  },
+  "prompt-management": {
+    "description": "Treating prompts as versioned, testable artifacts—tracked with change history, A/B rollouts, and regression evaluations—prevents unreviewed prompt tweaks from silently degrading production workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MLflow Documentation (LLMs & Prompt Management)",
+        "url": "https://mlflow.org/docs/latest/"
+      }
+    ]
+  },
+  "ai-engineer-roadmap": {
+    "description": "Core AI engineering spans model APIs, retrieval pipelines, structured outputs, agent orchestration, evaluation suites, and safety guardrails required to ship dependable enterprise AI systems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI Cookbook",
+        "url": "https://cookbook.openai.com/"
       }
     ]
   },
   "ai-agents": {
-    "description": "",
+    "description": "AI agents combine language models with executable tools, iterative reasoning loops, and state management to automate multi-step enterprise workflows such as ticket triage, reconciliation, and data enrichment.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AI Agents Roadmap",
-        "roadmapId": "skill-ai-agents"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face AI Agents Course (Free)",
-        "url": "https://huggingface.co/learn/agents-course"
+        "kind": "official",
+        "title": "Vertex AI Agent Builder Overview",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-builder/overview"
       }
     ]
   },
   "ai-agents-roadmap": {
-    "description": "",
+    "description": "Designing reliable agents involves choosing between deterministic workflows and autonomous loops, constraining tool permissions, managing memory, and building human approval gates for high-impact actions.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AI Agents Roadmap",
-        "roadmapId": "skill-ai-agents"
-      },
+        "kind": "official",
+        "title": "Tool Use with Claude (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+      }
+    ]
+  },
+  "agent-architectures": {
+    "description": "Agent architectures range from simple router and prompt-chaining pipelines to planner-executor and orchestrator-worker graphs. FDEs pick the simplest predictable pattern that solves the customer workflow reliably.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face AI Agents Course (Free)",
-        "url": "https://huggingface.co/learn/agents-course"
+        "kind": "official",
+        "title": "Vertex AI Agent Builder Overview",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-builder/overview"
+      }
+    ]
+  },
+  "tools-functions": {
+    "description": "Function calling lets models invoke typed backend APIs, SQL queries, and internal workflows with validated JSON arguments. Clear tool descriptions, strict parameter schemas, and least-privilege scopes prevent unsafe execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tool Use with Claude (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+      }
+    ]
+  },
+  "memory-state": {
+    "description": "Production agents separate short-term turn context from durable session state, checkpoints, and long-term user or account memory so multi-step tasks survive retries, pauses, and human-in-the-loop approvals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Context Editing (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-editing"
       }
     ]
   },
   "mcp": {
-    "description": "",
+    "description": "The Model Context Protocol (MCP) standardizes how AI agents discover and call external tools, databases, and enterprise apps without writing bespoke glue code for every model and client pair.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face AI Agents Course (Free)",
-        "url": "https://huggingface.co/learn/agents-course"
+        "kind": "official",
+        "title": "What is the Model Context Protocol (MCP)?",
+        "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+      },
+      {
+        "kind": "docs",
+        "title": "MCP in the Anthropic Docs",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/mcp"
+      }
+    ]
+  },
+  "multi-agents": {
+    "description": "Multi-agent systems split complex tasks across specialized agents—such as researcher, planner, coder, and verifier—each with isolated context and focused tools to improve reliability on long-horizon workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Custom Subagents (Claude Code Docs)",
+        "url": "https://code.claude.com/docs/en/sub-agents"
       }
     ]
   },
   "vibe-coding": {
-    "description": "",
+    "description": "FDEs use AI-assisted coding workflows to rapidly scaffold customer demos, connectors, and internal tools while relying on strong specs, automated tests, and git discipline to keep speed from hurting quality.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Vibe Coding Roadmap",
-        "roadmapId": "skill-vibe-coding"
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "ai-assisted-coding-tools": {
+    "description": "Terminal agents, AI-native IDEs, and repository assistants accelerate boilerplate generation, legacy code comprehension, and test authoring when working under tight customer delivery timelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot"
       }
     ]
   },
   "claude-code": {
-    "description": "",
+    "description": "Claude Code runs directly in the terminal to explore unfamiliar customer repositories, implement multi-file changes, run test suites, and automate git operations guided by repository CLAUDE.md files.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Claude Code Roadmap",
-        "roadmapId": "skill-claude-code"
+        "kind": "official",
+        "title": "Claude Code Overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "Gemini CLI and Gemini Code Assist leverage massive context windows to analyze sprawling enterprise codebases, logs, and architecture docs directly from the command line or Cloud Shell.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini CLI Documentation (Google Cloud)",
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/gemini-cli"
+      }
+    ]
+  },
+  "openclaw": {
+    "description": "OpenClaw is an open-source multi-platform AI agent runtime that connects models to shell execution, browsers, MCP servers, and messaging channels with configurable sandboxing and approval policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Documentation",
+        "url": "https://docs.openclaw.ai/"
+      },
+      {
+        "kind": "official",
+        "title": "OpenClaw on GitHub",
+        "url": "https://github.com/openclaw/openclaw"
+      }
+    ]
+  },
+  "codex": {
+    "description": "OpenAI Codex operates from the local terminal or cloud sandboxes to inspect repositories, edit code, run checks, and automate pull requests with configurable model reasoning and permissions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Codex Documentation",
+        "url": "https://developers.openai.com/codex"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "Cursor pairs an interactive IDE with multi-file coding agents and repository-scoped rules, letting FDEs move smoothly between manual debugging and delegated implementation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cursor Official Site",
+        "url": "https://cursor.com/"
+      }
+    ]
+  },
+  "opencode": {
+    "description": "OpenCode is an open-source terminal coding agent with LSP intelligence, MCP support, and distinct plan vs. build modes that works across multiple model providers inside local repositories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenCode on GitHub",
+        "url": "https://github.com/anomalyco/opencode"
+      }
+    ]
+  },
+  "vibe-coding-roadmap": {
+    "description": "Mastering AI-assisted engineering means pairing structured specs, context hygiene, test-driven verification, and frequent git commits so rapid prototypes evolve cleanly into production systems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "integration-engineering": {
+    "description": "Integration engineering connects your platform to a customer's real ecosystem—ERPs, CRMs, identity providers, message buses, and custom databases—using resilient adapters, retries, and contract tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/"
+      }
+    ]
+  },
+  "working-with-legacy-systems": {
+    "description": "Enterprise customers rarely start greenfield; FDEs wrap undocumented SOAP endpoints, mainframe batch files, and brittle databases behind anti-corruption layers and strangler-fig facades without disrupting live operations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud: Disaster Recovery Planning Guide",
+        "url": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
+      }
+    ]
+  },
+  "cloud-platforms": {
+    "description": "Enterprise deployments run inside customer-managed AWS, GCP, or Azure accounts with strict VPC, IAM, and private-networking rules. FDEs must navigate core compute, storage, networking, and secret services across clouds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud: Compare AWS and Azure Services",
+        "url": "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison"
       }
     ]
   },
   "aws": {
-    "description": "",
+    "description": "Amazon Web Services is the most common enterprise cloud footprint, requiring FDEs to configure IAM roles, VPC peering or PrivateLink, S3 buckets, Secrets Manager, and containerized or serverless workloads securely.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "official",
+        "title": "AWS Documentation",
+        "url": "https://docs.aws.amazon.com/"
       },
       {
         "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
+        "title": "AWS Well-Architected Framework Overview",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "terraform": {
+    "description": "Terraform codifies VPCs, IAM policies, databases, and clusters as versioned Infrastructure as Code modules so FDEs can reproduce customer environments reliably across dev, staging, and production.",
+    "resources": [
       {
         "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
+        "title": "Terraform Official Documentation",
+        "url": "https://developer.hashicorp.com/terraform/docs"
       },
       {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+        "kind": "docs",
+        "title": "Terraform: What is Infrastructure as Code?",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
       }
     ]
   },
   "gcp": {
-    "description": "",
+    "description": "Google Cloud Platform powers many data- and AI-heavy accounts via BigQuery, GKE, Cloud Run, Secret Manager, and Vertex AI, organized under a hierarchical organization, folder, and project IAM model.",
     "resources": [
       {
         "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        "title": "Google Cloud Overview",
+        "url": "https://cloud.google.com/docs/overview"
       },
       {
         "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+        "title": "Google Cloud Run Overview",
+        "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
       }
     ]
   },
   "azure": {
-    "description": "",
+    "description": "Microsoft Azure dominates many Fortune 500 enterprises integrated with Entra ID, Microsoft 365, and private virtual networks. Knowing Azure IAM, AKS, Key Vault, and Private Endpoints smooths enterprise rollouts.",
     "resources": [
       {
         "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+        "title": "Microsoft Azure Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/"
       }
     ]
   },
   "containers": {
-    "description": "",
+    "description": "Packaging customer connectors, APIs, and AI workers as immutable container images guarantees identical runtime behavior from local laptops to air-gapped enterprise clusters.",
     "resources": [
       {
         "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/"
       }
     ]
   },
   "docker": {
-    "description": "",
+    "description": "Docker builds reproducible application images using multi-stage Dockerfiles, pinned dependencies, and non-root users, making handoffs to customer platform teams clean and auditable.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Docker Roadmap",
-        "roadmapId": "skill-docker"
-      },
-      {
         "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/"
       },
       {
         "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
+        "title": "Docker Multi-Stage Builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ]
+  },
+  "kubernetes": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative deployments, autoscaling, secret injection, network policies, and rolling upgrades inside enterprise cloud or on-prem clusters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Documentation",
+        "url": "https://kubernetes.io/docs/home/"
+      },
+      {
+        "kind": "docs",
+        "title": "GKE Overview",
+        "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
+      }
+    ]
+  },
+  "devops-skills": {
+    "description": "DevOps proficiency—CI/CD pipelines, Infrastructure as Code, blue-green or canary rollouts, and automated rollbacks—lets FDEs ship frequent customer updates without causing production downtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Argo Rollouts Concepts",
+        "url": "https://argoproj.github.io/argo-rollouts/concepts/"
       }
     ]
   },
   "devops-roadmap": {
-    "description": "",
+    "description": "End-to-end DevOps practices tie source control, automated testing, container security, deployment pipelines, and infrastructure monitoring together into repeatable release workflows.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated DevOps Roadmap",
-        "roadmapId": "devops"
+        "kind": "docs",
+        "title": "Argo Rollouts: Canary Strategy",
+        "url": "https://argoproj.github.io/argo-rollouts/features/canary/"
+      }
+    ]
+  },
+  "observability": {
+    "description": "Production AI and integration systems need structured logs, distributed traces, latency metrics, and LLM trace inspection so FDEs can pinpoint failures across prompts, tools, and upstream customer APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
       }
     ]
   },
   "inference-optimization": {
-    "description": "",
+    "description": "Optimizing LLM inference reduces per-request latency and token spend through prompt caching, streaming responses, batching, model tier routing, and compact context selection.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
+        "kind": "docs",
+        "title": "Prompt Caching (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
       },
       {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
+        "kind": "docs",
+        "title": "Streaming Messages (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/streaming"
       }
     ]
   },
   "inference-engineering": {
-    "description": "",
+    "description": "Inference engineering manages GPU serving throughput, KV-cache efficiency, quantization, autoscaling, and SLA latency targets when customers self-host open-weights models inside private infrastructure.",
     "resources": [
-      {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Inference Engineering Roadmap",
-        "roadmapId": "inference-engineering"
-      },
       {
         "kind": "official",
         "title": "OpenTelemetry Documentation",
         "url": "https://opentelemetry.io/docs/"
+      }
+    ]
+  },
+  "building-eval-pipelines": {
+    "description": "Automated evaluation pipelines run curated customer datasets against prompts, retrievers, and agents using deterministic checks and LLM judges so accuracy regressions are caught before production deploys.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Evaluate Prompts in the Developer Console",
+        "url": "https://claude.com/resources/articles/evaluate-prompts"
       },
       {
         "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
+        "title": "MLflow Documentation (Tracing & Evaluation)",
+        "url": "https://mlflow.org/docs/latest/"
       }
     ]
   },
   "debugging-agent-logic": {
-    "description": "",
+    "description": "Debugging non-deterministic agents requires inspecting full step-by-step traces—tool inputs, retrieved chunks, token usage, and branching decisions—to distinguish prompt ambiguity from retrieval or tool bugs.",
     "resources": [
       {
         "kind": "official",
         "title": "OpenTelemetry Documentation",
         "url": "https://opentelemetry.io/docs/"
+      }
+    ]
+  },
+  "security": {
+    "description": "Enterprise customers hold FDEs to strict security reviews covering tenant isolation, least-privilege IAM, encrypted transport, secret management, and prompt-injection defenses before granting production access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Application Security Verification Standard (ASVS)",
+        "url": "https://asvs.owasp.org/"
+      }
+    ]
+  },
+  "devsecops": {
+    "description": "DevSecOps embeds dependency scanning, container vulnerability checks, secret detection, and static analysis directly into CI/CD pipelines so customer security teams can audit every release automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP DevSecOps Guideline: Static Application Security Testing",
+        "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-1-Static-Analysis/2-3-1-1-Static-Application-Security-Testing/"
+      }
+    ]
+  },
+  "api-security": {
+    "description": "Hardening customer-facing APIs requires object-level authorization checks, strict schema validation, rate limiting, TLS 1.3, and sanitized error handling to prevent data leaks across tenants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 API Security Risks (2023)",
+        "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Enterprise accounts require federated SSO via OIDC or SAML, short-lived signed tokens, MFA enforcement, and service-to-service credentials managed through cloud vaults rather than static keys.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
       },
       {
         "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
+        "title": "OpenID Connect Core 1.0 Specification",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      }
+    ]
+  },
+  "ai-governance": {
+    "description": "AI governance defines risk controls, human oversight thresholds, audit logging, model inventory tracking, and red-teaming policies so enterprises can deploy autonomous workflows responsibly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  "data-privacy-compliance": {
+    "description": "Handling regulated customer data requires PII redaction, regional data residency, encryption at rest and in transit, retention controls, and alignment with frameworks like SOC 2, HIPAA, or GDPR.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
       }
     ]
   },
   "mlops": {
-    "description": "",
+    "description": "MLOps brings versioned datasets, model registries, reproducible training/eval pipelines, and drift monitoring to machine learning and LLM deployments so systems stay accurate as real-world data shifts.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated MLOps Roadmap",
-        "roadmapId": "mlops"
-      },
-      {
-        "kind": "course",
-        "title": "Made With ML — MLOps Production Course (Free)",
-        "url": "https://madewithml.com/"
-      },
-      {
-        "kind": "course",
-        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
-        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+        "kind": "official",
+        "title": "MLflow Documentation",
+        "url": "https://mlflow.org/docs/latest/"
       }
     ]
   },
   "mlops-roadmap": {
-    "description": "",
+    "description": "Mastering MLOps covers experiment tracking, automated retraining or prompt promotion, shadow deployments, feature stores, and continuous performance monitoring in production.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Made With ML — MLOps Production Course (Free)",
-        "url": "https://madewithml.com/"
+        "kind": "official",
+        "title": "MLflow Documentation",
+        "url": "https://mlflow.org/docs/latest/"
+      }
+    ]
+  },
+  "discovery-scoping": {
+    "description": "Before writing code, FDEs run structured discovery with operators and IT leads to uncover real workflow bottlenecks, data constraints, and measurable success criteria.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atlassian: User Stories in Agile",
+        "url": "https://www.atlassian.com/agile/project-management/user-stories"
+      }
+    ]
+  },
+  "requirements-gathering": {
+    "description": "Effective requirements gathering pairs stakeholder interviews with shadowing actual end users and inspecting live sample data so hidden edge cases surface before architecture lock-in.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Journey Mapping 101 (Nielsen Norman Group)",
+        "url": "https://www.nngroup.com/articles/journey-mapping-101/"
+      }
+    ]
+  },
+  "scoping-sequencing": {
+    "description": "Scoping and sequencing slice an ambitious enterprise vision into thin vertical milestones—delivering an early high-value pilot with clear exit criteria before expanding to edge workflows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atlassian: User Stories in Agile",
+        "url": "https://www.atlassian.com/agile/project-management/user-stories"
+      }
+    ]
+  },
+  "scope-speed-quality": {
+    "description": "FDEs constantly balance delivery speed, feature scope, and production hardening: prototyping quickly to validate value while refusing to cut corners on security, data integrity, or observability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "business-acumen": {
+    "description": "Understanding how an enterprise makes money, where operational costs sit, and which KPIs executives own lets FDEs prioritize technical work that drives undeniable business outcomes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Porter's Five Forces (Harvard Business School ISC)",
+        "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx"
+      }
+    ]
+  },
+  "enterprise-workflow": {
+    "description": "Enterprise workflows span multiple departments, approval gates, compliance audits, and legacy systems of record. Mapping how work actually flows on the ground prevents building tools that operators bypass.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Journey Mapping 101 (Nielsen Norman Group)",
+        "url": "https://www.nngroup.com/articles/journey-mapping-101/"
+      }
+    ]
+  },
+  "roi-ai-impact": {
+    "description": "Quantifying AI impact ties model accuracy and automation rates directly to measurable business levers—hours saved, cycle time reduced, error rate lowered, or revenue recovered—rather than vanity demo metrics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Business Model Canvas (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Business_model_canvas"
+      }
+    ]
+  },
+  "stakeholder-management": {
+    "description": "Complex deployments involve executive sponsors, IT security, legal, and frontline operators who hold different incentives. Proactive alignment, clear risk communication, and transparent trade-offs keep projects moving.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      }
+    ]
+  },
+  "product-feedback-loop": {
+    "description": "Great FDEs recognize when a custom workaround built for two or three accounts represents a general capability that belongs in the core product, turning field insights into crisp specs for R&D teams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architecture Decision Records (ADR) on GitHub",
+        "url": "https://github.com/architecture-decision-record/architecture-decision-record"
+      }
+    ]
+  },
+  "time-to-value": {
+    "description": "Time-to-value measures how quickly a customer moves from kickoff to tangible production outcomes. Focusing on the shortest path to a live, trusted workflow builds sponsor momentum and unlocks expansion.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework Overview",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "communication": {
+    "description": "Clear written and spoken communication lets FDEs translate deep technical constraints into crisp decisions for both customer engineers and non-technical executives.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      }
+    ]
+  },
+  "technical-writing": {
+    "description": "FDEs write architecture diagrams, integration runbooks, security review answers, and onboarding guides that outlive their direct engagement. Concise, well-structured documentation empowers customer teams to self-serve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
       },
       {
-        "kind": "course",
-        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
-        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+        "kind": "docs",
+        "title": "C4 Model for Visualising Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "executive-reporting": {
+    "description": "Executive updates lead with business outcomes, milestone status, quantified impact, and concrete decisions or unblockers needed—skipping low-level implementation trivia unless asked.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      }
+    ]
+  },
+  "field-engineering-vocabulary": {
+    "description": "Forward deployed teams share a practical vocabulary for describing delivery stages, operational ownership, and the balance between bespoke customer work and scalable platform capabilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Books Overview",
+        "url": "https://sre.google/books/"
+      }
+    ]
+  },
+  "key-terms": {
+    "description": "Core field engineering terms distinguish rapid customer-site problem solving from traditional consulting, clarifying where bespoke integration ends and reusable product engineering begins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Books Overview",
+        "url": "https://sre.google/books/"
+      }
+    ]
+  },
+  "delta": {
+    "description": "In FDE terminology, a Delta engineer or Delta team embeds directly inside a customer's operations to uncover high-leverage workflows, ship rapid custom solutions, and validate product fit in the field.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "last-mile-integration": {
+    "description": "Last-mile integration covers the customer-specific connectors, schema mappings, auth bridges, and workflow triggers required to connect a general-purpose platform into an enterprise's live systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "day-2-operations": {
+    "description": "Day 2 operations encompass everything that happens after initial launch: monitoring, alerting, upgrades, incident response, cost tuning, and runbook handoff so the deployment stays healthy long term.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "productized-consulting": {
+    "description": "Productized consulting packages repeatable customer patterns into standardized playbooks, templates, and core platform features rather than billing endlessly for one-off custom codebases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework Overview",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "embedded-engineering": {
+    "description": "Embedded engineering places vendor engineers directly alongside customer product, data, and operations teams to collapse feedback cycles and solve ambiguous real-world problems firsthand.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google SRE Books Overview",
+        "url": "https://sre.google/books/"
+      }
+    ]
+  },
+  "uat": {
+    "description": "User Acceptance Testing (UAT) is the formal pre-launch verification phase where real customer operators test end-to-end workflows against agreed business scenarios and sign off for production cutover.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playwright: Writing Tests",
+        "url": "https://playwright.dev/docs/writing-tests"
       }
     ]
   }

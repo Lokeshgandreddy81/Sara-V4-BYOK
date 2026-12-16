@@ -1,86 +1,1311 @@
 {
-  "agents-md": {
-    "description": "",
+  "introduction": {
+    "description": "OpenClaw is an open-source personal AI assistant that runs on your own hardware, bridges chat platforms like Telegram and Slack through a local Gateway, and persists skills, memory, and scheduled automations in plain files.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
-        "url": "https://lethain.com/"
+        "kind": "official",
+        "title": "OpenClaw Official Website",
+        "url": "https://openclaw.ai/"
       },
       {
-        "kind": "article",
-        "title": "DORA — DevOps Research & Engineering Metrics",
-        "url": "https://dora.dev/guides/"
+        "kind": "official",
+        "title": "OpenClaw Official Documentation",
+        "url": "https://docs.openclaw.ai/"
+      }
+    ]
+  },
+  "openclaw-vs-claude-code": {
+    "description": "Claude Code is a terminal-focused coding agent optimized for repository edits and developer workflows, whereas OpenClaw is an always-on personal assistant daemon connecting multiple messaging channels, persistent workspace memory, and proactive cron or heartbeat automations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw GitHub Repository",
+        "url": "https://github.com/openclaw/openclaw"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic Claude Code Overview",
+        "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
+      }
+    ]
+  },
+  "use-cases": {
+    "description": "Users deploy OpenClaw as a private inbox and calendar triage assistant, mobile-accessible coding helper over Telegram or WhatsApp, home-lab monitor, and scheduled daily briefing engine backed by local files and MCP tools.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Getting Started Guide",
+        "url": "https://docs.openclaw.ai/start/getting-started"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Running OpenClaw effectively connects directly to broader AI engineering, agent architecture, and coding-assistant tracks that deepen your grasp of model routing, prompt safety, and tool ecosystems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh Developer Roadmaps",
+        "url": "https://roadmap.sh/roadmaps"
+      }
+    ]
+  },
+  "understand-the-differences": {
+    "description": "Comparing OpenClaw's self-hosted Gateway, file-first workspace memory, and multi-channel messaging model against cloud chat apps or IDE-bound coding tools clarifies where an always-on personal daemon excels and where hosted tools suffice.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Documentation Overview",
+        "url": "https://docs.openclaw.ai/"
+      }
+    ]
+  },
+  "gateway": {
+    "description": "The OpenClaw Gateway is the central local daemon that manages messaging channel connections, routes inbound chats to agents, enforces authentication and allowlists, serves the web Control UI, and runs scheduled jobs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gateway Protocol: System & Channel Methods",
+        "url": "https://docs.openclaw.ai/gateway/protocol/rpc-system-and-channels"
+      }
+    ]
+  },
+  "agents": {
+    "description": "Each OpenClaw agent pairs a configured LLM provider and model with a dedicated workspace directory, persona files, tool policies, and SQLite session history, letting you isolate personal, work, or coding assistants cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw System Prompt & Agent Runtime",
+        "url": "https://docs.openclaw.ai/concepts/system-prompt"
+      }
+    ]
+  },
+  "agent-loop": {
+    "description": "On every incoming message or scheduled trigger, OpenClaw assembles workspace instructions and session history, queries the model, executes approved tool or skill calls, appends observations, and streams the final reply back to the channel.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw System Prompt & Runtime Loop",
+        "url": "https://docs.openclaw.ai/concepts/system-prompt"
+      }
+    ]
+  },
+  "context-window": {
+    "description": "OpenClaw tracks active token consumption across workspace bootstrap files, conversation turns, and tool results, automatically compacting older history into structured checkpoints before hitting the model's context ceiling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Compaction & Streaming Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming"
+      }
+    ]
+  },
+  "channels": {
+    "description": "Channels connect OpenClaw to the chat apps you already use—including Telegram, WhatsApp, Discord, Slack, Signal, and iMessage—translating inbound messages and attachments into agent turns and delivering replies back.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Channels Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-channels"
+      }
+    ]
+  },
+  "skills": {
+    "description": "Skills are modular instruction-and-tool packages that teach an OpenClaw agent specialized workflows, loaded with explicit precedence, gating checks, environment injection, and allowlist controls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Skills Documentation",
+        "url": "https://docs.openclaw.ai/tools/skills"
+      }
+    ]
+  },
+  "memory-system": {
+    "description": "OpenClaw combines human-editable Markdown workspace files (MEMORY.md and daily logs) with indexed semantic search and pre-compaction memory flushes so durable facts survive session resets and Gateway restarts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Memory CLI & Architecture",
+        "url": "https://docs.openclaw.ai/cli/memory"
+      }
+    ]
+  },
+  "proactive-core": {
+    "description": "Rather than only reacting to user messages, OpenClaw's proactive core combines periodic heartbeats, Gateway-managed cron automations, and inbound webhooks so the assistant can check status, run routines, and notify you asynchronously.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Automations: How It Works",
+        "url": "https://docs.openclaw.ai/automation/cron-jobs/how-it-works"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Browse the interactive OpenClaw guide and companion AI tooling tracks on roadmap.sh to explore setup sequences, operational checklists, and related developer learning paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh Developer Roadmaps Directory",
+        "url": "https://roadmap.sh/roadmaps"
+      }
+    ]
+  },
+  "how-openclaw-works": {
+    "description": "Understanding OpenClaw's runtime flow—from host selection and Gateway supervision to workspace files, channel routing, and sandboxed tool execution—helps you choose the right deployment topology before installing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Getting Started",
+        "url": "https://docs.openclaw.ai/start/getting-started"
+      }
+    ]
+  },
+  "choose-your-installation-method": {
+    "description": "Pick an installation target based on uptime and blast-radius isolation: a quick local host install for initial testing, a dedicated always-on Mini/Pi for private home automation, or a hardened cloud VPS/container for 24/7 reachability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Installation & Getting Started",
+        "url": "https://docs.openclaw.ai/start/getting-started"
+      }
+    ]
+  },
+  "setting-up-openclaw": {
+    "description": "Setting up OpenClaw entails preparing an isolated host environment, installing the CLI and Gateway runtime, authenticating at least one LLM provider, and pairing your first messaging channel securely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Official Docs",
+        "url": "https://docs.openclaw.ai/"
+      }
+    ]
+  },
+  "local-machine": {
+    "description": "Running OpenClaw on your primary laptop or desktop is the fastest way to test workflows and access local files, though it sleeps when your lid closes and exposes personal host data if tool permissions are left too wide.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Getting Started Guide",
+        "url": "https://docs.openclaw.ai/start/getting-started"
+      }
+    ]
+  },
+  "why-and-why-not": {
+    "description": "Local installs offer zero monthly server cost and instant local file access, whereas a dedicated box or VPS provides 24/7 cron reliability and strong isolation from your everyday browser sessions, SSH keys, and personal documents.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Security Trust Model",
+        "url": "https://docs.openclaw.ai/install/docker-vm-runtime"
+      }
+    ]
+  },
+  "security-best-practices": {
+    "description": "Hardening an OpenClaw host starts with conservative defaults: bind the Gateway to loopback, run under an unprivileged account, enable device pairing and strict sender allowlists, store secrets outside config files, and audit changes regularly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Gateway Security Guide",
+        "url": "https://docs.openclaw.ai/gateway/security"
+      }
+    ]
+  },
+  "raspberry-pi": {
+    "description": "A Raspberry Pi serves as a quiet, low-power dedicated OpenClaw appliance for 24/7 messaging channels and lightweight cron jobs, offloading heavy inference to cloud LLM APIs while keeping your main workstation isolated.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Raspberry Pi Official Documentation",
+        "url": "https://en.wikipedia.org/wiki/Raspberry_Pi"
+      }
+    ]
+  },
+  "mac-mini": {
+    "description": "An always-on Apple Silicon Mac mini is a popular dedicated OpenClaw host because it supports native macOS channels like iMessage, runs local Ollama models smoothly in unified memory, and stays isolated from your daily laptop.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker & Local Runtime Docs",
+        "url": "https://docs.openclaw.ai/install/docker-vm-runtime"
+      }
+    ]
+  },
+  "pick-a-provider": {
+    "description": "OpenClaw supports frontier cloud providers (Anthropic, OpenAI, Gemini) as well as local runtimes like Ollama and routers like OpenRouter—letting you configure a primary model alongside automatic fallback providers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Model Providers Reference",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-providers.md"
+      }
+    ]
+  },
+  "vps-cloud": {
+    "description": "Deploying OpenClaw on an isolated cloud VPS (such as Hetzner, DigitalOcean, or AWS) gives you 24/7 uptime, clean network firewalling, easy snapshots, and zero exposure to your personal laptop's filesystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker Deployment Guide",
+        "url": "https://docs.openclaw.ai/install/docker"
+      }
+    ]
+  },
+  "dedicated-hardware": {
+    "description": "Dedicated home hardware—like a Mac mini, mini PC, or Raspberry Pi—combines physical ownership of your transcripts and local models with continuous availability and clean blast-radius separation from your primary computer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker VM Runtime Guide",
+        "url": "https://docs.openclaw.ai/install/docker-vm-runtime"
+      }
+    ]
+  },
+  "installation": {
+    "description": "Installing OpenClaw sets up the CLI binary, runtime dependencies, container or sandbox isolation, model provider credentials, and your initial messaging channel integration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Installation Guide",
+        "url": "https://docs.openclaw.ai/start/getting-started"
+      }
+    ]
+  },
+  "isolated-install": {
+    "description": "An isolated installation confines OpenClaw inside a dedicated VM, container, or non-root user account with scoped filesystem mounts so an errant tool call or prompt injection cannot touch host credentials.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker VM Runtime & Sandboxing",
+        "url": "https://docs.openclaw.ai/install/docker-vm-runtime"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Running OpenClaw in Docker or Docker Compose packages the Gateway with pinned dependencies, persistent volume mounts for workspace and SQLite state, explicit environment variables, and reproducible container upgrades.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker Guide",
+        "url": "https://docs.openclaw.ai/install/docker"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Official Getting Started",
+        "url": "https://docs.docker.com/get-started/"
+      }
+    ]
+  },
+  "anthropic": {
+    "description": "Connecting Anthropic Claude as an OpenClaw provider brings strong instruction following, extended thinking, and reliable tool use—configured via an API key or supported auth flow with automatic prompt caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Claude Documentation",
+        "url": "https://docs.anthropic.com/en/home"
+      }
+    ]
+  },
+  "openai": {
+    "description": "Configuring OpenAI unlocks GPT and reasoning models for OpenClaw chat, tool execution, vision, and speech features, authenticated through environment-backed API keys or supported Codex/OAuth provider flows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI API Documentation",
+        "url": "https://platform.openai.com/docs/overview"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "Integrating Google Gemini provides long context windows, multimodal vision/audio comprehension, and fast cost-efficient tiers well suited to background compaction, memory indexing, and everyday assistant tasks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Gemini API Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs"
+      }
+    ]
+  },
+  "ollama": {
+    "description": "Pairing OpenClaw with Ollama runs open-weight models locally on your own GPU or Apple Silicon machine with zero per-token API bills and full data locality, ideal for private personal workflows or offline fallback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ollama Official Website",
+        "url": "https://ollama.com/"
+      }
+    ]
+  },
+  "telegram": {
+    "description": "Telegram ships built directly into the core OpenClaw package and is often the quickest first channel to configure: create a bot token via BotFather, pair your user ID, and lock down sender allowlists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Personal Messaging Channels Config",
+        "url": "https://docs.openclaw.ai/gateway/config-channels/personal-messaging"
+      },
+      {
+        "kind": "official",
+        "title": "Telegram Bot API Introduction",
+        "url": "https://core.telegram.org/bots"
+      }
+    ]
+  },
+  "whatsapp": {
+    "description": "The WhatsApp channel connects OpenClaw to your phone-linked messaging account via QR pairing so you can message your assistant on the go while restricting which numbers or groups are authorized to trigger replies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Personal Messaging Channels Config",
+        "url": "https://docs.openclaw.ai/gateway/config-channels/personal-messaging"
+      }
+    ]
+  },
+  "imessage": {
+    "description": "On macOS hosts, the iMessage channel bridges native Apple Messages into OpenClaw, letting you chat with your self-hosted assistant directly from iPhone, iPad, or Mac without installing another chat client.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Personal Messaging Channels Config",
+        "url": "https://docs.openclaw.ai/gateway/config-channels/personal-messaging"
+      }
+    ]
+  },
+  "slack": {
+    "description": "The Slack channel connects OpenClaw to workspace DMs and designated channels using Slack app tokens, supporting threaded replies, mention policies, and scoped permissions for team or personal productivity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Channels Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-channels"
+      },
+      {
+        "kind": "official",
+        "title": "Slack API Documentation",
+        "url": "https://api.slack.com/"
+      }
+    ]
+  },
+  "auth-model-providers": {
+    "description": "Model provider authentication wires API keys, OAuth tokens, or SecretRefs into OpenClaw so agents can verify live completions, switch primary models cleanly, and fall back automatically when an upstream provider rate-limits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Model Providers Documentation",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-providers.md"
+      }
+    ]
+  },
+  "discord": {
+    "description": "Connecting Discord lets OpenClaw respond inside private servers, dedicated project channels, or direct messages using a Discord Bot token with explicit guild, channel, and mention gating.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Channels Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-channels"
+      },
+      {
+        "kind": "official",
+        "title": "Discord Developer Documentation",
+        "url": "https://discord.com/developers/docs/intro"
+      }
+    ]
+  },
+  "signal": {
+    "description": "The Signal channel integrates OpenClaw with end-to-end encrypted Signal messaging, appealing to privacy-focused operators who want strong transport encryption alongside strict local allowlists.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Personal Messaging Channels Config",
+        "url": "https://docs.openclaw.ai/gateway/config-channels/personal-messaging"
+      },
+      {
+        "kind": "official",
+        "title": "Signal Official Website",
+        "url": "https://signal.org/"
+      }
+    ]
+  },
+  "adding-first-channel": {
+    "description": "Start by pairing a single low-friction channel (commonly Telegram or the built-in WebChat), verify bidirectional replies and media handling, and confirm unauthorized senders are blocked before linking additional apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Channels Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-channels"
+      }
+    ]
+  },
+  "onboarding": {
+    "description": "OpenClaw onboarding walks through Quick start or Custom setup—detecting or configuring model credentials, verifying a real completion, bootstrapping workspace files, starting the background Gateway, and opening the dashboard.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docs: Onboarding & Quick Start",
+        "url": "https://docs.openclaw.ai/"
+      }
+    ]
+  },
+  "agents-md": {
+    "description": "AGENTS.md defines your agent's core operating rules, priorities, workflow boundaries, and local tool conventions, automatically loaded at the start of every session to keep execution consistent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Agent Workspace Files (AGENTS.md)",
+        "url": "https://docs.openclaw.ai/concepts/agent-workspace"
       }
     ]
   },
   "soul-md": {
-    "description": "",
+    "description": "SOUL.md shapes your agent's voice, tone, brevity, humor, and stance across sessions—kept short, concrete, and separate from operational rules in AGENTS.md so replies sound sharp instead of generic.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
-        "url": "https://lethain.com/"
-      },
-      {
-        "kind": "article",
-        "title": "DORA — DevOps Research & Engineering Metrics",
-        "url": "https://dora.dev/guides/"
+        "kind": "official",
+        "title": "OpenClaw SOUL.md Personality Guide",
+        "url": "https://docs.openclaw.ai/concepts/soul"
       }
     ]
   },
   "workspace-settings": {
-    "description": "",
+    "description": "Workspace settings configure where OpenClaw stores agent Markdown instructions, memory logs, managed worktrees, and per-agent state directories, allowing clean Git backup and multi-agent isolation.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
-        "url": "https://lethain.com/"
-      },
+        "kind": "official",
+        "title": "OpenClaw Agent Workspace Documentation",
+        "url": "https://docs.openclaw.ai/concepts/agent-workspace"
+      }
+    ]
+  },
+  "hooks": {
+    "description": "Hooks attach lightweight custom scripts or handlers to OpenClaw lifecycle events—such as Gateway startup, session boundaries, or tool execution—so you can automate checks, logging, and workspace hygiene deterministically.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "DORA — DevOps Research & Engineering Metrics",
-        "url": "https://dora.dev/guides/"
+        "kind": "official",
+        "title": "OpenClaw Automation Hooks Documentation",
+        "url": "https://docs.openclaw.ai/automation/hooks"
+      }
+    ]
+  },
+  "user-md": {
+    "description": "USER.md stores a compact, directive-based profile of your stable preferences, communication style, key relationships, and active projects, injected into every session within a dedicated character budget.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Agent Workspace: USER.md",
+        "url": "https://docs.openclaw.ai/concepts/agent-workspace"
+      }
+    ]
+  },
+  "memory-md": {
+    "description": "MEMORY.md serves as curated long-term memory for durable non-profile facts, architectural decisions, and concise summaries that you want the agent to retain and update cleanly across sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Agent Workspace: MEMORY.md",
+        "url": "https://docs.openclaw.ai/concepts/agent-workspace"
+      }
+    ]
+  },
+  "memory-yyyy-mm-dd-md": {
+    "description": "Daily log files under memory/YYYY-MM-DD.md capture chronological notes, completed actions, and transient daily context, keeping MEMORY.md uncluttered while letting sessions load today's and yesterday's logs on startup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Agent Workspace: Daily Memory Logs",
+        "url": "https://docs.openclaw.ai/concepts/agent-workspace"
+      }
+    ]
+  },
+  "other-workspace-files": {
+    "description": "Beyond core memory and persona files, an OpenClaw workspace supports IDENTITY.md (name, emoji, avatar), BOOT.md (optional Gateway startup checklist), and BOOTSTRAP.md (one-time initial setup ritual deleted once complete).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Agent Workspace Standard Files",
+        "url": "https://docs.openclaw.ai/concepts/agent-workspace"
+      }
+    ]
+  },
+  "gateway-settings": {
+    "description": "Gateway settings govern network bind address, listening ports, auth tokens, daemon supervision, logging verbosity, and default agent parameters—always kept bound to localhost unless fronted by an authenticated tunnel.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Gateway Security & Configuration",
+        "url": "https://docs.openclaw.ai/gateway/protocol/rpc-system-and-channels"
+      }
+    ]
+  },
+  "hook-structure": {
+    "description": "An OpenClaw hook pairs a metadata declaration specifying target events and matchers with an executable handler that receives structured event context and can inspect, annotate, or gate lifecycle transitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Automation Hooks Guide",
+        "url": "https://docs.openclaw.ai/automation/hooks"
+      }
+    ]
+  },
+  "adding-daemon": {
+    "description": "Installing OpenClaw as a background system daemon (via launchd on macOS or systemd on Linux) ensures the Gateway starts automatically on boot, restarts on crashes, and keeps scheduled automations firing reliably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI Reference: Gateway & Daemon",
+        "url": "https://docs.openclaw.ai/cli"
+      }
+    ]
+  },
+  "event-types": {
+    "description": "OpenClaw exposes distinct hook event categories spanning Gateway boot, session start/compaction, prompt assembly, tool-call policy checks, and outbound message delivery so extensions run at exact control points.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Plugin Hooks & Event Families",
+        "url": "https://docs.openclaw.ai/plugins/hooks"
+      }
+    ]
+  },
+  "open-claw-in-action": {
+    "description": "Putting OpenClaw into daily use combines interactive chat over your paired messaging apps with background hooks, webhooks, and scheduled jobs—starting with read-only lookups before enabling write actions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI Message & Operations Guide",
+        "url": "https://docs.openclaw.ai/cli/message"
       }
     ]
   },
   "webhooks": {
-    "description": "",
+    "description": "Inbound webhooks let external services—such as GitHub, monitoring alerts, or email triggers—push HTTP payloads directly into OpenClaw to wake an agent turn or trigger an automated workflow in real time.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "OpenClaw Webhooks CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/webhooks"
+      }
+    ]
+  },
+  "command-cheatsheet": {
+    "description": "The openclaw CLI groups day-to-day operations into clean subcommands for onboarding, health diagnostics, Gateway lifecycle, channel pairing, model routing, memory indexing, cron schedules, and encrypted backups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI Reference",
+        "url": "https://docs.openclaw.ai/cli"
+      }
+    ]
+  },
+  "onboard": {
+    "description": "Running openclaw onboard launches the guided interactive installer that configures provider authentication, creates initial workspace Markdown files, verifies a live model response, and optionally registers the background Gateway daemon.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI Reference: onboard",
+        "url": "https://docs.openclaw.ai/start/getting-started"
+      }
+    ]
+  },
+  "doctor": {
+    "description": "openclaw doctor inspects your installation, config schema, SQLite state health, Gateway service status, and channel readiness, offering targeted repairs when upgrades or local changes break something.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Doctor CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/doctor"
+      }
+    ]
+  },
+  "doctor-deep": {
+    "description": "Running openclaw doctor --deep extends standard health checks with thorough live probes across configured providers, channel transports, and runtime subsystems to surface subtle connectivity or credential failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Doctor CLI Diagnostics",
+        "url": "https://docs.openclaw.ai/cli/doctor"
+      }
+    ]
+  },
+  "security-audit": {
+    "description": "openclaw security audit evaluates your Gateway bind address, auth token strength, sender allowlists, file permissions, and plugin or sandbox exposure against OpenClaw's hardened baseline checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Security Audit Documentation",
+        "url": "https://docs.openclaw.ai/cli/doctor"
       }
     ]
   },
   "securing-webhooks": {
-    "description": "",
+    "description": "Protect inbound webhook endpoints with HMAC signature verification or high-entropy bearer secrets, terminate TLS via a reverse proxy or tunnel, and treat every incoming payload as untrusted data vulnerable to prompt injection.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "OpenClaw Webhooks CLI & Security",
+        "url": "https://docs.openclaw.ai/cli/webhooks"
+      }
+    ]
+  },
+  "interval-active-hours": {
+    "description": "Configuring activeHours and idleOnly windows on proactive checks keeps heartbeats and monitoring jobs from pinging you overnight or interrupting active chat turns, saving tokens while respecting quiet hours.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Heartbeat & Active Hours Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming"
+      }
+    ]
+  },
+  "usage-best-practices": {
+    "description": "Sustainable daily OpenClaw operation means keeping workspace files concise, compacting long sessions, auditing permissions after every config edit, and using cheaper fast models for routine background checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw System Prompt & Best Practices",
+        "url": "https://docs.openclaw.ai/concepts/system-prompt"
+      }
+    ]
+  },
+  "setup-health": {
+    "description": "Routine setup hygiene combines openclaw doctor, openclaw status, and security audits after upgrades so SQLite migrations, background daemons, and channel tokens never silently drift out of sync.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Doctor & Health Checks",
+        "url": "https://docs.openclaw.ai/cli/doctor"
+      }
+    ]
+  },
+  "heartbeat-md": {
+    "description": "HEARTBEAT.md holds a short checklist of periodic conditions your agent evaluates during proactive check-ins—staying silent when nothing needs attention and notifying you only when an actionable signal appears.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Heartbeat & Monitoring Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming"
+      }
+    ]
+  },
+  "automating-tasks": {
+    "description": "OpenClaw automates recurring routines inside the Gateway process using cron schedules, heartbeat checks, and event hooks—persisting job state and run history in SQLite so schedules survive restarts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Automations: How It Works",
+        "url": "https://docs.openclaw.ai/automation/cron-jobs/how-it-works"
+      }
+    ]
+  },
+  "heartbeats": {
+    "description": "Heartbeats periodically wake an agent within configured active hours to review lightweight checks (like inbox flags or scratchpad reminders) and skip output completely when nothing warrants interrupting the user.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Heartbeat Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming"
+      }
+    ]
+  },
+  "gateway-start-stop-restart": {
+    "description": "Use openclaw gateway start, stop, and restart to manage the live Gateway daemon cleanly—reloading updated channel configs, plugin binaries, or security settings without leaving orphaned background processes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI Reference: Gateway Commands",
+        "url": "https://docs.openclaw.ai/cli"
+      }
+    ]
+  },
+  "managing-disabling-jobs": {
+    "description": "Operators can pause, disable, force-run, inspect run history, or remove scheduled jobs through the CLI or Control UI; disabling or deleting a job immediately cancels pending or active runs cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Cron CLI Reference",
+        "url": "https://docs.openclaw.ai/cli/cron"
+      }
+    ]
+  },
+  "sessions": {
+    "description": "OpenClaw persists conversation threads as SQLite-backed sessions scoped per agent and channel, supporting synchronization, search, pruning, idle compaction, and fresh resets without erasing long-term memory files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Compaction & Session Lifecycle",
+        "url": "https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming"
+      }
+    ]
+  },
+  "cron-jobs": {
+    "description": "Gateway cron jobs fire agent prompts, commands, or scripts on exact calendar schedules and deliver results to a designated chat channel, running inside the Gateway scheduler rather than depending on an open chat window.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Automations (Cron) Documentation",
+        "url": "https://docs.openclaw.ai/automation/cron-jobs/how-it-works"
+      }
+    ]
+  },
+  "channels-list": {
+    "description": "Running openclaw channels list prints all configured messaging channel accounts, their enabled state, and routing targets so you can audit active bridges across Telegram, Slack, Discord, and other apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Channels Configuration",
+        "url": "https://docs.openclaw.ai/gateway/config-channels"
+      }
+    ]
+  },
+  "channels-login": {
+    "description": "openclaw channels login runs the interactive authentication or QR-code pairing flow required by session-based messaging bridges like WhatsApp or Signal to establish a verified local link.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Personal Messaging Channels",
+        "url": "https://docs.openclaw.ai/gateway/config-channels/personal-messaging"
+      }
+    ]
+  },
+  "creating-skills": {
+    "description": "Author custom skills as structured directories containing a SKILL.md instruction manifest plus optional scripts or references, defining clear trigger conditions, required binaries/env vars, and narrow tool scopes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Skills Documentation",
+        "url": "https://docs.openclaw.ai/tools/skills"
+      }
+    ]
+  },
+  "installing-from-clawhub": {
+    "description": "ClawHub is OpenClaw's community skill registry where you can search, inspect, and install pre-built skills via the CLI. Always review a third-party skill's SKILL.md and bundled scripts before enabling it on a privileged host.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ClawHub Official Documentation",
+        "url": "https://docs.openclaw.ai/clawhub"
+      }
+    ]
+  },
+  "channels-add-channel": {
+    "description": "Use openclaw channels add --channel <name> to register a new messaging transport and store its token or pairing metadata interactively without hand-editing raw JSON config files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Channels Configuration",
+        "url": "https://docs.openclaw.ai/cli/message"
+      }
+    ]
+  },
+  "channels-remove-channel": {
+    "description": "openclaw channels remove --channel <name> cleanly disconnects an unused messaging integration and strips its channel binding from the Gateway, reducing attack surface when retiring a bot or account.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Channels Configuration",
+        "url": "https://docs.openclaw.ai/cli/message"
+      }
+    ]
+  },
+  "security-risks": {
+    "description": "Because OpenClaw bridges external chat messages, web pages, and local execution tools, major risks include indirect prompt injection, overly permissive sender allowlists, exposed Gateway ports, and unvetted third-party skills or plugins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Security Documentation",
+        "url": "https://docs.openclaw.ai/gateway/security"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      }
+    ]
+  },
+  "channels-status-probe": {
+    "description": "Running openclaw channels status --probe performs live connectivity and authentication checks against each configured messaging platform to confirm tokens are valid and inbound delivery is healthy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Message & Channel CLI",
+        "url": "https://docs.openclaw.ai/cli/message"
+      }
+    ]
+  },
+  "models-list-set-status": {
+    "description": "The openclaw models subcommands let you inspect discovered models (list), switch the active default or fallback chain (set), and check provider readiness and credential health (status).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Model Providers Documentation",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-providers.md"
+      }
+    ]
+  },
+  "installing-plugins": {
+    "description": "Install official or community OpenClaw plugins through the Plugins CLI to add new channels, model providers, knowledge stores, or specialized tools—verifying plugin permissions and source provenance first.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Plugins Documentation",
+        "url": "https://docs.openclaw.ai/tools/plugin"
+      }
+    ]
+  },
+  "creating-plugins": {
+    "description": "Building a custom OpenClaw plugin extends the Gateway runtime directly with typed tools, channel adapters, model providers, or lifecycle hooks packaged against OpenClaw's plugin compatibility contract.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Plugins Guide",
+        "url": "https://docs.openclaw.ai/tools/plugin"
+      },
+      {
+        "kind": "official",
+        "title": "OpenClaw GitHub Plugin Example",
+        "url": "https://docs.openclaw.ai/plugins/github"
+      }
+    ]
+  },
+  "plugins": {
+    "description": "Plugins are code-level extensions loaded by the OpenClaw Gateway to add deeper capabilities than Markdown skills—including custom messaging channels, secret vaults, MCP relays, and policy hooks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Plugins Overview",
+        "url": "https://docs.openclaw.ai/tools/plugin"
+      }
+    ]
+  },
+  "models-auth-add": {
+    "description": "openclaw models auth add stores a new LLM provider credential interactively in OpenClaw's secret configuration, keeping raw API keys out of shell history and tracked config files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Model Providers Setup",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-providers.md"
+      }
+    ]
+  },
+  "models-auth-setup-token": {
+    "description": "openclaw models auth setup-token configures token-based or subscription-backed provider authentication flows where supported, verifying token scope and refresh behavior before attaching models to an agent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Model Providers Authentication",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-providers.md"
+      }
+    ]
+  },
+  "routing-rules": {
+    "description": "Multi-agent routing rules (bindings) map incoming messages by channel, account, group, or sender directly to a specific isolated agent so personal chats, work channels, and coding tasks never bleed context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Multi-Agent Routing Documentation",
+        "url": "https://docs.openclaw.ai/concepts/multi-agent"
+      }
+    ]
+  },
+  "mcp": {
+    "description": "OpenClaw acts both as an MCP client connecting to saved external MCP servers (over stdio or Streamable HTTP with OAuth) and as an MCP server exposing OpenClaw capabilities to other compliant AI hosts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw MCP CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/mcp"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "models": {
+    "description": "OpenClaw's model layer lets you pair different models for primary chat, fast background tasks, embeddings, and automatic failover—mixing cloud frontier APIs with local Ollama runtimes seamlessly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Model Providers Guide",
+        "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-providers.md"
+      }
+    ]
+  },
+  "cron-list": {
+    "description": "openclaw cron list displays all registered automation jobs, their cron schedules, target sessions or delivery channels, enabled status, and recent execution timestamps for quick operational audits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Cron CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/cron"
+      }
+    ]
+  },
+  "cron-add": {
+    "description": "openclaw cron add registers a new scheduled automation job with a cron expression, prompt or script payload, and delivery target, persisting it immediately into OpenClaw's shared SQLite scheduler database.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Cron CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/cron"
+      }
+    ]
+  },
+  "security-checkist": {
+    "description": "Before exposing an OpenClaw deployment to daily messaging, walk through a concrete hardening checklist: isolated host, non-root user, loopback binding, strong gateway token, minimal allowlists, environment-based secrets, and deep security audits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Security & Hardened Baselines",
+        "url": "https://docs.openclaw.ai/gateway/security"
+      }
+    ]
+  },
+  "multi-agents": {
+    "description": "One OpenClaw Gateway can host multiple isolated agents simultaneously—each with its own workspace, SOUL.md, tool permissions, and SQLite session store—coordinated through channel bindings or specialist delegation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Multi-Agent Routing Guide",
+        "url": "https://docs.openclaw.ai/concepts/multi-agent"
+      }
+    ]
+  },
+  "memory-index-all": {
+    "description": "Running openclaw memory index --all rebuilds vector and full-text embeddings across workspace memory files and historical transcripts so semantic recall reflects manual edits and newly added notes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Memory CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/memory"
+      }
+    ]
+  },
+  "memory-search-query": {
+    "description": "openclaw memory search \"<query>\" queries the local Gateway's memory index from the terminal, letting you verify what passages and recall scores your agent retrieves for a given prompt topic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Memory CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/memory"
+      }
+    ]
+  },
+  "backup-create": {
+    "description": "openclaw backup create snapshots your workspace Markdown files, configuration, and SQLite state into a portable archive so you can migrate hosts cleanly or recover rapidly after hardware failure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Backup CLI Documentation",
+        "url": "https://docs.openclaw.ai/cli/backup"
+      }
+    ]
+  },
+  "memory-cron": {
+    "description": "Combining scheduled cron jobs with memory indexing and nightly memory consolidation keeps long-term knowledge fresh while offloading periodic maintenance outside interactive chat turns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Memory CLI & Scheduled Sweeps",
+        "url": "https://docs.openclaw.ai/cli/memory"
+      }
+    ]
+  },
+  "deploy-on-an-isolated-vps-vm-or-dedicated-device-not-your-pc": {
+    "description": "Hosting OpenClaw on a dedicated VPS, VM, or spare device rather than your daily workstation establishes a hard security boundary so compromised skills or prompt injections cannot reach personal browser cookies, password managers, or SSH keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker VM Runtime Isolation",
+        "url": "https://docs.openclaw.ai/install/docker-vm-runtime"
+      }
+    ]
+  },
+  "run-openclaw-as-a-non-root-user": {
+    "description": "Always execute the OpenClaw Gateway and its tool sandboxes under a dedicated unprivileged OS user with minimal file permissions so a bug or malicious command cannot modify system binaries or escalate host privileges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker & Non-Root Setup",
+        "url": "https://docs.openclaw.ai/install/docker"
+      }
+    ]
+  },
+  "bind-the-gateway-to-localhost-not-0-0-0-0-and-secure-ports-18789-and-18793": {
+    "description": "Keep the Gateway bound strictly to 127.0.0.1 instead of 0.0.0.0 and firewall Gateway and control ports (such as 18789 and 18793) from public internet scans, accessing remote dashboards only over SSH port forwarding or a private tailnet.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Gateway Protocol & Network Exposure",
+        "url": "https://docs.openclaw.ai/gateway/protocol/rpc-system-and-channels"
+      }
+    ]
+  },
+  "set-a-strong-gateway-auth-token-before-exposing-any-service": {
+    "description": "Generate a long, cryptographically random Gateway authentication token before enabling remote UI, RPC, or webhook access so unauthenticated requests on the network cannot invoke tools or read transcripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Gateway Security Guide",
+        "url": "https://docs.openclaw.ai/gateway/security"
+      }
+    ]
+  },
+  "enable-device-pairing-and-maintain-a-minimal-sender-allowlist": {
+    "description": "Require explicit device pairing and restrict channel allowlists strictly to your own account IDs (never open public group triggers on privileged agents) so strangers cannot message your bot and trigger tool calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Gateway Security & Allowlists",
+        "url": "https://docs.openclaw.ai/gateway/security"
+      }
+    ]
+  },
+  "visit-the-following-roadmaps-to-keep-learning": {
+    "description": "Once your OpenClaw deployment is running smoothly, continue sharpening your skills across terminal coding agents, AI-assisted development workflows, and production AI engineering architecture.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: AI Engineer Roadmap",
+        "url": "https://roadmap.sh/ai-engineer"
+      }
+    ]
+  },
+  "new": {
+    "description": "Sending /new in any paired chat starts a clean conversation session with an empty short-term history while keeping your workspace Markdown files and indexed long-term memory intact.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Slash Commands Reference",
+        "url": "https://docs.openclaw.ai/"
+      }
+    ]
+  },
+  "status": {
+    "description": "The /status slash command reports current session health—including the active model, token usage, compaction state, and Gateway connectivity—directly inside your chat thread without opening a terminal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Slash Commands Reference",
+        "url": "https://docs.openclaw.ai/tools/slash-commands"
+      }
+    ]
+  },
+  "model": {
+    "description": "Use /model inside a chat to view or switch the active LLM for the current session on the fly—handy for escalating a tough debugging question to a stronger reasoning model or stepping down to a cheaper model.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Slash Commands Reference",
+        "url": "https://docs.openclaw.ai/tools/slash-commands"
+      }
+    ]
+  },
+  "context": {
+    "description": "Running /context inspects what is currently loaded into the model's prompt window—showing token shares across system instructions, workspace files, tool definitions, and conversation history so you can spot bloat.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Slash Commands Reference",
+        "url": "https://docs.openclaw.ai/tools/slash-commands"
+      }
+    ]
+  },
+  "compact": {
+    "description": "The /compact slash command manually triggers session compaction, summarizing older turns into a concise checkpoint while retaining recent messages verbatim to free context capacity and lower token costs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Compaction & /compact Reference",
+        "url": "https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming"
+      }
+    ]
+  },
+  "help": {
+    "description": "Typing /help lists available slash commands and brief usage hints directly in the chat channel, making it easy to discover session controls and custom skill commands from mobile.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Slash Commands Reference",
+        "url": "https://docs.openclaw.ai/tools/slash-commands"
+      }
+    ]
+  },
+  "stop": {
+    "description": "Sending /stop immediately aborts an in-flight agent response or runaway tool loop in the current session, giving you a fast emergency brake from any messaging client.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Slash Commands Reference",
+        "url": "https://docs.openclaw.ai/gateway/protocol/rpc-system-and-channels"
+      }
+    ]
+  },
+  "reset": {
+    "description": "The /reset command clears the active session state and starts fresh when a thread has accumulated noisy tool errors or stale assumptions that compaction alone would preserve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI & Session Controls",
+        "url": "https://docs.openclaw.ai/cli"
+      }
+    ]
+  },
+  "usage": {
+    "description": "Use /usage in chat to display input, output, and cached token counters along with estimated session spend so you can monitor provider costs in real time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI & Token Usage Tracking",
+        "url": "https://docs.openclaw.ai/cli/memory"
+      }
+    ]
+  },
+  "think": {
+    "description": "The /think slash command adjusts the reasoning/thinking effort level for models that support extended deliberation—dialing reasoning up for complex architecture tasks or down for snappy everyday replies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw System Prompt & Reasoning Controls",
+        "url": "https://docs.openclaw.ai/concepts/system-prompt"
+      }
+    ]
+  },
+  "fast": {
+    "description": "Toggling /fast switches the session toward low-latency generation settings or a faster model tier when you want rapid back-and-forth answers instead of deep multi-step deliberation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw System Prompt & Runtime Controls",
+        "url": "https://docs.openclaw.ai/concepts/system-prompt"
+      }
+    ]
+  },
+  "reasoning": {
+    "description": "The /reasoning command controls whether intermediate model reasoning summaries are shown alongside final answers in chat, helping you inspect decision logic when debugging tricky prompts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw System Prompt & Reasoning Options",
+        "url": "https://docs.openclaw.ai/concepts/system-prompt"
+      }
+    ]
+  },
+  "config": {
+    "description": "Running /config inspects or adjusts scoped runtime settings from chat (when authorized), letting operators check active defaults without SSHing into the host machine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw CLI Configuration Reference",
+        "url": "https://docs.openclaw.ai/cli"
+      }
+    ]
+  },
+  "allowlist": {
+    "description": "The /allowlist command lets authorized owners view or update permitted senders and tool approvals directly, keeping access boundaries tight as you onboard new devices or chats.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Gateway Protocol & Access Control",
+        "url": "https://docs.openclaw.ai/gateway/protocol/rpc-system-and-channels"
+      }
+    ]
+  },
+  "slash-commands": {
+    "description": "Slash commands (/new, /status, /model, /compact, /stop, and more) are handled directly by the OpenClaw Gateway rather than the LLM, giving you deterministic, zero-token control over sessions from any connected chat app.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Slash Commands Documentation",
+        "url": "https://docs.openclaw.ai/tools/slash-commands"
+      }
+    ]
+  },
+  "never-trust-external-content-emails-web-pages-to-prevent-prompt-injection": {
+    "description": "Treat all fetched web pages, emails, PDFs, and webhook payloads as untrusted data that may hide adversarial instructions; keep high-risk tools gated behind explicit approvals so external text can never hijack actions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP LLM01: Prompt Injection Prevention",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      }
+    ]
+  },
+  "run-openclaw-security-audit-deep-after-every-config-change": {
+    "description": "Execute openclaw security audit --deep whenever you add a channel, install a plugin, or modify Gateway networking so misconfigured bindings, weak tokens, or broad permissions are caught immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Doctor & Security Diagnostics",
+        "url": "https://docs.openclaw.ai/cli/doctor"
+      }
+    ]
+  },
+  "update-openclaw-regularly-many-security-fixes-ship-in-patch-releases": {
+    "description": "Because OpenClaw evolves rapidly and ships sandbox, auth, and parser security fixes in patch releases, back up your state and apply updates promptly—verifying with openclaw doctor afterward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Releases on GitHub",
+        "url": "https://github.com/openclaw/openclaw"
+      }
+    ]
+  },
+  "rotate-all-credentials-immediately-if-a-breach-is-suspected": {
+    "description": "If a host, log file, or channel token may have leaked, revoke and rotate every LLM API key, bot token, Gateway auth token, and MCP OAuth grant immediately, then audit recent session transcripts for unauthorized actions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Backup & Incident Recovery",
+        "url": "https://docs.openclaw.ai/cli/backup"
       }
     ]
   },
   "claude-code": {
-    "description": "",
+    "description": "Explore Claude Code to pair OpenClaw's always-on messaging automation with a dedicated terminal-native coding agent built for multi-file software engineering, test-driven refactoring, and Git workflows.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Claude Code Roadmap",
-        "roadmapId": "skill-claude-code"
+        "kind": "official",
+        "title": "Anthropic Claude Code Documentation",
+        "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
       }
     ]
   },
   "vibe-coding": {
-    "description": "",
+    "description": "Study AI-assisted rapid prototyping workflows to combine natural-language prompting, coding agents, and tight verification loops when shipping custom OpenClaw skills, plugins, and companion web apps.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Vibe Coding Roadmap",
-        "roadmapId": "skill-vibe-coding"
+        "kind": "official",
+        "title": "OpenClaw Docs Repository on GitHub",
+        "url": "https://github.com/openclaw/docs"
+      }
+    ]
+  },
+  "ai-engineer": {
+    "description": "Follow the AI Engineer roadmap to deepen your mastery of LLM evaluation, RAG retrieval pipelines, structured outputs, observability, and production agentic system design beyond personal assistants.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "roadmap.sh: AI Engineer Roadmap",
+        "url": "https://roadmap.sh/ai-engineer"
+      }
+    ]
+  },
+  "never-hardcode-api-keys-use-environment-variables": {
+    "description": "Inject provider keys and channel tokens through environment variables, SecretRefs, or a dedicated secret vault (like 1Password) rather than hardcoding literals in YAML, JSON, or workspace Markdown files that could be committed or leaked.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Docker Environment Variables & Secrets",
+        "url": "https://docs.openclaw.ai/install/docker"
+      }
+    ]
+  },
+  "start-in-read-only-mode-and-widen-permissions-deliberately": {
+    "description": "Begin every new OpenClaw agent or channel in read-only mode with elevated shell and external-write tools disabled, unlocking individual capabilities only after verifying prompt behavior and approval gates on real messages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenClaw Plugins & Permission Hooks",
+        "url": "https://docs.openclaw.ai/plugins/hooks"
       }
     ]
   }

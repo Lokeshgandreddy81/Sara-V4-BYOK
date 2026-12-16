@@ -1,126 +1,1976 @@
 {
-  "modern-python-env-tools": {
-    "description": "",
+  "notebook-environments": {
+    "description": "Interactive notebook environments blend executable Python cells, Markdown prose, and inline plots so analysts can explore datasets iteratively and document findings in one place. Choosing between local and cloud notebooks depends on dataset privacy, hardware acceleration needs, and team collaboration.",
     "resources": [
       {
         "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
+        "title": "JupyterLab Documentation",
+        "url": "https://jupyterlab.readthedocs.io/"
       },
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
+        "kind": "docs",
+        "title": "Introduction to JupyterLab and Notebooks",
+        "url": "https://jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb"
+      }
+    ]
+  },
+  "local-interactive-notebooks": {
+    "description": "Running notebooks locally keeps sensitive datasets on your machine, integrates directly with local Git repositories and virtual environments, and removes cloud session timeouts. Local setups work best when your laptop or workstation has enough RAM and CPU for your target data size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JupyterLab Documentation",
+        "url": "https://jupyterlab.readthedocs.io/"
+      }
+    ]
+  },
+  "jupyterlab": {
+    "description": "JupyterLab is Project Jupyter's modular web-based workspace combining notebooks, a file browser, interactive terminals, CSV viewers, and split panes in one tabbed interface. Its extension ecosystem adds Git diffs, variable inspectors, and code formatters without leaving the browser.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JupyterLab Documentation",
+        "url": "https://jupyterlab.readthedocs.io/"
+      }
+    ]
+  },
+  "jupyter-notebooks": {
+    "description": "Jupyter Notebooks store code cells, narrative Markdown, LaTeX equations, and rendered outputs in portable .ipynb JSON files executed by a stateful kernel. Always restart the kernel and run all cells top-to-bottom before sharing a notebook to verify there is no hidden out-of-order state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to JupyterLab and Notebooks",
+        "url": "https://jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb"
+      }
+    ]
+  },
+  "vs-code-jupyter-extension": {
+    "description": "The VS Code Jupyter extension renders .ipynb files natively inside the editor with full IntelliSense, interactive data viewers, inline variable inspection, and step-through cell debugging. It also bridges notebook exploration cleanly into reusable Python modules in the same workspace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JupyterLab Documentation",
+        "url": "https://jupyterlab.readthedocs.io/"
+      }
+    ]
+  },
+  "cloud-notebooks": {
+    "description": "Cloud notebook platforms provision pre-configured Python data stacks and optional GPU or TPU hardware in the browser with zero local installation. They excel for quick sharing, reproducible teaching, and bursty compute workloads where local machines fall short.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Colab",
+        "url": "https://colab.research.google.com/"
       },
       {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "official",
+        "title": "Kaggle Notebooks",
+        "url": "https://www.kaggle.com/code"
+      }
+    ]
+  },
+  "google-colab-free-gpu-tpu-access": {
+    "description": "Google Colab provides hosted Jupyter notebooks backed by Google Drive with free-tier CPU, GPU, and TPU runtimes and pre-installed NumPy, Pandas, and Matplotlib. Ephemeral runtimes reset on idle, so mount Drive or pull data from cloud storage at the top of your notebook for reproducibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Colab",
+        "url": "https://colab.research.google.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Colab for Developers",
+        "url": "https://developers.google.com/colab"
+      }
+    ]
+  },
+  "kaggle-notebooks": {
+    "description": "Kaggle Notebooks attach directly to public competition and community datasets with pinned container environments, free weekly GPU quotas, and versioned commit runs. Forking top community EDA notebooks is a fast way to study real-world feature engineering and visualization techniques.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kaggle Notebooks",
+        "url": "https://www.kaggle.com/code"
+      }
+    ]
+  },
+  "deepnote-hex": {
+    "description": "Collaborative notebook platforms like Deepnote and Hex extend the notebook model with native SQL cells connected to cloud warehouses, reactive cell execution, scheduled runs, and one-click publishing as interactive stakeholder apps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Colab for Developers",
+        "url": "https://developers.google.com/colab"
+      }
+    ]
+  },
+  "distributions-environments": {
+    "description": "Isolating Python versions and package dependencies per project prevents version clashes between NumPy, Pandas, SciPy, and compiled C extensions. Reproducible environment files ensure an analysis runs identically on teammates' laptops and CI servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conda Documentation",
+        "url": "https://docs.conda.io/"
+      },
+      {
+        "kind": "official",
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
+      }
+    ]
+  },
+  "conda-distributions": {
+    "description": "Conda manages both Python packages and non-Python system binaries—such as BLAS, GDAL, and CUDA toolkits—inside isolated environments. Using the community-maintained conda-forge channel gives access to fresh, consistently built scientific libraries across macOS, Linux, and Windows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conda Documentation",
+        "url": "https://docs.conda.io/"
+      }
+    ]
+  },
+  "miniconda-minimal-conda-installer": {
+    "description": "Miniconda installs only Python, conda, and a tiny set of bootstrap packages so you can build lean, project-specific environments from scratch. It avoids the multi-gigabyte disk footprint of full distributions while keeping full access to conda-forge packages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conda Documentation",
+        "url": "https://docs.conda.io/"
+      }
+    ]
+  },
+  "anaconda-batteries-included-data-science": {
+    "description": "Anaconda ships hundreds of pre-installed scientific packages—NumPy, Pandas, SciPy, JupyterLab, and scikit-learn—plus a graphical Navigator launcher. It lowers setup friction for beginners, though teams shipping production code usually prefer leaner installers and locked per-project environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conda Documentation",
+        "url": "https://docs.conda.io/"
+      }
+    ]
+  },
+  "mamba-micromamba-fast-c-conda-solver": {
+    "description": "Mamba reimplements conda's dependency solver in C++ using libsolv, resolving complex scientific dependency trees in seconds instead of minutes. Micromamba packages that solver into a single static binary with no base Python requirement, making it ideal for fast Docker builds and CI pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mamba Documentation",
+        "url": "https://mamba.readthedocs.io/"
+      }
+    ]
+  },
+  "modern-python-env-tools": {
+    "description": "Modern Python workflows combine fast lockfile-driven managers like uv with standard venv isolation and explicit Jupyter kernel registration. Pinning exact dependency hashes in pyproject.toml and lockfiles keeps analytical notebooks reproducible months later.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
       }
     ]
   },
   "uv-ultra-fast-python-environment-manager": {
-    "description": "",
+    "description": "Written in Rust by Astral, uv replaces pip, virtualenv, pyenv, and pip-tools with a single CLI that resolves and installs packages 10–100x faster using a global hard-link cache. Commands like uv init, uv add pandas, and uv run manage Python versions, virtual environments, and universal uv.lock files automatically.",
     "resources": [
       {
         "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
       }
     ]
   },
   "virtual-environments-venv-pip": {
-    "description": "",
+    "description": "Python's built-in venv module creates isolated directories with their own interpreter and site-packages (python -m venv .venv), while pip installs wheels from PyPI. Always activate the environment before installing packages and freeze pinned versions into requirements.txt or pyproject.toml.",
     "resources": [
       {
         "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
+        "title": "Python venv Documentation",
+        "url": "https://docs.python.org/3/library/venv.html"
+      }
+    ]
+  },
+  "managing-kernel-specs-ipykernel-install": {
+    "description": "Jupyter discovers isolated Python environments through kernel spec files registered with python -m ipykernel install --user --name myenv. Managing kernels explicitly lets one JupyterLab server run notebooks against different project environments without cross-contaminating packages.",
+    "resources": [
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
+        "kind": "official",
+        "title": "IPython Kernel Docs",
+        "url": "https://ipykernel.readthedocs.io/"
+      }
+    ]
+  },
+  "ndarrays-core-array-mechanics": {
+    "description": "NumPy's homogeneous N-dimensional array (ndarray) stores numeric data in contiguous C memory buffers, enabling vectorized math orders of magnitude faster than Python lists. Understanding shapes, dtypes, memory strides, and views versus copies underpins all of Pandas and SciPy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "numpy.ndarray Reference",
+        "url": "https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.html"
       },
       {
         "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "title": "NumPy ndarray Guide",
+        "url": "https://www.geeksforgeeks.org/numpy/numpy-ndarray/"
+      }
+    ]
+  },
+  "array-creation-structure": {
+    "description": "Constructing NumPy arrays directly with target shapes and dtypes avoids expensive Python list conversions and repeated array resizing. Knowing how metadata attributes describe an array's memory layout helps you debug shape mismatches immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "numpy.ndarray Reference",
+        "url": "https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.html"
+      }
+    ]
+  },
+  "np-ndarray-creation-zeros-ones-arange-linspace": {
+    "description": "Use np.zeros, np.ones, and np.full to pre-allocate fixed-size buffers, np.arange for step-based integer sequences, and np.linspace when you need an exact count of evenly spaced floats across a closed interval. Prefer np.linspace over np.arange for floating-point steps to avoid rounding surprises.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "numpy.ndarray Reference",
+        "url": "https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.html"
+      }
+    ]
+  },
+  "array-attributes-ndim-shape-size-dtype": {
+    "description": "Every ndarray exposes ndim (number of axes), shape (tuple of dimension lengths), size (total element count), dtype (element storage type), and itemsize (bytes per element). Checking arr.shape and arr.dtype is the quickest sanity check before matrix math or broadcasting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NumPy ndarray Guide",
+        "url": "https://www.geeksforgeeks.org/numpy/numpy-ndarray/"
+      }
+    ]
+  },
+  "memory-layouts-c-contiguous-vs-fortran-contiguous": {
+    "description": "C-contiguous (row-major, NumPy default) arrays store adjacent elements along the last axis next to each other in RAM, whereas Fortran-contiguous (column-major) arrays keep elements along the first axis contiguous. Iterating or reducing along the contiguous axis maximizes CPU cache locality.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing on ndarrays",
+        "url": "https://numpy.org/devdocs/user/basics.indexing.html"
+      }
+    ]
+  },
+  "data-types-int32-float64-bool-complex": {
+    "description": "NumPy arrays hold a single uniform dtype such as int32, int64, float32, float64, bool, or complex128. Choosing int32 or float32 instead of 64-bit defaults cuts memory usage in half for large datasets, provided values stay within the smaller numeric range and precision limits.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "numpy.ndarray Reference",
+        "url": "https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.html"
+      }
+    ]
+  },
+  "indexing-slicing": {
+    "description": "NumPy supports multi-axis slicing, boolean masks, integer index arrays, and conditional selection in C speed. Crucially, basic slicing returns a zero-copy view sharing the original buffer, whereas boolean and fancy indexing always return a new copy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing on ndarrays",
+        "url": "https://numpy.org/devdocs/user/basics.indexing.html"
+      },
+      {
+        "kind": "article",
+        "title": "NumPy Array Indexing",
+        "url": "https://www.geeksforgeeks.org/python/numpy-indexing/"
+      }
+    ]
+  },
+  "basic-slicing-strided-indexing": {
+    "description": "Basic slicing uses start:stop:step across comma-separated axes (arr[1:5, ::2]) and supports negative indices plus ellipsis (...) to skip intermediate dimensions. Because basic slices return views rather than copies, mutating a slice modifies the parent array unless you call .copy().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing on ndarrays",
+        "url": "https://numpy.org/devdocs/user/basics.indexing.html"
+      }
+    ]
+  },
+  "boolean-masking-filtering": {
+    "description": "Boolean masking evaluates element-wise conditions like (arr > 0) & (arr < 100) to produce a boolean array that filters matching elements without Python loops. Remember to use bitwise &, |, and ~ with parentheses around each condition instead of Python's and, or, and not.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NumPy Array Indexing",
+        "url": "https://www.geeksforgeeks.org/python/numpy-indexing/"
+      }
+    ]
+  },
+  "fancy-integer-array-indexing": {
+    "description": "Fancy indexing passes lists or integer arrays (arr[[0, 3, 7]]) to gather arbitrary non-contiguous rows, columns, or reordered elements in one vectorized step. Unlike basic slicing, fancy indexing always allocates a fresh copy of the selected values.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NumPy Array Indexing",
+        "url": "https://www.geeksforgeeks.org/python/numpy-indexing/"
+      }
+    ]
+  },
+  "np-where-and-conditional-selection": {
+    "description": "np.where(condition, x, y) acts as a vectorized if-else, choosing elements from x where condition is True and from y where False. Called with only a condition argument, np.where(condition) returns a tuple of index arrays locating every True entry.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing on ndarrays",
+        "url": "https://numpy.org/devdocs/user/basics.indexing.html"
+      }
+    ]
+  },
+  "vectorization-operations": {
+    "description": "Vectorization pushes loops down into compiled C and SIMD routines so arithmetic, math functions, and reductions run across entire arrays at once. Replacing explicit Python for-loops with vectorized expressions regularly yields 20x–100x speedups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Universal Functions (ufunc)",
+        "url": "https://numpy.org/doc/2.5/reference/ufuncs.html"
+      }
+    ]
+  },
+  "vectorized-operations": {
+    "description": "Operating on whole arrays at once eliminates per-element Python bytecode dispatch and type-checking overhead. Pairing vectorized arithmetic with broadcasting and ufuncs keeps numerical code both concise and fast.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Universal Functions (ufunc)",
+        "url": "https://numpy.org/doc/2.5/reference/ufuncs.html"
+      }
+    ]
+  },
+  "element-wise-arithmetic": {
+    "description": "Standard operators (+, -, *, /, //, **) apply element by element across aligned arrays rather than performing matrix multiplication. Watch out for integer overflow on fixed-width dtypes and remember that / always produces floating-point results.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NumPy ndarray Guide",
+        "url": "https://www.geeksforgeeks.org/numpy/numpy-ndarray/"
+      }
+    ]
+  },
+  "broadcasting-rules-dimensional-alignment": {
+    "description": "Broadcasting lets NumPy combine arrays of different shapes without copying data by comparing trailing dimensions from right to left: two dimensions are compatible if they are equal or one of them is 1. Using np.newaxis or None inserts size-1 axes to align row and column vectors cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Broadcasting — NumPy Manual",
+        "url": "https://numpy.org/doc/2.5/user/basics.broadcasting.html"
+      }
+    ]
+  },
+  "universal-functions-ufuncs-sin-exp-sqrt": {
+    "description": "Universal functions (ufuncs) like np.sin, np.exp, np.log, and np.sqrt execute fast compiled element-wise loops that support broadcasting, optional out= buffers, and where= masks. Ufuncs also provide methods like reduce, accumulate, and outer for custom array reductions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Universal Functions (ufunc)",
+        "url": "https://numpy.org/doc/2.5/reference/ufuncs.html"
+      }
+    ]
+  },
+  "in-place-operations-to-save-memory": {
+    "description": "Augmented assignments (+=, *=) and ufunc out= arguments write results directly into existing array memory instead of allocating temporary arrays. On multi-gigabyte arrays, in-place updates can halve peak RAM usage—just be careful not to mutate a view shared with another variable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Universal Functions (ufunc)",
+        "url": "https://numpy.org/doc/2.5/reference/ufuncs.html"
+      }
+    ]
+  },
+  "aggregations-reshaping": {
+    "description": "Aggregations collapse arrays into summary statistics along chosen axes, while reshaping and stacking reorganize dimensions to match downstream models or visualization APIs without unnecessary data duplication.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NumPy ndarray Guide",
+        "url": "https://www.geeksforgeeks.org/numpy/numpy-ndarray/"
+      }
+    ]
+  },
+  "aggregations-np-sum-np-mean-np-median-np-std": {
+    "description": "Built-in reductions like np.sum, np.mean, np.median, np.std, np.min, and np.max summarize arrays far faster than Python's built-in sum or loops. Note that NumPy's np.std defaults to population standard deviation (ddof=0), whereas Pandas defaults to sample standard deviation (ddof=1).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "numpy.ndarray Reference",
+        "url": "https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.html"
+      }
+    ]
+  },
+  "axis-based-reductions-axis-0-vs-axis-1": {
+    "description": "Passing axis=k collapses dimension k: on a 2D table, axis=0 aggregates down rows to produce one result per column, while axis=1 aggregates across columns to produce one result per row. Setting keepdims=True preserves reduced axes with length 1 so results broadcast cleanly back against the original array.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Broadcasting — NumPy Manual",
+        "url": "https://numpy.org/doc/2.5/user/basics.broadcasting.html"
+      }
+    ]
+  },
+  "reshaping-flattening-ravel-vs-flatten": {
+    "description": "arr.reshape(rows, -1) changes dimensions without copying whenever the memory layout allows, inferring the -1 axis automatically. To collapse to 1D, arr.ravel() returns a memory-efficient view when possible, whereas arr.flatten() always allocates an independent copy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NumPy ndarray Guide",
+        "url": "https://www.geeksforgeeks.org/numpy/numpy-ndarray/"
+      }
+    ]
+  },
+  "stacking-concatenation-np-vstack-np-hstack-np-concatenate": {
+    "description": "np.concatenate joins a sequence of arrays along an existing axis, with np.vstack (vertical/row-wise) and np.hstack (horizontal/column-wise) as readable shorthands, while np.stack introduces a brand-new axis. Collect arrays in a Python list and concatenate once rather than concatenating repeatedly inside a loop.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "NumPy Array Indexing",
+        "url": "https://www.geeksforgeeks.org/python/numpy-indexing/"
+      }
+    ]
+  },
+  "linear-algebra-numerical-routines": {
+    "description": "NumPy delegates matrix decompositions, linear solvers, random sampling, and sorting to optimized BLAS and LAPACK libraries. These routines form the computational engine behind regression, PCA, simulations, and statistical modeling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Algebra (numpy.linalg)",
+        "url": "https://numpy.org/doc/2.2/reference/routines.linalg.html"
+      }
+    ]
+  },
+  "linear-algebra-np-linalg": {
+    "description": "The numpy.linalg submodule provides matrix products, linear system solvers, norms, determinants, eigendecompositions, and SVD with native support for batched stacks of matrices along leading dimensions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Algebra (numpy.linalg)",
+        "url": "https://numpy.org/doc/2.2/reference/routines.linalg.html"
+      }
+    ]
+  },
+  "matrix-multiplication-np-matmul-operator": {
+    "description": "Use the @ operator or np.matmul(A, B) for matrix multiplication and batched matrix products, keeping * strictly for element-wise multiplication. Both validate inner dimension alignment automatically and broadcast leading batch dimensions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Algebra (numpy.linalg)",
+        "url": "https://numpy.org/doc/2.2/reference/routines.linalg.html"
+      }
+    ]
+  },
+  "dot-products-inner-outer-products": {
+    "description": "np.dot computes inner products for 1D vectors and matrix products for 2D arrays, while np.inner, np.outer, and np.einsum express tensor contractions and pairwise products explicitly. Prefer @ for matrix math and np.inner/np.outer when vector geometry is the intent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Algebra (numpy.linalg)",
+        "url": "https://numpy.org/doc/2.2/reference/routines.linalg.html"
+      }
+    ]
+  },
+  "np-linalg-inv-det-matrix-rank": {
+    "description": "np.linalg.det computes determinants, np.linalg.matrix_rank checks linear independence via singular values, and np.linalg.inv inverts square matrices. When solving Ax = b, always prefer np.linalg.solve(A, b) or np.linalg.lstsq over explicitly inverting A for better speed and numerical stability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Algebra (numpy.linalg)",
+        "url": "https://numpy.org/doc/2.2/reference/routines.linalg.html"
+      }
+    ]
+  },
+  "eigenvalues-eigenvectors-np-linalg-eig": {
+    "description": "np.linalg.eig computes eigenvalues and right eigenvectors of general square matrices, while np.linalg.eigh exploits symmetry on covariance or Hermitian matrices for faster, guaranteed-real results. Eigendecomposition powers spectral clustering, Markov chains, and principal component analysis.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Algebra Reference",
+        "url": "https://numpy.org/doc/1.16/reference/routines.linalg.html"
+      }
+    ]
+  },
+  "singular-value-decomposition-np-linalg-svd": {
+    "description": "np.linalg.svd factors any rectangular matrix A into U, singular values S, and V^T, even when A is non-square or rank-deficient. SVD underpins dimensionality reduction, low-rank matrix approximation, collaborative filtering, and numerically stable pseudoinverses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Linear Algebra Reference",
+        "url": "https://numpy.org/doc/1.16/reference/routines.linalg.html"
+      }
+    ]
+  },
+  "random-numerical-routines": {
+    "description": "Beyond matrix algebra, NumPy's random generators, sorting algorithms, and NaN-aware reductions handle Monte Carlo simulations, train-test splits, top-k ranking, and incomplete numeric measurements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NumPy Random Generator",
+        "url": "https://numpy.org/doc/2.2/reference/random/generator.html"
+      }
+    ]
+  },
+  "np-random-random-sampling-distributions": {
+    "description": "NumPy can draw vectorized samples from uniform, normal, binomial, Poisson, beta, and categorical distributions, as well as shuffle arrays or sample with and without replacement via rng.choice. Vectorized sampling makes bootstrapping and Monte Carlo simulations fast in pure Python.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NumPy Random Generator",
+        "url": "https://numpy.org/doc/2.2/reference/random/generator.html"
+      }
+    ]
+  },
+  "np-random-default-rng-modern-generator-api": {
+    "description": "Create isolated random streams with rng = np.random.default_rng(seed) rather than calling legacy global np.random.seed() functions. The modern Generator API defaults to PCG64, offers better statistical properties and faster sampling, and keeps parallel experiments reproducible without shared global state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NumPy Random Generator",
+        "url": "https://numpy.org/doc/2.2/reference/random/generator.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Generator.random Reference",
+        "url": "https://numpy.org/doc/2.1/reference/random/generated/numpy.random.Generator.random.html"
+      }
+    ]
+  },
+  "sorting-partitioning-np-sort-np-argsort": {
+    "description": "np.sort returns a sorted copy while np.argsort returns the index permutation needed to sort an array or align parallel columns. When you only need the top-k or median elements, np.partition and np.argpartition run in O(n) linear time instead of O(n log n).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "numpy.ndarray Reference",
+        "url": "https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.html"
+      }
+    ]
+  },
+  "handling-nans-np-isnan-np-nanmean": {
+    "description": "In IEEE floating-point arithmetic, NaN != NaN and standard reductions like np.mean return NaN if even one element is missing. Detect missing floats with np.isnan(arr) and use NaN-skipping variants like np.nanmean, np.nansum, and np.nanpercentile when computing statistics on incomplete arrays.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "series-dataframes-data-access": {
+    "description": "Pandas builds labeled, heterogeneous tabular structures on top of NumPy and PyArrow so analysts can align data by row and column names rather than brittle integer positions. Mastering Series, DataFrames, and explicit indexers prevents silent alignment bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Intro to Pandas Data Structures",
+        "url": "https://pandas.pydata.org/docs/user_guide/dsintro.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Pandas Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/"
+      }
+    ]
+  },
+  "pandas-data-structures": {
+    "description": "Every Pandas workflow revolves around three core objects: 1D labeled Series, 2D tabular DataFrames with mixed column dtypes, and immutable Index objects that drive fast lookups and automatic alignment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Intro to Pandas Data Structures",
+        "url": "https://pandas.pydata.org/docs/user_guide/dsintro.html"
+      }
+    ]
+  },
+  "pd-series-1d-labeled-indexed-array": {
+    "description": "A pd.Series pairs a 1D typed array of values with an explicit Index of labels, behaving like a hybrid of a NumPy array and a Python dict. Arithmetic between two Series aligns automatically on index labels rather than raw position, inserting NaN for unmatched keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Intro to Pandas Data Structures",
+        "url": "https://pandas.pydata.org/docs/user_guide/dsintro.html"
+      }
+    ]
+  },
+  "pd-dataframe-2d-labeled-tabular-structure": {
+    "description": "A pd.DataFrame is a 2D table of columns sharing a common row Index, where each column is a Series with its own dtype (numeric, string, datetime, or categorical). Think of it as an in-memory relational table optimized for vectorized column transformations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Intro to Pandas Data Structures",
+        "url": "https://pandas.pydata.org/docs/user_guide/dsintro.html"
+      }
+    ]
+  },
+  "index-objects-rangeindex": {
+    "description": "Index objects hold immutable row or column labels supporting O(1) hash lookups, set operations, and automatic alignment across operations. The default RangeIndex stores only start, stop, and step metadata, saving memory compared to a materialized integer array.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pandas.DataFrame.index Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.index.html"
+      }
+    ]
+  },
+  "multiindex-hierarchical-indexing": {
+    "description": "A MultiIndex packs multiple levels of labels onto rows or columns, letting a 2D DataFrame represent higher-dimensional panel data or grouped summaries cleanly. Use pd.IndexSlice, .xs(), or .reset_index() to slice across levels without convoluted tuple syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing and Selecting Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ]
+  },
+  "indexing-selection": {
+    "description": "Pandas separates label-based selection (.loc) from integer-position selection (.iloc) so code stays unambiguous even when row labels are integers. Pairing them with boolean filters and .query() keeps slicing readable and bug-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing and Selecting Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ]
+  },
+  "loc-label-based-selection": {
+    "description": ".loc[row_labels, col_labels] selects rows and columns strictly by index and column names (or boolean masks). Unlike standard Python slicing, label slices like df.loc['2025-01':'2025-03'] are inclusive of both the start and stop labels.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing and Selecting Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ]
+  },
+  "iloc-integer-position-based-selection": {
+    "description": ".iloc[row_pos, col_pos] selects purely by 0-based integer positions using standard Python half-open slice semantics (start inclusive, stop exclusive). Use .iloc when you want the first N rows or last column regardless of what labels the Index contains.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing and Selecting Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ]
+  },
+  "boolean-indexing-query-expressions": {
+    "description": "Filter rows with boolean masks such as df[(df['age'] >= 21) & (df['active'])], or use df.query('age >= 21 and active') for cleaner SQL-like syntax that references local Python variables with @var. .query() also avoids repeating long DataFrame variable names inside method chains.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing and Selecting Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ]
+  },
+  "avoiding-settingwithcopywarning-copy": {
+    "description": "Chained assignments like df[df['a'] > 0]['b'] = 1 fail unpredictably because Pandas cannot guarantee whether the intermediate slice is a view or a copy. Always assign in a single .loc[mask, 'b'] = 1 operation, or call .copy() explicitly when creating a derived subset (and note Pandas 3.0 enforces Copy-on-Write by default).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Indexing and Selecting Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ]
+  },
+  "reading-writing-data-formats": {
+    "description": "Analytical pipelines rarely start or end in memory, so reading and writing external files cleanly is a daily requirement. Choosing the right format balances human readability, schema preservation, compression ratio, and I/O speed across teams and storage tiers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas IO Tools User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "standard-file-formats": {
+    "description": "Delimited text, spreadsheets, JSON payloads, and relational tables remain the universal exchange formats across business and engineering systems. Knowing each format's parsing quirks prevents silent type coercion, encoding errors, and truncated exports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Input/Output API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/io.html"
+      }
+    ]
+  },
+  "csv-tsv-pd-read-csv-to-csv": {
+    "description": "CSV and TSV files store tabular data as plain delimited text, making them portable but devoid of explicit column types. Specifying sep, dtype, usecols, parse_dates, and na_values in read_csv avoids expensive inference passes and preserves leading zeros in identifiers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas IO Tools: CSV and Text Files",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "excel-spreadsheets-pd-read-excel-openpyxl": {
+    "description": "Business teams frequently share multi-sheet Excel workbooks containing headers, merged cells, and formatted numbers. Pandas delegates xlsx reading and writing to engines like openpyxl, letting you target specific sheet_name values and skip decorative preamble rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "openpyxl Documentation",
+        "url": "https://openpyxl.readthedocs.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Pandas Input/Output API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/io.html"
+      }
+    ]
+  },
+  "json-rest-api-responses-pd-read-json": {
+    "description": "Web services and event logs emit semi-structured JSON objects that often nest arrays and dictionaries inside each record. Use read_json with the matching orient parameter for flat structures, or json_normalize to flatten nested API payloads into tidy DataFrame columns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Input/Output API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/io.html"
+      }
+    ]
+  },
+  "sql-databases-pd-read-sql-sqlalchemy": {
+    "description": "Connecting Pandas directly to PostgreSQL, SQLite, or MySQL through a SQLAlchemy engine lets you push filtering and joins down to the database server. Parameterized queries with read_sql protect against injection and avoid pulling millions of unneeded rows into Python memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQLAlchemy Documentation",
+        "url": "https://docs.sqlalchemy.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Pandas IO Tools User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "high-performance-formats": {
+    "description": "When datasets grow beyond tens of megabytes, text-based CSV parsing becomes a severe CPU and disk bottleneck. Binary and columnar formats store typed buffers directly on disk, cutting file sizes and load times by an order of magnitude while keeping schemas intact.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Parquet File Format",
+        "url": "https://parquet.apache.org/docs/file-format/"
       }
     ]
   },
   "apache-parquet-pd-read-parquet": {
-    "description": "",
+    "description": "Apache Parquet stores tables in compressed column chunks with embedded schema metadata and row-group statistics. Calling read_parquet with a columns subset reads only the fields you need, making it the standard interchange format for data lakes and analytics pipelines.",
     "resources": [
       {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "kind": "docs",
+        "title": "Apache Parquet File Format",
+        "url": "https://parquet.apache.org/docs/file-format/"
       },
       {
         "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "title": "Pandas IO Tools User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "feather-arrow-ipc-format": {
+    "description": "Feather is an on-disk wrapper around the Apache Arrow IPC format that mirrors in-memory columnar layouts almost byte for byte. Because it supports memory mapping and zero-copy reads, it excels for fast temporary checkpoints between Python and R sessions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Arrow Streaming, Serialization, and IPC",
+        "url": "https://arrow.apache.org/docs/python/ipc.html"
+      }
+    ]
+  },
+  "chunking-large-files-chunksize-parameter": {
+    "description": "Passing chunksize to read_csv returns a TextFileReader iterator that yields fixed-row DataFrame slices instead of loading the whole file at once. Streaming chunks lets you filter, aggregate, or write to Parquet on a laptop whose RAM is smaller than the raw input file.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas IO Tools: Iterating Through Files Chunk by Chunk",
+        "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+      }
+    ]
+  },
+  "hdf5-pickle-formats-fast-intermediate-dumps": {
+    "description": "HDF5 stores hierarchical numeric arrays and tables in a single binary container, whereas Pickle serializes arbitrary Python objects verbatim. Both load rapidly for local intermediate caching, though Pickle files are Python-version sensitive and unsafe to load from untrusted sources.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Input/Output API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/io.html"
+      }
+    ]
+  },
+  "grouping-merging-reshaping": {
+    "description": "Real-world questions rarely live inside a single flat table; they require summarizing cohorts, joining lookup dimensions, and pivoting metrics between long and wide layouts. Mastering these relational primitives turns raw event logs into analysis-ready datasets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Group By: Split-Apply-Combine",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ]
+  },
+  "groupby-aggregation": {
+    "description": "Grouping partitions rows by one or more key columns so you can compute cohort-level statistics, group-relative features, or conditional subsets. Understanding the distinction between reducing, transforming, and filtering keeps grouped pipelines concise and fast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Group By: Split-Apply-Combine",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ]
+  },
+  "df-groupby-mechanics-split-apply-combine": {
+    "description": "The split-apply-combine model divides a DataFrame into logical buckets by key values, executes an independent operation on each bucket, and stitches the outputs back together. Passing as_index=False or sort=False lets you match SQL-style outputs and skip unnecessary sorting overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.groupby API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html"
+      }
+    ]
+  },
+  "aggregation-methods-agg-mean-sum-count": {
+    "description": "Aggregation collapses each group into a single summary row using reductions such as mean, sum, count, or nunique. Named aggregations inside agg let you compute multiple metrics across different columns with clean output names in a single pass.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Group By: Aggregation",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ]
+  },
+  "transformation-transform": {
+    "description": "Unlike agg, groupby().transform() broadcasts each group's computed statistic back to the original DataFrame's exact index and length. This makes it ideal for computing per-group z-scores, share-of-category percentages, or group-median imputations without a follow-up merge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Group By: Transformation",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ]
+  },
+  "group-filtering-filter": {
+    "description": "Group filtration evaluates a boolean predicate on each bucket and returns only the rows belonging to groups that satisfy the condition. Analysts use it to discard low-volume cohorts, such as customers with fewer than five transactions or stores below a revenue threshold.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Group By: Filtration",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ]
+  },
+  "merging-reshaping-chaining": {
+    "description": "Combining tables across keys and reorganizing axes from wide to tidy long form prepares data for statistical models and visualization libraries. Expressing those steps as readable chains keeps transformations reproducible and eliminates intermediate throwaway variables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Merge, Join, Concatenate and Compare",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+      }
+    ]
+  },
+  "merging-joins-pd-merge-inner-left-right-outer": {
+    "description": "pd.merge performs relational SQL-style joins on shared columns or index levels using inner, left, right, or outer matching semantics. Passing the validate parameter such as many_to_one catches unexpected duplicate keys before they silently explode your row count.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Merge, Join, Concatenate and Compare",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+      }
+    ]
+  },
+  "concatenation-pd-concat-along-rows-columns": {
+    "description": "pd.concat stacks a list of Series or DataFrames vertically along rows (axis=0) or horizontally along columns (axis=1) while aligning labels. Building a list of frames and calling concat once avoids the quadratic copying penalty of appending inside a loop.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Merge, Join, Concatenate and Compare",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+      }
+    ]
+  },
+  "pivoting-df-pivot-df-pivot-table-df-melt": {
+    "description": "pivot and pivot_table rotate unique column values into new headers, with pivot_table aggregating duplicate index-column pairs via aggfunc. Conversely, melt unpivots wide measurement columns back into tidy variable-value rows suitable for grouping and plotting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Reshaping and Pivot Tables",
+        "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+      }
+    ]
+  },
+  "crosstabs-pd-crosstab": {
+    "description": "pd.crosstab builds contingency tables counting co-occurrences across two or more categorical arrays, with optional margins for row and column totals. Setting normalize='index' or 'columns' turns raw counts into conditional proportions for quick cohort comparisons.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Reshaping and Pivot Tables",
+        "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+      }
+    ]
+  },
+  "method-chaining-with-pipe-and-assign": {
+    "description": "Method chaining links filtering, assign calls for derived columns, and pipe calls for custom DataFrame functions into a single top-to-bottom pipeline. Because each step returns a fresh object without mutating earlier references, pipelines stay easier to debug and unit test.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Reshaping and Pivot Tables",
+        "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+      }
+    ]
+  },
+  "missing-values-data-deduplication": {
+    "description": "Production datasets routinely arrive with null fields, sentinel placeholders, and repeated records caused by retries or broken joins. Diagnosing why values are missing or duplicated before dropping them prevents introducing silent selection bias into downstream metrics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "handling-missing-data": {
+    "description": "Pandas represents missing entries using NaN for floating arrays, NaT for timestamps, and pd.NA for nullable extension dtypes. Deciding whether to flag, drop, or impute nulls depends on whether missingness is random or carries domain signal.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "detecting-nulls-isna-notna-isnull": {
+    "description": "The isna and notna methods return boolean masks identifying missing entries across Series and DataFrames, with isnull acting as an alias for isna. Summing df.isna().sum() or averaging df.isna().mean() immediately reveals which columns have sparse coverage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "dropping-missing-entries-dropna-axis-thresh": {
+    "description": "dropna removes rows or columns containing null values, controlled by axis, subset, how, and thresh. Setting subset restricts deletion to mandatory key columns, while thresh retains records that meet a minimum count of non-null fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "fill-strategies-fillna-mean-median-mode-bfill-ffill": {
+    "description": "fillna replaces missing entries with constants, column statistics such as median or mode, or domain defaults. For ordered time series, ffill carries the last observed value forward and bfill fills backward, avoiding lookahead leakage when used carefully.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Missing Data (v2.3)",
+        "url": "https://pandas.pydata.org/pandas-docs/version/2.3/user_guide/missing_data.html"
+      }
+    ]
+  },
+  "advanced-imputation-iterativeimputer-knnimputer": {
+    "description": "When features correlate strongly, univariate mean filling distorts variance and weakens relationships. scikit-learn's KNNImputer averages nearest neighbors while IterativeImputer models each incomplete column from the remaining features, fitted strictly on training splits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn Imputation of Missing Values",
+        "url": "https://scikit-learn.org/stable/modules/impute.html"
+      },
+      {
+        "kind": "docs",
+        "title": "sklearn.impute API Reference",
+        "url": "https://scikit-learn.org/stable/api/sklearn.impute.html"
+      }
+    ]
+  },
+  "deduplication-consistency": {
+    "description": "Duplicate records inflate counts, distort averages, and cause fan-out errors during table joins. Establishing canonical entity keys and deterministic tie-breaking rules ensures every real-world event or customer appears exactly once.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.drop_duplicates API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html"
+      }
+    ]
+  },
+  "identifying-duplicates-duplicated-subset-keep": {
+    "description": "df.duplicated() returns a boolean Series flagging repeated rows across all columns or a chosen subset of business keys. Passing keep=False highlights every copy of a duplicated key so you can inspect conflicting timestamps or attributes before deleting anything.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.drop_duplicates API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html"
+      }
+    ]
+  },
+  "dropping-duplicate-rows-drop-duplicates": {
+    "description": "drop_duplicates removes repeated rows based on a subset of key columns, keeping either the first or last occurrence. Always sort by a deterministic tie-breaker like updated_at before calling drop_duplicates so you retain the freshest record predictably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.drop_duplicates API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html"
+      }
+    ]
+  },
+  "fuzzy-string-matching-for-duplicate-entities-thefuzz": {
+    "description": "Exact string equality misses typos, abbreviations, and punctuation variants like 'Acme Inc.' versus 'ACME Incorporated'. Libraries such as thefuzz compute Levenshtein-based similarity ratios and token set scores to cluster candidate duplicate entities for review.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "thefuzz: Fuzzy String Matching in Python",
+        "url": "https://github.com/seatgeek/thefuzz"
+      }
+    ]
+  },
+  "handling-structural-inconsistencies-across-sources": {
+    "description": "Merging exports from different vendors often exposes mismatched column names, divergent units, inconsistent category spellings, and incompatible date conventions. Normalizing schemas at ingestion time with explicit mapping dictionaries and validation rules stops subtle drift downstream.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandera DataFrame Validation Documentation",
+        "url": "https://pandera.readthedocs.io/"
+      }
+    ]
+  },
+  "type-conversion-string-manipulation": {
+    "description": "Raw tables frequently load numeric IDs, currency figures, and category labels as generic object strings, wasting RAM and blocking arithmetic. Casting columns to exact numeric, categorical, or string dtypes unlocks vectorized math and shrinks memory footprints dramatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Text Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/text.html"
+      }
+    ]
+  },
+  "type-conversion-memory": {
+    "description": "Inspecting df.info(memory_usage='deep') reveals how much memory each column actually consumes, especially Python object columns holding string pointers. Choosing tight numeric widths and categorical encodings can shrink DataFrame RAM usage by 70 percent or more.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Categorical Data User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/categorical.html"
+      }
+    ]
+  },
+  "data-type-casting-astype": {
+    "description": "astype explicitly converts a Series or selected DataFrame columns to target dtypes such as int32, float32, string, or category. Passing a column-to-dtype dictionary casts multiple fields in one call, while nullable dtypes like Int64 handle integers alongside missing values.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.to_numeric API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html"
+      }
+    ]
+  },
+  "pd-to-numeric-with-errors-coerce": {
+    "description": "Unlike astype, pd.to_numeric parses messy string columns containing currency symbols or stray text markers without crashing the pipeline. Setting errors='coerce' converts unparseable entries into NaN so you can audit and fix bad rows systematically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.to_numeric API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html"
+      }
+    ]
+  },
+  "categorical-dtype-memory-optimization": {
+    "description": "The category dtype replaces repeated low-cardinality strings with compact integer codes referencing a small lookup table of unique categories. It cuts RAM usage sharply, accelerates groupby operations, and supports custom logical sort orders beyond alphabetical order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Categorical Data User Guide",
+        "url": "https://pandas.pydata.org/docs/user_guide/categorical.html"
+      }
+    ]
+  },
+  "downcasting-numeric-types-float64-to-float32": {
+    "description": "Pandas defaults to 64-bit integers and floats even when values fit comfortably in int16 or float32. Downcasting via astype or pd.to_numeric(downcast='float') halves numeric memory footprint, though you should verify that reduced floating-point precision does not distort sums.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.to_numeric API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html"
+      }
+    ]
+  },
+  "string-processing-str": {
+    "description": "The .str accessor exposes vectorized text methods on string Series that handle missing values gracefully without raising AttributeError. Using .str operations avoids slow Python-level apply loops when cleaning names, URLs, or free-text product descriptions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Text Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/text.html"
+      }
+    ]
+  },
+  "vectorized-string-methods-str-strip-str-lower": {
+    "description": "Whitespace padding and inconsistent capitalization cause identical categories to split across separate groups. Chaining .str.strip() and .str.lower() normalizes text keys cleanly across millions of rows before grouping, deduplicating, or joining.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Text Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/text.html"
+      }
+    ]
+  },
+  "regex-extraction-str-extract-str-contains": {
+    "description": "Regular expressions inside .str.contains() filter rows matching complex text patterns, while .str.extract() pulls named capture groups into structured columns. Passing na=False to str.contains ensures missing text entries evaluate cleanly as False inside boolean masks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Text Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/text.html"
+      }
+    ]
+  },
+  "splitting-expanding-str-split-expand-true": {
+    "description": "Calling .str.split(delimiter, expand=True) breaks composite text fields like full addresses or key-value tags directly into separate DataFrame columns. Limiting splits with n=1 isolates prefixes cleanly even when the delimiter reappears later in the string.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Text Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/text.html"
+      }
+    ]
+  },
+  "string-replacement-and-encoding-cleanup": {
+    "description": "Text scraped from legacy databases often carries broken UTF-8 characters, non-breaking spaces, or inconsistent punctuation. Combining explicit encoding flags on file read with .str.replace(regex=False) for literal swaps cleans text predictably and avoids regex escaping pitfalls.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Working with Text Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/text.html"
+      }
+    ]
+  },
+  "datetime-operations-outlier-detection": {
+    "description": "Temporal indexing and anomaly screening turn raw event logs into reliable trend series. Properly parsed timestamps prevent string-sorting bugs, while systematic outlier checks separate genuine business spikes from sensor glitches or data entry errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Time Series / Date Functionality",
+        "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+      }
+    ]
+  },
+  "datetime-time-series-dt": {
+    "description": "Storing dates as native datetime64 columns or a DatetimeIndex unlocks calendar arithmetic, slice-by-date indexing, and frequency conversion. The .dt accessor mirrors .str by exposing vectorized calendar attributes and timezone methods directly on datetime Series.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Time Series / Date Functionality",
+        "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+      }
+    ]
+  },
+  "pd-to-datetime-with-format-strings-errors": {
+    "description": "pd.to_datetime converts ISO strings, locale-specific dates, or Unix epochs into Timestamp values. Supplying an explicit strftime format string avoids ambiguous day-month swaps and runs dramatically faster, while errors='coerce' turns malformed dates into NaT.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Time Series / Date Functionality",
+        "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+      }
+    ]
+  },
+  "datetime-properties-dt-year-dt-month-dt-day-name": {
+    "description": "The .dt accessor extracts calendar features such as dt.year, dt.month, dt.quarter, and dt.day_name() in a single vectorized call. These derived fields power seasonality charts, weekday-versus-weekend comparisons, and cohort retention tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Time Series / Date Functionality",
+        "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+      }
+    ]
+  },
+  "time-series-resampling-resample-m-w": {
+    "description": "resample() acts like a time-aware groupby on a DatetimeIndex, downsampling high-frequency logs into weekly or monthly totals or upsampling to finer intervals. Choosing appropriate aggregation rules such as sum for volumes and last for balances keeps financial and operational rollups accurate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Time Series / Date Functionality",
+        "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+      }
+    ]
+  },
+  "rolling-windows-rolling-window-7-mean": {
+    "description": "rolling() slides a fixed-count or time-offset window across ordered observations to compute moving averages, volatility, or trailing sums. Adjusting min_periods controls whether early partial windows emit NaN or compute from available points.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.rolling API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html"
+      }
+    ]
+  },
+  "timezone-conversions-tz-localize-tz-convert": {
+    "description": "Naive timestamps carry no geographic offset, which causes subtle alignment bugs across distributed logs and daylight saving transitions. Use tz_localize to declare the original timezone of naive timestamps and tz_convert to shift aware timestamps into UTC or local display zones.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandas Time Series / Date Functionality",
+        "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+      }
+    ]
+  },
+  "outlier-detection-cleaning": {
+    "description": "Extreme values can severely pull means, inflate variance, and skew regression slopes, yet sometimes represent the exact fraud or failure events you want to catch. Always investigate outliers with domain context before deciding to remove, cap, or retain them.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Interquartile Range - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Interquartile_range"
+      }
+    ]
+  },
+  "iqr-rule-interquartile-range-boxplot-method": {
+    "description": "The IQR rule defines the interquartile range as Q3 minus Q1 and flags observations below Q1 - 1.5*IQR or above Q3 + 1.5*IQR. Because quartiles resist distortion from extreme tails, this rule works reliably on skewed datasets where standard deviation fails.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Interquartile Range - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Interquartile_range"
+      }
+    ]
+  },
+  "z-score-standard-deviation-clipping": {
+    "description": "A z-score measures how many standard deviations an observation sits from the sample mean, commonly flagging points beyond plus or minus 3. Because the mean and standard deviation are sensitive to outliers themselves, z-score clipping fits roughly symmetric bell-shaped metrics best.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Standard Score - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Standard_score"
+      }
+    ]
+  },
+  "winsorization-percentile-trimming": {
+    "description": "Winsorization caps extreme values at chosen lower and upper percentiles, such as the 1st and 99th, preserving sample size while bounding tail influence. Percentile trimming drops those tail records altogether, which requires careful reporting so stakeholders know the filtered scope.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SciPy Statistical Functions (scipy.stats)",
+        "url": "https://docs.scipy.org/doc/scipy-1.18.0/reference/stats.html"
+      }
+    ]
+  },
+  "domain-validation-rules-schema-checks": {
+    "description": "Automated schema checks assert expected dtypes, non-null constraints, allowed category sets, and physical bounds such as non-negative ages or prices before analysis begins. Libraries like Pandera turn these domain contracts into executable tests that fail fast on upstream data drift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pandera DataFrame Validation Documentation",
+        "url": "https://pandera.readthedocs.io/"
+      }
+    ]
+  },
+  "summary-statistics-distributions": {
+    "description": "Exploratory data analysis starts by quantifying a dataset's center, spread, and distributional shape before fitting models or writing conclusions. Pairing numerical summaries with distribution checks catches skewness, multimodality, and data corruption early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.describe API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+      }
+    ]
+  },
+  "descriptive-statistics": {
+    "description": "Descriptive statistics condense raw columns into interpretable summaries of location, dispersion, and shape without making inferential claims about unseen populations. Reviewing numeric and categorical summaries side by side establishes a baseline for every downstream hypothesis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.describe API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+      }
+    ]
+  },
+  "summary-tables-df-describe-info-shape": {
+    "description": "Combining df.shape, df.info(), and df.describe(include='all') gives an immediate health check of row counts, column dtypes, null volume, percentiles, and top categorical values. Running this trio first on any unfamiliar dataset catches silent parsing mistakes in seconds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "pandas.DataFrame.describe API Reference",
+        "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+      }
+    ]
+  },
+  "central-tendency-mean-median-mode-trimmed-mean": {
+    "description": "Mean, median, mode, and trimmed mean each summarize a typical value differently depending on distribution symmetry. On right-skewed metrics like income or response latency, the median or a 10 percent trimmed mean reflects the typical user far better than the arithmetic mean.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SciPy Statistical Functions (scipy.stats)",
+        "url": "https://docs.scipy.org/doc/scipy-1.18.0/reference/stats.html"
+      }
+    ]
+  },
+  "dispersion-variance-std-dev-iqr-range": {
+    "description": "Dispersion metrics quantify how tightly observations cluster around the center using range, interquartile range, variance, and standard deviation. Comparing standard deviation against IQR immediately signals whether heavy tails or outliers are inflating apparent spread.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Interquartile Range - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Interquartile_range"
+      }
+    ]
+  },
+  "skewness-kurtosis-assessment": {
+    "description": "Skewness measures distributional asymmetry by showing which tail stretches further, while kurtosis quantifies tail heaviness relative to a normal curve. High positive skewness often motivates a log transform, and heavy tails warn against relying on normality-assuming tests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Skewness - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Skewness"
+      },
+      {
+        "kind": "article",
+        "title": "Kurtosis - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kurtosis"
+      }
+    ]
+  },
+  "probability-distributions": {
+    "description": "Probability distributions model how likely different numerical or categorical outcomes are across random processes. Recognizing whether a metric follows a normal, binomial, Poisson, or heavy-tailed pattern guides simulation, confidence intervals, and statistical test selection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SciPy Statistical Functions (scipy.stats)",
+        "url": "https://docs.scipy.org/doc/scipy-1.18.0/reference/stats.html"
+      }
+    ]
+  },
+  "normal-gaussian-distribution": {
+    "description": "The normal distribution forms a symmetric bell curve fully determined by its mean and standard deviation, with roughly 68, 95, and 99.7 percent of mass within one, two, and three sigmas. Many natural measurement errors and aggregated averages approximate normality closely.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Normal Distribution - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Normal_distribution"
+      }
+    ]
+  },
+  "binomial-poisson-distributions": {
+    "description": "Binomial distributions count successes across a fixed number of independent Bernoulli trials, such as ad clicks or conversion experiments. Poisson distributions model counts of rare events arriving at a constant average rate per unit time, such as hourly server errors or support tickets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SciPy Statistical Functions (scipy.stats)",
+        "url": "https://docs.scipy.org/doc/scipy-1.18.0/reference/stats.html"
+      }
+    ]
+  },
+  "central-limit-theorem-clt": {
+    "description": "The central limit theorem proves that the sampling distribution of the sample mean converges toward a normal distribution as sample size grows, even when individual observations are skewed. This theorem underpins standard error formulas, confidence intervals, and large-sample hypothesis tests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Central Limit Theorem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Central_limit_theorem"
+      }
+    ]
+  },
+  "probability-density-functions-pdf-cdf": {
+    "description": "A probability density function (PDF) describes relative likelihood across continuous values, while its integral, the cumulative distribution function (CDF), gives the probability of observing a value at or below x. In scipy.stats, .pdf(), .cdf(), and .ppf() compute densities, tail probabilities, and quantiles directly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Normal Distribution - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Normal_distribution"
+      }
+    ]
+  },
+  "correlation-hypothesis-testing": {
+    "description": "Moving from describing single columns to evaluating relationships requires quantifying association and testing whether observed differences exceed random sampling noise. Combining correlation checks with formal hypothesis tests prevents teams from acting on coincidental fluctuations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Statistical Hypothesis Test - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+      }
+    ]
+  },
+  "correlation-association": {
+    "description": "Correlation coefficients summarize how strongly two variables move together on a bounded scale from -1 to +1. Pairing numerical coefficients with scatter plots guards against non-linear curves, outlier-driven scores, and mistaking statistical association for causation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pearson Correlation Coefficient - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pearson_correlation_coefficient"
+      }
+    ]
+  },
+  "pearson-correlation-linear-relationship": {
+    "description": "Pearson's r measures the strength and direction of a strictly linear relationship by dividing covariance by the product of both variables' standard deviations. Because it relies on means and variances, extreme outliers or curved relationships can severely distort its value.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pearson Correlation Coefficient - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pearson_correlation_coefficient"
+      }
+    ]
+  },
+  "spearman-rank-correlation-monotonic-relationship": {
+    "description": "Spearman's rho replaces raw values with their rank orders and computes Pearson's r on those ranks. This non-parametric measure captures any monotonic increase or decrease, making it resilient to skewed scales, ordinal survey ratings, and extreme numeric outliers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SciPy Statistical Functions (scipy.stats)",
+        "url": "https://docs.scipy.org/doc/scipy-1.18.0/reference/stats.html"
+      }
+    ]
+  },
+  "kendall-tau-correlation": {
+    "description": "Kendall's tau compares every pair of observations to measure the balance between concordant pairs moving in the same direction and discordant pairs moving oppositely. It offers a direct probabilistic interpretation and tighter small-sample behavior than Spearman when tied ranks are common.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SciPy Statistical Functions (scipy.stats)",
+        "url": "https://docs.scipy.org/doc/scipy-1.18.0/reference/stats.html"
+      }
+    ]
+  },
+  "covariance-matrices-multicollinearity": {
+    "description": "A covariance matrix tabulates unscaled pairwise co-movement across all numeric features, while normalizing it produces the correlation matrix. Inspecting high off-diagonal correlations reveals multicollinearity, where redundant predictors destabilize regression coefficients and inflate standard errors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pearson Correlation Coefficient - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pearson_correlation_coefficient"
+      }
+    ]
+  },
+  "simpson-s-paradox-awareness": {
+    "description": "Simpson's paradox occurs when a trend present inside every subgroup disappears or reverses once those subgroups are aggregated together. Always stratify metrics by lurking confounding variables such as customer tier, device type, or cohort size before drawing causal conclusions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Simpson's Paradox - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Simpson%27s_paradox"
+      }
+    ]
+  },
+  "statistical-hypothesis-testing": {
+    "description": "Hypothesis testing formalizes decision-making under uncertainty by comparing observed sample statistics against what a baseline null model would produce by chance. Specifying alpha thresholds, minimum detectable effects, and sample sizes upfront prevents p-hacking and false discoveries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Statistical Hypothesis Test - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+      }
+    ]
+  },
+  "hypothesis-testing-workflow-null-hypothesis-h0-p-values": {
+    "description": "A disciplined test states a falsifiable null hypothesis H0, selects a significance threshold alpha, computes a test statistic, and evaluates the resulting p-value. Remember that a p-value measures how extreme the data would be if H0 were true, not the probability that H0 itself is false.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "P-value - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/P-value"
+      }
+    ]
+  },
+  "student-s-t-test-one-sample-two-sample-paired": {
+    "description": "Student's t-tests compare sample means against a reference value (one-sample), across two independent groups (two-sample or Welch's variant for unequal variances), or across matched before-and-after measurements (paired). SciPy provides ttest_1samp, ttest_ind, and ttest_rel for these workflows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Student's t-test - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Student%27s_t-test"
+      }
+    ]
+  },
+  "chi-square-test-of-independence-scipy-stats-chi2-contingency": {
+    "description": "Pearson's chi-squared test evaluates whether two categorical variables in a contingency table are statistically independent by comparing observed cell counts against expected counts. Running scipy.stats.chi2_contingency returns the test statistic, p-value, degrees of freedom, and expected frequencies.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Chi-squared Test - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chi-squared_test"
+      }
+    ]
+  },
+  "anova-analysis-of-variance-f-test": {
+    "description": "Analysis of variance compares means across three or more groups simultaneously by partitioning total variability into between-group and within-group components. Using a single F-test avoids inflating family-wise false positive rates compared to running repeated pairwise t-tests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Analysis of Variance - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Analysis_of_variance"
+      },
+      {
+        "kind": "article",
+        "title": "One-way Analysis of Variance - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/One-way_analysis_of_variance"
+      }
+    ]
+  },
+  "non-parametric-tests-mann-whitney-u-kruskal-wallis": {
+    "description": "When metrics are heavily skewed, ordinal, or drawn from small non-normal samples, rank-based tests replace parametric t-tests and ANOVA safely. Mann-Whitney U compares two independent distributions while Kruskal-Wallis generalizes rank comparison across three or more groups.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "One-way Analysis of Variance - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/One-way_analysis_of_variance"
+      }
+    ]
+  },
+  "static-plots-matplotlib-seaborn": {
+    "description": "Static charts remain the backbone of exploratory notebooks, automated reports, and peer-reviewed papers because they render identically everywhere. Pairing Matplotlib's fine-grained layout control with Seaborn's statistical defaults lets you move quickly from rough exploration to clean figures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Official Documentation",
+        "url": "https://matplotlib.org/stable/index.html"
+      }
+    ]
+  },
+  "matplotlib-fundamentals": {
+    "description": "Matplotlib structures every graphic as a hierarchy of Artist objects inside a Figure canvas containing one or more Axes coordinate systems. Learning this object model unlocks precise control over spines, ticks, fonts, and layout spacing without fighting hidden global state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Official Documentation",
+        "url": "https://matplotlib.org/stable/index.html"
+      }
+    ]
+  },
+  "matplotlib-object-oriented-api-fig-ax": {
+    "description": "Creating charts with fig, ax = plt.subplots() and calling methods directly on ax avoids the implicit global state of MATLAB-style plt calls. Explicit Figure and Axes handles make multi-panel scripts, reusable plotting helpers, and complex annotations predictable and maintainable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "matplotlib.pyplot.subplots Reference",
+        "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html"
+      }
+    ]
+  },
+  "line-plots-scatter-plots-bar-charts-histograms": {
+    "description": "Matching chart geometry to data structure clarifies patterns immediately: line plots trace continuous trends, scatter plots expose bivariate relationships, bar charts compare discrete category magnitudes, and histograms reveal univariate density and skew.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html"
+      }
+    ]
+  },
+  "subplots-gridspec-multi-panel-figures": {
+    "description": "Multi-panel figures let readers compare related metrics or cohorts side by side on aligned axes. Use plt.subplots with sharex or sharey for uniform grids, and reach for GridSpec or subplot_mosaic when panels need asymmetric spans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Multiple Subplots Using plt.subplots",
+        "url": "https://matplotlib.org/stable/gallery/subplots_axes_and_figures/subplots_demo.html"
+      },
+      {
+        "kind": "docs",
+        "title": "matplotlib.pyplot.subplots Reference",
+        "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html"
+      }
+    ]
+  },
+  "customizing-legends-titles-ticks-and-annotations": {
+    "description": "Clear titles, unit-labeled axes, readable tick formatters, and direct callout annotations turn raw diagnostic plots into self-explanatory communication visuals. Removing chart junk and positioning legends cleanly keeps reader attention focused on the key takeaway.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html"
+      }
+    ]
+  },
+  "seaborn-statistical-plots": {
+    "description": "Seaborn builds on Matplotlib to map tidy DataFrame columns directly to visual semantics like hue, size, and style while computing statistical summaries automatically. Its defaults produce clean statistical graphics in a fraction of the boilerplate required by raw Matplotlib.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Seaborn Statistical Data Visualization",
+        "url": "https://seaborn.pydata.org/"
+      }
+    ]
+  },
+  "distribution-plots-sns-histplot-sns-kdeplot": {
+    "description": "sns.histplot bins continuous observations into frequency bars, while sns.kdeplot fits a smooth kernel density curve to highlight shape and multimodality. Experimenting with binwidth or layering hue groups reveals subgroup shifts and hidden skew immediately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Seaborn: Visualizing Distributions of Data",
+        "url": "https://seaborn.pydata.org/tutorial/distributions.html"
+      }
+    ]
+  },
+  "categorical-plots-sns-boxplot-sns-violinplot-sns-barplot": {
+    "description": "Categorical plots compare a numeric outcome across discrete groups: boxplots show quartiles and outliers, violin plots display full mirrored density shapes, and barplots summarize group means with bootstrapped confidence intervals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Seaborn Statistical Data Visualization",
+        "url": "https://seaborn.pydata.org/"
+      }
+    ]
+  },
+  "pair-plots-joint-plots-sns-pairplot": {
+    "description": "sns.pairplot renders a matrix of pairwise scatter plots with univariate distributions on the diagonal, letting you scan correlations and class separation across an entire feature set at once. Joint plots zoom into a single pair alongside marginal histograms or KDEs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Seaborn: Visualizing Distributions of Data",
+        "url": "https://seaborn.pydata.org/tutorial/distributions.html"
+      }
+    ]
+  },
+  "correlation-heatmaps-sns-heatmap-with-annot-true": {
+    "description": "sns.heatmap encodes 2D matrices such as correlation tables or pivot grids as color-shaded cells. Setting annot=True with a diverging colormap centered at zero makes strong positive and negative correlations pop out immediately during feature selection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Seaborn Statistical Data Visualization",
+        "url": "https://seaborn.pydata.org/"
+      }
+    ]
+  },
+  "interactive-charts-data-dashboards": {
+    "description": "When stakeholders need to slice filters, inspect exact point values, or monitor live metrics themselves, static images fall short. Interactive charting libraries and Python dashboard frameworks turn exploratory scripts into shareable web tools without requiring a separate frontend team.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Plotly Express in Python",
+        "url": "https://plotly.com/python/plotly-express/"
+      }
+    ]
+  },
+  "plotly-interactive-visuals": {
+    "description": "Plotly renders browser-based charts backed by Plotly.js, offering built-in pan, zoom, legend toggling, and hover inspection out of the box. Figures serialize cleanly to standalone HTML files or embed directly inside Jupyter notebooks and web apps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Plotly Express in Python",
+        "url": "https://plotly.com/python/plotly-express/"
+      }
+    ]
+  },
+  "plotly-express-px-scatter-px-line-px-bar-px-choropleth": {
+    "description": "Plotly Express provides a concise, DataFrame-first API for creating interactive scatter, line, bar, and geographic choropleth figures in a single function call. Because every px call returns a standard Graph Objects Figure, you can refine layouts afterward with update_layout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Plotly Express in Python",
+        "url": "https://plotly.com/python/plotly-express/"
+      }
+    ]
+  },
+  "plotly-graph-objects-go-figure-layouts-traces": {
+    "description": "plotly.graph_objects exposes the low-level Figure, Trace, and Layout classes that power Plotly charts. Reaching for go.Figure lets you combine heterogeneous trace types, dual y-axes, custom shapes, and fine-grained styling beyond Plotly Express defaults.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Graph Objects in Python - Plotly",
+        "url": "https://plotly.com/python/graph-objects/"
+      },
+      {
+        "kind": "docs",
+        "title": "plotly.graph_objects API Reference",
+        "url": "https://plotly.com/python-api-reference/plotly.graph_objects.html"
+      }
+    ]
+  },
+  "interactive-tooltips-zooming-hover-templates": {
+    "description": "Well-designed hover tooltips let readers inspect exact coordinates, identifiers, and formatted units without cluttering the canvas with static labels. Customizing hovermode and hovertemplate controls which fields appear and how numbers format on cursor hover.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hover Text and Formatting in Python - Plotly",
+        "url": "https://plotly.com/python/hover-text-and-formatting/"
+      }
+    ]
+  },
+  "animations-slider-timelines": {
+    "description": "Animated charts step through frames across time periods or parameter values using play controls and interactive sliders. Passing animation_frame and animation_group to Plotly Express illustrates evolving trajectories across cohorts without overloading a single static frame.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Plotly Express in Python",
+        "url": "https://plotly.com/python/plotly-express/"
+      }
+    ]
+  },
+  "dashboards-presentation": {
+    "description": "Publishing analysis as a dashboard or clean visual deck bridges the gap between notebook exploration and executive decisions. Choosing between rapid app frameworks, declarative charting grammars, and high-DPI exports depends on audience interactivity needs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Streamlit Documentation",
+        "url": "https://docs.streamlit.io/"
+      }
+    ]
+  },
+  "streamlit-rapid-analytical-web-apps": {
+    "description": "Streamlit turns standard Python scripts into interactive data apps with sliders, filters, tables, and charts using minimal boilerplate. Built-in caching decorators keep expensive data loads fast across widget reruns, making it ideal for internal analytics prototypes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Streamlit Documentation",
+        "url": "https://docs.streamlit.io/"
+      }
+    ]
+  },
+  "dash-by-plotly-enterprise-data-dashboards": {
+    "description": "Dash pairs Flask and React under a pure-Python callback architecture for building multi-page production analytics applications. Explicit input-output callbacks give teams fine-grained state control, custom CSS theming, and scalable deployment for enterprise dashboards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dash Documentation & User Guides",
+        "url": "https://dash.plotly.com/"
+      }
+    ]
+  },
+  "altair-vega-lite-declarative-charting": {
+    "description": "Vega-Altair compiles concise Python specifications into Vega-Lite JSON schemas based on the grammar of graphics. Declaring encodings for x, y, color, and interactive selections lets you build linked multi-view charts with clean, composable syntax.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vega-Altair Documentation",
+        "url": "https://altair-viz.github.io/"
+      }
+    ]
+  },
+  "exporting-vector-svgs-and-publication-quality-figures": {
+    "description": "Vector formats like SVG and PDF preserve crisp text and lines at any zoom level for print papers and slide decks, while high-DPI PNGs (300 DPI or higher) fit web embeds. Passing bbox_inches='tight' to savefig prevents clipped axis labels and legends.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Matplotlib Official Documentation",
+        "url": "https://matplotlib.org/stable/index.html"
+      }
+    ]
+  },
+  "next-gen-dataframe-engines": {
+    "description": "Single-threaded Pandas workflows hit RAM and CPU ceilings quickly once tables reach several gigabytes. Modern engines written in Rust and C++ exploit multi-core parallelism, SIMD vectorization, and lazy query optimization to process tens of gigabytes on a single machine.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Polars User Guide",
+        "url": "https://docs.pola.rs/"
+      }
+    ]
+  },
+  "polars-engine": {
+    "description": "Polars reimagines DataFrame analytics around an Apache Arrow-compatible columnar memory layout, strict typing, and an expression-driven query planner. It runs across all CPU cores automatically and avoids Pandas' index-alignment overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Polars User Guide",
+        "url": "https://docs.pola.rs/"
+      }
+    ]
+  },
+  "polars-blazing-fast-rust-based-dataframe-library": {
+    "description": "Implemented in Rust with Python bindings, Polars executes vectorized columnar operations in parallel without hitting Python's Global Interpreter Lock. Its zero-copy Arrow interoperability makes switching between Polars, DuckDB, and PyArrow nearly instantaneous.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Polars User Guide",
+        "url": "https://docs.pola.rs/"
+      }
+    ]
+  },
+  "polars-lazyframe-query-plan-optimization": {
+    "description": "Scanning files with pl.scan_parquet or calling .lazy() builds a LazyFrame query plan instead of materializing intermediate tables immediately. Before running on .collect(), Polars applies predicate pushdown, projection pushdown, and common subplan elimination to cut I/O and RAM.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Polars LazyFrame API Reference",
+        "url": "https://docs.pola.rs/api/python/stable/reference/lazyframe/index.html"
+      }
+    ]
+  },
+  "polars-expressions-pl-col-pl-when-pl-concat-list": {
+    "description": "Polars expressions like pl.col(), pl.when().then().otherwise(), and pl.concat_list() describe column transformations declaratively inside contexts such as select, with_columns, and group_by. Because expressions compose cleanly, the engine parallelizes independent columns automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Polars Expressions User Guide",
+        "url": "https://docs.pola.rs/user-guide/expressions/"
+      }
+    ]
+  },
+  "polars-multi-threaded-streaming-execution": {
+    "description": "Passing engine='streaming' to collect() or writing directly with sink_parquet() processes data in bounded batches rather than loading entire tables into RAM. Streaming execution lets a standard laptop transform and aggregate datasets larger than available memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Polars Streaming User Guide",
+        "url": "https://docs.pola.rs/user-guide/concepts/streaming/"
+      }
+    ]
+  },
+  "duckdb-distributed-computing": {
+    "description": "When analytical workloads outgrow Pandas, teams choose between vertical scaling with embedded OLAP engines like DuckDB and horizontal scaling across clusters with Dask or PySpark. Matching engine complexity to actual data size saves enormous operational overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DuckDB Documentation",
+        "url": "https://duckdb.org/docs/2.0/"
+      }
+    ]
+  },
+  "duckdb-in-process-analytical-olap-database": {
+    "description": "DuckDB is an in-process columnar SQL database engineered for fast analytical aggregations, joins, and window functions with zero server setup. It runs inside your Python process like SQLite, while delivering vectorized multi-threaded OLAP throughput over local or cloud files.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DuckDB Documentation",
+        "url": "https://duckdb.org/docs/2.0/"
+      }
+    ]
+  },
+  "querying-pandas-polars-dataframes-with-sql": {
+    "description": "DuckDB's Python client inspects local variables directly, letting you run full SQL queries over existing Pandas DataFrames, Polars frames, and PyArrow tables without copying data into a separate server. Results convert seamlessly back into DataFrames or Arrow tables for plotting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DuckDB Python API Overview",
+        "url": "https://duckdb.org/docs/1.4/clients/python/overview"
+      }
+    ]
+  },
+  "dask-dataframe-out-of-core-computing-on-larger-than-ram-data": {
+    "description": "Dask DataFrame partitions large tables into many smaller Pandas DataFrames arranged along an index and executes operations lazily via a task graph. Calling .compute() parallelizes work across local cores or a distributed cluster using a familiar Pandas-like API.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dask DataFrame Documentation",
+        "url": "https://docs.dask.org/en/stable/dataframe.html"
+      }
+    ]
+  },
+  "pyspark-distributed-big-data-clusters": {
+    "description": "PySpark exposes Apache Spark's distributed SQL and DataFrame engine to Python for terabyte-scale batch ETL and cluster analytics. Writing transformations with Spark SQL column expressions keeps execution inside the JVM Catalyst optimizer instead of slow Python UDF serialization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PySpark Spark SQL API Reference",
+        "url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/index.html"
+      }
+    ]
+  },
+  "columnar-storage-memory-optimization": {
+    "description": "Modern analytics performance depends heavily on how bytes sit on disk and in RAM. Storing values column by column rather than row by row boosts compression ratios, maximizes CPU cache locality, and lets query engines skip irrelevant fields entirely.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Parquet? - Databricks",
+        "url": "https://www.databricks.com/blog/what-is-parquet"
+      }
+    ]
+  },
+  "columnar-storage-arrow": {
+    "description": "Apache Parquet and Apache Arrow complement each other across the analytics stack: Parquet optimizes compact, compressed columnar storage on disk, while Arrow standardizes fast, zero-copy columnar buffers in memory across languages and engines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Arrow Official Site",
+        "url": "https://arrow.apache.org/"
       }
     ]
   },
   "apache-parquet-columnar-storage-predicate-pushdown": {
-    "description": "",
+    "description": "Parquet organizes data into row groups containing column chunks with min-max statistics in the file footer. Predicate pushdown checks those statistics to skip entire row groups that cannot match a filter, while projection pushdown avoids reading unselected columns.",
     "resources": [
       {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "kind": "docs",
+        "title": "Apache Parquet File Format",
+        "url": "https://parquet.apache.org/docs/file-format/"
       },
       {
         "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "title": "pyarrow.parquet.read_table Reference",
+        "url": "https://arrow.apache.org/docs/python/generated/pyarrow.parquet.read_table.html"
       }
     ]
   },
   "apache-arrow-memory-format-pyarrow": {
-    "description": "",
+    "description": "Apache Arrow defines a language-independent columnar in-memory format aligned for SIMD vectorization and zero-copy sharing between C++, Rust, Python, and R. PyArrow serves as the high-speed bridge connecting Pandas, Polars, DuckDB, and Parquet datasets.",
     "resources": [
       {
         "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "title": "Apache Arrow Official Site",
+        "url": "https://arrow.apache.org/"
+      }
+    ]
+  },
+  "snappy-zstd-and-gzip-compression-codecs": {
+    "description": "Columnar files achieve high compression because similar values sit contiguously, and codec choice trades CPU speed against storage size. Snappy prioritizes fast decompression, Zstd delivers strong ratios at high speed for modern pipelines, and Gzip maximizes ratio at higher CPU cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DuckDB Parquet Overview",
+        "url": "https://duckdb.org/docs/2.0/data/parquet/overview"
+      }
+    ]
+  },
+  "partitioned-directory-layouts-year-2024-month-10": {
+    "description": "Hive-style partitioning organizes Parquet files into subdirectories named after filter keys such as year=2024/month=10. Query engines prune non-matching directories before opening any files, though over-partitioning into tiny files hurts metadata and I/O performance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DuckDB Partitioned Writes",
+        "url": "https://duckdb.org/docs/2.0/data/partitioning/partitioned_writes"
       },
       {
         "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "title": "pyarrow.parquet.read_table Reference",
+        "url": "https://arrow.apache.org/docs/python/generated/pyarrow.parquet.read_table.html"
+      }
+    ]
+  },
+  "optimization-profiling": {
+    "description": "Guessing where analytical scripts spend time or RAM rarely pays off compared to measuring actual bottlenecks. Profiling memory allocations, comparing execution engines on realistic workloads, and compiling hot numerical loops deliver predictable speedups.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python tracemalloc Documentation",
+        "url": "https://docs.python.org/3/library/tracemalloc.html"
+      }
+    ]
+  },
+  "direct-sql-queries-on-parquet-without-loading-to-ram": {
+    "description": "Engines like DuckDB let you run SELECT, WHERE, and GROUP BY directly over local or S3 Parquet files without first materializing a full DataFrame in RAM. Combining projection pushdown and streaming aggregation lets you summarize massive files in seconds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DuckDB Parquet Overview",
+        "url": "https://duckdb.org/docs/2.0/data/parquet/overview"
+      }
+    ]
+  },
+  "memory-profiling-memory-profiler-tracemalloc": {
+    "description": "Python's built-in tracemalloc module snapshots heap allocations by file and line number to pinpoint leaks and peak RAM spikes, while line-by-line tools like memory_profiler track RSS growth during DataFrame copies. Profiling catches hidden intermediate allocations before jobs hit out-of-memory kills.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python tracemalloc Documentation",
+        "url": "https://docs.python.org/3/library/tracemalloc.html"
+      }
+    ]
+  },
+  "benchmarking-pandas-vs-polars-vs-duckdb": {
+    "description": "Meaningful benchmarks compare cold and warm runtimes, peak memory, and end-to-end I/O across representative data sizes rather than toy arrays. Pandas excels for rich ecosystem compatibility on small data, whereas Polars and DuckDB typically dominate multi-gigabyte joins and aggregations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DuckDB Python API Overview",
+        "url": "https://duckdb.org/docs/1.4/clients/python/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Polars User Guide",
+        "url": "https://docs.pola.rs/"
       }
     ]
   },
   "numba-jit-compilation-for-custom-python-loops-jit": {
-    "description": "",
+    "description": "When an algorithm involves stateful recursion or custom rolling logic that cannot be expressed cleanly as NumPy vectorization, Numba's @njit decorator compiles Python loops over NumPy arrays straight to native LLVM machine code. This delivers near-C speed without writing separate Cython or C extensions.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
-      {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "docs",
+        "title": "Numba Documentation",
+        "url": "https://numba.readthedocs.io/"
       }
     ]
   }

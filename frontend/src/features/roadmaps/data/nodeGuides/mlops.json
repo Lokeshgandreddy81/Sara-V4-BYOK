@@ -64,6 +64,16 @@
       }
     ]
   },
+  "go-c": {
+    "description": "Go and C++ power performance-critical MLOps infrastructure such as model servers, inference runtimes, Kubernetes operators, and custom data loaders. Knowing when to move hot paths out of Python lets teams reduce tail latency and memory overhead at serving scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Go Official Documentation",
+        "url": "https://go.dev/doc/"
+      }
+    ]
+  },
   "python-standards": {
     "description": "Production ML codebases move beyond exploratory notebooks by enforcing formatting, linting, static type checks, and modular package layouts. Consistent standards make training pipelines readable, reviewable in pull requests, and safe to refactor as models evolve.",
     "resources": [
@@ -111,6 +121,16 @@
         "kind": "docs",
         "title": "pytest Documentation",
         "url": "https://docs.pytest.org/"
+      }
+    ]
+  },
+  "package-managers-poetry-uv-conda": {
+    "description": "Modern Python environment managers like uv, Poetry, and Conda resolve dependency trees, lock exact package versions, and isolate CUDA or native libraries across training and serving machines. Reproducible lockfiles eliminate environment drift between notebooks, CI runners, and production containers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
       }
     ]
   },
@@ -174,6 +194,16 @@
       }
     ]
   },
+  "pre-commit-hooks-linters-ruff-black": {
+    "description": "Pre-commit hooks run fast static checks like Ruff and formatting rules automatically before each Git commit enters the repository. Enforcing uniform style, import sorting, and lint checks keeps ML pipelines readable and catches subtle bugs before expensive training jobs start.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Ruff Documentation",
+        "url": "https://docs.astral.sh/ruff/"
+      }
+    ]
+  },
   "testing-quality-assurance": {
     "description": "Quality assurance for ML spans deterministic software tests for preprocessing and APIs plus behavioral checks for model invariants, slice accuracy, and latency budgets. Automated test suites catch shape mismatches, NaN gradients, and schema regressions before expensive GPU training starts.",
     "resources": [
@@ -218,9 +248,9 @@
     "description": "Fixing random seeds across Python, NumPy, and PyTorch alongside deterministic cuDNN flags and pinned dependency lockfiles lets teams reproduce training runs and debug regressions reliably. Complete reproducibility also requires logging dataset hashes, code commit SHAs, and hardware details.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "PyTorch Distributed & Reproducibility Docs",
-        "url": "https://docs.pytorch.org/docs/stable/distributed.html"
+        "kind": "official",
+        "title": "PyTorch Notes: Reproducibility",
+        "url": "https://docs.pytorch.org/docs/stable/notes/randomness.html"
       }
     ]
   },
@@ -274,8 +304,8 @@
     "resources": [
       {
         "kind": "docs",
-        "title": "Docker Documentation",
-        "url": "https://docs.docker.com/"
+        "title": "chmod(1) — Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
       }
     ]
   },
@@ -308,9 +338,9 @@
     "description": "SSH key-based authentication provides encrypted, passwordless access to remote GPU instances, bastion hosts, and private Git repositories. Using ssh-agent forwarding, ~/.ssh/config aliases, and local port forwarding lets you tunnel TensorBoard or Jupyter securely without exposing public ports.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Ansible Documentation",
-        "url": "https://docs.ansible.com/"
+        "kind": "official",
+        "title": "OpenSSH Manual Pages",
+        "url": "https://www.openssh.org/manual.html"
       }
     ]
   },
@@ -603,9 +633,9 @@
     "description": "On AWS, S3 stores raw datasets and model artifacts, EC2 GPU instances provide raw compute, EKS runs managed Kubernetes clusters, and SageMaker offers managed training jobs, feature stores, and real-time endpoints. IAM roles and VPC endpoints tie these services together securely.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Terraform Documentation",
-        "url": "https://developer.hashicorp.com/terraform/docs"
+        "kind": "official",
+        "title": "Amazon SageMaker AI Documentation",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
       }
     ]
   },
@@ -613,9 +643,9 @@
     "description": "On Google Cloud, Cloud Storage (GCS) holds training data and artifacts, GKE orchestrates GPU and TPU container workloads, and Vertex AI provides managed pipelines, model registries, and online prediction endpoints. Tight integration with BigQuery streamlines warehouse-to-model feature workflows.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Kubeflow Pipelines Documentation",
-        "url": "https://www.kubeflow.org/docs/components/pipelines/"
+        "kind": "official",
+        "title": "Google Cloud: Vertex AI Overview",
+        "url": "https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/appliance/application/ao-user/vertex-ai-overview"
       }
     ]
   },
@@ -633,9 +663,9 @@
     "description": "Identity and Access Management (IAM) enforces least-privilege permissions so training jobs, CI runners, and inference pods can read only the specific buckets, registries, and secrets they require. Using short-lived workload identities (such as OIDC or IRSA) avoids hardcoding static cloud keys.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Azure Machine Learning Documentation",
-        "url": "https://learn.microsoft.com/en-us/azure/machine-learning/?view=azureml-api-2"
+        "kind": "official",
+        "title": "AWS IAM User Guide",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
       }
     ]
   },
@@ -666,6 +696,16 @@
         "kind": "official",
         "title": "Ansible Documentation",
         "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "pulumi-python-typescript-iac": {
+    "description": "Pulumi lets engineers provision cloud storage, GPU clusters, and IAM policies using general-purpose languages like Python or TypeScript instead of static HCL templates. Teams can reuse standard testing frameworks, loops, and typed abstractions to manage complex ML infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pulumi Official Documentation",
+        "url": "https://www.pulumi.com/docs/"
       }
     ]
   },
@@ -858,9 +898,9 @@
     "description": "Amazon SageMaker Feature Store is a fully managed AWS service for ingesting, cataloging, and retrieving ML features through separate online (low-latency) and offline (S3 Parquet/Iceberg) stores. It integrates directly with SageMaker Pipelines, Athena, and Glue for feature discovery and time-travel queries.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Apache Iceberg Documentation",
-        "url": "https://iceberg.apache.org/docs/latest/"
+        "kind": "official",
+        "title": "Amazon SageMaker Feature Store Guide",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-getting-started.html"
       }
     ]
   },
@@ -1704,6 +1744,16 @@
       }
     ]
   },
+  "grpc-for-high-throughput-apis": {
+    "description": "gRPC uses HTTP/2 multiplexing and compact Protocol Buffers payloads to serve model inference requests with lower serialization overhead than JSON over REST. It supports bidirectional streaming and strongly typed service contracts between feature pipelines and model servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      }
+    ]
+  },
   "service-capabilities": {
     "description": "Production inference services need more than a predict() call: they require payload validation, dynamic batching for GPU utilization, well-tuned worker concurrency, and readiness/liveness probes so orchestrators route traffic only to warm, healthy replicas.",
     "resources": [
@@ -1968,9 +2018,9 @@
     "description": "AWS SageMaker Endpoints host real-time, serverless, and asynchronous ML inference behind managed HTTPS APIs with production variants for traffic splitting, Auto Scaling policies, and Data Capture to S3 for drift monitoring. Multi-model and multi-container endpoints help consolidate GPU costs.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Terraform Documentation",
-        "url": "https://developer.hashicorp.com/terraform/docs"
+        "kind": "official",
+        "title": "Amazon SageMaker Real-Time Endpoints",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html"
       }
     ]
   },
@@ -2264,6 +2314,16 @@
       }
     ]
   },
+  "trigger-event-driven-new-data-in-s3-kafka": {
+    "description": "Event-driven ML pipelines launch validation, feature computation, or retraining jobs automatically when fresh partitions land in object storage or streaming topics like Apache Kafka. Decoupling producers from pipeline triggers keeps models fresher without relying solely on rigid cron schedules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
   "continuous-delivery-to-production": {
     "description": "Continuous Delivery (CD) for ML automates promoting validated model artifacts from the registry into staging and production serving endpoints via canary or blue/green rollouts. Separating automated training from gated production promotion preserves human oversight where regulatory risk is high.",
     "resources": [
@@ -2384,8 +2444,8 @@
     "resources": [
       {
         "kind": "docs",
-        "title": "SciPy Jensen-Shannon Distance",
-        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html"
+        "title": "SciPy Reference: ks_2samp",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html"
       }
     ]
   },
@@ -2469,8 +2529,8 @@
     "resources": [
       {
         "kind": "docs",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
+        "title": "Arize Phoenix Documentation",
+        "url": "https://arize.com/docs/phoenix"
       }
     ]
   },
@@ -2479,8 +2539,8 @@
     "resources": [
       {
         "kind": "docs",
-        "title": "SHAP Documentation",
-        "url": "https://shap.readthedocs.io/"
+        "title": "Fiddler AI Documentation",
+        "url": "https://docs.fiddler.ai/"
       }
     ]
   },
@@ -2494,6 +2554,16 @@
       }
     ]
   },
+  "automated-drift-reports-dashboards": {
+    "description": "Automated drift reports periodically compare live inference inputs and prediction distributions against reference training snapshots to flag covariate or target shifts. Publishing these metrics to dashboards gives ML engineers early warning before silent accuracy decay reaches users.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Evidently AI Documentation",
+        "url": "https://docs.evidentlyai.com/introduction"
+      }
+    ]
+  },
   "data-quality-integrity-profiling": {
     "description": "Continuous data-integrity profiling samples or sketches production inference payloads to spot out-of-range values, unexpected nulls, encoding mismatches, and sudden cardinality explosions. Catching malformed client requests at the API boundary prevents corrupted predictions from reaching users.",
     "resources": [
@@ -2501,6 +2571,16 @@
         "kind": "docs",
         "title": "Feast Documentation",
         "url": "https://docs.feast.dev/"
+      }
+    ]
+  },
+  "ground-truth-feedback-loops": {
+    "description": "Ground-truth feedback loops join logged model predictions with delayed real-world outcomes such as conversions, fraud labels, or human reviews. Capturing and reconciling these labels enables continuous online evaluation and supplies fresh training examples for future iterations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Arize Phoenix Documentation",
+        "url": "https://arize.com/docs/phoenix"
       }
     ]
   },
@@ -2578,9 +2658,9 @@
     "description": "Log shippers like Fluent Bit and Vector collect structured JSON logs from Kubernetes pods and forward them to Elasticsearch/Kibana (ELK), OpenSearch, or Grafana Loki for full-text search and retention. Logging request IDs, model versions, and exception stack traces speeds up incident postmortems.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Grafana Dashboards Documentation",
-        "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/"
+        "kind": "official",
+        "title": "Fluent Bit Official Manual",
+        "url": "https://docs.fluentbit.io/manual"
       }
     ]
   },
@@ -2629,6 +2709,16 @@
       }
     ]
   },
+  "error-rates-4xx-5xx-http-responses": {
+    "description": "Tracking HTTP 4xx client errors separately from 5xx server failures helps operators distinguish malformed inference payloads from overloaded or crashing model replicas. Alerting on error-rate spikes alongside latency percentiles catches broken deployments immediately after rollout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      }
+    ]
+  },
   "model-lineage-governance-compliance": {
     "description": "Model governance establishes traceable records, approval gates, risk classifications, and regulatory documentation across every model from dataset ingestion to retirement. Strong governance lets organizations answer auditors quickly about how a deployed decision system was built, tested, and authorized.",
     "resources": [
@@ -2651,6 +2741,16 @@
         "kind": "official",
         "title": "NIST AI Risk Management Framework",
         "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  "model-cards-factsheets-system-documentation": {
+    "description": "Model cards document a model's intended use cases, training data provenance, evaluation metrics across subgroups, and known limitations in a standardized format. Maintaining living model cards alongside versioned artifacts improves governance, auditability, and safe handoff across teams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hugging Face: Model Cards Guide",
+        "url": "https://huggingface.co/docs/hub/en/model-cards"
       }
     ]
   },
@@ -2701,6 +2801,16 @@
         "kind": "docs",
         "title": "MLflow Model Registry",
         "url": "https://mlflow.org/docs/latest/ml/model-registry/"
+      }
+    ]
+  },
+  "access-control-role-based-permissions-rbac": {
+    "description": "Role-based access control restricts who can read sensitive training datasets, register production models, or deploy inference endpoints according to least-privilege roles. Enforcing RBAC in Kubernetes and cloud platforms prevents accidental data leaks and unauthorized model promotions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes RBAC Authorization",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
       }
     ]
   },
@@ -2821,6 +2931,16 @@
         "kind": "docs",
         "title": "Flower Framework Documentation",
         "url": "https://flower.ai/docs/framework/index.html"
+      }
+    ]
+  },
+  "secrets-management-hashicorp-vault-aws-secrets": {
+    "description": "Dedicated secrets managers like HashiCorp Vault and cloud secret stores keep database credentials, API tokens, and signing keys out of notebooks, Git repositories, and container images. Dynamic lease rotation and audit logs minimize blast radius when a training job or pod is compromised.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HashiCorp Vault Quick Start",
+        "url": "https://developer.hashicorp.com/vault/docs/get-started/developer-qs"
       }
     ]
   },

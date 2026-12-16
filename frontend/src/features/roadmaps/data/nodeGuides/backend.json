@@ -2178,5 +2178,290 @@
         "url": "https://opentelemetry.io/docs/collector/"
       }
     ]
+  },
+  "introduction": {
+    "description": "Backend engineering covers everything that runs behind the user interface: HTTP servers, databases, authentication, background jobs, caching, and deployment. This roadmap walks from internet protocols and a core server language through relational storage, APIs, observability, and production reliability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Server-side website programming",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "how-does-the-internet-work": {
+    "description": "Data moves across the internet in packets routed over IP networks, with DNS mapping domain names to addresses and TCP or QUIC providing ordered, reliable delivery. For backend engineers, knowing how TLS handshakes, HTTP keep-alive, and NAT work turns connection resets and latency spikes into concrete diagnostics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: An overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      }
+    ]
+  },
+  "browsers-and-how-they-work": {
+    "description": "Browsers fetch HTML, CSS, and scripts over HTTP, parse them into DOM and CSSOM trees, and enforce security boundaries like the same-origin policy and CORS. Backend developers need this model to configure cookies, compression, caching headers, and preflight responses without breaking web clients.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: How browsers work",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Same-origin policy",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy"
+      }
+    ]
+  },
+  "frontend-basics": {
+    "description": "A working grasp of HTML forms, CSS layout, and browser JavaScript lets backend engineers inspect network payloads in DevTools, build admin tools, and design APIs that match real UI workflows. You do not need deep framework mastery, but understanding fetch, JSON parsing, and client-side validation prevents integration friction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Getting started with the web",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Sending form data",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data"
+      }
+    ]
+  },
+  "pick-a-backend-language": {
+    "description": "Server-side languages differ primarily in concurrency model, type system, runtime memory footprint, and library ecosystem. Pick one mainstream language—such as Node.js, Python, Go, Java, or Rust—and learn its idioms, package manager, testing tools, and debugging workflow deeply before branching out.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Server-side web frameworks",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks"
+      },
+      {
+        "kind": "article",
+        "title": "Stack Overflow Developer Survey: Technology",
+        "url": "https://survey.stackoverflow.co/2024/technology/"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "On the backend, JavaScript runs on Node.js or compatible runtimes using a single-threaded event loop and non-blocking I/O, making it well suited for API gateways and I/O-heavy web services. Pairing it with TypeScript lets teams share validation schemas and types between client and server, while CPU-heavy work must be offloaded to worker threads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js: Introduction to Node.js",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python powers backend APIs, data pipelines, and AI services through frameworks like Django and FastAPI. Its readable syntax and vast ecosystem speed up iteration, while production deployments use WSGI or ASGI servers with multiple worker processes to scale CPU-bound workloads across cores.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "FastAPI Documentation",
+        "url": "https://fastapi.tiangolo.com/"
+      }
+    ]
+  },
+  "java": {
+    "description": "Java runs on the JVM with static typing, mature profiling and garbage collection, and strong enterprise frameworks like Spring Boot. Modern Java releases add records, pattern matching, and virtual threads (Project Loom), letting teams handle high concurrency with straightforward blocking-style code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java: Learn Java",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "official",
+        "title": "Spring Boot Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go compiles to a fast, self-contained static binary with lightweight goroutines and channels for concurrent network services. Its batteries-included standard library (net/http, context, testing) and strict formatting keep large backend codebases uniform, fast to start in containers, and easy to operate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "official",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust delivers C-level speed and memory safety without a garbage collector by enforcing ownership and borrowing rules at compile time. For backend teams, it shines in latency-sensitive proxies, storage engines, and high-throughput APIs built on the Tokio async runtime and frameworks like Axum, trading steeper learning curves for predictable tail latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "official",
+        "title": "Tokio: An asynchronous Rust runtime",
+        "url": "https://tokio.rs/tokio/tutorial"
+      }
+    ]
+  },
+  "postgresql": {
+    "description": "PostgreSQL is an open-source object-relational database offering full ACID compliance, MVCC snapshot isolation, and expressive SQL including CTEs and window functions. Beyond relational tables, it supports JSONB, full-text search, partial and GIN indexes, and extensions such as PostGIS and pgvector.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL: Index Types",
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance remote procedure call framework that serializes strongly typed Protocol Buffer schemas over HTTP/2. It supports unary calls plus client, server, and bidirectional streaming with automatic code generation across languages, making it popular for internal microservices where binary efficiency beats browser readability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC: Introduction",
+        "url": "https://grpc.io/docs/what-is-grpc/introduction/"
+      },
+      {
+        "kind": "official",
+        "title": "Protocol Buffers Overview",
+        "url": "https://protobuf.dev/overview/"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients query exact nested fields against a strongly typed schema exposed over a single endpoint, avoiding REST over-fetching and multiple round trips. Because clients control query shape, backend implementations must guard against deep or expensive queries and batch database lookups with DataLoader to prevent N+1 storms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL: Introduction",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL: Queries and Mutations",
+        "url": "https://graphql.org/learn/queries/"
+      }
+    ]
+  },
+  "learn-about-apis": {
+    "description": "APIs define the contract between your backend and every browser, mobile app, or partner service that consumes it. Mastering API design means choosing between REST, GraphQL, and RPC, returning consistent status codes and error payloads, designing cursor pagination, enforcing auth and rate limits, and evolving schemas without breaking clients.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Microsoft: Web API design best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+      },
+      {
+        "kind": "official",
+        "title": "OpenAPI Initiative: Learn OpenAPI",
+        "url": "https://learn.openapis.org/"
+      }
+    ]
+  },
+  "how-llms-work": {
+    "description": "Large language models are transformer networks trained to predict the next token given a sequence of input tokens within a fixed context window. Integrating them on the backend requires designing for non-deterministic outputs, streaming responses, token-based rate limits, and higher tail latency than traditional database calls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hugging Face: How LLMs generate text",
+        "url": "https://huggingface.co/blog/how-to-generate"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia: Large language model",
+        "url": "https://en.wikipedia.org/wiki/Large_language_model"
+      }
+    ]
+  },
+  "vectors": {
+    "description": "Vectors (embeddings) are fixed-length arrays of floating-point numbers produced by an embedding model so semantically similar texts land close together in vector space. Backends store them in vector databases or pgvector and query them with cosine distance or inner product over ANN indexes like HNSW for semantic search and RAG.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pgvector on GitHub",
+        "url": "https://github.com/pgvector/pgvector"
+      },
+      {
+        "kind": "article",
+        "title": "Hugging Face: Getting Started With Embeddings",
+        "url": "https://huggingface.co/blog/getting-started-with-embeddings"
+      }
+    ]
+  },
+  "documentation-generation": {
+    "description": "Automated documentation generation produces interactive API references and SDK guides directly from code annotations, TypeScript types, or OpenAPI and AsyncAPI specifications. Generating docs in CI alongside schema checks keeps endpoint examples accurate and eliminates manual drift between implementation and reference pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      },
+      {
+        "kind": "official",
+        "title": "Swagger UI on GitHub",
+        "url": "https://github.com/swagger-api/swagger-ui"
+      }
+    ]
+  },
+  "ai-agents-roadmap": {
+    "description": "AI agents extend single LLM calls into iterative loops where a model plans steps, invokes backend tools or APIs, inspects returned observations, and decides when a task is complete. Production agent backends require strict tool schemas, step budgets, sandboxing, persistent state, and evaluation harnesses to keep autonomous behavior reliable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol: Architecture",
+        "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "Continuous Integration runs automated builds, linters, schema migrations, and tests on every pull request; Continuous Delivery promotes verified artifacts through staging to production with rolling, blue-green, or canary rollouts. Automating releases shrinks batch sizes and makes rollbacks predictable when a deploy misbehaves.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: Understanding GitHub Actions",
+        "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler: Continuous Integration",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
   }
 }

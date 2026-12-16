@@ -1,11 +1,1996 @@
 {
-  "data-structures": {
-    "description": "",
+  "introduction": {
+    "description": "C is a compiled, procedural programming language created at Bell Labs for writing Unix and system software. It gives you direct control over memory layout, CPU instructions, and hardware registers with minimal runtime overhead. Learning C clarifies how higher-level languages, compilers, and operating systems actually manage memory and execution.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated DSA Roadmap",
-        "roadmapId": "skill-dsa"
+        "kind": "article",
+        "title": "C (programming language) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      },
+      {
+        "kind": "docs",
+        "title": "Beej's Guide to C Programming",
+        "url": "https://beej.us/guide/bgc/"
+      }
+    ]
+  },
+  "getting-started": {
+    "description": "Getting started with C involves installing a compiler toolchain, writing a source file with a main entry point, and compiling it into a native executable. Unlike interpreted languages, C catches syntax and type mismatches ahead of time during compilation before any machine code runs. Building small command-line programs early builds fluency with the edit-compile-run cycle.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Beej's Guide to C Programming",
+        "url": "https://beej.us/guide/bgc/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: C Language Documentation",
+        "url": "https://learn.microsoft.com/en-us/cpp/c-language/?view=msvc-180"
+      }
+    ]
+  },
+  "installing-c-gcc-clang": {
+    "description": "Compiling C requires a native compiler toolchain such as GCC on Linux, Clang via Xcode Command Line Tools on macOS, or MinGW-w64 and MSVC on Windows. Installing the compiler also brings the assembler, linker, and standard C headers needed to turn source files into executables. Verifying gcc --version or clang --version confirms the toolchain is on your PATH.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/"
+      },
+      {
+        "kind": "official",
+        "title": "Clang Compiler User's Manual",
+        "url": "https://clang.llvm.org/docs/index.html"
+      }
+    ]
+  },
+  "running-your-first-program": {
+    "description": "Your first C program typically includes stdio.h, defines int main(void), prints output with printf, and returns 0 to signal success to the operating system. Running gcc -Wall -Wextra hello.c -o hello turns the source text into a standalone binary you execute directly from the terminal. Enabling strict compiler warnings from day one catches subtle mistakes early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Beej's Guide to C Programming",
+        "url": "https://beej.us/guide/bgc/"
+      },
+      {
+        "kind": "article",
+        "title": "C Programming Language Overview - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/C_(programming_language)"
+      }
+    ]
+  },
+  "why-learn-c": {
+    "description": "C powers operating system kernels, embedded firmware, database engines, and the runtime implementations of Python, Ruby, and Redis. Studying it teaches how pointers, stack frames, heap allocators, and binary interfaces work without garbage-collection abstractions hiding the cost. That mental model improves performance debugging in almost every language.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C (programming language) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      }
+    ]
+  },
+  "applications": {
+    "description": "Engineers choose C for operating systems like Linux, microcontrollers, network routers, graphics libraries, and high-throughput storage engines. Its tiny runtime footprint and deterministic latency make it suitable for environments with kilobytes of RAM or strict real-time deadlines. Many cross-language libraries also expose a C API so any runtime can call them via FFI.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C (programming language) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      }
+    ]
+  },
+  "c-vs-assembly": {
+    "description": "Assembly language maps nearly one-to-one to a single CPU architecture's opcodes and registers, making it non-portable and slow to maintain. C was designed as a portable systems language that compiles down to efficient machine code across x86, ARM, and RISC-V while giving you structured control flow and types. Developers drop to inline assembly only for specialized CPU instructions or boot sequences.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C (programming language) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      }
+    ]
+  },
+  "c-vs-c": {
+    "description": "C++ grew out of C by adding classes, templates, exceptions, RAII, and a large standard template library, whereas C stays deliberately small and procedural. C offers simpler compilation models, predictable ABI stability, and tiny binaries with no hidden constructors or exception tables. Choosing between them depends on whether you want C's minimalism or C++'s zero-cost abstractions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C language - cppreference.net",
+        "url": "https://cppreference.net/c/language.html"
+      }
+    ]
+  },
+  "setting-up": {
+    "description": "A productive C development setup pairs a compiler and debugger with an editor configured for clangd or IntelliSense code navigation. Adding a formatter like clang-format and a compile_commands.json database lets your editor resolve header paths, macro expansions, and type definitions accurately. Consistent tooling eliminates friction as projects grow beyond a single file.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C/C++ for Visual Studio Code",
+        "url": "https://code.visualstudio.com/docs/languages/cpp"
+      }
+    ]
+  },
+  "code-editors-ides": {
+    "description": "C code can be written in lightweight terminal editors like Vim and Neovim, extensible editors like VS Code, or full IDEs like CLion. Good C tooling integrates with Language Server Protocol servers such as clangd to provide go-to-definition, refactoring, and inline compiler diagnostics. Picking an editor that hooks cleanly into your build system and debugger saves hours of manual switching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C/C++ for Visual Studio Code",
+        "url": "https://code.visualstudio.com/docs/languages/cpp"
+      },
+      {
+        "kind": "official",
+        "title": "CLion Documentation: Getting Started",
+        "url": "https://www.jetbrains.com/help/clion/getting-started.html"
+      }
+    ]
+  },
+  "vscode": {
+    "description": "Visual Studio Code supports C development through extensions like Microsoft's C/C++ pack or clangd paired with CMake Tools and CodeLLDB. It provides syntax highlighting, header autocompletion, integrated terminal builds, and graphical breakpoints backed by GDB or LLDB. Because it relies on external compilers, you configure tasks.json and launch.json or let CMake Tools manage them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C/C++ for Visual Studio Code",
+        "url": "https://code.visualstudio.com/docs/languages/cpp"
+      }
+    ]
+  },
+  "vim-nvim": {
+    "description": "Vim and Neovim are modal, keyboard-driven editors popular among systems programmers who work over SSH or inside Linux terminals. With built-in LSP support in Neovim, Tree-sitter syntax parsing, and clangd, they deliver IDE-grade code navigation and diagnostics without leaving the shell. Quickfix lists integrate directly with make and compiler error output.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Neovim Documentation",
+        "url": "https://neovim.io/doc/"
+      },
+      {
+        "kind": "official",
+        "title": "Vim Documentation",
+        "url": "https://www.vim.org/docs.php"
+      }
+    ]
+  },
+  "clion": {
+    "description": "CLion is JetBrains' dedicated C and C++ IDE with native support for CMake, Meson, Makefiles, and compilation databases. It bundles deep static analysis, refactoring tools, Valgrind integration, and a visual debugger front end for GDB and LLDB. Teams working on large multi-target C codebases often favor it for out-of-the-box project indexing and remote toolchain support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CLion Documentation: Getting Started",
+        "url": "https://www.jetbrains.com/help/clion/getting-started.html"
+      }
+    ]
+  },
+  "compilers": {
+    "description": "A C compiler translates human-readable source files through preprocessing, parsing, optimization, and code generation into target-specific machine code. Different compilers expose distinct warning flags, sanitizer runtimes, and language extensions while implementing the same ISO C standards. Testing against more than one compiler often uncovers non-portable assumptions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/"
+      },
+      {
+        "kind": "official",
+        "title": "Clang Compiler User's Manual",
+        "url": "https://clang.llvm.org/docs/index.html"
+      }
+    ]
+  },
+  "gcc-clang": {
+    "description": "GCC and Clang are the two dominant open-source C compilers on Linux, macOS, and BSD systems. GCC has decades of architecture coverage and deep optimization passes, while Clang builds on LLVM with crisp diagnostic messages, modular libraries, and strong static analysis tools. Both accept largely compatible command-line flags like -Wall, -Wextra, -O2, and -fsanitize=address.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/"
+      },
+      {
+        "kind": "official",
+        "title": "Clang Compiler User's Manual",
+        "url": "https://clang.llvm.org/docs/index.html"
+      }
+    ]
+  },
+  "tinycc": {
+    "description": "TinyCC (TCC) is a compact C compiler written by Fabrice Bellard that compiles, assembles, and links C code several times faster than GCC or Clang. It can execute C source files directly like scripts with tcc -run and embed a JIT backend via libtcc. Because it skips heavy optimization passes, it shines for fast prototyping, bootstrapping, and resource-constrained environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TCC: Tiny C Compiler",
+        "url": "https://bellard.org/tcc/"
+      },
+      {
+        "kind": "article",
+        "title": "Tiny C Compiler - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tiny_C_Compiler"
+      }
+    ]
+  },
+  "msvc": {
+    "description": "MSVC (Microsoft Visual C++ compiler, cl.exe) is the primary native C and C++ toolchain on Windows, integrated with Visual Studio and Windows SDK headers. Modern MSVC supports C11 and C17 standards alongside Windows-specific calling conventions, PDB debug symbols, and AddressSanitizer. Cross-platform C libraries often test with MSVC to ensure compatibility with Windows build environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MSVC C/C++ Compiler Reference - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiling-a-c-cpp-program?view=msvc-170"
+      }
+    ]
+  },
+  "variables": {
+    "description": "Variables in C name typed storage locations in memory whose size, alignment, and valid operations are fixed at compile time. Every variable has a data type, a scope that controls where its name is visible, and a storage duration that dictates how long its memory lives. Understanding how variables map to stack slots or static segments prevents uninitialized-read bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C Programming Language Overview - Simple Wikipedia",
+        "url": "https://simple.wikipedia.org/wiki/C_(programming_language)"
+      }
+    ]
+  },
+  "basic-types": {
+    "description": "C's fundamental scalar types include integer types (char, short, int, long, long long), floating-point types (float, double, long double), and booleans. The standard specifies minimum value ranges rather than exact byte widths, so int can be 16 or 32 bits depending on the target platform. Checking sizeof and limits.h keeps arithmetic portable across architectures.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C data types - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_data_types"
+      }
+    ]
+  },
+  "integers-int-short-long": {
+    "description": "Signed and unsigned integer types (short, int, long, long long) represent whole numbers with guaranteed minimum widths of 16, 16, 32, and 64 bits respectively. Unsigned integers wrap modulo 2^N on overflow, whereas signed integer overflow is undefined behavior that compilers can optimize aggressively. Choosing the right signedness and width prevents truncation and subtle comparison bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C data types - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_data_types"
+      }
+    ]
+  },
+  "float": {
+    "description": "The float type stores single-precision floating-point numbers, almost universally using the 32-bit IEEE 754 binary format with roughly 6 to 7 decimal digits of precision. It saves memory bandwidth in large numerical arrays, audio buffers, and GPU vertex data where double precision is unnecessary. Suffixing literals with f (like 3.14f) avoids implicit promotion to double.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C data types - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_data_types"
+      }
+    ]
+  },
+  "double": {
+    "description": "The double type represents double-precision floating-point numbers, typically 64-bit IEEE 754 values providing about 15 to 17 significant decimal digits. It is C's default type for floating-point literals and standard math.h functions like sin, cos, and sqrt. Because binary floating-point cannot represent many decimal fractions exactly, equality checks should use an epsilon tolerance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C data types - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_data_types"
+      }
+    ]
+  },
+  "char": {
+    "description": "The char type is the smallest addressable storage unit in C, guaranteed to be at least 8 bits wide and used to store raw bytes or single ASCII characters. Whether plain char is signed or unsigned is implementation-defined, which matters when indexing lookup tables or promoting bytes to int. Use signed char or unsigned char explicitly whenever numeric byte values matter.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C data types - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_data_types"
+      }
+    ]
+  },
+  "booleans-stdbool-h": {
+    "description": "C99 introduced the built-in _Bool type that converts any nonzero value to 1 and zero to 0, paired with stdbool.h macros for bool, true, and false. Starting in C23, bool, true, and false became native keywords without requiring the header. Using bool instead of raw int flags makes function return values and struct predicates self-documenting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Features of C99",
+        "url": "https://cplusplus.com/articles/iz3hAqkS/"
+      },
+      {
+        "kind": "article",
+        "title": "C23 (C standard revision) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C23_(C_standard_revision)"
+      }
+    ]
+  },
+  "variable-lifecycle": {
+    "description": "A variable's lifecycle spans its declaration, storage allocation, initialization, active use within scope, and eventual deallocation. Automatic local variables live on the stack for the duration of their enclosing block, while static variables persist for the entire run of the program. Tracking these phases prevents reading uninitialized memory or referencing expired stack addresses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Reference Manual",
+        "url": "https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html"
+      }
+    ]
+  },
+  "declaration-vs-definition": {
+    "description": "A declaration introduces an identifier's name and type to the compiler so code can reference it, while a definition actually allocates storage for a variable or supplies a function's body. A symbol can be declared in multiple headers with extern, but it must have only one definition across the linked program. Confusing the two causes linker errors for missing or duplicate symbols.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C syntax - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_syntax"
+      }
+    ]
+  },
+  "initialization": {
+    "description": "Initializing a variable assigns its starting value at the moment of definition rather than leaving its storage indeterminate. Static and global variables are automatically zero-initialized before main runs, whereas local stack variables hold unpredictable garbage bytes unless explicitly initialized. Aggregate initializers and C99 designated initializers make zeroing or populating structs and arrays concise.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C syntax - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_syntax"
+      }
+    ]
+  },
+  "printing-variables-printf-scanf": {
+    "description": "printf and scanf in stdio.h format and parse text using conversion specifiers such as %d, %u, %zu, %f, and %s that must match the exact argument types. Mismatched specifiers invoke undefined behavior because variadic functions cannot check argument types at runtime. For user input, pairing fgets with strtol or sscanf with field widths avoids buffer overflows and leftover newline bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "printf(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/printf.3.html"
+      }
+    ]
+  },
+  "data-types": {
+    "description": "C's type system governs how raw bit patterns in memory are interpreted, aligned, and promoted during expressions. Beyond primitive scalars, C provides fixed-width integers, pointers, arrays, structs, unions, enums, and type qualifiers that let you model hardware registers and binary protocols precisely. Mastering type rules is critical for writing portable, warning-free C.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C data types - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_data_types"
+      }
+    ]
+  },
+  "width-representation": {
+    "description": "Integer widths, struct alignment, and byte endianness vary across CPUs and operating systems, so portable C code avoids hardcoding assumptions like sizeof(long) == 4. Two's complement became mandatory for signed integers in C23, and macros in limits.h and float.h expose exact platform boundaries. Inspecting widths and representations prevents serialization bugs across 32-bit and 64-bit targets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C language - cppreference.net",
+        "url": "https://cppreference.net/c/language.html"
+      }
+    ]
+  },
+  "fixed-width-integers-stdint-h": {
+    "description": "The stdint.h header defines exact-width integer types like int8_t, uint16_t, int32_t, and uint64_t alongside minimum-width and fastest-width variants. Using fixed-width types guarantees identical bit layouts for network packets, file headers, cryptographic routines, and hardware registers across platforms. Format macros in inttypes.h such as PRIu64 let you print them portably with printf.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Features of C99",
+        "url": "https://cplusplus.com/articles/iz3hAqkS/"
+      }
+    ]
+  },
+  "extended-types-size-t-ptrdiff-t": {
+    "description": "size_t is the unsigned integer type returned by sizeof and used for object sizes, array lengths, and allocation counts, while ptrdiff_t is the signed type representing the difference between two pointers. Using size_t instead of int avoids overflow on 64-bit systems when indexing buffers larger than 2 GB. Print them portably using the %zu and %td printf format specifiers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Features of C99",
+        "url": "https://cplusplus.com/articles/iz3hAqkS/"
+      }
+    ]
+  },
+  "type-qualifiers": {
+    "description": "Type qualifiers (const, volatile, restrict, and _Atomic) attach semantic constraints to types without changing their underlying numeric representation. They tell the compiler whether an object may be modified, can change outside normal program flow, has exclusive pointer access, or requires atomic synchronization. Proper qualification improves both API safety and code generation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Reference Manual",
+        "url": "https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html"
+      }
+    ]
+  },
+  "const": {
+    "description": "The const qualifier marks an object or pointed-to data as read-only through that identifier, allowing the compiler to reject accidental writes at compile time. In pointer declarations, const char *p makes the characters read-only while char *const p freezes the pointer address itself. Marking read-only function parameters const documents intent and lets callers pass constant buffers safely.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Type Qualifiers in C/C++ - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/cpp/type-qualifiers-in-cpp/"
+      }
+    ]
+  },
+  "volatile": {
+    "description": "The volatile qualifier tells the compiler that a variable's value can change unpredictably outside the current execution path, such as memory-mapped hardware registers or signal handlers. It forces every read and write to actually touch memory instead of caching the value in a CPU register or optimizing away repeated accesses. It does not provide thread synchronization or memory barriers—use _Atomic for concurrency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Type Qualifiers in C/C++ - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/cpp/type-qualifiers-in-cpp/"
+      }
+    ]
+  },
+  "restrict": {
+    "description": "Introduced in C99, the restrict qualifier on a pointer promises the compiler that no other pointer aliases the same memory region during the pointer's lifetime. That non-aliasing guarantee unlocks aggressive optimizations like auto-vectorization and keeping values in registers across writes. Violating the promise by passing overlapping buffers—as with memcpy instead of memmove—triggers undefined behavior.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Features of C99",
+        "url": "https://cplusplus.com/articles/iz3hAqkS/"
+      }
+    ]
+  },
+  "atomic": {
+    "description": "Added in C11 alongside stdatomic.h, the _Atomic qualifier defines objects whose loads, stores, and read-modify-write operations execute indivisibly across threads without data races. Operations default to sequential consistency but also accept explicit memory orders like memory_order_acquire and memory_order_release for lock-free algorithms. Always check __STDC_NO_ATOMICS__ when targeting constrained freestanding platforms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atomic operations library - cppreference.net",
+        "url": "https://cppreference.net/c/atomic.html"
+      }
+    ]
+  },
+  "type-conversion": {
+    "description": "C frequently converts values between numeric and pointer types either automatically during expression evaluation or explicitly via cast operators. Understanding integer promotions, usual arithmetic conversions, and narrowing rules helps prevent silent sign flips and precision loss. Compiler flags like -Wconversion expose risky implicit conversions before they cause production bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C language - cppreference.net",
+        "url": "https://cppreference.net/c/language.html"
+      }
+    ]
+  },
+  "implicit-type-conversion": {
+    "description": "Implicit conversions happen automatically when mixing operands of different types, such as promoting char and short to int or converting a signed int to unsigned int in a mixed comparison. A classic C pitfall occurs when comparing a negative signed int to a size_t, which converts the negative value to a huge unsigned number. Knowing the usual arithmetic conversion hierarchy prevents subtle logic errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Reference Manual",
+        "url": "https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html"
+      }
+    ]
+  },
+  "explicit-casting": {
+    "description": "An explicit cast such as (double)total / count converts an expression to a target type intentionally rather than relying on implicit rules. Casts are useful for forcing floating-point division or converting between void pointers and concrete types when needed, though excessive casting can mask real type mismatches. Casting between incompatible pointer types can violate strict aliasing and cause undefined behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Reference Manual",
+        "url": "https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html"
+      }
+    ]
+  },
+  "operators": {
+    "description": "Operators in C combine variables and literals into expressions covering arithmetic, comparisons, boolean logic, bit manipulation, assignments, and memory indirection. Operator precedence and associativity govern how complex expressions parse, while sequence rules determine when side effects become visible. Adding parentheses around mixed bitwise and comparison expressions keeps code unambiguous.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Reference Manual",
+        "url": "https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html"
+      }
+    ]
+  },
+  "operator-categories": {
+    "description": "C groups operators by arity and purpose: unary operators (like !, ~, &, *, sizeof), binary operators (arithmetic, relational, logical, bitwise, assignment), and the single ternary conditional operator. Each category obeys distinct promotion and evaluation-order rules—most notably, &&, ||, ?:, and the comma operator guarantee left-to-right evaluation. Knowing these categories prevents undefined unsequenced modification bugs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C language - cppreference.net",
+        "url": "https://cppreference.net/c/language.html"
+      }
+    ]
+  },
+  "arithmetic": {
+    "description": "C's arithmetic operators (+, -, *, /, %) perform integer or floating-point math based on operand types. Integer division truncates toward zero, and the modulo operator % yields the remainder with the same sign as the dividend. Guard against dividing by zero and signed integer overflow, both of which produce undefined behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Beej's Guide to C Programming",
+        "url": "https://beej.us/guide/bgc/"
+      }
+    ]
+  },
+  "comparison": {
+    "description": "Relational and equality operators (==, !=, <, <=, >, >=) compare two operands and evaluate to an int value of 1 for true or 0 for false. Unlike Python, chaining expressions such as a < b < c evaluates (a < b) first and compares the 0 or 1 result against c rather than checking a range. Always combine range bounds explicitly with &&.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Beej's Guide to C Programming",
+        "url": "https://beej.us/guide/bgc/"
+      }
+    ]
+  },
+  "logical": {
+    "description": "The logical operators && (AND), || (OR), and ! (NOT) treat zero as false and any nonzero value as true, returning 1 or 0. Both && and || short-circuit from left to right, skipping evaluation of the right-hand operand once the outcome is known. This makes patterns like if (ptr != NULL && ptr->ready) safe without nested conditionals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Beej's Guide to C Programming",
+        "url": "https://beej.us/guide/bgc/"
+      }
+    ]
+  },
+  "bitwise": {
+    "description": "Bitwise operators (&, |, ^, ~, <<, >>) manipulate individual bits inside integer values, making them standard tools for flags, bitmasks, protocol headers, and hardware registers. Perform bit shifts on unsigned types whenever possible, because left-shifting a negative value or shifting by more than the type's bit width is undefined behavior. Remember that bitwise operators have lower precedence than == and !=.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Library - GNU Project",
+        "url": "https://www.gnu.org/software/libc/"
+      }
+    ]
+  },
+  "ternary": {
+    "description": "The ternary conditional operator (condition ? expr_true : expr_false) selects and evaluates only one of two expressions based on a boolean condition. It works inline inside assignments, function arguments, and macro definitions where an if-else statement is not valid. Keep ternary expressions short and avoid deep nesting so control flow stays readable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C syntax - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_syntax"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Control flow statements direct the sequence in which C executes instructions through branching, loops, early exits, and function calls. Clean control flow keeps resource cleanup predictable, especially in C where every early return must still release allocated memory or file handles. Many C codebases use structured goto cleanup labels at the end of functions to centralize teardown.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C language - cppreference.net",
+        "url": "https://cppreference.net/c/language.html"
+      }
+    ]
+  },
+  "conditionals-branching": {
+    "description": "Conditionals evaluate scalar expressions against zero to choose execution paths, enabling programs to respond to input, errors, and state transitions. Branch predictability also matters in performance-critical C loops, where unpredictable branches can stall modern CPU pipelines. Structuring guard clauses early keeps nesting shallow and highlights the normal execution path.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: C Language Documentation",
+        "url": "https://learn.microsoft.com/en-us/cpp/c-language/?view=msvc-180"
+      }
+    ]
+  },
+  "if-else-switch": {
+    "description": "if-else chains handle arbitrary boolean conditions, while switch dispatches an integer or enum value across constant case labels, often compiling into a fast jump table. Because switch cases fall through by default, every case needs an explicit break, return, or an intentional fallthrough annotation. Including a default branch catches unexpected enum values or invalid inputs cleanly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C syntax - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_syntax"
+      }
+    ]
+  },
+  "for-while-do-while-loops": {
+    "description": "C provides three loop constructs: for loops for counted or structured iteration with localized loop variables, while loops for condition-checked repetition, and do-while loops that always execute their body at least once. Off-by-one boundary errors and unsigned wraparound in downward-counting loops (for (size_t i = n; i-- > 0; )) are classic pitfalls to watch for.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: C Language Documentation",
+        "url": "https://learn.microsoft.com/en-us/cpp/c-language/?view=msvc-180"
+      }
+    ]
+  },
+  "break-continue": {
+    "description": "The break statement exits the innermost enclosing loop or switch immediately, whereas continue skips the remainder of the current loop body and jumps to the next iteration check. Neither statement breaks out of multiple nested loops directly—in C, extracting a helper function or using a labeled goto handles multi-level exits cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: C Language Documentation",
+        "url": "https://learn.microsoft.com/en-us/cpp/c-language/?view=msvc-180"
+      }
+    ]
+  },
+  "functions": {
+    "description": "Functions organize C programs into reusable, modular units with a return type, parameter list, and local stack frame. C passes all arguments by value, so modifying a caller's variable or avoiding large struct copies requires passing a pointer explicitly. Declaring function prototypes in header files lets the compiler verify argument counts and types across translation units.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C language - cppreference.net",
+        "url": "https://cppreference.net/c/language.html"
+      }
+    ]
+  },
+  "function-primitives": {
+    "description": "Every C function specifies a return type (or void), an identifier, and a typed parameter list—using (void) for zero parameters in pre-C23 C so the compiler enforces argument checking. Separating a function's prototype from its definition enables modular compilation and mutual recursion. Returning error codes alongside pointer out-parameters is the standard C pattern for multi-value results.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: C Language Documentation",
+        "url": "https://learn.microsoft.com/en-us/cpp/c-language/?view=msvc-180"
+      }
+    ]
+  },
+  "main-function": {
+    "description": "The main function is the standard entry point for hosted C programs, defined as either int main(void) or int main(int argc, char *argv[]). Its integer return value becomes the process exit status reported to the parent shell or caller, where 0 (EXIT_SUCCESS) indicates success. In C99 and later, reaching the closing brace of main implicitly returns 0.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C syntax - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_syntax"
+      }
+    ]
+  },
+  "recursive-functions": {
+    "description": "A recursive function calls itself to break a problem into smaller subproblems until reaching a base case that terminates recursion. Each recursive call allocates a new stack frame for local variables and return addresses, so unbounded or very deep recursion can trigger a stack overflow. When depth is large or unpredictable, converting to an explicit stack or iterative loop guarantees bounded memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: C Language Documentation",
+        "url": "https://learn.microsoft.com/en-us/cpp/c-language/?view=msvc-180"
+      }
+    ]
+  },
+  "variable-scopes": {
+    "description": "Scope determines which parts of a source file can see an identifier: block scope restricts local variables to their enclosing braces, file scope spans an entire translation unit, and function prototype scope limits parameter names to the declaration. Inner blocks can shadow outer names, which often causes subtle bugs and is worth flagging with -Wshadow. Keeping variable scopes as narrow as possible makes code easier to reason about.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C (programming language) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      }
+    ]
+  },
+  "variadic-functions-stdarg-h": {
+    "description": "Variadic functions accept a variable number of trailing arguments using an ellipsis (...) and inspect them with va_list, va_start, va_arg, and va_end from stdarg.h. Because C does not pass argument counts or types automatically, the caller must supply a sentinel, explicit count, or format string like printf does. Always call va_end before returning and beware default argument promotions such as float to double.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Variadic functions - cppreference.net",
+        "url": "https://cppreference.net/cpp/utility/variadic.html"
+      }
+    ]
+  },
+  "command-line-arguments-argc-argv": {
+    "description": "When a C program launches, the OS passes the argument count in argc and a null-terminated array of C strings in argv, where argv[0] is normally the program name. Checking argc before indexing argv[i] prevents out-of-bounds reads when users omit flags or filenames. For real CLI tools, POSIX getopt or getopt_long parses short and long options far more reliably than manual loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C (programming language) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      }
+    ]
+  },
+  "pointers-memory": {
+    "description": "Pointers store memory addresses directly, enabling dynamic data structures, in-place mutation, zero-copy buffer slices, and polymorphism via function pointers. Because C performs no automatic bounds checks or garbage collection, pointer correctness depends on strict discipline over ownership, alignment, and object lifetimes. Mastering pointers unlocks the full power of systems programming in C.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pointer (computer programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)"
+      }
+    ]
+  },
+  "pointer-mechanics": {
+    "description": "Pointer mechanics center on how addresses, indirection, and pointed-to types interact at the machine level. Every typed pointer knows the size of its target type so dereferencing reads the right number of bytes and incrementing advances by whole elements. Reading declarations inside-out—especially with const, arrays, and function pointers—prevents misinterpreting pointer types.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pointer (computer programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)"
+      }
+    ]
+  },
+  "pointer-basics-syntax": {
+    "description": "The address-of operator (&) yields a variable's memory address, while the dereference operator (*) reads or writes the value stored at that address. Declaring int *p binds the asterisk to the declarator name rather than the base type, so int *a, b declares a pointer and a plain integer. Always initialize pointers to a valid target or NULL so you never dereference a wild address.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pointer (computer programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)"
+      },
+      {
+        "kind": "article",
+        "title": "Pointers in C/C++ - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/cpp/pointers-and-references-in-c/"
+      }
+    ]
+  },
+  "null-pointers-null": {
+    "description": "A null pointer (NULL, or nullptr in C23) represents a guaranteed-invalid address used to signal missing objects, list terminators, or failed allocations. Dereferencing a null pointer invokes undefined behavior and typically triggers a segmentation fault on modern operating systems. Checking pointer return values from malloc, fopen, and lookup functions before dereferencing prevents crashes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pointer (computer programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)"
+      }
+    ]
+  },
+  "void-pointers-void": {
+    "description": "A void * is a generic data pointer that can hold the address of any object type without an explicit cast in C, enabling type-agnostic APIs like malloc, memcpy, and qsort. Because void has no size, you cannot dereference a void * or perform pointer arithmetic on it directly until converting it back to a concrete pointer type. Note that function pointers are not guaranteed to convert cleanly to void *.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pointer (computer programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)"
+      }
+    ]
+  },
+  "pointer-arithmetic": {
+    "description": "Adding an integer n to a pointer p advances the address by n * sizeof(*p) bytes rather than n raw bytes, allowing natural traversal across contiguous array elements. Subtracting two pointers into the same array produces their element distance as a ptrdiff_t. Forming or comparing pointers outside the same array object—other than one-past-the-end—is undefined behavior.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Pointer (computer programming) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)"
+      },
+      {
+        "kind": "docs",
+        "title": "Pointers and References Tutorial - NTU",
+        "url": "https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html"
+      }
+    ]
+  },
+  "memory": {
+    "description": "C exposes a flat virtual address space segmented into code text, static/global data, the call stack, and the dynamic heap. Because the programmer allocates, lays out, and frees memory manually, cache locality and allocation patterns directly shape throughput and latency. Clear ownership conventions prevent both leaks and double-free corruption.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack-based memory allocation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack-based_memory_allocation"
+      }
+    ]
+  },
+  "memory-model": {
+    "description": "The C memory model (formalized in C11) defines how objects occupy contiguous byte storage, how strict aliasing restricts access through incompatible pointer types, and how concurrent threads observe reads and writes. Two threads accessing the same memory location simultaneously without synchronization—when at least one writes—create a data race and undefined behavior. Atomic operations and mutexes establish happens-before ordering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atomic operations library - cppreference.net",
+        "url": "https://cppreference.net/c/atomic.html"
+      }
+    ]
+  },
+  "stack-vs-heap": {
+    "description": "The call stack allocates local variables via fast pointer bumps and reclaims them automatically when a function returns, but it has a fixed size limit and short lifetime. The heap provides dynamically sized allocations via malloc and free that outlive the creating function, at the cost of allocator overhead and manual teardown. Prefer stack allocation for small, fixed-size buffers and heap allocation for large or dynamic lifetimes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack-based memory allocation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack-based_memory_allocation"
+      }
+    ]
+  },
+  "lifetime-of-objects": {
+    "description": "Every C object has a storage duration—automatic, static, thread-local, or allocated—that defines when its memory is reserved and when accessing it becomes invalid. Returning the address of a local stack variable or reading heap memory after free accesses an object past its lifetime, causing undefined behavior. Matching every allocation to a single clear owner keeps lifetimes predictable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Stack-based memory allocation - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stack-based_memory_allocation"
+      }
+    ]
+  },
+  "arrays": {
+    "description": "Arrays store fixed-size sequences of identically typed elements in contiguous memory, giving O(1) indexed access and strong CPU cache locality. Because C does not store array lengths alongside the data, functions taking array buffers must also accept an explicit element count. Always validate indices before reading or writing because out-of-bounds access is unchecked.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic array - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      }
+    ]
+  },
+  "array-fundamentals": {
+    "description": "Declaring int scores[10] reserves contiguous storage for ten integers whose total byte size is sizeof(scores), and the element count is sizeof(scores) / sizeof(scores[0]). Partial initializer lists automatically zero-fill all remaining elements. Unlike structs, C arrays cannot be assigned directly with = or returned by value from a function.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Array in C - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/dynamic-array-in-c/"
+      }
+    ]
+  },
+  "single-multi-dimensional-arrays": {
+    "description": "Multi-dimensional arrays in C such as int grid[3][4] are arrays of arrays stored contiguously in row-major order, meaning adjacent columns in the same row sit next to each other in memory. Iterating row-by-row maximizes CPU cache hits compared to striding down columns. When passing a multi-dimensional array to a function, all dimensions except the outermost must be specified so the compiler can compute row offsets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic Array in C - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/dynamic-array-in-c/"
+      }
+    ]
+  },
+  "array-decay-to-pointer": {
+    "description": "In most expressions—including function arguments—an array of type T[N] implicitly decays into a pointer of type T * pointing to its first element. This decay does not happen as the operand of sizeof, _Alignof, or the unary address-of operator (&arr produces a pointer to the whole array). Because decayed parameters lose their original length, sizeof(param) inside a function returns pointer size instead of array size.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pointers and References Tutorial - NTU",
+        "url": "https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html"
+      }
+    ]
+  },
+  "memory-layout-bounds": {
+    "description": "Array elements occupy consecutive addresses spaced by sizeof(T) with zero gaps between elements, though individual struct elements may contain internal or trailing padding for alignment. C permits forming a pointer one element past the end of an array for loop termination, but dereferencing it or stepping further invokes undefined behavior. Tracking both capacity and current length prevents silent memory corruption.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Buffer overflow - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Buffer_overflow"
+      }
+    ]
+  },
+  "strings": {
+    "description": "C has no dedicated built-in string type; instead, text is represented as contiguous char arrays terminated by a zero byte ('\\0'). String literals live in static read-only storage, so attempting to modify a literal through a char * causes undefined behavior or a crash. Careful length tracking is required whenever copying, concatenating, or slicing text.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "strlen(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/strlen.3.html"
+      }
+    ]
+  },
+  "c-strings": {
+    "description": "A C string is any sequence of bytes ending with the NUL terminator '\\0', which means a buffer holding N visible characters must allocate at least N + 1 bytes. Because length is not stored in a header, measuring a string requires scanning bytes until the terminator in O(n) time. For high-performance text handling, many C codebases pair a char * pointer with an explicit length field (a string slice).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "strlen(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/strlen.3.html"
+      }
+    ]
+  },
+  "null-terminated-char-arrays-0": {
+    "description": "The trailing '\\0' byte marks where a C string ends for functions like printf(\"%s\"), strlen, and strcmp. If a copy operation truncates a string without writing the terminating NUL byte, subsequent string functions keep reading past the buffer into adjacent memory. Always reserve one extra byte for '\\0' and write buf[size - 1] = '\\0' when filling fixed buffers manually.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "strlen(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/strlen.3.html"
+      }
+    ]
+  },
+  "string-h-utilities-strlen-strcpy-strcmp": {
+    "description": "The string.h header supplies core text and raw-memory routines: strlen counts characters before '\\0', strcmp compares strings lexicographically (returning 0 on equality), and memcpy/memmove/memset operate on raw byte counts. Unbounded functions like strcpy and strcat cannot verify destination capacity and are frequent sources of security bugs. Prefer memmove over memcpy whenever source and destination ranges might overlap.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "strlen(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/strlen.3.html"
+      },
+      {
+        "kind": "docs",
+        "title": "C Standard Library Reference - TutorialsPoint",
+        "url": "https://www.tutorialspoint.com/c_standard_library/index.htm"
+      }
+    ]
+  },
+  "buffer-safety-strncpy-snprintf": {
+    "description": "Writing bounded string code avoids buffer overflows when handling untrusted input. snprintf always NUL-terminates the destination buffer (when size > 0) and returns the number of characters that would have been written, letting you detect truncation cleanly. By contrast, strncpy pads with zeros and omits the NUL terminator if the source reaches the limit, so snprintf or explicit memcpy-with-length checks are usually safer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "printf(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/printf.3.html"
+      },
+      {
+        "kind": "article",
+        "title": "Buffer overflow - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Buffer_overflow"
+      }
+    ]
+  },
+  "user-defined-types": {
+    "description": "C lets you build domain-specific data models using structs, unions, enums, and typedef aliases. Combining these constructs lets you express records, tagged variants, bitfields, and state machines while retaining exact control over byte layout and alignment. Well-designed types make function signatures clearer and reduce raw primitive juggling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Struct declaration - cppreference.com",
+        "url": "https://mooshak.dcc.fc.up.pt/~oni-judge/doc/cppreference/reference/en/c/language/struct.html"
+      }
+    ]
+  },
+  "compound-types": {
+    "description": "Compound types aggregate multiple values or type definitions into a single named unit that can be passed by value or by pointer. Because compilers insert alignment padding between struct fields, ordering members from largest to smallest alignment often shrinks struct size and improves cache density. Inspecting layouts with sizeof and offsetof ensures structs match binary formats.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Struct declaration - cppreference.com",
+        "url": "https://mooshak.dcc.fc.up.pt/~oni-judge/doc/cppreference/reference/en/c/language/struct.html"
+      }
+    ]
+  },
+  "structs": {
+    "description": "A struct groups heterogeneous fields in a guaranteed declaration order, accessed via the dot operator (s.field) on values or the arrow operator (p->field) on pointers. C99 designated initializers such as (struct Point){ .x = 1, .y = 2 } initialize named fields clearly and zero-fill omitted ones. Flexible array members at the end of a struct allow variable-sized payloads in a single heap allocation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Struct declaration - cppreference.com",
+        "url": "https://mooshak.dcc.fc.up.pt/~oni-judge/doc/cppreference/reference/en/c/language/struct.html"
+      }
+    ]
+  },
+  "typedef": {
+    "description": "The typedef keyword creates an alias for an existing type rather than a distinct new type, simplifying verbose struct tags, unsigned qualifiers, and function pointer signatures. While typedef struct Node Node; removes repetitive struct prefixes, avoid hiding pointers behind typedefs (like typedef Foo *FooPtr;) because it obscures const semantics and ownership at call sites.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Struct declaration - cppreference.com",
+        "url": "https://mooshak.dcc.fc.up.pt/~oni-judge/doc/cppreference/reference/en/c/language/struct.html"
+      }
+    ]
+  },
+  "unions": {
+    "description": "A union stores multiple members in the same overlapping memory region, with total size at least as large as its biggest member. Unions are most commonly paired with an enum tag inside a struct to build memory-efficient tagged unions (sum types) for AST nodes, protocol messages, or variant values. Reading a member other than the last one written requires care around platform endianness and type-punning rules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Struct declaration - cppreference.com",
+        "url": "https://mooshak.dcc.fc.up.pt/~oni-judge/doc/cppreference/reference/en/c/language/struct.html"
+      }
+    ]
+  },
+  "enums": {
+    "description": "Enumerations define named integer constants that make state machines, error codes, and option flags far more readable than raw magic numbers. By default, enumerators start at 0 and increment by 1, though you can assign explicit values or bitmask powers of two. Starting in C23, enums can specify an explicit underlying integer type for predictable ABI sizing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C23 (C standard revision) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C23_(C_standard_revision)"
+      }
+    ]
+  },
+  "common-data-structures": {
+    "description": "Because the C standard library does not include generic containers like vectors, lists, or hash tables, C developers implement or vendor their own data structures tailored to workload constraints. Building them directly teaches pointer manipulation, amortized resizing, cache-friendly memory layouts, and ownership cleanup. Many production C projects use intrusive structures or arena allocators to minimize heap fragmentation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic array - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      }
+    ]
+  },
+  "data-structures": {
+    "description": "Choosing the right data structure in C means balancing lookup latency, insertion cost, memory overhead, and CPU cache behavior. Contiguous arrays and open-addressed hash tables frequently outperform pointer-chasing trees and linked lists on modern hardware because of spatial locality. Designing clean init, push, lookup, and destroy APIs keeps container code reusable across modules.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash table - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "dynamic-arrays": {
+    "description": "A dynamic array (vector) pairs a heap-allocated data pointer with length and capacity counters, doubling capacity via realloc whenever a push reaches full capacity. Geometric growth yields O(1) amortized appends while keeping elements contiguous in memory for fast iteration and random access. Always assign realloc's return value to a temporary pointer first so an allocation failure does not leak the original buffer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic array - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_array"
+      },
+      {
+        "kind": "article",
+        "title": "Dynamic Array in C - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/dynamic-array-in-c/"
+      }
+    ]
+  },
+  "linked-lists-singly-doubly": {
+    "description": "Singly linked lists chain heap or pool-allocated nodes via a next pointer, while doubly linked lists add a prev pointer to allow O(1) removal given a node handle. Although linked lists have weaker cache locality than arrays, intrusive doubly linked lists (like the Linux kernel's list_head) excel when objects need constant-time splicing without extra allocations. Careful head and tail updates prevent lost nodes or cycles.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Linked list - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linked_list"
+      }
+    ]
+  },
+  "ring-buffers-fifo-queues": {
+    "description": "A ring buffer (circular buffer) implements a fixed-capacity FIFO queue over a single contiguous array using head and tail indices that wrap around modulo capacity. Power-of-two capacities let you replace modulo division with fast bitwise AND masking and support lock-free single-producer, single-consumer queues. Ring buffers are ubiquitous in audio pipelines, UART drivers, and network packet queues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Circular buffer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Circular_buffer"
+      }
+    ]
+  },
+  "hash-maps": {
+    "description": "Hash maps store key-value pairs in an array of buckets indexed by hashing keys and resolving collisions via separate chaining or open addressing (such as linear probing or Robin Hood hashing). Keeping the load factor below roughly 0.7 and rehashing into a larger table preserves average O(1) lookups and insertions. Good hash functions like FNV-1a or SipHash avoid clustering and hash-flooding slowdowns.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hash table - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hash_table"
+      }
+    ]
+  },
+  "dynamic-allocation": {
+    "description": "Dynamic allocation requests heap memory at runtime from stdlib.h when data sizes are unknown at compile time or must outlive the current stack frame. Every successful allocation must eventually be released once with free, and every allocation call should be checked for NULL in case memory is exhausted. Batching allocations into arenas or pools reduces fragmentation and simplifies teardown.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "malloc(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/malloc.3.html"
+      }
+    ]
+  },
+  "malloc": {
+    "description": "malloc(size) reserves a contiguous block of size uninitialized bytes on the heap and returns a void * suitably aligned for any fundamental type, or NULL on failure. Writing ptr = malloc(n * sizeof(*ptr)) ties the element size directly to the pointer type and guards against type drift during refactoring. Check for integer overflow in n * sizeof(*ptr) before calling malloc with untrusted counts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "malloc(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/malloc.3.html"
+      }
+    ]
+  },
+  "calloc": {
+    "description": "calloc(nmemb, size) allocates heap memory for an array of nmemb elements of size bytes each, initializes every byte to zero, and checks for multiplication overflow internally. On modern operating systems, large calloc requests can map copy-on-write zero pages lazily, making it faster than malloc followed by memset. It is ideal for zero-initialized tables, structs, and buffers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "malloc(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/malloc.3.html"
+      }
+    ]
+  },
+  "realloc": {
+    "description": "realloc(ptr, new_size) resizes an existing heap block, expanding it in place when possible or allocating a new block, copying the old contents, and freeing the old block. If realloc fails, it returns NULL while leaving the original pointer intact and still allocated—so always store the result in a temporary variable first. Passing NULL as ptr behaves like malloc.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "malloc(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/malloc.3.html"
+      }
+    ]
+  },
+  "free": {
+    "description": "free(ptr) returns a heap block previously obtained from malloc, calloc, or realloc back to the allocator; passing NULL is guaranteed to be a safe no-op. Calling free twice on the same address (double free) or passing a stack pointer corrupts allocator metadata and causes undefined behavior. Setting pointers to NULL immediately after freeing helps catch accidental reuse.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "malloc(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/malloc.3.html"
+      }
+    ]
+  },
+  "memory-pitfalls": {
+    "description": "Manual memory management exposes C programs to leaks, use-after-free bugs, double frees, uninitialized reads, and heap buffer overflows. These defects can lie dormant in testing and surface only under specific load or allocator layouts as crashes or security vulnerabilities. Running test suites under AddressSanitizer and Valgrind catches memory errors deterministically during development.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Memory leak - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Memory_leak"
+      },
+      {
+        "kind": "article",
+        "title": "Dangling pointer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dangling_pointer"
+      }
+    ]
+  },
+  "memory-leakage": {
+    "description": "A memory leak happens when heap memory is allocated and every pointer referencing it is overwritten or goes out of scope without calling free. Short-lived CLI tools reclaim memory at process exit, but long-running servers, daemons, and embedded firmware steadily exhaust RAM until crashing or triggering the OOM killer. Pairing every allocation path with a single cleanup block and running LeakSanitizer prevents leaks.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Memory leak - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Memory_leak"
+      },
+      {
+        "kind": "article",
+        "title": "Memory Leak in C - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/what-is-memory-leak-how-can-we-avoid/"
+      }
+    ]
+  },
+  "dangling-pointers": {
+    "description": "A dangling pointer still holds a memory address after the underlying object has been freed or its stack frame has returned. Dereferencing a dangling pointer causes use-after-free undefined behavior, which can silently corrupt newly allocated objects or create exploitable security flaws. Nulling pointers after free, avoiding returning addresses of local variables, and testing with AddressSanitizer mitigate this class of bugs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dangling pointer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dangling_pointer"
+      }
+    ]
+  },
+  "structuring-codebase": {
+    "description": "Scaling a C project beyond a single file requires splitting code into cohesive modules with clean public headers and private implementation files. Separating interface (.h) from implementation (.c) enables incremental compilation so changing one module does not force recompiling the whole program. Clear directory layouts (include/, src/, tests/) and consistent naming prefixes prevent symbol collisions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Reference Manual",
+        "url": "https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html"
+      }
+    ]
+  },
+  "modularity-scope": {
+    "description": "C achieves encapsulation at the translation-unit level rather than through classes or packages. Exposing only the minimal public API in headers while keeping internal helper functions and state private with static reduces coupling across modules. Smaller, self-contained translation units also compile faster and are easier to unit test in isolation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C preprocessor - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_preprocessor"
+      }
+    ]
+  },
+  "header-files-h-c-separation": {
+    "description": "Header files (.h) declare public types, macros, and function prototypes, while source files (.c) contain the actual function definitions and private helpers. Every header should be self-contained and protected with include guards (#ifndef/#define/#endif) or #pragma once to prevent duplicate definition errors when included transitively. Each .c file should include its own matching .h file first to verify interface consistency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C preprocessor - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_preprocessor"
+      }
+    ]
+  },
+  "linkage-internal-vs-external": {
+    "description": "Linkage determines whether an identifier declared in one translation unit refers to the same entity in other translation units during linking. External linkage makes functions and non-static globals visible across the entire program, whereas internal linkage restricts them to their defining .c file. Defaulting internal helpers to static keeps the global symbol table small and avoids accidental name clashes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Static library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Static_library"
+      }
+    ]
+  },
+  "static-keyword": {
+    "description": "The static keyword has two distinct meanings in C depending on where it appears. At file scope, static gives a function or global variable internal linkage so it stays private to that translation unit. Inside a function, static gives a local variable static storage duration so its value persists across calls—though static locals are not thread-safe without synchronization.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Static library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Static_library"
+      }
+    ]
+  },
+  "extern-keyword": {
+    "description": "The extern keyword declares a variable or function whose actual definition and storage live in another translation unit. Declaring extern int g_config_flags; in a header and defining int g_config_flags = 0; in exactly one .c file lets multiple source files share the symbol without duplicate-symbol linker errors. Function declarations are implicitly extern by default.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Static library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Static_library"
+      }
+    ]
+  },
+  "safety-pitfalls": {
+    "description": "C trades automatic runtime safety checks for raw speed and predictability, leaving bounds checking, initialization, and overflow prevention to the programmer. Small oversights in pointer arithmetic, integer arithmetic, or format strings can escalate into silent corruption or remote code execution. Combining strict compiler warnings (-Wall -Wextra -Werror), static analyzers, and sanitizers catches most pitfalls early.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Undefined behavior - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Undefined_behavior"
+      }
+    ]
+  },
+  "undefined-behavior-ub": {
+    "description": "Undefined behavior (UB) occurs when a program breaks rules the C standard places no requirements on, such as signed integer overflow, null dereferencing, out-of-bounds access, or reading uninitialized variables. Compilers assume valid programs never trigger UB and may delete safety checks or reorder code aggressively when UB is present. Compiling with UndefinedBehaviorSanitizer (-fsanitize=undefined) detects many UB cases at runtime.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Undefined behavior - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Undefined_behavior"
+      }
+    ]
+  },
+  "buffer-overflow": {
+    "description": "A buffer overflow occurs when a program writes past the end of a stack or heap array, overwriting adjacent variables, allocator metadata, or saved return addresses. Historically one of the most severe vulnerability classes in C software, overflows often stem from unchecked copies, off-by-one NUL writes, or integer wraparound in size calculations. Passing explicit buffer sizes and testing with ASan prevent overflows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Buffer overflow - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Buffer_overflow"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "C has no built-in exceptions, so functions communicate failure explicitly through return values (such as NULL, -1, or negative error enums), out-parameters, and thread-local errno codes. Ignoring return values silently propagates invalid state into later operations. Adopting a consistent error convention and centralizing resource release with goto cleanup labels keeps error paths reliable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C standard library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_standard_library"
+      }
+    ]
+  },
+  "error-strategies": {
+    "description": "Robust C APIs choose an explicit error strategy: returning an enum status code while writing results via output pointers, returning NULL/sentinel values with errno, or populating a structured error object. Documenting who owns allocated resources on both success and failure prevents leaks along error paths. Assertions handle programmer bugs, whereas return codes handle recoverable runtime failures like I/O errors.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C standard library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_standard_library"
+      }
+    ]
+  },
+  "errno-strerror": {
+    "description": "Standard library and POSIX calls set the thread-local integer macro errno (in errno.h) when they fail, using symbolic codes like ENOENT, EACCES, or EINVAL. Only inspect errno immediately after a function reports an error, because successful calls do not reset it and subsequent calls may overwrite it. Convert errno to human-readable messages with perror or thread-safe strerror_r.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fopen(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/fopen.3.html"
+      }
+    ]
+  },
+  "exit-codes-exit-success-exit-failure": {
+    "description": "The stdlib.h header defines portable macros EXIT_SUCCESS (0) and EXIT_FAILURE (non-zero) for returning process status from main or passing to exit(). Parent processes, shell scripts, and CI pipelines inspect exit codes to determine whether a command succeeded or failed. Calling exit() flushes stdio buffers and runs atexit handlers, while _Exit() terminates immediately without cleanup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C Standard Library Reference - TutorialsPoint",
+        "url": "https://www.tutorialspoint.com/c_standard_library/index.htm"
+      }
+    ]
+  },
+  "setjmp-longjmp": {
+    "description": "setjmp and longjmp in setjmp.h perform non-local jumps across multiple stack frames, saving CPU register context into a jmp_buf and unwinding directly back to the setjmp call site on error. Libraries like libpng and Lua use them to simulate structured exception handling in pure C. Because longjmp skips intermediate cleanup and can clobber non-volatile local variables, reserve it for controlled error-recovery boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Library - GNU Project",
+        "url": "https://www.gnu.org/software/libc/"
+      }
+    ]
+  },
+  "file-i-o": {
+    "description": "C performs portable file input and output through buffered FILE * streams in stdio.h, abstracting over OS-specific file descriptors and newline conventions. Buffering batches small reads and writes into fewer kernel system calls for higher throughput. Checking return values of fopen, fread, fwrite, and fclose ensures truncated writes or disk-full errors are never silently missed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "stdio(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/stdio.3.html"
+      }
+    ]
+  },
+  "i-o-operations": {
+    "description": "Standard I/O operations span formatted text I/O (fprintf, fscanf), line-oriented I/O (fgets, fputs), single-byte I/O (fgetc, fputc), and raw block transfers (fread, fwrite), plus positioning via fseek and ftell. Always store fgetc's return value in an int rather than char so EOF (-1) is not confused with a valid 0xFF byte. Flushing streams with fflush forces buffered output out immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "stdio(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/stdio.3.html"
+      }
+    ]
+  },
+  "streams-stdin-stdout-stderr": {
+    "description": "Every hosted C program starts with three pre-opened FILE * streams: stdin for standard input, stdout for normal output, and stderr for diagnostics and error messages. stdout is typically line-buffered on terminals and block-buffered when redirected to a pipe or file, whereas stderr is unbuffered so crash messages appear immediately. Separating data on stdout from logs on stderr lets C tools compose cleanly in Unix pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "stdio(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/stdio.3.html"
+      }
+    ]
+  },
+  "file-pointers-file-fopen-fclose": {
+    "description": "fopen(path, mode) opens a file in modes like \"r\", \"w\", \"a\", or \"rb\" and returns an opaque FILE * handle, or NULL if opening fails. Always check for NULL before using the handle, and pair every successful fopen with fclose to flush pending write buffers and release OS file descriptors. Failing to check fclose's return value on output files can miss delayed write errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fopen(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/fopen.3.html"
+      }
+    ]
+  },
+  "binary-vs-text-mode-fread-fwrite": {
+    "description": "Opening files in binary mode (\"rb\", \"wb\") transfers raw bytes verbatim, whereas text mode translates line endings (such as CRLF on Windows) and may interpret special end-of-file markers. fread and fwrite read and write fixed-size element blocks efficiently, returning the number of complete items transferred. Use feof and ferror after a short read to distinguish normal end-of-file from an I/O error.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fread(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/fread.3.html"
+      }
+    ]
+  },
+  "standard-library": {
+    "description": "The C standard library provides a compact, portable set of headers covering I/O, heap allocation, string handling, math, time, diagnostics, and signals. Because the language itself has minimal built-in keywords, almost all interaction with memory, files, and the operating system flows through standard library headers. Knowing what lives in each header avoids reinventing subtle routines poorly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C standard library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_standard_library"
+      }
+    ]
+  },
+  "c-standard-library-libc": {
+    "description": "libc is the concrete runtime implementation of the C standard library—such as glibc or musl on Linux, libSystem on macOS, and UCRT on Windows. Beyond ISO C functions, platform libc implementations expose POSIX or OS-specific system call wrappers like open, mmap, and pthreads. Choosing between glibc and musl affects binary size, static linking behavior, and edge-case semantics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The GNU C Library - GNU Project",
+        "url": "https://www.gnu.org/software/libc/"
+      },
+      {
+        "kind": "article",
+        "title": "C standard library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_standard_library"
+      }
+    ]
+  },
+  "input-output-stdio-h": {
+    "description": "stdio.h defines buffered stream types (FILE), standard streams (stdin, stdout, stderr), formatted printing and scanning, file open/close primitives, and filesystem helpers like remove and rename. Understanding its buffering modes (setvbuf) and safe formatting functions (snprintf, fgets) is central to writing fast, bug-free I/O code. On POSIX systems, fileno bridges stdio streams to raw file descriptors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "stdio(3) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man3/stdio.3.html"
+      }
+    ]
+  },
+  "data-utilities-stdlib-h": {
+    "description": "stdlib.h collects core general-purpose utilities: dynamic memory allocation (malloc, calloc, realloc, free), string-to-number parsing (strtol, strtod), sorting and binary search (qsort, bsearch), environment access (getenv), and process termination (exit, abort). Prefer strtol over atoi because strtol reports parse errors and overflow via endptr and errno instead of silently returning garbage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C Standard Library Reference - TutorialsPoint",
+        "url": "https://www.tutorialspoint.com/c_standard_library/index.htm"
+      }
+    ]
+  },
+  "text-processing-string-h-ctype-h": {
+    "description": "string.h provides string comparison, searching, and memory block routines (strstr, strchr, memcmp), while ctype.h classifies and converts single characters with isdigit, isalpha, isspace, and tolower. Always cast char values to unsigned char before passing them to ctype.h functions so negative signed char bytes do not trigger undefined behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C Standard Library Reference - TutorialsPoint",
+        "url": "https://www.tutorialspoint.com/c_standard_library/index.htm"
+      }
+    ]
+  },
+  "math-time-math-h-time-h": {
+    "description": "math.h provides floating-point routines like sqrt, pow, trig functions, and rounding (often requiring -lm on Unix linkers), while time.h handles calendar timestamps, gmtime/localtime formatting, and high-resolution clock_gettime or timespec_get measurements. Prefer monotonic clocks over wall-clock time() when measuring elapsed durations or timeouts so NTP clock jumps never break timing logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C Standard Library Reference - TutorialsPoint",
+        "url": "https://www.tutorialspoint.com/c_standard_library/index.htm"
+      }
+    ]
+  },
+  "diagnostics-limits-assert-h-limits-h": {
+    "description": "assert.h supplies the runtime assert() macro (disabled when NDEBUG is defined) and compile-time static_assert for verifying invariants like struct sizes. limits.h and float.h expose platform-exact integer and floating-point limits such as CHAR_BIT, INT_MAX, and SIZE_MAX so overflow checks stay portable across architectures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "assert - C Reference (cppreference)",
+        "url": "https://monge.univ-eiffel.fr/~marsault/cpp/ref/en/c/error/assert.html"
+      }
+    ]
+  },
+  "os-signal-interfaces-signal-h": {
+    "description": "signal.h lets C programs register handlers for asynchronous OS events like SIGINT (Ctrl-C), SIGTERM, or SIGSEGV and raise signals programmatically. Standard signal() has subtle portability quirks across Unix variants, so POSIX programs prefer sigaction(). Keep signal handlers minimal—typically setting only a volatile sig_atomic_t flag—because calling non-async-signal-safe functions like printf or malloc inside a handler is unsafe.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "signal(2) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man2/signal.2.html"
+      }
+    ]
+  },
+  "build-compilation": {
+    "description": "Turning C source code into a runnable binary passes through four distinct stages: preprocessing, compilation to assembly, assembly into object files (.o), and linking into executables or libraries. Understanding each stage makes compiler errors, undefined-reference linker failures, and build flags straightforward to diagnose.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/"
+      }
+    ]
+  },
+  "preprocessors": {
+    "description": "The C preprocessor (cpp) performs textual transformations before the compiler parses any C syntax, expanding #include headers, substituting #define macros, and stripping excluded #ifdef blocks. Running gcc -E file.c prints the exact preprocessed translation unit, which is invaluable when debugging broken macros or header ordering issues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C preprocessor - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_preprocessor"
+      },
+      {
+        "kind": "article",
+        "title": "C Preprocessors - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/cc-preprocessors/"
+      }
+    ]
+  },
+  "macros-define-undef": {
+    "description": "#define creates object-like constants or function-like text substitutions, and #undef removes an existing macro definition. Because function-like macros expand textually without type checking, wrap parameters and the full expression in parentheses and wrap multi-statement macros in do { ... } while (0). Prefer const variables, enums, or static inline functions over macros whenever type safety and single argument evaluation matter.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C Preprocessors - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/cc-preprocessors/"
+      }
+    ]
+  },
+  "conditional-compilation-ifdef-ifndef": {
+    "description": "Directives like #ifdef, #ifndef, #if, #elif, and #endif selectively include or exclude code before compilation based on platform macros (such as _WIN32 or __linux__), compiler versions, or feature flags. They also power header include guards and debug-only logging blocks. Keep conditional blocks isolated behind small platform-abstraction wrappers so core logic stays readable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C Preprocessors - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/cc-preprocessors/"
+      }
+    ]
+  },
+  "predefined-macros-file-line": {
+    "description": "Standard C defines built-in macros like __FILE__, __LINE__, __DATE__, __TIME__, and __STDC_VERSION__ (plus the predefined identifier __func__) that expand to the current source location and standard revision. Logging macros and custom assertion helpers capture __FILE__ and __LINE__ at the call site so error reports point directly to the failing source line.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C Preprocessors - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/c/cc-preprocessors/"
+      }
+    ]
+  },
+  "compiler-stages": {
+    "description": "A C build driver invokes four sequential stages: preprocessing (-E) expands headers and macros, compilation (-S) lowers C into target assembly, assembly (-c) emits relocatable machine code in .o object files, and linking resolves cross-file symbols and libraries into the final binary. Compiling source files separately with -c lets build systems recompile only modified modules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Clang Compiler User's Manual",
+        "url": "https://clang.llvm.org/docs/index.html"
+      }
+    ]
+  },
+  "optimization-levels-o0-o2-o3": {
+    "description": "Compiler optimization flags trade build speed and debuggability against runtime performance and binary size: -O0 disables optimizations for faithful line-by-line debugging, -O2 applies standard speed optimizations safely, -O3 adds aggressive inlining and loop vectorization, and -Os optimizes for small code size. Always benchmark release builds at -O2 or -O3 and enable -Og when you need faster debug builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GCC Optimize Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html"
+      }
+    ]
+  },
+  "symbol-tables-stripping": {
+    "description": "Compiled object files and binaries store symbol tables mapping function and global variable names to memory addresses, along with optional DWARF or PDB debug info (-g). Tools like nm, objdump, and readelf inspect exported and internal symbols, while strip removes non-essential symbols and debug sections to shrink production binaries. Retaining separate unstripped debug symbols lets you symbolize crash dumps later.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic linker - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_linker"
+      }
+    ]
+  },
+  "debugging": {
+    "description": "Debugging C requires combining source-level interactive debuggers, compiler diagnostics, and runtime instrumentation to pinpoint crashes, memory corruption, and logic errors. Compiling with -g embeds line tables and variable metadata so debuggers can display exact stack traces and struct fields. Reproducing failures in small isolated tests makes root-cause analysis far faster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GDB Documentation - Sourceware",
+        "url": "https://www.sourceware.org/gdb/documentation/"
+      }
+    ]
+  },
+  "debuggers": {
+    "description": "Interactive debuggers let you pause execution at breakpoints or hardware watchpoints, step line-by-line or instruction-by-instruction, inspect CPU registers and raw memory, and examine core dumps after a crash. Selecting the native debugger for your platform—GDB on Linux, LLDB on macOS, or WinDbg on Windows—gives full support for your compiler's debug symbol format.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GDB Documentation - Sourceware",
+        "url": "https://www.sourceware.org/gdb/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The LLDB Debugger",
+        "url": "https://lldb.llvm.org/"
+      }
+    ]
+  },
+  "gdb": {
+    "description": "GDB (the GNU Debugger) is the standard source-level debugger on Linux and many embedded targets via gdbserver. Core commands like break, run, next, step, backtrace (bt), print (p), and watch let you trace segmentation faults and corrupt state directly from the terminal or TUI mode. GDB also supports reverse debugging and Python scripting for pretty-printing custom C data structures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GDB Documentation - Sourceware",
+        "url": "https://www.sourceware.org/gdb/documentation/"
+      }
+    ]
+  },
+  "lldb": {
+    "description": "LLDB is the LLVM project's modular debugger and the default debugger on macOS and Xcode. It uses Clang's expression parser to evaluate complex C expressions at breakpoints, supports watchpoints and core dump inspection, and exposes a Python API for custom diagnostics. Its command syntax mirrors GDB concepts with structured verbs like breakpoint set, thread backtrace, and frame variable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The LLDB Debugger",
+        "url": "https://lldb.llvm.org/"
+      }
+    ]
+  },
+  "windbg": {
+    "description": "WinDbg is Microsoft's primary debugger for Windows user-mode applications, crash minidumps, and kernel drivers. It resolves Microsoft and private PDB symbol servers automatically and exposes low-level inspection commands for call stacks (k), loaded modules (lm), and heap corruption (!heap). Engineers shipping native Windows C software rely on WinDbg to analyze field crash dumps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Get Started with WinDbg - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg"
+      }
+    ]
+  },
+  "sanitizers-profilers": {
+    "description": "Sanitizers instrument compiled code to catch memory errors, undefined behavior, and data races immediately at runtime, while profilers and tracers measure where CPU cycles, allocations, and system calls go. Integrating ASan, UBSan, and Valgrind into CI catches silent bugs that normal unit tests pass by accident. Profile on optimized builds with frame pointers before hand-tuning C code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AddressSanitizer - Clang Documentation",
+        "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+      },
+      {
+        "kind": "official",
+        "title": "Valgrind Documentation",
+        "url": "https://valgrind.org/docs/"
+      }
+    ]
+  },
+  "valgrind-memcheck": {
+    "description": "Valgrind's Memcheck tool runs unmodified Linux binaries under dynamic binary instrumentation to detect memory leaks, reads of uninitialized memory, invalid heap reads/writes, and mismatched frees. Although it slows execution by roughly 10x to 20x, it catches uninitialized-value branches without recompiling and works seamlessly alongside third-party shared libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Valgrind Documentation",
+        "url": "https://valgrind.org/docs/"
+      }
+    ]
+  },
+  "strace": {
+    "description": "strace intercepts and prints every Linux system call and signal a process makes—such as openat, read, write, mmap, and connect—along with its arguments, return value, and errno. It requires no source code or recompilation, making it one of the fastest tools for diagnosing missing config files, permission failures, hung network sockets, or excessive I/O syscalls in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "strace(1) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/strace.1.html"
+      }
+    ]
+  },
+  "asan-lsan-address-leak-sanitizers": {
+    "description": "AddressSanitizer (-fsanitize=address) and LeakSanitizer (-fsanitize=leak) compile shadow-memory checks directly into GCC and Clang binaries with roughly 2x runtime overhead. ASan immediately halts with a detailed stack trace on heap, stack, and global out-of-bounds accesses, use-after-free, and double-free bugs, while LSan reports leaked heap blocks at program exit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AddressSanitizer - Clang Documentation",
+        "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Automated testing in C verifies pure logic, boundary conditions, error paths, and memory safety across compilers and target architectures. Pairing unit tests with fuzz testing (libFuzzer) and sanitizers catches edge-case overflows that manual test cases miss. Structuring C modules around dependency injection or function pointers makes hardware and I/O layers testable on the host machine.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ThrowTheSwitch/Unity: Unit Testing for C",
+        "url": "https://github.com/throwtheswitch/unity"
+      }
+    ]
+  },
+  "unit-testing-frameworks": {
+    "description": "C unit testing frameworks provide structured test runners, rich assertion macros for integers, floats, strings, and byte arrays, setup/teardown fixtures, and CI-friendly output formats like JUnit XML or TAP. Lightweight frameworks compile directly into your test binary as a single source file or small library, making them easy to integrate with CMake's CTest or Meson.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ThrowTheSwitch/Unity: Unit Testing for C",
+        "url": "https://github.com/throwtheswitch/unity"
+      },
+      {
+        "kind": "official",
+        "title": "cmocka C Unit Testing API",
+        "url": "https://api.cmocka.org/"
+      }
+    ]
+  },
+  "assert-h": {
+    "description": "The standard assert.h header offers the simplest zero-dependency way to write C invariants and lightweight smoke tests: if assert(expr) evaluates to zero, it prints the failed expression, file, line, and function to stderr and calls abort(). Remember that compiling with -DNDEBUG strips all runtime assert() checks out completely, so never put required side effects inside an assert expression.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "assert - C Reference (cppreference)",
+        "url": "https://monge.univ-eiffel.fr/~marsault/cpp/ref/en/c/error/assert.html"
+      }
+    ]
+  },
+  "unity": {
+    "description": "Unity (by ThrowTheSwitch) is a compact, pure-C unit testing framework built specifically for both desktop and resource-constrained embedded toolchains. It consists of just a few C and header files, avoids dynamic memory allocation, and provides granular assertions for fixed-width integers, bitmasks, hex arrays, and floating-point tolerances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ThrowTheSwitch/Unity: Unit Testing for C",
+        "url": "https://github.com/throwtheswitch/unity"
+      }
+    ]
+  },
+  "cmocka": {
+    "description": "cmocka is an elegant C unit testing framework with first-class support for mock objects, parameter checking, and return-value injection via linker wrapping (--wrap). Requiring only the standard C library, it runs cleanly on Linux, macOS, Windows, and embedded platforms while supporting group fixtures and XML/TAP test reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "cmocka C Unit Testing API",
+        "url": "https://api.cmocka.org/"
+      }
+    ]
+  },
+  "check": {
+    "description": "Check (libcheck) is a POSIX-oriented unit testing framework for C that forks each test case into its own separate address space by default. Because each test runs in an isolated child process, a segmentation fault, assertion abort, or signal in one test is caught cleanly as a test failure without crashing the rest of the suite.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "libcheck/check - GitHub",
+        "url": "https://github.com/libcheck/check"
+      }
+    ]
+  },
+  "idioms-design-patterns": {
+    "description": "Idiomatic C relies on small, composable conventions rather than language-level OOP machinery: opaque handles for encapsulation, struct embedding for composition, function-pointer tables for polymorphism, and single-exit goto cleanup blocks. Learning these idioms lets you read production C codebases like the Linux kernel, SQLite, and libuv fluently.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Function pointer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Function_pointer"
+      }
+    ]
+  },
+  "linking-abi": {
+    "description": "Linking combines compiled object files and libraries into a final executable or shared object, while the Application Binary Interface (ABI) defines the low-level binary contract—register conventions, struct padding, and symbol names—so separately compiled binaries interoperate safely. Breaking ABI compatibility in a shared library forces every downstream consumer to recompile.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic linker - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_linker"
+      }
+    ]
+  },
+  "linking-static-vs-dynamic-a-so-dll": {
+    "description": "Static libraries (.a on Unix, .lib on Windows) copy required object code directly into your executable at link time, producing self-contained binaries with no runtime loader dependencies. Dynamic libraries (.so on Linux, .dylib on macOS, .dll on Windows) are loaded at startup or runtime, saving disk and RAM across processes and enabling security patches without relinking every application.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Static library - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Static_library"
+      },
+      {
+        "kind": "article",
+        "title": "Dynamic linker - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_linker"
+      }
+    ]
+  },
+  "application-binary-interface-abi": {
+    "description": "An Application Binary Interface (ABI) specifies machine-level rules for calling functions, passing arguments in CPU registers versus the stack, aligning struct members, and laying out executable formats like ELF, Mach-O, or PE. C's simple, stable ABI makes it the universal lingua franca for foreign function interfaces (FFI) across Python, Rust, Go, and Java.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Dynamic linker - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_linker"
+      }
+    ]
+  },
+  "build-systems": {
+    "description": "Build systems automate tracking header dependencies, invoking compilers and linkers with consistent flags, managing debug versus release configurations, and running test suites across platforms. Moving from manual gcc commands to a build system enables fast incremental rebuilds and reproducible builds for contributors and CI servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Make Manual",
+        "url": "https://www.gnu.org/software/make/manual/"
+      },
+      {
+        "kind": "official",
+        "title": "CMake Documentation and Community",
+        "url": "https://cmake.org/documentation/"
+      }
+    ]
+  },
+  "gnu-make": {
+    "description": "GNU Make drives builds from a Makefile of targets, prerequisites, and shell recipes, comparing file modification timestamps to recompile only what changed. Pattern rules (%.o: %.c), automatic variables ($@, $<), phony targets (.PHONY), and compiler-generated header dependency files (-MMD -MP) make it a staple for small to medium Unix C projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GNU Make Manual",
+        "url": "https://www.gnu.org/software/make/manual/"
+      }
+    ]
+  },
+  "cmake": {
+    "description": "CMake is the dominant cross-platform meta-build system for C and C++ projects, generating native build files for Ninja, Make, Visual Studio, and Xcode from CMakeLists.txt files. Modern target-based CMake propagates include directories, compile definitions, and link dependencies cleanly via target_link_libraries and pairs with CTest for automated testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CMake Documentation and Community",
+        "url": "https://cmake.org/documentation/"
+      }
+    ]
+  },
+  "ninja": {
+    "description": "Ninja is a minimalist, high-speed build executor designed to be generated by meta-build tools like CMake or Meson rather than hand-authored. By stripping away complex scripting logic, Ninja evaluates dependency graphs in milliseconds and parallelizes compilation jobs across all CPU cores automatically, making incremental rebuilds feel instantaneous.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ninja Build System",
+        "url": "https://ninja-build.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Ninja (build system) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ninja_(build_system)"
+      }
+    ]
+  },
+  "meson": {
+    "description": "Meson is a modern, fast build system written in Python that uses a clean, non-Turing-complete meson.build syntax and generates Ninja files by default. It offers first-class cross-compilation files, pkg-config and WrapDB subproject dependency resolution, and built-in sanitizer options, making it popular across GNOME, systemd, Mesa, and PostgreSQL.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Meson Build System",
+        "url": "https://mesonbuild.com/"
+      }
+    ]
+  },
+  "c-idioms-patterns": {
+    "description": "C idioms solve recurring systems-engineering problems cleanly within a minimal language: passing context void * alongside callbacks, hiding private struct layouts behind forward declarations, embedding base structs for inheritance, and automating scoped cleanup. Mastering these patterns lets you write maintainable, extensible C libraries without fighting the language.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Function pointer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Function_pointer"
+      }
+    ]
+  },
+  "function-pointers-callbacks": {
+    "description": "A function pointer stores the executable address of a function matching a specific signature, enabling runtime dispatch, event callbacks, plugin hooks, and generic algorithms like qsort. Pairing a callback pointer with an opaque void *userdata parameter lets callers pass stateful context cleanly without resorting to global variables.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Function pointer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Function_pointer"
+      }
+    ]
+  },
+  "opaque-pointers-encapsulation": {
+    "description": "An opaque pointer exposes only a forward declaration (typedef struct Parser Parser;) in the public header while hiding the struct's fields inside the .c implementation file. Callers interact exclusively through constructor, method, and destructor functions taking Parser *, preserving binary ABI compatibility and preventing external code from corrupting internal invariants.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C syntax - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C_syntax"
+      }
+    ]
+  },
+  "object-oriented-c-vtables-struct-embedding": {
+    "description": "C achieves runtime polymorphism by storing a pointer to a static struct of function pointers (a vtable) inside an object struct, mirroring how C++ virtual dispatch works. Embedding a base struct as the very first member of a derived struct guarantees identical starting addresses, allowing safe pointer conversion between base and derived types—a pattern used extensively in GTK and the Linux kernel VFS.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Function pointer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Function_pointer"
+      }
+    ]
+  },
+  "raii-simulated-cleanup-attribute-cleanup": {
+    "description": "GCC and Clang provide the __attribute__((cleanup(fn))) variable extension, which automatically invokes a cleanup function whenever a local variable leaves scope—whether by normal return, break, or goto. Used widely in systemd and GLib, it simulates C++ RAII for freeing heap buffers, closing file descriptors, and unlocking mutexes automatically on every exit path.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Attributes - GCC Online Documentation",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Attributes.html"
+      }
+    ]
+  },
+  "concurrency": {
+    "description": "Concurrent C programs execute work across multiple threads or OS processes to saturate multi-core CPUs and keep I/O responsive. Because C gives threads unrestricted shared access to process memory, correctness depends on explicit synchronization via mutexes, condition variables, and C11 atomics to prevent data races and deadlocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pthreads(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+      }
+    ]
+  },
+  "package-managers": {
+    "description": "Unlike newer ecosystems with a single central registry, C libraries have historically been distributed via OS package managers, vendored source trees, or pkg-config. Modern C/C++ package managers like vcpkg and Conan automate fetching, building, caching, and integrating versioned third-party libraries across Windows, Linux, and macOS build systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "vcpkg Documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/vcpkg/"
+      },
+      {
+        "kind": "official",
+        "title": "Conan: C and C++ Package Manager",
+        "url": "https://conan.io/"
+      }
+    ]
+  },
+  "vcpkg": {
+    "description": "vcpkg is Microsoft's open-source, cross-platform C/C++ package manager that builds libraries from source or binary caches and integrates smoothly with CMake and Visual Studio. Using a vcpkg.json manifest locks dependency versions per repository so every developer and CI runner gets identical headers and libraries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "vcpkg Documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/vcpkg/"
+      }
+    ]
+  },
+  "conan": {
+    "description": "Conan is a decentralized, Python-based package manager for C and C++ that tracks fine-grained binary configurations—compiler version, architecture, build type, and C library ABI—so teams can reuse prebuilt binaries across platforms. It generates integration files for CMake, Meson, Make, and MSBuild and supports private artifact registries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Conan: C and C++ Package Manager",
+        "url": "https://conan.io/"
+      }
+    ]
+  },
+  "threading-synchronization": {
+    "description": "Multithreaded C programs share a single heap and global address space while giving each thread its own call stack and CPU registers. Coordinating shared state requires synchronization primitives—mutexes, read-write locks, semaphores, condition variables, and atomics—to guarantee mutual exclusion and cross-thread memory visibility. Testing with ThreadSanitizer (-fsanitize=thread) exposes subtle races.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pthreads(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Atomic operations library - cppreference.net",
+        "url": "https://cppreference.net/c/atomic.html"
+      }
+    ]
+  },
+  "posix-threads-pthread-create-pthread-join": {
+    "description": "POSIX Threads (pthreads, linked with -pthread) is the standard threading API on Linux, macOS, and BSD systems. pthread_create spawns a new thread executing a void *(*fn)(void *) entry function, while pthread_join blocks until the worker finishes and reclaims its resources (or pthread_detach marks it to clean up automatically). Always ensure stack arguments passed to a new thread outlive that thread.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pthreads(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+      }
+    ]
+  },
+  "mutexes-condition-variables": {
+    "description": "A pthread_mutex_t enforces exclusive access to shared data structures so only one thread modifies them at a time, while pthread_cond_t lets threads sleep efficiently until another thread signals that a state predicate changed. Always check a condition variable's predicate inside a while loop—never an if—to handle spurious wakeups safely, and lock multiple mutexes in a consistent global order to prevent deadlocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pthreads(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+      }
+    ]
+  },
+  "inter-process-communication-ipc": {
+    "description": "Inter-Process Communication (IPC) lets isolated OS processes exchange data and synchronize work across separate virtual address spaces. Unix and POSIX systems provide pipes, named FIFOs, UNIX domain sockets, signals, message queues, and shared memory (shm_open plus mmap). Choosing between pipes, sockets, and shared memory balances throughput, message framing, and security isolation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pipe(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/pipe.7.html"
+      },
+      {
+        "kind": "official",
+        "title": "unix(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/unix.7.html"
+      }
+    ]
+  },
+  "process-management": {
+    "description": "Process management in C controls spawning child processes, replacing process images, redirecting file descriptors, waiting on termination status, and handling OS signals. Because each process has its own isolated memory space, multi-process architectures offer strong fault containment compared to multithreading—a crash in one worker cannot corrupt another worker's heap.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fork(2) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "posix-system-calls": {
+    "description": "POSIX system calls expose kernel services directly to C programs via headers like unistd.h, fcntl.h, and sys/wait.h—covering process creation, unbuffered file descriptors (open, read, write, close), memory mapping (mmap), and networking. Unlike stdio streams, raw syscalls return -1 on failure and set errno, and blocking calls can return EINTR when interrupted by a signal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fork(2) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "fork-exec-waitpid": {
+    "description": "Unix process launching follows the fork-exec-wait pattern: fork() clones the calling process into a child with copy-on-write memory, execve()/execvp() replaces the child's address space with a new executable, and waitpid() reaps the child's exit status in the parent so it does not linger as a zombie process. Flush stdio buffers before fork() to avoid duplicated output.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "fork(2) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "signals-signal-handling": {
+    "description": "Signals deliver asynchronous notifications from the kernel or other processes—such as SIGTERM for graceful shutdown, SIGCHLD when a child exits, or SIGPIPE when writing to a closed socket. Use sigaction() rather than signal() for portable semantics, block signals cleanly with sigprocmask when needed, and only call async-signal-safe routines inside handlers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "signal(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+      },
+      {
+        "kind": "official",
+        "title": "signal(2) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man2/signal.2.html"
+      }
+    ]
+  },
+  "unix-domain-sockets-pipes": {
+    "description": "Anonymous pipes (pipe()) connect related parent and child processes with a unidirectional kernel byte stream, while UNIX domain sockets (AF_UNIX) provide fast, bidirectional local IPC between unrelated processes via filesystem paths or abstract names. UNIX domain sockets avoid TCP/IP stack overhead and can even pass open file descriptors and OS credentials between processes via SCM_RIGHTS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pipe(2) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man2/pipe.2.html"
+      },
+      {
+        "kind": "official",
+        "title": "unix(7) - Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man7/unix.7.html"
+      }
+    ]
+  },
+  "c-standards": {
+    "description": "The ISO/IEC 9899 working group (WG14) maintains the C language standard, evolving it conservatively over decades so legacy systems code continues to compile while modernizing safety and concurrency features. Passing an explicit flag like -std=c11, -std=c17, or -std=c23 locks your project to a well-defined standard instead of relying on compiler defaults.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ANSI C - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ANSI_C"
+      }
+    ]
+  },
+  "language-evolution": {
+    "description": "Across five decades from K&R C to ANSI C89, C99, C11, C17, and C23, C has balanced strict backward compatibility with gradual ergonomic and safety upgrades. Major milestones added function prototypes, fixed-width integers, designated initializers, a formal multithreaded memory model, and modern C23 keywords like nullptr and typeof. Knowing which standard introduced each feature helps when targeting older embedded compilers.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ANSI C - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ANSI_C"
+      }
+    ]
+  },
+  "c89-c90-ansi-c": {
+    "description": "ANSI C89 (ratified internationally as ISO C90) was the first formal C standard, replacing informal K&R C with typed function prototypes, the void type, const and volatile qualifiers, and a unified standard library. It required all local variable declarations to appear at the top of a block and lacked single-line // comments. Some legacy embedded toolchains still reference C89 as a baseline.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ANSI C - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ANSI_C"
+      }
+    ]
+  },
+  "c99-vlas-inline-stdint-h": {
+    "description": "C99 modernized C for everyday systems code by introducing stdint.h fixed-width integers, stdbool.h booleans, inline functions, designated initializers, compound literals, flexible array members, restrict pointers, // comments, and mixed declarations and code. It also introduced stack-allocated variable-length arrays (VLAs), which were later made optional in C11 due to stack-overflow concerns.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Features of C99",
+        "url": "https://cplusplus.com/articles/iz3hAqkS/"
+      },
+      {
+        "kind": "article",
+        "title": "ANSI C - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ANSI_C"
+      }
+    ]
+  },
+  "c11-threads-generics-static-assert": {
+    "description": "C11 formalized C's multithreaded memory model, adding stdatomic.h atomics, optional threads.h threading primitives, _Thread_local storage, _Static_assert compile-time checks, _Generic type-generic selection expressions, anonymous structs and unions, and alignment specifiers (_Alignas, _Alignof). It also removed the unsafe gets() function from stdio.h.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C11 (C standard revision) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C11_(C_standard_revision)"
+      },
+      {
+        "kind": "docs",
+        "title": "C11 - cppreference.com",
+        "url": "https://cppreference-45864d.gitlab-pages.liu.se/en/c/11.html"
+      }
+    ]
+  },
+  "c17-bug-fixes-clarifications": {
+    "description": "C17 (ISO/IEC 9899:2018, also called C18) is a maintenance revision of C11 that introduced no new language features, focusing instead on resolving defect reports and clarifying ambiguities in the specification. It bumped __STDC_VERSION__ to 201710L and became the widely supported default C dialect in modern GCC, Clang, and MSVC before C23.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C17 (C standard revision) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C17_(C_standard_revision)"
+      }
+    ]
+  },
+  "c23-constexpr-typeof-auto-nullptr": {
+    "description": "C23 (ISO/IEC 9899:2024) is the largest C update since C11, adding nullptr, constexpr object definitions, typeof and typeof_unqual, auto type inference for local variables, native bool/true/false keywords, standard [[attributes]], #embed for binary assets, checked integer arithmetic (stdckdint.h), and mandatory two's complement signed integers. It also removes archaic K&R function definitions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "C23 (C standard revision) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/C23_(C_standard_revision)"
+      },
+      {
+        "kind": "docs",
+        "title": "Compiler support for C23 - cppreference.com",
+        "url": "https://cppreference-45864d.gitlab-pages.liu.se/en/c/compiler_support/23.html"
       }
     ]
   }

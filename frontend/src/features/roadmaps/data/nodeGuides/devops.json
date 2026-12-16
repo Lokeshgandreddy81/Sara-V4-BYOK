@@ -2978,5 +2978,200 @@
         "url": "https://github.com/Netflix/chaosmonkey"
       }
     ]
+  },
+  "python": {
+    "description": "Python is a staple scripting language for DevOps automation, cloud SDK workflows (such as boto3), Ansible custom modules, and CI glue. Its clear syntax, standard library, and cross-platform packaging make complex operational scripts far easier to test and maintain than sprawling Bash pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Documentation: Library Reference",
+        "url": "https://docs.python.org/3/library/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Boto3 Documentation",
+        "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/index.html"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust is increasingly used in infrastructure tooling—from CLI utilities and log collectors to Kubernetes operators and WebAssembly edge proxies—because it compiles to small static binaries with no runtime dependencies and predictable memory usage. Teams choose it when Go's garbage collector or Python's interpreter overhead becomes a bottleneck.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "official",
+        "title": "Command Line Applications in Rust",
+        "url": "https://rust-cli.github.io/book/index.html"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "Node.js is widely used in DevOps for writing custom GitHub Actions, AWS CDK or Pulumi infrastructure-as-code stacks, and build release tooling in TypeScript. Its non-blocking I/O handles parallel cloud API calls cleanly, and teams already shipping JavaScript apps can share tooling without adding another runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js: Command-line API",
+        "url": "https://nodejs.org/api/cli.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS CDK: Getting started",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html"
+      }
+    ]
+  },
+  "dns-domain-resolution": {
+    "description": "DNS translates hostnames to IP addresses through a hierarchy of recursive resolvers, root servers, TLD servers, and authoritative zones. Operations engineers manage A, AAAA, CNAME, TXT, and SRV records, tune TTLs ahead of cutovers, and debug resolution or DNSSEC failures with dig.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 1034: Domain Names - Concepts and Facilities",
+        "url": "https://datatracker.ietf.org/doc/html/rfc1034"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: What is a domain name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      }
+    ]
+  },
+  "websockets": {
+    "description": "WebSockets establish a persistent, full-duplex TCP connection upgraded from an initial HTTP/1.1 handshake so servers and clients can push frames at any time. In production infrastructure, reverse proxies and load balancers must forward Upgrade and Connection headers, tune idle timeouts, and pair horizontal scaling with a pub/sub backplane.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6455: The WebSocket Protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6455"
+      },
+      {
+        "kind": "official",
+        "title": "NGINX: WebSocket proxying",
+        "url": "https://nginx.org/en/docs/http/websocket.html"
+      }
+    ]
+  },
+  "firewalls-iptables-ufw-nftables": {
+    "description": "Linux host firewalls filter packets in the kernel's Netfilter framework to restrict ingress, egress, and NAT traffic. ufw wraps rules in a friendly CLI for simple server hardening, iptables is the legacy table/chain interface still common on older hosts, and nftables is the modern replacement offering atomic rule updates and unified IPv4/IPv6 syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "nftables Wiki",
+        "url": "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page"
+      },
+      {
+        "kind": "official",
+        "title": "Ubuntu: UFW Firewall",
+        "url": "https://documentation.ubuntu.com/server/how-to/security/firewalls/"
+      }
+    ]
+  },
+  "vcs-hosting-platforms": {
+    "description": "Version control hosting platforms like GitHub, GitLab, and Bitbucket wrap Git repositories with pull or merge requests, protected branches, CODEOWNERS approvals, webhooks, and integrated CI runners and package registries. Configuring branch rules and signed commits turns the repository into an auditable gate for infrastructure and application releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: About protected branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "kind": "official",
+        "title": "GitLab Docs: Protected branches",
+        "url": "https://docs.gitlab.com/user/project/repository/branches/protected/"
+      }
+    ]
+  },
+  "idempotency-best-practices": {
+    "description": "An idempotent automation playbook or script produces the exact same system state whether run once or repeatedly, without duplicating config lines or restarting healthy services unnecessarily. Favor declarative configuration modules over raw shell commands, guard imperative steps with creates/when checks, and verify convergence with dry-run modes like ansible-playbook --check.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ansible Docs: Check mode (dry run)",
+        "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html"
+      },
+      {
+        "kind": "official",
+        "title": "Ansible Docs: Best practices and playbooks",
+        "url": "https://docs.ansible.com/ansible/latest/tips_tricks/ansible_tips_tricks.html"
+      }
+    ]
+  },
+  "state-management-remote-backends": {
+    "description": "Declarative IaC tools like Terraform and OpenTofu track real-world cloud resources in a state file so they can compute diffs. Storing state in an encrypted remote backend (such as S3 or GCS) with state locking prevents teammates and CI jobs from corrupting infrastructure with concurrent applies and keeps sensitive resource attributes out of Git.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Docs: State Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/state"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Docs: S3 Backend",
+        "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+      }
+    ]
+  },
+  "automated-testing-linting": {
+    "description": "Automated CI checks validate code style, static security rules, infrastructure templates (such as terraform validate, tflint, and hadolint), and unit or integration tests on every pull request. Enforcing these fast gates before building release artifacts catches misconfigurations and regressions while changes are still small.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: About status checks",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Docs: Validate command",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+      }
+    ]
+  },
+  "ephemeral-runners-caching": {
+    "description": "Ephemeral CI runners spin up a fresh VM or container for each job and destroy it immediately afterward, eliminating leftover credentials, disk bloat, and cross-build contamination. Pairing ephemeral environments with content-hashed dependency caches and remote Docker Buildx layer caches keeps builds both reproducible and fast.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: Caching dependencies to speed up workflows",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Docs: GitHub Actions cache backend",
+        "url": "https://docs.docker.com/build/cache/backends/gha/"
+      }
+    ]
+  },
+  "namespaces-rbac-serviceaccounts": {
+    "description": "Kubernetes uses Namespaces to isolate workloads and quotas within a cluster, ServiceAccounts to give pods verifiable API identities, and RBAC (Roles, ClusterRoles, RoleBindings) to grant least-privilege access to specific verbs and resources. Avoid mounting default ServiceAccount tokens when pods do not call the Kubernetes API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Docs: Namespaces",
+        "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Docs: Using RBAC Authorization",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      }
+    ]
+  },
+  "high-availability-multi-az": {
+    "description": "Multi-AZ architectures spread stateless servers, load balancers, and synchronously replicated databases across multiple independent availability zones within a cloud region. If one datacenter loses power or fiber connectivity, health checks route traffic to surviving zones automatically, trading modest cross-AZ data transfer costs for resilience against single-zone outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected: Reliability Pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS: Regions and Availability Zones",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      }
+    ]
   }
 }

@@ -1,216 +1,1476 @@
 {
-  "version-control": {
-    "description": "",
+  "learn-the-basics-of-c": {
+    "description": "Building ASP.NET Core applications starts with mastering C# syntax, the .NET runtime model, SDK tooling, and consistent code formatting rules. Understanding type safety, asynchronous execution with async and await, and project file structure prevents subtle bugs before you touch web frameworks.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Git & GitHub Roadmap",
-        "roadmapId": "skill-git-github"
+        "kind": "official",
+        "title": "C# documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      },
+      {
+        "kind": "official",
+        "title": "A tour of C# - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/"
+      }
+    ]
+  },
+  "c": {
+    "description": "C# is a statically typed, object-oriented and functional language featuring generics, LINQ, pattern matching, records, and nullable reference types. ASP.NET Core relies heavily on async/await, lambda expressions, attributes, and dependency-friendly interfaces, so fluency with modern C# idioms directly improves API readability and memory efficiency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "C# Guide - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      },
+      {
+        "kind": "docs",
+        "title": "Asynchronous programming with async and await",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+      }
+    ]
+  },
+  "net": {
+    "description": ".NET is a cross-platform, open-source developer platform providing the Common Language Runtime, generational garbage collector, JIT and Native AOT compilers, and Base Class Library. Knowing how assemblies, NuGet packages, target frameworks, and memory allocations behave helps you diagnose throughput bottlenecks in web services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": ".NET documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/"
+      },
+      {
+        "kind": "docs",
+        "title": "Introduction to .NET - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/introduction"
+      }
+    ]
+  },
+  "net-cli": {
+    "description": "The .NET CLI is the cross-platform command-line toolchain used to scaffold projects, manage NuGet dependencies, build solutions, run tests, and publish self-contained deployments. Commands such as dotnet new, dotnet restore, dotnet watch, and dotnet publish ensure identical workflows across local machines and CI runners.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": ".NET CLI overview - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/tools/"
+      }
+    ]
+  },
+  "stylecop-rules": {
+    "description": "StyleCop Analyzers enforce consistent C# formatting, naming, documentation, and spacing rules directly inside the Roslyn compiler pipeline via StyleCop.Analyzers and .editorconfig. Enabling strict analyzer rules catches style drift during builds, though teams often tune overly verbose XML-comment rules to avoid developer friction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "StyleCopAnalyzers GitHub Repository",
+        "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers"
+      },
+      {
+        "kind": "docs",
+        "title": ".NET code style analysis overview",
+        "url": "https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/overview"
+      }
+    ]
+  },
+  "general-development-skills": {
+    "description": "Effective ASP.NET Core engineering requires language-agnostic foundations including version control, HTTP semantics, and algorithmic complexity. Mastering these skills lets you collaborate safely in repositories, debug network payloads accurately, and choose collection types that scale under high request concurrency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Developer guides and web fundamentals - MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Version control systems track every source code change across history, enabling branching, code reviews, rollbacks, and parallel feature development. Distributed workflows prevent integration conflicts and create an auditable trail tying production ASP.NET Core releases back to specific commits.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "About Version Control - Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+      }
+    ]
+  },
+  "git-version-control": {
+    "description": "Git is a distributed version control system built around content-addressed snapshots, lightweight branches, rebasing, and three-way merges. Proficiency with interactive rebase, cherry-pick, bisect, and clean .gitignore files for bin and obj folders keeps .NET repositories fast and conflict-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc"
+      },
+      {
+        "kind": "docs",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "github-gitlab-bitbucket": {
+    "description": "Hosted Git platforms such as GitHub, GitLab, and Bitbucket add pull requests, branch protection rules, issue tracking, package registries, and integrated CI runners on top of Git. Configuring required status checks and CODEOWNERS ensures every ASP.NET Core change passes builds and peer review before merging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Documentation",
+        "url": "https://docs.github.com/en"
+      },
+      {
+        "kind": "official",
+        "title": "GitLab Documentation",
+        "url": "https://docs.gitlab.com/"
+      }
+    ]
+  },
+  "core-primitives": {
+    "description": "Core web and computer science primitives cover network transport layers, character encodings, serialization formats, and fundamental data structures. A solid grasp of HTTP messaging and algorithmic trade-offs keeps ASP.NET Core endpoints predictable, secure, and responsive under load.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTTP overview - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      }
+    ]
+  },
+  "http-https-protocol": {
+    "description": "HTTP defines the stateless request-response protocol of the web, including methods like GET and POST, status codes, headers, content negotiation, and caching directives, while HTTPS adds TLS encryption and certificate verification. Understanding idempotency, keep-alive connections, and HTTP/2 or HTTP/3 multiplexing is vital when configuring Kestrel and designing REST APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTTP - MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+      },
+      {
+        "kind": "official",
+        "title": "Enforce HTTPS in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/security/enforcing-ssl"
+      }
+    ]
+  },
+  "data-structures-and-algorithms": {
+    "description": "Data structures and algorithms govern time and space complexity when processing collections, graphs, trees, and hash tables in .NET. Choosing between List, Dictionary, HashSet, Span, and ConcurrentQueue directly affects garbage collection pressure and tail latency in high-throughput ASP.NET Core services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Collections and Data Structures in .NET",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/collections/"
+      },
+      {
+        "kind": "article",
+        "title": "Data structure - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Data_structure"
+      }
+    ]
+  },
+  "database-fundamentals": {
+    "description": "Database fundamentals establish how persistent data is structured, queried, constrained, and updated reliably across concurrent web requests. Even when using Entity Framework Core or Dapper, understanding relational schemas, SQL execution plans, and ACID transactions prevents N+1 queries and data corruption.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Relational database - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Relational_database"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial - Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      }
+    ]
+  },
+  "relational-database-basics": {
+    "description": "Relational databases organize data into tables of rows and columns linked by primary and foreign keys, enforcing ACID guarantees for atomicity, consistency, isolation, and durability. Understanding transaction isolation levels and locking prevents dirty reads, phantom reads, and deadlocks under concurrent ASP.NET Core traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Relational database - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Relational_database"
+      },
+      {
+        "kind": "docs",
+        "title": "Transaction Isolation - PostgreSQL Docs",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      }
+    ]
+  },
+  "sql-basics": {
+    "description": "SQL is the declarative language for querying and mutating relational data using SELECT, JOIN, GROUP BY, window functions, and parameterized DML statements. Writing sargable predicates and inspecting query execution plans lets you diagnose slow ORM-generated queries and prevent SQL injection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The SQL Language - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/sql.html"
+      },
+      {
+        "kind": "official",
+        "title": "Transact-SQL reference - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference"
+      }
+    ]
+  },
+  "database-design-basics": {
+    "description": "Database design balances normalization (1NF through 3NF) to eliminate update anomalies against selective denormalization and indexing for read-heavy workloads. Choosing appropriate primary keys, composite B-tree indexes, and junction tables directly determines how efficiently EF Core queries execute.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Database normalization - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization"
+      },
+      {
+        "kind": "docs",
+        "title": "Indexes in PostgreSQL - Official Docs",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      }
+    ]
+  },
+  "stored-procedures": {
+    "description": "Stored procedures are precompiled SQL routines stored inside the database engine to encapsulate multi-step operations, enforce security boundaries, and reduce network round-trips. While they can accelerate batch workloads when called via Dapper or EF Core FromSql, embedding heavy business logic in the database complicates version control and unit testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Stored Procedures (Database Engine) - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine"
+      }
+    ]
+  },
+  "constraints": {
+    "description": "Database constraints such as PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, and CHECK enforce data integrity directly at the storage layer regardless of which application writes to the table. Relying solely on C# validation attributes leaves room for race conditions, whereas database constraints guarantee invariants under concurrent writes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Constraints - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      }
+    ]
+  },
+  "triggers": {
+    "description": "Triggers are database callbacks that fire automatically before or after INSERT, UPDATE, or DELETE statements on a table to maintain audit logs or synchronize derived columns. They introduce hidden side effects and can conflict with EF Core output clauses unless explicitly configured with HasTrigger, so use them sparingly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Triggers - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/triggers.html"
+      },
+      {
+        "kind": "official",
+        "title": "SQL Server tables with triggers in EF Core",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-trigger-transact-sql"
+      }
+    ]
+  },
+  "asp-net-core-basics": {
+    "description": "ASP.NET Core is Microsoft's cross-platform, high-performance framework for building web APIs, server-rendered apps, and real-time services on top of Kestrel. Mastering its hosting model, endpoint routing, middleware pipeline, and configuration providers gives you control over every HTTP request lifecycle.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/"
+      },
+      {
+        "kind": "official",
+        "title": "Overview of ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/introduction-to-aspnet-core"
+      }
+    ]
+  },
+  "application-models": {
+    "description": "ASP.NET Core supports multiple application models—MVC, REST Web APIs, Minimal APIs, Razor Pages, and Razor Components—that all share the same underlying routing, DI, and middleware host. Selecting the right model depends on whether you are shipping JSON microservices, form-heavy multi-page apps, or interactive Blazor UIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Choose an ASP.NET Core UI or API approach",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/tutorials/choose-web-ui"
+      }
+    ]
+  },
+  "mvc": {
+    "description": "ASP.NET Core MVC separates web applications into Models, Views, and Controllers using attribute or convention-based routing, model binding, and action filters. It suits large server-rendered applications and complex APIs that benefit from controller conventions, though Minimal APIs offer lower ceremony for lightweight endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of ASP.NET Core MVC",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview"
       }
     ]
   },
   "rest": {
-    "description": "",
+    "description": "Building RESTful APIs in ASP.NET Core revolves around resource-oriented URIs, proper HTTP verbs and status codes, ProblemDetails error payloads, and OpenAPI documentation. Using ApiController conventions, typed results, and DTOs keeps contracts decoupled from internal database entities and avoids over-posting vulnerabilities.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
+        "kind": "official",
+        "title": "Create web APIs with ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/web-api/"
+      }
+    ]
+  },
+  "minimal-apis": {
+    "description": "Minimal APIs map HTTP endpoints directly in Program.cs or modular route groups using MapGet and MapPost with parameter binding from DI, route values, and JSON bodies. They reduce boilerplate and support Native AOT compilation better than MVC controllers, while endpoint filters handle cross-cutting validation and authorization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Minimal APIs overview - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/overview"
+      }
+    ]
+  },
+  "razor-pages": {
+    "description": "Razor Pages is a page-focused server-side rendering model that pairs each .cshtml markup file with a PageModel code-behind class handling OnGet and OnPost methods. Compared to MVC controllers, it co-locates view and handler logic cleanly for CRUD pages and forms while still supporting layouts, tag helpers, and antiforgery tokens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to Razor Pages in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/razor-pages/"
+      }
+    ]
+  },
+  "razor-components": {
+    "description": "Razor Components are reusable .razor UI units that combine HTML markup with C# rendering and event-handling logic in Blazor applications. They support static server-side rendering, interactive Server over SignalR, and client-side WebAssembly render modes, requiring careful attention to component lifecycle hooks and state persistence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core Razor components - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/components/"
+      }
+    ]
+  },
+  "core-architecture": {
+    "description": "ASP.NET Core's core architecture centers on the WebApplication host, Kestrel HTTP server, chained middleware pipeline, action/endpoint filters, and layered configuration system. Understanding request execution order across these primitives prevents subtle bugs such as authentication running after endpoint dispatch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core fundamentals overview",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/"
+      }
+    ]
+  },
+  "middlewares": {
+    "description": "Middleware components form a bidirectional request-processing pipeline where each delegate inspects HttpContext, optionally short-circuits, and invokes next. Registration order in Program.cs is critical: exception handling, HTTPS redirection, routing, CORS, authentication, and authorization must execute in the proper sequence to stay secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core Middleware - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/"
+      }
+    ]
+  },
+  "filters-and-attributes": {
+    "description": "Filters run inside the MVC and Minimal API invocation pipeline to handle authorization, resource caching, action validation, result shaping, and exception translation around specific endpoints. Unlike global middleware, filters and custom attributes have access to route metadata and bound action arguments, enabling fine-grained cross-cutting behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Filters in ASP.NET Core - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters"
+      }
+    ]
+  },
+  "app-settings-and-configs": {
+    "description": "ASP.NET Core's configuration system merges key-value pairs from appsettings.json, environment-specific overrides, environment variables, command-line arguments, and secret stores into IConfiguration. Binding sections to strongly typed POCOs via the Options pattern (IOptions, IOptionsSnapshot, IOptionsMonitor) enables startup validation and safe hot-reloading without leaking secrets into source control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configuration in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/"
       },
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
+        "kind": "official",
+        "title": "Options pattern in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options"
+      }
+    ]
+  },
+  "object-relational-mapping": {
+    "description": "Object-Relational Mapping bridges C# domain models and relational tables by translating between objects and SQL statements. Choosing between full-featured ORMs like Entity Framework Core or NHibernate and micro-ORMs like Dapper balances developer productivity, change tracking, and raw query performance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Entity Framework Core overview",
+        "url": "https://learn.microsoft.com/en-us/ef/core/"
       },
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Dapper GitHub Repository",
+        "url": "https://github.com/DapperLib/Dapper"
+      }
+    ]
+  },
+  "micro-orms-alternatives": {
+    "description": "Micro-ORMs and alternative mappers skip heavy change tracking and LINQ translation in favor of explicit SQL or lightweight CRUD helpers with minimal allocation overhead. Teams often pair a micro-ORM for high-throughput read endpoints or reporting queries with EF Core for transactional write paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dapper GitHub Repository",
+        "url": "https://github.com/DapperLib/Dapper"
+      },
+      {
+        "kind": "official",
+        "title": "RepoDB GitHub Repository",
+        "url": "https://github.com/mikependon/RepoDB"
+      }
+    ]
+  },
+  "dapper": {
+    "description": "Dapper is a lightweight micro-ORM from Stack Overflow that extends IDbConnection with fast parameterized Query and Execute methods mapped directly to C# objects via emitted IL. It gives you full control over hand-tuned SQL and stored procedures with near-ADO.NET speed, while leaving schema migrations and change tracking to your own code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dapper GitHub Repository",
+        "url": "https://github.com/DapperLib/Dapper"
+      }
+    ]
+  },
+  "repodb": {
+    "description": "RepoDB is a hybrid .NET ORM that sits between Dapper and EF Core, offering raw SQL execution alongside fluent query builders, built-in caching, and high-speed bulk operations like BulkInsert and BulkMerge. It avoids full change-tracker overhead while reducing boilerplate for repetitive CRUD repositories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RepoDB GitHub Repository",
+        "url": "https://github.com/mikependon/RepoDB"
+      }
+    ]
+  },
+  "nhibernate": {
+    "description": "NHibernate is a mature, community-driven .NET ORM ported from Java Hibernate, featuring ISession units of work, HQL and Criteria queries, fluent mappings, and built-in second-level caching. It remains common in legacy and DDD-heavy enterprise systems, though its XML or FluentNHibernate configuration has a steeper learning curve than EF Core.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NHibernate Documentation",
+        "url": "https://nhibernate.info/doc/"
+      }
+    ]
+  },
+  "entity-framework-core": {
+    "description": "Entity Framework Core is Microsoft's modern, cross-platform ORM providing LINQ query translation, DbContext unit-of-work tracking, schema migrations, and provider support for SQL Server, PostgreSQL, SQLite, and Cosmos DB. Mastering projections, AsNoTracking, and split queries prevents common pitfalls like Cartesian explosions and bloated memory footprints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Entity Framework Core documentation",
+        "url": "https://learn.microsoft.com/en-us/ef/core/"
+      }
+    ]
+  },
+  "framework-basics": {
+    "description": "EF Core revolves around DbContext as a scoped unit of work and DbSet properties mapped to tables via conventions, data annotations, or Fluent API in OnModelCreating. Configuring relationships, value conversions, and query filters centrally in IEntityTypeConfiguration classes keeps domain entities clean and prevents schema drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Creating and configuring a model in EF Core",
+        "url": "https://learn.microsoft.com/en-us/ef/core/modeling/"
+      },
+      {
+        "kind": "official",
+        "title": "DbContext Lifetime, Configuration, and Initialization",
+        "url": "https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/"
+      }
+    ]
+  },
+  "code-first-migrations": {
+    "description": "EF Core Migrations track incremental C# model changes as versioned migration classes that evolve relational schemas without losing existing data. While dotnet ef database update works locally, production ASP.NET Core deployments should apply idempotent SQL scripts or migration bundles during CI/CD rather than mutating schemas on app startup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Migrations Overview - EF Core",
+        "url": "https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/"
+      }
+    ]
+  },
+  "change-tracker-api": {
+    "description": "The EF Core ChangeTracker inspects entity states—Added, Modified, Deleted, Unchanged, and Detached—to generate minimal SQL statements during SaveChanges. Using AsNoTracking for read-only queries avoids snapshot overhead, while direct ChangeTracker APIs let you implement automatic audit timestamps or soft deletes cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Change Tracking in EF Core - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/ef/core/change-tracking/"
+      }
+    ]
+  },
+  "lazy-eager-explicit-loading": {
+    "description": "EF Core loads related navigation properties through eager loading (Include and ThenInclude), explicit loading (Entry().Collection().LoadAsync), or proxy-based lazy loading. Eager loading and targeted Select projections are preferred in web APIs because lazy loading frequently triggers N+1 database round-trips and ObjectDisposedException errors during JSON serialization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Loading Related Data - EF Core",
+        "url": "https://learn.microsoft.com/en-us/ef/core/querying/related-data/"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Dependency Injection is built into ASP.NET Core via IServiceCollection and IServiceProvider to invert control, decouple components behind interfaces, and simplify unit testing. Proper service registration and lifetime management prevent memory leaks, thread-safety bugs, and captive dependency runtime failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency injection in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection"
+      }
+    ]
+  },
+  "life-cycles": {
+    "description": "Service lifetimes—Transient, Scoped, and Singleton—control how long the DI container retains an instance before disposing it. Mixing lifetimes carelessly creates captive dependencies, such as injecting a Scoped DbContext into a Singleton service, which ASP.NET Core's scope validation catches during development.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Service lifetimes - .NET Dependency Injection",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection#service-lifetimes"
+      }
+    ]
+  },
+  "scoped": {
+    "description": "Scoped services are created once per client request scope in ASP.NET Core and disposed automatically when the HTTP response finishes. This lifetime is the standard choice for Entity Framework Core DbContext instances and per-request unit-of-work coordinators, though background workers must create explicit scopes via IServiceScopeFactory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency injection in ASP.NET Core - Service lifetimes",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection#service-lifetimes"
+      }
+    ]
+  },
+  "transient": {
+    "description": "Transient services are instantiated fresh every time they are requested from the DI container, making them suitable for lightweight, stateless helpers or builders. Be cautious with IDisposable transient services resolved from the root container, because the container tracks them until shutdown and can leak memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency injection guidelines - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines"
+      }
+    ]
+  },
+  "singleton": {
+    "description": "Singleton services are created once for the entire lifetime of the application host and shared across all concurrent requests. They are ideal for thread-safe caches, configuration snapshots, and HttpClientFactory pools, but any mutable state inside a singleton must be synchronized to avoid race conditions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency injection guidelines - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines"
       }
     ]
   },
   "di-containers": {
-    "description": "",
+    "description": "ASP.NET Core ships with a fast default DI container optimized for constructor injection, while allowing third-party containers or registration extensions via UseServiceProviderFactory. Evaluate whether features like assembly scanning, decorators, or property injection justify adding an external library over the built-in provider.",
     "resources": [
       {
         "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
+        "title": "Default service container replacement in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection#default-service-container-replacement"
+      }
+    ]
+  },
+  "microsoft-extensions": {
+    "description": "Microsoft.Extensions.DependencyInjection provides the standard IServiceCollection abstractions and fast compiled-expression container used across ASP.NET Core and worker services. It supports keyed services, open generics, and startup scope validation while intentionally omitting complex features like interception to keep resolution overhead minimal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dependency injection in .NET",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection"
+      }
+    ]
+  },
+  "scrutor": {
+    "description": "Scrutor extends the built-in Microsoft.Extensions.DependencyInjection container with assembly scanning and service decoration without replacing the default provider. Using Scan and Decorate lets you register repositories by convention or wrap handlers with caching and logging layers cleanly in Program.cs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scrutor GitHub Repository",
+        "url": "https://github.com/khellang/Scrutor"
+      }
+    ]
+  },
+  "autofac": {
+    "description": "Autofac is a full-featured third-party IoC container for .NET supporting modular registration, lifetime scope tagging, property injection, and dynamic interception. It plugs into ASP.NET Core through AutofacServiceProviderFactory when complex multi-tenant scoping or module composition exceeds the built-in container.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Autofac Documentation",
+        "url": "https://autofac.readthedocs.io/en/latest/"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Caching stores frequently accessed data or rendered responses in fast memory or external stores to cut database load and reduce endpoint latency. Effective ASP.NET Core caching strategies balance eviction policies, cache invalidation, and stampede protection across single-node and multi-instance deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Overview of caching in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/caching/overview"
+      }
+    ]
+  },
+  "in-memory-query-caching": {
+    "description": "In-process and query-level caching keep hot objects or materialized database query results inside the web server's RAM for sub-millisecond reads. While simple and fast, in-memory caches are not shared across horizontally scaled instances, so stale reads can occur unless paired with short TTLs or backplane invalidation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cache in-memory in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/caching/memory"
+      }
+    ]
+  },
+  "memory-cache": {
+    "description": "IMemoryCache stores arbitrary .NET objects inside the application's heap with sliding expiration, absolute expiration, and size limits without serialization overhead. Always set explicit SizeLimit caps and guard cache misses against concurrent stampedes—or adopt HybridCache—so unbounded entries do not trigger out-of-memory crashes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cache in-memory in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/caching/memory"
       },
       {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
+        "kind": "official",
+        "title": "HybridCache library in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/caching/hybrid"
+      }
+    ]
+  },
+  "entity-framework-2nd-level-cache": {
+    "description": "Entity Framework Core does not include a built-in second-level cache, so libraries like EFCoreSecondLevelCacheInterceptor hook into DbCommandInterceptor to cache query results in memory or Redis. Automatic table-based invalidation saves manual cache keys, but external database writes outside EF Core can still serve stale data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "EFCoreSecondLevelCacheInterceptor GitHub Repository",
+        "url": "https://github.com/VahidN/EFCoreSecondLevelCacheInterceptor"
+      }
+    ]
+  },
+  "distributed-cache": {
+    "description": "IDistributedCache shares serialized byte arrays across multiple ASP.NET Core servers using external backends like Redis, SQL Server, or NCache so cached entries survive container restarts. Because every lookup incurs network latency and serialization costs, batch keys carefully and avoid caching giant object graphs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Distributed caching in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/caching/distributed"
       }
     ]
   },
   "redis": {
-    "description": "",
+    "description": "Redis is an in-memory data structure store supporting strings, hashes, sorted sets, pub/sub, and streams, widely used in ASP.NET Core via StackExchange.Redis and Microsoft.Extensions.Caching.StackExchangeRedis. Reuse a single ConnectionMultiplexer singleton per application to avoid thread-pool starvation and socket exhaustion.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Redis Roadmap",
-        "roadmapId": "skill-redis"
+        "kind": "official",
+        "title": "Redis Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "StackExchange.Redis on GitHub",
+        "url": "https://github.com/StackExchange/StackExchange.Redis"
+      }
+    ]
+  },
+  "memcached": {
+    "description": "Memcached is a lightweight, multithreaded distributed key-value memory cache optimized for simple string and binary blob storage with LRU eviction. Compared to Redis, it lacks persistence, rich data structures, and pub/sub, making it a focused choice for pure volatile caching via clients like EnyimMemcachedCore.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Memcached Official Website",
+        "url": "https://memcached.org/"
+      },
+      {
+        "kind": "official",
+        "title": "EnyimMemcachedCore GitHub Repository",
+        "url": "https://github.com/cnblogs/EnyimMemcachedCore"
+      }
+    ]
+  },
+  "databases": {
+    "description": "Modern ASP.NET Core backends often combine relational engines for transactional integrity, NoSQL stores for flexible schemas or high write throughput, cloud-managed databases, and dedicated search engines. Choosing the right storage engine requires weighing consistency models, query patterns, operational cost, and .NET driver maturity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Database providers - Entity Framework Core",
+        "url": "https://learn.microsoft.com/en-us/ef/core/providers/"
+      }
+    ]
+  },
+  "relational-databases": {
+    "description": "Relational database management systems store structured records with strong schemas, multi-row ACID transactions, and expressive SQL joins. In ASP.NET Core, mature ADO.NET providers and EF Core integrations let you switch or tune engines like SQL Server, PostgreSQL, MariaDB, and MySQL with consistent connection pooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "EF Core Database Providers - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/ef/core/providers/"
+      }
+    ]
+  },
+  "sql-server": {
+    "description": "Microsoft SQL Server pairs deeply with ASP.NET Core through Microsoft.Data.SqlClient and the official EF Core provider, offering T-SQL, columnstore indexes, temporal tables, and Azure SQL compatibility. Watch out for licensing costs on Linux or Windows hosts and enable MARS only when truly needed to avoid connection contention.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SQL Server documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/sql/sql-server/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft SQL Server EF Core Provider",
+        "url": "https://learn.microsoft.com/en-us/ef/core/providers/sql-server/"
+      }
+    ]
+  },
+  "postgresql": {
+    "description": "PostgreSQL is an open-source object-relational database prized in .NET for MVCC concurrency, native JSONB indexing, full-text search, and array types via the high-performance Npgsql driver. Its Npgsql.EntityFrameworkCore.PostgreSQL provider supports advanced features like xmin concurrency tokens and bulk binary COPY operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Npgsql Documentation",
+        "url": "https://www.npgsql.org/doc/"
+      }
+    ]
+  },
+  "mariadb": {
+    "description": "MariaDB is a community-developed fork of MySQL offering pluggable storage engines like InnoDB and Aria, virtual columns, and high compatibility with MySQL wire protocols. ASP.NET Core applications connect using the async MySqlConnector driver and Pomelo.EntityFrameworkCore.MySql for reliable EF Core support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MariaDB Knowledge Base",
+        "url": "https://mariadb.com/kb/en/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "MySqlConnector Documentation",
+        "url": "https://mysqlconnector.net/"
+      }
+    ]
+  },
+  "mysql": {
+    "description": "MySQL is a widely deployed open-source relational database backed by the InnoDB transactional engine, suitable for read-heavy web workloads and managed cloud deployments. In ASP.NET Core, prefer the open-source MySqlConnector library over Oracle's legacy connector for true asynchronous I/O and stronger connection-pool performance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MySQL - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/MySQL"
+      },
+      {
+        "kind": "official",
+        "title": "MySqlConnector for .NET",
+        "url": "https://mysqlconnector.net/"
       }
     ]
   },
   "nosql-databases": {
-    "description": "",
+    "description": "NoSQL databases trade rigid relational tables and cross-table joins for document, wide-column, key-value, or graph models that scale horizontally and accommodate evolving schemas. When integrating NoSQL with ASP.NET Core, design aggregates around your read access patterns rather than porting normalized SQL schemas directly.",
     "resources": [
       {
-        "kind": "official",
-        "title": "MongoDB Official Documentation",
-        "url": "https://www.mongodb.com/docs/"
-      },
-      {
         "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
+        "title": "NoSQL - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/NoSQL"
       }
     ]
   },
   "mongodb": {
-    "description": "",
+    "description": "MongoDB stores BSON documents inside flexible collections with secondary indexes, aggregation pipelines, and replica-set failover, accessed in .NET through MongoDB.Driver or the official MongoDB EF Core provider. Register IMongoClient as a singleton so its internal connection pool is shared across ASP.NET Core requests.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated MongoDB Roadmap",
-        "roadmapId": "skill-mongodb"
-      },
-      {
         "kind": "official",
-        "title": "MongoDB Official Documentation",
+        "title": "MongoDB Documentation",
         "url": "https://www.mongodb.com/docs/"
       },
       {
-        "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
+        "kind": "official",
+        "title": "MongoDB C#/.NET Driver Documentation",
+        "url": "https://www.mongodb.com/docs/drivers/csharp/current/"
       }
     ]
   },
   "cassandra": {
-    "description": "",
+    "description": "Apache Cassandra is a masterless, distributed wide-column store designed for massive write throughput, linear horizontal scaling, and tunable consistency across data centers. Using the DataStax C# Driver in ASP.NET Core requires modeling tables strictly around partition keys and CQL query patterns because ad-hoc joins are unsupported.",
     "resources": [
       {
         "kind": "official",
-        "title": "MongoDB Official Documentation",
-        "url": "https://www.mongodb.com/docs/"
+        "title": "Apache Cassandra Documentation",
+        "url": "https://cassandra.apache.org/doc/latest/"
+      }
+    ]
+  },
+  "litedb": {
+    "description": "LiteDB is an embedded, serverless NoSQL document database written entirely in managed C# that stores BSON collections in a single file with zero external infrastructure. It excels for desktop apps, prototypes, and small single-node ASP.NET Core services, though multi-process write concurrency is limited compared to client-server databases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LiteDB Official Website",
+        "url": "https://www.litedb.org/"
       },
       {
-        "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
+        "kind": "official",
+        "title": "LiteDB GitHub Repository",
+        "url": "https://github.com/mbdavid/LiteDB"
+      }
+    ]
+  },
+  "couchdb": {
+    "description": "Apache CouchDB is a JSON document database exposing a native HTTP/REST API, multi-version concurrency control, and master-master replication for offline-first and edge-synced architectures. .NET services interact with CouchDB over HTTP or libraries like MyCouch, modeling views with MapReduce or Mango queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache CouchDB Documentation",
+        "url": "https://docs.couchdb.org/en/stable/"
+      }
+    ]
+  },
+  "cloud-databases": {
+    "description": "Managed cloud databases such as Amazon DynamoDB and Azure Cosmos DB offload patching, sharding, backups, and multi-region replication to the cloud provider. Architecting ASP.NET Core services for them requires careful partition key selection and cost modeling around request units or read/write capacity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Azure Cosmos DB documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon DynamoDB Developer Guide",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      }
+    ]
+  },
+  "dynamo-db": {
+    "description": "Amazon DynamoDB is a serverless key-value and document database delivering single-digit millisecond latency at any scale using partition keys, sort keys, and global secondary indexes. ASP.NET Core apps integrate via AWSSDK.DynamoDBv2, where single-table design avoids expensive full-table scans and minimizes consumed read/write capacity units.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon DynamoDB Developer Guide",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      }
+    ]
+  },
+  "cosmos-db": {
+    "description": "Azure Cosmos DB is a globally distributed multi-model database offering turnkey multi-region writes, five tunable consistency levels, and an official NoSQL .NET SDK plus EF Core provider. Reuse a single CosmosClient instance per app and pick high-cardinality partition keys to prevent hot partitions and elevated RU charges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Azure Cosmos DB documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/"
+      },
+      {
+        "kind": "official",
+        "title": "Azure Cosmos DB EF Core Provider",
+        "url": "https://learn.microsoft.com/en-us/ef/core/providers/cosmos/"
+      }
+    ]
+  },
+  "search-engines": {
+    "description": "Dedicated search engines build inverted indexes for full-text relevance ranking, fuzzy matching, synonym expansion, and faceted aggregations that overwhelm relational LIKE queries. ASP.NET Core systems typically treat the database as the source of truth and index documents asynchronously into a search cluster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elasticsearch Guide - Elastic",
+        "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Solr Reference Guide",
+        "url": "https://solr.apache.org/guide/"
+      }
+    ]
+  },
+  "elastic-search": {
+    "description": "Elasticsearch is a distributed RESTful search and analytics engine built on Apache Lucene, integrated into ASP.NET Core through the official Elastic.Clients.Elasticsearch .NET client. Defining explicit index mappings and bulk-indexing updates asynchronously prevents dynamic mapping explosions and keeps write latency off request paths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Elasticsearch Reference Guide",
+        "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "Elasticsearch .NET Client Documentation",
+        "url": "https://github.com/elastic/elasticsearch-net"
+      }
+    ]
+  },
+  "solr": {
+    "description": "Apache Solr is an open-source enterprise search platform built on Lucene supporting faceted search, hit highlighting, geospatial queries, and SolrCloud distributed indexing. ASP.NET Core applications commonly integrate via SolrNet, configuring schema.xml fields and analyzers to match domain tokenization rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Solr Reference Guide",
+        "url": "https://solr.apache.org/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "SolrNet GitHub Repository",
+        "url": "https://github.com/SolrNet/SolrNet"
+      }
+    ]
+  },
+  "sphinx": {
+    "description": "Sphinx is a standalone open-source full-text search server known for fast batch indexing of SQL databases and querying through SphinxQL over the MySQL protocol. .NET applications can query Sphinx using standard MySQL clients like MySqlConnector without adopting a heavy JVM-based search cluster.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sphinx Search Documentation",
+        "url": "https://sphinxsearch.com/docs/"
+      }
+    ]
+  },
+  "log-frameworks": {
+    "description": "Structured logging captures machine-queryable diagnostic events with correlation IDs, log levels, and scoped properties across ASP.NET Core requests. Pairing Microsoft.Extensions.Logging abstractions with high-throughput sinks like Serilog or NLog makes production troubleshooting vastly faster than searching plain-text strings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Logging in .NET Core and ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/logging/"
+      }
+    ]
+  },
+  "logging-frameworks": {
+    "description": "ASP.NET Core provides the ILogger and ILoggerFactory abstractions so application code stays decoupled from concrete logging backends. Using compile-time LoggerMessage source generators avoids boxing and string interpolation allocations on hot request paths while feeding providers like Serilog, NLog, or OpenTelemetry.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "High-performance logging in .NET",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/high-performance-logging"
+      }
+    ]
+  },
+  "serilog": {
+    "description": "Serilog is a structured logging library for .NET designed around message templates that preserve typed properties as JSON for sinks like Seq, Elasticsearch, OpenTelemetry, and rolling files. Adding UseSerilogRequestLogging replaces noisy default ASP.NET Core log chatter with one rich summary event per HTTP request.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Serilog Official Website",
+        "url": "https://serilog.net/"
+      },
+      {
+        "kind": "official",
+        "title": "Serilog.AspNetCore GitHub Repository",
+        "url": "https://github.com/serilog/serilog-aspnetcore"
+      }
+    ]
+  },
+  "nlog": {
+    "description": "NLog is a flexible, high-performance .NET logging platform supporting asynchronous buffering targets, structured JSON layouts, and dynamic XML or code-based routing rules. With NLog.Web.AspNetCore, you can automatically enrich logs with request URLs, trace identifiers, and user claims while minimizing I/O blocking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NLog Official Website",
+        "url": "https://nlog-project.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NLog.Web GitHub Repository",
+        "url": "https://github.com/NLog/NLog.Web"
+      }
+    ]
+  },
+  "api-clients-and-communication": {
+    "description": "ASP.NET Core services communicate with browsers, mobile apps, and internal microservices over REST, real-time sockets, GraphQL, and binary gRPC protocols. Selecting the right transport and query contract balances payload size, schema evolution, firewall friendliness, and client ecosystem tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Make HTTP requests using IHttpClientFactory in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/http-requests"
+      }
+    ]
+  },
+  "real-time-communication": {
+    "description": "Real-time communication pushes server-side updates immediately to connected clients for chat, live dashboards, collaborative editing, and notifications instead of polling. Scaling persistent connections across multiple ASP.NET Core instances requires sticky sessions or a distributed backplane like Redis or Azure SignalR Service.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Real-time ASP.NET Core apps with SignalR",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction"
+      }
+    ]
+  },
+  "signalr-core": {
+    "description": "ASP.NET Core SignalR abstracts real-time RPC messaging through Hub classes, automatically negotiating WebSockets and falling back to Server-Sent Events or Long Polling. It provides groups, user targeting, strongly typed hubs, and streaming, while supporting Redis or Azure SignalR backplanes for horizontal scale-out.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to ASP.NET Core SignalR",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction"
+      }
+    ]
+  },
+  "web-sockets": {
+    "description": "WebSockets establish a full-duplex, low-overhead TCP connection upgraded from an initial HTTP handshake, handled directly in ASP.NET Core via UseWebSockets and HttpContext.WebSockets.AcceptWebSocketAsync. Raw WebSockets avoid SignalR protocol overhead for custom binary streams, but require you to implement reconnection, heartbeats, and message framing manually.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WebSockets support in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/websockets"
       }
     ]
   },
   "rest-querying": {
-    "description": "",
+    "description": "REST querying libraries translate client-supplied filter, sort, and pagination parameters safely into IQueryable expressions executed inside the database. Exposing structured query syntax eliminates dozens of bespoke filter endpoints, though you must whitelist queryable fields to prevent expensive table scans or leaking sensitive properties.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
+        "kind": "official",
+        "title": "OData documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/odata/"
       },
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
+        "kind": "official",
+        "title": "Gridify GitHub Repository",
+        "url": "https://github.com/alirezanet/Gridify"
+      }
+    ]
+  },
+  "gridlify": {
+    "description": "Gridify (often referenced as Gridlify) is a lightweight .NET dynamic LINQ library that parses compact filter, ordering, and paging query strings directly into EF Core IQueryable expressions. It uses custom GridifyMapper definitions to expose only approved properties, avoiding the heavy metadata ceremony of full OData while keeping SQL queries fast.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Gridify GitHub Repository",
+        "url": "https://github.com/alirezanet/Gridify"
+      }
+    ]
+  },
+  "odata": {
+    "description": "OData (Open Data Protocol) standardizes RESTful querying with system options like $filter, $select, $expand, $orderby, and $top via Microsoft.AspNetCore.OData. It works well for data-heavy enterprise APIs and BI connectors, but always cap MaxExpansionDepth and MaxTop to protect databases from abusive nested queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core OData 8 Overview",
+        "url": "https://learn.microsoft.com/en-us/odata/webapi-8/overview"
       }
     ]
   },
   "graphql-rpc": {
-    "description": "",
+    "description": "GraphQL and RPC protocols offer alternatives to REST when clients need flexible field selection or high-speed typed service-to-service contracts. GraphQL eliminates over-fetching for complex UI graphs, whereas gRPC maximizes throughput and enforces strict protobuf schemas between microservices.",
     "resources": [
       {
         "kind": "official",
-        "title": "GraphQL Official Learning Guide",
+        "title": "GraphQL Official Documentation",
         "url": "https://graphql.org/learn/"
       },
       {
-        "kind": "docs",
-        "title": "Apollo GraphQL Documentation",
-        "url": "https://www.apollographql.com/docs/"
+        "kind": "official",
+        "title": "Overview for gRPC on .NET",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/grpc/"
+      }
+    ]
+  },
+  "hotchocolate": {
+    "description": "HotChocolate by ChilliCream is a modern GraphQL server for ASP.NET Core supporting code-first schemas, DataLoader batching, subscriptions, EF Core projections, and GraphQL Federation. Using DataLoaders and query cost limits prevents N+1 database queries and deeply nested denial-of-service payloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HotChocolate Documentation - ChilliCream",
+        "url": "https://chillicream.com/docs/hotchocolate/"
       }
     ]
   },
   "graphql-net": {
-    "description": "",
+    "description": "GraphQL for .NET (GraphQL.NET) is an open-source implementation of the GraphQL specification for ASP.NET Core supporting both schema-first and code-first type definitions. It integrates with System.Text.Json, DI, and DataLoader batching, giving teams fine-grained control over document execution and validation rules.",
     "resources": [
       {
         "kind": "official",
-        "title": "GraphQL Official Learning Guide",
-        "url": "https://graphql.org/learn/"
+        "title": "GraphQL for .NET Documentation",
+        "url": "https://graphql-dotnet.github.io/docs/getting-started/introduction/"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance RPC framework using HTTP/2 multiplexing and Protocol Buffers binary serialization, supported natively in ASP.NET Core via Grpc.AspNetCore. Defining .proto contracts generates strongly typed C# servers and clients with unary and streaming calls, ideal for internal microservice traffic but requiring gRPC-Web or JSON transcoding for browsers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC services with C# - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/grpc/"
+      }
+    ]
+  },
+  "object-mapping": {
+    "description": "Object mapping translates between persistence entities, domain models, and API DTOs so internal database schemas never leak directly into HTTP contracts. Choosing between explicit manual mapping, compile-time source generators, and reflection-based mappers trades boilerplate against startup cost and refactoring safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Data Transfer Objects (DTOs) in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/web-api/overview/data/using-web-api-with-entity-framework/part-5"
+      }
+    ]
+  },
+  "object-mapping-libraries": {
+    "description": "Object mapping libraries automate repetitive property-to-property assignments between DTOs, view models, and EF Core entities. Modern .NET teams increasingly favor source-generated mappers like Mapperly over runtime reflection libraries to eliminate startup overhead, support Native AOT, and catch unmapped properties at compile time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mapperly GitHub Repository",
+        "url": "https://github.com/riok/mapperly"
       },
       {
-        "kind": "docs",
-        "title": "Apollo GraphQL Documentation",
-        "url": "https://www.apollographql.com/docs/"
+        "kind": "official",
+        "title": "AutoMapper on GitHub",
+        "url": "https://github.com/LuckyPennySoftware/AutoMapper"
+      }
+    ]
+  },
+  "manual-mapping": {
+    "description": "Manual mapping writes explicit C# extension methods, static factory methods, or LINQ Select projections to convert between entities and DTOs. It adds zero dependencies, runs at maximum speed, works seamlessly with Go-to-Definition refactoring, and avoids hidden runtime mapping exceptions at the cost of a little extra code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Extension methods in C# - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods"
+      }
+    ]
+  },
+  "mapperly": {
+    "description": "Mapperly is a Roslyn source generator that emits plain, readable C# mapping code at compile time with zero runtime reflection overhead. Because unmapped properties trigger compiler diagnostics and generated code is debuggable and Native AOT compatible, it delivers manual-mapping speed with minimal boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Mapperly GitHub Repository",
+        "url": "https://github.com/riok/mapperly"
+      }
+    ]
+  },
+  "automapper": {
+    "description": "AutoMapper is a convention-based .NET object-to-object mapper configured through Profile classes and CreateMap rules, including ProjectTo for EF Core IQueryable projections. While convenient for large DTO suites, always call AssertConfigurationIsValid in tests to catch silent runtime mismatches and avoid burying complex business logic inside value resolvers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AutoMapper on GitHub",
+        "url": "https://github.com/LuckyPennySoftware/AutoMapper"
+      }
+    ]
+  },
+  "task-scheduling": {
+    "description": "Task scheduling offloads long-running, deferred, or recurring work—such as sending emails, generating reports, and syncing billing data—out of HTTP request threads. Depending on durability and clustering needs, ASP.NET Core apps use built-in hosted services or persistent job schedulers like Hangfire and Quartz.NET.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Background tasks with hosted services in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services"
+      }
+    ]
+  },
+  "background-processing": {
+    "description": "Background processing decouples slow I/O or batch computation from user-facing endpoints so APIs return quickly without timing out. Key design concerns include graceful shutdown via CancellationToken, idempotent retries, distributed locking across multiple pods, and preventing unbounded in-memory queues from losing jobs on crash.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Worker Services in .NET - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/workers"
+      }
+    ]
+  },
+  "native-background-service": {
+    "description": "ASP.NET Core's BackgroundService base class (implementing IHostedService) runs long-lived async loops using ExecuteAsync alongside your web host or standalone Worker Service. Pair it with PeriodicTimer or System.Threading.Channels for in-process queues, and always create a fresh IServiceScope inside the loop before resolving scoped services like DbContext.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Background tasks with hosted services in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services"
+      }
+    ]
+  },
+  "hangfire": {
+    "description": "Hangfire is a persistent background job framework for .NET supporting fire-and-forget, delayed, recurring CRON, and continuation jobs backed by SQL Server, PostgreSQL, or Redis. It includes automatic exponential retries and a built-in monitoring dashboard, though you must secure the dashboard endpoint with custom authorization filters in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hangfire on GitHub",
+        "url": "https://github.com/HangfireIO/Hangfire"
+      }
+    ]
+  },
+  "quartz": {
+    "description": "Quartz.NET is an enterprise-grade job scheduling library offering fine-grained CRON triggers, misfire handling, calendar exclusions, and clustered ADO.NET persistence across multiple nodes. It integrates cleanly with ASP.NET Core via Quartz.Extensions.Hosting, excelling at complex recurring schedules rather than high-volume ad-hoc job queues.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Quartz.NET Documentation",
+        "url": "https://www.quartz-scheduler.net/documentation/"
+      }
+    ]
+  },
+  "coravel": {
+    "description": "Coravel is a lightweight, zero-configuration .NET library providing fluent task scheduling, in-memory async queuing, caching, and mailer utilities inside ASP.NET Core apps. It is fast to adopt for single-instance services without database storage, though distributed multi-node persistence requires Hangfire or Quartz.NET.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Coravel Documentation",
+        "url": "https://docs.coravel.net/"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Automated testing verifies ASP.NET Core business logic, HTTP pipelines, database queries, and browser flows before code reaches production. Combining fast unit tests, realistic Testcontainers-backed integration tests, and targeted end-to-end checks gives high confidence without brittle, slow test suites.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testing in .NET - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/"
+      },
+      {
+        "kind": "official",
+        "title": "Integration tests in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests"
+      }
+    ]
+  },
+  "unit-testing-frameworks": {
+    "description": "Unit testing frameworks discover, isolate, and execute tests via dotnet test and VSTest or Microsoft.Testing.Platform. Choosing between xUnit, NUnit, and MSTest depends on team conventions for parallel execution, fixture lifecycles, and parameterized test syntax.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unit testing C# in .NET - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test"
+      }
+    ]
+  },
+  "xunit": {
+    "description": "xUnit.net is the most widely used .NET unit testing framework, creating a fresh test class instance per test method to eliminate shared mutable state. It uses Fact and Theory attributes with IClassFixture and ICollectionFixture for shared setup, and runs test collections in parallel by default.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "xUnit.net Official Documentation",
+        "url": "https://xunit.net/"
+      }
+    ]
+  },
+  "nunit": {
+    "description": "NUnit is a mature .NET testing framework featuring expressive constraint-based assertions (Assert.That), TestCase and TestCaseSource parameterization, and SetUp/TearDown lifecycle hooks. Its rich attribute model makes combinatorial and data-driven test cases easy to write, though shared instance fields require care when enabling parallel execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NUnit Documentation",
+        "url": "https://docs.nunit.org/"
+      }
+    ]
+  },
+  "mstest": {
+    "description": "MSTest is Microsoft's first-party .NET test framework built around TestClass, TestMethod, and DataRow attributes with tight Visual Studio and Microsoft.Testing.Platform integration. Modern MSTest v3 supports fast parallel execution, Native AOT testing, and built-in Roslyn analyzers that catch common test authoring mistakes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unit testing C# with MSTest and .NET",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-mstest"
+      }
+    ]
+  },
+  "assertions-mocking": {
+    "description": "Assertion and mocking libraries make unit tests readable and isolate the system under test from external HTTP APIs, clocks, and repositories. Prefer verifying observable outputs and state over brittle mock-call assertions, and avoid mocking DbContext directly when real database integration tests are feasible.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unit testing best practices with .NET",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices"
+      }
+    ]
+  },
+  "shouldly": {
+    "description": "Shouldly is an open-source .NET assertion library whose extension methods like result.ShouldBe(expected) produce failure messages that include the exact variable expression and actual value. This eliminates cryptic Assert.Equal diffs and speeds up root-cause diagnosis in CI logs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shouldly GitHub Repository",
+        "url": "https://github.com/shouldly/shouldly"
+      }
+    ]
+  },
+  "moq": {
+    "description": "Moq is a popular .NET mocking library that generates runtime proxies for interfaces and virtual members using strongly typed lambda expressions via Setup and Verify. While familiar across legacy and modern codebases, teams should avoid over-specifying internal interactions and check package versioning policies carefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Moq GitHub Repository",
+        "url": "https://github.com/devlooped/moq"
+      }
+    ]
+  },
+  "nsubstitute": {
+    "description": "NSubstitute provides a clean, low-ceremony mocking API for .NET using Substitute.For<T>(), Returns(), and Received() without wrapping mocks in .Object properties. Its concise syntax keeps Arrange-Act-Assert blocks readable and pairs naturally with xUnit and Shouldly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NSubstitute Documentation",
+        "url": "https://nsubstitute.github.io/"
+      }
+    ]
+  },
+  "fakeiteasy": {
+    "description": "FakeItEasy is a .NET faking library that treats all test doubles uniformly as fakes created with A.Fake<T>() and configured through A.CallTo(). Its consistent API reduces cognitive overhead between stubs and mocks while offering clear mismatch diagnostics when expected calls fail.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FakeItEasy Documentation",
+        "url": "https://fakeiteasy.github.io/docs/"
+      }
+    ]
+  },
+  "integration-testing": {
+    "description": "Integration testing exercises the real ASP.NET Core HTTP pipeline—routing, middleware, model binding, DI, and real databases—to catch wiring bugs unit tests miss. Combining WebApplicationFactory with ephemeral Docker containers and fast database resets keeps integration suites both realistic and deterministic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Integration tests in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests"
+      }
+    ]
+  },
+  "webapplicationfactory": {
+    "description": "WebApplicationFactory<TProgram> bootstraps an ASP.NET Core application inside an in-memory TestServer and supplies an HttpClient that traverses the full middleware and routing stack. Overriding ConfigureWebHost lets you swap external payment gateways or point EF Core at a test container without altering production code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Integration tests in ASP.NET Core - WebApplicationFactory",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests#basic-tests-with-the-default-webapplicationfactory"
       }
     ]
   },
   "test-containers": {
-    "description": "",
+    "description": "Testcontainers for .NET spins up real, disposable Docker instances of PostgreSQL, SQL Server, Redis, RabbitMQ, or Kafka directly from your test fixtures. Testing against actual database engines eliminates false confidence from the EF Core InMemory provider, which ignores relational constraints, SQL translations, and transactions.",
     "resources": [
       {
         "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
+        "title": "Testcontainers for .NET Documentation",
+        "url": "https://dotnet.testcontainers.org/"
+      }
+    ]
+  },
+  "net-aspire": {
+    "description": ".NET Aspire is an opinionated cloud-ready stack for orchestrating local distributed .NET apps with service discovery, OpenTelemetry dashboards, and container resources from an AppHost project. Its Aspire.Hosting.Testing package lets integration tests boot the entire multi-service topology cleanly and assert real cross-service behavior.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": ".NET Aspire overview - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/aspire/get-started/aspire-overview"
       },
       {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
+        "kind": "official",
+        "title": "Write your first .NET Aspire test",
+        "url": "https://github.com/dotnet/aspire"
+      }
+    ]
+  },
+  "respawn": {
+    "description": "Respawn inspects a relational database's foreign-key graph and generates fast delete statements to wipe test data between integration tests without dropping and recreating schemas. Pairing Respawn with a single shared Testcontainers database cuts integration suite runtimes from minutes down to seconds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Respawn GitHub Repository",
+        "url": "https://github.com/jbogard/Respawn"
+      }
+    ]
+  },
+  "e2e-bdd-test-data": {
+    "description": "End-to-end browser automation, behavior-driven development specs, and synthetic test data generators complement unit and API tests by validating full user journeys. Keep E2E tests focused on critical business flows while using deterministic data builders so suites stay fast and flake-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playwright for .NET Documentation",
+        "url": "https://playwright.dev/dotnet/"
+      },
+      {
+        "kind": "official",
+        "title": "Bogus GitHub Repository",
+        "url": "https://github.com/bchavez/Bogus"
+      }
+    ]
+  },
+  "playwright": {
+    "description": "Playwright for .NET automates Chromium, Firefox, and WebKit browsers with built-in auto-waiting, network interception, and trace viewer diagnostics. It integrates directly with xUnit, NUnit, and MSTest, making it the strongest cross-browser choice for testing Blazor, Razor Pages, and SPA frontends backed by ASP.NET Core.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playwright for .NET Documentation",
+        "url": "https://playwright.dev/dotnet/"
+      }
+    ]
+  },
+  "puppeteer": {
+    "description": "Puppeteer (and its .NET port Puppeteer Sharp) controls headless Chromium over the DevTools Protocol for browser automation, UI regression checks, and HTML-to-PDF rendering. While lightweight for Chromium-only automation and PDF generation in ASP.NET Core, Playwright offers broader multi-browser testing ergonomics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Puppeteer Documentation",
+        "url": "https://pptr.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Puppeteer Sharp GitHub Repository",
+        "url": "https://github.com/hardkoded/puppeteer-sharp"
+      }
+    ]
+  },
+  "cypress": {
+    "description": "Cypress is a JavaScript/TypeScript end-to-end testing runner that executes directly inside the browser loop with time-travel snapshots and automatic command retries. Teams building React or Angular frontends over ASP.NET Core APIs often run Cypress against containerized backends in CI for fast UI feedback.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cypress Documentation",
+        "url": "https://docs.cypress.io/"
+      }
+    ]
+  },
+  "recnroll": {
+    "description": "Reqnroll (spelled RecNRoll in some roadmaps) is the open-source .NET BDD successor to SpecFlow that binds human-readable Gherkin Given-When-Then feature files to C# step definitions. It integrates with xUnit, NUnit, and MSTest so product and QA stakeholders can verify ASP.NET Core acceptance criteria as executable specifications.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Reqnroll Official Documentation",
+        "url": "https://docs.reqnroll.net/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Reqnroll GitHub Repository",
+        "url": "https://github.com/reqnroll/Reqnroll"
+      }
+    ]
+  },
+  "light-bdd": {
+    "description": "LightBDD is a lightweight .NET BDD framework that expresses scenarios directly in strongly typed C# methods instead of external Gherkin text files. This eliminates regex step-binding drift during refactoring while still generating readable HTML and Markdown execution reports for stakeholders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LightBDD GitHub Repository",
+        "url": "https://github.com/LightBDD/LightBDD"
+      }
+    ]
+  },
+  "autofixture": {
+    "description": "AutoFixture reduces Arrange-phase boilerplate in .NET unit tests by automatically instantiating complex object graphs with anonymous test data and integrating with xUnit via AutoData attributes. Be careful to customize recursive navigation properties on EF Core entities to avoid circular-reference exceptions during fixture creation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AutoFixture GitHub Repository",
+        "url": "https://github.com/AutoFixture/AutoFixture"
+      }
+    ]
+  },
+  "bogus": {
+    "description": "Bogus is a fluent fake-data generator for .NET that produces realistic names, addresses, emails, and domain objects through strongly typed Faker<T> rules. Setting a fixed Randomizer.Seed makes generated datasets repeatable across CI runs, ideal for seeding development databases and integration tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Bogus GitHub Repository",
+        "url": "https://github.com/bchavez/Bogus"
       }
     ]
   },
   "microservices": {
-    "description": "",
+    "description": "Microservices architecture decomposes a system into independently deployable ASP.NET Core services communicating via HTTP, gRPC, or asynchronous messaging. While it enables autonomous scaling and team ownership, it introduces distributed failure modes, eventual consistency, and operational overhead that a well-structured modular monolith often avoids.",
     "resources": [
       {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
+        "kind": "official",
+        "title": ".NET Microservices Architecture Guide",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/"
       }
     ]
   },
   "message-brokers": {
-    "description": "",
+    "description": "Message brokers decouple producers from consumers by buffering events and commands asynchronously so services remain resilient during traffic spikes or downstream outages. Choosing between queue-centric brokers like RabbitMQ and log-based streaming platforms like Kafka depends on retention, ordering, and replay requirements.",
     "resources": [
       {
         "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
+        "title": "Asynchronous message-based communication in .NET microservices",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/architect-microservice-container-applications/asynchronous-message-based-communication"
       }
     ]
   },
   "rabbitmq": {
-    "description": "",
+    "description": "RabbitMQ is an AMQP message broker routing messages from exchanges to queues via direct, topic, fanout, and header bindings with explicit consumer acknowledgments and dead-letter queues. ASP.NET Core services connect via RabbitMQ.Client or higher-level buses like MassTransit to handle retries and topology setup safely.",
     "resources": [
       {
         "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
+        "title": "RabbitMQ Documentation",
+        "url": "https://www.rabbitmq.com/docs"
       }
     ]
   },
   "kafka": {
-    "description": "",
+    "description": "Apache Kafka is a distributed, append-only event streaming platform built around partitioned topics and consumer groups that enable high-throughput ingestion and historical replay. In .NET, Confluent.Kafka handles offset commits and partition rebalancing, making it suited for audit logs, CDC pipelines, and event-driven microservices.",
     "resources": [
       {
         "kind": "official",
@@ -219,93 +1479,488 @@
       },
       {
         "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
+        "title": "Confluent.Kafka .NET GitHub Repository",
+        "url": "https://github.com/confluentinc/confluent-kafka-dotnet"
+      }
+    ]
+  },
+  "activemq": {
+    "description": "Apache ActiveMQ (including ActiveMQ Artemis) is an open-source multi-protocol message broker supporting AMQP, STOMP, OpenWire, and MQTT for point-to-point queues and pub/sub topics. .NET services typically connect through Apache.NMS.AMQP or MassTransit when integrating with enterprise Java or JMS estates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache ActiveMQ Classic Documentation",
+        "url": "https://activemq.apache.org/components/classic/documentation/"
+      }
+    ]
+  },
+  "netmq": {
+    "description": "NetMQ is a pure managed C# port of ZeroMQ offering brokerless, low-latency socket patterns such as Request-Reply, Pub-Sub, and Push-Pull. Because there is no central broker to persist messages, it fits high-frequency telemetry and internal IPC rather than durable transactional workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NetMQ Documentation",
+        "url": "https://netmq.readthedocs.io/en/latest/"
+      }
+    ]
+  },
+  "message-bus": {
+    "description": "Message bus abstractions sit above raw brokers to provide typed message contracts, automatic serialization, retry policies, transactional outboxes, and saga orchestration. Using a proven bus library in ASP.NET Core eliminates fragile boilerplate around connection recovery and poison-message handling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Implementing an event bus - .NET Microservices Guide",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/rabbitmq-event-bus-development-test-environment"
+      }
+    ]
+  },
+  "mass-transit": {
+    "description": "MassTransit is a popular .NET distributed application framework that abstracts RabbitMQ, Azure Service Bus, Amazon SQS, and Kafka behind IConsumer<T> handlers. It ships with transactional EF Core outbox support, Automatonymous state-machine sagas, scheduled redelivery, and OpenTelemetry tracing out of the box.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MassTransit Documentation",
+        "url": "https://masstransit.io/documentation"
+      }
+    ]
+  },
+  "nservicebus": {
+    "description": "NServiceBus by Particular Software is a commercial enterprise service bus for .NET providing durable sagas, recoverability policies, outbox consistency, and tooling like ServicePulse for monitoring failed messages. It excels in mission-critical financial or healthcare workflows where strict reliability and vendor support justify licensing costs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NServiceBus Documentation - Particular",
+        "url": "https://docs.particular.net/nservicebus/"
       }
     ]
   },
   "azure-service-bus": {
-    "description": "",
+    "description": "Azure Service Bus is a fully managed enterprise message broker on Azure offering FIFO sessions, duplicate detection, dead-letter subqueues, and topic subscriptions. ASP.NET Core apps integrate through Azure.Messaging.ServiceBus or MassTransit, avoiding the operational burden of clustering self-hosted RabbitMQ brokers.",
     "resources": [
       {
         "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
+        "title": "Azure Service Bus documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/"
+      }
+    ]
+  },
+  "easynetq": {
+    "description": "EasyNetQ is a lightweight .NET client wrapper over RabbitMQ that simplifies pub/sub, send/receive, and request/response messaging with convention-based exchange and queue naming. It lowers RabbitMQ boilerplate for smaller systems without introducing the broader saga and multi-transport footprint of MassTransit.",
+    "resources": [
       {
         "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
+        "title": "EasyNetQ GitHub Repository",
+        "url": "https://github.com/EasyNetQ/EasyNetQ"
+      }
+    ]
+  },
+  "api-gateway": {
+    "description": "An API gateway acts as a single reverse-proxy entry point for microservices, centralizing TLS termination, routing, rate limiting, JWT validation, and request aggregation. Avoid packing domain business logic into the gateway or it quickly turns into a tightly coupled deployment bottleneck.",
+    "resources": [
       {
         "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+        "title": "API Gateways in .NET Microservices",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/architect-microservice-container-applications/direct-client-to-microservice-communication-versus-the-api-gateway-pattern"
+      }
+    ]
+  },
+  "ocelot": {
+    "description": "Ocelot is an open-source .NET API Gateway library configured primarily through ocelot.json routes for request routing, aggregation, rate limiting, and Consul or Kubernetes service discovery. It is quick to configure for straightforward JSON-driven gateways, though YARP generally offers higher throughput and deeper ASP.NET Core extensibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ocelot Documentation",
+        "url": "https://ocelot.readthedocs.io/en/latest/"
+      }
+    ]
+  },
+  "yarp": {
+    "description": "YARP (Yet Another Reverse Proxy) is Microsoft's high-performance reverse proxy toolkit built directly on ASP.NET Core middleware, Kestrel, and HttpClient. It supports dynamic route and cluster configuration, load balancing, gRPC forwarding, session affinity, and custom C# request transforms without sacrificing native .NET throughput.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "YARP Documentation - Microsoft Learn",
+        "url": "https://github.com/dotnet/yarp"
       }
     ]
   },
   "containerization": {
-    "description": "",
+    "description": "Containerization packages an ASP.NET Core runtime, compiled assemblies, and native dependencies into immutable OCI images that behave identically from developer laptops to production clusters. Using chiseled non-root .NET images and multi-stage builds shrinks attack surfaces and accelerates deployment rollouts.",
     "resources": [
       {
         "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
-      },
-      {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
+        "title": "Containerize a .NET app - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/docker/build-container"
       }
     ]
   },
   "docker": {
-    "description": "",
+    "description": "Docker builds and runs isolated Linux or Windows containers from Dockerfiles or native dotnet publish /t:PublishContainer tooling. For ASP.NET Core, separate the SDK build stage from the lightweight aspnet runtime or chiseled image, and configure ASPNETCORE_HTTP_PORTS and non-root users explicitly.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Docker Roadmap",
-        "roadmapId": "skill-docker"
+        "kind": "official",
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/"
       },
       {
         "kind": "official",
-        "title": "Docker Official Get Started Guide",
-        "url": "https://docs.docker.com/get-started/"
+        "title": "Containerize an app with dotnet publish",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/docker/publish-as-container"
+      }
+    ]
+  },
+  "kubernetes": {
+    "description": "Kubernetes orchestrates containerized ASP.NET Core workloads with declarative Deployments, Services, Ingresses, ConfigMaps, and HorizontalPodAutoscalers. Expose dedicated /health/live and /health/ready endpoints using ASP.NET Core Health Checks and handle SIGTERM gracefully so rolling updates drain in-flight HTTP requests without errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Documentation",
+        "url": "https://kubernetes.io/docs/home/"
       },
       {
-        "kind": "docs",
-        "title": "Dockerfile Best Practices",
-        "url": "https://docs.docker.com/build/building/best-practices/"
+        "kind": "official",
+        "title": "Health checks in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/health-checks"
       }
     ]
   },
   "distributed-systems-actors": {
-    "description": "",
+    "description": "Distributed application frameworks and actor runtimes abstract service discovery, stateful concurrency, pub/sub, and resilient cross-service invocation across clusters. Tools like Orleans, Dapr, and Steeltoe let ASP.NET Core teams focus on domain logic instead of hand-rolling distributed coordination primitives.",
     "resources": [
       {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
+        "kind": "official",
+        "title": "Orleans overview - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Dapr Documentation",
+        "url": "https://docs.dapr.io/"
+      }
+    ]
+  },
+  "orleans": {
+    "description": "Microsoft Orleans implements the Virtual Actor model in .NET using stateful Grains that are automatically activated, placed across silos, and executed single-threaded without manual locks. It excels for multiplayer games, IoT digital twins, and high-concurrency stateful workflows hosted cleanly inside ASP.NET Core.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Orleans Documentation",
+        "url": "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+      }
+    ]
+  },
+  "steeltoe": {
+    "description": "Steeltoe brings cloud-native microservice patterns—such as Spring Cloud Config Server integration, Eureka or Consul service discovery, and management actuators—to .NET and ASP.NET Core. It is especially useful in polyglot enterprises running .NET services alongside Spring Boot workloads on Cloud Foundry or Kubernetes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Steeltoe Documentation",
+        "url": "https://steeltoe.io/"
+      }
+    ]
+  },
+  "dapr": {
+    "description": "Dapr (Distributed Application Runtime) uses a sidecar architecture to expose portable building blocks for state management, pub/sub, service invocation, secrets, and actors over HTTP or gRPC. ASP.NET Core apps consume these capabilities through Dapr.AspNetCore so swapping Redis for Cosmos DB or RabbitMQ for Kafka requires only component YAML changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dapr Documentation",
+        "url": "https://docs.dapr.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Dapr for .NET Developers - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/dapr-for-net-developers/"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "Continuous Integration and Continuous Delivery automate restoring, building, testing, security scanning, and deploying ASP.NET Core applications on every commit. Well-designed pipelines cache NuGet packages, run EF Core migration bundles safely, and promote immutable build artifacts across staging and production environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CI/CD with .NET - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/"
+      }
+    ]
+  },
+  "ci-cd-pipelines": {
+    "description": "A CI/CD pipeline encodes repeatable build, test, containerization, and release stages as versioned YAML files inside your repository. Structuring pipelines with fast PR validation gates, vulnerability checks (dotnet list package --vulnerable), and staged rollouts prevents broken builds from reaching users.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DevOps with .NET - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/"
+      }
+    ]
+  },
+  "github-actions": {
+    "description": "GitHub Actions automates .NET CI/CD directly inside GitHub repositories using YAML workflows in .github/workflows and actions like actions/setup-dotnet. Built-in NuGet caching, matrix builds across Linux and Windows runners, and OIDC cloud authentication eliminate long-lived deployment secrets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "official",
+        "title": "Building and testing .NET with GitHub Actions",
+        "url": "https://github.com/actions/setup-dotnet"
       }
     ]
   },
   "azure-pipelines": {
-    "description": "",
+    "description": "Azure Pipelines in Azure DevOps runs multi-stage YAML CI/CD workflows with native DotNetCoreCLI tasks, approval gates, deployment environments, and Azure Artifacts NuGet feeds. It integrates tightly with Azure App Service, AKS, and enterprise Active Directory governance policies.",
     "resources": [
       {
         "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        "title": "Azure Pipelines Documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/"
       },
       {
         "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
+        "title": "Build, test, and deploy .NET Core apps in Azure Pipelines",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/ecosystems/dotnet-core"
+      }
+    ]
+  },
+  "gitlab-ci-cd": {
+    "description": "GitLab CI/CD orchestrates builds, tests, container registry pushes, and deployments from a root .gitlab-ci.yml file executed on Docker-based GitLab Runners. Using official mcr.microsoft.com/dotnet/sdk images with JUnit test-report artifacts gives inline merge-request test feedback and automated security scanning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitLab CI/CD Documentation",
+        "url": "https://docs.gitlab.com/ee/ci/"
+      }
+    ]
+  },
+  "circle-ci": {
+    "description": "CircleCI runs containerized CI/CD workflows configured in .circleci/config.yml with parallel test splitting, workspace persistence, and reusable orbs. .NET teams use Microsoft SDK Docker images and NuGet directory caching to keep PR feedback loops fast across branches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CircleCI Documentation",
+        "url": "https://circleci.com/docs/"
+      }
+    ]
+  },
+  "design-architecture": {
+    "description": "Design and architecture practices shape how ASP.NET Core solutions organize domain logic, persistence, and API boundaries so codebases stay maintainable as teams grow. Selecting pragmatic patterns prevents both tangled big-ball-of-mud controllers and unnecessary over-engineering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Architect modern web applications with ASP.NET Core and Azure",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/"
+      }
+    ]
+  },
+  "software-design-and-architecture": {
+    "description": "Software architecture in .NET encompasses SOLID principles, Clean Architecture, Vertical Slice Architecture, CQRS, and Domain-Driven Design to isolate business rules from infrastructure details. Evaluate complexity honestly: start with clear module boundaries or vertical slices before splitting into microservices or heavy abstraction layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Common web application architectures - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures"
+      }
+    ]
+  },
+  "template-engines-frameworks": {
+    "description": "Beyond JSON APIs, the .NET ecosystem provides server-side template engines for rendering HTML, emails, and documents alongside full UI frameworks for web and cross-platform apps. Choosing between Razor, sandboxed text engines like Scriban or Fluid, Blazor, and .NET MAUI depends on interactivity and security boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core Blazor overview",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/"
+      }
+    ]
+  },
+  "template-engines": {
+    "description": "Template engines merge structured C# models with markup templates to generate HTML pages, transactional emails, invoices, or dynamic code. When templates are authored by end users rather than developers, prefer sandboxed engines like Scriban or Fluid over Razor to prevent arbitrary C# code execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Razor syntax reference for ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor"
       },
       {
         "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+        "title": "Scriban GitHub Repository",
+        "url": "https://github.com/scriban/scriban"
+      }
+    ]
+  },
+  "razor": {
+    "description": "Razor is ASP.NET Core's compiled markup syntax that embeds C# expressions directly inside HTML using @ directives with automatic HTML encoding to mitigate XSS. It powers MVC Views, Razor Pages, and Blazor components, compiling templates into fast .NET classes at build time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Razor syntax reference for ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor"
+      }
+    ]
+  },
+  "scriban": {
+    "description": "Scriban is a fast, lightweight .NET text templating language with Liquid compatibility, zero runtime compilation overhead, and configurable execution limits. It is well suited for rendering user-editable email templates, CMS blocks, and code generation safely without exposing full C# reflection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scriban GitHub Repository",
+        "url": "https://github.com/scriban/scriban"
+      }
+    ]
+  },
+  "fluid": {
+    "description": "Fluid is an open-source, high-performance Liquid template engine for .NET built for Orchard Core with strict member-access sandboxing via TemplateOptions.MemberAccessStrategy. Because untrusted templates can only access explicitly registered model properties, it is a safe choice for multi-tenant SaaS notifications and storefronts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Fluid GitHub Repository",
+        "url": "https://github.com/sebastienros/fluid"
+      }
+    ]
+  },
+  "frameworks": {
+    "description": "Full-stack .NET UI frameworks let C# teams build interactive web, mobile, and desktop clients while sharing DTOs, validation rules, and domain libraries with ASP.NET Core backends. Blazor targets browser experiences and .NET MAUI targets native devices, with Blazor Hybrid bridging both worlds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core Blazor overview",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/"
+      },
+      {
+        "kind": "official",
+        "title": "What is .NET MAUI? - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui"
+      }
+    ]
+  },
+  "blazor": {
+    "description": "Blazor is Microsoft's component-based web UI framework for building interactive apps in C# using static server rendering, interactive Server circuits over SignalR, or client-side WebAssembly. Sharing validation and domain models directly with ASP.NET Core simplifies full-stack development, though WebAssembly initial download size and Server circuit memory must be planned carefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ASP.NET Core Blazor documentation",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/"
+      }
+    ]
+  },
+  "net-maui": {
+    "description": ".NET MAUI (Multi-platform App UI) builds native Android, iOS, macOS, and Windows applications from a single C# and XAML codebase, or embeds Razor UI via Blazor Hybrid. Pairing .NET MAUI clients with ASP.NET Core APIs enables shared contracts and unified tooling across mobile and backend teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": ".NET MAUI Documentation - Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dotnet/maui/"
+      }
+    ]
+  },
+  "good-to-know-libraries": {
+    "description": "The mature .NET NuGet ecosystem provides battle-tested libraries for API documentation, validation, resilience, event sourcing, build automation, benchmarking, and distributed locks. Adopting well-maintained packages avoids reinventing subtle infrastructure logic while keeping ASP.NET Core services clean and reliable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NuGet Gallery - Official .NET Package Registry",
+        "url": "https://www.nuget.org/"
+      }
+    ]
+  },
+  "essential-libraries": {
+    "description": "Curated community and Microsoft-backed libraries address recurring backend concerns such as OpenAPI UIs, request validation, fault tolerance, and micro-benchmarking. Before adding any NuGet dependency, check its maintenance activity, license terms, and Native AOT compatibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NuGet Package Consumption Overview",
+        "url": "https://learn.microsoft.com/en-us/nuget/consume-packages/overview-and-workflow"
+      }
+    ]
+  },
+  "scalar": {
+    "description": "Scalar is a modern, open-source interactive OpenAPI documentation UI and API client that replaces legacy Swagger UI in .NET 9+ ASP.NET Core projects via Scalar.AspNetCore. It consumes Microsoft.AspNetCore.OpenApi documents directly via MapScalarApiReference, offering clean dark-mode docs and ready-to-run client code snippets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Scalar GitHub Repository",
+        "url": "https://github.com/scalar/scalar"
+      },
+      {
+        "kind": "official",
+        "title": "OpenAPI support in ASP.NET Core",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview"
+      }
+    ]
+  },
+  "mediatr": {
+    "description": "MediatR implements the in-process mediator pattern in .NET, routing IRequest commands, queries, and INotification events to decoupled handlers through IPipelineBehavior middleware. It pairs cleanly with CQRS and Vertical Slice Architecture in ASP.NET Core, though avoid wrapping trivial pass-through CRUD calls that add indirection without value.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MediatR GitHub Repository",
+        "url": "https://github.com/jbogard/MediatR"
+      }
+    ]
+  },
+  "fluentvalidation": {
+    "description": "FluentValidation defines strongly typed, testable validation rules in dedicated AbstractValidator<T> classes instead of cluttering DTOs with data annotation attributes. It supports conditional rules, async checks, custom error codes, and clean integration with Minimal API endpoint filters or MediatR validation pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "FluentValidation Documentation",
+        "url": "https://docs.fluentvalidation.net/en/latest/"
+      }
+    ]
+  },
+  "polly": {
+    "description": "Polly is the standard .NET resilience and transient-fault-handling library providing retries with exponential backoff, circuit breakers, timeouts, hedging, and rate limiters. In ASP.NET Core, Microsoft.Extensions.Http.Resilience wraps Polly v8 directly around IHttpClientFactory so outbound calls recover safely from transient network blips.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Polly GitHub Repository",
+        "url": "https://github.com/App-vNext/Polly"
+      },
+      {
+        "kind": "official",
+        "title": "Build resilient HTTP apps in .NET",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience"
+      }
+    ]
+  },
+  "marten": {
+    "description": "Marten turns PostgreSQL into a transactional .NET document database and full Event Store using PostgreSQL JSONB columns without requiring a separate NoSQL cluster. It supports inline and asynchronous projections, optimistic concurrency, and multi-tenancy, making CQRS and Event Sourcing pragmatic in ASP.NET Core.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Marten Documentation",
+        "url": "https://martendb.io/"
+      }
+    ]
+  },
+  "nuke": {
+    "description": "NUKE is a cross-platform .NET build automation system that lets you author build, test, pack, and release pipelines in strongly typed C# rather than fragile shell or YAML scripts. It provides full IDE refactoring, dependency-graph target execution, and automatic CI YAML generation for GitHub Actions and Azure Pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NUKE Build on GitHub",
+        "url": "https://github.com/nuke-build/nuke"
+      }
+    ]
+  },
+  "benchmark-net": {
+    "description": "BenchmarkDotNet is the standard .NET micro-benchmarking library that isolates JIT warm-up, runs statistical iterations, and reports execution time alongside exact Gen0/Gen1/Gen2 memory allocations via MemoryDiagnoser. Always run benchmarks in Release mode to measure real optimization gains instead of guessing with Stopwatch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BenchmarkDotNet Documentation",
+        "url": "https://benchmarkdotnet.org/"
+      }
+    ]
+  },
+  "distributed-lock": {
+    "description": "DistributedLock is a .NET library providing cross-process, cross-machine mutexes, reader-writer locks, and semaphores backed by SQL Server, PostgreSQL, Redis, Azure Blob Storage, or ZooKeeper. It prevents race conditions when multiple scaled ASP.NET Core pods run scheduled jobs or compete for shared external resources.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DistributedLock GitHub Repository",
+        "url": "https://github.com/madelson/DistributedLock"
       }
     ]
   }

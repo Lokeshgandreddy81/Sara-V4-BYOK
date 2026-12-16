@@ -1,231 +1,411 @@
 {
   "iam-account-hygiene-multi-factor-auth": {
-    "description": "",
+    "description": "Strong AWS identity hygiene starts with centralizing human access, requiring multi-factor authentication on every interactive sign-in, and eliminating static credentials wherever temporary tokens work. Auditing unused principals, access keys, and overly broad policies regularly shrinks the blast radius if an employee device or CI runner is compromised.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ]
+  },
+  "identity-baseline": {
+    "description": "An identity baseline defines the minimum security controls applied to every AWS account at creation, including root-user protection, strong password policies, centralized federation, and automated permission guardrails. Establishing this baseline via landing-zone templates ensures new workload accounts inherit consistent access controls from day one.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS IAM Resources & Best Practices",
+        "url": "https://aws.amazon.com/iam/resources/"
       }
     ]
   },
   "lock-away-root-account-with-hardware-mfa": {
-    "description": "",
+    "description": "The AWS account root user holds unrestricted privileges across billing, account closure, and IAM recovery, so it must never be used for routine administrative or application tasks. Protecting root sign-in with a phishing-resistant hardware FIDO2/U2F security key, removing any root access keys, and alerting on root login events prevents catastrophic account takeover.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
       }
     ]
   },
   "enforce-principle-of-least-privilege": {
-    "description": "",
+    "description": "Least privilege grants each IAM user, role, or workload only the specific API actions, target resource ARNs, and condition keys required to complete its job. Teams start with scoped permissions and continuously tighten policies using IAM Access Analyzer policy generation and CloudTrail activity logs rather than leaving wildcard AdministratorAccess attached.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "official",
+        "title": "AWS IAM Resources & Best Practices",
+        "url": "https://aws.amazon.com/iam/resources/"
       }
     ]
   },
   "prefer-iam-roles-over-long-lived-access-keys": {
-    "description": "",
+    "description": "IAM roles issue short-lived, automatically rotated STS session tokens to EC2 instances, ECS tasks, Lambda functions, and federated CI/CD pipelines via OIDC instead of storing permanent IAM access keys on disk or in environment variables. Eliminating static keys removes one of the most common sources of cloud breaches from leaked git commits or build logs.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "automate-credential-rotation-90-day-cycles": {
+    "description": "Where legacy integrations still require static IAM access keys, database passwords, or third-party API secrets, automating rotation on a 90-day or shorter schedule limits the exposure window of any undetected leak. Combining Secrets Manager rotation lambdas with automated IAM credential report checks ensures old keys are deactivated cleanly without service downtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS IAM Resources & Best Practices",
+        "url": "https://aws.amazon.com/iam/resources/"
       }
     ]
   },
   "service-control-policies-scps-with-aws-organizations": {
-    "description": "",
+    "description": "Service Control Policies attached to AWS Organizations organizational units set hard maximum permission boundaries across member accounts that even local account administrators cannot bypass. Security teams use SCPs to block disabling CloudTrail or GuardDuty, restrict deployments to approved AWS Regions, and prevent leaving the organization.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "What is AWS Organizations?",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Organizations Documentation",
+        "url": "https://docs.aws.amazon.com/organizations/"
       }
     ]
   },
   "use-aws-iam-identity-center-sso": {
-    "description": "",
+    "description": "AWS IAM Identity Center centralizes workforce single sign-on across all accounts in an AWS Organization, integrating with external identity providers like Okta or Entra ID via SAML and SCIM. Engineers authenticate once with corporate MFA and receive short-lived CLI and console session credentials mapped cleanly to role-based permission sets.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "AWS CLI SSO & IAM Identity Center Reference",
+        "url": "https://docs.aws.amazon.com/cli/latest/reference/sso/"
+      }
+    ]
+  },
+  "network-segmentation-firewalls": {
+    "description": "Layered VPC network segmentation isolates internet-facing load balancers from internal application tiers and databases using dedicated subnets, route tables, security groups, and edge firewalls. Limiting east-west and north-south paths contains lateral movement if a public service is ever exploited.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
       }
     ]
   },
   "delete-default-vpc-in-all-regions": {
-    "description": "",
+    "description": "Every AWS Region ships with a pre-configured default VPC whose subnets assign public IPv4 addresses automatically and route directly to an internet gateway. Deleting default VPCs in unused and active regions prevents accidental exposure of newly launched instances or databases on public internet endpoints.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      }
+    ]
+  },
+  "strict-public-vs-private-subnet-separation": {
+    "description": "Placing only ingress load balancers, bastion replacements, and NAT gateways in public subnets while keeping compute nodes, containers, and databases in private subnets with no direct internet-gateway route drastically reduces external attack surface. Private workloads reach AWS services privately through VPC endpoints without traversing the public internet.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
       }
     ]
   },
   "nat-gateways-in-multi-az-configuration": {
-    "description": "",
+    "description": "Deploying an independent NAT Gateway in each Availability Zone and pointing each AZ's private subnet route table to its local gateway eliminates single-AZ failure domains for outbound traffic. Localizing NAT traffic per zone also avoids cross-AZ data transfer charges that accumulate quickly under heavy API or package-download workloads.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      }
+    ]
+  },
+  "security-groups-minimal-whitelisted-ports": {
+    "description": "Security groups act as stateful instance-level firewalls that deny all inbound traffic by default, so rules should reference upstream security group IDs rather than broad CIDR ranges like 0.0.0.0/0. Restricting administrative ports like SSH and RDP—or removing them completely in favor of SSM Session Manager—blocks automated internet scanners and brute-force attacks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
       }
     ]
   },
   "vpc-flow-logs-enabled-for-security-forensics": {
-    "description": "",
+    "description": "VPC Flow Logs capture metadata about accepted and rejected IP traffic across network interfaces, subnets, or entire VPCs without adding latency to packet forwarding. Streaming flow logs to S3 or CloudWatch Logs gives incident responders forensic visibility into port scans, data exfiltration attempts, and misconfigured security-group rules.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
       }
     ]
   },
   "aws-waf-shield-for-api-protection": {
-    "description": "",
+    "description": "AWS WAF inspects Layer 7 HTTP requests at CloudFront, Application Load Balancers, and API Gateway to block SQL injection, cross-site scripting, abusive bots, and high-rate credential stuffing using managed and custom rule groups. Pairing WAF with AWS Shield adds automatic Layer 3 and Layer 4 volumetric DDoS mitigation at the AWS edge.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "AWS WAF Documentation",
+        "url": "https://docs.aws.amazon.com/waf/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS WAF Overview",
+        "url": "https://aws.amazon.com/documentation-overview/waf/"
       }
     ]
   },
   "s3-bucket-security-lifecycle": {
-    "description": "",
+    "description": "Hardening Amazon S3 combines account-wide public-access blocks, default encryption, TLS-only transport policies, versioning, and automated lifecycle transitions. Treating every bucket as private by default and archiving aging objects to lower-cost tiers protects sensitive data while keeping long-term storage bills predictable.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Amazon S3 Documentation",
+        "url": "https://docs.aws.amazon.com/s3/"
       }
     ]
   },
   "enable-s3-block-public-access-account-wide": {
-    "description": "",
+    "description": "Account-level S3 Block Public Access overrides individual bucket ACLs and bucket policies to guarantee that no bucket in the account can accidentally expose objects to the public internet. Enabling all four block settings at the account level—and protecting them via SCP—prevents misconfigured Terraform modules or console clicks from causing data leaks.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "What is Amazon S3? (User Guide)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       }
     ]
   },
   "server-side-encryption-with-kms-sse-kms": {
-    "description": "",
+    "description": "Configuring S3 buckets with customer-managed AWS KMS keys (SSE-KMS) adds cryptographic separation of duties, key rotation policies, and per-decrypt CloudTrail audit logs on top of default encryption at rest. Enabling S3 Bucket Keys reduces KMS API request volume and cost by generating short-lived bucket-level data keys.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "What is Amazon S3? (User Guide)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ]
+  },
+  "enforce-https-only-via-aws-securetransport-policy": {
+    "description": "Attaching a bucket policy statement that explicitly denies any S3 API action when the aws:SecureTransport condition key evaluates to false guarantees that all uploads and downloads occur over encrypted TLS connections. This guardrail catches misconfigured clients or legacy SDKs attempting plaintext HTTP requests before data crosses the wire.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon S3 Documentation",
+        "url": "https://docs.aws.amazon.com/s3/"
       }
     ]
   },
   "s3-versioning-mfa-delete-protection": {
-    "description": "",
+    "description": "S3 Versioning retains every historical version of an object so accidental overwrites or malicious deletions can be reversed immediately by restoring a previous version ID. Adding MFA Delete on critical backup or audit buckets requires hardware MFA authentication from the root user before any object version can be permanently purged.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "What is Amazon S3? (User Guide)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       }
     ]
   },
   "lifecycle-policies-glacier-instant-retrieval-for-cost-saving": {
-    "description": "",
+    "description": "S3 Lifecycle rules automatically transition infrequently accessed datasets to Standard-IA or Glacier Instant Retrieval after a defined age and expire incomplete multipart uploads or obsolete log archives. Using Glacier Instant Retrieval cuts storage costs dramatically for archival records that still need millisecond retrieval during compliance audits or customer lookups.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Amazon S3 Documentation",
+        "url": "https://docs.aws.amazon.com/s3/"
       }
     ]
   },
   "s3-object-lock-for-worm-compliance": {
-    "description": "",
+    "description": "S3 Object Lock enforces write-once-read-many (WORM) immutability so stored backups, financial records, or security logs cannot be overwritten or deleted until a fixed retention period expires or a legal hold is lifted. Compliance mode prevents even the AWS account root user from removing protected objects, providing strong defense against ransomware.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "What is Amazon S3? (User Guide)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ]
+  },
+  "compute-resilience-database-failover": {
+    "description": "Resilient AWS workloads distribute stateless compute across multiple Availability Zones, harden runtime images and metadata access, and back stateful databases with automated failover and continuous backups. Designing for automatic node replacement and tested recovery points keeps services available through hardware faults and zone disruptions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Overview",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
+      }
+    ]
+  },
+  "auto-scaling-groups-spanning-3-availability-zones": {
+    "description": "Spreading EC2 Auto Scaling Groups across three Availability Zones absorbs the loss of an entire zone while maintaining headroom with lower over-provisioning overhead than a two-AZ layout. Target-tracking scaling policies and ELB health checks automatically replace unhealthy instances and adjust fleet size as demand fluctuates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
       }
     ]
   },
   "enforce-imdsv2-on-all-ec2-instances": {
-    "description": "",
+    "description": "Instance Metadata Service Version 2 (IMDSv2) requires a session-oriented PUT request with a time-limited token and hop-limit enforcement before returning IAM role credentials from 169.254.169.254. Setting HttpTokens to required across launch templates and existing instances blocks server-side request forgery (SSRF) attacks from stealing instance credentials.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Configure EC2 Instance Metadata Service (IMDSv2)",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html"
+      },
+      {
+        "kind": "article",
+        "title": "Disable IMDSv1 Across AWS Infrastructure",
+        "url": "https://aws.amazon.com/blogs/security/get-the-full-benefits-of-imdsv2-and-disable-imdsv1-across-your-aws-infrastructure/"
+      }
+    ]
+  },
+  "use-distroless-scanned-ecr-container-images": {
+    "description": "Packaging applications in minimal distroless container images removes shells, package managers, and unused OS libraries that attackers exploit after gaining code execution. Pushing immutable image tags to Amazon ECR with continuous Inspector vulnerability scanning catches critical CVEs in OS and language packages before deployment.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon ECR Documentation",
+        "url": "https://docs.aws.amazon.com/ecr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon ECR API Reference",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/APIReference/Welcome.html"
       }
     ]
   },
   "rds-multi-az-automated-replication": {
-    "description": "",
+    "description": "Amazon RDS Multi-AZ deployments synchronously replicate database writes to a standby instance in a separate Availability Zone and handle automatic DNS failover within roughly a minute if the primary fails or undergoes patching. Keeping the standby hot protects transactional applications against single-AZ outages without requiring manual intervention.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Amazon RDS and Aurora Documentation",
+        "url": "https://docs.aws.amazon.com/rds/"
+      }
+    ]
+  },
+  "point-in-time-recovery-pitr-for-dynamodb-rds": {
+    "description": "Point-in-Time Recovery continuously archives database transaction logs or DynamoDB change streams so operators can restore a table or cluster to any specific second within the retention window. PITR safeguards teams against accidental bulk deletes, faulty schema migrations, or corrupt application writes that synchronous replication alone would mirror to standbys.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon RDS and Aurora Documentation",
+        "url": "https://docs.aws.amazon.com/rds/"
+      }
+    ]
+  },
+  "read-replicas-to-offload-read-heavy-workloads": {
+    "description": "RDS and Aurora Read Replicas asynchronously replicate committed changes from the primary database to one or more read-only nodes, letting analytics queries, reporting jobs, and high-traffic read endpoints scale independently of write throughput. Placing replicas in separate regions can also cut read latency for global users and accelerate cross-region disaster recovery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon RDS and Aurora Documentation",
+        "url": "https://docs.aws.amazon.com/rds/"
       }
     ]
   },
   "observability-finops-governance": {
-    "description": "",
+    "description": "Mature AWS operations pair centralized audit logging, automated threat detection, and synthetic availability checks with proactive FinOps budgets and commitment discounts. Unified visibility across security posture, application health, and unit cloud cost ensures teams catch incidents and runaway spend before they escalate.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "official",
+        "title": "AWS Well-Architected Overview",
+        "url": "https://aws.amazon.com/architecture/well-architected/"
       }
     ]
   },
   "cloudtrail-multi-region-log-delivery": {
-    "description": "",
+    "description": "An organization-wide, multi-region AWS CloudTrail trail records management and data API calls across every active and unused region into a central, immutable log-archive S3 bucket with log-file integrity validation enabled. Multi-region coverage guarantees attackers cannot hide unauthorized resource creation by spinning up instances in an unmonitored region.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "AWS CloudTrail Documentation",
+        "url": "https://docs.aws.amazon.com/cloudtrail/"
+      },
+      {
+        "kind": "docs",
+        "title": "What Is AWS CloudTrail? (User Guide)",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
       }
     ]
   },
   "amazon-guardduty-continuous-threat-detection": {
-    "description": "",
+    "description": "Amazon GuardDuty continuously analyzes CloudTrail events, VPC Flow Logs, DNS queries, S3 data access, and Kubernetes audit logs using threat intelligence and anomaly models to flag compromised credentials, crypto-mining, or suspicious exfiltration. Enabling GuardDuty across every account in AWS Organizations with a delegated security administrator centralizes triage without deploying agents.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Amazon GuardDuty Documentation",
+        "url": "https://docs.aws.amazon.com/guardduty/"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon GuardDuty Overview",
+        "url": "https://aws.amazon.com/documentation-overview/guardduty/"
       }
     ]
   },
   "aws-security-hub-cis-benchmark-scoring": {
-    "description": "",
+    "description": "AWS Security Hub aggregates findings from GuardDuty, Inspector, IAM Access Analyzer, and AWS Config while running automated compliance checks against standards like the CIS AWS Foundations Benchmark and AWS Foundational Security Best Practices. Tracking compliance scores across accounts prioritizes high-severity misconfigurations and supports automated EventBridge remediation.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "AWS Security Hub Documentation",
+        "url": "https://docs.aws.amazon.com/securityhub/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Security Hub Overview",
+        "url": "https://aws.amazon.com/documentation-overview/security-hub/"
       }
     ]
   },
   "aws-budgets-cost-anomaly-detection-alerts": {
-    "description": "",
+    "description": "AWS Budgets triggers email, SNS, or Slack alerts when actual or forecasted spend crosses defined thresholds, and can even execute automated budget actions to restrict runaway accounts. Combining fixed budgets with AWS Cost Anomaly Detection catches sudden spikes from infinite Lambda loops, misconfigured NAT gateways, or unintended GPU launches within hours.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated AWS Roadmap",
-        "roadmapId": "skill-aws"
+        "kind": "docs",
+        "title": "Managing Costs with AWS Budgets",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Creating a Budget (AWS Cost Management)",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html"
+      }
+    ]
+  },
+  "compute-savings-plans-reserved-instances": {
+    "description": "Compute Savings Plans exchange a one- or three-year hourly spend commitment for steep discounts across EC2, Fargate, and Lambda regardless of instance family, operating system, or Region, while Reserved Instances offer deep savings on steady-state RDS or EC2 capacity. Right-sizing workloads first ensures commitments cover genuine baseline usage without locking in waste.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Savings Plans Overview",
+        "url": "https://aws.amazon.com/savingsplans/"
+      }
+    ]
+  },
+  "cloudwatch-synthetic-canaries-for-api-health": {
+    "description": "CloudWatch Synthetics runs configurable headless scripts on a fixed schedule to probe critical API endpoints, authentication flows, and checkout paths from outside the cluster, even when real user traffic is low. Alerting on canary latency regressions, TLS certificate expiry, or broken response payloads surfaces customer-facing outages before support tickets arrive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
       }
     ]
   }

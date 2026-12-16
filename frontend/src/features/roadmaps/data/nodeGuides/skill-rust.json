@@ -3328,5 +3328,80 @@
         "url": "https://doc.rust-lang.org/nomicon/ffi.html"
       }
     ]
+  },
+  "async-i-o-tcp-sockets-timers": {
+    "description": "Tokio supplies non-blocking networking primitives such as TcpListener, TcpStream, UdpSocket, and high-resolution timers built on OS event notification APIs like epoll, kqueue, and IOCP. Tasks yield cleanly at await points while waiting for sockets or deadlines, letting a small pool of worker threads serve tens of thousands of concurrent network connections. Pairing timeouts with select macros keeps network services resilient against stalled peers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tokio Asynchronous Runtime",
+        "url": "https://tokio.rs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Tokio Crate API Documentation",
+        "url": "https://docs.rs/tokio"
+      }
+    ]
+  },
+  "testing-code-quality": {
+    "description": "Rust ships with a built-in test harness via cargo test that runs unit tests inside module blocks, integration tests under tests/, and executable documentation examples. Combining automated tests with rustfmt for uniform formatting and Clippy for hundreds of idiomatic and correctness lints catches subtle bugs, unnecessary clones, and API misuse before code ever merges.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How to Write Tests (The Rust Book)",
+        "url": "https://doc.rust-lang.org/book/ch11-01-writing-tests.html"
+      },
+      {
+        "kind": "official",
+        "title": "Rust Clippy Linter (GitHub)",
+        "url": "https://github.com/rust-lang/rust-clippy"
+      }
+    ]
+  },
+  "sqlx-compile-time-checked-sql-queries": {
+    "description": "SQLx is a pure-Rust asynchronous SQL toolkit for PostgreSQL, MySQL, and SQLite that validates raw SQL syntax, parameter types, and returned column types against a live database or offline metadata cache at compile time. Because it avoids a heavy ORM DSL, developers write standard SQL while still getting compile-time guarantees that schema drift or typos will fail the build instead of failing in production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SQLx Crate Documentation (Docs.rs)",
+        "url": "https://docs.rs/sqlx/latest/sqlx/"
+      }
+    ]
+  },
+  "clap-command-line-argument-parser": {
+    "description": "Clap is the standard command-line argument parser in Rust, offering both a concise derive macro API on strongly typed structs and a programmatic builder API. It automatically generates formatted help menus, version flags, typo suggestions, value validation, subcommands, and shell completion scripts with minimal boilerplate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Clap Crate Documentation (Docs.rs)",
+        "url": "https://docs.rs/clap/latest/clap/"
+      }
+    ]
+  },
+  "tracing-structured-logging": {
+    "description": "The tracing crate instruments Rust applications with structured key-value events and hierarchical spans that track execution across synchronous calls and async task boundaries. By decoupling instrumentation from output subscribers, teams can emit human-readable local logs, JSON log streams, or OpenTelemetry distributed traces from the same macros without rewriting application code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tracing Crate Documentation (Docs.rs)",
+        "url": "https://docs.rs/tracing"
+      },
+      {
+        "kind": "official",
+        "title": "Tokio Tracing Repository (GitHub)",
+        "url": "https://github.com/tokio-rs/tracing"
+      }
+    ]
+  },
+  "pyo3-rust-extensions-for-python": {
+    "description": "PyO3 provides safe Rust bindings to the Python interpreter, letting engineers expose high-performance Rust functions and classes as native Python extension modules or embed Python inside a Rust binary. Paired with maturin for wheel packaging, teams accelerate CPU-bound parsing, cryptography, and data-processing workloads while keeping ergonomic Python APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyO3 Rust Bindings for Python (GitHub)",
+        "url": "https://github.com/pyo3/pyo3"
+      }
+    ]
   }
 }

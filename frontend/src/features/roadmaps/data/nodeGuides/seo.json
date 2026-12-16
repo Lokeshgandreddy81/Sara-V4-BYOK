@@ -1,171 +1,1476 @@
 {
-  "lexical-vs-vector-semantic-search": {
-    "description": "",
+  "how-search-engines-work": {
+    "description": "Search engines discover public URLs via crawlers, parse and store rendered page content in an inverted index, and rank eligible documents when a query arrives. Understanding each stage helps you isolate whether a visibility drop stems from blocked crawling, duplicate canonicalization, or weak relevance.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
+        "kind": "docs",
+        "title": "In-Depth Guide to How Google Search Works",
+        "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      }
+    ]
+  },
+  "crawling-indexing-serving": {
+    "description": "Crawling fetches raw HTML and linked assets, indexing normalizes text, canonicals, and structured data into searchable shards, and serving scores candidates by query intent, location, and quality. A page can be crawled yet never indexed if it is thin, duplicate, or marked noindex.",
+    "resources": [
       {
         "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
+        "title": "In-Depth Guide to How Google Search Works",
+        "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      }
+    ]
+  },
+  "googlebot-crawling-mechanics": {
+    "description": "Googlebot Smartphone is the primary crawler that follows HTML anchor links and XML sitemaps, obeys robots.txt rules, respects HTTP caching headers like ETag and If-Modified-Since, and queues JavaScript-heavy pages for headless Chromium rendering. Verifying reverse DNS and user-agent strings distinguishes real Googlebot from scrapers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Crawler (User Agent) Overview",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers"
       },
       {
         "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
+        "title": "What Is Googlebot? How Google's Web Crawler Works",
+        "url": "https://www.semrush.com/blog/googlebot/"
+      }
+    ]
+  },
+  "document-parsing-the-indexing-pipeline": {
+    "description": "During indexing, search engines tokenize visible DOM text, evaluate title and heading elements, cluster near-duplicate URLs to pick one canonical representative, and extract entities and structured data. Content hidden behind unrendered scripts, canvas drawings, or CSS content properties can be missed entirely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Guide for Web Developers",
+        "url": "https://developers.google.com/search/docs/fundamentals/get-started-developers"
+      }
+    ]
+  },
+  "ranking-signals-relevance-scoring": {
+    "description": "Automated ranking systems weigh topical relevance, content originality, link and brand authority, page experience, freshness, and searcher context like language and city. No single tweak overrides poor utility: strong signals reinforce each other when a page satisfies the query cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "In-Depth Guide to How Google Search Works",
+        "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      }
+    ]
+  },
+  "crawl-budget-server-efficiency": {
+    "description": "Crawl budget reflects the balance between a site's crawl capacity limit—governed by server latency and 5xx error rates—and crawl demand driven by page popularity and update frequency. On large sites, eliminating duplicate URLs, redirect chains, and soft 404s keeps bots focused on revenue-generating pages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Crawl Budget Management",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
+      }
+    ]
+  },
+  "search-intent-serp-features": {
+    "description": "Modern search result pages mix organic blue links with featured snippets, People Also Ask boxes, local map packs, product carousels, and AI summaries based on inferred user intent. Inspecting the live SERP before writing tells you what content format and depth actually compete.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "How Google Search Works",
+        "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      }
+    ]
+  },
+  "intent-informational-transactional-navigational": {
+    "description": "Search queries typically fall into informational (seeking an explanation), navigational (reaching a specific brand or login page), commercial investigation (comparing options), or transactional (ready to buy). Matching page type—guide, comparison table, or product page—to the dominant SERP intent avoids ranking mismatches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Keyword Research",
+        "url": "https://www.semrush.com/blog/category/seo/keyword-research/"
+      }
+    ]
+  },
+  "rich-snippets-people-also-ask-paa": {
+    "description": "Rich snippets enhance listings with star ratings, prices, or breadcrumbs via structured data, while Featured Snippets and People Also Ask accordions extract concise direct answers from page copy. Structuring clear question headings followed by tight 40-to-60-word answers improves extraction eligibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Featured Snippets and Your Website",
+        "url": "https://developers.google.com/search/docs/appearance/featured-snippets"
+      }
+    ]
+  },
+  "knowledge-panels-entity-recognition": {
+    "description": "Knowledge Panels summarize recognized entities—brands, authors, places, and products—by reconciling structured facts from official sites, Wikidata, Wikipedia, and verified profiles. Clear entity disambiguation and consistent cross-web citations help search engines associate your brand with its core topics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikidata: Introduction",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Introduction"
+      }
+    ]
+  },
+  "local-pack-map-results": {
+    "description": "Queries with geographic intent trigger the local 3-pack map unit powered by proximity to the searcher, category relevance, and prominence signals like review volume and local citations. Maintaining an accurate Google Business Profile and localized service pages drives calls and foot traffic directly from the SERP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Business Profile Help",
+        "url": "https://support.google.com/business/?hl=en"
+      }
+    ]
+  },
+  "ai-overviews-answer-engines": {
+    "description": "Generative search interfaces synthesize answers from multiple retrieved web passages before showing traditional links, shifting visibility from pure click volume to authoritative citation share. Optimizing for both classic rankings and AI grounding requires clear factual structure, crawlable text, and credible brand attribution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Latest Google Search Documentation Updates",
+        "url": "https://developers.google.com/search/updates"
+      }
+    ]
+  },
+  "ai-search-paradigms": {
+    "description": "Traditional search returns ranked documents for users to open and synthesize, whereas AI search runs multi-step retrieval and generates a unified answer with inline source citations. Pages that provide unambiguous claims, verifiable statistics, and self-contained passages get selected far more often than vague prose.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Latest Google Search Documentation Updates",
+        "url": "https://developers.google.com/search/updates"
+      }
+    ]
+  },
+  "google-ai-overviews-sge": {
+    "description": "Google AI Overviews appear above organic listings on complex informational and comparison queries, grounding synthesized summaries in web pages indexed by standard Search systems. Following core technical crawlability, people-first content standards, and clear heading structure keeps pages eligible without requiring separate special markup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Updates & AI Features",
+        "url": "https://developers.google.com/search/updates"
+      }
+    ]
+  },
+  "chatgpt-search-perplexity-claude": {
+    "description": "Standalone answer engines like ChatGPT Search, Perplexity, and Claude combine live web search indexes with LLM synthesis and inline domain citations. Reviewing robots.txt policies for search crawlers versus training bots and exposing server-rendered HTML ensures these engines can accurately retrieve and credit your pages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create and Submit a robots.txt File",
+        "url": "https://developers.google.com/crawling/docs/robots-txt/create-robots-txt"
+      }
+    ]
+  },
+  "lexical-vs-vector-semantic-search": {
+    "description": "Lexical retrieval matches exact terms and stems using algorithms like BM25, while dense vector search embeds queries and passages into semantic space to match conceptual meaning even with different phrasing. Hybrid retrieval combines both, rewarding pages that cover clear domain terminology alongside natural explanatory language.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "In-Depth Guide to How Google Search Works",
+        "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
       }
     ]
   },
   "retrieval-augmented-generation-rag": {
-    "description": "",
+    "description": "Answer engines rely on Retrieval-Augmented Generation to fetch top-ranked chunks from a search index and feed them into an LLM prompt as grounding context. Clean semantic chunking—descriptive H2/H3 sections, self-contained paragraphs, and explicit entity names—prevents your facts from losing context when sliced.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
+        "kind": "docs",
+        "title": "SEO Guide for Web Developers",
+        "url": "https://developers.google.com/search/docs/fundamentals/get-started-developers"
+      }
+    ]
+  },
+  "query-fan-out-multi-step-expansion": {
+    "description": "When answering broad or multi-part questions, AI search systems decompose a prompt into several parallel sub-queries—pricing, pros and cons, compatibility, and alternatives—before synthesizing a response. Comprehensive pages that address adjacent sub-questions in well-labeled sections capture citations across multiple fan-out branches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Topic Clusters for SEO",
+        "url": "https://www.semrush.com/blog/topic-clusters/"
+      }
+    ]
+  },
+  "geo-optimization-strategies": {
+    "description": "Generative Engine Optimization focuses on making authoritative facts easy for retrieval systems to extract, verify, and cite accurately. Prioritizing primary data, scannable summaries, structured markup, and third-party brand corroboration improves citation frequency without degrading human readability.",
+    "resources": [
       {
         "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
+        "title": "Creating Helpful, Reliable, People-First Content",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      }
+    ]
+  },
+  "direct-answer-formats-summary-blocks": {
+    "description": "Opening key sections with a direct, self-contained 2-to-3-sentence answer before expanding into nuance helps both hurried readers and automated passage extractors. Avoiding throat-clearing introductions and placing clear definitions right under question headings raises featured-snippet and AI-citation rates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Featured Snippets and Your Website",
+        "url": "https://developers.google.com/search/docs/appearance/featured-snippets"
+      }
+    ]
+  },
+  "data-tables-scannable-bullet-points": {
+    "description": "Native HTML tables with proper thead, th, and td elements—plus concise parallel bullet lists—expose structured comparisons that search engines and RAG parsers extract cleanly. Avoid embedding comparison matrices as flat PNG screenshots where crawlers cannot read cell values.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "information-gain-primary-research": {
+    "description": "Pages that merely paraphrase top-ranking summaries offer zero incremental value for ranking systems or answer engines deciding which source to cite. Publishing original benchmarks, empirical surveys, firsthand test measurements, or unique engineering case studies creates information gain that competitors cannot easily replicate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Helpful, Reliable, People-First Content",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      }
+    ]
+  },
+  "brand-salience-entity-association": {
+    "description": "Search engines and LLMs learn what a brand is known for by observing consistent co-occurrence of its name with specific product categories across independent publications, forums, and reviews. Building genuine category associations through digital PR and community presence lifts both branded queries and unbranded AI recommendations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Building for SEO",
+        "url": "https://www.semrush.com/blog/link-building/"
+      }
+    ]
+  },
+  "tracking-ai-citations-answer-share": {
+    "description": "Measuring generative search visibility goes beyond average blue-link position to track how often your domain is cited, linked, or recommended across representative prompt sets. Combining Search Console query trends, referral traffic segments from AI engines, and periodic prompt audits reveals where citation share is growing or slipping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Latest Google Search Documentation Updates",
+        "url": "https://developers.google.com/search/updates"
+      }
+    ]
+  },
+  "site-architecture-url-design": {
+    "description": "Logical site architecture organizes pages into intuitive topic hierarchies so both users and crawlers discover deep content quickly and understand parent-child relationships. Clean URL patterns and intentional internal linking distribute link equity evenly while preventing orphan pages and crawl traps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Overview of Crawling and Indexing Topics",
+        "url": "https://developers.google.com/search/docs/crawling-indexing"
+      }
+    ]
+  },
+  "url-structure-taxonomy": {
+    "description": "Grouping related pages under consistent directory prefixes like /docs/ or /guides/ signals topical structure and simplifies analytics segmentation and Search Console filtering. Plan taxonomy early because frequent URL restructures require permanent redirects and risk temporary ranking volatility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "flat-architecture-max-3-clicks-to-content": {
+    "description": "Keeping high-priority pages within roughly three clicks of the homepage ensures crawlers reach them frequently and internal PageRank flows efficiently without dissipating through deep pagination. Use category hubs, related-link modules, and HTML navigation menus to prevent valuable pages from becoming buried orphans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Link Best Practices for Google",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      }
+    ]
+  },
+  "clean-human-readable-url-slugs": {
+    "description": "Descriptive, lowercase, hyphen-separated slugs like /guides/technical-seo-audit communicate page subject matter to users and crawlers far better than opaque numeric IDs or session parameters. Keep slugs concise, avoid underscores, and omit fragile dates or years unless the page is strictly time-bound news.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "internal-linking-contextual-anchor-text": {
+    "description": "Crawlable HTML <a href> links with concise, descriptive anchor text tell search engines which pages matter most and what topics each target URL covers. Replacing generic phrases like 'click here' or 'read more' with natural topical anchors improves both user navigation and semantic clarity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Link Best Practices for Google",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      }
+    ]
+  },
+  "breadcrumb-hierarchies": {
+    "description": "Breadcrumb trails display a page's exact path from the homepage through parent categories, giving visitors effortless upward navigation and reinforcing internal links to hub pages. Pairing visible breadcrumbs with BreadcrumbList JSON-LD lets search engines display clean category paths in SERP snippets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema.org: BreadcrumbList",
+        "url": "https://schema.org/BreadcrumbList"
+      }
+    ]
+  },
+  "indexing-controls-directives": {
+    "description": "Managing what search engines crawl versus what they index requires combining sitemaps, robots.txt, canonical tags, and robots meta directives without sending contradictory signals. Misconfigured rules—like blocking a URL in robots.txt while expecting Google to read its noindex tag—are a classic cause of index bloat.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Overview of Crawling and Indexing Topics",
+        "url": "https://developers.google.com/search/docs/crawling-indexing"
+      }
+    ]
+  },
+  "xml-sitemaps-sitemap-indexes": {
+    "description": "XML sitemaps list canonical, indexable 200-status URLs along with accurate lastmod timestamps so crawlers discover new and updated pages promptly. Each sitemap file is capped at 50,000 URLs or 50 MB uncompressed, above which you split files and reference them from a parent sitemap index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Build and Submit a Sitemap",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+      }
+    ]
+  },
+  "robots-txt-crawl-rules": {
+    "description": "Placed at the root of each host, robots.txt instructs compliant crawlers which path prefixes to skip or allow so bots do not waste capacity on internal search results, cart URLs, or staging paths. Remember that robots.txt controls crawling, not indexing—a disallowed URL linked externally can still appear without a snippet.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create and Submit a robots.txt File",
+        "url": "https://developers.google.com/crawling/docs/robots-txt/create-robots-txt"
+      }
+    ]
+  },
+  "canonical-tags-rel-canonical": {
+    "description": "The <link rel='canonical'> element (or Link HTTP header) tells search engines which single URL is the authoritative version when tracking parameters, print views, or syndication create duplicate pages. Use absolute HTTPS URLs, include self-referencing canonicals, and keep internal links and sitemaps aligned with the chosen canonical.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "How to Specify a Canonical with rel=\"canonical\"",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      }
+    ]
+  },
+  "pagination-infinite-scroll-handling": {
+    "description": "Paginated category lists should expose distinct crawlable URLs (such as ?page=2) linked sequentially with standard anchor tags, each with its own self-referencing canonical rather than pointing all pages back to page 1. Sites using infinite scroll should pair it with paginated URL fallbacks and History API updates so crawlers can reach every item.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Pagination Best Practices for Google",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
+      }
+    ]
+  },
+  "faceted-navigation-url-parameters": {
+    "description": "Multi-select ecommerce filters for color, size, brand, and sort order can generate millions of near-duplicate URL combinations that exhaust crawl budget. Block low-value parameter combinations via robots.txt or nofollow, standardize parameter ordering, and return HTTP 404 for empty filter results.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Crawling of Faceted Navigation URLs",
+        "url": "https://developers.google.com/crawling/docs/faceted-navigation"
+      }
+    ]
+  },
+  "core-web-vitals-rendering": {
+    "description": "Fast loading, responsive interactions, visual stability, and clean HTML rendering improve both user conversion rates and search engine page-experience signals. Auditing real-user telemetry alongside server delivery ensures JavaScript frameworks do not hide content or stall mobile browsers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Learn Core Web Vitals",
+        "url": "https://web.dev/explore/learn-core-web-vitals"
+      }
+    ]
+  },
+  "core-web-vitals-cwv": {
+    "description": "Core Web Vitals measure three real-world UX dimensions at the 75th percentile of mobile and desktop page loads: loading speed (LCP), input responsiveness (INP), and visual stability (CLS). Passing all three thresholds ensures your site meets Google's page-experience baseline without chasing vanity lab scores.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Web Vitals Overview",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  "largest-contentful-paint-lcp-2-5s": {
+    "description": "Largest Contentful Paint measures when the main hero image or headline block becomes visible in the viewport, targeting 2.5 seconds or less. Improve LCP by reducing TTFB, delivering the hero image in initial HTML with fetchpriority='high' (never lazy-loaded), and serving compressed WebP or AVIF assets via CDN.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Largest Contentful Paint (LCP)",
+        "url": "https://web.dev/articles/lcp"
       },
       {
         "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
+        "title": "Optimize Largest Contentful Paint",
+        "url": "https://web.dev/articles/optimize-lcp"
+      }
+    ]
+  },
+  "interaction-to-next-paint-inp-200ms": {
+    "description": "Interaction to Next Paint replaced FID to measure responsiveness across all clicks, taps, and key presses throughout a visit, aiming for 200 milliseconds or less. Lower INP by breaking up long main-thread JavaScript tasks, deferring heavy third-party tags, and minimizing DOM size during hydration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Interaction to Next Paint (INP)",
+        "url": "https://web.dev/articles/inp"
+      }
+    ]
+  },
+  "cumulative-layout-shift-cls-0-1": {
+    "description": "Cumulative Layout Shift quantifies unexpected movement of visible elements as assets load, with 0.1 or lower considered good. Prevent shifts by declaring explicit width and height or CSS aspect-ratio on images and ad slots, reserving space for banners, and avoiding web-font swaps that resize text blocks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cumulative Layout Shift (CLS)",
+        "url": "https://web.dev/articles/cls"
+      }
+    ]
+  },
+  "pagespeed-insights-chrome-ux-report-crux": {
+    "description": "PageSpeed Insights combines 28-day field data from real Chrome users (CrUX) with synthetic Lighthouse lab diagnostics on a single report. Always prioritize CrUX field metrics to judge real ranking and user impact, then use Lighthouse waterfalls to pinpoint specific render-blocking scripts or unoptimized images.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Why is CrUX Data Different from RUM Data?",
+        "url": "https://web.dev/articles/crux-and-rum-differences"
+      },
+      {
+        "kind": "docs",
+        "title": "Web Vitals Overview",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  "rendering-server-performance": {
+    "description": "How a server delivers initial HTML directly affects crawl efficiency, TTFB, and whether search engines index your primary copy immediately or wait in a deferred JavaScript rendering queue. Balancing caching, edge CDNs, and server-side rendering keeps both bots and mobile users on slow networks happy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Optimize Largest Contentful Paint",
+        "url": "https://web.dev/articles/optimize-lcp"
+      }
+    ]
+  },
+  "server-side-rendering-ssr-ssg": {
+    "description": "Server-Side Rendering generates complete HTML on each request while Static Site Generation pre-builds HTML at deploy time for instant CDN delivery. Both guarantee that crawlers receive full text, meta tags, canonicals, and internal links in the very first HTTP response without executing client-side JavaScript.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Guide for Web Developers",
+        "url": "https://developers.google.com/search/docs/fundamentals/get-started-developers"
+      }
+    ]
+  },
+  "client-side-rendering-csr-hydration-pitfalls": {
+    "description": "Pure Client-Side Rendering ships an empty HTML shell that relies on browser JavaScript to fetch data and inject content, risking delayed indexing, missed links if APIs fail, and poor LCP or INP during heavy hydration. Always verify rendered DOM output in Search Console's URL Inspection live test.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Guide for Web Developers",
+        "url": "https://developers.google.com/search/docs/fundamentals/get-started-developers"
+      }
+    ]
+  },
+  "mobile-first-indexing-responsive-viewports": {
+    "description": "Google predominantly crawls and indexes the mobile version of every site, meaning any text, links, structured data, or alt attributes omitted on mobile are invisible to Search. Responsive web design using a single URL and a proper viewport meta tag avoids parity bugs common with separate m-dot subdomains.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mobile-First Indexing Best Practices",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
       }
     ]
   },
   "https-hsts-tls-security": {
-    "description": "",
+    "description": "Serving all pages and subresources over HTTPS with modern TLS 1.3 protects visitor privacy, avoids browser mixed-content warnings, and acts as a canonicalization preference in Google Search. Enabling Strict-Transport-Security (HSTS) forces browsers to upgrade HTTP requests automatically without extra redirect hops.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "title": "MDN: Transport Layer Security (TLS)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
       }
     ]
   },
   "http-status-codes-301-302-404-410-503": {
-    "description": "",
+    "description": "Status codes guide crawler behavior: 301 signals a permanent move and passes canonical preference, 302 signals a temporary redirect, 404 and 410 drop removed URLs from the index, and 503 tells bots to retry later during maintenance without de-indexing. Eliminating soft 404s and multi-hop redirect chains preserves crawl equity.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        "title": "Redirects and Google Search",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
       },
       {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "kind": "docs",
+        "title": "MDN: HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
       }
     ]
   },
   "on-page-optimization": {
-    "description": "",
+    "description": "On-page SEO aligns HTML metadata, heading hierarchy, media attributes, and body copy so search engines understand a page's exact topic and users immediately recognize its relevance in search results. Clean semantics make pages both more accessible and easier for crawlers to parse.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
       }
     ]
   },
   "html-head-meta-data": {
-    "description": "",
+    "description": "The document <head> communicates critical indexing and presentation instructions—title tags, meta descriptions, canonical links, robots directives, hreflang alternates, and social cards—before a single pixel of body copy renders. Keep head markup valid HTML because malformed elements can prematurely close the head tag and break directives.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
+        "title": "Influencing Your Title Links in Search Results",
+        "url": "https://developers.google.com/search/docs/appearance/title-link"
+      }
+    ]
+  },
+  "title-tags-50-60-characters-front-loaded-keyword": {
+    "description": "The <title> element is one of the strongest on-page relevance signals and the primary source for clickable SERP title links. Write a unique, concise title around 50 to 60 characters with the primary topic front-loaded and concise brand attribution so Google does not truncate or rewrite it.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
+        "kind": "docs",
+        "title": "Influencing Your Title Links in Search Results",
+        "url": "https://developers.google.com/search/docs/appearance/title-link"
+      }
+    ]
+  },
+  "compelling-meta-descriptions-ctr-optimization": {
+    "description": "Although meta descriptions are not a direct ranking factor, a clear 140-to-160-character summary that highlights concrete value or differentiating specs directly lifts click-through rate when displayed. Write unique descriptions for priority pages rather than auto-duplicating boilerplate templates across categories.",
+    "resources": [
       {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
+        "kind": "docs",
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "open-graph-twitter-social-meta-cards": {
+    "description": "Open Graph tags (og:title, og:description, og:image, og:url) and Twitter Card tags control how shared links render on LinkedIn, X, Slack, and messaging apps. Well-cropped preview images and sharp headlines increase social engagement, secondary sharing, and indirect link discovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Open Graph Protocol",
+        "url": "https://ogp.me/"
+      }
+    ]
+  },
+  "robots-meta-directives-noindex-nofollow": {
+    "description": "Page-level <meta name='robots'> tags and X-Robots-Tag HTTP headers control indexing (noindex), link crawling (nofollow), and snippet length (nosnippet, max-snippet) on a per-URL basis, including non-HTML assets like PDFs. Never block a URL in robots.txt if you rely on its noindex meta tag to remove it from Search.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Robots Meta Tags Specifications",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
       }
     ]
   },
   "semantic-body-structure": {
-    "description": "",
+    "description": "Organizing body content with meaningful HTML landmarks, ordered heading levels, lists, and descriptive image markup helps screen readers and search parsers distinguish primary content from sidebars and boilerplate. Clear visual and DOM structure also improves dwell time by making long guides easy to scan.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
-      },
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "single-h1-tag-per-page": {
+    "description": "Using one clear <h1> element that states the page's main topic gives readers, assistive technology, and search engines an unmistakable visual and structural focal point. Avoid styling navigation logos as <h1> or choosing heading tags solely for font size—use CSS for visual styling instead.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
+        "kind": "docs",
+        "title": "MDN: HTML Section Heading Elements (h1–h6)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      }
+    ]
+  },
+  "logical-h2-h3-subheading-structure": {
+    "description": "Nesting <h2> sections and <h3> subsections in a strict outline without skipping levels maps out every subtopic on the page for both readers and passage-ranking algorithms. Descriptive subheadings that mirror real user questions improve scannability, jump-link eligibility, and RAG chunk boundaries.",
+    "resources": [
       {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
+        "kind": "docs",
+        "title": "MDN: HTML Section Heading Elements (h1–h6)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      }
+    ]
+  },
+  "image-alt-text-responsive-srcset": {
+    "description": "Concise, descriptive alt attributes explain image meaning to visually impaired users and help Google Images index visual assets alongside surrounding copy. Providing responsive srcset and sizes attributes with a standard <img> src fallback delivers right-sized images across viewports without hurting LCP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Image SEO Best Practices",
+        "url": "https://developers.google.com/search/docs/appearance/google-images"
       }
     ]
   },
   "semantic-tags-article-section-nav-aside": {
-    "description": "",
+    "description": "Landmark elements like <main>, <article>, <section>, <nav>, <header>, <aside>, and <footer> separate core editorial content from site-wide navigation, related widgets, and legal footers. Using native semantic elements instead of nested generic <div> wrappers improves accessibility and boilerplate filtering.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        "title": "MDN: HTML <article> Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article"
+      }
+    ]
+  },
+  "contextual-internal-link-anchors": {
+    "description": "Embedding relevant internal links directly inside body paragraphs passes stronger topical context than isolated footer or sidebar menus because surrounding sentences clarify the relationship. Keep anchors natural, vary phrasing organically, and point directly to the final canonical URL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Link Best Practices for Google",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      }
+    ]
+  },
+  "schema-markup-knowledge-graphs": {
+    "description": "Structured data uses standardized Schema.org vocabularies to express explicit facts—authors, prices, ratings, events, and entity relationships—in machine-readable form. Accurate markup unlocks rich search appearances and connects your pages cleanly into search engine knowledge graphs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema Markup Testing & Structured Data Overview",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data"
+      }
+    ]
+  },
+  "json-ld-structured-data": {
+    "description": "JSON-LD embeds Schema.org entities inside a <script type='application/ld+json'> block, decoupling structured metadata from HTML layout templates so redesigns do not break markup. Google prefers JSON-LD over Microdata or RDFa, provided every marked-up claim matches visible content on the page.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema Markup Testing & Structured Data Overview",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data"
+      }
+    ]
+  },
+  "organization-localbusiness-schema": {
+    "description": "Organization markup declares a company's official name, logo, contact points, and verified sameAs profiles on the homepage, while LocalBusiness adds physical address, geo-coordinates, opening hours, and department links for brick-and-mortar locations. Keep every attribute synchronized with your visible footer and Google Business Profile.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema.org: Organization",
+        "url": "https://schema.org/Organization"
       },
       {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
+        "kind": "docs",
+        "title": "Schema.org: LocalBusiness",
+        "url": "https://schema.org/LocalBusiness"
+      }
+    ]
+  },
+  "article-newsarticle-blogposting-schema": {
+    "description": "Article, NewsArticle, and BlogPosting structured data clarify headline, author Person URL, publisher Organization, high-resolution images, and datePublished/dateModified timestamps. Accurate authorship and modification dates reinforce editorial transparency and improve appearance in Top Stories and Discover.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Learn About Article Schema Markup",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/article"
       },
       {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
+        "kind": "docs",
+        "title": "Schema.org: Article",
+        "url": "https://schema.org/Article"
+      }
+    ]
+  },
+  "product-offer-aggregaterating-schema": {
+    "description": "Product schema combined with nested Offer, AggregateRating, and Review properties exposes price, currency, stock availability, GTINs, shipping, and return policies directly in shopping snippets and merchant listings. Stale prices or fabricated ratings violate Google guidelines and risk manual actions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Intro to Product Structured Data on Google",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/product"
+      },
+      {
+        "kind": "docs",
+        "title": "Schema.org: Product",
+        "url": "https://schema.org/Product"
+      }
+    ]
+  },
+  "faqpage-howto-schema": {
+    "description": "FAQPage and HowTo markup explicitly label question-and-answer pairs and sequential step instructions in Schema.org JSON-LD. Even though Google narrowed visual FAQ and HowTo rich-result display for most commercial sites, clean structured Q&A markup still aids machine readability when it mirrors visible page copy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema.org: FAQPage",
+        "url": "https://schema.org/FAQPage"
+      }
+    ]
+  },
+  "breadcrumblist-schema": {
+    "description": "BreadcrumbList JSON-LD enumerates ordered ListItem entries with position, name, and item URL to describe where a page sits inside your site taxonomy. Valid breadcrumb markup helps Google replace raw URLs in search snippets with intuitive hierarchical paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema.org: BreadcrumbList",
+        "url": "https://schema.org/BreadcrumbList"
+      }
+    ]
+  },
+  "entity-seo-knowledge-graph": {
+    "description": "Entity SEO moves beyond isolated keyword strings to establish unambiguous real-world concepts—people, brands, products, and topics—and the semantic relationships connecting them. Linking your brand and authors consistently across structured data and authoritative third-party databases strengthens topical authority.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikidata: Introduction",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Introduction"
+      }
+    ]
+  },
+  "entities-vs-keywords-entity-salience": {
+    "description": "Keywords are literal character sequences that can be ambiguous (such as 'Jaguar' the car versus the animal), whereas entities are distinct disambiguated nodes in a knowledge graph. Entity salience measures how central a specific concept is to a document, rewarding focused pages that clearly define their primary subject and related attributes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikidata: Introduction",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Introduction"
+      }
+    ]
+  },
+  "wikidata-wikipedia-sameas-attributes": {
+    "description": "The Schema.org sameAs property connects your Organization or Person JSON-LD node to canonical external identifiers such as Wikidata Q-IDs, Wikipedia articles, Crunchbase, or official social profiles. Explicit sameAs links remove ambiguity when multiple companies or authors share similar names.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wikidata: Introduction",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "Schema.org: Organization",
+        "url": "https://schema.org/Organization"
+      }
+    ]
+  },
+  "google-knowledge-vault-alignment": {
+    "description": "Large-scale knowledge graphs automatically extract subject-predicate-object triples from across the web and cross-check them for consensus before trusting a fact. Aligning core brand facts—founding date, headquarters, leadership, and product specs—consistently across your site, press releases, and directories prevents conflicting graph entries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema.org: Organization",
+        "url": "https://schema.org/Organization"
+      }
+    ]
+  },
+  "rich-results-test-schema-validator": {
+    "description": "Before shipping structured data templates, validate rendered URLs with Google's Rich Results Test to verify eligibility for Google-specific SERP enhancements and with the Schema Markup Validator to catch general Schema.org syntax or nesting errors. Monitor Search Console enhancement reports after deploy to catch template regressions at scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema Markup Testing & Structured Data Overview",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data"
       }
     ]
   },
   "keyword-strategy-topic-clusters": {
-    "description": "",
+    "description": "Effective keyword strategy maps real audience demand across the buyer journey into a coherent publishing architecture rather than chasing isolated high-volume terms. Organizing related queries into interconnected topic clusters builds topical authority and prevents pages from competing against each other.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Keyword Research",
+        "url": "https://www.semrush.com/blog/category/seo/keyword-research/"
+      },
+      {
+        "kind": "article",
+        "title": "Topic Clusters for SEO",
+        "url": "https://www.semrush.com/blog/topic-clusters/"
+      }
+    ]
+  },
+  "keyword-discovery-analysis": {
+    "description": "Keyword discovery combines seed brainstorming, competitor gap exports, Search Console query logs, and customer support transcripts to surface how prospects actually phrase their problems. Analyzing SERP composition alongside volume and difficulty separates winnable opportunities from saturated head terms.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Keyword Research",
+        "url": "https://www.semrush.com/blog/category/seo/keyword-research/"
+      }
+    ]
+  },
+  "search-volume-vs-keyword-difficulty-kd": {
+    "description": "Monthly search volume estimates demand, while Keyword Difficulty estimates the backlink and authority strength of pages already ranking in the top ten. Prioritize keywords with strong commercial relevance and realistic KD for your domain's current authority instead of chasing huge-volume terms you cannot break into.",
     "resources": [
       {
         "kind": "official",
-        "title": "scikit-learn User Guide",
-        "url": "https://scikit-learn.org/stable/user_guide.html"
+        "title": "Google Ads Keyword Planner Guide",
+        "url": "https://support.google.com/google-ads/answer/7337243?hl=en"
+      }
+    ]
+  },
+  "long-tail-keyword-identification": {
+    "description": "Long-tail queries are longer, more specific phrases—like 'SOC 2 compliance checklist for early-stage SaaS'—with lower individual volume but much clearer intent and higher conversion rates. Aggregating dozens of targeted long-tail pages often drives faster, more qualified pipeline than fighting over one generic head term.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Keyword Research",
+        "url": "https://www.semrush.com/blog/category/seo/keyword-research/"
+      }
+    ]
+  },
+  "competitor-content-gap-analysis": {
+    "description": "Comparing your indexed keywords against three to five direct organic competitors exposes high-intent topics they rank for where your site has no coverage or thin pages. Filter gap exports by relevance and business value rather than blindly cloning every blog post a rival publishes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Keyword Research",
+        "url": "https://www.semrush.com/blog/category/seo/keyword-research/"
+      }
+    ]
+  },
+  "paa-community-mining-reddit-quora": {
+    "description": "Google's People Also Ask boxes, Reddit threads, niche Slack communities, and Quora questions reveal exact pain points, objections, and emerging vocabulary long before third-party keyword tools register search volume. Mining real user threads gives writers concrete angles and authentic FAQs to address.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Featured Snippets and Your Website",
+        "url": "https://developers.google.com/search/docs/appearance/featured-snippets"
+      }
+    ]
+  },
+  "tools-ahrefs-semrush-google-keyword-planner": {
+    "description": "Google Keyword Planner provides first-party search volume ranges and seasonal trends directly from Google Ads, while third-party suites like Ahrefs and Semrush add organic click estimates, SERP history, backlink difficulty, and competitor gap matrices. Cross-checking tool estimates against live SERPs and Search Console prevents blind reliance on modeled numbers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Keyword Planner (Google Ads Help)",
+        "url": "https://support.google.com/google-ads/answer/7337243?hl=en"
+      }
+    ]
+  },
+  "topic-clusters-pillar-architecture": {
+    "description": "A topic cluster pairs one broad, authoritative pillar guide with a group of focused subtopic articles linked tightly together around a shared subject domain. This hub-and-spoke structure signals comprehensive topical depth to search engines and guides readers naturally from overview to specifics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Topic Clusters for SEO",
+        "url": "https://www.semrush.com/blog/topic-clusters/"
+      }
+    ]
+  },
+  "pillar-pages-authoritative-broad-guides": {
+    "description": "A pillar page targets a broad core topic by covering every major facet at a clear strategic level while linking out to dedicated deep-dive cluster pages for detailed execution. Keep pillar pages scannable with a table of contents and update them as new cluster subtopics are published.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Topic Clusters for SEO",
+        "url": "https://www.semrush.com/blog/topic-clusters/"
+      }
+    ]
+  },
+  "cluster-content-specific-subtopic-articles": {
+    "description": "Cluster articles go deep on a single narrow sub-question—such as a specific error code, workflow step, or use case—that would bloat a pillar page if crammed inline. Each cluster piece should own one distinct primary intent and link back to its parent pillar and relevant sibling articles.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Topic Clusters for SEO",
+        "url": "https://www.semrush.com/blog/topic-clusters/"
+      }
+    ]
+  },
+  "bidirectional-internal-linking-mesh": {
+    "description": "Connecting every cluster article back to its pillar page and linking topically related sibling pages to one another concentrates internal link equity across the entire topic hub. Descriptive, varied anchor text clarifies how each subtopic relates to the parent concept without tripping spammy exact-match patterns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Link Best Practices for Google",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      }
+    ]
+  },
+  "search-intent-matching-answering-the-core-need": {
+    "description": "Every keyword carries an implicit job the searcher wants done—learning a concept, downloading a template, comparing vendors, or completing a purchase. Auditing the top ten live results reveals the exact content type, angle, and depth required so you do not write a 3,000-word essay when users want an interactive calculator.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Helpful, Reliable, People-First Content",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      }
+    ]
+  },
+  "e-e-a-t-editorial-standards": {
+    "description": "Experience, Expertise, Authoritativeness, and Trustworthiness (E-E-A-T) form the qualitative framework Google's quality raters use to evaluate whether ranking systems surface reliable content—especially on Your Money or Your Life topics like health, finance, and law. Embedding real practitioner review and transparent sourcing into editorial workflows builds durable rankings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Helpful, Reliable, People-First Content",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      }
+    ]
+  },
+  "google-e-e-a-t-principles": {
+    "description": "While E-E-A-T is not a single numeric score in Google's algorithm, its principles guide how automated systems reward demonstrable firsthand knowledge, factual accuracy, and trustworthy reputations. Trust sits at the center: without accuracy, transparency, and site security, experience or credentials alone will not sustain visibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Helpful, Reliable, People-First Content",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      }
+    ]
+  },
+  "experience-first-hand-real-world-testing-photos": {
+    "description": "Demonstrating firsthand experience—original product photos, benchmark charts, real code outputs, and nuanced pros and cons from actual usage—immediately separates authentic reviews and tutorials from generic rewritten summaries. Readers and raters can tell within seconds whether an author actually used the tool they are covering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Helpful, Reliable, People-First Content",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      }
+    ]
+  },
+  "expertise-author-bylines-bios-credentials": {
+    "description": "Clear author bylines linking to dedicated bio pages with verifiable credentials, domain background, and links to external profiles answer the 'Who created this?' question directly. For regulated or technical topics, adding a named subject-matter reviewer further signals editorial rigor.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Learn About Article Schema Markup",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/article"
+      }
+    ]
+  },
+  "authoritativeness-industry-citations-awards": {
+    "description": "Authoritativeness grows when respected peers, trade publications, academic papers, and industry bodies cite your research, quote your practitioners, and reference your brand as a go-to source. Unlike self-proclaimed claims on an About page, external third-party corroboration is hard to fake.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Building for SEO",
+        "url": "https://www.semrush.com/blog/link-building/"
+      }
+    ]
+  },
+  "trust-transparent-editorial-policies-reviews": {
+    "description": "Visible editorial standards, correction logs, affiliate disclosures, clear contact information, and HTTPS security establish baseline trustworthiness for visitors. Documenting how products are tested or how AI assistance is used reassures readers that recommendations are independent rather than pay-to-play.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spam Policies for Google Web Search",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+      }
+    ]
+  },
+  "content-freshness-quality-lifecycle": {
+    "description": "Publishing an article is only day one: statistics age, APIs deprecate, competitors publish better guides, and thin legacy posts drag down site-wide quality signals. Managing a disciplined content lifecycle—refreshing winners, consolidating overlaps, and pruning dead weight—compounds organic growth over time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search's Core Updates",
+        "url": "https://developers.google.com/search/docs/ranking/core-updates"
+      }
+    ]
+  },
+  "information-gain-proprietary-data-studies": {
+    "description": "Proprietary datasets—anonymized platform benchmarks, customer surveys, cost breakdowns, or longitudinal experiments—supply net-new facts that no competitor already has. Original studies earn natural editorial backlinks, differentiate your content during core updates, and anchor AI search citations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Building for SEO",
+        "url": "https://www.semrush.com/blog/link-building/"
+      }
+    ]
+  },
+  "content-pruning-de-indexing-thin-pages": {
+    "description": "Large accumulations of zero-traffic, outdated, or thin boilerplate pages waste crawl budget and dilute overall site quality perception. Audit underperforming URLs quarterly to decide whether to substantially rewrite them, merge and 301-redirect them into a stronger hub, or remove them cleanly with a 404/410 or noindex.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Crawl Budget Management",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
+      }
+    ]
+  },
+  "scheduled-content-refresh-update-cadence": {
+    "description": "Tracking clicks and impression decay in Search Console spots decaying evergreen pages before they drop off page one. Meaningful refreshes update outdated stats, screenshots, and missing subtopics—and only update visible modified dates when substantial content actually changed, not for cosmetic timestamp bumps.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Analyzing Google Search Traffic Drops",
+        "url": "https://developers.google.com/search/blog/2021/07/search-traffic-drops"
+      }
+    ]
+  },
+  "resolving-keyword-cannibalization": {
+    "description": "Keyword cannibalization occurs when multiple pages on the same domain target identical search intent, splitting backlinks, internal anchors, and click signals across competing URLs. Resolve true cannibalization by merging overlapping pieces into one definitive URL and 301-redirecting the retired pages, or refocusing each page on distinct intent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "How to Specify a Canonical with rel=\"canonical\"",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      }
+    ]
+  },
+  "backlinks-digital-pr": {
+    "description": "Editorial links from reputable, topically relevant websites remain one of the strongest off-page trust signals in search. Modern authority building favors digital PR, linkable data assets, and genuine relationship outreach over manipulative link exchanges or paid placements.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Building for SEO",
+        "url": "https://www.semrush.com/blog/link-building/"
+      }
+    ]
+  },
+  "link-earning-digital-pr": {
+    "description": "Digital PR earns high-authority coverage by pitching timely, newsworthy findings, expert commentary, and useful public resources to journalists and industry editors. Unlike cold spam outreach, PR-driven links also drive referral traffic, brand searches, and durable entity authority.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Building for SEO",
+        "url": "https://www.semrush.com/blog/link-building/"
+      }
+    ]
+  },
+  "original-industry-data-studies-surveys": {
+    "description": "Publishing transparent annual reports, market-size benchmarks, or structured surveys gives journalists and bloggers concrete numbers they need to back up their own stories. Include clean methodology notes, downloadable charts, and concise headline takeaways so writers can cite and link effortlessly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Link Building for SEO",
+        "url": "https://www.semrush.com/blog/link-building/"
+      }
+    ]
+  },
+  "free-interactive-tools-calculators": {
+    "description": "Utility pages—such as ROI calculators, regex testers, schema generators, or fee estimators—solve recurring tasks directly in the browser and attract organic links passively for years. Pair the tool with concise usage documentation and fast client performance so it ranks for high-intent tool queries too.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "expert-commentary-haro-connectively": {
+    "description": "Responding rapidly to journalist source requests on platforms like Qwoted, Featured, or direct X/LinkedIn beats earns authoritative quotes and contextual backlinks from trade and mainstream media. Concise, non-promotional answers backed by concrete practitioner experience get selected far more often than generic PR boilerplate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SEO Help and Support",
+        "url": "https://developers.google.com/search/help"
+      }
+    ]
+  },
+  "unlinked-brand-mention-reclamation": {
+    "description": "Monitoring web mentions of your brand, executives, or proprietary studies uncovers articles that already reference your work without linking back. A brief, polite note thanking the author and offering the exact reference URL converts warm mentions into natural editorial links at high success rates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Link Best Practices for Google",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      }
+    ]
+  },
+  "broken-link-building": {
+    "description": "Broken link building identifies dead 404 outbound links on relevant resource pages or industry guides and offers editors a live, comparable replacement from your site. Success depends on matching the original dead resource's usefulness genuinely rather than pitching thinly veiled sales pages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Link Best Practices for Google",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      }
+    ]
+  },
+  "link-quality-compliance": {
+    "description": "A handful of editorial links from genuinely read, topically aligned publications outweighs hundreds of low-quality directory or footer links. Adhering strictly to Google's link spam policies protects your domain from algorithmic devaluation and manual link penalties.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spam Policies for Google Web Search",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+      }
+    ]
+  },
+  "domain-authority-vs-topical-relevance": {
+    "description": "Third-party scores like Domain Authority or Domain Rating are useful rough proxies for overall link volume, not actual Google ranking metrics. A contextual link from a smaller, deeply relevant niche publication often outperforms a generic link from an unrelated high-DR site.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Qualify Outbound Links for SEO",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+      }
+    ]
+  },
+  "dofollow-vs-nofollow-sponsored-ugc-links": {
+    "description": "Standard editorial links pass ranking signals by default, whereas paid placements and affiliate links must carry rel='sponsored' and forum or comment links should carry rel='ugc' (or rel='nofollow'). Google treats these attributes as hints for crawling and ranking credit, keeping outbound link profiles compliant.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Qualify Outbound Links for SEO",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+      }
+    ]
+  },
+  "anchor-text-distribution-natural-profiles": {
+    "description": "Organic backlink profiles naturally contain a mix of branded anchors, bare URLs, article titles, and varied descriptive phrases. An unusually high proportion of repetitive exact-match commercial anchors is a classic footprint of manipulative link schemes that triggers spam filters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spam Policies for Google Web Search",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+      }
+    ]
+  },
+  "avoiding-link-farms-pbns-paid-link-penalties": {
+    "description": "Buying dofollow links, participating in private blog networks (PBNs), or trading excessive reciprocal links violates Google's link spam policy and risks severe ranking drops or manual actions. If a site previously engaged in paid link schemes, remove or qualify the links with sponsored/nofollow before submitting a reconsideration request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spam Policies for Google Web Search",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+      }
+    ]
+  },
+  "local-multilingual-search": {
+    "description": "Serving physical storefronts or multi-country audiences introduces geographic ranking factors, localized language variants, and cross-regional duplicate-content challenges. Tailoring architecture, profiles, and markup to local searchers ensures users land on the right location, currency, and language.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Multi-Regional and Multilingual Sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
       },
       {
-        "kind": "course",
-        "title": "Google Machine Learning Crash Course (Free)",
-        "url": "https://developers.google.com/machine-learning/crash-course"
+        "kind": "article",
+        "title": "Semrush Blog: Local SEO",
+        "url": "https://www.semrush.com/blog/category/seo/local-seo/"
+      }
+    ]
+  },
+  "local-search-map-packs": {
+    "description": "Local search rankings depend on relevance (how well your categories and pages match the query), distance (proximity to the user or searched city), and prominence (offline reputation, reviews, and local links). Optimizing both your Business Profile and your website together drives visibility in Maps and localized organic results.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Local SEO",
+        "url": "https://www.semrush.com/blog/category/seo/local-seo/"
+      }
+    ]
+  },
+  "google-business-profile-gbp-optimization": {
+    "description": "Claiming and verifying your Google Business Profile, selecting the most accurate primary and secondary categories, keeping hours and service areas current, and uploading authentic storefront photos directly strengthen Map Pack performance. Avoid keyword-stuffing your business name, which can trigger profile suspension.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Business Profile Help",
+        "url": "https://support.google.com/business/?hl=en"
+      }
+    ]
+  },
+  "nap-consistency-name-address-phone": {
+    "description": "Consistent Name, Address, and Phone (NAP) details across your website, LocalBusiness schema, Google Business Profile, Apple Business Connect, and major directories prevent entity confusion after moves or rebrands. Standardize suite formatting and use local phone numbers rather than inconsistent call-tracking numbers in core citations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Schema.org: LocalBusiness",
+        "url": "https://schema.org/LocalBusiness"
+      }
+    ]
+  },
+  "local-business-citations-directories": {
+    "description": "Structured listings on trusted general directories (Yelp, Bing Places, Apple Maps) and industry-specific platforms (Healthgrades, Avvo, TripAdvisor) corroborate a business's physical presence and service categories. Focus on accuracy across high-trust, locally relevant directories instead of paying for bulk spammy submissions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Local SEO",
+        "url": "https://www.semrush.com/blog/category/seo/local-seo/"
+      }
+    ]
+  },
+  "review-generation-customer-sentiment": {
+    "description": "Steady velocity of authentic customer reviews, high ratings, and thoughtful owner responses build both conversion trust and local prominence. Ask satisfied customers organically after service completion and never gate negative reviews or offer incentives that violate platform policies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Business Profile Help",
+        "url": "https://support.google.com/business/?hl=en"
+      }
+    ]
+  },
+  "geo-targeted-landing-pages": {
+    "description": "Multi-location businesses should build a unique landing page per physical branch featuring local address, embedded map, branch-specific team, services, parking details, and local reviews. Avoid cloning dozens of doorway pages that only swap city names in identical boilerplate paragraphs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Local SEO",
+        "url": "https://www.semrush.com/blog/category/seo/local-seo/"
+      }
+    ]
+  },
+  "international-seo-localization": {
+    "description": "Expanding internationally requires pairing clean locale URL structures with true cultural and linguistic localization rather than raw machine translation. Search engines need explicit signals—separate crawlable URLs per language and bidirectional hreflang annotations—never IP-based forced redirects that block US-based Googlebot.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Multi-Regional and Multilingual Sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      }
+    ]
+  },
+  "hreflang-tags-language-alternate-targets": {
+    "description": "Hreflang annotations (in HTML <link rel='alternate'>, HTTP headers, or XML sitemaps) tell search engines which language and regional URL to serve to a user—such as en-GB versus en-US—plus an x-default fallback. Every page in a cluster must reference itself and reciprocally link to all other alternates using valid ISO codes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Multi-Regional and Multilingual Sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      }
+    ]
+  },
+  "cctlds-vs-subdirectories-vs-subdomains": {
+    "description": "Country-code TLDs (example.de) send the strongest local trust signal but split domain authority and raise maintenance costs. Subdirectories (example.com/de/) consolidate link equity on one domain with simple analytics, while subdomains (de.example.com) suit teams needing isolated regional hosting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Multi-Regional and Multilingual Sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      }
+    ]
+  },
+  "regional-currency-phone-date-localization": {
+    "description": "True localization adapts currency symbols, tax-inclusive pricing, measurement units, phone formats, date order, and regional idioms alongside translated copy. Keep each locale's localized pricing on its own dedicated URL rather than dynamically mutating currency via geolocation cookies on a single URL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Multi-Regional and Multilingual Sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      }
+    ]
+  },
+  "geo-targeting-configuration-in-gsc": {
+    "description": "Since Google retired the legacy Search Console International Targeting country selector, geo-targeting relies on ccTLDs, hreflang annotations, localized content, local server/business signals, and separate Search Console properties per regional directory or subdomain to monitor country-specific impressions and clicks cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Multi-Regional and Multilingual Sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      }
+    ]
+  },
+  "search-analytics-measurement": {
+    "description": "Measuring SEO impact ties crawl health and search visibility directly to qualified engagement and business conversions. Combining first-party Search Console data with GA4, UX telemetry, and rank tracking separates genuine growth from seasonal noise or branded demand shifts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Search Console Help: Page Indexing Report",
+        "url": "https://support.google.com/webmasters/answer/7440203?hl=en"
+      }
+    ]
+  },
+  "google-search-console-gsc": {
+    "description": "Google Search Console is the authoritative first-party diagnostic console showing exact organic queries, index coverage, Core Web Vitals, manual actions, and crawl statistics directly from Google. Verifying a Domain property captures all subdomains and HTTP/HTTPS variants in one unified view.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Search Console Help: Page Indexing Report",
+        "url": "https://support.google.com/webmasters/answer/7440203?hl=en"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SEO Help and Support",
+        "url": "https://developers.google.com/search/help"
+      }
+    ]
+  },
+  "impressions-clicks-ctr-average-position": {
+    "description": "Search Console's Performance report tracks impressions, clicks, click-through rate, and average position across queries, pages, countries, and devices for up to 16 months. Segmenting branded versus non-branded queries highlights pages with high impressions and low CTR that benefit from sharper titles and snippets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Analyzing Google Search Traffic Drops",
+        "url": "https://developers.google.com/search/blog/2021/07/search-traffic-drops"
+      }
+    ]
+  },
+  "page-indexing-coverage-reports": {
+    "description": "The Page Indexing report groups URLs into indexed versus non-indexed buckets with exact reasons such as 'Crawled - currently not indexed', 'Duplicate without user-selected canonical', or 'Blocked by robots.txt'. Filtering by submitted sitemap isolates real problems on priority pages from harmless excluded parameters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Search Console Help: Page Indexing Report",
+        "url": "https://support.google.com/webmasters/answer/7440203?hl=en"
+      }
+    ]
+  },
+  "core-web-vitals-mobile-usability-reports": {
+    "description": "Search Console's Core Web Vitals report aggregates CrUX field data into groups of similar URL templates rated Good, Needs Improvement, or Poor across mobile and desktop. Fixing one shared layout or script bottleneck on a template often moves thousands of grouped URLs into Good status simultaneously.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Learn Core Web Vitals",
+        "url": "https://web.dev/explore/learn-core-web-vitals"
+      }
+    ]
+  },
+  "url-inspection-live-testing-tool": {
+    "description": "The URL Inspection tool compares Google's currently indexed version of a URL—showing user-declared versus Google-selected canonical and last crawl date—against a Live Test that renders the page in real time. Inspecting the rendered HTML screenshot and console errors catches blocked resources and hydration failures immediately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Search Console Help: Page Indexing Report",
+        "url": "https://support.google.com/webmasters/answer/7440203?hl=en"
+      }
+    ]
+  },
+  "crawl-stats-server-response-times": {
+    "description": "Search Console's Crawl Stats report exposes daily Googlebot request volume, downloaded bytes, average server response time, response-code breakdowns, and file types fetched. Spikes in 5xx errors, slow response times, or heavy crawling of non-HTML assets reveal server bottlenecks before index coverage drops.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Crawl Budget Management",
+        "url": "https://developers.google.com/crawling/docs/crawl-budget"
+      }
+    ]
+  },
+  "web-analytics-ai-visibility": {
+    "description": "Search rankings only matter when they drive engaged visitors and measurable business outcomes like signups, leads, or revenue. Layering behavioral analytics and AI-referral tracking on top of Search Console closes the loop from discovery to conversion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Clarity Documentation",
+        "url": "https://learn.microsoft.com/en-us/clarity/"
+      }
+    ]
+  },
+  "google-analytics-4-ga4-organic-conversions": {
+    "description": "Google Analytics 4 uses an event-driven model where key actions—form submissions, demo bookings, or purchases—are marked as key events and segmented by the Organic Search default channel group. Linking Search Console to GA4 pairs landing-page search queries with downstream engagement rate and conversion revenue.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Switch to Google Analytics 4 Conversions",
+        "url": "https://support.google.com/google-ads/answer/12495138?hl=en"
+      }
+    ]
+  },
+  "microsoft-clarity-hotjar-heatmaps-recordings": {
+    "description": "Behavioral tools like Microsoft Clarity and Hotjar record scroll depth, click heatmaps, rage clicks, and anonymized session replays on organic landing pages. Watching where search visitors stall or bounce reveals UX friction—such as buried CTAs or confusing navigation—that aggregate bounce rates hide.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Clarity Documentation",
+        "url": "https://learn.microsoft.com/en-us/clarity/"
+      }
+    ]
+  },
+  "daily-rank-tracking-semrush-ahrefs": {
+    "description": "Automated rank trackers monitor target keywords daily across specific countries, cities, and mobile versus desktop SERPs, flagging SERP feature shifts like AI Overviews or local packs. Track representative keyword clusters and share of voice rather than panicking over normal single-day position fluctuations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Semrush Blog: Keyword Research",
+        "url": "https://www.semrush.com/blog/category/seo/keyword-research/"
+      }
+    ]
+  },
+  "ai-citation-tracking-in-perplexity-chatgpt": {
+    "description": "Tracking visibility in Perplexity, ChatGPT Search, and Claude combines GA4 referral-source filters (perplexity.ai, chatgpt.com) with recurring prompt audits across core commercial and informational questions. Logging whether your brand is cited, linked, or omitted alongside competitors benchmarks GEO progress over time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Latest Google Search Documentation Updates",
+        "url": "https://developers.google.com/search/updates"
+      }
+    ]
+  },
+  "seo-audits-algorithm-governance": {
+    "description": "Sustaining organic growth requires structured technical and content audits, calm diagnosis when rankings shift, and cross-functional governance that prevents site launches from accidentally breaking SEO. Turning audit findings into prioritized engineering tickets ensures recommendations actually ship.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search's Core Updates",
+        "url": "https://developers.google.com/search/docs/ranking/core-updates"
+      }
+    ]
+  },
+  "algorithm-updates-penalty-recovery": {
+    "description": "Distinguishing broad algorithmic reassessments from technical regressions or manual spam actions prevents wasted effort on the wrong fix. Always verify Search Console's Manual Actions report, check deployment timelines, and compare traffic shifts against official rollout dates before changing site strategy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search's Core Updates",
+        "url": "https://developers.google.com/search/docs/ranking/core-updates"
+      }
+    ]
+  },
+  "google-core-updates-helpful-content-system": {
+    "description": "Google core updates broadly recalibrate ranking systems—including integrated helpful-content evaluations—to reward original, people-first pages across the web rather than penalizing specific domains. Recovery typically requires substantive site-wide improvements in content depth, utility, and UX, then waiting for subsequent core reassessments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search's Core Updates",
+        "url": "https://developers.google.com/search/docs/ranking/core-updates"
+      }
+    ]
+  },
+  "spam-updates-manual-action-recoveries": {
+    "description": "Automated spam updates demote manipulative patterns like scaled content abuse, site reputation abuse, or link spam, whereas manual actions are issued by human reviewers and appear explicitly in Search Console. Recovering from a manual action requires fixing every violating page across the site and submitting a documented reconsideration request.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spam Policies for Google Web Search",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+      }
+    ]
+  },
+  "server-log-file-analysis-for-bot-crawls": {
+    "description": "Parsing raw web-server or CDN access logs filtered by verified Googlebot IP ranges shows exact hit counts, status codes, crawl frequency by directory, and wasted requests on parameterized URLs. Log analysis exposes crawl bottlenecks and orphaned URLs that Search Console's sampled reports cannot show.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Crawler (User Agent) Overview",
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers"
+      }
+    ]
+  },
+  "diagnosing-traffic-drops-algorithmic-impact": {
+    "description": "Diagnosing an organic drop starts by plotting 16 months of Search Console clicks to rule out seasonality, then segmenting by page template, query type, country, and device. A sudden cliff on a single deploy date points to a technical break (like accidental noindex or broken redirects), whereas a gradual slide aligned with a rollout indicates algorithmic reassessment.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Analyzing Google Search Traffic Drops",
+        "url": "https://developers.google.com/search/blog/2021/07/search-traffic-drops"
+      }
+    ]
+  },
+  "seo-strategy-project-execution": {
+    "description": "High-impact SEO teams operate like product managers: they tie initiatives to revenue forecasts, prioritize fixes by expected lift versus engineering effort, and embed automated SEO checks into CI/CD pipelines. Clear documentation and cross-team cadence keep SEO from becoming an ignored checklist.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "end-to-end-technical-content-audits": {
+    "description": "A complete audit combines a full site crawl (checking status codes, canonicals, meta tags, internal links, and rendering), Core Web Vitals telemetry, log analysis, and a page-by-page content inventory scored against search intent and conversions. Organize findings into an executive summary and actionable remediation backlog rather than a 200-row raw error dump.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Overview of Crawling and Indexing Topics",
+        "url": "https://developers.google.com/search/docs/crawling-indexing"
+      }
+    ]
+  },
+  "prioritization-frameworks-impact-vs-effort": {
+    "description": "Not all SEO bugs deserve equal urgency: fixing an accidental noindex on money pages or resolving canonical conflicts on top templates yields immediate gains, while tweaking minor meta-length warnings rarely moves the needle. Scoring tasks with an Impact-vs-Effort or ICE matrix aligns limited developer sprints with the highest-ROI fixes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SEO Guide for Web Developers",
+        "url": "https://developers.google.com/search/docs/fundamentals/get-started-developers"
+      }
+    ]
+  },
+  "seo-product-requirement-documents-prds": {
+    "description": "Writing concise SEO PRDs translates abstract recommendations into concrete engineering acceptance criteria: exact URL patterns, HTTP status codes, JSON-LD payloads, canonical rules, and QA test cases. Clear specs eliminate back-and-forth ambiguity and prevent regressions during site migrations or redesigns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redirects and Google Search",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
+      }
+    ]
+  },
+  "developer-editorial-cross-team-alignment": {
+    "description": "Durable SEO execution happens when engineers own crawlable, fast templates and automated pre-deploy checks while editors own intent-matched, firsthand content and internal linking. Shared dashboards tracking organic pipeline, indexing health, and Core Web Vitals keep product, engineering, and content teams moving in the same direction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SEO Help and Support",
+        "url": "https://developers.google.com/search/help"
       }
     ]
   }

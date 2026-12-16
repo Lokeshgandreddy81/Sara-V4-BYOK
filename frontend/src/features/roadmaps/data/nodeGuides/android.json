@@ -489,8 +489,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Content Providers Basics",
-        "url": "https://developer.android.com/guide/topics/providers/content-provider-basics"
+        "title": "Android Developers: Content Providers Overview",
+        "url": "https://developer.android.com/guide/topics/providers/content-providers"
       }
     ]
   },
@@ -691,6 +691,16 @@
         "kind": "official",
         "title": "Material Design 3 in Compose",
         "url": "https://developer.android.com/develop/ui/compose/designsystems/material3"
+      }
+    ]
+  },
+  "theming-typography": {
+    "description": "Jetpack Compose MaterialTheme centralizes color schemes, typography scales, and shape tokens so every composable adapts automatically to light, dark, and dynamic system themes. Defining semantic text styles and surface roles keeps visual hierarchy consistent across screens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Developers: Jetpack Compose Theming Codelab",
+        "url": "https://developer.android.com/codelabs/jetpack-compose-theming"
       }
     ]
   },
@@ -959,6 +969,16 @@
       }
     ]
   },
+  "job-deferred-async-await": {
+    "description": "Kotlin coroutines represent cancellable background work with Job and asynchronous results with Deferred, created via launch and async builders. Composing concurrent requests with async and await inside coroutineScope ensures structured cancellation when any child task fails.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Docs: Composing Suspending Functions",
+        "url": "https://kotlinlang.org/docs/composing-suspending-functions.html"
+      }
+    ]
+  },
   "coroutine-exception-handling": {
     "description": "Uncaught exceptions inside launch cancel sibling coroutines and propagate up the Job hierarchy unless isolated by a SupervisorJob or caught inside the coroutine. Always rethrow CancellationException when catching generic exceptions so cooperative cancellation is never swallowed.",
     "resources": [
@@ -1024,8 +1044,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Kotlin Flows on Android",
-        "url": "https://developer.android.com/kotlin/flow"
+        "title": "RxJava on GitHub",
+        "url": "https://github.com/reactivex/rxjava"
       }
     ]
   },
@@ -1041,6 +1061,16 @@
         "kind": "article",
         "title": "Introduction to Retrofit in Android",
         "url": "https://www.geeksforgeeks.org/android/introduction-retofit-2-android-set-1/"
+      }
+    ]
+  },
+  "http-clients": {
+    "description": "Android HTTP clients like OkHttp handle connection pooling, HTTP/2 multiplexing, TLS negotiation, response caching, and interceptors on background threads. Sharing a single configured client instance across the app conserves battery, sockets, and mobile data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OkHttp Official Documentation",
+        "url": "https://okhttp.org/"
       }
     ]
   },
@@ -1074,6 +1104,16 @@
       }
     ]
   },
+  "apollo-android-graphql": {
+    "description": "Apollo Kotlin generates type-safe Kotlin models directly from GraphQL schemas and queries at compile time, removing brittle manual JSON parsing. Its normalized cache and coroutine integration simplify offline-friendly data fetching and real-time subscriptions on Android.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apollo Kotlin Documentation",
+        "url": "https://www.apollographql.com/docs/kotlin"
+      }
+    ]
+  },
   "serialization-media": {
     "description": "Network payloads and remote images must be decoded off the main thread into strongly typed Kotlin models and memory-efficient bitmaps. Selecting compile-time serializers and lifecycle-aware image loaders prevents frame drops and OutOfMemoryError crashes.",
     "resources": [
@@ -1103,9 +1143,9 @@
     "description": "Moshi is a modern JSON library for Android and the JVM created by Square that supports Kotlin code generation via KSP to avoid runtime reflection overhead. Its custom JsonAdapter API makes handling polymorphic payloads, dates, and strict null checks straightforward.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Kotlin Serialization",
-        "url": "https://kotlinlang.org/docs/serialization.html"
+        "kind": "official",
+        "title": "Moshi on GitHub",
+        "url": "https://github.com/square/moshi"
       }
     ]
   },
@@ -1559,6 +1599,16 @@
       }
     ]
   },
+  "unit-testing-jvm": {
+    "description": "Local JVM unit tests live under src/test and execute directly on your development machine without spinning up an Android emulator or device. Keeping business logic, ViewModels, and repositories decoupled from framework classes enables fast, deterministic test suites.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Android Developers: Build Local Unit Tests",
+        "url": "https://developer.android.com/training/testing/local-tests"
+      }
+    ]
+  },
   "junit-4-junit-5": {
     "description": "JUnit is the standard test runner for JVM and Android unit tests, with JUnit 4 still widely used in Android instrumented suites and JUnit 5 (Jupiter) offering parameterized tests, nested suites, and flexible extensions for pure Kotlin unit tests.",
     "resources": [
@@ -1583,9 +1633,9 @@
     "description": "Mockito is a widely adopted JVM mocking framework for stubbing dependencies and verifying method interactions in Java and Android unit tests. Pairing Mockito with mockito-kotlin or opting for lightweight fakes keeps tests focused on observable behavior rather than internal calls.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "JUnit 5 User Guide",
-        "url": "https://docs.junit.org/5.10.2/user-guide/index.html"
+        "kind": "official",
+        "title": "Mockito on GitHub",
+        "url": "https://github.com/mockito/mockito"
       }
     ]
   },
@@ -1704,8 +1754,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Android Studio Overview",
-        "url": "https://developer.android.com/studio"
+        "title": "Android Developers: Improve Code with Lint",
+        "url": "https://developer.android.com/studio/write/lint"
       }
     ]
   },
@@ -1794,8 +1844,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Write Automated Tests with UI Automator",
-        "url": "https://developer.android.com/training/testing/other-components/ui-automator"
+        "title": "Android Developers: Create Baseline Profiles",
+        "url": "https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile"
       }
     ]
   },
@@ -1946,6 +1996,26 @@
         "kind": "official",
         "title": "Add Firebase to Your Android Project",
         "url": "https://firebase.google.com/docs/android/setup"
+      }
+    ]
+  },
+  "firebase-authentication": {
+    "description": "Firebase Authentication provides drop-in SDKs for email, password, phone, and federated OAuth sign-in flows while managing session tokens and credential refresh automatically. Observing auth state changes lets Android apps gate screens cleanly and pass verified ID tokens to backend APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Firebase Authentication for Android",
+        "url": "https://firebase.google.com/docs/auth/android/start"
+      }
+    ]
+  },
+  "cloud-firestore-realtime-database": {
+    "description": "Cloud Firestore and Firebase Realtime Database store structured JSON or document collections with automatic offline persistence and real-time listener sync across devices. Combining snapshot listeners with server-side security rules lets Android apps stay responsive even on flaky mobile networks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cloud Firestore Quickstart",
+        "url": "https://firebase.google.com/docs/firestore/quickstart"
       }
     ]
   },

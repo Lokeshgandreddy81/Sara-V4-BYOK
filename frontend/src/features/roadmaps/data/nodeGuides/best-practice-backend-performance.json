@@ -1,201 +1,726 @@
 {
   "n-1-prevention-query-execution-plans": {
-    "description": "",
+    "description": "Eliminating redundant round-trips and inspecting query execution plans addresses the most frequent sources of backend latency. Reviewing how the database planner joins tables, scans indexes, and allocates buffers turns slow endpoints into predictable, low-latency operations.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL DataLoader Batching and Caching",
+        "url": "https://github.com/graphql/dataloader"
+      }
+    ]
+  },
+  "query-hygiene": {
+    "description": "Query hygiene establishes disciplined habits for writing SQL and ORM calls so applications fetch only required rows and columns. Auditing generated SQL statements, bounding result sets, and avoiding implicit type casts keep database CPU and I/O overhead low as tables grow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Wiki: Using EXPLAIN",
+        "url": "https://wiki.postgresql.org/wiki/Using_EXPLAIN"
       }
     ]
   },
   "eliminate-n-1-queries-with-eager-loading-dataloader": {
-    "description": "",
+    "description": "An N+1 query pattern occurs when fetching a parent collection triggers one additional database query per child record. Replacing per-row lookups with SQL joins, ORM eager loading, or request-scoped batching via DataLoader collapses hundreds of round-trips into a few batched queries.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "official",
+        "title": "GraphQL DataLoader Batching and Caching",
+        "url": "https://github.com/graphql/dataloader"
       }
     ]
   },
   "profile-queries-using-explain-analyze-buffers": {
-    "description": "",
+    "description": "Running EXPLAIN (ANALYZE, BUFFERS) executes a query and reports actual row counts, timing per operator, and shared buffer hits versus disk reads. Comparing estimated against actual rows reveals stale table statistics, expensive sort spills, and inefficient join strategies.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: EXPLAIN Command Reference",
+        "url": "https://www.postgresql.org/docs/current/sql-explain.html"
+      }
+    ]
+  },
+  "prevent-full-table-scans-on-filtered-columns": {
+    "description": "Sequential scans read every page of a table and degrade linearly with table size when filtering high-cardinality columns. Indexing predicates used in WHERE and JOIN clauses and keeping expressions sargable allows the planner to jump directly to matching index entries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
       }
     ]
   },
   "indexing-strategy": {
-    "description": "",
+    "description": "An effective indexing strategy balances read acceleration against write amplification and storage cost. Choosing B-tree, GIN, or hash indexes based on query predicates, cardinality, and sort order maximizes throughput while pruning unused indexes keeps INSERT and UPDATE fast.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Partial Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-partial.html"
       }
     ]
   },
   "design-compound-covering-indexes-index-only-scan": {
-    "description": "",
+    "description": "Compound indexes order equality columns before range columns so a single B-tree satisfies multi-column filters and sorting. Adding non-key payload columns with INCLUDE enables index-only scans that answer queries directly from the index without touching heap pages.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+      }
+    ]
+  },
+  "use-partial-filtered-indexes-for-sparse-flags": {
+    "description": "Partial indexes index only rows matching a WHERE predicate, such as unprocessed jobs or active accounts. Restricting the index to a small subset of rows dramatically shrinks index memory footprint, speeds up lookups, and avoids index maintenance on excluded rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Partial Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-partial.html"
+      }
+    ]
+  },
+  "avoid-wildcard-select-project-needed-columns": {
+    "description": "Using SELECT * transfers unused blobs, text columns, and wide rows over the network, increases serialization cost, and prevents index-only scans. Projecting only the exact columns required by a caller reduces memory pressure on both the database and application server.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Wiki: Index-Only Scans",
+        "url": "https://wiki.postgresql.org/wiki/Index-only_scans"
+      }
+    ]
+  },
+  "connection-pooling-database-scaling": {
+    "description": "Database servers allocate per-connection memory and process state, so unbounded client connections quickly cause context-switching storms. Combining connection pooling with read replicas, partitioning, and horizontal sharding scales database capacity cleanly as traffic expands.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PgBouncer Lightweight Connection Pooler for PostgreSQL",
+        "url": "https://www.pgbouncer.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Table Partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+      }
+    ]
+  },
+  "connection-pooling": {
+    "description": "Connection pooling maintains a reusable set of open database sessions so requests skip repeated TCP handshakes, TLS negotiation, and backend process forks. Pooling caps concurrent queries reaching the database and smooths traffic spikes through bounded wait queues.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HikariCP Wiki: About Pool Sizing",
+        "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing"
       }
     ]
   },
   "configure-connection-poolers-hikaricp-pgbouncer": {
-    "description": "",
+    "description": "Application-level poolers like HikariCP manage warm JDBC sessions inside each service instance, while proxy poolers like PgBouncer multiplex thousands of client connections across a small pool of PostgreSQL backends using transaction pooling mode.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "official",
+        "title": "PgBouncer Official Site",
+        "url": "https://www.pgbouncer.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "HikariCP Wiki: About Pool Sizing",
+        "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing"
+      }
+    ]
+  },
+  "right-size-pool-limits-to-match-db-core-count": {
+    "description": "Oversized connection pools degrade throughput because too many active queries thrash CPU caches, locks, and disk queues. Sizing total active connections close to a small multiple of database CPU cores keeps latency low and prevents connection exhaustion across service replicas.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HikariCP Wiki: About Pool Sizing",
+        "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing"
+      }
+    ]
+  },
+  "set-aggressive-idle-max-lifetime-timeouts": {
+    "description": "Configuring idle timeouts, max connection lifetimes, and acquire timeouts prevents stale sockets, memory leaks, and pileups during network partitions or failovers. Rotating connections slightly before upstream firewall or database timeouts avoids abrupt mid-request resets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PgBouncer Repository and Configuration Notes",
+        "url": "https://github.com/pgbouncer/pgbouncer"
+      }
+    ]
+  },
+  "scaling-partitioning": {
+    "description": "When vertical hardware upgrades reach diminishing returns, scaling requires separating read traffic, slicing oversized tables into smaller partitions, or distributing data across nodes. Each technique trades operational simplicity for higher aggregate I/O and storage headroom.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Table Partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: What Is Database Sharding?",
+        "url": "https://aws.amazon.com/what-is/database-sharding/"
+      }
+    ]
+  },
+  "read-replicas-with-read-write-connection-splitting": {
+    "description": "Routing analytical and read-heavy queries to asynchronous read replicas frees the primary database to process writes without contention. Applications using read/write splitting must account for replication lag and route read-your-own-writes flows back to the primary.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Aerospike: What Is Database Replication?",
+        "url": "https://aerospike.com/blog/what-is-database-replication/"
+      }
+    ]
+  },
+  "implement-table-partitioning-for-high-volume-time-series": {
+    "description": "Range-partitioning append-heavy tables by timestamp lets the query planner prune irrelevant partitions and keeps active indexes small enough to stay in RAM. Expiring old data becomes an instant DROP TABLE operation on an old partition instead of an expensive vacuum-heavy DELETE.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Table Partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+      }
+    ]
+  },
+  "sharding-distributed-dbs-vitess-cockroachdb": {
+    "description": "Horizontal sharding partitions rows across independent database clusters when write throughput or dataset size exceeds a single primary node. Middleware like Vitess or distributed SQL engines like CockroachDB manage shard routing, rebalancing, and distributed transactions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vitess Documentation: Sharding",
+        "url": "https://vitess.io/docs/24.0/reference/features/sharding/"
+      },
+      {
+        "kind": "docs",
+        "title": "CockroachDB Architecture Overview",
+        "url": "https://docs.cockroachlabs.com/docs/stable/architecture/overview"
       }
     ]
   },
   "multi-tier-caching-invalidation-patterns": {
-    "description": "",
+    "description": "Layered caching places hot data close to application compute while protecting backing stores from repetitive reads. Pairing clear write policies with disciplined invalidation and stampede controls keeps cached responses fast without serving stale or inconsistent state.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
       }
     ]
   },
   "caching-topologies": {
-    "description": "",
+    "description": "Choosing a caching topology determines how reads, writes, and evictions flow between application memory, shared distributed caches, and persistent databases. Matching the topology to read/write ratios and consistency tolerances avoids unnecessary network hops and cache churn.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "article",
+        "title": "AWS Caching Overview",
+        "url": "https://aws.amazon.com/caching/"
+      }
+    ]
+  },
+  "cache-aside-lazy-loading-for-high-read-ratios": {
+    "description": "Cache-aside checks the cache first, falls back to the database on a miss, and populates the cache with a TTL for subsequent callers. Because only requested keys enter memory, it suits read-heavy workloads well while tolerating cache node restarts gracefully.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Architecture Center: Cache-Aside Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "write-through-write-behind-for-high-write-throughput": {
+    "description": "Write-through updates the cache and backing store synchronously so cached entries never go stale after a mutation, trading extra write latency for consistency. Write-behind buffers mutations in the cache and flushes them asynchronously in batches to absorb heavy write bursts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
       }
     ]
   },
   "l1-in-memory-cache-caffeine-lru-l2-redis-cluster": {
-    "description": "",
+    "description": "Combining a small process-local L1 cache like Caffeine with a shared L2 Redis cluster eliminates network serialization for ultra-hot keys while maintaining a larger shared working set across instances. Short L1 TTLs or pub/sub invalidations bound cross-node staleness.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "Redis Key Eviction Reference",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      },
+      {
+        "kind": "official",
+        "title": "Memcached Distributed Memory Caching System",
+        "url": "https://memcached.org/"
+      }
+    ]
+  },
+  "invalidation-stampede": {
+    "description": "Caching fails hardest when stale entries linger after writes or when a popular key expires and triggers a thundering herd against the database. Combining targeted invalidation signals with single-flight locking prevents sudden database overload during traffic peaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
       }
     ]
   },
   "event-driven-invalidation-cdc-pubsub": {
-    "description": "",
+    "description": "Event-driven invalidation decouples cache eviction from application write paths by streaming database change events via CDC or broadcasting invalidation messages over Pub/Sub. Every service tier drops or refreshes affected keys within milliseconds of a commit.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "article",
+        "title": "Microservices.io: Transaction Log Tailing Pattern",
+        "url": "https://microservices.io/patterns/data/transaction-log-tailing.html"
+      }
+    ]
+  },
+  "deterministic-cache-keys-semantic-namespacing": {
+    "description": "Structured cache keys using versioned prefixes, canonical parameter ordering, and clear delimiters prevent accidental collisions across tenants or schema versions. Semantic namespacing also makes bulk invalidation, memory profiling, and debugging far simpler in production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Eviction Policies and Memory Management",
+        "url": "https://redis.io/docs/latest/operate/rs/databases/memory-performance/eviction-policy/"
+      }
+    ]
+  },
+  "mitigate-cache-stampede-with-mutex-locks-probabilistic-early-expiry": {
+    "description": "When a hot cache entry expires, hundreds of concurrent requests can miss simultaneously and overwhelm the database. Per-key mutexes restrict recomputation to one caller, while probabilistic early expiration refreshes keys asynchronously before expiry.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure Architecture Center: Cache-Aside Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
       }
     ]
   },
   "background-worker-queues-event-driven-design": {
-    "description": "",
+    "description": "Moving slow or failure-prone work out of synchronous request-response paths keeps API latency low and absorbs traffic surges smoothly. Durable message queues and event streams decouple producers from consumers so each tier scales and recovers independently.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "article",
+        "title": "AWS: What Is a Message Queue?",
+        "url": "https://aws.amazon.com/message-queue/"
+      }
+    ]
+  },
+  "task-queues": {
+    "description": "Task queues persist discrete units of background work such as email delivery, image transcoding, or webhook retries for asynchronous execution by worker pools. Separating enqueue latency from execution time protects user-facing APIs from downstream slowdowns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BullMQ Distributed Queue Documentation",
+        "url": "https://docs.bullmq.io/"
+      }
+    ]
+  },
+  "offload-non-blocking-i-o-to-background-queues": {
+    "description": "Returning an immediate acknowledgment and enqueuing heavy I/O—such as PDF rendering, third-party API calls, or bulk notifications—keeps request threads free for interactive traffic. Callers can poll job status or receive completion callbacks without holding open HTTP connections.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library: Avoiding Insurmountable Queue Backlogs",
+        "url": "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/"
       }
     ]
   },
   "deploy-distributed-task-workers-bullmq-celery-sidekiq": {
-    "description": "",
+    "description": "Dedicated worker frameworks like BullMQ, Celery, and Sidekiq provide priority queues, concurrency limits, scheduled jobs, and graceful shutdown hooks out of the box. Running workers in separate autoscaled deployments isolates memory-heavy jobs from web servers.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "BullMQ Guide: Introduction",
+        "url": "https://docs.bullmq.io/guide/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "Celery Distributed Task Queue Documentation",
+        "url": "https://docs.celeryq.dev/"
+      }
+    ]
+  },
+  "idempotent-consumer-processing-with-de-duplication-keys": {
+    "description": "Because distributed queues typically guarantee at-least-once delivery, consumers must safely handle duplicate messages without double-charging or corrupting state. Storing unique idempotency keys in a transactional table or cache ensures repeated deliveries produce the same result.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BullMQ Distributed Queue Documentation",
+        "url": "https://docs.bullmq.io/"
+      }
+    ]
+  },
+  "streaming-resilience": {
+    "description": "Reliable event-driven systems must handle consumer crashes, poison messages, and dual-write failures without silently losing data. Pairing partitioned event brokers with dead-letter queues, backoff retries, and outbox delivery guarantees end-to-end durability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Kafka Official Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
+  "event-driven-streaming-apache-kafka-rabbitmq-sqs": {
+    "description": "Message brokers offer distinct delivery models: Kafka provides a durable partitioned log for high-throughput replayable streams, RabbitMQ excels at flexible routing topologies, and Amazon SQS delivers managed, zero-ops queue scaling for decoupled microservices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Kafka Official Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Confluent: Apache Kafka Overview",
+        "url": "https://docs.confluent.io/kafka/overview.html"
+      }
+    ]
+  },
+  "dead-letter-queues-dlq-with-exponential-backoff-retries": {
+    "description": "Retrying failed messages with exponential backoff and jitter gives transient downstream outages time to recover without amplifying load. Routing messages that exhaust retry limits to a Dead Letter Queue prevents poison pills from blocking healthy queue throughput.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter",
+        "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+      },
+      {
+        "kind": "docs",
+        "title": "RabbitMQ Dead Letter Exchanges",
+        "url": "https://www.rabbitmq.com/docs/dlx"
+      }
+    ]
+  },
+  "transactional-outbox-pattern-for-guaranteed-delivery": {
+    "description": "Writing domain state to a database and publishing a broker event in separate calls risks partial failures if the process crashes between steps. The transactional outbox pattern records events in an outbox table inside the same database transaction and relays them asynchronously.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Microservices.io: Transaction Log Tailing Pattern",
+        "url": "https://microservices.io/patterns/data/transaction-log-tailing.html"
+      }
+    ]
+  },
+  "protocols-compression-payload-sizing": {
+    "description": "Network serialization, transport handshakes, and oversized responses often dominate end-to-end latency in distributed backends. Choosing binary protocols, multiplexed connections, compression, and lean payloads reduces both bandwidth bills and tail latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Compression in HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression"
+      }
+    ]
+  },
+  "transport-protocols": {
+    "description": "Modern transport protocols reduce connection setup overhead and head-of-line blocking across microservice hops and client networks. Upgrading from short-lived HTTP/1.1 sockets to multiplexed HTTP/2, QUIC-based HTTP/3, or gRPC significantly improves throughput per connection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      }
+    ]
+  },
+  "grpc-protocol-buffers-for-low-latency-microservices": {
+    "description": "gRPC pairs HTTP/2 multiplexing with compact binary Protocol Buffers serialization, cutting payload size and CPU parsing overhead compared to JSON over HTTP/1.1. Strongly typed service contracts and native bidirectional streaming suit internal service-to-service traffic well.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS: The Difference Between gRPC and REST",
+        "url": "https://aws.amazon.com/compare/the-difference-between-grpc-and-rest/"
       }
     ]
   },
   "http-2-http-3-multiplexing-with-persistent-connections": {
-    "description": "",
+    "description": "HTTP/2 multiplexes concurrent streams over a single TCP connection with HPACK header compression, eliminating HTTP/1.1 connection limits. HTTP/3 runs over QUIC/UDP to remove TCP head-of-line blocking and speed up connection resumption on lossy mobile networks.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
-      },
-      {
         "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "title": "MDN: HTTP Keep-Alive Header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Keep-Alive"
       }
     ]
   },
   "keep-alive-connection-reuse-across-http-clients": {
-    "description": "",
+    "description": "Creating a fresh TCP and TLS connection for every outbound HTTP request adds dozens of milliseconds of handshake latency and exhausts ephemeral ports under load. Configuring persistent HTTP client pools with keep-alive reuses warm sockets across requests.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "MDN: HTTP Keep-Alive Header",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Keep-Alive"
+      }
+    ]
+  },
+  "payload-optimization": {
+    "description": "Trimming response sizes lowers transfer time, JSON parsing CPU, and memory allocations on both servers and clients. Combining transport compression with efficient pagination and selective field projection keeps API responses fast even as domain models expand.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Compression in HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression"
+      }
+    ]
+  },
+  "enable-gzip-brotli-compression-for-large-payloads": {
+    "description": "Compressing text-based API responses above a small threshold (typically 1 KB) with Gzip or Brotli shrinks JSON and HTML payloads by 60–85%. Using moderate compression levels balances CPU overhead against network savings, while skipping already-compressed binary media.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Compression in HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression"
+      }
+    ]
+  },
+  "cursor-based-pagination-over-offset-based-pagination": {
+    "description": "OFFSET pagination forces the database to scan and discard all preceding rows, becoming progressively slower on deep pages and drifting when rows are inserted. Cursor-based (keyset) pagination seeks directly from the last seen indexed value in constant O(log N) time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Efficient Keyset Pagination of Large SQL Tables",
+        "url": "https://dev.to/backendandbbq/the-sql-i-love-chapter-one"
+      }
+    ]
+  },
+  "sparse-fieldsets-field-projection-avoid-bloat": {
+    "description": "Sparse fieldsets let API clients request only the specific attributes needed for a given screen or workflow instead of receiving full entity graphs. Pushing field projection all the way to the database query avoids over-fetching, cuts serialization cost, and shrinks response payloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JSON:API Latest Specification",
+        "url": "https://jsonapi.org/format/"
       },
       {
         "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        "title": "JSON:API Sparse Fieldset Selection",
+        "url": "https://www.jsonapi.net/usage/reading/sparse-fieldset-selection.html"
+      }
+    ]
+  },
+  "non-blocking-i-o-runtime-resource-profiling": {
+    "description": "Maximizing single-node efficiency requires matching concurrency models to workload characteristics and measuring where CPU cycles and heap allocations actually go. Profiling production runtimes reveals hidden lock contention, event-loop stalls, and memory leaks before they cause outages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node.js Learn: Don't Block the Event Loop",
+        "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
       },
       {
         "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+        "title": "The Go Blog: Profiling Go Programs (pprof)",
+        "url": "https://go.dev/blog/pprof"
+      }
+    ]
+  },
+  "runtime-concurrency": {
+    "description": "Understanding how a runtime schedules threads, async tasks, and OS I/O multiplexers lets you handle high concurrency without exhausting memory or starving latency-sensitive requests. Separate CPU-intensive computation from non-blocking I/O loops to maintain steady tail latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node.js Learn: The Event Loop, Timers, and process.nextTick()",
+        "url": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick"
+      }
+    ]
+  },
+  "async-non-blocking-event-loops-node-js-tokio-netty": {
+    "description": "Event-driven runtimes like Node.js, Rust's Tokio, and Java's Netty multiplex tens of thousands of concurrent sockets onto a small set of threads via epoll or kqueue. Because threads never block waiting on network I/O, memory overhead per connection stays tiny.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node.js Learn: The Event Loop, Timers, and process.nextTick()",
+        "url": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick"
+      }
+    ]
+  },
+  "worker-thread-pool-sizing-cpu-bound-vs-i-o-bound": {
+    "description": "CPU-bound pools perform best near the available core count to avoid context-switching overhead, whereas blocking I/O pools need higher thread counts sized to concurrency and wait ratios. Isolating CPU work onto dedicated worker threads keeps request-handling pools responsive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node.js Documentation: Worker Threads",
+        "url": "https://nodejs.org/api/worker_threads.html"
+      }
+    ]
+  },
+  "avoid-event-loop-starvation-with-chunked-iterations": {
+    "description": "Long synchronous loops, heavy JSON parsing, or catastrophic regexes monopolize single-threaded event loops and stall every queued request and health check. Breaking large batch iterations into smaller chunks or offloading them to worker threads preserves responsive p99 latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node.js Learn: Don't Block the Event Loop",
+        "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
+      }
+    ]
+  },
+  "memory-garbage-collection": {
+    "description": "Excessive short-lived allocations, unbounded caches, and retained closures trigger frequent garbage collection pauses and eventual out-of-memory crashes. Monitoring heap growth, allocation rates, and pause durations keeps runtime memory usage predictable under sustained traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Go Blog: Profiling Go Programs (Heap and GC)",
+        "url": "https://go.dev/blog/pprof"
+      }
+    ]
+  },
+  "continuous-cpu-profiling-flamegraphs-pprof": {
+    "description": "Low-overhead sampling profilers such as Go's pprof and Linux perf capture stack traces continuously in production without distorting latency. Visualizing those samples as flame graphs immediately exposes hot functions, lock contention, and unexpected serialization costs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Brendan Gregg: Node.js Flame Graphs on Linux",
+        "url": "https://www.brendangregg.com/blog/2014-09-17/node-flame-graphs-on-linux.html"
       },
       {
         "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "title": "The Go Blog: Profiling Go Programs (pprof)",
+        "url": "https://go.dev/blog/pprof"
+      }
+    ]
+  },
+  "detect-heap-memory-leaks-gc-pause-optimization": {
+    "description": "Comparing sequential heap snapshots over time pinpoints retaining references—such as global maps, unclosed listeners, or growing queues—that prevent garbage collection. Tuning heap generations and reducing allocation churn shortens stop-the-world GC pauses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Go Blog: Profiling Go Programs (Heap Profiling)",
+        "url": "https://go.dev/blog/pprof"
+      }
+    ]
+  },
+  "stream-large-files-data-avoid-buffer-allocations": {
+    "description": "Loading multi-megabyte uploads, exports, or media files completely into RAM causes sudden heap spikes and OOM kills under concurrent traffic. Piping data through backpressure-aware streams processes chunks incrementally in constant memory regardless of total payload size.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Node.js Learn: Don't Block the Event Loop",
+        "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
       }
     ]
   },
   "apm-tracing-golden-signals-latency-budgets": {
-    "description": "",
+    "description": "Sustained backend performance depends on continuous visibility into production latency, error rates, and resource saturation rather than one-off tuning. Pairing distributed tracing with automated latency budgets catches regressions before users notice degradation.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "Google SRE Book: Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
   "distributed-tracing": {
-    "description": "",
+    "description": "Distributed tracing tracks a single request as it traverses API gateways, microservices, queues, and databases, recording timing spans at every hop. Waterfall trace views make it obvious whether tail latency comes from network hops, lock waits, or downstream dependencies.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
       }
     ]
   },
   "distributed-apm-tracing-opentelemetry-datadog": {
-    "description": "",
+    "description": "Instrumenting services with vendor-neutral OpenTelemetry SDKs emits standardized traces, metrics, and logs to backends like Jaeger, Tempo, or Datadog. Head-based or tail-based sampling captures slow and errored traces while keeping telemetry ingestion costs manageable.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Backend Roadmap",
-        "roadmapId": "backend"
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Traces",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts Overview",
+        "url": "https://opentelemetry.io/docs/concepts/"
+      }
+    ]
+  },
+  "monitor-4-golden-signals-latency-traffic-errors-saturation": {
+    "description": "Google SRE's four golden signals—latency, traffic, errors, and saturation—provide the minimum complete health view for any user-facing service. Tracking latency distributions (p50, p95, p99) alongside saturation metrics warns of approaching bottlenecks before error rates spike.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      },
+      {
+        "kind": "docs",
+        "title": "Prometheus Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      }
+    ]
+  },
+  "correlate-spans-across-microservice-boundaries": {
+    "description": "Propagating W3C Trace Context headers (traceparent) across HTTP calls, gRPC metadata, and async message headers links child spans to their originating request. Injecting trace and span IDs into structured logs lets engineers jump directly from a slow trace to exact log lines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Traces and Context Propagation",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      }
+    ]
+  },
+  "slas-benchmarking": {
+    "description": "Translating user expectations into measurable Service Level Objectives (SLOs) and error budgets gives teams objective criteria for prioritizing performance work. Automated load benchmarks and synthetic probes verify those targets continuously across every release.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "enforce-p95-p99-latency-budgets-in-ci-performance-tests": {
+    "description": "Running automated load tests in CI with explicit p95 and p99 latency thresholds fails builds that introduce query regressions or memory bloat before deployment. Codifying latency budgets alongside source code turns performance from an afterthought into a release gate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "automated-canary-deployments-with-rollback-on-regression": {
+    "description": "Canary deployments shift a small fraction of live production traffic to a new release while automated analysis compares its error rate and tail latency against the baseline. If metrics breach defined thresholds, the rollout controller automatically aborts and restores the previous version.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Argo Rollouts: Canary Deployment Strategy",
+        "url": "https://argoproj.github.io/argo-rollouts/features/canary/"
+      }
+    ]
+  },
+  "continuous-synthetic-health-sla-probes": {
+    "description": "Synthetic probes execute scripted multi-step API checks from external regions on a fixed schedule to measure availability and latency even during low-traffic hours. Probing from outside the cluster detects DNS, TLS, CDN, and gateway regressions that internal metrics miss.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Prometheus Blackbox Exporter",
+        "url": "https://github.com/prometheus/blackbox_exporter"
       }
     ]
   }

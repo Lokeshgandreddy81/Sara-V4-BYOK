@@ -1,331 +1,2061 @@
 {
-  "reader-personas-devs-sysadmins-end-users": {
-    "description": "",
+  "writing-fundamentals": {
+    "description": "Technical writing transforms complex engineering systems, APIs, and workflows into clear, accurate guidance that helps readers finish real tasks without guessing. Mastering fundamentals like active voice, plain language, and logical structure reduces support load and speeds up product adoption.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
+        "kind": "course",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style"
+      }
+    ]
+  },
+  "clarity-conciseness-precision": {
+    "description": "Clarity removes ambiguity so readers interpret every instruction one way, conciseness cuts filler words without dropping critical steps, and precision uses exact parameter names, versions, and error codes. Together they keep documentation fast to read and safe to follow in production.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      }
+    ]
+  },
+  "active-voice-vs-passive-voice": {
+    "description": "Active voice identifies who performs each action—such as 'The server returns a 401 status'—making technical steps direct and unambiguous. Passive voice hides the actor and slows comprehension, though it remains useful when the receiver of an action matters more than the agent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Writing Style Guide",
+        "url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
+      }
+    ]
+  },
+  "eliminating-jargon-ambiguity": {
+    "description": "Unexplained acronyms, internal codenames, and vague pronouns like 'this' or 'it' force readers to pause and decode meaning. Define specialized terms on first use, replace idioms with literal verbs, and repeat the specific noun whenever an antecedent could be misread.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Style Guide Word List",
+        "url": "https://developers.google.com/style/word-list"
+      }
+    ]
+  },
+  "consistent-terminology-tone": {
+    "description": "Using one canonical term for each UI label, API resource, and concept prevents readers from wondering whether 'workspace', 'project', and 'organization' mean different things. A steady, helpful tone builds reader trust across tutorials, references, and release notes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Writing Style Guide",
+        "url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Style Guide Word List",
+        "url": "https://developers.google.com/style/word-list"
+      }
+    ]
+  },
+  "plain-language-principles": {
+    "description": "Plain language organizes information around the reader's immediate goal using everyday words, short sentences, and direct second-person address. It does not dumb down technical accuracy; instead, it strips away bureaucratic phrasing so both experts and newcomers act faster.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Digital.gov Plain Language Guide Series",
+        "url": "https://digital.gov/guides/plain-language"
+      }
+    ]
+  },
+  "task-oriented-writing": {
+    "description": "Task-oriented documentation structures pages around what the user wants to accomplish—like deploying a service or rotating an API key—rather than walking through every menu item in the interface. Each procedure states prerequisites up front and uses numbered imperative steps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis How-to Guides",
+        "url": "https://diataxis.fr/how-to-guides/"
+      }
+    ]
+  },
+  "chunking-progressive-disclosure": {
+    "description": "Chunking breaks dense procedures into short, cohesive blocks that fit within working memory. Progressive disclosure surfaces the common 80% path first and tucks advanced flags, edge cases, and deep architectural context into expandable sections or linked follow-up pages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Digital.gov Plain Language Guide Series",
+        "url": "https://digital.gov/guides/plain-language"
+      }
+    ]
+  },
+  "scannability-headings-lists-bold-terms": {
+    "description": "Most technical readers scan before they read, looking for the exact command or setting that unblocks them. Descriptive headings, parallel bullet lists, concise tables, and sparing bold emphasis on UI labels let readers locate answers in seconds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Digital.gov Plain Language Guide Series",
+        "url": "https://digital.gov/guides/plain-language"
+      }
+    ]
+  },
+  "writing-compelling-introductions": {
+    "description": "A strong opening paragraph states what the feature or guide does, who it is for, and what outcome the reader will reach by the end. Skipping lengthy background history lets visitors verify immediately that they landed on the right page.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      }
+    ]
+  },
+  "crafting-helpful-error-messages": {
+    "description": "Effective error messages state clearly what went wrong, explain why it happened in plain terms, and give an actionable next step or link to fix it. Avoiding blame, raw stack traces, and cryptic numeric codes turns frustrating failures into self-service recoveries.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Writing Style Guide",
+        "url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
+      }
+    ]
+  },
+  "audience-needs-analysis": {
+    "description": "Before drafting a single page, technical writers research who will read the documentation, what environment they work in, and what problem brought them there. Grounding scope and depth in real audience data prevents over-explaining basics or skipping critical prerequisites.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Write the Docs Community",
+        "url": "https://www.writethedocs.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Digital.gov Plain Language Guide Series",
+        "url": "https://digital.gov/guides/plain-language"
+      }
+    ]
+  },
+  "reader-personas-devs-sysadmins-end-users": {
+    "description": "Developers want copyable code snippets and API contracts, sysadmins focus on deployment topologies, security permissions, and upgrade paths, and end users need clear UI walkthroughs. Defining distinct personas helps you tailor depth, examples, and navigation to each group.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Good Docs Project",
+        "url": "https://www.thegooddocsproject.dev/"
+      }
+    ]
+  },
+  "assessing-prior-knowledge-tech-literacy": {
+    "description": "Accurately gauging what readers already know—such as familiarity with Git, REST, or container runtimes—determines which concepts need explanation and which only need a quick prerequisite link. Misjudging baseline literacy either alienates beginners or bores experienced engineers.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      }
+    ]
+  },
+  "identifying-user-goals-friction-points": {
+    "description": "Mapping what users are trying to ship alongside where they get stuck reveals high-impact documentation gaps. Focusing on recurring blockers—like authentication setup, environment variables, or permissions—delivers far more value than documenting low-traffic edge settings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Write the Docs Community",
+        "url": "https://www.writethedocs.org/"
       }
     ]
   },
   "mapping-the-user-onboarding-journey": {
-    "description": "",
+    "description": "An onboarding journey traces a new user from initial discovery and account creation through installation, first successful output, and production readiness. Aligning documentation pages to each milestone ensures there are no dead ends between quickstarts and deeper guides.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
-        "url": "https://lethain.com/"
-      },
+        "kind": "docs",
+        "title": "The Good Docs Project",
+        "url": "https://www.thegooddocsproject.dev/"
+      }
+    ]
+  },
+  "interviewing-target-users": {
+    "description": "Structured interviews with real customers and new hires uncover the exact vocabulary they search for and the mental models they bring to your product. Watching users attempt a documented task live exposes implicit assumptions that writers and engineers overlook.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "DORA — DevOps Research & Engineering Metrics",
-        "url": "https://dora.dev/guides/"
-      },
+        "kind": "docs",
+        "title": "Write the Docs Community",
+        "url": "https://www.writethedocs.org/"
+      }
+    ]
+  },
+  "support-ticket-community-forum-mining": {
+    "description": "Reviewing recurring support tickets, GitHub issues, and community forum threads shows which error messages confuse users and which workflows lack clear examples. Turning the top repeat questions into targeted documentation directly lowers ticket volume.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Google re:Work — Guide to Effective Teams",
-        "url": "https://rework.withgoogle.com/"
+        "kind": "docs",
+        "title": "Write the Docs Community",
+        "url": "https://www.writethedocs.org/"
+      }
+    ]
+  },
+  "telemetry-search-log-analysis": {
+    "description": "Analyzing product telemetry and site search logs highlights which features users adopt, where drop-offs happen, and which queries return poor results. Pairing quantitative usage signals with qualitative feedback prioritizes documentation updates objectively.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Read the Docs Documentation",
+        "url": "https://docs.readthedocs.com/platform/stable/index.html"
+      }
+    ]
+  },
+  "writing-for-global-multilingual-audiences": {
+    "description": "Global technical documentation avoids regional idioms, humor, culturally specific examples, and ambiguous date formats like 04/05/2026. Writing short, grammatically explicit sentences helps both non-native English readers and downstream human or machine translators.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Style Guide: Write for a Global Audience",
+        "url": "https://developers.google.com/style/translation"
       }
     ]
   },
   "information-architecture": {
-    "description": "",
+    "description": "Information architecture organizes documentation into logical hierarchies, categories, and cross-links so readers can predict where answers live. Strong architecture scales cleanly as a product grows without turning the sidebar into an unnavigable sprawl.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
+        "kind": "docs",
+        "title": "Diátaxis Documentation Framework",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "The Good Docs Project",
+        "url": "https://www.thegooddocsproject.dev/"
+      }
+    ]
+  },
+  "di-taxis-framework": {
+    "description": "Diátaxis classifies technical documentation into four distinct quadrants—tutorials, how-to guides, reference, and explanation—based on whether the reader is studying or working and seeking practical steps or theoretical understanding. Separating these modes keeps every page focused and predictable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis Documentation Framework",
+        "url": "https://diataxis.fr/"
+      }
+    ]
+  },
+  "tutorials-learning-oriented-lessons": {
+    "description": "Tutorials are hands-on, learning-oriented lessons that guide a beginner step by step to a concrete, repeatable outcome. They prioritize safe progression, early visible results, and confidence building over covering every configuration option or architectural nuance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis: Tutorials",
+        "url": "https://diataxis.fr/tutorials/"
+      }
+    ]
+  },
+  "how-to-guides-goal-oriented-problem-solving": {
+    "description": "How-to guides are goal-oriented recipes that help a competent user solve a specific real-world problem, such as configuring SSO or migrating a database. They assume basic familiarity, stay focused on actionable steps, and link elsewhere for deep theory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis: How-to Guides",
+        "url": "https://diataxis.fr/how-to-guides/"
+      }
+    ]
+  },
+  "reference-information-oriented-technical-specs": {
+    "description": "Reference documentation provides austere, accurate, and complete descriptions of APIs, CLI flags, configuration schemas, and error codes. Structured to mirror the software itself, it is meant to be consulted quickly during active coding rather than read end to end.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis: Reference",
+        "url": "https://diataxis.fr/reference/"
+      }
+    ]
+  },
+  "explanation-understanding-oriented-background": {
+    "description": "Explanation articles deepen comprehension by discussing architecture, design trade-offs, security models, and why a system behaves the way it does. Freed from step-by-step instructions, they connect concepts and give readers the big picture needed for sound decisions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis: Explanation",
+        "url": "https://diataxis.fr/explanation/"
+      }
+    ]
+  },
+  "taxonomy-navigation-hierarchies": {
+    "description": "A clear taxonomy groups topics into mutually exclusive, intuitive categories using terms readers actually recognize rather than internal team names. Limiting nesting depth to two or three levels prevents disorientation and keeps navigation predictable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis Documentation Framework",
+        "url": "https://diataxis.fr/"
+      }
+    ]
+  },
+  "table-of-contents-sidebar-structure": {
+    "description": "Left sidebars establish site-wide context across sections, while right-hand on-page tables of contents let readers jump directly to subheadings. Keeping sidebar labels concise and ordered by user workflow improves both orientation and discoverability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docusaurus Documentation",
+        "url": "https://docusaurus.io/docs"
+      }
+    ]
+  },
+  "cross-referencing-related-links-strategy": {
+    "description": "Intentional cross-referencing connects tutorials to deeper reference entries and troubleshooting pages without duplicating content that can drift out of sync. Use descriptive anchor text that tells readers what they will find rather than generic phrases like 'click here'.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "search-engine-optimization-seo-for-docs": {
+    "description": "Docs SEO ensures developers searching for an error message or method name land directly on the official page instead of outdated forum posts. Clean semantic headings, descriptive title tags, canonical URLs, and fast static HTML improve organic search visibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "breadcrumbs-url-design": {
+    "description": "Readable, hierarchical URLs like '/docs/auth/oauth' communicate location at a glance and remain durable when content evolves, paired with HTTP redirects whenever pages move. Breadcrumb trails reinforce that hierarchy and let users step back up to parent sections easily.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
+  },
+  "markup-languages": {
+    "description": "Lightweight plaintext markup languages let writers author structured headings, tables, code blocks, and callouts in version-controlled files that compile cleanly into web pages or PDFs. Knowing when to choose Markdown, MDX, AsciiDoc, or reStructuredText matches tooling to project complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CommonMark Specification",
+        "url": "https://commonmark.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Asciidoctor Documentation",
+        "url": "https://docs.asciidoctor.org/"
+      }
+    ]
+  },
+  "markdown": {
+    "description": "Markdown is the default plaintext syntax for developer documentation, using simple punctuation for headings, lists, links, and fenced code blocks. Because raw files stay readable in any text editor and diff cleanly in Git, both engineers and writers can collaborate seamlessly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CommonMark Specification",
+        "url": "https://commonmark.org/"
+      }
+    ]
+  },
+  "github-flavored-markdown-gfm": {
+    "description": "GitHub Flavored Markdown extends CommonMark with tables, task-list checkboxes, strikethrough text, autolinks, and syntax-highlighted fenced code blocks. It is widely supported across GitHub READMEs, pull requests, and modern static site generators.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Flavored Markdown Spec",
+        "url": "https://github.github.com/gfm/"
+      }
+    ]
+  },
+  "commonmark-specification": {
+    "description": "CommonMark defines an unambiguous, testable specification for Markdown parsing so documents render identically across compliant editors and build pipelines. Understanding its edge cases around nested lists, indentation, and escaping prevents subtle formatting glitches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CommonMark Specification",
+        "url": "https://commonmark.org/"
+      }
+    ]
+  },
+  "frontmatter-yaml-metadata": {
+    "description": "YAML frontmatter sits between triple-dash delimiters at the top of a Markdown file to store structured metadata such as title, sidebar position, description, tags, and canonical slugs. Static site generators read these fields to build navigation, SEO tags, and search indexes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "YAML Specification Index",
+        "url": "https://yaml.org/spec/"
+      },
+      {
+        "kind": "docs",
+        "title": "Docusaurus Documentation",
+        "url": "https://docusaurus.io/docs"
+      }
+    ]
+  },
+  "mdx-jsx-in-markdown": {
+    "description": "MDX lets authors embed interactive React or JSX components—like tabbed code switchers, live sandboxes, and reusable callout cards—directly inside Markdown documents. It combines the writing speed of plaintext prose with the flexibility of a component library.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDX Documentation",
+        "url": "https://mdxjs.com/docs/"
+      }
+    ]
+  },
+  "asciidoc-enterprise-book-authoring": {
+    "description": "AsciiDoc is a semantic markup language built for large-scale manuals, books, and multi-repository documentation systems like Antora. It natively supports file includes, conditional content, callout annotations, cross-references, and rich tables without needing custom plugins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Asciidoctor Documentation",
+        "url": "https://docs.asciidoctor.org/"
+      }
+    ]
+  },
+  "html5-semantic-tags-elements": {
+    "description": "Semantic HTML5 elements like article, nav, main, figure, code, and details convey document structure to browsers, search crawlers, and screen readers. Technical writers rely on semantic markup when customizing doc themes or embedding structured blocks in Markdown.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "css-basics-for-doc-styling": {
+    "description": "Understanding CSS selectors, custom properties, spacing, typography, and responsive media queries allows writers to polish documentation themes, fix table overflow, and keep code blocks legible on mobile screens without waiting on frontend engineers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN CSS Styling Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
       }
     ]
   },
   "restructuredtext-sphinx-python-docs": {
-    "description": "",
+    "description": "reStructuredText (reST) is the extensible plaintext markup format used by Sphinx and the Python ecosystem. Its directives, semantic roles, and autodoc integration let teams pull docstrings directly from source code and publish unified HTML, PDF, and ePub manuals.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
+        "kind": "docs",
+        "title": "Sphinx reStructuredText Documentation",
+        "url": "https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html"
+      }
+    ]
+  },
+  "technical-dev-literacy": {
+    "description": "Technical literacy enables writers to clone repositories, run local builds, inspect API responses, and verify every procedure firsthand instead of copying engineer notes blindly. Hands-on verification catches broken commands, missing flags, and undocumented dependencies early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
       },
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "docs",
+        "title": "Git Documentation Reference",
+        "url": "https://git-scm.com/docs"
       }
     ]
   },
   "command-line-terminal-navigation": {
-    "description": "",
+    "description": "Navigating directories, searching files with grep, piping output, and managing permissions from the shell are everyday skills for docs-as-code workflows. Terminal fluency lets writers run static site servers, linters, and build scripts quickly and troubleshoot local errors.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
+        "kind": "docs",
+        "title": "Git Documentation Reference",
+        "url": "https://git-scm.com/docs"
+      }
+    ]
+  },
+  "json-yaml-data-structures": {
+    "description": "JSON and YAML power API payloads, OpenAPI specs, CI pipelines, and documentation configs. Understanding nested objects, arrays, scalar types, quoting rules, and indentation pitfalls prevents syntax errors when editing schemas or writing configuration examples.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Introducing JSON",
+        "url": "https://www.json.org/"
       },
       {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
+        "kind": "docs",
+        "title": "YAML Specification Index",
+        "url": "https://yaml.org/spec/"
+      }
+    ]
+  },
+  "reading-code-snippets-javascript-python": {
+    "description": "Reading JavaScript and Python fluently lets writers trace function signatures, async flows, error handling, and return types directly in the codebase. This independence speeds up API documentation and produces idiomatic examples that engineers trust.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Regular Expressions Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions"
+      }
+    ]
+  },
+  "browser-developer-tools-network-console": {
+    "description": "Browser DevTools let writers inspect live DOM structure, test CSS tweaks, read console errors, and capture real HTTP requests and JSON payloads in the Network tab. They are invaluable for verifying web app behavior and documenting exact headers or responses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Chrome DevTools Documentation",
+        "url": "https://developer.chrome.com/docs/devtools"
+      }
+    ]
+  },
+  "package-managers-npm-pip-cargo": {
+    "description": "Documentation sites and SDK quickstarts routinely rely on npm for Node.js, pip for Python, and Cargo for Rust. Knowing how lockfiles, virtual environments, and dependency installation commands work ensures your setup guides run cleanly on fresh machines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "pip Installation Documentation",
+        "url": "https://pip.pypa.io/en/stable/installation/"
+      },
+      {
+        "kind": "docs",
+        "title": "The Cargo Book",
+        "url": "https://doc.rust-lang.org/cargo/"
+      }
+    ]
+  },
+  "regular-expressions-regex-for-mass-edits": {
+    "description": "Regular expressions let technical writers search and refactor hundreds of Markdown files at once—updating deprecated URLs, standardizing frontmatter keys, or fixing formatting patterns. Mastering capture groups and lookarounds saves hours during large migrations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Regular Expressions Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions"
+      }
+    ]
+  },
+  "docker-basics-for-running-local-services": {
+    "description": "Docker lets writers spin up reproducible local databases, mock APIs, or containerized doc build environments with a single command. Running services in containers avoids machine-specific setup drift when testing installation guides or validating code samples.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/"
+      }
+    ]
+  },
+  "environment-variables-config-files": {
+    "description": "Applications separate secrets and environment-specific settings into environment variables and configuration files like .env, JSON, or YAML. Documenting required keys, safe defaults, and secret-handling hygiene keeps users from accidentally committing credentials.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/"
+      }
+    ]
+  },
+  "visuals-technical-diagrams": {
+    "description": "Well-chosen diagrams, annotated screenshots, and terminal recordings clarify system architecture and multi-step flows faster than paragraphs alone. Visuals should reinforce—never replace—accessible text and stay easy to regenerate when the product changes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mermaid Diagramming Documentation",
+        "url": "https://mermaid.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "C4 Model for Visualising Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "diagrams-as-code": {
+    "description": "Diagrams-as-code tools generate architecture and sequence diagrams from plain text definitions stored right beside your Markdown files. Because diagrams live in Git, engineers can review changes in pull requests and keep visuals synchronized with code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mermaid Diagramming Documentation",
+        "url": "https://mermaid.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Graphviz Documentation",
+        "url": "https://graphviz.org/documentation/"
+      }
+    ]
+  },
+  "mermaid-js-flowcharts-sequences-state": {
+    "description": "Mermaid renders flowcharts, sequence diagrams, state machines, and ER diagrams directly from Markdown fenced code blocks across GitHub, Docusaurus, and VitePress. Its readable syntax lets writers update complex request lifecycles without opening a graphic editor.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mermaid Diagramming Documentation",
+        "url": "https://mermaid.js.org/"
+      }
+    ]
+  },
+  "plantuml-graphviz": {
+    "description": "PlantUML excels at detailed UML sequence, component, and deployment diagrams, while Graphviz uses the DOT language to lay out directed dependency graphs automatically. Both integrate cleanly into CI pipelines to export crisp SVG assets during doc builds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PlantUML Language Reference Guide",
+        "url": "https://plantuml.com/guide"
+      },
+      {
+        "kind": "docs",
+        "title": "Graphviz Documentation",
+        "url": "https://graphviz.org/documentation/"
+      }
+    ]
+  },
+  "c4-model-for-architecture-diagrams": {
+    "description": "The C4 model structures software architecture diagrams into four zoom levels: Context, Containers, Components, and Code. Separating high-level system boundaries from internal implementation details ensures executives and engineers each get the exact view they need.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "C4 Model for Visualising Software Architecture",
+        "url": "https://c4model.com/"
+      }
+    ]
+  },
+  "entity-relationship-er-diagrams": {
+    "description": "Entity-relationship diagrams visualize database tables, primary and foreign keys, and cardinality relationships such as one-to-many or many-to-many. Including concise ER diagrams in data-model docs helps developers write accurate queries and API integrations faster.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mermaid Diagramming Documentation",
+        "url": "https://mermaid.js.org/"
+      }
+    ]
+  },
+  "screenshot-annotation-best-practices": {
+    "description": "Effective UI screenshots crop tightly around the relevant controls, hide personal data, and use consistent callout boxes or numbered markers. Minimizing screenshots to moments where layout truly matters reduces maintenance churn whenever the interface updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style"
       }
     ]
   },
   "clean-terminal-ui-recording-asciinema-cleanshot": {
-    "description": "",
+    "description": "Tools like asciinema capture lightweight, text-based terminal sessions where readers can pause and copy commands directly from the player. Keeping prompts clean, fonts legible, and pacing deliberate makes CLI demos far clearer than blurry screen captures.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Linux Journey (Free Interactive Guide)",
-        "url": "https://linuxjourney.com/"
+        "kind": "docs",
+        "title": "asciinema Documentation",
+        "url": "https://docs.asciinema.org/"
+      }
+    ]
+  },
+  "animated-gifs-vs-short-videos": {
+    "description": "Short muted loops work well for micro-interactions lasting a few seconds, while narrated MP4 or WebM videos with captions and playback controls suit multi-step workflows. Choosing the right format balances page weight, accessibility, and learner control.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "W3C Web Accessibility Initiative (WAI)",
+        "url": "https://www.w3.org/WAI/"
+      }
+    ]
+  },
+  "svg-image-optimization-alt-text": {
+    "description": "Vector SVGs keep diagrams razor-sharp at any zoom level with tiny file sizes, while compressed WebP or PNG assets prevent slow page loads on documentation portals. Every non-decorative image needs concise alt text describing the information it conveys.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN SVG: Scalable Vector Graphics",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG"
       },
       {
-        "kind": "video",
-        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
-        "url": "https://missing.csail.mit.edu/"
+        "kind": "docs",
+        "title": "MDN Web Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "git-version-control": {
+    "description": "Docs-as-code stores documentation in Git repositories alongside source code so writers and engineers share branches, pull requests, and release tags. Version control provides full edit history, safe rollback, and automated CI checks on every documentation change.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Git Documentation Reference",
+        "url": "https://git-scm.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "git-basics-clone-branch-commit-push-pull": {
+    "description": "Daily Git workflows revolve around cloning a repository, creating a feature branch, staging and committing focused edits, pulling upstream updates, and pushing to a remote. Mastering these core commands keeps documentation changes isolated and easy to review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Git Documentation Reference",
+        "url": "https://git-scm.com/docs"
+      }
+    ]
+  },
+  "git-rebase-resolving-merge-conflicts": {
+    "description": "Rebasing replays your documentation commits onto the latest main branch to maintain a clean, linear history. When two branches edit the same lines, resolving conflict markers carefully preserves both engineering updates and editorial polish without losing work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Git Rebase Documentation",
+        "url": "https://git-scm.com/docs/git-rebase"
+      }
+    ]
+  },
+  "conventional-commits-semantic-messages": {
+    "description": "Conventional Commits format messages with structured prefixes such as docs:, feat:, or fix: so humans and release scripts can parse change intent automatically. Clear commit subjects make repository logs searchable and can drive automated changelog generation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Conventional Commits Specification",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+      }
+    ]
+  },
+  "git-stash-cherry-pick": {
+    "description": "Git stash temporarily shelves uncommitted edits when you need to switch branches for an urgent fix, while cherry-pick copies a single commit—such as a hotfix doc correction—onto a release branch without merging unrelated work in progress.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Git Stash Documentation",
+        "url": "https://git-scm.com/docs/git-stash"
+      }
+    ]
+  },
+  "github-gitlab-pull-request-workflows": {
+    "description": "Pull requests and merge requests bundle proposed documentation changes with line-by-line diffs, preview links, automated lint checks, and reviewer sign-offs. Keeping PRs small and well-scoped speeds up engineering review and simplifies release tracking.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "code-review-etiquette-for-docs-prs": {
+    "description": "Constructive docs reviews separate blocking technical inaccuracies from optional style suggestions and explain the reader impact behind each comment. Using inline suggestion blocks lets authors accept clean phrasing fixes in a single click.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "trunk-based-development-branching-rules": {
+    "description": "Trunk-based development merges short-lived branches into main frequently instead of maintaining long-lived documentation branches that diverge and cause painful conflicts. Feature flags or draft frontmatter keep unreleased docs hidden until launch day.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Trunk Based Development",
+        "url": "https://trunkbaseddevelopment.com/"
+      }
+    ]
+  },
+  "forking-contributing-to-open-source": {
+    "description": "Contributing to open-source documentation involves forking an upstream repository, syncing your local clone, following the project's CONTRIBUTING guide, and opening a clean pull request. Fixing typos, broken links, or unclear setup steps is a great way to build a public portfolio.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "First Contributions Guide",
+        "url": "https://github.com/firstcontributions/first-contributions"
+      }
+    ]
+  },
+  "static-site-generators": {
+    "description": "Static site generators compile Markdown, MDX, or reStructuredText files into fast, pre-rendered HTML, CSS, and JavaScript sites that deploy cheaply to global CDNs. Modern docs SSGs bundle search, sidebars, dark mode, versioning, and i18n out of the box.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docusaurus Documentation",
+        "url": "https://docusaurus.io/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "Hugo Documentation",
+        "url": "https://gohugo.io/documentation/"
+      }
+    ]
+  },
+  "node-modern-ssgs": {
+    "description": "JavaScript and TypeScript static site generators like Docusaurus, VitePress, Starlight, and Nextra integrate smoothly with modern web stacks and component libraries. They excel when documentation needs interactive playgrounds, custom MDX widgets, and fast hot reloading.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "VitePress Documentation",
+        "url": "https://vitepress.dev/"
+      },
+      {
+        "kind": "docs",
+        "title": "Astro Starlight Documentation",
+        "url": "https://starlight.astro.build/"
+      }
+    ]
+  },
+  "docusaurus-react-based": {
+    "description": "Docusaurus is a React-based static site generator maintained by Meta specifically for developer documentation. It provides built-in doc versioning, internationalization, MDX support, plugin extensibility, and seamless Algolia DocSearch integration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docusaurus Documentation",
+        "url": "https://docusaurus.io/docs"
+      }
+    ]
+  },
+  "vitepress-vue-based": {
+    "description": "VitePress pairs Vite's instant dev server with Vue single-file components to build fast, minimal documentation sites from Markdown. It ships with clean default typography, built-in local full-text search, code group tabs, and tiny production bundles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "VitePress Documentation",
+        "url": "https://vitepress.dev/"
+      }
+    ]
+  },
+  "starlight-astro": {
+    "description": "Starlight is Astro's official documentation theme, delivering zero-JavaScript-by-default static HTML with TypeScript-validated frontmatter, Pagefind search, and multi-framework component islands. It fits teams that prioritize Core Web Vitals and accessibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Astro Starlight Documentation",
+        "url": "https://starlight.astro.build/"
       }
     ]
   },
   "nextra-next-js": {
-    "description": "",
+    "description": "Nextra is a Next.js framework for Markdown and MDX documentation sites that leverages the App Router, React Server Components, and automatic sidebar generation. Teams already running Next.js marketing or app sites often pick Nextra to share UI components.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
+        "kind": "docs",
+        "title": "Nextra Documentation",
+        "url": "https://nextra.site/docs"
       }
     ]
   },
   "python-go-ssgs": {
-    "description": "",
+    "description": "Python and Go documentation generators such as MkDocs, Sphinx, and Hugo avoid Node.js dependency chains while offering rock-solid build speeds and rich plugin ecosystems. They are especially popular in backend, scientific, and infrastructure projects.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
+        "kind": "docs",
+        "title": "Hugo Documentation",
+        "url": "https://gohugo.io/documentation/"
       },
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
+        "kind": "docs",
+        "title": "Sphinx Documentation",
+        "url": "https://www.sphinx-doc.org/"
+      }
+    ]
+  },
+  "mkdocs-material-for-mkdocs": {
+    "description": "Material for MkDocs transforms plain Markdown into a polished, responsive documentation portal with client-side search, code annotations, content tabs, and social cards—requiring only a single mkdocs.yml configuration file and zero frontend coding.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "docs",
+        "title": "Material for MkDocs",
+        "url": "https://squidfunk.github.io/mkdocs-material/"
       }
     ]
   },
   "hugo-fast-go-based-ssg": {
-    "description": "",
+    "description": "Hugo is a Go-based static site generator capable of compiling thousands of Markdown pages in milliseconds from a single binary. Its Go templates, shortcodes, content archetypes, and multilingual support handle massive documentation sites effortlessly.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
+        "kind": "docs",
+        "title": "Hugo Documentation",
+        "url": "https://gohugo.io/documentation/"
       }
     ]
   },
   "sphinx-python-documentation": {
-    "description": "",
+    "description": "Sphinx powers the Python documentation ecosystem, compiling reStructuredText or MyST Markdown into HTML, LaTeX PDFs, and ePub books. Its autodoc extension pulls API references straight from code docstrings with cross-project Intersphinx linking.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
+        "kind": "docs",
+        "title": "Sphinx Documentation",
+        "url": "https://www.sphinx-doc.org/"
+      }
+    ]
+  },
+  "gitbook-read-the-docs-hosted-platforms": {
+    "description": "Hosted platforms like Read the Docs and GitBook manage automated Git-triggered builds, version switching, pull-request previews, and analytics without requiring self-hosted CI infrastructure. They let small teams focus on content while keeping docs-as-code sync.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Read the Docs Documentation",
+        "url": "https://docs.readthedocs.com/platform/stable/index.html"
       },
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
+        "kind": "docs",
+        "title": "GitBook Documentation",
+        "url": "https://gitbook.com/docs"
+      }
+    ]
+  },
+  "doc-automation-ci-cd": {
+    "description": "Documentation CI/CD pipelines automatically lint prose, validate Markdown formatting, verify links, compile sample code, and deploy preview sites on every pull request. Automating mechanical checks frees human reviewers to focus on accuracy and clarity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions"
       },
       {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "docs",
+        "title": "Vale Prose Linter",
+        "url": "https://vale.sh/"
+      }
+    ]
+  },
+  "linters-quality-gates": {
+    "description": "Quality gates run prose linters, spell checkers, and syntax validators locally in editors and as required CI status checks before merge. Catching style violations and broken markup automatically scales consistency across dozens of engineering contributors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vale Prose Linter",
+        "url": "https://vale.sh/"
+      },
+      {
+        "kind": "docs",
+        "title": "markdownlint on GitHub",
+        "url": "https://github.com/davidanson/markdownlint"
+      }
+    ]
+  },
+  "vale-syntax-aware-prose-linter": {
+    "description": "Vale is a fast, syntax-aware prose linter that parses Markdown, AsciiDoc, reStructuredText, and HTML without flagging code blocks. Teams codify style guides—such as Google, Microsoft, or custom house rules—into YAML checks that run in editors and CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vale Prose Linter",
+        "url": "https://vale.sh/"
+      }
+    ]
+  },
+  "markdownlint-markdown-formatting": {
+    "description": "markdownlint enforces structural Markdown rules such as consistent heading hierarchy, fenced code language tags, clean list indentation, and no trailing spaces. Running it in CI prevents rendering differences across parsers and keeps diffs tidy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "markdownlint on GitHub",
+        "url": "https://github.com/davidanson/markdownlint"
+      }
+    ]
+  },
+  "cspell-technical-spell-checking": {
+    "description": "CSpell is a code-aware spell checker built for technical documentation and repositories, supporting camelCase identifiers and custom project dictionaries. Maintaining a shared word list catches embarrassing typos while accepting valid product and API names.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "CSpell Getting Started",
+        "url": "https://cspell.org/docs/getting-started"
+      }
+    ]
+  },
+  "alex-textlint-catching-insensitive-prose": {
+    "description": "Pluggable natural-language linters like textlint and inclusive-language checkers scan drafts for exclusionary, ableist, or overly complex phrasing before publication. Integrating them alongside style checks helps global teams keep documentation welcoming and clear.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "textlint on GitHub",
+        "url": "https://github.com/textlint/textlint"
+      }
+    ]
+  },
+  "github-actions-for-docs-build-deploy": {
+    "description": "GitHub Actions workflows trigger on pull requests and merges to run Vale, markdownlint, link checkers, and static site builds automatically. Automated deployment jobs publish verified builds to GitHub Pages or cloud CDNs with zero manual steps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions"
+      }
+    ]
+  },
+  "automated-dead-link-checking-lychee-markdown-link-check": {
+    "description": "Broken internal anchors and dead external URLs erode reader trust quickly. Tools like lychee asynchronously scan Markdown and HTML files in CI or on nightly schedules to catch 404s, bad redirects, and missing relative paths before users hit them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "lychee Link Checker Docs",
+        "url": "https://lychee.cli.rs/"
+      }
+    ]
+  },
+  "preview-deployments-vercel-netlify-cloudflare-pages": {
+    "description": "Preview deployments generate a live, shareable URL for every documentation pull request on platforms like Vercel or Netlify. Reviewers can click through rendered typography, diagrams, and navigation in a real browser instead of reading raw Markdown diffs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vercel Documentation",
+        "url": "https://vercel.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "Netlify Documentation",
+        "url": "https://docs.netlify.com/"
+      }
+    ]
+  },
+  "doc-testing-testing-code-snippets-in-ci": {
+    "description": "Testing documentation extracts runnable code blocks—or imports tested example files directly from the repo—and executes them against live or mocked APIs in CI. Automated snippet testing stops silent API drift from breaking tutorials and quickstarts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions"
+      }
+    ]
+  },
+  "api-fundamentals": {
+    "description": "Documenting modern APIs requires solid command of HTTP semantics, request and response structures, authentication flows, rate limits, and error contracts. Understanding how clients actually call endpoints lets you write accurate references and practical guides.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Request Methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      }
+    ]
+  },
+  "restful-architecture-principles": {
+    "description": "REST APIs model functionality as stateless resources identified by predictable URLs and manipulated through standard HTTP verbs and media types. Documenting resource lifecycles, relationships, and uniform error shapes makes endpoints intuitive to explore.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Request Methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Fetch Response API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response"
       }
     ]
   },
   "http-methods-get-post-put-delete-patch": {
-    "description": "",
+    "description": "HTTP methods signal operation intent: GET retrieves data safely, POST creates resources or triggers actions, PUT replaces a resource idempotently, PATCH applies partial updates, and DELETE removes it. Accurate docs highlight safety and idempotency semantics.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "title": "MDN HTTP Request Methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
       }
     ]
   },
   "http-status-codes-200-201-400-401-403-404-429-500": {
-    "description": "",
+    "description": "Status codes communicate request outcomes at a glance—200/201 for success, 400/401/403/404 for client and auth errors, 429 for rate limits, and 500 for server faults. Documenting every possible status alongside its error payload helps developers write resilient handlers.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        "title": "MDN HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      }
+    ]
+  },
+  "request-headers-body-query-parameters": {
+    "description": "API inputs travel in four places: path parameters identify a resource, query parameters filter or sort lists, headers carry auth and content negotiation metadata, and JSON bodies hold structured payloads. Clear docs specify types, defaults, and required status for each.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Headers Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers"
+      }
+    ]
+  },
+  "json-request-response-schemas": {
+    "description": "JSON schemas define exact field names, primitive types, nullable rules, enums, and nested object shapes for API requests and responses. Pairing formal schema tables with realistic, copyable JSON examples eliminates guesswork during client serialization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "JSON Schema Official Site",
+        "url": "https://json-schema.org/"
       },
       {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "kind": "docs",
+        "title": "Introducing JSON",
+        "url": "https://www.json.org/"
       }
     ]
   },
   "authentication-bearer-tokens-api-keys": {
-    "description": "",
+    "description": "API authentication guides must explain how to obtain credentials, where to attach them (such as Authorization: Bearer headers), how scopes restrict access, and how to rotate compromised keys safely. Clear auth docs are the single fastest way to unblock first calls.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
+        "title": "MDN HTTP Headers Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers"
       },
       {
         "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "title": "OAuth 2.0 Specification Portal",
+        "url": "https://oauth.net/2/"
       }
     ]
   },
   "oauth-2-0-client-credentials-auth-codes": {
-    "description": "",
+    "description": "OAuth 2.0 separates user-delegated flows like Authorization Code with PKCE from machine-to-machine Client Credentials grants. Documenting redirect URIs, token lifetimes, refresh flows, and scope strings with sequence diagrams demystifies complex handshakes.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
+        "title": "OAuth 2.0 Specification Portal",
+        "url": "https://oauth.net/2/"
+      }
+    ]
+  },
+  "rate-limiting-throttling-headers-retry-after": {
+    "description": "Rate-limit documentation explains quota tiers, burst allowances, and response headers like Retry-After so clients back off cleanly on HTTP 429 responses. Including exponential backoff examples prevents noisy retry storms against production servers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Headers Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers"
       },
       {
         "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        "title": "MDN HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      }
+    ]
+  },
+  "pagination-patterns-cursor-vs-offset": {
+    "description": "Offset pagination uses page and limit parameters but can skip or duplicate rows when data shifts, whereas cursor pagination anchors to an opaque token or object ID for consistent traversal. Document exact query parameters, page size caps, and termination flags.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stripe API Pagination Reference",
+        "url": "https://docs.stripe.com/api/pagination"
+      }
+    ]
+  },
+  "idempotency-keys-retry-logic": {
+    "description": "Idempotency keys let clients safely retry POST requests after network timeouts without creating duplicate charges or records. Documentation should cover key format requirements, retention windows, and how mismatched payloads on a reused key behave.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stripe API Idempotent Requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests"
+      }
+    ]
+  },
+  "openapi-interactive-specs": {
+    "description": "Machine-readable API descriptions like OpenAPI serve as a single source of truth that drives interactive reference docs, request playgrounds, mock servers, and typed SDKs. Treating the spec as a documented artifact keeps reference pages aligned with code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/v3.2/"
       },
       {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "kind": "docs",
+        "title": "Swagger Documentation",
+        "url": "https://swagger.io/docs/"
+      }
+    ]
+  },
+  "openapi-swagger": {
+    "description": "OpenAPI is the vendor-neutral specification for describing RESTful HTTP APIs, while Swagger refers to SmartBear's tooling suite—Swagger Editor, Swagger UI, and Codegen—built around it. Technical writers frequently edit and lint OpenAPI files directly in Git.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Swagger Documentation",
+        "url": "https://swagger.io/docs/"
+      }
+    ]
+  },
+  "openapi-specification-oas-3-0-3-1": {
+    "description": "OpenAPI 3.0 standardized servers, request bodies, and reusable components, while 3.1 aligned schemas fully with modern JSON Schema drafts and added native webhook definitions. Knowing version differences ensures your spec validates cleanly across doc renderers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/v3.2/"
+      },
+      {
+        "kind": "docs",
+        "title": "JSON Schema Official Site",
+        "url": "https://json-schema.org/"
+      }
+    ]
+  },
+  "writing-oas-yaml-schemas": {
+    "description": "Authoring OpenAPI files in YAML keeps large endpoint definitions human-readable while encoding exact types, formats, constraints, descriptions, and realistic examples. Validating specs with Redocly CLI catches broken syntax and missing summaries before build.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/v3.2/"
+      },
+      {
+        "kind": "docs",
+        "title": "Redocly CLI Documentation",
+        "url": "https://redocly.com/docs/cli"
+      }
+    ]
+  },
+  "components-paths-securityschemes": {
+    "description": "An OpenAPI document organizes endpoints under paths, reusable models and error responses under components, and authentication definitions under securitySchemes. Structuring these top-level sections cleanly makes multi-endpoint specs easy to navigate and maintain.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/v3.2/"
+      }
+    ]
+  },
+  "reusing-schemas-with-ref": {
+    "description": "JSON Reference pointers ($ref) let you define shared models, pagination envelopes, headers, and error objects once and reference them across dozens of endpoints or split files. Reusing schemas eliminates copy-paste drift and keeps generated SDK types consistent.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "JSON Schema Official Site",
+        "url": "https://json-schema.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Redocly CLI Documentation",
+        "url": "https://redocly.com/docs/cli"
+      }
+    ]
+  },
+  "api-doc-portals-tools": {
+    "description": "API documentation portals combine auto-generated OpenAPI references with conceptual guides, authentication walkthroughs, and interactive try-it consoles. Choosing the right portal balances customization, CI integration, search quality, and team workflow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ReadMe Documentation",
+        "url": "https://docs.readme.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Mintlify Documentation Platform",
+        "url": "https://www.mintlify.com/"
+      }
+    ]
+  },
+  "swagger-ui-redoc": {
+    "description": "Swagger UI renders an interactive console where developers can authenticate and send live HTTP requests straight from the browser, while Redoc and Redocly produce clean three-panel reference docs with deep nested-schema readability. Many teams bundle them into static sites.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Swagger Documentation",
+        "url": "https://swagger.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Redocly CLI Documentation",
+        "url": "https://redocly.com/docs/cli"
+      }
+    ]
+  },
+  "mintlify-readme-platforms": {
+    "description": "Hosted developer hubs like Mintlify and ReadMe sync with Git and OpenAPI specs to deliver polished MDX guides, interactive API playgrounds, automatic code-sample tabs, and built-in analytics without maintaining a custom frontend codebase.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mintlify Documentation Platform",
+        "url": "https://www.mintlify.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "ReadMe Documentation",
+        "url": "https://docs.readme.com/"
+      }
+    ]
+  },
+  "postman-collections-environments": {
+    "description": "Postman collections group runnable API requests with pre-configured headers, example responses, and environment variables for staging or production keys. Publishing an official collection lets developers test every endpoint in minutes before writing integration code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Postman Documentation",
+        "url": "https://learning.postman.com/"
+      }
+    ]
+  },
+  "documenting-webhooks-event-payloads": {
+    "description": "Webhook documentation reverses the usual API flow: it describes every event type, exact JSON payload schema, HMAC signature verification steps, retry schedules, and idempotent handler patterns so consumers process asynchronous callbacks reliably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stripe Webhook Endpoints Reference",
+        "url": "https://docs.stripe.com/api/webhook_endpoints"
+      }
+    ]
+  },
+  "graphql-documentation-schemas": {
+    "description": "GraphQL APIs are self-documenting through Schema Definition Language (SDL) descriptions attached directly to types, fields, arguments, and enums. Complementing introspected reference docs with query, mutation, pagination, and error guides helps developers adopt the graph.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Learn GraphQL Documentation",
+        "url": "https://graphql.org/learn/"
+      }
+    ]
+  },
+  "code-samples-sdk-docs": {
+    "description": "Code samples and SDK guides bridge the gap between an abstract API specification and working production code. Complete, idiomatic examples showing imports, client initialization, error handling, and expected output dramatically shorten developer onboarding.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ReadMe Documentation",
+        "url": "https://docs.readme.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style"
       }
     ]
   },
   "writing-multi-language-code-snippets-curl-python-js": {
-    "description": "",
+    "description": "Providing tabbed examples in cURL, Python, and JavaScript meets developers in their native stack while keeping cURL as a universal baseline for quick terminal checks. Each snippet should follow that language's naming, async, and error-handling conventions.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
+        "kind": "docs",
+        "title": "Postman Documentation",
+        "url": "https://learning.postman.com/"
+      }
+    ]
+  },
+  "copy-paste-runnable-code-policy": {
+    "description": "A copy-paste runnable policy ensures every published snippet includes necessary imports, realistic placeholder values, and valid syntax rather than ellipses that fail immediately when executed. Runnable examples build immediate trust and reduce support tickets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style"
+      }
+    ]
+  },
+  "quickstart-guides-first-request-in-5-minutes": {
+    "description": "A quickstart strips away optional configuration to get a developer from zero to their first successful API response in under five minutes. Clear prerequisites, one-command installation, an authenticated call, and concrete next-step links maximize activation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis: Tutorials",
+        "url": "https://diataxis.fr/tutorials/"
       },
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
+        "kind": "docs",
+        "title": "The Good Docs Project",
+        "url": "https://www.thegooddocsproject.dev/"
+      }
+    ]
+  },
+  "interactive-api-playgrounds-sandboxes": {
+    "description": "Interactive API playgrounds let visitors tweak parameters, plug in a test key, and execute real or sandboxed requests directly inside the documentation page. Immediate feedback turns passive reading into hands-on exploration without local setup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Swagger Documentation",
+        "url": "https://swagger.io/docs/"
       },
       {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "docs",
+        "title": "Mintlify Documentation Platform",
+        "url": "https://www.mintlify.com/"
+      }
+    ]
+  },
+  "sdk-installation-initialization-guides": {
+    "description": "SDK setup guides cover minimum runtime versions, package manager commands (npm, pip, Cargo), client instantiation, environment variable configuration, and connection timeouts. Highlighting singleton reuse and cleanup avoids subtle memory or socket leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "pip Installation Documentation",
+        "url": "https://pip.pypa.io/en/stable/installation/"
+      }
+    ]
+  },
+  "error-handling-troubleshooting-guides": {
+    "description": "Troubleshooting guides pair exact error codes and log messages with likely root causes, verification commands, and concrete fixes. Organizing issues by symptom—such as authentication failures, CORS blocks, or timeouts—lets developers self-diagnose quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      }
+    ]
+  },
+  "mock-servers-testing-credentials": {
+    "description": "Mock servers and sandbox API keys let developers test integrations, edge-case errors, and webhook retries safely without mutating production data or incurring charges. Documenting test credentials, fixed test payloads, and sandbox limits accelerates evaluation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Postman Documentation",
+        "url": "https://learning.postman.com/"
+      }
+    ]
+  },
+  "changelog-breaking-api-changes-policy": {
+    "description": "A clear API changelog and deprecation policy tells integrators what changed, why a breaking change was introduced, how long legacy versions remain supported, and the exact migration path. Predictable timelines prevent sudden production outages for customers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keep a Changelog",
+        "url": "https://keepachangelog.com/en/1.1.0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Stripe API Versioning Reference",
+        "url": "https://docs.stripe.com/api/versioning"
+      }
+    ]
+  },
+  "working-with-smes": {
+    "description": "Technical writers partner closely with subject matter experts—engineers, product managers, and support specialists—to turn deep domain knowledge into accurate, user-ready docs. Structured collaboration respects engineering time while ensuring nothing critical slips through.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Write the Docs Community",
+        "url": "https://www.writethedocs.org/"
+      }
+    ]
+  },
+  "conducting-effective-sme-interviews": {
+    "description": "Effective SME interviews start after the writer has already read design docs, PRs, and code so meeting time focuses on edge cases, rationale, and open questions rather than basics. Recording takeaways and confirming assumptions in writing prevents rework.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Write the Docs Community",
+        "url": "https://www.writethedocs.org/"
+      }
+    ]
+  },
+  "writing-preparation-questionnaires": {
+    "description": "Short, targeted asynchronous questionnaires let busy engineers answer concrete technical questions—such as limits, error modes, and prerequisites—on their own schedule. Framing questions with specific drafts or options yields far sharper answers than open-ended prompts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Good Docs Project",
+        "url": "https://www.thegooddocsproject.dev/"
+      }
+    ]
+  },
+  "extracting-implicit-knowledge": {
+    "description": "Engineers often skip steps they consider obvious, such as required IAM roles, environment flags, or migration order. Walking through the workflow yourself and asking 'what happens if this fails?' surfaces tribal knowledge that every new user needs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Good Docs Project",
+        "url": "https://www.thegooddocsproject.dev/"
+      }
+    ]
+  },
+  "managing-technical-reviews-pushback": {
+    "description": "When SMEs push back on structure or simplification, grounding the discussion in reader personas, support tickets, or style standards keeps feedback objective. Accepting factual corrections immediately while defending readability builds mutual credibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "documenting-unreleased-features-in-sprints": {
+    "description": "Embedding documentation inside agile sprints means tracking feature tickets from design review through beta so docs ship alongside code instead of lagging behind. Working from feature branches and staging environments keeps drafts synchronized as specs evolve.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Trunk Based Development",
+        "url": "https://trunkbaseddevelopment.com/"
+      }
+    ]
+  },
+  "joining-architecture-product-design-reviews": {
+    "description": "Attending RFC and product design reviews early lets technical writers flag confusing terminology, awkward user flows, and missing error states before code freezes. Early involvement also eliminates last-minute launch surprises.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis: Explanation",
+        "url": "https://diataxis.fr/explanation/"
+      }
+    ]
+  },
+  "unblocking-stalled-reviews-escalation": {
+    "description": "When technical reviews stall before a release, breaking large PRs into smaller diffs, tagging specific line questions, and setting clear review deadlines help reviewers respond quickly. Escalating gently through engineering leads keeps launch readiness visible without friction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Pull Requests Documentation",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "building-trust-with-engineering-teams": {
+    "description": "Trust grows when writers run code locally, file crisp bug reports, respect engineering workflows in Git, and show how clearer docs reduce repetitive Slack questions. Over time, engineers start looping writers in proactively before changes ship.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "First Contributions Guide",
+        "url": "https://github.com/firstcontributions/first-contributions"
+      }
+    ]
+  },
+  "style-guides-standards": {
+    "description": "Style guides codify voice, grammar, capitalization, code formatting, and terminology decisions so documentation written by dozens of contributors reads like one coherent product. Adopting an established baseline saves teams from reinventing basic mechanics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Writing Style Guide",
+        "url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
+      }
+    ]
+  },
+  "industry-style-guides": {
+    "description": "Industry-standard manuals—including the Google Developer Documentation Style Guide, Microsoft Writing Style Guide, Chicago Manual of Style, and AP Stylebook—provide battle-tested rulings on punctuation, inclusivity, and technical notation that teams can inherit directly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Chicago Manual of Style",
+        "url": "https://en.wikipedia.org/wiki/The_Chicago_Manual_of_Style"
+      },
+      {
+        "kind": "docs",
+        "title": "AP Stylebook",
+        "url": "https://www.apstylebook.com/"
+      }
+    ]
+  },
+  "google-developer-documentation-style-guide": {
+    "description": "Google's public developer style guide offers pragmatic, developer-focused rules covering API reference formatting, code font usage, active voice, global readability, and an extensive technical word list. Many engineering-led teams adopt it as their default base guide.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Style Guide Word List",
+        "url": "https://developers.google.com/style/word-list"
+      }
+    ]
+  },
+  "microsoft-writing-style-guide": {
+    "description": "The Microsoft Writing Style Guide emphasizes warm, conversational, bias-free language alongside clear conventions for UI procedures, accessibility, and modern cloud terminology. Its A–Z word list is widely referenced across SaaS and enterprise product teams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Writing Style Guide",
+        "url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
+      }
+    ]
+  },
+  "the-chicago-manual-of-style-cmos": {
+    "description": "The Chicago Manual of Style is the authoritative reference for long-form books, academic manuals, complex punctuation, citations, and indexing. Technical teams often use it as a tie-breaker for nontechnical grammar questions not covered by software guides.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Chicago Manual of Style",
+        "url": "https://en.wikipedia.org/wiki/The_Chicago_Manual_of_Style"
+      }
+    ]
+  },
+  "ap-stylebook-for-press-public-comms": {
+    "description": "The Associated Press Stylebook governs concise journalistic prose for press releases, release announcements, blog posts, and public-facing communications. Understanding where AP diverges from technical manuals helps writers switch cleanly between docs and launch copy.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AP Stylebook",
+        "url": "https://www.apstylebook.com/"
+      }
+    ]
+  },
+  "creating-a-company-style-guide": {
+    "description": "A lean company style guide builds on one public parent guide—like Google or Microsoft—and documents only product-specific exceptions, brand capitalization, UI element conventions, and recurring patterns. Keeping it concise ensures writers and engineers actually read it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Writing Style Guide",
+        "url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
+      }
+    ]
+  },
+  "approved-terminology-glossary-management": {
+    "description": "A central glossary defines product concepts, preferred spellings, acronyms, and deprecated synonyms so marketing, UI copy, and API docs stay aligned. Syncing glossary entries with spell checkers and translation memory prevents inconsistent naming across locales.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Style Guide Word List",
+        "url": "https://developers.google.com/style/word-list"
+      },
+      {
+        "kind": "docs",
+        "title": "CSpell Getting Started",
+        "url": "https://cspell.org/docs/getting-started"
+      }
+    ]
+  },
+  "brand-voice-tone-guidelines": {
+    "description": "Voice captures a product's steady personality—such as direct, knowledgeable, and calm—while tone adapts to the reader's situation, becoming reassuring in outage recovery docs and brisk in CLI references. Concrete do-and-don't examples make tone guidance actionable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Digital.gov Plain Language Guide Series",
+        "url": "https://digital.gov/guides/plain-language"
+      }
+    ]
+  },
+  "codifying-rules-into-custom-vale-styles": {
+    "description": "Translating house style rules into custom Vale YAML checks—such as substitution lists, vocabulary files, and regex rules—turns passive guidelines into automated editor hints and CI checks. Automation catches repetitive slips before human review begins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vale Prose Linter",
+        "url": "https://vale.sh/"
+      }
+    ]
+  },
+  "editing-review-processes": {
+    "description": "Structured editing separates big-picture structural improvements from line-level polish and technical verification so reviewers do not get bogged down in commas while major gaps remain. Clear review stages raise quality while keeping turnaround predictable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing"
+      }
+    ]
+  },
+  "developmental-structural-editing": {
+    "description": "Developmental editing examines whether a document solves the right user problem, follows a logical sequence, matches its Diátaxis type, and leaves no missing prerequisites. Addressing structure first avoids polishing paragraphs that later get cut or moved.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis Documentation Framework",
+        "url": "https://diataxis.fr/"
+      }
+    ]
+  },
+  "technical-accuracy-reviews-with-engineers": {
+    "description": "Technical accuracy reviews confirm that every command, flag, schema field, default value, and security warning matches the actual shipped behavior. Pointing engineers to specific claims and code blocks yields faster, more thorough verification.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diátaxis: Reference",
+        "url": "https://diataxis.fr/reference/"
+      }
+    ]
+  },
+  "copyediting-mechanical-editing": {
+    "description": "Copyediting tightens sentence flow, enforces active voice, aligns terminology with the house style guide, and verifies consistent formatting across headings, lists, and tables. A dedicated copyedit pass makes multi-author documentation read smoothly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Chicago Manual of Style",
+        "url": "https://en.wikipedia.org/wiki/The_Chicago_Manual_of_Style"
+      }
+    ]
+  },
+  "proofreading-final-polish": {
+    "description": "Proofreading is the final pass on the rendered preview to catch typos, broken links, clipped screenshots, misaligned tables, and stray Markdown syntax. Reviewing the live preview catches visual glitches invisible in raw source diffs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "markdownlint on GitHub",
+        "url": "https://github.com/davidanson/markdownlint"
+      },
+      {
+        "kind": "docs",
+        "title": "lychee Link Checker Docs",
+        "url": "https://lychee.cli.rs/"
+      }
+    ]
+  },
+  "peer-reviews-among-technical-writers": {
+    "description": "Peer reviews between writers catch blind spots in flow, accessibility, and information architecture that solo editing misses. Shared review rubrics keep critiques constructive, focused on reader outcomes, and aligned with team standards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitBook Documentation",
+        "url": "https://gitbook.com/docs"
       }
     ]
   },
   "usability-testing-docs-with-beta-users": {
-    "description": "",
+    "description": "Usability testing observes real developers or customers trying to finish a task using only the draft documentation while thinking aloud. Watching where participants hesitate, backtrack, or copy the wrong flag exposes friction faster than internal reviews.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
+        "kind": "docs",
+        "title": "Digital.gov Plain Language Guide Series",
+        "url": "https://digital.gov/guides/plain-language"
+      }
+    ]
+  },
+  "managing-style-exceptions-deprecations": {
+    "description": "Every style guide needs a lightweight process for approving intentional exceptions—such as third-party trademarks or legacy API names—and retiring outdated rules. Documenting the rationale prevents repeated debates in future pull requests.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Vale Prose Linter",
+        "url": "https://vale.sh/"
+      }
+    ]
+  },
+  "editorial-checklists-before-publishing": {
+    "description": "Pre-publish checklists verify frontmatter metadata, runnable code samples, alt text, internal redirects, link checks, and clean preview builds before merging. A short repeatable checklist prevents preventable regressions during busy launch weeks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "lychee Link Checker Docs",
+        "url": "https://lychee.cli.rs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vercel Documentation",
+        "url": "https://vercel.com/docs"
+      }
+    ]
+  },
+  "content-maintenance-lifecycle": {
+    "description": "Documentation is a living product that decays as soon as software ships without ongoing ownership. Managing the full content lifecycle—auditing, versioning, deprecating, and archiving—keeps the portal trustworthy long after initial launch.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docusaurus Versioning Guide",
+        "url": "https://docusaurus.io/docs/versioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Keep a Changelog",
+        "url": "https://keepachangelog.com/en/1.1.0/"
+      }
+    ]
+  },
+  "content-audits-information-pruning": {
+    "description": "Regular content audits inventory existing pages against traffic, support relevance, and product accuracy to decide what to update, merge, or delete. Pruning stale, duplicate pages improves search precision and cuts maintenance overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitBook Documentation",
+        "url": "https://gitbook.com/docs"
+      }
+    ]
+  },
+  "versioning-docs-across-product-releases": {
+    "description": "Versioned documentation preserves accurate references for older major releases while serving the latest version at the default canonical path. Clear version switchers, warning banners on legacy docs, and sensible snapshot cadences prevent users from following wrong instructions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docusaurus Versioning Guide",
+        "url": "https://docusaurus.io/docs/versioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Read the Docs Documentation",
+        "url": "https://docs.readthedocs.com/platform/stable/index.html"
+      }
+    ]
+  },
+  "deprecation-notices-migration-guides": {
+    "description": "Deprecation notices clearly state what is being retired, the sunset date, and the supported replacement, while migration guides walk step by step through before-and-after code changes. Actionable upgrade docs reduce customer churn during breaking releases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stripe API Versioning Reference",
+        "url": "https://docs.stripe.com/api/versioning"
+      }
+    ]
+  },
+  "release-notes-changelog-best-practices-keep-a-changelog": {
+    "description": "Good release notes translate raw commits into human-readable sections—Added, Changed, Deprecated, Fixed, and Security—using ISO dates and links to detailed docs. Curating noteworthy user impact turns changelogs into a reliable upgrade signal.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keep a Changelog",
+        "url": "https://keepachangelog.com/en/1.1.0/"
+      }
+    ]
+  },
+  "handling-documentation-debt": {
+    "description": "Documentation debt accumulates when rushed releases leave outdated screenshots, missing parameters, or fragmented guides behind. Tracking doc debt in the same issue tracker as engineering bugs and triaging by user traffic keeps backlogs manageable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitBook Documentation",
+        "url": "https://gitbook.com/docs"
+      }
+    ]
+  },
+  "automated-content-expiry-alerts": {
+    "description": "Adding last-reviewed dates and owner metadata in YAML frontmatter lets scheduled CI jobs flag pages that have gone untouched for six or twelve months. Automated freshness alerts catch silent drift before customers report broken guides.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Overview",
+        "url": "https://github.com/features/actions"
+      }
+    ]
+  },
+  "archiving-legacy-products-versions": {
+    "description": "When products or old versions reach end of life, archiving removes them from active navigation and site search while displaying clear banners and redirecting or preserving static snapshots for regulated users who still need historical specs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docusaurus Versioning Guide",
+        "url": "https://docusaurus.io/docs/versioning"
+      },
+      {
+        "kind": "docs",
+        "title": "Read the Docs Documentation",
+        "url": "https://docs.readthedocs.com/platform/stable/index.html"
+      }
+    ]
+  },
+  "managing-community-contributions-hackathons": {
+    "description": "Welcoming external doc contributors requires clear CONTRIBUTING guidelines, issue templates labeled good-first-issue, fast preview builds, and respectful review turnaround. Focused doc sprints or hackathons help open-source projects close long-standing gaps quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "First Contributions Guide",
+        "url": "https://github.com/firstcontributions/first-contributions"
       }
     ]
   },
   "accessibility-localization": {
-    "description": "",
+    "description": "Accessible, localized documentation ensures people using assistive technologies or reading in languages other than English can navigate, understand, and act on technical content equally. Designing for accessibility and translation from the start is far cheaper than retrofitting.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — Accessibility Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+        "title": "W3C Web Accessibility Initiative (WAI)",
+        "url": "https://www.w3.org/WAI/"
+      },
+      {
+        "kind": "docs",
+        "title": "Docusaurus i18n Introduction",
+        "url": "https://docusaurus.io/docs/i18n/introduction"
       }
     ]
   },
   "accessibility-a11y": {
-    "description": "",
+    "description": "Documentation accessibility applies POUR principles—Perceivable, Operable, Understandable, and Robust—across prose, code blocks, diagrams, and site navigation. Accessible docs benefit keyboard-only users, screen reader users, and everyone reading under imperfect conditions.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — Accessibility Guide",
+        "title": "MDN Web Accessibility Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      },
+      {
+        "kind": "docs",
+        "title": "WCAG 2 Overview (W3C WAI)",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+      }
+    ]
+  },
+  "accessible-alt-text-for-screenshots-diagrams": {
+    "description": "Alt text conveys the essential meaning of an image or architecture diagram concisely so screen reader users get the same technical takeaway as sighted readers. Complex diagrams pair brief alt text with a structured text summary or Mermaid source nearby.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "accessible-tables-meaningful-link-text": {
+    "description": "Accessible data tables use proper header cells and concise captions rather than merged layout hacks, while meaningful link text describes the destination clearly out of context so screen reader users browsing link lists never hear repeated 'read more' labels.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "WCAG 2 Overview (W3C WAI)",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
       }
     ]
   },
   "wcag-contrast-readability-guidelines": {
-    "description": "",
+    "description": "WCAG Level AA requires sufficient foreground-to-background color contrast (at least 4.5:1 for normal text), resizable typography, and never relying on color alone to convey status in charts or callouts. Checking syntax-highlighting themes prevents unreadable code blocks.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — Accessibility Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+        "title": "WCAG 2 Overview (W3C WAI)",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
       }
     ]
   },
   "screen-reader-navigation-considerations": {
-    "description": "",
+    "description": "Screen reader users navigate long technical pages by jumping through sequential headings (H1 to H2 to H3), landmarks, and keyboard focus targets. Never skip heading levels for visual styling, and verify that tabs, accordions, and copy buttons announce state properly.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — Accessibility Guide",
+        "title": "W3C Web Accessibility Initiative (WAI)",
+        "url": "https://www.w3.org/WAI/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Accessibility Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
       }
     ]
   },
-  "user-feedback-widgets-was-this-page-helpful": {
-    "description": "",
+  "localization-l10n": {
+    "description": "Localization adapts documentation beyond literal word translation to match regional conventions, screenshots, examples, and right-to-left layouts where needed. Coordinating source freezes and glossary terms keeps multi-language portals accurate across releases.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
-        "url": "https://lethain.com/"
+        "kind": "docs",
+        "title": "Crowdin Documentation",
+        "url": "https://support.crowdin.com/"
       },
       {
-        "kind": "article",
-        "title": "DORA — DevOps Research & Engineering Metrics",
-        "url": "https://dora.dev/guides/"
+        "kind": "docs",
+        "title": "Docusaurus i18n Introduction",
+        "url": "https://docusaurus.io/docs/i18n/introduction"
+      }
+    ]
+  },
+  "writing-for-translation-avoiding-idioms-slang": {
+    "description": "Source English written for translation avoids slang, puns, phrasal verbs, and nested clauses that confuse translators and inflate localization costs. Keeping relative pronouns explicit and avoiding embedded text inside screenshots makes every locale cleaner.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Style Guide: Write for a Global Audience",
+        "url": "https://developers.google.com/style/translation"
+      }
+    ]
+  },
+  "internationalization-i18n-frameworks": {
+    "description": "Internationalization prepares a documentation site's architecture—locale routing, hreflang SEO headers, RTL stylesheets, and externalized UI string catalogs—so new languages can be added cleanly without rewriting templates or duplicating layouts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docusaurus i18n Introduction",
+        "url": "https://docusaurus.io/docs/i18n/introduction"
+      }
+    ]
+  },
+  "localization-l10n-pipelines-crowdin-transifex": {
+    "description": "Continuous localization platforms like Crowdin sync directly with Git repositories to extract changed Markdown strings, apply translation memory and glossaries, and open pull requests with updated locale files automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Crowdin Documentation",
+        "url": "https://support.crowdin.com/"
+      }
+    ]
+  },
+  "cultural-sensitivities-regional-formatting": {
+    "description": "Global documentation uses unambiguous ISO 8601 dates, diverse placeholder names, neutral currency examples, and culturally inclusive scenarios rather than US-centric idioms or assumptions. Thoughtful localization makes international developers feel first-class.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Style Guide: Write for a Global Audience",
+        "url": "https://developers.google.com/style/translation"
+      }
+    ]
+  },
+  "metrics-continuous-improvement": {
+    "description": "Measuring how readers search, navigate, rate, and succeed with documentation turns editorial intuition into an evidence-based roadmap. Combining behavioral analytics with support data proves documentation impact and highlights where to invest next.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Read the Docs Documentation",
+        "url": "https://docs.readthedocs.com/platform/stable/index.html"
       },
       {
-        "kind": "article",
-        "title": "Google re:Work — Guide to Effective Teams",
-        "url": "https://rework.withgoogle.com/"
+        "kind": "docs",
+        "title": "ReadMe Documentation",
+        "url": "https://docs.readme.com/"
+      }
+    ]
+  },
+  "search-query-analysis-zero-result-searches": {
+    "description": "Zero-result and low-click search queries reveal the exact terms users type when they cannot find an answer—exposing missing topics, jargon mismatches, or weak search synonyms. Fixing top zero-result queries delivers immediate reader wins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Read the Docs Documentation",
+        "url": "https://docs.readthedocs.com/platform/stable/index.html"
+      }
+    ]
+  },
+  "pageviews-dwell-time-scroll-depth": {
+    "description": "Pageviews identify high-traffic critical paths, while dwell time and scroll depth must be interpreted in context: short visits on a reference page can mean fast success, whereas rapid exits on a tutorial often signal confusion or broken steps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitBook Documentation",
+        "url": "https://gitbook.com/docs"
+      }
+    ]
+  },
+  "user-feedback-widgets-was-this-page-helpful": {
+    "description": "Lightweight thumbs-up/down widgets at the bottom of every page give readers a low-friction way to signal whether content solved their problem. Tracking helpfulness ratios over time flags pages that need urgent rewriting after product updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mintlify Documentation Platform",
+        "url": "https://www.mintlify.com/"
+      }
+    ]
+  },
+  "collecting-qualitative-user-comments": {
+    "description": "Pairing helpfulness votes with an optional free-text box or 'Edit this page' issue link captures the exact step, error message, or missing detail that tripped up a reader. Triaging comments weekly turns reader frustration into concrete PRs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mintlify Documentation Platform",
+        "url": "https://www.mintlify.com/"
+      }
+    ]
+  },
+  "support-ticket-deflection-analysis": {
+    "description": "Support deflection tracks whether publishing or rewriting a guide reduces incoming tickets on that specific topic and how often support engineers link to docs in replies. Connecting doc updates to ticket trends quantifies business value for stakeholders.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ReadMe Documentation",
+        "url": "https://docs.readme.com/"
+      }
+    ]
+  },
+  "api-time-to-first-call-ttfc-metric": {
+    "description": "Time to First Call (TTFC) measures how quickly a newly signed-up developer sends their first authenticated 200 OK API request. Streamlining quickstarts, auth setup, and copy-paste snippets directly compresses TTFC and lifts activation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ReadMe Documentation",
+        "url": "https://docs.readme.com/"
+      }
+    ]
+  },
+  "documentation-csat-nps-surveys": {
+    "description": "Periodic customer satisfaction (CSAT) and Net Promoter Score (NPS) surveys gauge overall trust, completeness, and ease of navigation across your documentation portal. Benchmarking scores quarterly tracks whether major IA or tooling investments paid off.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitBook Documentation",
+        "url": "https://gitbook.com/docs"
+      }
+    ]
+  },
+  "data-driven-content-optimization-roadmap": {
+    "description": "A data-driven docs roadmap blends high-traffic page audits, zero-result searches, negative feedback clusters, support volume, and upcoming product launches into prioritized quarterly initiatives. Clear impact metrics keep documentation aligned with company goals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Search SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
       }
     ]
   }

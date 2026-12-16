@@ -1,1 +1,1072 @@
-{}
+{
+  "introduction-to-typescript": {
+    "description": "TypeScript is a statically typed superset of JavaScript developed by Microsoft that compiles down to plain JavaScript. Adding compile-time type checking helps catch API mismatches, null dereferences, and refactoring regressions before code reaches production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The TypeScript Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      },
+      {
+        "kind": "official",
+        "title": "TypeScript for JavaScript Programmers",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+      }
+    ]
+  },
+  "typescript-vs-javascript": {
+    "description": "JavaScript uses dynamic typing where value shapes are checked only at runtime, whereas TypeScript adds an optional static type layer erased during compilation. TypeScript preserves JavaScript runtime semantics while improving editor autocompletion, navigation, and large-scale maintainability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript for JavaScript Programmers",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+      }
+    ]
+  },
+  "ts-and-js-interoperability": {
+    "description": "TypeScript projects can gradually adopt types alongside existing JavaScript files using allowJs, checkJs, JSDoc annotations, and declaration (.d.ts) files. This interoperability lets teams migrate incrementally and consume untyped or third-party JavaScript packages safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TypeScript Documentation Hub",
+        "url": "https://www.typescriptlang.org/docs/handbook/"
+      }
+    ]
+  },
+  "installation-and-configuration": {
+    "description": "Installing TypeScript locally as a project devDependency via npm, pnpm, or yarn keeps compiler versions deterministic across developers and CI pipelines. Initializing a project with tsc --init generates a baseline configuration that you tune for your target runtime and module format.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is a tsconfig.json",
+        "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html"
+      }
+    ]
+  },
+  "tsconfig-json": {
+    "description": "The tsconfig.json file marks the root of a TypeScript project and defines which source files belong to the program alongside compilerOptions. Teams commonly extend shared base configs and configure include, exclude, and project references to structure monorepos.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is a tsconfig.json",
+        "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html"
+      },
+      {
+        "kind": "official",
+        "title": "TSConfig Reference",
+        "url": "https://www.typescriptlang.org/tsconfig/"
+      }
+    ]
+  },
+  "compiler-options": {
+    "description": "Compiler options control type-checking strictness, target ECMAScript version, module resolution, source map generation, and declaration output. Enabling strict mode turns on strictNullChecks, noImplicitAny, and related flags that catch the highest-impact bugs early.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TSConfig Reference",
+        "url": "https://www.typescriptlang.org/tsconfig/"
+      },
+      {
+        "kind": "docs",
+        "title": "tsc CLI Options",
+        "url": "https://www.typescriptlang.org/docs/handbook/compiler-options.html"
+      }
+    ]
+  },
+  "running-typescript": {
+    "description": "Because standard JavaScript engines do not execute TypeScript annotations directly, code is either compiled ahead of time with tsc or transpiled on the fly by loaders and bundlers. Separating fast type-stripping execution from full type checking keeps local feedback loops responsive.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The TypeScript Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      }
+    ]
+  },
+  "tsc": {
+    "description": "The official TypeScript compiler CLI, tsc, parses source files, runs full static type checking, and emits JavaScript and .d.ts declaration files. Even when teams bundle with esbuild or Vite, they typically run tsc --noEmit in CI to verify type soundness.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tsc CLI Options",
+        "url": "https://www.typescriptlang.org/docs/handbook/compiler-options.html"
+      }
+    ]
+  },
+  "ts-node": {
+    "description": "ts-node is a TypeScript execution engine and REPL for Node.js that hooks module loading to JIT-transpile TypeScript files directly without a manual build step. It reads your tsconfig.json, maps stack traces via source maps, and supports optional transpile-only execution for speed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ts-node Documentation",
+        "url": "https://typestrong.org/ts-node/docs/"
+      }
+    ]
+  },
+  "ts-playground": {
+    "description": "The TypeScript Playground is an interactive browser editor for testing type-level code, inspecting emitted JavaScript and .d.ts output, and switching compiler versions or TSConfig flags. Shareable URLs make it ideal for minimal bug reproductions and learning type system nuances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Playground",
+        "url": "https://www.typescriptlang.org/play/"
+      }
+    ]
+  },
+  "typescript-types": {
+    "description": "TypeScript models JavaScript values using a structural type system spanning primitives, object shapes, unions, intersections, and generics. Types exist only at compile time to document contracts and verify operations before being erased from emitted JavaScript.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      }
+    ]
+  },
+  "primitive-types": {
+    "description": "Primitive types represent immutable, non-object values in JavaScript, including string, number, boolean, bigint, symbol, null, and undefined. Always annotate with lowercase primitive names rather than uppercase wrapper object types like String or Number.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      }
+    ]
+  },
+  "boolean": {
+    "description": "The boolean type represents logical true and false values used in conditions, feature flags, and predicate return types. Prefer lowercase boolean over the Boolean wrapper object type to avoid unexpected truthiness and assignability pitfalls.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Basic Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/basic-types.html"
+      }
+    ]
+  },
+  "number": {
+    "description": "TypeScript uses the number type for all IEEE 754 double-precision floating-point values, covering integers, decimals, hexadecimal, binary, and octal literals. For arbitrary-precision integers beyond Number.MAX_SAFE_INTEGER, use the separate bigint primitive type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Basic Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/basic-types.html"
+      }
+    ]
+  },
+  "string": {
+    "description": "The string type represents sequences of UTF-16 code units created with single quotes, double quotes, or template literals. Combining string annotations with literal unions and template literal types lets you constrain formatted identifiers at compile time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Basic Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/basic-types.html"
+      }
+    ]
+  },
+  "void": {
+    "description": "The void type denotes that a function does not produce a meaningful return value for callers to consume. In callback type positions, a void return type intentionally permits callbacks that return values which the caller ignores.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "More on Functions",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      }
+    ]
+  },
+  "undefined": {
+    "description": "The undefined type represents an uninitialized variable, an omitted optional property, or a missing function return value. With strictNullChecks enabled, undefined is not assignable to other types unless explicitly included in a union.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Basic Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/basic-types.html"
+      }
+    ]
+  },
+  "null": {
+    "description": "The null type represents an explicit absence of an object value, distinct from undefined when strictNullChecks is enabled. Requiring explicit T | null annotations forces callers to guard against null before accessing properties or methods.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Type Compatibility",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      }
+    ]
+  },
+  "object-types": {
+    "description": "Object types describe structured JavaScript values by listing property names, types, optionality (?), and readonly modifiers. They can be written inline anonymously or named via interfaces and type aliases, and support index signatures for dynamic keys.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "TypeScript object Type",
+        "url": "https://www.typescripttutorial.net/typescript-tutorial/typescript-object-type/"
+      }
+    ]
+  },
+  "interface": {
+    "description": "An interface defines a named contract for an object's properties, methods, and call or index signatures. Interfaces support inheritance with extends and declaration merging across files, making them well-suited for public API shapes and class contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      }
+    ]
+  },
+  "class": {
+    "description": "TypeScript classes build on ECMAScript classes by adding typed fields, constructor parameter properties, visibility modifiers, and interface implementation checks. Declaring a class creates both a runtime constructor value and a compile-time instance type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      }
+    ]
+  },
+  "enum": {
+    "description": "Enums define a named set of numeric or string constants that exist at runtime as JavaScript objects unless declared as const enums. String enums improve debuggability, though many modern TypeScript codebases prefer union types or as const objects for zero runtime emit.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Enums",
+        "url": "https://www.typescriptlang.org/docs/handbook/enums.html"
+      },
+      {
+        "kind": "official",
+        "title": "Playground Example: Enums",
+        "url": "https://www.typescriptlang.org/play/typescript/language-extensions/enums.ts.html"
+      }
+    ]
+  },
+  "array": {
+    "description": "Array types specify homogeneous element lists using either T[] or generic Array<T> syntax, along with ReadonlyArray<T> for immutable views. TypeScript checks element operations and callback parameter types across built-in methods like map, filter, and reduce.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      }
+    ]
+  },
+  "tuple": {
+    "description": "A tuple type models a fixed-length array where each positional index has a known, potentially distinct type, such as [string, number]. Tuples also support optional trailing elements, labeled positions, rest elements, and readonly modifiers for immutable pairs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      }
+    ]
+  },
+  "top-types": {
+    "description": "Top types sit at the root of the type hierarchy because every value in TypeScript is assignable to them. TypeScript provides two top types, unknown and any, which accept all inputs but differ sharply in how safely they allow downstream operations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Type Compatibility",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      }
+    ]
+  },
+  "object": {
+    "description": "The lowercase object type represents any non-primitive value, excluding string, number, boolean, bigint, symbol, null, and undefined. It differs from uppercase Object and {} by rejecting primitives while permitting arrays, functions, and plain records.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "TypeScript object Type",
+        "url": "https://www.typescripttutorial.net/typescript-tutorial/typescript-object-type/"
+      }
+    ]
+  },
+  "unknown": {
+    "description": "The unknown type is the type-safe top type for values whose shape is not yet verified, such as parsed JSON or caught errors. Unlike any, TypeScript forbids accessing properties or calling an unknown value until you narrow it with type guards or schema validation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Basic Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/basic-types.html"
+      }
+    ]
+  },
+  "any": {
+    "description": "The any type opts a value out of static type checking, allowing arbitrary property access, calls, and assignment to or from almost any type. Because any silently spreads unsoundness across callers, restrict it to temporary migrations and enable noImplicitAny.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TSConfig Reference",
+        "url": "https://www.typescriptlang.org/tsconfig/"
+      }
+    ]
+  },
+  "bottom-types": {
+    "description": "A bottom type represents the empty set of values and is assignable to every other type, while no type except itself can be assigned to it. In TypeScript, never serves as the sole bottom type, anchoring exhaustiveness checks and impossible control-flow branches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Type Compatibility",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      }
+    ]
+  },
+  "never": {
+    "description": "The never type marks values that cannot occur, such as the return type of functions that always throw or loop infinitely, and empty intersections. Assigning a remaining union member to never in a switch default branch enforces compile-time exhaustiveness.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Type Compatibility",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      }
+    ]
+  },
+  "assertions": {
+    "description": "Type assertions instruct the compiler to treat an expression as a more specific or more general type when you possess domain knowledge the type checker cannot prove. Assertions perform no runtime conversion or validation, so misuse can hide real runtime errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      }
+    ]
+  },
+  "as-const": {
+    "description": "A const assertion (as const) tells TypeScript to infer the narrowest possible literal types, marking object properties as readonly and array literals as readonly tuples. It is widely used for configuration maps, action constants, and deriving union types from runtime objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript 5.0 Release Notes",
+        "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html"
+      }
+    ]
+  },
+  "as-type": {
+    "description": "The as Type syntax asserts that an expression conforms to Type without altering runtime behavior, working cleanly in both .ts and .tsx files. TypeScript permits assertions only between sufficiently overlapping types unless you explicitly widen through unknown first.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Basic Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/basic-types.html"
+      }
+    ]
+  },
+  "as-any": {
+    "description": "Casting an expression with as any forcibly bypasses type compatibility checks and silences compiler diagnostics at that site. Overusing as any masks genuine bugs, so prefer proper type guards, generics, or narrower assertions via unknown when interfacing with untyped code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Type Compatibility",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      }
+    ]
+  },
+  "non-null-assertion": {
+    "description": "The postfix ! operator asserts to the compiler that an expression is neither null nor undefined without emitting any runtime check. Use it sparingly only when invariants guarantee presence, preferring optional chaining, nullish coalescing, or explicit guards instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      }
+    ]
+  },
+  "satisfies-keyword": {
+    "description": "Introduced in TypeScript 4.9, the satisfies operator validates that an expression matches a target type without widening its inferred literal or property types. This gives you excess-property and contract checking while preserving narrow autocomplete on individual keys.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript 4.9 Release Notes: The satisfies Operator",
+        "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"
+      },
+      {
+        "kind": "article",
+        "title": "The satisfies Operator",
+        "url": "https://www.learningtypescript.com/articles/the-satisfies-operator"
+      }
+    ]
+  },
+  "type-inference": {
+    "description": "TypeScript automatically infers types from variable initializers, default parameters, return statements, best common types, and contextual positions like event callbacks. Relying on inference reduces annotation noise while letting you add explicit types at public module boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Type Inference",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+      }
+    ]
+  },
+  "type-compatibility": {
+    "description": "TypeScript determines assignability via structural subtyping, comparing the members of two types rather than their declared names. Understanding variance rules for object properties, function parameters, classes, and generics explains why certain assignments succeed or fail.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Type Compatibility",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      }
+    ]
+  },
+  "combining-types": {
+    "description": "Complex domain models in TypeScript are built by composing smaller types using unions, intersections, type aliases, and type operators like keyof. Combining types cleanly avoids duplicating property definitions and keeps state transitions tightly constrained.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Types from Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+      }
+    ]
+  },
+  "union-types": {
+    "description": "A union type written as A | B allows a value to hold any one of the listed member types. Callers can access only properties common to all members until control-flow narrowing refines the value to a specific branch, especially in discriminated unions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TypeScript for JavaScript Programmers",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+      }
+    ]
+  },
+  "intersection-types": {
+    "description": "An intersection type written as A & B combines multiple types into one that satisfies every member simultaneously. Intersections are useful for mixins and composing object shapes, though intersecting incompatible primitives or conflicting property types produces never.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      }
+    ]
+  },
+  "type-aliases": {
+    "description": "A type alias assigns a reusable name to any type expression using the type keyword, including primitives, unions, tuples, function signatures, and mapped types. Unlike interfaces, type aliases cannot be reopened for declaration merging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Types from Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+      }
+    ]
+  },
+  "keyof-operator": {
+    "description": "The keyof operator takes an object type and produces a union of its property key literal types (or index signature key types). Pairing keyof with generic constraints like K extends keyof T guarantees that dynamic property lookups stay type-safe.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Keyof Type Operator",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html"
+      }
+    ]
+  },
+  "type-guards-narrowing": {
+    "description": "Narrowing is TypeScript's control-flow analysis that refines a broad union or unknown type into a more specific type inside conditional branches. Built-in guards like typeof, instanceof, in, equality checks, and custom predicates drive safe branch-specific access.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "typeof": {
+    "description": "In runtime expressions, typeof checks distinguish primitives such as string, number, boolean, symbol, bigint, undefined, and function so TypeScript can narrow unions automatically. Note that typeof null evaluates to 'object', so null requires an explicit check.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "instanceof": {
+    "description": "The instanceof operator checks whether a value's prototype chain contains a specific constructor's prototype, allowing TypeScript to narrow class instances like Date, Error, or custom subclasses within a conditional block.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "equality": {
+    "description": "Equality narrowing refines union types when comparing values with ===, !==, ==, or !=, or when switching on a shared literal discriminant field. Using loose checks like x != null conveniently filters out both null and undefined in one expression.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "truthiness": {
+    "description": "Truthiness narrowing leverages JavaScript boolean coercion in if statements, &&, ||, and ! checks to eliminate null, undefined, false, 0, NaN, and empty strings. Be careful with empty strings or zero, which are falsy even when they are valid non-null values.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "type-predicates": {
+    "description": "A user-defined type guard is a function whose return type is a type predicate such as value is User. When the function returns true, TypeScript narrows the argument to the specified type in the calling scope, enabling reusable runtime validation helpers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "typescript-functions": {
+    "description": "TypeScript extends JavaScript functions with typed parameters, return types, optional and default arguments, rest tuples, and explicit this parameters. Accurate function types ensure callers pass valid arguments and handle return values consistently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "More on Functions",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      },
+      {
+        "kind": "official",
+        "title": "Playground Example: Functions",
+        "url": "https://www.typescriptlang.org/play/javascript/javascript-essentials/functions.ts.html"
+      }
+    ]
+  },
+  "typing-functions": {
+    "description": "Functions can be typed via inline parameter and return annotations, function type expressions like (a: string) => number, or call signatures inside interfaces. Contextual typing automatically infers callback parameter types when passing functions into typed APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "More on Functions",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      }
+    ]
+  },
+  "function-overloading": {
+    "description": "Function overloads declare multiple call signatures above a single implementation signature so one function can accept distinct argument combinations and return corresponding types. When parameter-to-return relationships are uniform, union parameters or generics are often simpler.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "More on Functions",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Handbook: Functions",
+        "url": "https://www.typescriptlang.org/docs/handbook/functions.html"
+      }
+    ]
+  },
+  "typescript-interfaces": {
+    "description": "Interfaces specify the required, optional, and readonly members of objects, classes, and callable values in TypeScript's structural type system. They provide clear error messages and support extension hierarchies without emitting any runtime JavaScript code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      }
+    ]
+  },
+  "types-vs-interfaces": {
+    "description": "Both type aliases and interfaces can describe object shapes and be implemented by classes, but interfaces support declaration merging and extends syntax while type aliases can represent unions, primitives, tuples, and mapped types. Choose one convention consistently per codebase.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      }
+    ]
+  },
+  "extending-interfaces": {
+    "description": "An interface can inherit members from one or multiple parent interfaces using the extends keyword, building specialized contracts from shared base shapes. TypeScript checks that redeclared properties remain compatible across the inheritance chain.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      }
+    ]
+  },
+  "interface-declaration": {
+    "description": "Declaring multiple interfaces with the same name in the same scope triggers declaration merging, combining their properties and overloaded method signatures into a single definition. Library authors rely on this behavior to let users augment global or module types.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Declaration Merging",
+        "url": "https://www.typescriptlang.org/docs/handbook/declaration-merging.html"
+      }
+    ]
+  },
+  "hybrid-types": {
+    "description": "Hybrid types describe JavaScript objects that act simultaneously as callable functions and as containers with properties or methods, such as a counter function with a reset method. In TypeScript, you model them by combining a call signature with property declarations in an interface or object type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "More on Functions",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      }
+    ]
+  },
+  "classes": {
+    "description": "Classes encapsulate state and behavior with typed instance fields, static members, getters and setters, and implements clauses that verify interface conformance. TypeScript supports both compile-time access modifiers and ECMAScript runtime #private fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      }
+    ]
+  },
+  "constructor-params": {
+    "description": "Parameter properties let you prefix constructor arguments with public, protected, private, or readonly to declare and initialize class fields in one concise step. Note that parameter properties are a TypeScript-specific transform rather than erasable ECMAScript syntax.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      }
+    ]
+  },
+  "constructor-overloading": {
+    "description": "A class constructor can declare multiple overload signatures above a single implementation constructor to support different initialization argument lists. Unlike regular functions, constructors cannot declare return type annotations or their own type parameters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      }
+    ]
+  },
+  "access-modifiers": {
+    "description": "TypeScript provides public, protected, and private modifiers to restrict member visibility across external callers and subclasses during compilation. Because these modifiers are erased at runtime, use ECMAScript #private fields when hard runtime encapsulation is required.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Handbook: Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/classes.html"
+      }
+    ]
+  },
+  "abstract-classes": {
+    "description": "An abstract class cannot be instantiated directly and serves as a base template that combines shared concrete method implementations with abstract members subclasses must implement. Abstract classes bridge the gap between pure interfaces and full inheritance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Handbook: Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/classes.html"
+      }
+    ]
+  },
+  "inheritance-vs-polymorphism": {
+    "description": "Inheritance shares code and state between base and derived classes via extends, whereas polymorphism lets callers treat different implementations uniformly through a shared base class or interface. In TypeScript's structural system, interfaces often deliver cleaner polymorphism without tight class coupling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Handbook: Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/classes.html"
+      }
+    ]
+  },
+  "method-overriding": {
+    "description": "A derived class overrides an inherited method by defining a compatible signature and optionally calling super.method() to reuse base behavior. Enabling noImplicitOverride requires the explicit override keyword so renamed base methods do not silently break subclasses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      }
+    ]
+  },
+  "generics": {
+    "description": "Generics introduce type parameters to functions, interfaces, classes, and type aliases so reusable code preserves exact caller types instead of falling back to any. TypeScript infers most generic arguments automatically from call-site inputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Generics",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+      }
+    ]
+  },
+  "generic-types": {
+    "description": "Generic interfaces, classes, and type aliases parameterize data containers such as ApiResponse<T> or Repository<Entity> over caller-supplied types. Default type parameters and variance annotations further refine how generic types compose across APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Generics",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+      }
+    ]
+  },
+  "generic-constraints": {
+    "description": "Generic constraints use the extends clause (such as T extends { id: string } or K extends keyof T) to restrict which types a caller may pass. Constraining a type parameter lets the function body safely access guaranteed properties without sacrificing caller specificity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Generics",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+      }
+    ]
+  },
+  "decorators": {
+    "description": "Decorators attach @expression annotations to classes, methods, accessors, and fields to intercept or augment their definitions at runtime. TypeScript 5.0 supports standard ECMAScript Stage 3 decorators alongside the legacy experimentalDecorators flag used by older frameworks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Decorators",
+        "url": "https://www.typescriptlang.org/docs/handbook/decorators.html"
+      },
+      {
+        "kind": "official",
+        "title": "TypeScript 5.0 Release Notes: Decorators",
+        "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html"
+      }
+    ]
+  },
+  "utility-types": {
+    "description": "TypeScript ships global built-in utility types that perform common type transformations such as making fields optional, selecting or omitting keys, filtering unions, and extracting function signatures. Using them keeps derived types synchronized with source definitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      },
+      {
+        "kind": "official",
+        "title": "Playground Example: Built-in Utility Types",
+        "url": "https://www.typescriptlang.org/play/typescript/type-primitives/built-in-utility-types.ts.html"
+      }
+    ]
+  },
+  "partial": {
+    "description": "Partial<Type> constructs a new object type with every top-level property of Type marked optional. It is commonly used for patch payloads, update helpers, and default-merging configuration functions where callers supply only changed fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      }
+    ]
+  },
+  "pick": {
+    "description": "Pick<Type, Keys> builds a narrower object type by selecting only the specified union of property keys from Type. It works as an allow-list for projection DTOs, preview cards, and components that need only a subset of a domain entity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playground Example: Built-in Utility Types",
+        "url": "https://www.typescriptlang.org/play/typescript/type-primitives/built-in-utility-types.ts.html"
+      }
+    ]
+  },
+  "omit": {
+    "description": "Omit<Type, Keys> constructs an object type containing all properties of Type except those listed in Keys. Developers frequently use Omit to strip server-generated fields like id or createdAt when typing creation inputs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playground Example: Built-in Utility Types",
+        "url": "https://www.typescriptlang.org/play/typescript/type-primitives/built-in-utility-types.ts.html"
+      }
+    ]
+  },
+  "readonly": {
+    "description": "Readonly<Type> marks all top-level properties of Type as readonly so the compiler rejects property reassignment after creation. Pair it with Object.freeze or recursive mapped types when you need deep immutability guarantees.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      }
+    ]
+  },
+  "record": {
+    "description": "Record<Keys, Type> creates an object type whose property keys come from Keys and whose property values all have type Type. It is ideal for lookup dictionaries and exhaustive maps keyed by a union of string literals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      }
+    ]
+  },
+  "exclude": {
+    "description": "Exclude<UnionType, ExcludedMembers> removes every member from UnionType that is assignable to ExcludedMembers using a distributive conditional type. It is useful for subtracting specific statuses, events, or primitives from a broader union.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playground Example: Built-in Utility Types",
+        "url": "https://www.typescriptlang.org/play/typescript/type-primitives/built-in-utility-types.ts.html"
+      }
+    ]
+  },
+  "extract": {
+    "description": "Extract<Type, Union> retains only the members of Type that are assignable to Union, acting as the set-intersection counterpart to Exclude. It helps isolate matching variants from a discriminated union based on a shared shape.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playground Example: Built-in Utility Types",
+        "url": "https://www.typescriptlang.org/play/typescript/type-primitives/built-in-utility-types.ts.html"
+      }
+    ]
+  },
+  "nonnullable": {
+    "description": "NonNullable<Type> removes null and undefined from a union type, producing only the concrete non-empty members. It is commonly paired with validation filters or assertion helpers to express guaranteed values at the type level.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playground Example: Built-in Utility Types",
+        "url": "https://www.typescriptlang.org/play/typescript/type-primitives/built-in-utility-types.ts.html"
+      }
+    ]
+  },
+  "parameters": {
+    "description": "Parameters<Type> extracts the parameter types of a function type into a tuple type using conditional type inference. Wrapper utilities and higher-order functions use Parameters<typeof fn> to forward arguments without duplicating signatures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      }
+    ]
+  },
+  "returntype": {
+    "description": "ReturnType<Type> extracts the return type of a function type, letting you derive result types directly from an implementation or third-party helper. For overloaded functions, it resolves from the final signature.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      }
+    ]
+  },
+  "instancetype": {
+    "description": "InstanceType<Type> produces the instance type created by a constructor function or class type (typeof MyClass). Factory patterns and dependency injection containers use it when accepting class constructors as generic parameters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Conditional Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+      }
+    ]
+  },
+  "awaited": {
+    "description": "Awaited<Type> recursively unwraps Promise and thenable types to model the resolved value produced by await or Promise.then. It handles nested promises and unions cleanly without manual conditional-type boilerplate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Conditional Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+      }
+    ]
+  },
+  "advanced-types": {
+    "description": "TypeScript's type-level programming features—mapped types, conditional types, template literal types, and recursion—let you derive new types programmatically from existing shapes. Used judiciously in libraries and core utilities, they eliminate repetitive manual type maintenance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Creating Types from Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+      }
+    ]
+  },
+  "mapped-types": {
+    "description": "Mapped types iterate over a union of keys using [K in keyof T] to produce transformed object types. You can add or remove readonly and optional (?) modifiers, remap keys with an as clause, and filter keys out by mapping them to never.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mapped Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html"
+      },
+      {
+        "kind": "official",
+        "title": "Playground Example: Mapped Types",
+        "url": "https://www.typescriptlang.org/play/typescript/meta-types/mapped-types.ts.html"
+      }
+    ]
+  },
+  "conditional-types": {
+    "description": "Conditional types evaluate T extends U ? X : Y at compile time, distributing over naked generic union parameters and supporting the infer keyword to extract nested types. They power built-in utilities like ReturnType, Exclude, and Awaited.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Conditional Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+      },
+      {
+        "kind": "official",
+        "title": "Playground Example: Conditional Types",
+        "url": "https://www.typescriptlang.org/play/typescript/meta-types/conditional-types.ts.html"
+      }
+    ]
+  },
+  "literal-types": {
+    "description": "Literal types narrow primitive types to exact string, number, or boolean values such as 'GET' | 'POST' or 200 | 404. Combining literal types with discriminated unions enables exhaustively checked state machines and strict option APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      }
+    ]
+  },
+  "template-literal-types": {
+    "description": "Template literal types use backtick interpolation in type positions to construct or parse string literal unions, such as `${Key}Changed` or route path patterns. Built-in intrinsic helpers like Uppercase, Lowercase, Capitalize, and Uncapitalize transform interpolated segments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Template Literal Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html"
+      }
+    ]
+  },
+  "recursive-types": {
+    "description": "Recursive type aliases reference themselves directly or through nested containers to model trees, linked lists, JSON values, and deep transformations like DeepReadonly<T>. TypeScript defers evaluation of recursive references while capping excessive instantiation depth.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mapped Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html"
+      }
+    ]
+  },
+  "typescript-modules": {
+    "description": "Any file containing a top-level import or export is treated as a module with its own isolated scope rather than polluting the global namespace. Configuring module and moduleResolution in tsconfig.json aligns TypeScript with Node.js ESM, CommonJS, or bundlers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Modules",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Modules Introduction",
+        "url": "https://www.typescriptlang.org/docs/handbook/modules/introduction.html"
+      }
+    ]
+  },
+  "namespaces": {
+    "description": "Namespaces are a TypeScript-specific construct for grouping related types and values under a named object, originally designed before standard ES modules. Modern projects should prefer ES modules for application code, reserving namespaces mainly for legacy code or declaration merging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Namespaces",
+        "url": "https://www.typescriptlang.org/docs/handbook/namespaces.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Namespaces and Modules",
+        "url": "https://www.typescriptlang.org/docs/handbook/namespaces-and-modules.html"
+      }
+    ]
+  },
+  "ambient-modules": {
+    "description": "Ambient module declarations (declare module 'pkg') describe the types of external JavaScript libraries, virtual imports, or asset extensions like *.css inside .d.ts files without providing runtime implementations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Modules",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+      }
+    ]
+  },
+  "external-modules": {
+    "description": "External modules—simply called modules in modern TypeScript—organize code across separate files using standard ES import/export syntax or CommonJS interop. Type-only imports (import type) ensure type references are completely erased without emitting runtime module loads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Modules",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Modules Introduction",
+        "url": "https://www.typescriptlang.org/docs/handbook/modules/introduction.html"
+      }
+    ]
+  },
+  "namespace-augmentation": {
+    "description": "Module and namespace augmentation extends existing declarations from another file or third-party package using declare module or reopened namespace blocks. It lets plugins attach new properties or methods to imported interfaces without editing upstream source code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Declaration Merging",
+        "url": "https://www.typescriptlang.org/docs/handbook/declaration-merging.html"
+      }
+    ]
+  },
+  "global-augmentation": {
+    "description": "Inside an ES module, a declare global { ... } block lets you augment global interfaces such as Window, ProcessEnv, or built-in prototypes without turning the file into a global script. Keep global augmentations minimal to avoid cross-package collisions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Declaration Merging",
+        "url": "https://www.typescriptlang.org/docs/handbook/declaration-merging.html"
+      },
+      {
+        "kind": "docs",
+        "title": "TSConfig Option: types",
+        "url": "https://www.typescriptlang.org/tsconfig/types.html"
+      }
+    ]
+  },
+  "ecosystem": {
+    "description": "The TypeScript ecosystem surrounds the compiler with formatters, type-aware linters, runtime schema validators, and native-speed bundlers. Combining tsc for type checking with specialized tooling delivers fast local builds and consistent production code quality.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TypeScript Documentation Hub",
+        "url": "https://www.typescriptlang.org/docs/handbook/"
+      }
+    ]
+  },
+  "formatting-prettier": {
+    "description": "Prettier is an opinionated code formatter that parses TypeScript, JavaScript, JSON, and CSS and reprints them to a uniform style based on line width. Running Prettier on save and in CI eliminates formatting debates during code review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/"
+      }
+    ]
+  },
+  "linting-eslint-typescript-eslint": {
+    "description": "ESLint paired with typescript-eslint parses TypeScript syntax and runs both syntactic and type-aware lint rules that catch floating promises, unsafe any usage, and dead conditions beyond what tsc checks alone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "typescript-eslint",
+        "url": "https://typescript-eslint.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "ESLint Getting Started",
+        "url": "https://eslint.org/docs/latest/use/getting-started"
+      }
+    ]
+  },
+  "useful-packages-zod-ts-pattern": {
+    "description": "Runtime validation libraries like Zod parse untrusted external data and infer static TypeScript types from a single schema definition, while ts-pattern brings exhaustive, type-safe pattern matching to complex nested unions and state machines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zod Documentation",
+        "url": "https://zod.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "ts-pattern on GitHub",
+        "url": "https://github.com/gvergnaud/ts-pattern"
+      }
+    ]
+  },
+  "build-tools-tsc-esbuild-swc-vite": {
+    "description": "Modern TypeScript pipelines pair tsc for full type checking and .d.ts emission with ultra-fast transpilers and bundlers like esbuild (Go), SWC (Rust), and Vite for instant dev servers, HMR, and optimized production bundles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "esbuild Getting Started",
+        "url": "https://esbuild.github.io/getting-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Vite Guide",
+        "url": "https://vite.dev/guide/"
+      }
+    ]
+  }
+}

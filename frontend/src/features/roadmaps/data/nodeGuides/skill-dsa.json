@@ -259,6 +259,16 @@
       }
     ]
   },
+  "memory-contiguity-cpu-caching": {
+    "description": "Modern CPUs fetch memory in fixed-size cache lines (typically 64 bytes), so iterating over contiguous arrays exploits spatial locality and hardware prefetching far better than pointer-chasing linked lists. Accounting for cache behavior explains why two algorithms with identical Big-O complexity can differ by an order of magnitude in wall-clock speed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CPU Cache — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CPU_cache"
+      }
+    ]
+  },
   "amortized-o-1-push-back": {
     "description": "When a dynamic array doubles its capacity upon filling up, a single push_back may take O(n) time to copy elements, yet across n consecutive pushes the geometric series of copies sums to fewer than 2n operations. Amortized analysis proves each append averages O(1) worst-case time.",
     "resources": [
@@ -294,8 +304,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Introduction to Two Pointers — ByteByteGo",
-        "url": "https://bytebytego.com/courses/coding-patterns/two-pointers/introduction-to-two-pointers"
+        "title": "GeeksforGeeks: Sliding Window Problems",
+        "url": "https://www.geeksforgeeks.org/dsa/sliding-window-problems-identify-solve-and-interview-questions/"
       }
     ]
   },
@@ -504,8 +514,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Amortized Analysis — Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Amortized_analysis"
+        "title": "Queue (Abstract Data Type) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)"
       }
     ]
   },
@@ -623,9 +633,9 @@
     "description": "Linear probing stores all entries directly inside the bucket array and resolves collisions by scanning consecutive slots (h(k) + i) mod m. It enjoys outstanding CPU cache locality, though it suffers from primary clustering at high load factors and requires tombstones or backward-shift deletion.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "CP-Algorithms Main Page",
-        "url": "https://cp-algorithms.com/"
+        "kind": "article",
+        "title": "Open Addressing — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Open_addressing"
       }
     ]
   },
@@ -633,9 +643,9 @@
     "description": "Quadratic probing steps by i^2 offsets to break up primary clustering, while double hashing uses a second hash function as the step size to eliminate both primary and secondary clustering. Both trade slightly less sequential cache locality for shorter probe sequences on denser tables.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "CP-Algorithms Main Page",
-        "url": "https://cp-algorithms.com/"
+        "kind": "article",
+        "title": "Double Hashing — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Double_hashing"
       }
     ]
   },
@@ -643,9 +653,9 @@
     "description": "Robin Hood hashing evens out probe distances by letting a newly inserted key displace an existing key that sits closer to its home bucket, lowering worst-case lookup variance. Cuckoo hashing uses two hash tables and evicts colliding keys between them to guarantee O(1) worst-case lookup.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "CP-Algorithms Main Page",
-        "url": "https://cp-algorithms.com/"
+        "kind": "article",
+        "title": "Cuckoo Hashing — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cuckoo_hashing"
       }
     ]
   },
@@ -743,9 +753,9 @@
     "description": "The Lowest Common Ancestor of two nodes u and v is the deepest node that has both u and v as descendants. In a BST, LCA takes O(h) time by stepping left or right until u and v split across the current node; in general trees, postorder DFS or binary lifting solves it.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "CP-Algorithms Main Page",
-        "url": "https://cp-algorithms.com/"
+        "kind": "article",
+        "title": "CP-Algorithms: LCA with Binary Lifting",
+        "url": "https://cp-algorithms.com/graph/lca_binary_lifting.html"
       }
     ]
   },
@@ -814,8 +824,13 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Red–Black Tree — Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+        "title": "CP-Algorithms: Treap",
+        "url": "https://cp-algorithms.com/data_structures/treap.html"
+      },
+      {
+        "kind": "article",
+        "title": "Splay Tree — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Splay_tree"
       }
     ]
   },

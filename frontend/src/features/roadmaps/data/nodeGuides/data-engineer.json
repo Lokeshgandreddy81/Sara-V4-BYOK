@@ -1,261 +1,1606 @@
 {
-  "linux": {
-    "description": "",
+  "computer-science-the-command-line": {
+    "description": "Data pipelines run on Linux servers, containers, and cloud VMs where shell proficiency separates quick debugging from blind guesswork. Knowing how processes, file descriptors, exit codes, and standard streams behave lets you inspect failing jobs, automate ingestion scripts, and reason about resource bottlenecks.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Linux Roadmap",
-        "roadmapId": "skill-linux"
+        "kind": "docs",
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/"
+      },
+      {
+        "kind": "docs",
+        "title": "Linux man pages online (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "linux": {
+    "description": "Most production data warehouses, Spark clusters, Airflow workers, and Kafka brokers execute on Linux hosts. Familiarity with the filesystem hierarchy, package managers, systemd services, and diagnostic utilities like top, df, and lsof helps you keep compute nodes healthy and troubleshoot disk or memory exhaustion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man pages online (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "files-processes-permissions": {
+    "description": "Unix permissions control which service accounts can read raw landing buckets, write temporary staging files, or execute scheduled scripts via chmod and chown. Tracking process trees, signals like SIGTERM versus SIGKILL, and open file limits prevents orphaned workers and corrupted partial writes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Linux man pages online (man7.org)",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    ]
+  },
+  "shell-navigation-pipelines": {
+    "description": "Composing small utilities with pipes, redirection, and subshells lets you sample multi-gigabyte CSV or JSONL exports without loading them into memory. Mastering grep, awk, sed, cut, sort, and xargs turns ad-hoc file inspection and quick row-count checks into one-line commands.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GNU Bash Manual",
+        "url": "https://www.gnu.org/software/bash/manual/"
+      },
+      {
+        "kind": "official",
+        "title": "GNU Bash Project Overview",
+        "url": "https://www.gnu.org/software/bash/"
+      }
+    ]
+  },
+  "networking-basics": {
+    "description": "Moving data reliably between databases, APIs, object stores, and private subnets requires understanding DNS resolution, TCP handshakes, TLS certificates, ports, and HTTP status codes. When a connector times out or rejects a connection, tools like curl, dig, and ss pinpoint whether the blocker is routing, firewall rules, or authentication.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC User Guide",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+    ]
+  },
+  "developer-tools": {
+    "description": "Repeatable data engineering relies on version control, reproducible environments, linters, and container runtimes rather than manual server edits. Standardizing your local editor, CLI workflows, and automated checks ensures SQL transformations and Python jobs behave identically from laptop to production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Docker Learn",
+        "url": "https://docs.docker.com/learn/"
       }
     ]
   },
   "git-basics": {
-    "description": "",
+    "description": "Tracking every schema migration, DAG definition, and dbt model in Git creates an auditable history of when business logic changed and who approved it. Core operations like status, diff, staging hunks, commits, and reverting bad changes protect shared analytics codebases from accidental regressions.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Git & GitHub Roadmap",
-        "roadmapId": "skill-git-github"
-      },
-      {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
         "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
+        "title": "Pro Git: Branches in a Nutshell",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
       }
     ]
   },
   "branches-pull-requests": {
-    "description": "",
+    "description": "Isolating new pipelines and model refactors on feature branches lets teammates review SQL logic, test results, and schema impacts before anything reaches main. Structured pull requests paired with CI checks catch broken references, style drift, and unintended full-table rebuilds early.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
+        "kind": "docs",
+        "title": "Pro Git: Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
       },
       {
         "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "title": "GitHub Docs: Pull Requests",
         "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
-  "python": {
-    "description": "",
+  "containers-with-docker": {
+    "description": "Packaging ingestion jobs, orchestrator workers, and database drivers inside Docker images eliminates dependency mismatches between local development and cloud runners. Writing lean Dockerfiles with pinned base images, multi-stage builds, and Docker Compose stacks lets you spin up local Postgres, Kafka, or Airflow instances in seconds.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Python Roadmap",
-        "roadmapId": "skill-python"
-      },
-      {
         "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
+        "title": "Get Started with Docker",
+        "url": "https://www.docker.com/get-started/"
       },
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
+        "kind": "docs",
+        "title": "Docker Learn",
+        "url": "https://docs.docker.com/learn/"
+      }
+    ]
+  },
+  "choose-a-programming-language": {
+    "description": "While SQL handles set-based transformations inside warehouses, a general-purpose language is necessary for API ingestion, orchestration, custom serialization, and distributed compute frameworks. Selecting a primary ecosystem—most commonly Python, with Java or Scala for JVM-native engines—shapes your tooling and hiring alignment.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "docs",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python dominates modern data engineering through its ecosystem across Apache Airflow, Dagster, PySpark, Polars, dbt scripting, and cloud SDKs. Writing clean, idiomatic Python lets you build maintainable extractors, validation hooks, and automation utilities that teammates can read and debug quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
       }
     ]
   },
   "python-syntax-data-structures": {
-    "description": "",
+    "description": "Choosing the right built-in container—lists for ordered batches, dicts for O(1) key lookups, sets for deduplication, and generators for streaming large payloads—directly affects pipeline memory and speed. Mastering comprehensions, slicing, and context managers keeps transformation scripts concise without sacrificing clarity.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Python Official Tutorial & Docs",
-        "url": "https://docs.python.org/3/tutorial/"
-      },
+        "kind": "docs",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      }
+    ]
+  },
+  "functions-modules-packages": {
+    "description": "Organizing pipeline code into small pure functions, reusable modules, and installable packages avoids copy-pasted scripts scattered across DAG files. Clear module boundaries and pyproject.toml packaging make shared connectors and helpers easy to version, import, and unit test across projects.",
+    "resources": [
       {
-        "kind": "video",
-        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
-        "url": "https://cs50.harvard.edu/python/"
-      },
-      {
-        "kind": "article",
-        "title": "Real Python — Python Tutorials",
-        "url": "https://realpython.com/"
+        "kind": "docs",
+        "title": "The Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
       }
     ]
   },
   "exceptions-logging": {
-    "description": "",
+    "description": "Silent failures or bare except blocks corrupt downstream tables and hide root causes during overnight runs. Catching specific exception types, preserving stack traces, and emitting structured logs with run IDs, partition dates, and row counts make production incidents straightforward to diagnose.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "docs",
+        "title": "Python Tutorial: Errors and Exceptions",
+        "url": "https://docs.python.org/3/tutorial/errors.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Python logging Module Documentation",
+        "url": "https://docs.python.org/3/library/logging.html"
+      }
+    ]
+  },
+  "virtual-environments": {
+    "description": "Isolating each pipeline repository in its own virtual environment prevents conflicting library versions—such as incompatible boto3, pydantic, or SQLAlchemy releases—from breaking unrelated jobs. Pairing venv with locked dependency files ensures CI runners and production containers install the exact tested package tree.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python venv Module Documentation",
+        "url": "https://docs.python.org/3/library/venv.html"
+      }
+    ]
+  },
+  "other-options": {
+    "description": "Beyond Python, JVM languages, Go, and Rust appear in high-throughput ingestion services, custom Kafka connectors, and low-latency query engines. Knowing when to reach outside Python helps you evaluate trade-offs in memory footprint, static typing, concurrency, and operational complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tour of Scala",
+        "url": "https://docs.scala-lang.org/tour/tour-of-scala.html"
+      }
+    ]
+  },
+  "java-or-scala": {
+    "description": "Apache Spark, Kafka, Flink, and Iceberg are implemented on the JVM, making Java and Scala valuable when writing custom UDFs, reading engine internals, or tuning garbage collection. Scala's functional collections and Dataset API offer compile-time type safety for complex distributed jobs, while Java powers most enterprise connectors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tour of Scala: Basics",
+        "url": "https://docs.scala-lang.org/tour/basics.html"
+      },
+      {
+        "kind": "docs",
+        "title": "The Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/"
+      }
+    ]
+  },
+  "type-hints-testing": {
+    "description": "Static type annotations catch schema mismatches, None-handling bugs, and bad function signatures before a job ever touches a warehouse. Combining type checking with automated unit tests for parsing, date math, and edge-case payloads builds confidence when refactoring critical pipelines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python typing Module Documentation",
+        "url": "https://docs.python.org/3/library/typing.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Python unittest Framework Documentation",
+        "url": "https://docs.python.org/3/library/unittest.html"
+      }
+    ]
+  },
+  "working-with-apis-and-files": {
+    "description": "Ingesting external data means handling REST pagination, rate limits, exponential backoff, authentication headers, and streaming large CSV, JSON, or Parquet files safely. Writing resumable extractors that validate response codes and write atomically prevents truncated files and duplicate records.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python json Module Documentation",
+        "url": "https://docs.python.org/3/library/json.html"
+      }
+    ]
+  },
+  "sql-relational-databases": {
+    "description": "Relational databases serve as both primary transactional sources and the conceptual foundation for analytical SQL engines. Understanding relational algebra, schema design, query optimization, and ACID guarantees equips you to extract data safely without overloading production OLTP instances.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
       }
     ]
   },
   "sql": {
-    "description": "",
+    "description": "SQL is the universal interface for exploring raw datasets, expressing set-based transformations, and defining analytical metrics across warehouses and lakehouses. Writing declarative, readable queries lets engines optimize execution plans rather than forcing row-by-row loops in application code.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated SQL Roadmap",
-        "roadmapId": "skill-sql"
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Queries",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      }
+    ]
+  },
+  "select-join-aggregations": {
+    "description": "Combining tables with inner, left, and full outer joins while grouping metrics with GROUP BY and HAVING requires close attention to join cardinality and NULL semantics. Misaligned join keys silently multiply row counts and inflate revenue or event totals unless verified against expected grain.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Queries",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      }
+    ]
+  },
+  "ctes-window-functions": {
+    "description": "Common Table Expressions break complex multi-step transformations into named, reviewable blocks, while recursive CTEs traverse hierarchies and graphs. Window functions like ROW_NUMBER, LAG, LEAD, and running SUM compute rankings, sessionization, and deduplication without collapsing row granularity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: WITH Queries (CTEs)",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Window Functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+    ]
+  },
+  "indexes-query-plans": {
+    "description": "B-tree, hash, and composite indexes accelerate selective lookups and incremental watermarks, though every index adds write overhead and storage cost. Reading EXPLAIN ANALYZE output reveals sequential scans, bad row estimates, and expensive hash or sort spills so you can tune queries methodically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+      }
+    ]
+  },
+  "database-essentials": {
+    "description": "Operating and extracting from relational systems requires understanding physical storage pages, write-ahead logs, vacuuming, and connection pooling. Knowing how databases guarantee durability and handle concurrent readers helps you schedule heavy extracts without causing lock contention.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      }
+    ]
+  },
+  "tables-keys-constraints": {
+    "description": "Primary keys, foreign keys, unique indexes, NOT NULL rules, and CHECK constraints enforce structural integrity directly at write time. Recognizing which constraints exist in source databases—and which analytical warehouses leave unenforced—determines what defensive tests your pipelines must run.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Data Definition & Constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl.html"
+      }
+    ]
+  },
+  "transactions-isolation": {
+    "description": "Transactions bundle multi-statement writes into atomic units so partial updates never become visible to concurrent queries. Understanding MVCC and isolation levels—Read Committed, Repeatable Read, and Serializable—prevents dirty reads, phantom rows, and inconsistent snapshot extracts during batch loads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Concurrency Control",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
       }
     ]
   },
   "postgresql": {
-    "description": "",
+    "description": "PostgreSQL is the benchmark open-source relational database, widely used for application backends, metadata stores for Airflow and Dagster, and medium-scale analytics. Its rich SQL dialect, JSONB support, logical replication for CDC, and transparent planner make it an ideal database to master deeply.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated PostgreSQL Roadmap",
-        "roadmapId": "postgresql"
+        "kind": "docs",
+        "title": "PostgreSQL Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+      }
+    ]
+  },
+  "data-modeling": {
+    "description": "Data modeling translates messy operational records into clear, durable tables that match how analysts and applications actually query the business. Good models declare explicit grain, prevent fan-out bugs, and absorb new source attributes without breaking every downstream dashboard.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kimball Dimensional Modeling Techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "model-the-data": {
+    "description": "Designing a schema starts with interviewing stakeholders about business processes, defining exact entity boundaries, and choosing between normalized integrity and analytical query simplicity. Documenting grain, primary keys, and ownership upfront avoids costly table rewrites after downstream adoption.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kimball Dimensional Modeling Techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "conceptual-logical-physical-models": {
+    "description": "Modeling progresses from conceptual diagrams capturing high-level business entities, to logical models defining attributes, keys, and relationships, down to physical DDL specifying types, partitions, and clustering. Separating these three layers lets you align business definitions before locking into storage-engine specifics.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Database Normalization Overview",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization"
+      }
+    ]
+  },
+  "normalization-relationships": {
+    "description": "Applying normal forms (1NF through 3NF and BCNF) eliminates redundant attributes and update anomalies in transactional schemas by organizing entities around clean one-to-many and many-to-many relationships. Knowing when to normalize for write integrity versus intentionally denormalize for analytical reads is central to schema design.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Database Normalization Overview",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization"
+      }
+    ]
+  },
+  "dimensional-modeling": {
+    "description": "Kimball dimensional modeling structures analytical data around measurable business events and descriptive context so BI tools generate fast, predictable SQL. Defining conformed dimensions shared across multiple business processes lets teams drill across sales, inventory, and support with consistent definitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kimball Dimensional Modeling Techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "analytics-models": {
+    "description": "Curated analytics models transform raw event streams and normalized ERP dumps into clean, documented marts ready for self-serve BI and ML features. Separating staging, intermediate, and mart layers keeps business metric definitions centralized rather than duplicated inside individual dashboards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: SQL Models",
+        "url": "https://docs.getdbt.com/docs/build/sql-models"
+      }
+    ]
+  },
+  "fact-and-dimension-tables": {
+    "description": "Fact tables store quantitative measurements at a strict grain—such as one row per order line or daily balance snapshot—linked by foreign keys to descriptive dimension tables like customer, product, and calendar date. Classifying facts as additive, semi-additive, or non-additive prevents invalid summations in reports.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kimball Dimensional Modeling Techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "star-and-snowflake-schemas": {
+    "description": "Star schemas place a central fact table directly connected to flat, denormalized dimension tables, minimizing join depth and simplifying BI queries. Snowflake schemas further normalize dimension hierarchies into sub-tables, reducing storage duplication at the cost of extra joins and more complex SQL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kimball Dimensional Modeling Techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "slowly-changing-dimensions": {
+    "description": "Customer tiers, product categories, and sales territories evolve over time, and analytics must decide whether historical reports reflect past or current attributes. Type 1 overwrites values in place, Type 2 preserves full history with effective date ranges and surrogate keys, and Type 3 retains a prior-value column.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Slowly Changing Dimensions",
+        "url": "https://en.wikipedia.org/wiki/Slowly_changing_dimension"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Snapshots",
+        "url": "https://docs.getdbt.com/docs/build/snapshots"
+      }
+    ]
+  },
+  "warehouses-lakes-lakehouses": {
+    "description": "Modern analytical architectures combine managed cloud warehouses, low-cost object-storage data lakes, and open lakehouse table formats depending on workload latency and governance needs. Choosing the right storage tier balances SQL concurrency, unstructured data flexibility, vendor lock-in, and total compute cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Iceberg Documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake: Overview of Virtual Warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      }
+    ]
+  },
+  "warehouses": {
+    "description": "Cloud data warehouses separate elastic compute clusters from managed columnar storage, enabling fast concurrent SQL analytics across terabytes of structured data. Features like automatic micro-partitioning, query result caching, and workload isolation simplify operations compared to self-hosted clusters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake: Virtual Warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses"
+      }
+    ]
+  },
+  "oltp-vs-olap": {
+    "description": "OLTP databases optimize for high-concurrency, low-latency point reads and row-level writes using row-oriented storage and B-tree indexes. OLAP engines optimize for scanning millions of rows across a few columns using vectorized execution and columnar compression, which is why heavy analytics should be isolated from production OLTP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Parquet Overview",
+        "url": "https://parquet.apache.org/docs/overview/"
+      }
+    ]
+  },
+  "columnar-storage-partitioning": {
+    "description": "Storing data by column lets analytical engines read only referenced fields and achieve high compression via dictionary and run-length encoding. Combining columnar files with date partitioning and sort/clustering keys enables partition pruning and min/max zone-map skipping, slashing scanned bytes and query latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Parquet Overview",
+        "url": "https://parquet.apache.org/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Data Definition & Partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl.html"
+      }
+    ]
+  },
+  "warehouse-design": {
+    "description": "Effective warehouse design organizes schemas into clear raw, staging, and curated zones, assigns dedicated compute pools per workload, and aligns clustering keys with common filter predicates. Enforcing naming conventions and retention policies keeps query costs predictable as data volume and user count grow.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake: Overview of Virtual Warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      }
+    ]
+  },
+  "lakes-formats": {
+    "description": "Data lakes store raw and refined datasets cheaply on cloud object storage so multiple engines—Spark, Trino, DuckDB, and ML frameworks—can read the same files without proprietary lock-in. Choosing open binary formats and managing file sizes prevents the small-file problem and schema drift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Parquet Documentation",
+        "url": "https://parquet.apache.org/docs/"
+      }
+    ]
+  },
+  "object-storage-s3-gcs-azure": {
+    "description": "Amazon S3, Google Cloud Storage, and Azure Data Lake Storage provide durable, virtually unlimited storage with prefix-based layouts and lifecycle tiering. Treating object storage as immutable append-only buckets with clear partition prefixes and lifecycle expiration rules forms a reliable backbone for raw and curated zones.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon S3 User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ]
+  },
+  "parquet-avro-json": {
+    "description": "Parquet excels at analytical reads via columnar compression and predicate pushdown, Avro excels at row-oriented streaming and schema evolution with compact binary payloads, and JSON offers human-readable flexibility at higher storage and parsing cost. Matching the format to ingestion versus query patterns avoids unnecessary CPU and storage spend.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Parquet Overview",
+        "url": "https://parquet.apache.org/docs/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Avro Documentation",
+        "url": "https://avro.apache.org/docs/"
+      }
+    ]
+  },
+  "lakehouse-table-formats": {
+    "description": "Open table formats like Apache Iceberg and Delta Lake layer ACID transactions, snapshot isolation, time travel, schema evolution, and partition evolution on top of Parquet files in object storage. They allow concurrent readers and writers across engines without corrupting tables or rewriting directory hierarchies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Iceberg Documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
       },
       {
         "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
+        "title": "Delta Lake Overview",
+        "url": "https://delta.io/"
+      }
+    ]
+  },
+  "data-ingestion-integration": {
+    "description": "Ingestion moves records from operational databases, SaaS APIs, event buses, and partner file drops into your analytical platform reliably and on schedule. Designing clean ingestion boundaries—separating raw extraction from business transformation—lets you replay or re-model history without re-querying upstream sources.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: DAGs",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+      }
+    ]
+  },
+  "sources-ingestion": {
+    "description": "Every upstream source imposes distinct extraction constraints: APIs enforce rate limits and cursor pagination, operational databases need read replicas or log-based capture, and third-party drops arrive on unpredictable schedules. Profiling source volume, mutability, and delete behavior dictates the safest extraction pattern.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Sources",
+        "url": "https://docs.getdbt.com/docs/build/sources"
+      }
+    ]
+  },
+  "batch-loads": {
+    "description": "Batch ingestion extracts and loads bounded slices of data on hourly or daily schedules using bulk copy commands or staged Parquet files. Batch pipelines are simpler to reason about, cheaper per gigabyte, and easier to backfill than continuous streams when sub-minute latency is not required.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Backfill",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html"
+      }
+    ]
+  },
+  "apis-files-databases": {
+    "description": "Extracting from REST or GraphQL APIs requires handling token refresh, pagination cursors, and backoff retries; file drops require manifest validation and encoding checks; database extracts rely on read replicas and high-watermark columns. Normalizing landing metadata like ingestion timestamps and batch IDs simplifies auditing across all three.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Python json Module Documentation",
+        "url": "https://docs.python.org/3/library/json.html"
       },
       {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
+        "kind": "docs",
+        "title": "Amazon S3 User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ]
+  },
+  "change-data-capture": {
+    "description": "Log-based Change Data Capture reads database transaction logs such as PostgreSQL WAL or MySQL binlog to stream inserts, updates, and hard deletes with minimal load on the primary database. Compared to polling updated_at columns, CDC captures every intermediate state change and physical deletion reliably.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL Documentation: Concurrency Control",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      }
+    ]
+  },
+  "reliable-ingestion": {
+    "description": "Production ingestion must survive network blips, upstream schema tweaks, partial retries, and delayed files without silently dropping or duplicating rows. Building checkpointed watermarks, dead-letter queues, and row-count reconciliation checks turns fragile scripts into dependable data feeds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: DAGs",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+      }
+    ]
+  },
+  "full-vs-incremental-loads": {
+    "description": "Full loads replace an entire target table on each run, which is simple and captures hard deletes for small lookup tables but wastes compute at scale. Incremental loads fetch only records modified since a high-watermark or CDC offset, requiring careful handling of late updates, clock skew, and deletes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Incremental Models",
+        "url": "https://docs.getdbt.com/docs/build/incremental-models"
+      }
+    ]
+  },
+  "idempotency-deduplication": {
+    "description": "An idempotent pipeline produces the exact same output whether a partition is executed once or retried five times after a transient crash. Achieving idempotency uses partition overwrites, atomic MERGE upserts keyed on deterministic natural keys, or window-function deduplication over immutable append logs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Delta Lake Overview",
+        "url": "https://delta.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Iceberg Documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
+      }
+    ]
+  },
+  "schema-evolution": {
+    "description": "Upstream services routinely add columns, widen numeric types, or deprecate fields, which can crash rigid pipelines if unmanaged. Handling schema evolution safely means distinguishing backward-compatible additions from breaking renames or type narrows, using table-format evolution rules or schema registries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Avro Specification",
+        "url": "https://avro.apache.org/docs/1.11.1/specification/"
+      },
+      {
+        "kind": "docs",
+        "title": "Confluent Schema Registry Documentation",
+        "url": "https://docs.confluent.io/platform/current/schema-registry/index.html"
+      }
+    ]
+  },
+  "transformations-pipeline-design": {
+    "description": "Well-structured transformation pipelines convert raw, source-shaped records into clean, tested datasets through deterministic, composable stages. Designing for clear lineage, narrow blast radius, and easy backfills ensures logic changes can be validated and rolled out safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: SQL Models",
+        "url": "https://docs.getdbt.com/docs/build/sql-models"
+      }
+    ]
+  },
+  "pipeline-patterns": {
+    "description": "Recurring architectural patterns—such as medallion bronze/silver/gold layers, write-audit-publish staging, and functional data engineering with immutable partitions—solve common reliability headaches. Selecting the right pattern depends on data volume, freshness SLAs, and whether downstream consumers tolerate eventual consistency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Delta Lake Overview",
+        "url": "https://delta.io/"
+      }
+    ]
+  },
+  "extract-transform-load-elt": {
+    "description": "Classic ETL transforms data in an intermediate processing engine before loading clean tables into the warehouse, which helps when sensitive fields must be scrubbed pre-load. Modern ELT lands raw data directly into scalable cloud warehouses or lakehouses and runs version-controlled SQL transformations inside the engine.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: SQL Models",
+        "url": "https://docs.getdbt.com/docs/build/sql-models"
+      }
+    ]
+  },
+  "reusable-pipeline-components": {
+    "description": "Extracting shared ingestion templates, standardized logging wrappers, parameterized SQL macros, and generic quality assertions prevents copy-paste drift across dozens of pipelines. Configuration-driven connectors and versioned internal libraries let teams onboard new data sources in hours instead of weeks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Jinja and Macros",
+        "url": "https://docs.getdbt.com/docs/build/jinja-macros"
+      }
+    ]
+  },
+  "data-contracts": {
+    "description": "Data contracts formalize the schema, semantic definitions, freshness SLAs, and ownership agreed upon between upstream data producers and downstream consumers. Enforcing contracts via CI schema checks, Schema Registry compatibility modes, or warehouse model constraints stops breaking changes before they reach dashboards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Confluent Schema Registry Documentation",
+        "url": "https://docs.confluent.io/platform/current/schema-registry/index.html"
+      }
+    ]
+  },
+  "processing-semantics": {
+    "description": "Distributed pipelines must define clear guarantees around message delivery, state recovery, and time ordering when workers crash or networks partition. Understanding at-most-once, at-least-once, and exactly-once semantics alongside event-time windowing prevents silent data loss or double-counted metrics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Flink Architecture",
+        "url": "https://flink.apache.org/what-is-flink/flink-architecture/"
+      }
+    ]
+  },
+  "structured-streaming-concepts": {
+    "description": "Continuous stream processing models unbounded event feeds as an append-only table where queries incrementally update aggregations, joins, and sinks as new records arrive. Core mechanisms include tumbling, sliding, and session windows backed by durable state stores and periodic checkpoints.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spark Structured Streaming Programming Guide",
+        "url": "https://spark.apache.org/docs/latest/streaming/index.html"
+      }
+    ]
+  },
+  "event-time-late-data": {
+    "description": "Mobile offline queues and network retries mean events often arrive minutes or hours after they actually occurred, making processing-time windows inaccurate. Event-time processing pairs embedded timestamps with watermarks that bound how long the engine holds window state before emitting results and handling or dropping late arrivals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spark Structured Streaming Programming Guide",
+        "url": "https://spark.apache.org/docs/latest/streaming/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Flink Architecture",
+        "url": "https://flink.apache.org/what-is-flink/flink-architecture/"
+      }
+    ]
+  },
+  "exactly-once-trade-offs": {
+    "description": "True end-to-end exactly-once processing requires coordinated checkpointing, transactional or idempotent sinks, and replayable sources, which increases latency and operational complexity. Many production pipelines instead pair at-least-once delivery with idempotent upserts or downstream deduplication to get equivalent correctness at lower cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Kafka Streams Documentation",
+        "url": "https://kafka.apache.org/documentation/streams/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Flink Architecture",
+        "url": "https://flink.apache.org/what-is-flink/flink-architecture/"
+      }
+    ]
+  },
+  "distributed-processing-with-apache-spark": {
+    "description": "When datasets exceed single-node RAM or disk bandwidth, Apache Spark distributes transformations across a cluster of executors coordinated by a driver. Understanding lazy evaluation, narrow versus wide dependencies, and the DataFrame API lets you scale ETL and feature generation to terabytes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Spark Documentation Overview",
+        "url": "https://spark.apache.org/docs/latest/"
+      }
+    ]
+  },
+  "spark": {
+    "description": "Apache Spark unifies batch SQL, DataFrame transformations, Structured Streaming, and ML workloads on one distributed runtime supporting Python, Scala, Java, and SQL. Its in-memory execution model and native integrations with Parquet, Iceberg, Delta Lake, and Kafka make it a staple of large-scale data platforms.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Spark Documentation Overview",
+        "url": "https://spark.apache.org/docs/latest/"
+      }
+    ]
+  },
+  "dataframes-spark-sql": {
+    "description": "Spark DataFrames and Spark SQL share the same Catalyst optimizer and Tungsten binary execution engine, delivering far better performance than low-level Python RDDs. Preferring built-in SQL expressions over Python UDFs avoids expensive JVM-to-Python serialization overhead on every row.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spark SQL, DataFrames and Datasets Guide",
+        "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Spark SQL Reference",
+        "url": "https://spark.apache.org/docs/latest/sql-ref.html"
+      }
+    ]
+  },
+  "partitions-shuffles-joins": {
+    "description": "Wide operations like groupBy, distinct, and sort-merge joins trigger network shuffles that redistribute data across executors and dominate job runtime. Controlling partition counts, broadcasting small dimension tables, and mitigating skewed keys with salting or Adaptive Query Execution keep stages balanced.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spark SQL, DataFrames and Datasets Guide",
+        "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Spark Tuning Guide",
+        "url": "https://spark.apache.org/docs/latest/tuning.html"
+      }
+    ]
+  },
+  "catalyst-plans-optimization": {
+    "description": "Spark's Catalyst optimizer translates DataFrame and SQL queries through analyzed logical plans, optimized logical plans with predicate pushdown and column pruning, and cost-based physical plans. Inspecting df.explain(True) and the Spark UI SQL tab reveals whether filters pushed into Parquet or whether a shuffle was avoided.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spark SQL, DataFrames and Datasets Guide",
+        "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      }
+    ]
+  },
+  "scale-the-work": {
+    "description": "Scaling distributed compute reliably requires matching cluster topology, partition sizing, and autoscaling policies to workload shape rather than blindly adding nodes. Profiling stage skew, spill metrics, and I/O throughput in the Spark UI reveals whether a job is CPU-bound, memory-bound, or shuffle-bound.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Spark Cluster Mode Overview",
+        "url": "https://spark.apache.org/docs/latest/cluster-overview.html"
+      }
+    ]
+  },
+  "memory-cluster-tuning": {
+    "description": "Spark divides executor JVM heap between execution memory for shuffles and joins and storage memory for cached partitions, plus off-heap overhead for Python workers and network buffers. Right-sizing executor cores, heap limits, and shuffle partitions prevents out-of-memory kills, disk spills, and excessive garbage collection pauses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Spark Tuning Guide",
+        "url": "https://spark.apache.org/docs/latest/tuning.html"
+      }
+    ]
+  },
+  "structured-streaming": {
+    "description": "Spark Structured Streaming runs incremental micro-batch or continuous queries using the same DataFrame API as batch jobs, writing state and offsets to durable checkpoints. Configuring trigger intervals, watermarks, and idempotent sinks such as Iceberg or Delta Lake lets teams share transformation code across batch and near-real-time jobs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spark Structured Streaming Programming Guide",
+        "url": "https://spark.apache.org/docs/latest/streaming/index.html"
+      }
+    ]
+  },
+  "managed-spark-platforms": {
+    "description": "Managed platforms like Databricks, AWS EMR, and Google Cloud Dataproc provision ephemeral clusters, auto-scale workers, and integrate natively with cloud IAM, object storage, and notebooks. Using ephemeral job clusters instead of long-lived shared clusters isolates noisy neighbors and cuts idle compute bills.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Spark Cluster Mode Overview",
+        "url": "https://spark.apache.org/docs/latest/cluster-overview.html"
+      }
+    ]
+  },
+  "streaming-event-platforms": {
+    "description": "Event streaming platforms decouple high-volume producers from independent analytical and operational consumers through durable, append-only commit logs. Unlike traditional message queues that delete messages upon delivery, streaming logs retain events so multiple services can read and replay history at their own pace.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
       }
     ]
   },
   "kafka-or-compatible-broker": {
-    "description": "",
+    "description": "Apache Kafka and wire-compatible brokers like Redpanda distribute append-only logs across replicated brokers for high throughput and fault tolerance. Understanding producer acknowledgments (acks=all), replication factors, and min.insync.replicas ensures durability guarantees match your tolerance for latency versus data loss.",
     "resources": [
       {
-        "kind": "official",
+        "kind": "docs",
         "title": "Apache Kafka Documentation",
         "url": "https://kafka.apache.org/documentation/"
-      },
+      }
+    ]
+  },
+  "topics-partitions-consumer-groups": {
+    "description": "Topics split event streams into ordered partitions distributed across brokers, and keys hash to specific partitions to guarantee per-entity ordering. Consumer groups scale parallel reads by assigning each partition to at most one consumer instance, meaning partition count sets the upper bound on group parallelism.",
+    "resources": [
       {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
+        "kind": "docs",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
       }
     ]
   },
   "offsets-retention-replay": {
-    "description": "",
+    "description": "Each record in a partition has a monotonically increasing offset, and consumers commit processed offsets to track progress across restarts. Time-based, size-based, or log-compacted retention policies let teams rewind offsets to replay historical events after fixing a downstream bug or bootstrapping a new projection.",
     "resources": [
       {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
+        "kind": "docs",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
+  "schema-registry-compatibility": {
+    "description": "A Schema Registry stores versioned Avro, Protobuf, or JSON schemas outside message payloads, embedding only a compact schema ID in each event. Enforcing backward, forward, or full compatibility rules at registration time blocks producers from publishing breaking field changes that would crash consumers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Confluent Schema Registry Documentation",
+        "url": "https://docs.confluent.io/platform/current/schema-registry/index.html"
       },
       {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
+        "kind": "docs",
+        "title": "Apache Avro Specification",
+        "url": "https://avro.apache.org/docs/1.11.1/specification/"
+      }
+    ]
+  },
+  "stream-processing": {
+    "description": "Stream processing transforms, filters, enriches, and aggregates continuous event feeds in flight rather than waiting for hourly batch windows. Managing local state backends, checkpoint intervals, and backpressure keeps latency low even during traffic spikes.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "kind": "docs",
+        "title": "Apache Kafka Streams Documentation",
+        "url": "https://kafka.apache.org/documentation/streams/"
       }
     ]
   },
   "event-driven-design": {
-    "description": "",
+    "description": "Event-driven architectures publish immutable domain facts—such as OrderPlaced or PaymentSettled—so downstream analytics, fraud detection, and billing pipelines react independently without tight coupling. Designing clear event envelopes with event IDs, timestamps, and schema versions makes streams self-describing and replayable.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
+        "kind": "docs",
+        "title": "Apache Kafka Streams Documentation",
+        "url": "https://kafka.apache.org/documentation/streams/"
+      }
+    ]
+  },
+  "stream-table-joins": {
+    "description": "Enriching high-velocity click or transaction streams with reference attributes requires joining a live stream against a continuously updated changelog table or temporal snapshot. Handling out-of-order updates and bounding state TTL prevents unbounded state growth and stale enrichment results.",
+    "resources": [
       {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
+        "kind": "docs",
+        "title": "Apache Kafka Streams Documentation",
+        "url": "https://kafka.apache.org/documentation/streams/"
       }
     ]
   },
   "flink-or-spark-streaming": {
-    "description": "",
+    "description": "Apache Flink processes events true record-by-record with millisecond latency, fine-grained timers, and asynchronous RocksDB checkpoints for heavy stateful workloads. Spark Structured Streaming favors unified batch-and-stream DataFrame code with micro-batch simplicity when seconds of latency are acceptable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Flink Architecture",
+        "url": "https://flink.apache.org/what-is-flink/flink-architecture/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spark Structured Streaming Programming Guide",
+        "url": "https://spark.apache.org/docs/latest/streaming/index.html"
+      }
+    ]
+  },
+  "workflow-orchestration": {
+    "description": "Orchestrators coordinate multi-step dependencies across ingestion jobs, Spark runs, dbt builds, and quality checks instead of relying on fragile cron timing offsets. Centralizing scheduling, retries, alerting, and run history gives teams visibility into what ran, what failed, and what downstream tables are stale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: DAGs",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+      }
+    ]
+  },
+  "airflow-or-similar-orchestrator": {
+    "description": "Apache Airflow defines workflows as Python DAGs executed by schedulers and distributed workers, while newer platforms like Dagster and Prefect emphasize asset lineage and lightweight Python tasks. Keeping orchestration tasks thin—delegating heavy compute to warehouses, Spark, or containers—prevents scheduler bottlenecks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: DAGs",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Dagster Docs: Assets",
+        "url": "https://dagster.io/docs/guides/build/assets"
+      }
+    ]
+  },
+  "dags-dependencies-scheduling": {
+    "description": "Directed Acyclic Graphs express explicit upstream-to-downstream task order so transformations never execute before raw loads succeed. Separating logical data intervals from wall-clock execution time allows pipelines to process deterministic date slices reliably across delayed runs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: DAGs",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+      }
+    ]
+  },
+  "retries-timeouts-backfills": {
+    "description": "Configuring exponential retry delays and explicit execution timeouts lets jobs recover automatically from transient API or warehouse blips without hanging worker slots indefinitely. Backfill commands re-execute historical date intervals with bounded concurrency after logic fixes or upstream corrections.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Backfill",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html"
+      }
+    ]
+  },
+  "sensors-data-aware-runs": {
+    "description": "Sensors pause downstream tasks until an external file, partition, or upstream job completes, using reschedule or deferrable modes so idle checks do not hog worker slots. Data-aware scheduling triggers consumer workflows directly when producer tasks emit dataset updates instead of guessing fixed cron offsets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Sensors",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Data-Aware Scheduling",
+        "url": "https://airflow.apache.org/docs/apache-airflow/2.9.0/authoring-and-scheduling/datasets.html"
+      }
+    ]
+  },
+  "operate-workflows": {
+    "description": "Running an orchestrator in production involves monitoring scheduler lag, managing worker concurrency pools, isolating environments, and safely deploying DAG changes without disrupting in-flight runs. Clear runbooks for clearing failed tasks and draining paused workflows keep incident recovery calm and fast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Backfill",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html"
+      }
+    ]
+  },
+  "asset-based-orchestration": {
+    "description": "Asset-based orchestration models pipelines around the tables, files, and ML models they materialize rather than isolated imperative tasks. Tracking freshness, partitions, and upstream lineage directly on each data asset makes it immediately obvious which downstream tables need rebuilding after an upstream change.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Dagster Docs: Assets",
+        "url": "https://dagster.io/docs/guides/build/assets"
+      }
+    ]
+  },
+  "local-development-deployment": {
+    "description": "Running local containerized orchestrator instances with sample datasets lets engineers catch syntax errors, broken imports, and SQL typos before pushing to staging. Automated CI/CD pipelines validate DAG parsing, run unit tests, and promote immutable releases cleanly to production.",
     "resources": [
       {
         "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
+        "title": "Get Started with Docker",
+        "url": "https://www.docker.com/get-started/"
+      }
+    ]
+  },
+  "secrets-and-connections": {
+    "description": "Hardcoding database passwords or API tokens inside DAG files exposes credentials in Git history and worker logs. Storing connection URIs in an external secrets backend such as AWS Secrets Manager or encrypted orchestrator vaults enables centralized rotation and least-privilege access.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Managing Connections",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/connection.html"
       },
       {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
+        "kind": "docs",
+        "title": "AWS Secrets Manager User Guide",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      }
+    ]
+  },
+  "analytics-engineering-with-dbt": {
+    "description": "Analytics engineering brings software engineering rigor—version control, modularity, automated testing, and CI—to in-warehouse SQL transformations. Tools like dbt compile SELECT models into dependency graphs, allowing data engineers and analysts to collaborate safely on shared business definitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: SQL Models",
+        "url": "https://docs.getdbt.com/docs/build/sql-models"
+      }
+    ]
+  },
+  "dbt": {
+    "description": "dbt compiles modular SQL files and Jinja templates into views, tables, and incremental builds directly inside your cloud warehouse while automatically resolving execution order via ref() calls. Built-in testing, documentation generation, and environment targets standardize how teams ship warehouse logic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: SQL Models",
+        "url": "https://docs.getdbt.com/docs/build/sql-models"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      }
+    ]
+  },
+  "models-sources-seeds": {
+    "description": "Sources declare raw ingested tables so models can reference them with source() and monitor freshness; models define versioned SQL transformations materialized as views or tables; seeds load small static CSV mappings like country codes directly from Git. Separating these primitives keeps raw landing zones cleanly decoupled from curated marts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Sources",
+        "url": "https://docs.getdbt.com/docs/build/sources"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Seeds",
+        "url": "https://docs.getdbt.com/docs/build/seeds"
+      }
+    ]
+  },
+  "incremental-models-snapshots": {
+    "description": "Incremental models process only newly arrived or updated rows using is_incremental() filters and merge or insert-overwrite strategies, dramatically lowering warehouse compute costs on large event tables. Snapshots automate Type 2 Slowly Changing Dimensions by recording dbt_valid_from and dbt_valid_to timestamps whenever mutable source rows change.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Incremental Models",
+        "url": "https://docs.getdbt.com/docs/build/incremental-models"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Snapshots",
+        "url": "https://docs.getdbt.com/docs/build/snapshots"
+      }
+    ]
+  },
+  "jinja-macros": {
+    "description": "Jinja templating adds variables, loops, conditionals, and reusable macros to SQL so repetitive logic like currency conversion, surrogate key hashing, or environment-aware schema naming lives in one place. Restraint matters: overusing dynamic Jinja can obscure compiled SQL and make debugging harder for teammates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Jinja and Macros",
+        "url": "https://docs.getdbt.com/docs/build/jinja-macros"
+      }
+    ]
+  },
+  "maintainable-analytics": {
+    "description": "As a dbt project grows to hundreds of models, strict layering (staging, intermediate, marts), consistent naming conventions, and slim CI builds keep development velocity high. Treating analytics code with the same review and deprecation discipline as application services prevents sprawling, unused tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      }
+    ]
+  },
+  "tests-documentation": {
+    "description": "Declarative schema tests catch nulls, duplicates, invalid enums, and broken foreign keys on every build, while singular SQL tests assert domain invariants like non-negative order totals. Pairing YAML column descriptions with generated dbt docs sites ensures every metric's grain and caveats stay searchable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      },
+      {
+        "kind": "docs",
+        "title": "Great Expectations Documentation",
+        "url": "https://docs.greatexpectations.io/docs/home/"
+      }
+    ]
+  },
+  "lineage-model-contracts": {
+    "description": "Explicit ref() and source() graphs generate column- and table-level lineage so you can trace every downstream dashboard affected by a schema change. Enforcing model contracts verifies column names and data types at build time, rejecting accidental breaking changes before they publish.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenLineage Documentation",
+        "url": "https://openlineage.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Sources",
+        "url": "https://docs.getdbt.com/docs/build/sources"
+      }
+    ]
+  },
+  "reviewable-transformations": {
+    "description": "Small, focused pull requests with consistent SQL formatting, CTE-first structure, and CI runs against production-like staging schemas make transformation changes easy to audit. Including row-count diffs and metric sanity checks in PR descriptions catches subtle logic regressions before merge.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitHub Docs: Pull Requests",
+        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "data-quality-observability": {
-    "description": "",
+    "description": "Silent data corruption—stale feeds, unexpected nulls, or dropped partitions—erodes stakeholder trust faster than outright pipeline crashes. Combining proactive quality gates inside pipelines with continuous observability across freshness, volume, and schema changes detects issues before business users spot wrong numbers.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "docs",
+        "title": "Great Expectations Documentation",
+        "url": "https://docs.greatexpectations.io/docs/home/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts",
+        "url": "https://opentelemetry.io/docs/concepts/"
+      }
+    ]
+  },
+  "quality": {
+    "description": "Data quality encompasses completeness, uniqueness, validity, consistency, and timeliness evaluated at ingestion boundaries and curated outputs. Automating assertions in CI and production runs turns quality from manual ad-hoc spot checks into enforceable build gates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Great Expectations Documentation",
+        "url": "https://docs.greatexpectations.io/docs/home/"
+      }
+    ]
+  },
+  "schema-and-freshness-checks": {
+    "description": "Schema checks verify expected columns and data types before downstream SQL breaks on missing or renamed fields. Freshness checks compare maximum event or load timestamps against warn and error thresholds, alerting teams when an upstream extractor stalls without throwing an explicit failure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Sources",
+        "url": "https://docs.getdbt.com/docs/build/sources"
+      }
+    ]
+  },
+  "null-uniqueness-referential-tests": {
+    "description": "Testing NOT NULL and uniqueness on primary keys prevents join fan-outs and double-counted KPIs across analytical warehouses that do not enforce constraints natively. Referential integrity checks ensure fact foreign keys match valid dimension keys rather than silently dropping rows in inner joins.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Great Expectations Documentation",
+        "url": "https://docs.greatexpectations.io/docs/home/"
+      }
+    ]
+  },
+  "anomaly-detection": {
+    "description": "Rule-based tests miss subtle failures like a 40% drop in daily checkout events or a sudden spike in zero-dollar orders caused by a frontend bug. Statistical anomaly monitors track historical distributions of row counts, null rates, and numeric quantiles to flag unexpected drift automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Great Expectations Documentation",
+        "url": "https://docs.greatexpectations.io/docs/home/"
       }
     ]
   },
   "observability": {
-    "description": "",
+    "description": "Data observability extends operational monitoring to pipeline health, metadata lineage, query latency, and dataset reliability. Instrumenting jobs with standardized telemetry lets on-call engineers correlate a late dashboard directly to the upstream task, query, or schema change that caused it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts",
+        "url": "https://opentelemetry.io/docs/concepts/"
+      }
+    ]
+  },
+  "logs-metrics-alerts": {
+    "description": "Structured job logs, time-series metrics (duration, rows processed, bytes scanned, consumer lag), and actionable alerts provide the pulse of every production pipeline. Routing alerts by severity and avoiding noisy non-actionable pages prevents alert fatigue during real outages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Prometheus Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts",
+        "url": "https://opentelemetry.io/docs/concepts/"
+      }
+    ]
+  },
+  "lineage-impact-analysis": {
+    "description": "Automated lineage graphs built on standards like OpenLineage connect raw files, Spark jobs, Airflow tasks, dbt models, and BI dashboards end to end. Before modifying a source column or retiring a table, impact analysis identifies every downstream consumer that needs coordination.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenLineage Documentation",
+        "url": "https://openlineage.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenLineage Schema Specification",
+        "url": "https://openlineage.io/docs/spec/schemas/"
+      }
+    ]
+  },
+  "slas-and-incident-response": {
+    "description": "Defining realistic freshness and completeness SLOs aligns engineering effort with actual business decisions rather than chasing unnecessary real-time targets. Clear incident runbooks, severity tiers, stakeholder status updates, and blameless postmortems turn pipeline outages into lasting reliability improvements.",
     "resources": [
       {
         "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "cloud-data-platforms": {
+    "description": "Production data platforms run on cloud infrastructure combining managed object storage, serverless warehouses, elastic compute, identity controls, and private networking. Mastering cloud primitives lets you provision scalable, compliant environments without managing bare-metal hardware.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon S3 User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "cloud-fundamentals": {
+    "description": "Cloud architectures rely on regions, availability zones, managed storage tiers, service accounts, and consumption-based billing models. Designing pipelines around regional co-location of storage and compute avoids cross-region egress fees and unnecessary latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon S3 User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ]
+  },
+  "managed-storage-warehouses": {
+    "description": "Combining managed object stores like S3 or GCS with cloud warehouses such as Snowflake, BigQuery, or Redshift removes hardware provisioning and replication headaches. Understanding storage classes, table clustering, and zero-copy cloning helps teams build fast dev and staging environments safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake: Virtual Warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses"
+      }
+    ]
+  },
+  "identity-access-management": {
+    "description": "Cloud IAM governs which human users and workload identities can read buckets, submit compute jobs, or query sensitive warehouse schemas. Favoring short-lived IAM roles and workload identity federation over static access keys drastically narrows the blast radius of compromised credentials.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      }
+    ]
+  },
+  "networking-and-private-access": {
+    "description": "Isolating databases, orchestrators, and warehouses inside private VPC subnets with VPC endpoints or PrivateLink keeps sensitive data traffic off the public internet. Configuring security groups, NAT gateways, and route tables cleanly prevents both accidental exposure and mysterious connector timeouts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon VPC User Guide",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+    ]
+  },
+  "operate-securely": {
+    "description": "Operating cloud data platforms securely requires combining reproducible infrastructure definitions, strict cost guardrails, encrypted secrets, and continuous audit logging. Automating security baselines prevents configuration drift across development, staging, and production accounts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS KMS Developer Guide",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      }
+    ]
+  },
+  "cost-controls-resource-sizing": {
+    "description": "Unbounded full-table scans, oversized always-on clusters, and uncompacted raw buckets can double cloud bills overnight. Applying auto-suspend warehouse policies, query byte limits, partition pruning, lifecycle storage transitions, and per-team cost attribution tags keeps spend predictable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake: Overview of Virtual Warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      }
+    ]
+  },
+  "infrastructure-as-code": {
+    "description": "Defining buckets, IAM roles, VPCs, warehouses, and orchestrator clusters declaratively in Terraform or OpenTofu eliminates click-ops drift and makes environments reproducible. Version-controlled plans reviewed in pull requests let teams audit permission and networking changes before applying them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is Terraform (HashiCorp Developer)",
+        "url": "https://developer.hashicorp.com/terraform/intro"
+      }
+    ]
+  },
+  "secrets-and-encryption": {
+    "description": "Protecting data at rest with KMS-managed encryption keys and in transit with TLS prevents unauthorized disclosure even if storage media or network packets are intercepted. Rotating database credentials and API keys automatically via a managed secrets store removes manual key handling from pipelines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS KMS Developer Guide",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Secrets Manager User Guide",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      }
+    ]
+  },
+  "security-privacy-governance": {
+    "description": "Data governance balances broad analytical self-service against regulatory compliance, customer privacy, and clear accountability. Implementing role-based access, PII classification, metadata catalogs, and retention automation embeds trust directly into the platform.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-122: Guide to Protecting PII",
+        "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-122.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "DataHub Features & Governance",
+        "url": "https://docs.datahub.com/docs/features"
+      }
+    ]
+  },
+  "data-protection": {
+    "description": "Safeguarding customer and financial datasets means minimizing collection, segregating sensitive columns, enforcing encryption, and restricting exports from production warehouses. Building protection controls into ingestion and transformation layers avoids retrofitting compliance after data has spread everywhere.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-122: Guide to Protecting PII",
+        "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-122.pdf"
+      }
+    ]
+  },
+  "least-privilege-access": {
+    "description": "Granting users and service accounts only the exact schemas, tables, rows, and columns required for their role limits the impact of human error or credential leaks. Managing permissions through role hierarchies and periodic access reviews scales far better than ad-hoc per-user grants.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/projects/top-ten"
+      }
+    ]
+  },
+  "pii-classification-masking": {
+    "description": "Tagging personally identifiable columns—such as emails, phone numbers, and government IDs—at ingestion allows warehouses to apply dynamic masking, hashing, or tokenization automatically based on caller role. Keeping raw PII isolated in restricted schemas lets analysts join on salted surrogate keys without seeing plaintext.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-122: Guide to Protecting PII",
+        "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-122.pdf"
       }
     ]
   },
   "retention-deletion-policies": {
-    "description": "",
+    "description": "Storing raw logs and customer records indefinitely increases breach liability, storage spend, and regulatory risk under frameworks like GDPR and CCPA. Automating object-storage TTL rules and implementing repeatable delete/anonymize workflows across lakehouse tables ensures data-subject erasure requests are honored reliably.",
     "resources": [
       {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
+        "kind": "docs",
+        "title": "Amazon S3 User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       },
       {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
+        "kind": "docs",
+        "title": "Apache Iceberg Documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
+      }
+    ]
+  },
+  "governance": {
+    "description": "Practical governance establishes clear dataset ownership, shared business glossaries, change-management policies, and compliance auditing without grinding analytics teams to a halt. Automating metadata capture from orchestrators and warehouses keeps governance artifacts accurate as schemas evolve.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DataHub Features & Governance",
+        "url": "https://docs.datahub.com/docs/features"
+      }
+    ]
+  },
+  "catalogs-and-metadata": {
+    "description": "A central data catalog indexes schemas, column descriptions, lineage, quality test results, and usage stats across warehouses, lakes, and BI tools. Making metadata searchable reduces duplicate tables and helps analysts quickly distinguish certified gold datasets from experimental scratch tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DataHub Features & Governance",
+        "url": "https://docs.datahub.com/docs/features"
+      }
+    ]
+  },
+  "ownership-stewardship": {
+    "description": "Every critical dataset needs a named technical owner responsible for pipeline reliability and a domain steward accountable for metric definitions and access approvals. Recording ownership in metadata catalogs ensures alerts, deprecation notices, and consumer questions always reach the right team.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DataHub Features & Governance",
+        "url": "https://docs.datahub.com/docs/features"
+      }
+    ]
+  },
+  "auditability-and-compliance": {
+    "description": "Regulated workloads require immutable access logs showing who queried sensitive tables, when schemas changed, and which pipeline run produced reported financial figures. Combining warehouse query history, cloud audit trails, and table time-travel snapshots lets teams reproduce historical reports on demand.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS KMS Developer Guide",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
       },
       {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "kind": "docs",
+        "title": "OpenLineage Documentation",
+        "url": "https://openlineage.io/docs/"
+      }
+    ]
+  },
+  "capstone-production-data-platform": {
+    "description": "An end-to-end capstone ties ingestion, layered storage, tested analytical models, orchestration, observability, and cost governance into one working production-style platform. Building and operating the full stack forces you to confront real integration seams—schema drift, idempotent backfills, and failure recovery—that isolated tutorials hide.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: DAGs",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      }
+    ]
+  },
+  "build": {
+    "description": "The build phase turns architecture diagrams into reproducible code: containerized extractors, raw and curated lakehouse or warehouse tables, and tested SQL models wired together under Git. Keeping every component declarative and runnable locally makes iteration fast before deploying to cloud infrastructure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "What is Terraform (HashiCorp Developer)",
+        "url": "https://developer.hashicorp.com/terraform/intro"
+      }
+    ]
+  },
+  "ingest-batch-and-event-data": {
+    "description": "Combining a scheduled batch extractor (such as an API or database dump) with a continuous event stream (via Kafka or CDC) demonstrates how one platform handles both bounded and unbounded inputs. Tagging every landed record with ingestion timestamps and batch identifiers makes reconciliation and replay straightforward.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spark Structured Streaming Programming Guide",
+        "url": "https://spark.apache.org/docs/latest/streaming/index.html"
+      }
+    ]
+  },
+  "store-raw-and-curated-layers": {
+    "description": "Separating immutable raw landing files from cleaned, partitioned Parquet or Iceberg curated tables lets you reprocess historical data whenever transformation logic changes. Enforcing consistent partition keys, file compaction, and retention policies keeps storage tidy and queries fast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Iceberg Documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Parquet Documentation",
+        "url": "https://parquet.apache.org/docs/"
+      }
+    ]
+  },
+  "publish-tested-analytics-models": {
+    "description": "Publishing star-schema facts and dimensions through dbt with automated uniqueness, not-null, referential, and freshness tests guarantees consumers query trustworthy tables. Exposing only documented mart schemas while hiding raw and intermediate models keeps the public interface clean.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Incremental Models",
+        "url": "https://docs.getdbt.com/docs/build/incremental-models"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs: Snapshots",
+        "url": "https://docs.getdbt.com/docs/build/snapshots"
       }
     ]
   },
   "operate-explain": {
-    "description": "",
+    "description": "Production readiness is proven after deployment: automating schedules, verifying alerts fire on injected faults, documenting recovery steps, and articulating architecture trade-offs clearly. Being able to walk through cost, latency, and quality numbers demonstrates true ownership of the platform.",
     "resources": [
       {
-        "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
+        "kind": "article",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "schedule-and-monitor-workflows": {
+    "description": "Wiring ingestion, transformations, and quality tests into an orchestrator with retries, timeouts, and failure alerts ensures the platform runs reliably unattended. Tracking task duration trends and data freshness dashboards surfaces gradual slowdowns before SLAs are breached.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Sensors",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html"
       },
       {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
+        "kind": "docs",
+        "title": "Prometheus Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      }
+    ]
+  },
+  "document-lineage-and-recovery": {
+    "description": "Publishing end-to-end lineage graphs alongside concise runbooks for backfills, schema-change rollbacks, and dead-letter replay equips any teammate to recover the platform under pressure. Testing a simulated failure and backfill proves the recovery procedure works in practice, not just on paper.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenLineage Documentation",
+        "url": "https://openlineage.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Airflow: Backfill",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html"
+      }
+    ]
+  },
+  "present-cost-quality-and-freshness": {
+    "description": "Summarizing compute spend per pipeline, test pass rates, incident history, and end-to-end data freshness gives stakeholders transparent visibility into platform health. Connecting engineering optimizations—like incremental builds or partition pruning—directly to dollars saved and faster decision cycles showcases business impact.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake: Overview of Virtual Warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
       }
     ]
   }

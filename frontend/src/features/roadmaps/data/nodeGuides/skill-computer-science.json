@@ -49,6 +49,26 @@
       }
     ]
   },
+  "lang-rust": {
+    "description": "Rust combines zero-cost abstractions with compile-time ownership and borrow checking to guarantee memory safety and data-race freedom without a garbage collector. Learning Rust deepens understanding of stack versus heap lifetimes, algebraic enums, and predictable systems performance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language Book",
+        "url": "https://doc.rust-lang.org/book/"
+      }
+    ]
+  },
+  "lang-go": {
+    "description": "Go is a statically typed, compiled language designed for fast builds, readable syntax, and built-in concurrency via lightweight goroutines and channels. Its standard library and simple tooling make it a popular choice for network services, CLI utilities, and distributed infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Go Official Documentation",
+        "url": "https://go.dev/doc/"
+      }
+    ]
+  },
   "application-languages": {
     "description": "Application languages manage memory automatically and ship rich standard libraries for collections, concurrency, and web networking. They allow engineers to focus on domain modeling, clean architecture, and algorithmic correctness rather than manual pointer bookkeeping.",
     "resources": [
@@ -59,6 +79,26 @@
       }
     ]
   },
+  "lang-python": {
+    "description": "Python is a high-level, dynamically typed language valued for concise readability, rich built-in data structures, and a vast ecosystem spanning scripting, web backends, and scientific computing. Its clean syntax lets learners prototype algorithms quickly while studying runtime internals like CPython.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Official Python Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      }
+    ]
+  },
+  "lang-java": {
+    "description": "Java compiles strongly typed object-oriented code to portable bytecode executed by the Java Virtual Machine with just-in-time optimization and automatic garbage collection. Studying Java highlights interface-driven design, generics, concurrency primitives, and managed runtime tuning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java Learning Resources",
+        "url": "https://dev.java/learn/"
+      }
+    ]
+  },
   "lang-csharp": {
     "description": "C# is a strongly typed, multi-paradigm language on the .NET runtime featuring generics, async/await concurrency, LINQ, and value-type structs for high-throughput services. It is widely used for enterprise backends, cross-platform APIs, and game engines.",
     "resources": [
@@ -66,6 +106,16 @@
         "kind": "official",
         "title": "C# Guide on Microsoft Learn",
         "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    ]
+  },
+  "data-structures": {
+    "description": "Data structures organize information in memory so programs can search, insert, update, and traverse values with predictable time and space bounds. Selecting between contiguous arrays, linked nodes, hash tables, trees, and graphs shapes both algorithmic complexity and CPU cache behavior.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Data Structure — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Data_structure"
       }
     ]
   },
@@ -84,8 +134,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Time Complexity Reference",
-        "url": "https://en.wikipedia.org/wiki/Time_complexity"
+        "title": "Array (Data Structure) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Array_(data_structure)"
       }
     ]
   },
@@ -614,8 +664,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Singly Linked List Traversal",
-        "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/singly-linked-list"
+        "title": "Linear Search — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Linear_search"
       }
     ]
   },
@@ -748,9 +798,9 @@
     "description": "Bellman-Ford relaxes every edge |V| - 1 times to compute single-source shortest paths even when edges carry negative weights, running in O(|V| |E|) time. A final |V|-th pass detects negative-weight cycles if any distance still decreases.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Graph Shortest Paths & B-Tree DSA Index (Programiz)",
-        "url": "https://www.programiz.com/dsa/b-tree"
+        "kind": "article",
+        "title": "CP-Algorithms: Bellman-Ford Algorithm",
+        "url": "https://cp-algorithms.com/graph/bellman_ford.html"
       }
     ]
   },
@@ -814,8 +864,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Binary Heap Priority Queue Reference",
-        "url": "https://en.wikipedia.org/wiki/Binary_heap"
+        "title": "Huffman Coding — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Huffman_coding"
       }
     ]
   },
@@ -824,8 +874,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Big O notation - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+        "title": "Ford–Fulkerson Algorithm — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ford%E2%80%93Fulkerson_algorithm"
       }
     ]
   },
@@ -1129,8 +1179,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Prefix Automata and Tries",
-        "url": "https://en.wikipedia.org/wiki/Trie"
+        "title": "Knuth–Morris–Pratt Algorithm — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Knuth%E2%80%93Morris%E2%80%93Pratt_algorithm"
       }
     ]
   },
@@ -1139,8 +1189,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Suffix Array & String Search Context",
-        "url": "https://en.wikipedia.org/wiki/Suffix_array"
+        "title": "Boyer–Moore String-Search Algorithm — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Boyer%E2%80%93Moore_string-search_algorithm"
       }
     ]
   },
@@ -1204,8 +1254,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Martin Fowler Architecture Articles",
-        "url": "https://martinfowler.com/architecture/"
+        "title": "UML Sequence Diagram — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sequence_diagram"
       }
     ]
   },
@@ -1214,8 +1264,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Martin Fowler Software Architecture",
-        "url": "https://martinfowler.com/architecture/"
+        "title": "UML Use Case Diagram — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Use_case_diagram"
       }
     ]
   },
@@ -1224,8 +1274,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "The Twelve-Factor App Methodology",
-        "url": "https://12factor.net/"
+        "title": "UML Activity Diagram — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Activity_diagram"
       }
     ]
   },
@@ -1544,6 +1594,16 @@
       }
     ]
   },
+  "dns": {
+    "description": "The Domain Name System translates human-readable hostnames into IP addresses through a hierarchical network of recursive resolvers, root servers, TLD servers, and authoritative zones. Caching via TTL records and record types like A, AAAA, CNAME, and MX underpin nearly every internet connection.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: What is DNS?",
+        "url": "https://aws.amazon.com/route53/what-is-dns/"
+      }
+    ]
+  },
   "http": {
     "description": "HTTP is a stateless client-server request/response protocol built on methods (GET, POST, PUT, DELETE), headers, status codes, and caching directives. HTTP/2 adds multiplexed binary streams over a single TCP connection, while HTTP/3 runs over QUIC/UDP to eliminate transport head-of-line blocking.",
     "resources": [
@@ -1616,6 +1676,16 @@
         "kind": "course",
         "title": "SQLBolt Interactive SQL Lessons",
         "url": "https://sqlbolt.com/"
+      }
+    ]
+  },
+  "data-modeling": {
+    "description": "Data modeling translates domain entities, relationships, and integrity rules into conceptual, logical, and physical schemas before writing storage code. Well-structured models reduce redundancy, prevent update anomalies, and match access patterns for relational or document databases.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Data Modeling — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Data_modeling"
       }
     ]
   },
@@ -1954,6 +2024,46 @@
       }
     ]
   },
+  "load-balancing": {
+    "description": "Load balancers distribute incoming client traffic across a pool of backend servers at Layer 4 or Layer 7 to maximize throughput and eliminate single points of failure. Health checks, weighted routing, and graceful draining let services scale horizontally without dropping active requests.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: What is Load Balancing?",
+        "url": "https://aws.amazon.com/what-is/load-balancing/"
+      }
+    ]
+  },
+  "clustering": {
+    "description": "Computer clustering links multiple independent nodes over a network so they operate together for high availability, fault tolerance, or parallel compute throughput. Cluster coordination handles membership, leader election, and failover when individual machines degrade or restart.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Computer Cluster — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Computer_cluster"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Caching stores frequently accessed data or computed results in faster memory tiers so subsequent requests avoid expensive database queries or network round trips. Effective caching balances hit ratios against freshness using TTLs, write-through or cache-aside patterns, and explicit invalidation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS: Caching Overview",
+        "url": "https://aws.amazon.com/caching/"
+      }
+    ]
+  },
+  "cdn": {
+    "description": "A Content Delivery Network replicates static assets and cacheable responses across geographically distributed edge points of presence close to end users. Serving files from nearby edge nodes slashes round-trip latency and absorbs traffic spikes before they reach origin servers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: CDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+      }
+    ]
+  },
   "queues": {
     "description": "Message queues decouple producers from consumers by buffering asynchronous tasks until worker processes have capacity to handle them. They smooth traffic bursts, isolate slow downstream jobs like email delivery or media encoding, and support retries and dead-letter handling on failure.",
     "resources": [
@@ -2001,6 +2111,36 @@
         "kind": "article",
         "title": "The Twelve-Factor App",
         "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "rest": {
+    "description": "REST is an architectural style for web APIs built around stateless client-server communication, resource-oriented URIs, and standard HTTP methods and status codes. Embracing uniform interfaces and cacheable representations keeps distributed services decoupled and easy to evolve.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: REST",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL provides a strongly typed schema and query language that lets clients request the exact fields and nested relationships they need in a single round trip. Resolvers assemble responses from multiple backing services while avoiding over-fetching and rigid endpoint versioning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Introduction to GraphQL",
+        "url": "https://graphql.org/learn/introduction/"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance remote procedure call framework that pairs Protocol Buffers interface definitions with HTTP/2 streaming and multiplexing. Generated client and server stubs provide strict cross-language contracts and low-latency binary transport between microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
       }
     ]
   },
@@ -2481,6 +2621,16 @@
         "kind": "docs",
         "title": "fork(2) - Linux manual page",
         "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+      }
+    ]
+  },
+  "memory-management": {
+    "description": "Memory management governs how programs allocate, track, and reclaim stack and heap memory without leaks, dangling pointers, or excessive fragmentation. Comparing manual allocation, reference counting, arena pools, and tracing garbage collectors clarifies trade-offs between safety and pause latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Memory Management — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Memory_management"
       }
     ]
   },

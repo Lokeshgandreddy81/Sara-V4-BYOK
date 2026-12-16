@@ -103,9 +103,9 @@
     "description": "Working with Django involves running management commands like runserver, makemigrations, migrate, shell, and test from the terminal. Comfort with shell navigation, environment variables, and process management streamlines local debugging and server operations.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Python Documentation Hub",
-        "url": "https://www.python.org/doc/"
+        "kind": "course",
+        "title": "MIT Missing Semester: The Shell",
+        "url": "https://missing.csail.mit.edu/2020/course-shell/"
       }
     ]
   },
@@ -413,9 +413,9 @@
     "description": "JSONField stores semi-structured dictionaries and lists natively using JSONB on PostgreSQL and JSON on SQLite or MySQL. Django's ORM supports key, path, and containment lookups directly inside JSONField values without deserializing rows in Python.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Django Model _meta API",
-        "url": "https://docs.djangoproject.com/en/6.1/ref/models/meta/"
+        "kind": "official",
+        "title": "PostgreSQL Docs: JSON Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-json.html"
       }
     ]
   },
@@ -513,9 +513,9 @@
     "description": "Every ForeignKey requires an explicit on_delete policy: CASCADE deletes dependent rows, PROTECT raises ProtectedError to block deletion while children exist, and SET_NULL clears the reference on nullable fields to preserve historical records.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Django Model _meta API",
-        "url": "https://docs.djangoproject.com/en/6.1/ref/models/meta/"
+        "kind": "official",
+        "title": "Django Docs: Many-to-One Relationships",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_one/"
       }
     ]
   },
@@ -694,6 +694,16 @@
       }
     ]
   },
+  "zero-downtime-migration-strategies": {
+    "description": "Zero-downtime Django migrations split breaking schema changes into backward-compatible expand, backfill, and contract releases so old and new application code run safely side by side. Avoiding long table locks and removing columns only after code stops referencing them keeps deployments outage-free.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Database Transactions",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/transactions/"
+      }
+    ]
+  },
   "querysets-managers-advanced-queries": {
     "description": "Django QuerySets are lazy SQL builders returned by model managers that let you chain filters, annotations, and joins before executing a single database query. Mastering QuerySet evaluation rules and expressions keeps data access expressive and fast.",
     "resources": [
@@ -711,6 +721,16 @@
         "kind": "official",
         "title": "QuerySet API Reference",
         "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/"
+      }
+    ]
+  },
+  "lazy-evaluation-of-querysets": {
+    "description": "Django QuerySets defer database execution until they are iterated, sliced with a step, converted to a list, or evaluated by methods like count or exists. Chaining filters and annotations before evaluation lets Django compose a single optimized SQL query and cache results across repeated reads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Managers and QuerySets",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/managers/"
       }
     ]
   },
@@ -1069,6 +1089,16 @@
       }
     ]
   },
+  "static-assets-css-js-fonts": {
+    "description": "Django manages stylesheets, scripts, fonts, and images through the staticfiles app, collecting assets from each installed app into a single directory with collectstatic. Pairing hashed filenames via ManifestStaticFilesStorage with a CDN or reverse proxy enables aggressive browser caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: How to Manage Static Files",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/static-files/"
+      }
+    ]
+  },
   "static-url-staticfiles-dirs": {
     "description": "STATIC_URL sets the URL prefix used by the {% static %} template tag, while STATICFILES_DIRS lists extra project-level asset directories beyond each app's static/ folder for django.contrib.staticfiles to discover.",
     "resources": [
@@ -1201,6 +1231,16 @@
         "kind": "official",
         "title": "Django Forms API Reference",
         "url": "https://docs.djangoproject.com/en/6.1/ref/forms/"
+      }
+    ]
+  },
+  "html-widget-customization-css-classes": {
+    "description": "Django form widgets control the rendered HTML input markup and accept an attrs dictionary to attach CSS classes, placeholders, and accessibility attributes. Customizing widgets or overriding widget templates integrates Django forms cleanly with Tailwind, Bootstrap, or custom design systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Form Widgets Reference",
+        "url": "https://docs.djangoproject.com/en/6.1/ref/forms/widgets/"
       }
     ]
   },
@@ -2199,8 +2239,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Django Settings Reference",
-        "url": "https://docs.djangoproject.com/en/6.1/ref/settings/"
+        "title": "Django Docs: Multiple Databases",
+        "url": "https://docs.djangoproject.com/en/6.1/topics/db/multi-db/"
       }
     ]
   },
@@ -2321,6 +2361,16 @@
         "kind": "docs",
         "title": "django-redis on GitHub",
         "url": "https://github.com/jazzband/django-redis"
+      }
+    ]
+  },
+  "background-tasks-message-queues": {
+    "description": "Offloading slow work such as email delivery, report exports, or webhook retries to a message broker and worker pool like Celery keeps Django HTTP views fast and resilient. Workers process queued jobs asynchronously with automatic retries, rate limits, and scheduled periodic execution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Celery Documentation: Introduction",
+        "url": "https://docs.celeryq.dev/en/stable/getting-started/introduction.html"
       }
     ]
   },
@@ -2666,6 +2716,21 @@
         "kind": "official",
         "title": "Sentry Django Integration Docs",
         "url": "https://docs.sentry.io/platforms/python/integrations/django/"
+      }
+    ]
+  },
+  "ci-cd-deployments-github-actions-railway-aws-ecs": {
+    "description": "Automated CI/CD pipelines run Django tests, linters, and migration checks on every push before building container images and rolling out releases to hosts like Railway or AWS ECS. Verifying production settings with the deployment checklist ensures debug mode, security headers, and static assets are configured safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Django Docs: Deployment Checklist",
+        "url": "https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
       }
     ]
   }

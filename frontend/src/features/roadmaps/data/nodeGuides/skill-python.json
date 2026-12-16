@@ -3143,5 +3143,85 @@
         "url": "https://github.com/pypa/pip-audit"
       }
     ]
+  },
+  "uv-ultra-fast-rust-package-manager": {
+    "description": "uv is a Rust-based Python package and project manager from Astral that replaces pip, venv, pip-tools, and pyenv with one fast binary. It resolves dependency graphs in milliseconds, writes cross-platform uv.lock files for reproducible builds, manages Python interpreters automatically, and runs isolated scripts with inline metadata.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
+      }
+    ]
+  },
+  "semantic-versioning-semver": {
+    "description": "Semantic Versioning encodes compatibility in MAJOR.MINOR.PATCH numbers—bumping major for breaking API changes, minor for backward-compatible additions, and patch for bug fixes. Python packaging builds on PEP 440, which maps SemVer cleanly while standardizing pre-release (1.2.0rc1) and post-release specifiers for PyPI resolvers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/"
+      }
+    ]
+  },
+  "httpx-aiohttp-asynchronous-http-clients": {
+    "description": "Standard requests calls block the asyncio event loop, so async Python services use httpx or aiohttp instead. httpx offers a familiar requests-like API supporting both sync and async clients plus HTTP/2 and ASGI app testing, while aiohttp provides mature high-concurrency ClientSession pooling and WebSocket support; always reuse one session across requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HTTPX: Async Support",
+        "url": "https://www.python-httpx.org/async/"
+      },
+      {
+        "kind": "official",
+        "title": "aiohttp: Client Quickstart",
+        "url": "https://docs.aiohttp.org/en/stable/client_quickstart.html"
+      }
+    ]
+  },
+  "integration-end-to-end-testing": {
+    "description": "Integration and end-to-end tests verify that Python routes, ORMs, migrations, background workers, and external boundaries cooperate against real services instead of over-mocked units. Use pytest fixtures with transactional rollbacks, ASGI clients like httpx.AsyncClient, and Dockerized databases to catch SQL, serialization, and config bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pytest Documentation: About fixtures",
+        "url": "https://docs.pytest.org/en/stable/explanation/fixtures.html"
+      },
+      {
+        "kind": "official",
+        "title": "HTTPX: Advanced Clients",
+        "url": "https://www.python-httpx.org/advanced/clients/"
+      }
+    ]
+  },
+  "pre-commit-hooks-configuration": {
+    "description": "The pre-commit framework runs automated linters, formatters, and checks—such as Ruff, mypy, YAML validators, and secret detectors—automatically on staged files before each Git commit. Defining pinned hook revisions in .pre-commit-config.yaml keeps every contributor on identical tool versions and catches trivial failures before CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "pre-commit Documentation",
+        "url": "https://pre-commit.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Poetry Docs: pre-commit hooks",
+        "url": "https://python-poetry.org/docs/pre-commit-hooks/"
+      }
+    ]
+  },
+  "github-actions-ci-pipeline-for-python": {
+    "description": "A Python CI workflow in .github/workflows uses actions/setup-python (or setup-uv) with a version matrix and dependency caching to run Ruff linting, mypy type-checking, and pytest on every pull request. Uploading coverage reports and requiring these jobs to pass via branch protection keeps main continuously releasable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Docs: Building and testing Python",
+        "url": "https://docs.github.com/actions/guides/building-and-testing-python"
+      },
+      {
+        "kind": "official",
+        "title": "uv Documentation",
+        "url": "https://docs.astral.sh/uv/"
+      }
+    ]
   }
 }

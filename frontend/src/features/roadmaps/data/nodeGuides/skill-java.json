@@ -1,101 +1,1101 @@
 {
-  "visit-backend-roadmap": {
-    "description": "",
+  "learn-the-basics": {
+    "description": "Java is a statically typed, class-based programming language compiled to bytecode that runs on the Java Virtual Machine (JVM). Mastering core syntax, primitive types, control flow, and object fundamentals provides the foundation for every Java application.",
     "resources": [
       {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
+        "kind": "official",
+        "title": "Dev.java Learning Hub",
+        "url": "https://dev.java/learn/"
       },
       {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
+        "kind": "docs",
+        "title": "The Java Tutorials - Oracle",
+        "url": "https://docs.oracle.com/javase/tutorial/"
+      }
+    ]
+  },
+  "visit-backend-roadmap": {
+    "description": "Java is widely used for backend services, REST APIs, and distributed enterprise systems. Pairing Java language fundamentals with HTTP, relational databases, caching, authentication, and deployment practices rounds out full backend engineering readiness.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "kind": "docs",
+        "title": "Spring Boot Documentation Overview",
+        "url": "https://docs.spring.io/spring-boot/documentation.html"
+      }
+    ]
+  },
+  "basic-syntax": {
+    "description": "Java source files organize code inside packages and classes, using curly braces for blocks, semicolons to terminate statements, and a public static void main entry point (or compact instance main in newer JDKs). Consistent naming conventions keep Java codebases immediately readable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Language Basics - Dev.java",
+        "url": "https://dev.java/learn/language/constructs/basics/"
+      }
+    ]
+  },
+  "lifecycle-of-a-program": {
+    "description": "A Java program is compiled from .java source files into platform-independent .class bytecode by javac, then loaded, verified, linked, and executed by the JVM. HotSpot interprets cold code and just-in-time (JIT) compiles hot methods into native machine instructions while garbage collection reclaims unused heap objects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Java Language Specification",
+        "url": "https://docs.oracle.com/javase/specs/jls/se20/html/index.html"
+      }
+    ]
+  },
+  "data-types": {
+    "description": "Java divides types into eight primitive types (boolean, byte, short, char, int, long, float, double) stored directly by value and reference types (classes, interfaces, records, arrays) pointing to heap objects. Autoboxing converts between primitives and wrapper classes like Integer, though excessive boxing adds allocation overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Language Basics - Dev.java",
+        "url": "https://dev.java/learn/language/constructs/basics/"
+      }
+    ]
+  },
+  "variables-and-scopes": {
+    "description": "Java variables exist as local variables inside methods or blocks, instance fields on objects, and static class fields shared across all instances. Scope rules determine visibility and lifetime, while local variable type inference (var) simplifies verbose generic declarations without sacrificing static typing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Language Basics - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html"
+      }
+    ]
+  },
+  "type-casting": {
+    "description": "Widening primitive conversions (such as int to long or double) happen automatically without precision loss, whereas narrowing conversions require an explicit cast operator. Downcasting object references should be guarded with instanceof (or pattern matching for instanceof) to avoid ClassCastException at runtime.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Language Basics - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html"
+      }
+    ]
+  },
+  "object-oriented-programming": {
+    "description": "Java models software around objects that bundle state and behavior, enforcing encapsulation, inheritance, abstraction, and polymorphism through classes, interfaces, and records. Sound object design favors composition over deep inheritance hierarchies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Oriented Programming - Dev.java",
+        "url": "https://dev.java/learn/language/oop/"
+      }
+    ]
+  },
+  "this-is-java-specific-roadmap-and-intentionally-skips-some-backend-topics": {
+    "description": "This learning track focuses specifically on the Java language, standard library, JVM concurrency, build tooling, testing, and core JVM frameworks rather than general networking, Linux, or cloud operations. Supplement it with system design and backend architecture topics when building production services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java Learning Hub",
+        "url": "https://dev.java/learn/"
+      }
+    ]
+  },
+  "strings-and-methods": {
+    "description": "Java String instances are immutable UTF-16/compact-byte sequences backed by a string pool, offering rich search, slicing, formatting, and text-block features. For repeated concatenation inside loops, use StringBuilder instead of the + operator to avoid quadratic allocations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Language Basics - Dev.java",
+        "url": "https://dev.java/learn/language/constructs/basics/"
+      }
+    ]
+  },
+  "math-operations": {
+    "description": "Java provides arithmetic, compound assignment, increment, and bitwise operators alongside java.lang.Math utilities for trigonometry, exponents, rounding, and exact overflow-checked arithmetic. Use BigDecimal instead of double for exact base-10 financial calculations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Language Basics - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html"
+      }
+    ]
+  },
+  "arrays": {
+    "description": "Java arrays are fixed-length, zero-indexed containers that hold primitives or object references in contiguous memory. The java.util.Arrays utility class provides sorting, binary search, copying, equality checks, and conversion to streams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Language Basics - Dev.java",
+        "url": "https://dev.java/learn/language/constructs/basics/"
+      }
+    ]
+  },
+  "conditionals": {
+    "description": "Conditional branching in Java uses if-else chains, ternary expressions, and modern switch expressions with arrow labels and pattern matching. Switch expressions yield values directly and eliminate accidental fall-through bugs common in older switch statements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Java Language Basics - Dev.java",
+        "url": "https://dev.java/learn/language/constructs/basics/"
+      }
+    ]
+  },
+  "loops": {
+    "description": "Java supports traditional indexed for loops, enhanced for-each loops over arrays and Iterable collections, while loops, and do-while loops, along with break and continue statements for loop control. Enhanced for-each loops eliminate index-bounds errors when positional indices are unnecessary.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Language Basics - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html"
+      }
+    ]
+  },
+  "basics-of-oop": {
+    "description": "Object-oriented fundamentals in Java center on defining clear class boundaries, constructors, fields, and methods that preserve object invariants. Modeling domain concepts as cohesive types makes large codebases easier to test and evolve.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Oriented Programming - Dev.java",
+        "url": "https://dev.java/learn/language/oop/"
       }
     ]
   },
   "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
-    "description": "",
+    "description": "Exploring official JDK tutorials alongside language specifications and ecosystem guides deepens your understanding beyond high-level topic checklists. Use Dev.java for modern Java 17–21+ idioms and the Oracle tutorials for classic standard-library concepts.",
     "resources": [
       {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
+        "kind": "official",
+        "title": "Dev.java Learning Hub",
+        "url": "https://dev.java/learn/"
+      }
+    ]
+  },
+  "classes-and-objects": {
+    "description": "A class is a blueprint declaring fields, constructors, and methods, while an object is a concrete instance allocated on the heap via new. Constructors initialize required state and can delegate to sibling constructors with this(...).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Oriented Programming - Dev.java",
+        "url": "https://dev.java/learn/language/oop/"
+      }
+    ]
+  },
+  "attributes-and-methods": {
+    "description": "Attributes (fields) store an object's state, and methods expose operations that read or transform that state while enforcing invariants. Keeping fields private and exposing intention-revealing methods prevents external callers from corrupting internal state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Oriented Programming - Dev.java",
+        "url": "https://dev.java/learn/language/oop/"
+      }
+    ]
+  },
+  "access-specifiers": {
+    "description": "Java controls visibility with four access levels: private (class only), package-private (default, same package), protected (same package plus subclasses), and public (everywhere). Choosing the narrowest visibility needed reduces coupling across packages and modules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Oriented Programming - Dev.java",
+        "url": "https://dev.java/learn/language/oop/"
+      }
+    ]
+  },
+  "object-lifecycle": {
+    "description": "An object's lifecycle moves from class loading and memory allocation through constructor initialization, active reachability, and eventual reclamation by the JVM garbage collector once no strong references remain. External resources like files or sockets must be closed deterministically via try-with-resources rather than relying on garbage collection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Java Language Specification",
+        "url": "https://docs.oracle.com/javase/specs/jls/se20/html/index.html"
+      }
+    ]
+  },
+  "static-keyword": {
+    "description": "The static modifier binds fields, methods, nested classes, and initializer blocks to the enclosing class rather than individual instances. Static methods cannot access instance fields directly and are well-suited for pure utility functions and factory methods.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Object Oriented Programming - Dev.java",
+        "url": "https://dev.java/learn/language/oop/"
+      }
+    ]
+  },
+  "method-chaining": {
+    "description": "Method chaining returns this (or a new immutable instance) from each method so callers can compose sequential operations fluently in a single expression, as seen in StringBuilder, Stream pipelines, and Builder pattern APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Java Tutorials - Oracle",
+        "url": "https://docs.oracle.com/javase/tutorial/"
+      }
+    ]
+  },
+  "more-about-oop": {
+    "description": "Beyond basic classes, Java OOP includes abstract classes, interfaces with default methods, sealed hierarchies, records, nested classes, and polymorphism rules that shape maintainable API contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Interfaces and Inheritance - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/IandI/index.html"
+      }
+    ]
+  },
+  "abstraction": {
+    "description": "Abstraction hides implementation complexity behind clean interfaces or abstract classes so callers depend on what a component does rather than how it works internally. Abstract classes can share common fields and partial implementations while requiring subclasses to fill in abstract methods.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Interfaces and Inheritance - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/IandI/index.html"
+      }
+    ]
+  },
+  "inheritance": {
+    "description": "Java supports single class inheritance via extends, allowing a subclass to reuse and specialize superclass behavior while inheriting from java.lang.Object at the root. Sealed classes (Java 17+) let authors explicitly restrict which subclasses may extend a base type.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Interfaces and Inheritance - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/IandI/index.html"
+      }
+    ]
+  },
+  "encapsulation": {
+    "description": "Encapsulation bundles private state with validated public operations so internal representations can change without breaking callers. Returning defensive copies or unmodifiable collections prevents callers from mutating internal state through leaked references.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Java Tutorials - Oracle",
+        "url": "https://docs.oracle.com/javase/tutorial/"
+      }
+    ]
+  },
+  "interfaces": {
+    "description": "Interfaces define behavioral contracts that a class can implement in multiples, supporting abstract methods, default methods for backward-compatible evolution, static helpers, and private helper methods without holding instance state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Interfaces and Inheritance - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/IandI/index.html"
+      }
+    ]
+  },
+  "exception-handling": {
+    "description": "Java separates checked exceptions (enforced at compile time for recoverable conditions) from unchecked RuntimeExceptions and serious Errors. Use try-catch-finally and try-with-resources to close AutoCloseable handles cleanly and avoid swallowing exceptions silently.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Exceptions - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html"
+      }
+    ]
+  },
+  "final-keyword": {
+    "description": "Marking a variable final prevents reassignment (making references immutable, though not necessarily the pointed-to object), marking a method final forbids overriding, and marking a class final prevents subclassing. Final fields also provide safe publication guarantees under the Java Memory Model.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Java Language Specification",
+        "url": "https://docs.oracle.com/javase/specs/jls/se20/html/index.html"
+      }
+    ]
+  },
+  "enums": {
+    "description": "Java enums are full-fledged classes representing a fixed, type-safe set of singleton constants that can carry fields, constructors, and methods, and implement interfaces. They integrate cleanly with switch expressions, EnumSet, and EnumMap.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Java Language Specification",
+        "url": "https://docs.oracle.com/javase/specs/jls/se20/html/index.html"
+      }
+    ]
+  },
+  "record": {
+    "description": "Introduced in Java 16, records declare shallowly immutable data carrier classes in a single line, automatically generating private final fields, accessor methods, a canonical constructor, equals, hashCode, and toString. Compact constructors let you validate invariants cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Working with Records - Dev.java",
+        "url": "https://dev.java/learn/api/reflection-method-handles/reflection/records/"
+      }
+    ]
+  },
+  "nested-classes": {
+    "description": "Java allows defining static nested classes, non-static inner classes, local classes inside methods, and anonymous classes. Prefer static nested classes by default because non-static inner classes retain an implicit reference to the enclosing instance that can cause memory leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Java Tutorials - Oracle",
+        "url": "https://docs.oracle.com/javase/tutorial/"
+      }
+    ]
+  },
+  "initializer-block": {
+    "description": "Static initializer blocks run once when a class is first initialized to set up complex static constants, while instance initializer blocks run before each constructor body. Modern code generally prefers static factory helpers or constructor delegation over instance initializers for clarity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Java Language Specification",
+        "url": "https://docs.oracle.com/javase/specs/jls/se20/html/index.html"
+      }
+    ]
+  },
+  "method-overloading-overriding": {
+    "description": "Method overloading defines multiple methods with the same name and different parameter lists within a class (resolved at compile time), whereas method overriding replaces an inherited instance method in a subclass (resolved at runtime). Always annotate overrides with @Override so the compiler catches signature typos.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Interfaces and Inheritance - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/IandI/index.html"
+      }
+    ]
+  },
+  "static-vs-dynamic-binding": {
+    "description": "Static (early) binding resolves private, static, final, and overloaded method calls at compile time based on declared variable types, while dynamic (late) binding dispatches overridden instance methods at runtime based on the actual object's class.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Interfaces and Inheritance - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/IandI/index.html"
+      }
+    ]
+  },
+  "lambda-expressions": {
+    "description": "Lambda expressions provide concise anonymous implementations of single-abstract-method functional interfaces, enabling declarative collection processing, callbacks, and strategy patterns. Method references (Class::method) further simplify lambdas that simply delegate to an existing method.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lambda Expressions - Dev.java",
+        "url": "https://dev.java/learn/language/fp/lambdas/"
+      }
+    ]
+  },
+  "packages": {
+    "description": "Packages group related classes and interfaces into hierarchical namespaces (typically reverse domain names like com.example.billing) that prevent naming collisions and define the boundary for package-private visibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Java Tutorials - Oracle",
+        "url": "https://docs.oracle.com/javase/tutorial/"
+      }
+    ]
+  },
+  "pass-by-value-pass-by-reference": {
+    "description": "Java is strictly pass-by-value: passing a primitive copies its value, and passing an object copies the reference value pointing to the heap object. A method can mutate the referenced object's fields, but reassigning the parameter variable never changes the caller's reference.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Language Basics - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html"
+      }
+    ]
+  },
+  "annotations": {
+    "description": "Annotations attach structured metadata to classes, methods, fields, parameters, and types using @Syntax for compiler checks (@Override, @Deprecated), build-time code generation, or runtime reflection by frameworks such as Spring, JUnit, and JPA.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java Learning Hub",
+        "url": "https://dev.java/learn/"
+      }
+    ]
+  },
+  "collections": {
+    "description": "The Java Collections Framework provides standardized interfaces (Collection, List, Set, Queue, Deque, Map) and tuned implementations such as ArrayList, HashSet, ArrayDeque, and HashMap for in-memory data storage and retrieval.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Collections Framework - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/"
       },
       {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
+        "kind": "docs",
+        "title": "Trail: Collections - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/collections/index.html"
+      }
+    ]
+  },
+  "modules": {
+    "description": "The Java Platform Module System (JPMS, introduced in Java 9) groups packages into named modules via module-info.java with explicit exports and requires directives, enabling strong encapsulation and smaller custom runtime images via jlink.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java Learning Hub",
+        "url": "https://dev.java/learn/"
+      }
+    ]
+  },
+  "volatile-keyword": {
+    "description": "Declaring a field volatile guarantees cross-thread visibility and prevents instruction reordering around reads and writes by establishing a happens-before relationship. Note that volatile does not make compound read-modify-write operations like counter++ atomic—use AtomicInteger or locks for those.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JLS Chapter 17: Threads and Locks",
+        "url": "https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html"
+      }
+    ]
+  },
+  "array-vs-arraylist": {
+    "description": "Primitive arrays have fixed length, minimal memory overhead, and direct primitive storage, whereas ArrayList automatically resizes its backing array, integrates with the Collections and Stream APIs, and enforces compile-time type safety via generics (with object boxing for numbers).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Collections Framework - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/"
+      }
+    ]
+  },
+  "optionals": {
+    "description": "java.util.Optional<T> is a container representing a potentially absent return value so callers handle missing results explicitly via map, flatMap, orElse, or orElseThrow instead of risking NullPointerException. Use Optional for method return types rather than entity fields or method parameters.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Stream API - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/streams/"
+      }
+    ]
+  },
+  "java-memory-model": {
+    "description": "The Java Memory Model (JMM) specifies how threads interact through shared heap memory, defining happens-before ordering guarantees for synchronized blocks, volatile fields, thread start/join, and final field publication so concurrent programs behave predictably across CPU architectures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JLS Chapter 17: Threads and Locks",
+        "url": "https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html"
+      }
+    ]
+  },
+  "set": {
+    "description": "The Set interface models an unordered or ordered collection with no duplicate elements, relying on consistent equals and hashCode implementations. HashSet provides O(1) average lookup, LinkedHashSet preserves insertion order, and TreeSet maintains sorted order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Collections Framework - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/"
+      }
+    ]
+  },
+  "map": {
+    "description": "The Map<K, V> interface associates unique keys with values, with HashMap for O(1) average access, LinkedHashMap for insertion/access order, TreeMap for sorted keys, and ConcurrentHashMap for thread-safe concurrent access. Always use immutable types for map keys.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Collections Framework - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/"
+      }
+    ]
+  },
+  "cryptography": {
+    "description": "Java Cryptography Architecture (JCA) and JSSE provide standard APIs for symmetric encryption (AES-GCM), asymmetric keys (RSA, EC), cryptographic hashes (MessageDigest), digital signatures, SecureRandom, and TLS without hardcoding vendor-specific implementations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Fundamentals of Security using JDK Libraries - Dev.java",
+        "url": "https://dev.java/learn/security/"
       },
       {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "kind": "docs",
+        "title": "Introduction to Java Encryption/Decryption - Dev.java",
+        "url": "https://dev.java/learn/security/intro/"
+      }
+    ]
+  },
+  "virtual-threads": {
+    "description": "Finalized in Java 21 (Project Loom), virtual threads are lightweight JVM-managed threads multiplexed onto a small pool of OS carrier threads. They allow high-throughput I/O-bound services to handle hundreds of thousands of concurrent blocking requests using straightforward synchronous code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Virtual Threads - Dev.java",
+        "url": "https://dev.java/learn/api/virtual-threads/"
+      }
+    ]
+  },
+  "threads": {
+    "description": "Platform threads in Java map one-to-one to operating system threads and are managed directly via Thread or, preferably, through ExecutorService thread pools that bound resource consumption and decouple task submission from thread lifecycle.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Virtual Threads - Dev.java",
+        "url": "https://dev.java/learn/api/virtual-threads/"
+      },
+      {
+        "kind": "official",
+        "title": "JLS Chapter 17: Threads and Locks",
+        "url": "https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html"
+      }
+    ]
+  },
+  "queue": {
+    "description": "The Queue interface represents FIFO (or priority-ordered) element buffering with both exception-throwing (add, remove, element) and special-value (offer, poll, peek) methods. Implementations include ArrayDeque, PriorityQueue, and thread-safe BlockingQueue variants for producer-consumer pipelines.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Collections Framework - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/"
+      }
+    ]
+  },
+  "dequeue": {
+    "description": "Deque (double-ended queue) extends Queue to support O(1) insertion and removal at both head and tail ends. ArrayDeque is the preferred general-purpose implementation for both FIFO queues and LIFO stacks in single-threaded code.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Trail: Collections - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/collections/index.html"
+      }
+    ]
+  },
+  "stack": {
+    "description": "A stack provides Last-In, First-Out (LIFO) push, pop, and peek semantics for parsing, backtracking, and undo histories. In modern Java, prefer ArrayDeque over the legacy synchronized java.util.Stack class for better performance and cleaner API design.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Trail: Collections - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/collections/index.html"
+      }
+    ]
+  },
+  "iterator": {
+    "description": "The Iterator interface enables sequential traversal over any Iterable collection using hasNext and next, and supports safe element removal during iteration via iterator.remove() without triggering ConcurrentModificationException.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Trail: Collections - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/collections/index.html"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Dependency Injection supplies a class's collaborators externally (ideally via constructor injection) rather than instantiating them with new inside the class. DI decouples components, simplifies unit testing with mocks, and is automated by frameworks like Spring and Quarkus.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spring Boot Documentation Overview",
+        "url": "https://docs.spring.io/spring-boot/documentation.html"
+      }
+    ]
+  },
+  "generic-collections": {
+    "description": "Java generics parameterize collections, classes, and methods over type arguments (such as List<Order>) to catch type mismatches at compile time and eliminate manual casts. Mastering bounded wildcards (? extends T, ? super T) and type erasure helps design flexible library APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Generics - Dev.java",
+        "url": "https://dev.java/learn/language/fp/generics/"
+      },
+      {
+        "kind": "docs",
+        "title": "Introducing Generics - Dev.java",
+        "url": "https://dev.java/learn/language/fp/generics/intro/"
+      }
+    ]
+  },
+  "i-o-operations": {
+    "description": "Java I/O spans classic blocking byte and character streams (java.io) and modern non-blocking channels, buffers, and path APIs (java.nio). Always wrap streams with buffering and manage them inside try-with-resources blocks to prevent file-descriptor leaks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Basic I/O - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/essential/io/index.html"
+      }
+    ]
+  },
+  "date-and-time": {
+    "description": "The java.time API (introduced in Java 8) replaces legacy Date and Calendar with immutable, thread-safe types including Instant, LocalDate, LocalDateTime, ZonedDateTime, Duration, and Period. Store timestamps in UTC Instants and convert to user time zones only at presentation boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Managing Dates and Regular Expressions - Dev.java",
+        "url": "https://dev.java/learn/api/date-time-regex/"
+      }
+    ]
+  },
+  "networking": {
+    "description": "Java networking includes low-level TCP/UDP sockets in java.net, non-blocking selectors in java.nio.channels, and the modern java.net.http.HttpClient supporting HTTP/2, WebSockets, timeouts, and asynchronous CompletableFuture responses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Java Tutorials - Oracle",
+        "url": "https://docs.oracle.com/javase/tutorial/"
+      }
+    ]
+  },
+  "regular-expressions": {
+    "description": "The java.util.regex package provides Pattern and Matcher for compiling and matching regular expressions, extracting named capturing groups, and performing string replacements. Pre-compile frequently used Pattern instances as static constants to avoid repeated parsing overhead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Regular Expressions - Dev.java",
+        "url": "https://dev.java/learn/api/date-time-regex/regex/"
+      }
+    ]
+  },
+  "high-order-functions": {
+    "description": "Higher-order functions accept functions as parameters or return functions as results, modeled in Java via functional interfaces from java.util.function such as Function, Predicate, Consumer, and Supplier. They enable reusable transformation pipelines and strategy injection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lambda Expressions - Dev.java",
+        "url": "https://dev.java/learn/language/fp/lambdas/"
+      }
+    ]
+  },
+  "spring-boot-is-recommended": {
+    "description": "Spring Boot is the most widely adopted production framework in the Java ecosystem thanks to its auto-configuration, embedded servers, actuator observability, security integrations, and vast community support for microservices and web backends.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spring Boot Documentation Overview",
+        "url": "https://docs.spring.io/spring-boot/documentation.html"
+      }
+    ]
+  },
+  "jdbc": {
+    "description": "Java Database Connectivity (JDBC) is the standard low-level API for connecting to relational databases, executing parameterized PreparedStatements, reading ResultSets, and controlling transactions. Production apps pair JDBC with connection pools like HikariCP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: JDBC Basics - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Lesson: JDBC Introduction - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/jdbc/overview/index.html"
+      }
+    ]
+  },
+  "v": {
+    "description": "In Java's java.util.regex.Pattern syntax, the \\v predefined character class matches any vertical whitespace character (such as line feed, carriage return, or vertical tab), complementing \\h for horizontal whitespace when normalizing multi-line text inputs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Regular Expressions - Dev.java",
+        "url": "https://dev.java/learn/api/date-time-regex/regex/"
+      }
+    ]
+  },
+  "maven": {
+    "description": "Apache Maven is a convention-over-configuration build and dependency management tool driven by a declarative pom.xml file. Its standardized lifecycle phases (compile, test, package, verify, install) and Maven Central repository integration anchor most enterprise Java projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Maven Documentation",
+        "url": "https://maven.apache.org/guides/index.html"
+      }
+    ]
+  },
+  "ebean": {
+    "description": "Ebean is a lightweight Java and Kotlin ORM that uses standard JPA mapping annotations while operating without an attached PersistenceContext, offering fluent type-safe query builders, partial object fetches, and straightforward transaction semantics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using Ebean ORM - Play Framework Docs",
+        "url": "https://www.playframework.com/documentation/2.6.7/JavaEbean"
+      }
+    ]
+  },
+  "spring-spring-boot": {
+    "description": "The Spring Framework provides dependency injection, aspect-oriented programming, web MVC/WebFlux, and transaction management, while Spring Boot layers opinionated auto-configuration, starter dependencies, and executable JAR packaging on top for rapid production delivery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spring Boot Documentation Overview",
+        "url": "https://docs.spring.io/spring-boot/documentation.html"
+      }
+    ]
+  },
+  "concurrency": {
+    "description": "Java concurrency combines low-level synchronization primitives (synchronized, ReentrantLock, ReadWriteLock) with high-level java.util.concurrent abstractions including ExecutorService, CompletableFuture, ConcurrentHashMap, BlockingQueue, and atomic variables to build race-free multi-threaded systems.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Concurrent Collections - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/collections.html"
+      },
+      {
+        "kind": "official",
+        "title": "JLS Chapter 17: Threads and Locks",
+        "url": "https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html"
+      }
+    ]
+  },
+  "functional-interfaces": {
+    "description": "A functional interface declares exactly one abstract method (optionally annotated with @FunctionalInterface) so it can be targeted by lambda expressions and method references. The java.util.function package supplies standard interfaces like Predicate<T>, Function<T, R>, BiFunction, and UnaryOperator.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lambda Expressions - Dev.java",
+        "url": "https://dev.java/learn/language/fp/lambdas/"
+      }
+    ]
+  },
+  "gradle": {
+    "description": "Gradle is a task-graph build automation system using Groovy or Kotlin DSL scripts with incremental compilation, build caching, and flexible multi-module configuration. Its Gradle Wrapper (./gradlew) pins the exact build tool version across developer machines and CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Gradle User Manual",
+        "url": "https://docs.gradle.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Getting Started - Gradle User Manual",
+        "url": "https://docs.gradle.org/current/userguide/getting_started_eng.html"
+      }
+    ]
+  },
+  "hibernate": {
+    "description": "Hibernate ORM is the most widely used Jakarta Persistence (JPA) implementation, mapping Java entity classes to relational database tables while managing dirty checking, caching, lazy loading, and JPQL/Criteria queries. Understanding flush modes and N+1 query avoidance is crucial in production.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Hibernate ORM Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Hibernate ORM User Guide",
+        "url": "https://docs.hibernate.org/stable/orm/userguide/html_single/"
+      }
+    ]
+  },
+  "quarkus": {
+    "description": "Quarkus is a cloud-native, Kubernetes-first Java framework that shifts dependency injection wiring, bytecode enhancement, and metadata scanning to build time for sub-second startup, low memory footprint, and seamless GraalVM native executable compilation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Quarkus Hibernate ORM Guide",
+        "url": "https://quarkus.io/guides/hibernate-orm/"
+      }
+    ]
+  },
+  "javalin": {
+    "description": "Javalin is a minimalist, unopinionated Java and Kotlin web framework built directly on Jetty with a concise routing DSL, WebSocket support, and OpenAPI plugins—ideal when you want lightweight HTTP services without heavyweight DI containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Javalin Official Site",
+        "url": "https://javalin.io/"
+      }
+    ]
+  },
+  "file-operations": {
+    "description": "The java.nio.file package (Path, Paths, Files) provides modern, cross-platform APIs for reading, writing, walking directory trees, copying, moving, and atomically replacing files, superseding most uses of the older java.io.File class.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: Basic I/O - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/essential/io/index.html"
+      }
+    ]
+  },
+  "database-access": {
+    "description": "Java applications access relational databases through raw JDBC, lightweight SQL mappers (jOOQ, MyBatis), or full ORMs (Hibernate, Spring Data JPA, Ebean). Selecting the right abstraction balances boilerplate reduction against SQL control and query performance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lesson: JDBC Basics - Oracle Java Tutorials",
+        "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Hibernate ORM Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      }
+    ]
+  },
+  "functional-composition": {
+    "description": "Functional composition chains small, pure functions into complex transformations using default combinators such as Function.andThen, Function.compose, Predicate.and, Predicate.or, and Comparator.thenComparing without introducing mutable intermediate state.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lambda Expressions - Dev.java",
+        "url": "https://dev.java/learn/language/fp/lambdas/"
+      }
+    ]
+  },
+  "bazel": {
+    "description": "Bazel is a polyglot, artifact-based build and test system emphasizing hermetic, sandboxed execution and remote build caching. Large organizations adopt Bazel for fast, reproducible incremental builds across massive multi-language monorepos.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Intro to Bazel",
+        "url": "https://bazel.build/about/intro"
+      }
+    ]
+  },
+  "stream-api": {
+    "description": "The Stream API processes sequences of elements declaratively through lazy intermediate operations (filter, map, flatMap, sorted) and eager terminal operations (collect, reduce, count, forEach). Collectors enable expressive grouping, partitioning, and downstream aggregation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The Stream API - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/streams/"
+      },
+      {
+        "kind": "docs",
+        "title": "Processing Data in Memory Using the Stream API - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/streams/map-filter-reduce/"
+      }
+    ]
+  },
+  "functional-programming": {
+    "description": "Functional programming in Java emphasizes immutable data (records, unmodifiable collections), pure side-effect-free transformations, lambdas, Optional, and Stream pipelines to reduce shared-state bugs and make business logic easier to reason about.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Collections and Streams - Dev.java",
+        "url": "https://dev.java/learn/api/collections-and-streams/"
+      }
+    ]
+  },
+  "javadoc": {
+    "description": "Javadoc is the standard JDK documentation generator that parses /** ... */ doc comments and tags (@param, @return, @throws, @since) into browsable HTML API reference sites directly from Java source files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Javadoc Tool Home Page - Oracle",
+        "url": "https://www.oracle.com/java/technologies/javase/javadoc-tool.html"
+      }
+    ]
+  },
+  "junit": {
+    "description": "JUnit 5 (JUnit Platform + Jupiter) is the standard testing framework for Java, providing annotations (@Test, @BeforeEach, @ParameterizedTest, @Nested), rich assertions, dynamic tests, and a clean extension model integrated into all major IDEs and build tools.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html"
+      }
+    ]
+  },
+  "rest-assured": {
+    "description": "REST Assured is a fluent Java DSL for writing readable HTTP API integration tests using given/when/then chains to send requests, validate status codes and headers, and assert against JSON or XML response bodies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "REST Assured Documentation",
+        "url": "https://rest-assured.io/docs/"
+      }
+    ]
+  },
+  "cucumber-jvm": {
+    "description": "Cucumber-JVM runs Behavior-Driven Development (BDD) specifications written in plain-language Gherkin feature files (Given/When/Then) by binding each step to executable Java test methods, keeping product requirements and automated acceptance tests synchronized.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cucumber API Automation Guide",
+        "url": "https://cucumber.io/docs/guides/api-automation/"
+      }
+    ]
+  },
+  "spring-data-jpa": {
+    "description": "Spring Data JPA eliminates boilerplate data-access code by generating repository implementations automatically from Java interfaces, supporting derived query methods, custom @Query JPQL/SQL, pagination, sorting, and entity auditing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Data JPA Project",
+        "url": "https://spring.io/projects/spring-data-jpa/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Guide: Accessing Data with JPA",
+        "url": "https://spring.io/guides/gs/accessing-data-jpa/"
+      }
+    ]
+  },
+  "play-framework": {
+    "description": "Play Framework is a reactive, stateless web framework for Java and Scala built on Pekko/Netty with hot-reloading development mode, asynchronous non-blocking I/O, type-safe Twirl templates, and built-in REST and JSON tooling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Play Framework Documentation (Java Ebean)",
+        "url": "https://www.playframework.com/documentation/2.6.7/JavaEbean"
+      }
+    ]
+  },
+  "logback": {
+    "description": "Logback is the native SLF4J implementation and Spring Boot's default logging backend, offering fast asynchronous appenders, rolling file policies, MDC contextual logging, and automatic configuration reloading via logback.xml.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Logback Official Documentation",
+        "url": "https://logback.qos.ch/"
+      }
+    ]
+  },
+  "log4j2": {
+    "description": "Apache Log4j 2 is a high-throughput Java logging framework featuring garbage-free logging, LMAX Disruptor-backed asynchronous loggers, structured JSON layouts, and flexible XML/YAML/JSON configuration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Log4j 2 Documentation",
+        "url": "https://logging.apache.org/log4j/2.x/index.html"
+      }
+    ]
+  },
+  "logging-frameworks": {
+    "description": "Java applications separate the logging API facade (typically SLF4J) from the underlying backend (Logback, Log4j 2, or tinylog) so libraries never force a specific logging engine on consumers and operators can tune log levels and structured JSON output centrally.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SLF4J Official Site",
+        "url": "https://www.slf4j.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Logback Official Documentation",
+        "url": "https://logback.qos.ch/"
+      }
+    ]
+  },
+  "web-frameworks": {
+    "description": "Java web frameworks range from full-featured enterprise platforms like Spring Boot and Quarkus to reactive stacks like Play Framework and ultra-lightweight routing libraries like Javalin, letting teams match framework footprint to service complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Spring Boot Documentation Overview",
+        "url": "https://docs.spring.io/spring-boot/documentation.html"
+      },
+      {
+        "kind": "official",
+        "title": "Javalin Official Site",
+        "url": "https://javalin.io/"
+      }
+    ]
+  },
+  "build-tools": {
+    "description": "Java build tools automate compilation, dependency resolution from Maven Central, test execution, packaging (JAR/WAR/container images), and static analysis. Maven dominates convention-driven builds, Gradle leads customizable JVM/Android pipelines, and Bazel targets massive monorepos.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Maven Documentation",
+        "url": "https://maven.apache.org/guides/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Gradle User Manual",
+        "url": "https://docs.gradle.org/"
+      }
+    ]
+  },
+  "documentation": {
+    "description": "Clear Java documentation combines concise Javadoc comments on public APIs, executable examples, architecture decision records, and OpenAPI specs for HTTP endpoints so both library consumers and future maintainers understand contracts and edge cases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Javadoc Tool Home Page - Oracle",
+        "url": "https://www.oracle.com/java/technologies/javase/javadoc-tool.html"
+      }
+    ]
+  },
+  "testng": {
+    "description": "TestNG is a flexible JVM testing framework inspired by JUnit that supports XML test suite configuration, test groups, dependency ordering between test methods, data providers, and built-in parallel test execution.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html"
+      }
+    ]
+  },
+  "jmeter": {
+    "description": "Apache JMeter is an open-source Java load and performance testing tool used to simulate concurrent HTTP, JDBC, and messaging traffic, measure throughput and tail latency percentiles, and catch bottlenecks before production releases.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache JMeter User's Manual",
+        "url": "https://jmeter.apache.org/usermanual/index.html"
+      }
+    ]
+  },
+  "behavior-testing": {
+    "description": "Behavior testing (BDD) verifies software from the user's perspective through executable scenarios that describe inputs, actions, and observable outcomes rather than internal class structure, often powered on the JVM by Cucumber-JVM.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cucumber API Automation Guide",
+        "url": "https://cucumber.io/docs/guides/api-automation/"
+      }
+    ]
+  },
+  "mocking-mockito": {
+    "description": "Mockito is the standard Java mocking library for isolating units under test by stubbing collaborator return values, verifying method invocations and captured arguments, and avoiding slow network or database calls in unit suites.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Mockito API Documentation",
+        "url": "https://site.mockito.org/javadoc/current/org/mockito/Mockito.html"
       }
     ]
   },
   "unit-testing": {
-    "description": "",
+    "description": "Unit testing exercises individual Java classes and methods in isolation with fast, deterministic assertions using JUnit 5 and Mockito. High-signal unit tests focus on public behavior and edge cases rather than brittle implementation details.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
+        "kind": "docs",
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html"
       },
       {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "kind": "docs",
+        "title": "Mockito API Documentation",
+        "url": "https://site.mockito.org/javadoc/current/org/mockito/Mockito.html"
       }
     ]
   },
   "integration-testing": {
-    "description": "",
+    "description": "Integration testing verifies that application layers, Spring contexts, HTTP controllers, and real databases work together properly using tools like REST Assured, Spring Boot Test slices, and ephemeral Docker containers via Testcontainers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "REST Assured Documentation",
+        "url": "https://rest-assured.io/docs/"
+      }
+    ]
+  },
+  "slf4j": {
+    "description": "Simple Logging Facade for Java (SLF4J) provides a clean, parameterized logging API that decouples application and library code from concrete logging frameworks, binding at deployment time to Logback, Log4j 2, or java.util.logging.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
+        "title": "SLF4J Official Site",
+        "url": "https://www.slf4j.org/"
+      }
+    ]
+  },
+  "tinylog": {
+    "description": "tinylog is a lightweight, zero-dependency Java logging framework offering a concise static logging API, minimal configuration via tinylog.properties, and low-overhead structured or rolling file writers for small services and desktop tools.",
+    "resources": [
       {
         "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
+        "title": "tinylog 2 Documentation",
+        "url": "https://tinylog.org/v2/"
+      }
+    ]
+  },
+  "testing": {
+    "description": "A balanced Java testing strategy layers fast JUnit 5 and Mockito unit tests beneath targeted integration tests, API contract checks with REST Assured, BDD acceptance tests, and JMeter load tests automated in CI.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "kind": "docs",
+        "title": "JUnit 5 User Guide",
+        "url": "https://docs.junit.org/5.10.2/user-guide/index.html"
       }
     ]
   },
   "backend-roadmap": {
-    "description": "",
+    "description": "Once you are comfortable building and testing Java applications, expanding into backend architecture—covering REST/gRPC APIs, SQL tuning, caching, message brokers, observability, and container deployment—completes the path to senior backend engineering.",
     "resources": [
       {
-        "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
-      },
+        "kind": "docs",
+        "title": "Spring Boot Documentation Overview",
+        "url": "https://docs.spring.io/spring-boot/documentation.html"
+      }
+    ]
+  },
+  "visit-backend-path-and-see-what-you-missed": {
+    "description": "Reviewing broader backend engineering topics ensures you do not overlook language-agnostic production essentials like TLS, OAuth2/OIDC authentication, database migrations, distributed tracing, and CI/CD pipelines alongside your Java expertise.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "kind": "official",
+        "title": "Dev.java Learning Hub",
+        "url": "https://dev.java/learn/"
       }
     ]
   }

@@ -1,231 +1,1381 @@
 {
-  "fine-tuning-vs-prompt-engineering": {
-    "description": "",
+  "pre-requisites": {
+    "description": "Building reliable AI agents builds directly on core software engineering habits: backend service design, command-line workflows, HTTP APIs, and understanding how modern language models are packaged and licensed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "engineering-primitives": {
+    "description": "Production agents are software systems wrapped around stochastic models. Fluency with backend runtimes, Git version control, and RESTful HTTP contracts lets you wire tools, persist state, and debug failures systematically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI: A Practical Guide to Building Agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+      }
+    ]
+  },
+  "basic-backend-development": {
+    "description": "Agent orchestrators run as backend services that manage async I/O, persistent session state, queues, and secrets. Comfort with Python or TypeScript servers, environment configuration, and structured error handling prevents fragile prototypes.",
     "resources": [
       {
         "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
-        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+        "title": "MDN: Server-Side Website Programming Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      }
+    ]
+  },
+  "git-and-terminal-usage": {
+    "description": "Daily agent development relies on Git branches for versioning prompts, schemas, and eval datasets alongside terminal commands for inspecting logs, managing virtual environments, and running automated test harnesses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Official Free Edition)",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "rest-api-knowledge": {
+    "description": "Every hosted LLM provider and most agent tools communicate over HTTP/REST using JSON payloads, bearer authentication, status codes, and retry headers. Understanding idempotency, timeouts, and pagination keeps tool calls resilient.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      }
+    ]
+  },
+  "model-families-and-licenses": {
+    "description": "Selecting an LLM for an agent involves balancing capability, latency, data governance, and licensing terms across open-weight and proprietary providers. Many production agents route simple steps to fast small models and complex planning to frontier models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hugging Face Open LLM Documentation",
+        "url": "https://huggingface.co/docs/transformers/index"
+      }
+    ]
+  },
+  "open-weight-models": {
+    "description": "Open-weight models such as Llama, Qwen, DeepSeek, and Mistral publish downloadable parameters you can self-host via vLLM or Ollama for privacy, fine-tuning, and predictable unit costs. Always verify license terms like Apache 2.0 versus custom community licenses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ollama Official Documentation",
+        "url": "https://ollama.com/"
+      },
+      {
+        "kind": "official",
+        "title": "vLLM Documentation",
+        "url": "https://docs.vllm.ai/en/latest/"
+      }
+    ]
+  },
+  "closed-weight-models": {
+    "description": "Closed-weight models—such as Claude, GPT, and Gemini—are accessed exclusively through managed APIs with strong tool-calling reliability, long context windows, and zero infrastructure maintenance, trading self-hosting control for frontier accuracy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Gemini API Models Overview",
+        "url": "https://ai.google.dev/gemini-api/docs/models"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic Models Overview",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+      }
+    ]
+  },
+  "llm-fundamentals": {
+    "description": "Effective agent design depends on understanding how large language models tokenize text, sample outputs, consume context windows, retrieve external facts, and incur per-token costs across multi-step loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Gemini API Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs"
+      }
+    ]
+  },
+  "understand-the-basics": {
+    "description": "Core LLM tradeoffs—streaming latency, reasoning depth, prompting versus fine-tuning, vector retrieval, and token economics—determine whether an agent feels responsive and stays within budget in real deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Claude Documentation",
+        "url": "https://docs.anthropic.com/en/home"
+      }
+    ]
+  },
+  "streamed-vs-unstreamed-responses": {
+    "description": "Streaming delivers tokens incrementally over Server-Sent Events (SSE) to slash perceived time-to-first-token in user-facing chats, whereas unstreamed responses wait for completion and simplify structured JSON parsing or background batch jobs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Streaming Messages Guide",
+        "url": "https://docs.anthropic.com/en/api/messages-streaming"
+      },
+      {
+        "kind": "official",
+        "title": "Gemini API Text Generation & Streaming",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "reasoning-vs-standard-models": {
+    "description": "Reasoning models allocate test-time compute to hidden chain-of-thought deliberation for hard planning, math, and debugging tasks, while standard models respond with lower latency and cost for routing, extraction, and straightforward tool calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini Thinking Mode Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs/thinking"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic Extended Thinking Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+      }
+    ]
+  },
+  "fine-tuning-vs-prompt-engineering": {
+    "description": "Start with prompt engineering and retrieval to iterate quickly without training pipelines; invest in fine-tuning only when you have curated task data and need strict style consistency, domain jargon, or lower latency on a smaller model.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Fine-Tuning Guide",
+        "url": "https://platform.openai.com/docs/guides/fine-tuning"
       }
     ]
   },
   "embeddings-and-vector-search": {
-    "description": "",
+    "description": "Embedding models map text into dense numeric vectors where semantically similar passages lie close together in vector space. Nearest-neighbor search over those vectors powers fast semantic recall across documents and past agent episodes.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
+        "kind": "official",
+        "title": "Gemini API Embeddings Guide",
+        "url": "https://ai.google.dev/gemini-api/docs/embeddings"
       }
     ]
   },
   "understand-the-basics-of-rag": {
-    "description": "",
+    "description": "Retrieval-Augmented Generation (RAG) fetches relevant passages from an external index at query time and injects them into the model prompt, grounding answers in current or private knowledge without retraining weights.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+        "kind": "article",
+        "title": "Retrieval-Augmented Generation Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2005.11401"
+      }
+    ]
+  },
+  "pricing-of-common-models": {
+    "description": "LLM APIs bill separately for input tokens, output tokens, and cached prompt tokens—and multi-step agents replay growing conversation histories on every turn. Prompt caching, context compaction, and model tiering keep agent costs predictable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini API Pricing Reference",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
       },
       {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
+        "kind": "official",
+        "title": "Anthropic Pricing Reference",
+        "url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+      }
+    ]
+  },
+  "model-mechanics-generation-controls": {
+    "description": "Decoding parameters and token budgets shape how deterministically an LLM chooses each next token and when it stops generating. Tuning these controls stabilizes structured tool arguments and prevents runaway loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hugging Face Text Generation Strategies",
+        "url": "https://huggingface.co/docs/transformers/generation_strategies"
+      }
+    ]
+  },
+  "tokenization": {
+    "description": "LLMs process text as subword tokens (often via Byte-Pair Encoding) rather than characters or whole words, typically averaging around four English characters per token. Tokenization affects billing, context limits, and quirky behavior on numbers or code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini API Counting Tokens Guide",
+        "url": "https://ai.google.dev/gemini-api/docs/tokens"
+      },
+      {
+        "kind": "official",
+        "title": "tiktoken Tokenizer Repository",
+        "url": "https://github.com/openai/tiktoken"
+      }
+    ]
+  },
+  "context-windows": {
+    "description": "The context window is the maximum total number of input and output tokens a model can attend to in a single request. Even with million-token windows, keeping context focused improves instruction adherence, latency, and cost.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Context Windows Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+      }
+    ]
+  },
+  "temperature": {
+    "description": "Temperature scales next-token logits before softmax sampling: values near 0 produce focused, repeatable outputs suited for tool calls and JSON extraction, while higher values increase creative diversity at the risk of incoherence.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Temperature Scaling in Language Models (Wikipedia)",
+        "url": "https://huggingface.co/docs/transformers/generation_strategies"
+      }
+    ]
+  },
+  "top-p": {
+    "description": "Top-p (nucleus sampling) restricts token selection at each step to the smallest set of top candidates whose cumulative probability meets p. Most providers recommend adjusting either temperature or top-p rather than both simultaneously.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The Curious Case of Neural Text Degeneration (Nucleus Sampling)",
+        "url": "https://arxiv.org/abs/1904.09751"
+      }
+    ]
+  },
+  "frequency-penalty": {
+    "description": "Frequency penalty subtracts a score proportional to how many times a token has already appeared in the generated text, curbing verbatim repetition loops without banning a word after its first valid appearance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Chat Completions API Parameters",
+        "url": "https://platform.openai.com/docs/api-reference/chat/create"
+      }
+    ]
+  },
+  "presence-penalty": {
+    "description": "Presence penalty applies a flat deduction to any token that has appeared at least once so far, nudging the model to introduce new topics or vocabulary rather than circling the same phrasing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI API Reference: Presence & Frequency Penalties",
+        "url": "https://platform.openai.com/docs/api-reference/chat/create"
+      }
+    ]
+  },
+  "stopping-criteria": {
+    "description": "Stop sequences halt generation the instant the model emits a specified delimiter string, such as 'Observation:' in a manual ReAct loop. Clean stopping criteria prevent an agent from hallucinating tool outputs before your runtime executes them.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini API Generation Configuration",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation"
+      }
+    ]
+  },
+  "max-length": {
+    "description": "Setting max output tokens caps how long a single completion can run, protecting latency budgets and preventing runaway token bills. Always inspect the finish_reason field so truncated JSON or half-written code gets handled gracefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Messages API Reference",
+        "url": "https://docs.anthropic.com/en/api/messages"
+      }
+    ]
+  },
+  "ai-agents-101": {
+    "description": "An AI agent pairs an LLM with goals, memory, and external tools inside an iterative loop so it can decide which actions to take, inspect real feedback, and adapt until the task finishes or requires human input.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Lilian Weng: LLM Powered Autonomous Agents",
+        "url": "https://lilianweng.github.io/posts/2023-06-23-agent/"
       },
       {
         "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
+        "title": "Anthropic: Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "example-usecases": {
+    "description": "Agents shine on open-ended, multi-step tasks where the exact sequence of actions cannot be hard-coded in advance—spanning personal productivity, software engineering, exploratory analytics, web research, and interactive worlds.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google Cloud: What are AI Agents?",
+        "url": "https://cloud.google.com/discover/what-are-ai-agents"
+      }
+    ]
+  },
+  "personal-assistant": {
+    "description": "Personal assistant agents triage email, schedule meetings, summarize documents, and execute routine follow-ups across connected productivity tools while pausing for explicit approval before irreversible external actions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "code-generation": {
+    "description": "Coding agents navigate repositories, edit multiple files, run test suites, and iterate on compiler or assertion errors until checks pass. Grounding edits in real test feedback dramatically outperforms one-shot code generation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "SWE-bench: Evaluating Coding Agents on Real Issues",
+        "url": "https://www.swebench.com/"
+      }
+    ]
+  },
+  "data-analysis": {
+    "description": "Data analysis agents inspect table schemas, write SQL or Python pandas scripts in a sandbox, plot visualizations, and verify anomalies iteratively so analysts can ask natural-language questions backed by reproducible code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini API Code Execution Tool",
+        "url": "https://ai.google.dev/gemini-api/docs/code-execution"
+      }
+    ]
+  },
+  "web-scraping-crawling": {
+    "description": "Browser and crawling agents navigate live web pages, handle pagination, extract structured records from messy HTML, and synthesize cross-site research while respecting robots.txt, rate limits, and prompt-injection defenses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Playwright Documentation for Browser Automation",
+        "url": "https://playwright.dev/docs/intro"
+      }
+    ]
+  },
+  "npc-game-ai": {
+    "description": "In games and simulations, LLM-backed NPCs combine persona memory, world-state perception, and constrained action palettes to hold dynamic conversations and pursue emergent goals beyond rigid dialogue trees.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Generative Agents: Interactive Simulacra of Human Behavior (arXiv)",
+        "url": "https://arxiv.org/abs/2304.03442"
+      }
+    ]
+  },
+  "agent-loop": {
+    "description": "The core agent loop repeatedly feeds state and user goals to the model, executes any requested tool calls, appends the resulting observations back into context, and continues until the model emits a final response or hits a step cap.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Lilian Weng: LLM Powered Autonomous Agents",
+        "url": "https://lilianweng.github.io/posts/2023-06-23-agent/"
+      }
+    ]
+  },
+  "perception-user-input": {
+    "description": "Perception gathers everything the agent sees at the start of a turn: the user prompt, system policies, attached files, environment state, and recent tool outputs formatted into structured context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic System Prompts Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts"
+      }
+    ]
+  },
+  "reason-and-plan": {
+    "description": "During reasoning and planning, the model decomposes a complex objective into concrete sub-tasks, checks what information is missing, and selects the next tool call or clarification needed to advance safely.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv)",
+        "url": "https://arxiv.org/abs/2210.03629"
+      }
+    ]
+  },
+  "acting-tool-invocation": {
+    "description": "Acting translates the model's structured function call into real execution—querying an API, running code, or reading a database—after validating arguments against a schema and enforcing authorization rules.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Tool Use Overview",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+      }
+    ]
+  },
+  "observation-reflection": {
+    "description": "After a tool runs, its output or error message is fed back as an observation so the agent can verify whether the step succeeded, diagnose failures, and adjust its plan rather than blindly repeating broken calls.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Reflexion: Language Agents with Verbal Reinforcement Learning (arXiv)",
+        "url": "https://arxiv.org/abs/2303.11366"
       }
     ]
   },
   "prompt-engineering": {
-    "description": "",
+    "description": "Prompt engineering designs clear system instructions, context framing, examples, and output contracts that steer an agent's decisions reliably without altering model weights.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Prompt Engineering Roadmap",
-        "roadmapId": "skill-prompt-engineering"
+        "kind": "docs",
+        "title": "Prompt Engineering Guide",
+        "url": "https://www.promptingguide.ai/"
       },
       {
-        "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
+        "kind": "official",
+        "title": "Anthropic Prompt Engineering Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "writing-good-prompts": {
+    "description": "Strong agent prompts state the exact role, decision boundaries, edge-case handling, and success criteria in unambiguous language so the model wastes fewer turns guessing your intent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini API Prompt Design Strategies",
         "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "be-specific-in-what-you-want": {
+    "description": "Replace vague instructions like 'be helpful' with concrete directives specifying scope, required checks, fallback actions, and prohibited behaviors. Precision directly reduces hallucinated assumptions and erratic tool use.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic: Be Clear and Direct",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "provide-additional-context": {
+    "description": "Supplying background constraints, user environment details, target audience, and relevant source snippets grounds the model in the actual task state instead of forcing it to guess from generic priors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini Prompting: Add Context & Constraints",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "use-relevant-technical-terms": {
+    "description": "Using exact domain vocabulary—such as naming specific algorithms, HTTP semantics, data schemas, or architectural patterns—activates narrower, higher-precision model behaviors than loose everyday phrasing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Prompt Engineering Guide: Elements of a Prompt",
+        "url": "https://www.promptingguide.ai/introduction/elements"
+      }
+    ]
+  },
+  "use-examples-in-your-prompt": {
+    "description": "Few-shot prompting includes 2–5 representative input-output pairs (including tricky edge cases) inside the prompt so the model mirrors your exact reasoning style, classification rubric, and formatting conventions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic: Multishot Prompting",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
+      }
+    ]
+  },
+  "specify-length-format-etc": {
+    "description": "Explicitly declaring output format—such as strict JSON Schema, Markdown tables, or word ceilings—makes downstream parsing deterministic and prevents chatty preambles from breaking automated pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini Structured Output Guide",
+        "url": "https://ai.google.dev/gemini-api/docs/structured-output"
+      }
+    ]
+  },
+  "iterate-and-test-your-prompts": {
+    "description": "Treat prompts like production code: version them in Git, test edits against a fixed evaluation set of edge cases, and inspect failure traces rather than judging quality from one lucky manual run.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic: Evaluate Your Prompts",
+        "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests"
       }
     ]
   },
   "prompting-techniques": {
-    "description": "",
+    "description": "Structured reasoning patterns guide language models to break multi-step problems into explicit intermediate steps or parallel hypotheses before committing to an action or final answer.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Prompt Engineering Roadmap",
-        "roadmapId": "skill-prompt-engineering"
+        "kind": "docs",
+        "title": "Prompt Engineering Guide: Techniques",
+        "url": "https://www.promptingguide.ai/techniques"
       }
     ]
   },
   "chain-of-thought-cot": {
-    "description": "",
+    "description": "Chain-of-Thought prompting instructs the model to work through intermediate reasoning steps before stating a conclusion, substantially improving accuracy on arithmetic, multi-hop retrieval, and tool selection.",
     "resources": [
       {
+        "kind": "article",
+        "title": "Chain-of-Thought Prompting Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2201.11903"
+      },
+      {
         "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
-        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+        "title": "Prompting Guide: Chain-of-Thought",
+        "url": "https://www.promptingguide.ai/techniques/cot"
+      }
+    ]
+  },
+  "tree-of-thought": {
+    "description": "Tree-of-Thought explores multiple candidate reasoning branches, scores intermediate states via self-evaluation, and backtracks from dead ends—useful for combinatorial planning or puzzle solving where greedy decoding gets stuck.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Tree of Thoughts Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2305.10601"
+      },
+      {
+        "kind": "docs",
+        "title": "Prompting Guide: Tree of Thoughts",
+        "url": "https://www.promptingguide.ai/techniques/tot"
+      }
+    ]
+  },
+  "tools-actions": {
+    "description": "Tools extend a text-only LLM into an active system capable of fetching live data, mutating external state, and running deterministic computations. Clean tool interfaces often matter more to reliability than model size.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic: Writing Tools for Agents",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use"
+      }
+    ]
+  },
+  "tool-definition": {
+    "description": "A tool definition acts as the API contract between your backend and the LLM, specifying the tool name, behavioral description, parameter JSON Schema, and error semantics so the model chooses and invokes it accurately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini Function Calling Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs/function-calling"
+      }
+    ]
+  },
+  "name-and-description": {
+    "description": "Clear, verb-noun tool names and concise descriptions stating when to use—and when not to use—a tool prevent overlapping tools from confusing the model during routing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Tool Definition Best Practices",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use"
+      }
+    ]
+  },
+  "input-output-schema": {
+    "description": "Strict JSON Schema definitions with explicit types, enums, required fields, and parameter descriptions constrain model arguments, while concise, structured tool responses keep token usage lean and parseable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JSON Schema Specification & Guide",
+        "url": "https://json-schema.org/learn/getting-started-step-by-step"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "Instead of crashing the agent loop on a bad argument or upstream 500, return an actionable error message telling the model what failed and whether to retry, adjust parameters, or escalate to the user.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Tool Use Error Handling",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use"
+      }
+    ]
+  },
+  "usage-examples": {
+    "description": "Embedding concrete input examples directly in tool descriptions or system prompts clarifies subtle formatting rules—such as ISO-8601 dates, pagination cursors, or filter syntax—cutting malformed calls dramatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Function Calling Best Practices",
+        "url": "https://platform.openai.com/docs/guides/function-calling"
+      }
+    ]
+  },
+  "examples-of-tools": {
+    "description": "Real-world agent toolkits span read-only retrieval (web search, SQL queries), deterministic compute (code sandboxes), and side-effecting integrations (HTTP APIs, messaging, and local file operations).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Model Context Protocol Example Servers",
+        "url": "https://github.com/modelcontextprotocol/servers"
+      }
+    ]
+  },
+  "web-search": {
+    "description": "Web search tools give agents access to live news, current documentation, and fact verification beyond their training cutoff. Pair search snippets with full-page fetching when exact numbers or quotes are required.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini Grounding with Google Search",
+        "url": "https://ai.google.dev/gemini-api/docs/google-search"
+      }
+    ]
+  },
+  "code-execution-repl": {
+    "description": "A sandboxed code execution REPL lets agents offload arithmetic, data analysis, chart plotting, and script verification to a real interpreter rather than estimating computations in text tokens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini Code Execution Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs/code-execution"
+      }
+    ]
+  },
+  "database-queries": {
+    "description": "Database tools let agents inspect schemas and run parameterized or read-only SQL queries against operational and analytics stores. Enforce least-privilege credentials, row limits, and query timeouts to protect production tables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      }
+    ]
+  },
+  "api-requests": {
+    "description": "Wrapping internal microservices and SaaS endpoints as typed agent tools lets workflows read tickets, trigger builds, or fetch CRM records. Prefer curated, high-level wrappers over exposing raw arbitrary HTTP callers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      }
+    ]
+  },
+  "email-slack-sms": {
+    "description": "Messaging tools enable agents to draft replies, post incident summaries, or notify teammates across email, Slack, and SMS. Gate external sends behind human confirmation or strict allowlists to prevent accidental broadcasts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Slack Web API Documentation",
+        "url": "https://api.slack.com/web"
+      }
+    ]
+  },
+  "file-system-access": {
+    "description": "File system tools let coding and desktop agents search directories, read documents, and apply targeted patches. Always scope paths to an explicit workspace root and guard against path traversal or destructive deletes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MCP Reference Filesystem Server",
+        "url": "https://github.com/modelcontextprotocol/servers"
+      }
+    ]
+  },
+  "model-context-protocol-mcp": {
+    "description": "The Model Context Protocol (MCP) is an open standard that decouples AI applications from external integrations, allowing any MCP-compatible host to discover and call tools, resources, and prompts exposed by standardized servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Model Context Protocol Official Documentation",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "MCP GitHub Organization",
+        "url": "https://github.com/modelcontextprotocol"
+      }
+    ]
+  },
+  "core-components": {
+    "description": "MCP defines a three-part client-server architecture—Hosts, Clients, and Servers—communicating via JSON-RPC 2.0 to negotiate capabilities, list available tools or resources, and exchange structured results.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MCP Architecture Overview",
+        "url": "https://modelcontextprotocol.io/docs/concepts/architecture"
+      }
+    ]
+  },
+  "mcp-hosts": {
+    "description": "MCP Hosts are the end-user AI applications—such as IDEs, desktop assistants, or custom agent runtimes—that manage the LLM conversation, enforce user permissions, and coordinate one or more MCP clients.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MCP Architecture: Hosts, Clients & Servers",
+        "url": "https://modelcontextprotocol.io/docs/concepts/architecture"
+      }
+    ]
+  },
+  "mcp-client": {
+    "description": "An MCP Client lives inside the host application and maintains a dedicated 1:1 stateful protocol connection with a single MCP server, handling capability negotiation, tool discovery, and request routing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Building an MCP Client",
+        "url": "https://modelcontextprotocol.io/quickstart/client"
+      }
+    ]
+  },
+  "mcp-servers": {
+    "description": "MCP Servers are lightweight programs that wrap a specific data source or service—like GitHub, Postgres, or Google Drive—and expose typed tools, readable resources, and reusable prompt templates over the MCP protocol.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Building an MCP Server",
+        "url": "https://modelcontextprotocol.io/quickstart/server"
+      }
+    ]
+  },
+  "deployment-modes": {
+    "description": "MCP supports both local subprocess transports for desktop developer workflows and remote HTTP transports for shared cloud services, letting teams match security boundaries and latency to their environment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MCP Transports Specification",
+        "url": "https://modelcontextprotocol.io/docs/concepts/transports"
+      }
+    ]
+  },
+  "local-desktop": {
+    "description": "In local desktop mode, the host spawns an MCP server as a child process communicating over standard input/output (stdio), ideal for accessing local files, Git repos, and developer CLIs with zero network exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MCP stdio Transport Documentation",
+        "url": "https://modelcontextprotocol.io/docs/concepts/transports"
+      }
+    ]
+  },
+  "remote-cloud": {
+    "description": "Remote cloud MCP servers run behind HTTPS using Streamable HTTP transport with OAuth 2.1 authentication, enabling multi-user SaaS integrations, centralized audit logging, and mobile or web agent access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MCP Specification & Remote Transports",
+        "url": "https://modelcontextprotocol.io/specification/latest"
+      }
+    ]
+  },
+  "agent-memory": {
+    "description": "Because LLM API calls are stateless by default, agent memory architectures persist conversation history, learned facts, and past experiences across turns and sessions so agents stay coherent over long horizons.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MemGPT: Towards LLMs as Operating Systems (arXiv)",
+        "url": "https://arxiv.org/abs/2310.08560"
+      }
+    ]
+  },
+  "memory-types": {
+    "description": "Agent memory is commonly organized along cognitive lines: short-term working context inside the active session, durable long-term storage across sessions, and distinct episodic versus semantic recall stores.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CoALA: Cognitive Architectures for Language Agents (arXiv)",
+        "url": "https://arxiv.org/abs/2309.02427"
+      }
+    ]
+  },
+  "short-term-memory": {
+    "description": "Short-term (working) memory holds the active conversation turns, scratchpad reasoning, and recent tool outputs inside the current context window. It is fast and exact but bounded by token limits and session lifetime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LangGraph Memory Concepts",
+        "url": "https://langchain-ai.github.io/langgraph/concepts/memory/"
+      }
+    ]
+  },
+  "long-term-memory": {
+    "description": "Long-term memory persists user preferences, domain knowledge, and project facts in external databases or files across separate sessions, retrieving only the slice relevant to the current task.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LangGraph Long-Term Memory Guide",
+        "url": "https://langchain-ai.github.io/langgraph/concepts/memory/"
+      }
+    ]
+  },
+  "episodic-vs-semantic-memory": {
+    "description": "Episodic memory records specific past interactions and outcomes ('last Tuesday's deploy failed due to timeout'), whereas semantic memory stores distilled timeless facts and rules ('user prefers concise bullet points').",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CoALA Paper: Memory Taxonomy for Agents (arXiv)",
+        "url": "https://arxiv.org/abs/2309.02427"
+      }
+    ]
+  },
+  "maintaining-memory": {
+    "description": "Keeping memory accurate and affordable requires active lifecycle management: deciding what stays in-prompt, indexing older records in vector stores, compressing long transcripts, and pruning stale facts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Effective Context Engineering for AI Agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      }
+    ]
+  },
+  "within-prompt": {
+    "description": "In-prompt memory injects recent messages and pinned system facts directly into every LLM call. It offers zero retrieval latency and full attention fidelity until the transcript grows close to the context budget.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Effective Context Engineering for AI Agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
       }
     ]
   },
   "rag-and-vector-databases": {
-    "description": "",
+    "description": "Storing chunked conversation logs and knowledge bases in vector databases like pgvector, Qdrant, or Pinecone lets an agent retrieve relevant historical context on demand via semantic similarity and metadata filters.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
+        "kind": "official",
+        "title": "Qdrant Vector Database Documentation",
         "url": "https://qdrant.tech/documentation/"
       },
       {
+        "kind": "official",
+        "title": "pgvector GitHub Repository",
+        "url": "https://github.com/pgvector/pgvector"
+      }
+    ]
+  },
+  "user-profile-storage": {
+    "description": "Structured user profile stores save explicit attributes—timezone, preferred language, recurring workflows, and role—in key-value or relational tables so they can be updated cleanly without vector search ambiguity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL JSONB Data Types",
+        "url": "https://www.postgresql.org/docs/current/datatype-json.html"
+      }
+    ]
+  },
+  "summarization-compression": {
+    "description": "Context compaction periodically summarizes older dialogue turns and bulky tool outputs into dense checkpoints while preserving recent turns verbatim, preventing token overflow and 'lost in the middle' degradation.",
+    "resources": [
+      {
         "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
+        "title": "Lost in the Middle: How Language Models Use Long Contexts (arXiv)",
+        "url": "https://arxiv.org/abs/2307.03172"
+      }
+    ]
+  },
+  "forgetting-aging-strategies": {
+    "description": "Time-decay scoring, TTL expiration, and conflict-resolution overwrites prevent outdated facts from poisoning agent retrieval. Deleting or superseding stale entries keeps long-running memory stores trustworthy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Generative Agents: Recency, Importance & Relevance Scoring (arXiv)",
+        "url": "https://arxiv.org/abs/2304.03442"
+      }
+    ]
+  },
+  "common-architectures": {
+    "description": "Agent architectures range from simple deterministic workflows and single ReAct loops to hierarchical planner-executors, graph pipelines, and collaborating multi-agent teams. Start with the simplest pattern that solves the task reliably.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "single-agent-patterns": {
+    "description": "A single well-prompted agent equipped with focused tools handles the vast majority of real tasks with lower latency, simpler debugging, and fewer coordination failures than complex multi-agent swarms.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LangGraph Agentic Workflows Guide",
+        "url": "https://langchain-ai.github.io/langgraph/tutorials/workflows/"
+      }
+    ]
+  },
+  "react-reason-act": {
+    "description": "The ReAct pattern interleaves explicit reasoning thoughts with tool actions and environment observations in a tight loop, allowing the agent to adapt dynamically when intermediate search or API results reveal surprises.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "ReAct Paper: Synergizing Reasoning and Acting (arXiv)",
+        "url": "https://arxiv.org/abs/2210.03629"
       }
     ]
   },
   "rag-agent": {
-    "description": "",
+    "description": "Unlike static single-shot RAG, an agentic RAG system decides whether retrieval is needed, rewrites ambiguous queries, queries multiple indexes, and evaluates whether fetched passages actually answer the question before responding.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hugging Face — RAG & Embeddings Cookbook",
-        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
-      },
-      {
-        "kind": "docs",
-        "title": "Qdrant — Vector Search & RAG Documentation",
-        "url": "https://qdrant.tech/documentation/"
-      },
+        "kind": "official",
+        "title": "LlamaIndex Agentic RAG Documentation",
+        "url": "https://docs.llamaindex.ai/en/stable/understanding/agent/"
+      }
+    ]
+  },
+  "planner-executor": {
+    "description": "Planner-executor architectures separate high-level task decomposition from step-by-step execution: a stronger model drafts a multi-step plan, a cheaper worker executes each step with tools, and the planner revises if anything fails.",
+    "resources": [
       {
         "kind": "article",
-        "title": "Anthropic — Contextual Retrieval",
-        "url": "https://www.anthropic.com/news/contextual-retrieval"
+        "title": "Plan-and-Solve Prompting Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2305.04091"
+      }
+    ]
+  },
+  "dag-agents": {
+    "description": "Directed Acyclic Graph (DAG) agent workflows wire LLM nodes and deterministic code nodes into explicit dependency graphs with parallel fan-out and strict execution order, maximizing predictability and observability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LangGraph Graph API Overview",
+        "url": "https://langchain-ai.github.io/langgraph/concepts/low_level/"
+      }
+    ]
+  },
+  "multi-agent-reflection": {
+    "description": "When tasks span distinct domains or benefit from adversarial review, splitting responsibilities across specialist agents or adding a dedicated critique loop can raise output quality at the cost of extra tokens and latency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LangGraph Multi-Agent Systems Concepts",
+        "url": "https://langchain-ai.github.io/langgraph/concepts/multi_agent/"
+      }
+    ]
+  },
+  "multi-agents": {
+    "description": "Multi-agent systems coordinate specialized agents—via a central supervisor, peer handoffs, or isolated subagents—so each agent keeps a focused prompt, narrow toolset, and clean context window on complex research or coding jobs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: How We Built Our Multi-Agent Research System",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+      }
+    ]
+  },
+  "self-critique-agents": {
+    "description": "Reflection and self-critique agents pair a generator with an evaluator pass (using rubric checks, unit tests, or a second LLM call) to detect factual gaps, style drift, or bugs and revise before returning the final output.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback (arXiv)",
+        "url": "https://arxiv.org/abs/2303.17651"
+      }
+    ]
+  },
+  "building-agents": {
+    "description": "You can implement agents directly against provider SDKs for maximum transparency, leverage native tool-calling APIs, or adopt higher-level orchestration frameworks when you need built-in persistence, streaming, and graph routing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic: Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "manual-from-scratch": {
+    "description": "Writing your first agent loop from scratch in ~100 lines of Python or TypeScript removes framework magic, letting you inspect exact message arrays, tool schemas, retries, and token accounting directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Python SDK Repository",
+        "url": "https://github.com/openai/openai-python"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic Python SDK Repository",
+        "url": "https://github.com/anthropics/anthropic-sdk-python"
+      }
+    ]
+  },
+  "direct-llm-api-calls": {
+    "description": "Direct SDK calls send structured message histories (system, user, assistant, tool) straight to provider HTTP endpoints, giving you full control over prompt caching, model routing, and vendor-specific features without abstraction lag.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Gen AI Python SDK",
+        "url": "https://github.com/googleapis/python-genai"
+      }
+    ]
+  },
+  "implementing-the-agent-loop": {
+    "description": "A minimal agent loop appends the user message, calls the model with tool definitions, executes any returned tool_calls, appends tool results, and repeats until no tool calls remain or a max-iteration guard triggers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Tool Use Loop Guide",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+      }
+    ]
+  },
+  "parsing-model-output": {
+    "description": "Validating model output with libraries like Pydantic or Zod—paired with provider structured-outputs modes—catches missing fields or type mismatches immediately so you can feed validation errors back to the model for self-repair.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pydantic Official Documentation",
+        "url": "https://docs.pydantic.dev/latest/"
+      }
+    ]
+  },
+  "error-rate-limit-handling": {
+    "description": "Resilient agent runtimes handle HTTP 429 rate limits and 5xx outages with exponential backoff and jitter, respect Retry-After headers, cap wall-clock timeouts, and support fallback models when a primary endpoint degrades.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tenacity Python Retrying Library",
+        "url": "https://tenacity.readthedocs.io/en/latest/"
+      }
+    ]
+  },
+  "llm-native-function-calling": {
+    "description": "Native function calling trains models to emit structured tool-call objects conforming to your declared JSON Schemas rather than brittle free-text parsing, supporting parallel tool invocations and strict schema adherence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Function Calling Guide",
+        "url": "https://platform.openai.com/docs/guides/function-calling"
+      }
+    ]
+  },
+  "openai-functions-calling": {
+    "description": "OpenAI's tool-calling API accepts JSON Schema function definitions (including strict: true constrained decoding) and returns typed tool_calls that your app executes and feeds back via tool-role messages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Function Calling Documentation",
+        "url": "https://platform.openai.com/docs/guides/function-calling"
+      }
+    ]
+  },
+  "openai-assistant-api": {
+    "description": "OpenAI's managed agent primitives evolved from the stateful Assistants API (threads, file search, code interpreter) toward the newer Responses API and Agents SDK, offloading thread persistence and built-in tools to hosted infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Assistants API Overview",
+        "url": "https://platform.openai.com/docs/assistants/overview"
+      },
+      {
+        "kind": "official",
+        "title": "OpenAI Agents SDK Documentation",
+        "url": "https://openai.github.io/openai-agents-python/"
+      }
+    ]
+  },
+  "anthropic-tool-use": {
+    "description": "Claude's tool use API accepts JSON Schema definitions, supports parallel and forced tool choice, and pairs well with extended thinking and prompt caching to lower latency across long agentic sessions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Tool Use Documentation",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
       }
     ]
   },
   "gemini-function-calling": {
-    "description": "",
+    "description": "Gemini function calling translates Python functions or OpenAPI-style schemas into callable declarations, supporting parallel calls, compositional multi-turn execution, and forced modes (AUTO, ANY, NONE).",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Google Gemini API — Prompt Design Strategies",
-        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+        "kind": "official",
+        "title": "Gemini API Function Calling Guide",
+        "url": "https://ai.google.dev/gemini-api/docs/function-calling"
+      }
+    ]
+  },
+  "building-using-frameworks": {
+    "description": "Agent frameworks provide pre-built abstractions for state checkpointing, human-in-the-loop interrupts, streaming, RAG connectors, and multi-agent routing—worth adopting when their primitives match your architecture without hiding prompts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Agent Development Kit (ADK) Docs",
+        "url": "https://google.github.io/adk-docs/"
+      }
+    ]
+  },
+  "langchain": {
+    "description": "LangChain provides a broad ecosystem of model wrappers, document loaders, text splitters, and tool abstractions for composing LLM pipelines in Python and JavaScript.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LangChain Official Documentation",
+        "url": "https://python.langchain.com/docs/introduction/"
+      }
+    ]
+  },
+  "langgraph": {
+    "description": "LangGraph models stateful, cyclic agent workflows as explicit graphs with typed shared state, durable checkpoints, time-travel replay, and built-in human-in-the-loop interrupts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LangGraph Official Documentation",
+        "url": "https://langchain-ai.github.io/langgraph/"
+      }
+    ]
+  },
+  "llamaindex": {
+    "description": "LlamaIndex specializes in data-backed agents and event-driven workflows, pairing rich document ingestion, hybrid indexing, and query engines with tool-using agent loops.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LlamaIndex Official Documentation",
+        "url": "https://docs.llamaindex.ai/en/stable/"
+      }
+    ]
+  },
+  "crewai": {
+    "description": "CrewAI structures multi-agent applications around role-playing agents with distinct backstories, tools, and tasks coordinated through sequential or hierarchical processes and event-driven Flows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "CrewAI Official Documentation",
+        "url": "https://docs.crewai.com/"
+      }
+    ]
+  },
+  "autogen": {
+    "description": "Microsoft AutoGen is an asynchronous, event-driven framework for building single- and multi-agent systems that collaborate through message passing, code execution sandboxes, and customizable team patterns.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft AutoGen Documentation",
+        "url": "https://microsoft.github.io/autogen/stable/"
+      }
+    ]
+  },
+  "haystack": {
+    "description": "deepset Haystack offers modular, production-focused Python pipelines and tool-calling agents built around explicit component graphs for retrieval, reranking, and structured generation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Haystack Official Documentation",
+        "url": "https://docs.haystack.deepset.ai/docs/intro"
+      }
+    ]
+  },
+  "smol-depot": {
+    "description": "Minimalist agent toolkits like Hugging Face's smolagents favor small, transparent Python codebases where agents write and execute concise Python code actions rather than relying on heavy framework layers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hugging Face smolagents Documentation",
+        "url": "https://huggingface.co/docs/smolagents/index"
+      }
+    ]
+  },
+  "agno": {
+    "description": "Agno (formerly Phidata) is a lightweight Python framework for building multimodal agents with built-in memory, knowledge stores, structured outputs, and multi-agent teams with low instantiation overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Agno Official Documentation",
+        "url": "https://docs.agno.com/introduction"
+      }
+    ]
+  },
+  "evaluation-and-testing": {
+    "description": "Because agent outputs are non-deterministic and span multiple tool calls, shipping reliably requires layered testing: deterministic unit tests for tools, trajectory checks for workflows, and automated plus human evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Hamel Husain: Your AI Product Needs Evals",
+        "url": "https://hamel.dev/blog/posts/evals/"
+      }
+    ]
+  },
+  "metrics-to-track": {
+    "description": "Track both outcome metrics (task completion rate, answer faithfulness, groundedness) and operational metrics (tool-call accuracy, step count, end-to-end latency, and token cost per resolved task) across every prompt or model change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic: Demystifying Evals for AI Agents",
+        "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/eval-tool"
       }
     ]
   },
   "unit-testing-for-individual-tools": {
-    "description": "",
+    "description": "Test every tool function deterministically in isolation using pytest or Vitest—verifying schema validation, edge-case inputs, error formatting, and mocked external API responses—without spending a single LLM token.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "title": "pytest Official Documentation",
+        "url": "https://docs.pytest.org/en/stable/"
       }
     ]
   },
   "integration-testing-for-flows": {
-    "description": "",
+    "description": "End-to-end flow tests run the full agent loop against curated golden scenarios in sandboxed environments, asserting expected tool trajectories, side-effect boundaries, and final state rather than exact string equality.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
+        "title": "OpenAI Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      }
+    ]
+  },
+  "human-in-the-loop-evaluation": {
+    "description": "Domain experts reviewing real production traces uncover subtle failure modes that automated LLM judges miss. Use manual error analysis to build clear rubrics and calibrate automated graders against human labels.",
+    "resources": [
       {
         "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "title": "Hamel Husain: Field Guide to Rapidly Improving AI Products",
+        "url": "https://hamel.dev/blog/posts/field-guide/"
+      }
+    ]
+  },
+  "deepeval": {
+    "description": "DeepEval is an open-source Python evaluation framework that integrates with pytest to score LLM and agent outputs on hallucination, tool correctness, task completion, and custom G-Eval rubrics in CI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DeepEval Official Documentation",
+        "url": "https://docs.confident-ai.com/"
+      }
+    ]
+  },
+  "ragas": {
+    "description": "Ragas provides reference-free and reference-based evaluation metrics specifically tailored to RAG and agentic pipelines, measuring context precision, context recall, faithfulness, and tool-call accuracy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Ragas Official Documentation",
+        "url": "https://docs.ragas.io/en/stable/"
       }
     ]
   },
   "observability-tools": {
-    "description": "",
+    "description": "Observability platforms capture every prompt, model response, tool latency, token count, and intermediate span in a hierarchical trace so you can pinpoint exactly where a multi-step agent went off track.",
     "resources": [
       {
         "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "title": "OpenTelemetry GenAI Semantic Conventions",
+        "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
       }
     ]
   },
   "structured-logging-tracing": {
-    "description": "",
+    "description": "Emit structured JSON logs and distributed trace spans linking each user request to its child LLM calls and tool invocations, recording model versions, latencies, exit codes, and error payloads for fast post-mortems.",
     "resources": [
       {
         "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
+        "title": "OpenTelemetry Traces Concept Guide",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      }
+    ]
+  },
+  "langsmith": {
+    "description": "LangSmith is an observability, prompt-management, and evaluation platform that traces agent execution trees, replays failing runs in a playground, and scores datasets across both LangChain and raw SDK apps.",
+    "resources": [
       {
         "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
+        "title": "LangSmith Official Documentation",
+        "url": "https://docs.smith.langchain.com/"
+      }
+    ]
+  },
+  "langfuse": {
+    "description": "Langfuse is an open-source LLM engineering platform offering self-hostable trace visualization, prompt versioning, token cost analytics, and evaluation workflows via native SDKs and OpenTelemetry.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "official",
+        "title": "Langfuse Official Documentation",
+        "url": "https://langfuse.com/docs"
+      }
+    ]
+  },
+  "helicone": {
+    "description": "Helicone acts as an open-source AI gateway and observability proxy that logs requests, tracks per-user token spend, enforces rate limits, and enables response caching with minimal code changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Helicone Official Documentation",
+        "url": "https://docs.helicone.ai/introduction"
+      }
+    ]
+  },
+  "openllmetry": {
+    "description": "OpenLLMetry builds on OpenTelemetry to auto-instrument popular LLM SDKs, vector databases, and agent frameworks, exporting standardized traces to existing observability backends like Datadog, Grafana, or Jaeger.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenLLMetry GitHub Repository",
+        "url": "https://github.com/traceloop/openllmetry"
       }
     ]
   },
   "security-ethics": {
-    "description": "",
+    "description": "Agents that read untrusted external content and execute privileged tools introduce a new attack surface. Combining defense-in-depth guardrails, least-privilege sandboxing, and safety audits protects users and infrastructure.",
     "resources": [
       {
         "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
+        "title": "OWASP Top 10 for Large Language Model Applications",
+        "url": "https://genai.owasp.org/llm-top-10/"
+      }
+    ]
+  },
+  "defensive-guardrails": {
+    "description": "Defensive guardrails validate inputs, constrain tool permissions, redact sensitive data, and inspect outputs before actions execute—treating model decisions as untrusted rather than assuming prompts alone enforce security.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP LLM Security Project",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      }
+    ]
+  },
+  "prompt-injection-jailbreaks": {
+    "description": "Prompt injection embeds malicious instructions inside user input or retrieved emails and web pages to hijack agent tool calls or exfiltrate secrets. Defend with strict privilege separation, human approvals for sensitive writes, and untrusted-data isolation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "kind": "article",
+        "title": "Simon Willison on Prompt Injection",
+        "url": "https://simonwillison.net/series/prompt-injection/"
+      }
+    ]
+  },
+  "tool-sandboxing-permissioning": {
+    "description": "Run agent-generated code and shell commands inside ephemeral containers or microVMs with restricted egress, read-only mounts, and scoped API tokens so a hijacked tool call cannot compromise the host or neighboring tenants.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP LLM06: Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      }
+    ]
+  },
+  "data-privacy-pii-redaction": {
+    "description": "Scan prompts, tool payloads, and observability traces to mask personally identifiable information (PII), secrets, and credentials before sending data to external model APIs or storing logs long-term.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Presidio PII Anonymizer",
+        "url": "https://microsoft.github.io/presidio/"
+      }
+    ]
+  },
+  "ethics-safety": {
+    "description": "Responsible agent deployment evaluates downstream harms, enforces content and fairness safeguards, maintains transparent audit trails, and keeps humans accountable for high-stakes medical, legal, or financial decisions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework (AI RMF 1.0)",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ]
+  },
+  "bias-toxicity-guardrails": {
+    "description": "Input and output moderation classifiers screen for hate speech, harassment, and harmful instructions while bias evaluations test whether an agent treats demographic groups equitably across hiring, lending, or support workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini API Safety Settings Documentation",
+        "url": "https://ai.google.dev/gemini-api/docs/safety-settings"
+      }
+    ]
+  },
+  "safety-red-team-testing": {
+    "description": "Adversarial red teaming systematically probes agents with jailbreaks, indirect prompt injections, and multi-turn social engineering before launch—using automated suites like garak or promptfoo alongside human testers to close gaps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "promptfoo LLM Red Teaming Documentation",
+        "url": "https://www.promptfoo.dev/docs/red-team/"
       },
       {
         "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
+        "title": "NVIDIA garak LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
       }
     ]
   }

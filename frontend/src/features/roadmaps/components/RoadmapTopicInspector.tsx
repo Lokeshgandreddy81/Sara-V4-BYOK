@@ -24,7 +24,6 @@ import {
 import { getRoadmapCatalogEntry } from "../data/roadmapCatalog";
 import type { RoadmapTopicDescriptor, RoadmapTopicStatus } from "../services/roadmapProgressStore";
 import { useRoadmapId } from "./RoadmapIdContext";
-import { RoadmapTopicTutorPanel } from "./RoadmapTopicTutorPanel";
 
 export interface RoadmapTopicInspectorProps {
   topic: RoadmapTopicDescriptor;
@@ -528,14 +527,6 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
             )}
           </section>
         )}
-
-        {/* Ask Sara inline micro-tutor & mastery check */}
-        <RoadmapTopicTutorPanel
-          roadmapTitle={roadmapTitle}
-          topic={topic}
-          status={status}
-          onMarkCompleted={() => onChangeStatus("completed")}
-        />
 
         {/* Free Resources card */}
         {freeResources.length > 0 && (

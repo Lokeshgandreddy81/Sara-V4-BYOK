@@ -39,6 +39,16 @@
       }
     ]
   },
+  "brand-identity-voice": {
+    "description": "Brand identity and voice align visual language, copy tone, and interaction style across every product surface. Defining explicit voice traits and tone shifts helps teams write consistent labels, empty states, and error messages that reinforce trust.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atlassian Design System: Voice and Tone",
+        "url": "https://atlassian.design/foundations/content/voice-tone"
+      }
+    ]
+  },
   "atomic-design-methodology": {
     "description": "Brad Frost's hierarchical model breaks interfaces into atoms, molecules, organisms, templates, and pages. Teams use it to reason about composition—building inputs and labels into search bars and headers—without forcing rigid folder names in code.",
     "resources": [
@@ -56,6 +66,16 @@
         "kind": "docs",
         "title": "CSS Flexible Box Layout — MDN",
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+      }
+    ]
+  },
+  "html-semantics": {
+    "description": "Semantic HTML uses native elements like button, nav, main, and header to convey document structure and interactive roles to browsers and assistive technologies. Starting every component with the right native element gives keyboard behavior and screen-reader announcements without extra ARIA.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Glossary: Semantics",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics"
       }
     ]
   },
@@ -684,6 +704,16 @@
       }
     ]
   },
+  "split-buttons-dropdown-triggers": {
+    "description": "Split buttons pair a primary action trigger with an adjacent menu trigger for secondary options, keeping high-frequency actions one click away while hiding related variants. Implementing them accessibly requires distinct focus stops, clear labels, and proper aria-expanded state management.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA APG: Menu Button Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+      }
+    ]
+  },
   "button-behaviors": {
     "description": "Governs the semantic and interactive contract of clickable controls—choosing between links and buttons, supporting keyboard activation, and exposing clear focus and pressed feedback.",
     "resources": [
@@ -994,6 +1024,16 @@
       }
     ]
   },
+  "toast-notifications-snackbars": {
+    "description": "Toast notifications and snackbars deliver brief, non-blocking feedback about background operations at the edge of the viewport. Designers balance auto-dismiss timers against accessibility needs so screen-reader users and keyboard operators can read messages or trigger undo actions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Material Design 3: Snackbar Overview",
+        "url": "https://m3.material.io/components/snackbar/overview"
+      }
+    ]
+  },
   "inline-banner-alerts-callouts": {
     "description": "Inline banners persist inside the document flow to communicate page-level warnings, outages, or form summaries without disappearing on a timer. Pair semantic color tokens with an explicit icon and clear action link.",
     "resources": [
@@ -1074,6 +1114,16 @@
       }
     ]
   },
+  "navbar-app-shell-headers": {
+    "description": "App shell headers and navigation bars anchor top-level wayfinding, page titles, search controls, and primary account actions across views. Designing responsive header slots and scroll behavior keeps navigation predictable from mobile viewports to wide desktop layouts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Material Design 3: Top App Bar Overview",
+        "url": "https://m3.material.io/components/app-bars/overview"
+      }
+    ]
+  },
   "responsive-sidebar-navigation-collapsing": {
     "description": "Application sidebars collapse into icon rails on compact desktop widths and slide-over drawers on mobile. Expose the toggle button with aria-expanded and aria-controls, and provide tooltips for collapsed icon-only items.",
     "resources": [
@@ -1130,6 +1180,16 @@
       {
         "kind": "official",
         "title": "Tabs Pattern — WAI-ARIA APG",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    ]
+  },
+  "arrow-key-navigation-for-tabs-home-end-left-right": {
+    "description": "Accessible tablists use roving tabindex so the Tab key enters the active tab while Left, Right, Home, and End keys move focus across tabs. Choosing between automatic and manual panel activation prevents jarring layout shifts when tab panels fetch data or hold heavy content.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WAI-ARIA APG: Tabs Pattern",
         "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
       }
     ]
@@ -2034,6 +2094,16 @@
       }
     ]
   },
+  "tailwind-merge-clsx-utilities": {
+    "description": "Combining clsx for conditional class assembly with tailwind-merge prevents conflicting Tailwind utility classes from colliding when consumers override component styles. Wrapping both helpers into a single cn utility gives design-system primitives predictable styling overrides.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "tailwind-merge on GitHub",
+        "url": "https://github.com/dcastil/tailwind-merge"
+      }
+    ]
+  },
   "css-layering-layer-base-components-utilities": {
     "description": "Declaring an explicit cascade order such as @layer reset, base, components, utilities; ensures utility overrides always beat component defaults regardless of stylesheet import order or selector specificity.",
     "resources": [
@@ -2243,9 +2313,9 @@
     "description": "Library bundlers like tsup (esbuild-backed), Vite library mode, and Rollup emit clean ESM/CJS bundles plus .d.ts type declarations while marking peer dependencies like react and react-dom as external so consumers never ship duplicate React instances.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Introduction — Turborepo",
-        "url": "https://turborepo.dev/docs"
+        "kind": "official",
+        "title": "Vite: Building for Production & Library Mode",
+        "url": "https://vite.dev/guide/build"
       }
     ]
   },
@@ -2463,9 +2533,9 @@
     "description": "Before writing production code for a new primitive or breaking API change, authors circulate a short RFC covering use cases, accessibility contract, prop API, and alternatives—preventing costly rewrites after implementation.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Introduction — Docusaurus",
-        "url": "https://docusaurus.io/docs"
+        "kind": "article",
+        "title": "Request for Comments (RFC) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Request_for_Comments"
       }
     ]
   },
@@ -2768,9 +2838,9 @@
     "description": "Mounting isolated components in real Chromium, Firefox, and WebKit via Playwright Component Testing or Vitest Browser Mode validates real CSS layout, focus visibility, IntersectionObserver, and scroll locking that JSDOM cannot simulate.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Getting Started — Vitest",
-        "url": "https://vitest.dev/guide/"
+        "kind": "official",
+        "title": "Playwright Component Testing",
+        "url": "https://playwright.dev/docs/test-components"
       }
     ]
   },
@@ -2884,6 +2954,16 @@
       }
     ]
   },
+  "lighthouse-ci-audits": {
+    "description": "Lighthouse CI runs automated performance, accessibility, and best-practices audits against every pull request in your component documentation or example apps. Enforcing score budgets catches bundle bloat, missing labels, and layout regressions before a design-system release ships.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Lighthouse CI on GitHub",
+        "url": "https://github.com/googlechrome/lighthouse-ci"
+      }
+    ]
+  },
   "manual-triage-practices": {
     "description": "Covers the essential human audits that automated scanners cannot perform—screen-reader flow, keyboard-only navigation, and prioritizing fixes by user impact.",
     "resources": [
@@ -2911,6 +2991,16 @@
         "kind": "docs",
         "title": "tabindex HTML Global Attribute — MDN",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex"
+      }
+    ]
+  },
+  "color-contrast-automated-regression-tests": {
+    "description": "Automated contrast checks validate foreground and background token pairs against WCAG AA and AAA luminance ratios whenever palette values change. Running these checks in CI prevents subtle theme tweaks or dark-mode adjustments from breaking text legibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WCAG 2.2: Understanding Contrast (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
       }
     ]
   },
@@ -3016,6 +3106,26 @@
         "kind": "docs",
         "title": "Generating Provenance Statements — npm Docs",
         "url": "https://docs.npmjs.com/generating-provenance-statements/"
+      }
+    ]
+  },
+  "telemetry-for-component-adoption-tracking": {
+    "description": "Static code scanners parse consumer repositories to count design-system imports, prop usage, and legacy component instances across an organization. Collecting this telemetry reveals which primitives are widely adopted and where teams still rely on custom one-off overrides.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "react-scanner on GitHub",
+        "url": "https://github.com/moroshko/react-scanner"
+      }
+    ]
+  },
+  "design-system-adoption-dashboards": {
+    "description": "Adoption dashboards aggregate component scan metrics over time so platform teams can track migration progress, deprecated prop removal, and coverage by product area. Sharing concrete adoption trends helps justify roadmap investments and prioritize high-impact deprecations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "react-scanner on GitHub",
+        "url": "https://github.com/moroshko/react-scanner"
       }
     ]
   }

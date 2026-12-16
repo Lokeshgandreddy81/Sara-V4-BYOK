@@ -2203,5 +2203,135 @@
         "url": "https://ui.shadcn.com/docs"
       }
     ]
+  },
+  "html-semantics-dom": {
+    "description": "React components ultimately output real DOM elements, so choosing semantic tags like button, nav, main, label, and form gives you keyboard focus, form submission, and screen-reader landmarks automatically. Understanding DOM event bubbling and element references also explains why synthetic events and refs behave the way they do.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Introduction to the DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML: A good basis for accessibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+      }
+    ]
+  },
+  "typescript-essentials": {
+    "description": "TypeScript catches mismatched props, missing union branches, and undefined state in React components before code ever hits the browser. Focus on typing component prop interfaces, generic hooks like useState<User | null>(null), DOM event handlers such as React.ChangeEvent<HTMLInputElement>, and discriminated unions for async UI states.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: Using TypeScript",
+        "url": "https://react.dev/learn/typescript"
+      },
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook: Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      }
+    ]
+  },
+  "embedding-expressions-in-jsx": {
+    "description": "Curly braces inside JSX evaluate any JavaScript expression—variables, function calls, ternaries, and array.map—to render dynamic text or attribute values, while statements like if or for must run outside the markup. Watch out for number && <Component />, because React renders the literal 0 when the left-hand count is zero.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: JavaScript in JSX with Curly Braces",
+        "url": "https://react.dev/learn/javascript-in-jsx-with-curly-braces"
+      },
+      {
+        "kind": "official",
+        "title": "React: Conditional Rendering",
+        "url": "https://react.dev/learn/conditional-rendering"
+      }
+    ]
+  },
+  "usecallback-stable-function-identity": {
+    "description": "useCallback caches a function definition between re-renders until one of its dependencies changes, preserving referential equality. Use it when passing callbacks into React.memo children or custom hook effect dependencies; wrapping every event handler unconditionally adds memory and comparison overhead without speeding up renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: useCallback",
+        "url": "https://react.dev/reference/react/useCallback"
+      },
+      {
+        "kind": "official",
+        "title": "React: memo",
+        "url": "https://react.dev/reference/react/memo"
+      }
+    ]
+  },
+  "useid-unique-accessibility-ids": {
+    "description": "useId generates a unique, deterministic string ID that matches between server rendering and client hydration, making it safe to wire up label htmlFor, aria-describedby, and aria-labelledby attributes in reusable components. Never pass useId values as list keys, which should come from stable item data instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: useId",
+        "url": "https://react.dev/reference/react/useId"
+      }
+    ]
+  },
+  "container-presentational-pattern": {
+    "description": "The container/presentational pattern splits stateful data fetching and side effects from pure UI components that simply render props. In modern React, custom hooks often replace wrapper container components, yet keeping visual components stateless and prop-driven remains valuable for Storybook previews, reuse, and fast unit tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React: Reusing Logic with Custom Hooks",
+        "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+      },
+      {
+        "kind": "official",
+        "title": "React: Thinking in React",
+        "url": "https://react.dev/learn/thinking-in-react"
+      }
+    ]
+  },
+  "infinite-queries-pagination": {
+    "description": "Infinite feeds and load-more lists fetch sequential pages using cursor tokens rather than fragile numeric offsets. TanStack Query's useInfiniteQuery stores pages in an array, derives the next cursor via getNextPageParam, and exposes fetchNextPage and hasNextPage so you can trigger loads on button click or IntersectionObserver.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TanStack Query: Infinite Queries",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries"
+      },
+      {
+        "kind": "official",
+        "title": "TanStack Query: Paginated / Lagged Queries",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries"
+      }
+    ]
+  },
+  "core-web-vitals-lcp-inp-cls": {
+    "description": "Core Web Vitals measure real user experience through Largest Contentful Paint (loading speed), Interaction to Next Paint (event responsiveness), and Cumulative Layout Shift (visual stability). In React apps, improving them usually means shrinking client bundles, preloading hero images, reserving layout dimensions, and moving heavy state updates into transitions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev: Core Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev: Optimize Interaction to Next Paint (INP)",
+        "url": "https://web.dev/articles/optimize-inp"
+      }
+    ]
+  },
+  "next-js-app-router-ssr-rsc": {
+    "description": "Next.js's App Router builds on React Server Components, rendering async components on the server by default so data-fetching libraries stay off the client bundle while 'use client' marks interactive leaves. Nested layouts persist across navigations, Suspense boundaries stream SSR HTML progressively, and Server Actions handle form mutations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Docs: Server and Client Components",
+        "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+      },
+      {
+        "kind": "official",
+        "title": "React: Server Components",
+        "url": "https://react.dev/reference/rsc/server-components"
+      }
+    ]
   }
 }

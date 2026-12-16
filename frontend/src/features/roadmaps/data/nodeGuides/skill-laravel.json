@@ -1,306 +1,1271 @@
 {
-  "routing-controllers": {
-    "description": "",
+  "installing-laravel": {
+    "description": "Setting up Laravel locally requires PHP, Composer, and a local runtime environment so Artisan commands and web requests execute cleanly. You can bootstrap projects through the Laravel installer, Composer create-project, or zero-configuration desktop runtimes.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+        "kind": "official",
+        "title": "Laravel Documentation: Installation",
+        "url": "https://laravel.com/php/docs/12.x/installation"
+      }
+    ]
+  },
+  "php-roadmap": {
+    "description": "Mastering modern PHP fundamentals—namespaces, typed properties, traits, closures, and Composer autoloading—gives you the fluency needed to read and extend Laravel internals. Reviewing core PHP syntax and standard library APIs prevents framework magic from feeling opaque.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/index.php"
+      }
+    ]
+  },
+  "laravel-herd": {
+    "description": "Laravel Herd is a native local development environment for macOS and Windows that bundles PHP, Nginx, and dnsmasq without Docker overhead. It serves project directories automatically over .test domains and switches PHP versions per site in seconds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Herd Official Site",
+        "url": "https://herd.laravel.com/"
+      }
+    ]
+  },
+  "yor-first-app": {
+    "description": "Creating your first Laravel application walks through scaffolding a fresh codebase, configuring environment variables, running initial database migrations, and serving a route in the browser. Starting with a minimal CRUD workflow helps connect routing, controllers, views, and models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Installation",
+        "url": "https://laravel.com/php/docs/12.x/installation"
+      }
+    ]
+  },
+  "what-is-laravel": {
+    "description": "Laravel is an open-source PHP web framework designed around expressive syntax, convention over configuration, and a cohesive first-party ecosystem. It ships with built-in routing, an active-record ORM, templating, queues, authentication, and testing utilities out of the box.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Installation",
+        "url": "https://laravel.com/php/docs/12.x/installation"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Laravel work frequently intersects with general PHP engineering, relational database design, frontend JavaScript frameworks, and backend deployment architecture. Exploring adjacent backend and full-stack paths helps connect framework features to broader system design.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Frontend Overview",
+        "url": "https://laravel.com/php/docs/12.x/frontend"
+      }
+    ]
+  },
+  "why-web-frameworks": {
+    "description": "Web frameworks eliminate repetitive plumbing such as request parsing, session handling, CSRF protection, and database abstraction so teams focus on domain logic. They also establish shared directory conventions and security defaults that make codebases easier to maintain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Request Lifecycle",
+        "url": "https://laravel.com/php/docs/12.x/lifecycle"
+      }
+    ]
+  },
+  "laravel-for-full-stack": {
+    "description": "Laravel supports full-stack web delivery by pairing server-side routing, Eloquent models, and authentication directly with Blade, Livewire, or Inertia-powered interfaces. This unified architecture lets a single repository own both backend business rules and interactive UI state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Frontend Overview",
+        "url": "https://laravel.com/php/docs/12.x/frontend"
+      }
+    ]
+  },
+  "laravel-for-frontend": {
+    "description": "Laravel integrates with Vite for fast asset bundling, hot module replacement, and modern CSS or JavaScript workflows alongside server-rendered templates. Developers can choose pure Blade views, reactive PHP components with Livewire, or SPA frameworks bridged via Inertia.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Frontend Overview",
+        "url": "https://laravel.com/php/docs/12.x/frontend"
+      }
+    ]
+  },
+  "inertia": {
+    "description": "Inertia.js lets you build single-page React, Vue, or Svelte frontends driven by standard server-side Laravel routes and controllers without writing a separate REST or GraphQL API. Controllers return structured page payloads that Inertia swaps seamlessly in the browser.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Inertia.js Documentation: The Protocol",
+        "url": "https://inertiajs.com/docs/v1/core-concepts/the-protocol"
+      }
+    ]
+  },
+  "livewire": {
+    "description": "Livewire is a full-stack Laravel library that renders reactive, stateful UI components directly in PHP and Blade templates. User interactions trigger lightweight AJAX updates that diff and patch the DOM without requiring a separate JavaScript build architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Livewire Official Site",
+        "url": "https://livewire.laravel.com/"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Use this checkpoint to explore companion guides covering PHP language internals, SQL databases, API architecture, and production server operations. Combining official framework manuals with structured backend and full-stack curricula rounds out real-world Laravel proficiency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Installation",
+        "url": "https://laravel.com/php/docs/12.x/installation"
+      }
+    ]
+  },
+  "create-a-new-project": {
+    "description": "Scaffolding a new Laravel project via the laravel new installer or Composer generates the skeleton directory tree, default environment file, and application encryption key. Installer prompts also let you pick a starter kit, testing framework, and database driver immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Installation",
+        "url": "https://laravel.com/php/docs/12.x/installation"
+      }
+    ]
+  },
+  "project-structure": {
+    "description": "A standard Laravel repository organizes application classes, configuration files, migrations, frontend assets, routes, storage, and tests into predictable top-level folders. Understanding each directory's purpose speeds up navigation and keeps custom code aligned with framework conventions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Directory Structure",
+        "url": "https://laravel.com/php/docs/12.x/structure"
+      }
+    ]
+  },
+  "app": {
+    "description": "The app directory holds the core PHP source code of your Laravel application, including HTTP controllers, Eloquent models, service providers, and domain services. It maps to the App namespace via PSR-4 autoloading in composer.json.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Directory Structure",
+        "url": "https://laravel.com/php/docs/12.x/structure"
+      }
+    ]
+  },
+  "bootstrap": {
+    "description": "The bootstrap directory contains app.php, which instantiates the Laravel application container, registers routing, middleware, and exception handlers, and caches framework manifests. Its cache subfolder stores compiled package and configuration files for faster boot times.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Directory Structure",
+        "url": "https://laravel.com/php/docs/12.x/structure"
+      }
+    ]
+  },
+  "config": {
+    "description": "The config directory stores PHP array files controlling database connections, mail drivers, queues, caching, filesystems, and session behavior. Values typically read from .env via the env helper and should be cached in production for faster startup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Configuration",
+        "url": "https://laravel.com/php/docs/12.x/configuration"
+      }
+    ]
+  },
+  "database": {
+    "description": "The database directory houses schema migrations, model factories, and database seeders that version-control your relational tables and generate reproducible test datasets. Organizing schema changes here keeps local, staging, and production databases synchronized.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Directory Structure",
+        "url": "https://laravel.com/php/docs/12.x/structure"
+      }
+    ]
+  },
+  "breeze": {
+    "description": "Laravel Breeze provides a minimal, lightweight authentication scaffold implementing login, registration, password reset, email verification, and profile management. It publishes clean Tailwind-styled Blade or Inertia views directly into your project for straightforward customization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Starter Kits",
+        "url": "https://laravel.com/php/docs/12.x/starter-kits"
+      }
+    ]
+  },
+  "jetstream": {
+    "description": "Laravel Jetstream is a fuller-featured application scaffold built with Livewire or Inertia that adds two-factor authentication, browser session management, API tokens via Sanctum, and optional team workspaces. It suits SaaS applications needing multi-user account management quickly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Starter Kits",
+        "url": "https://laravel.com/php/docs/12.x/starter-kits"
+      }
+    ]
+  },
+  "starter-kits": {
+    "description": "Laravel starter kits pre-wire authentication routes, controllers, password resets, and frontend UI components using React, Vue, or Livewire so teams skip boilerplate setup. Choosing the right starter kit aligns your authentication layer with your preferred frontend stack.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Starter Kits",
+        "url": "https://laravel.com/php/docs/12.x/starter-kits"
+      }
+    ]
+  },
+  "request-response-flow": {
+    "description": "Every HTTP request enters through public/index.php, boots the service container via bootstrap/app.php, passes through global and route middleware, and reaches a route handler or controller. The resulting response then travels back out through middleware before being sent to the client.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Request Lifecycle",
+        "url": "https://laravel.com/php/docs/12.x/lifecycle"
+      }
+    ]
+  },
+  "public": {
+    "description": "The public directory is the web server's document root and contains index.php, the single front controller that bootstraps Laravel for every incoming HTTP request. Compiled frontend assets, favicons, and publicly symlinked uploads also live here.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Directory Structure",
+        "url": "https://laravel.com/php/docs/12.x/structure"
+      }
+    ]
+  },
+  "resources": {
+    "description": "The resources directory holds raw, uncompiled frontend assets such as CSS and JavaScript entry points alongside Blade view templates. Vite compiles assets from this directory into versioned bundles placed in public/build.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Directory Structure",
+        "url": "https://laravel.com/php/docs/12.x/structure"
+      }
+    ]
+  },
+  "routes": {
+    "description": "The routes directory defines URL-to-handler mappings across files like web.php for stateful browser sessions, api.php for stateless endpoints, and console.php for Artisan commands. Keeping route declarations modular clarifies middleware groups and API prefixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Routing",
+        "url": "https://laravel.com/php/docs/12.x/routing"
+      }
+    ]
+  },
+  "storage": {
+    "description": "The storage directory holds application logs, compiled Blade views, file-based cache entries, session files, and user-uploaded files managed by Laravel's filesystem disks. Running php artisan storage:link exposes storage/app/public safely to the web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Configuration",
+        "url": "https://laravel.com/php/docs/12.x/configuration"
+      }
+    ]
+  },
+  "routing-controllers": {
+    "description": "Routing maps incoming HTTP verbs and URI paths to closures or controller methods, forming the public contract of a Laravel application. Pairing clean route definitions with focused controllers keeps request handling readable and testable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Routing",
+        "url": "https://laravel.com/php/docs/12.x/routing"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Controllers",
+        "url": "https://laravel.com/php/docs/12.x/controllers"
+      }
+    ]
+  },
+  "tests": {
+    "description": "The tests directory contains automated Unit and Feature test suites written with Pest or PHPUnit to verify business logic, HTTP endpoints, and database interactions. Laravel includes a base TestCase class with expressive HTTP and database assertion helpers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Testing",
+        "url": "https://laravel.com/php/docs/12.x/testing"
+      }
+    ]
+  },
+  "vendor": {
+    "description": "The vendor directory stores all third-party Composer packages—including the Laravel framework itself—and the generated PSR-4 autoloader. It is excluded from version control and reproduced identically on every machine using composer.lock.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Composer Official Documentation",
+        "url": "https://getcomposer.org/doc/"
+      }
+    ]
+  },
+  "route-model-binding": {
+    "description": "Route model binding automatically resolves Eloquent model instances from URI segments by primary key or a custom column such as a slug. If no matching record exists, Laravel automatically returns a 404 response without manual lookup boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Routing",
+        "url": "https://laravel.com/php/docs/12.x/routing"
       }
     ]
   },
   "rate-limiting": {
-    "description": "",
+    "description": "Laravel's RateLimiter facade lets you define named throttling rules keyed by user ID or IP address and attach them to routes via the throttle middleware. This protects authentication endpoints and public APIs from brute-force attempts and traffic spikes.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
+        "kind": "official",
+        "title": "Laravel Documentation: Routing",
+        "url": "https://laravel.com/php/docs/12.x/routing"
+      }
+    ]
+  },
+  "basic-routes": {
+    "description": "Basic routes bind HTTP methods like Route::get, Route::post, Route::put, and Route::delete to a URI pattern and a closure or controller action. They provide the simplest way to wire endpoints and return views, strings, or JSON payloads.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Laravel Documentation: Routing",
+        "url": "https://laravel.com/php/docs/12.x/routing"
       }
     ]
   },
   "cors": {
-    "description": "",
+    "description": "Cross-Origin Resource Sharing controls which external browser origins may call your Laravel endpoints and which HTTP headers or credentials are permitted. Laravel handles preflight OPTIONS requests automatically via its built-in HandleCors middleware and config/cors.php.",
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
+        "title": "Laravel Documentation: Routing",
+        "url": "https://laravel.com/php/docs/12.x/routing"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Caching route definitions, configuration files, views, and expensive query results reduces per-request CPU and database overhead. Laravel provides both Artisan optimization commands like route:cache and a unified Cache facade backed by Redis, Memcached, or database drivers.",
+    "resources": [
       {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
+        "kind": "official",
+        "title": "Laravel Documentation: Configuration",
+        "url": "https://laravel.com/php/docs/12.x/configuration"
+      }
+    ]
+  },
+  "view-routes": {
+    "description": "Route::view maps a URI directly to a Blade template without requiring an intermediate controller method or closure. It also accepts an optional array of view data, making static marketing or documentation pages concise to declare.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "official",
+        "title": "Laravel Documentation: Views",
+        "url": "https://laravel.com/php/docs/12.x/views"
+      }
+    ]
+  },
+  "redirect-routes": {
+    "description": "Route::redirect and Route::permanentRedirect forward incoming requests from one URI to another with configurable 302 or 301 HTTP status codes. They handle legacy URL migrations cleanly without writing controller logic.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Request Lifecycle",
+        "url": "https://laravel.com/php/docs/12.x/lifecycle"
       }
     ]
   },
   "advanced-routing": {
-    "description": "",
+    "description": "Advanced Laravel routing covers regular expression constraints, subdomain routing, fallback routes for unmatched paths, and signed URLs for tamper-proof links. Combining these mechanisms handles multi-tenant hosts and secure one-time actions cleanly.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+        "kind": "official",
+        "title": "Laravel Documentation: Lifecycle & Routing",
+        "url": "https://laravel.com/php/docs/12.x/lifecycle"
+      }
+    ]
+  },
+  "route-parameters": {
+    "description": "Route parameters capture dynamic segments from the URL—such as /posts/{post}—and inject them into your route closure or controller method. Parameters can be marked optional with a trailing question mark and constrained with fluent helpers like whereNumber or whereUuid.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Controllers",
+        "url": "https://laravel.com/php/docs/12.x/controllers"
+      }
+    ]
+  },
+  "named-routes": {
+    "description": "Assigning a logical name to a route with ->name('posts.show') lets you generate URLs and redirects via the route() helper instead of hardcoding path strings. Renaming a URL path later requires updating only the route definition rather than every template.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Views",
+        "url": "https://laravel.com/php/docs/12.x/views"
+      }
+    ]
+  },
+  "views-blade": {
+    "description": "Laravel separates presentation markup from controller logic by storing HTML templates in resources/views and compiling Blade files into cached plain PHP. Views receive structured data arrays from controllers and compose layouts through components or template inheritance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Views",
+        "url": "https://laravel.com/php/docs/12.x/views"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Blade Templates",
+        "url": "https://laravel.com/php/docs/12.x/blade"
+      }
+    ]
+  },
+  "basic-controllers": {
+    "description": "Controllers group related HTTP request handlers into dedicated classes inside app/Http/Controllers rather than crowding route files with inline closures. Each public method handles a specific endpoint and returns a view, redirect, or JSON response.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Controllers",
+        "url": "https://laravel.com/php/docs/12.x/controllers"
+      }
+    ]
+  },
+  "route-groups": {
+    "description": "Route groups apply shared attributes—such as middleware, URI prefixes, route name prefixes, subdomains, or a common controller—across multiple routes at once. Grouping eliminates repetitive declarations and enforces consistent authentication boundaries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Middleware",
+        "url": "https://laravel.com/php/docs/12.x/middleware"
+      }
+    ]
+  },
+  "resource-controllers": {
+    "description": "Resource controllers follow REST conventions by scaffolding standard index, create, store, show, edit, update, and destroy methods mapped through a single Route::resource call. API-only apps can use Route::apiResource to omit HTML form routes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Controllers",
+        "url": "https://laravel.com/php/docs/12.x/controllers"
+      }
+    ]
+  },
+  "global-vs-route": {
+    "description": "Global middleware executes on every HTTP request entering the application, making it ideal for CORS, trusted proxies, or string trimming. Route middleware attaches selectively to individual routes or groups for targeted concerns like authentication, roles, or rate limiting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Middleware",
+        "url": "https://laravel.com/php/docs/12.x/middleware"
+      }
+    ]
+  },
+  "crud-operations": {
+    "description": "Create, read, update, and delete workflows connect HTTP resource routes to validated form requests and Eloquent model methods. Following Laravel's resourceful conventions keeps persistence, authorization, and flash feedback consistent across every entity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Eloquent ORM",
+        "url": "https://laravel.com/php/docs/12.x/eloquent"
+      }
+    ]
+  },
+  "single-action-controllers": {
+    "description": "A single-action controller defines only an __invoke method so a complex or standalone endpoint lives in its own focused class. Registering it requires passing only the class name to the route without specifying a method string.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Controllers",
+        "url": "https://laravel.com/php/docs/12.x/controllers"
+      }
+    ]
+  },
+  "relationships": {
+    "description": "Eloquent models express relational associations—hasOne, hasMany, belongsTo, belongsToMany, and polymorphic relations—as fluent methods on model classes. Using eager loading with with() avoids N+1 query bottlenecks when traversing related records.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Eloquent Relationships",
+        "url": "https://laravel.com/php/docs/12.x/eloquent-relationships"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Laravel's service container automatically resolves type-hinted class and interface dependencies in constructors and controller methods via PHP reflection. Binding interfaces to concrete implementations decouples business logic and simplifies swapping mocks in tests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Service Container",
+        "url": "https://laravel.com/php/docs/12.x/container"
+      }
+    ]
+  },
+  "casts-accessors": {
+    "description": "Attribute casts automatically convert database columns into PHP primitives, Carbon dates, enums, or JSON arrays when reading and writing models. Accessors and mutators defined with Attribute::make transform or format values transparently on access and assignment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Eloquent Mutators & Casting",
+        "url": "https://laravel.com/php/docs/12.x/eloquent-mutators"
+      }
+    ]
+  },
+  "middleware": {
+    "description": "Middleware wraps incoming HTTP requests in a pipeline of filters that can inspect, modify, or short-circuit requests before they reach controllers, as well as adjust outgoing responses. Common uses include authentication checks, CSRF verification, and locale switching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Middleware",
+        "url": "https://laravel.com/php/docs/12.x/middleware"
+      }
+    ]
+  },
+  "blade-templating": {
+    "description": "Blade is Laravel's lightweight templating engine that compiles concise directives, auto-escaped {{ }} echoes, and reusable components into cached PHP with zero runtime overhead. Auto-escaping protects rendered HTML against cross-site scripting by default.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Blade Templates",
+        "url": "https://laravel.com/php/docs/12.x/blade"
+      }
+    ]
+  },
+  "query-scopes": {
+    "description": "Local and global query scopes encapsulate reusable Eloquent query constraints—such as active() or tenant filtering—directly on a model class. Chaining named scopes keeps controllers expressive and ensures filtering rules stay consistent across queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Eloquent ORM",
+        "url": "https://laravel.com/php/docs/12.x/eloquent"
+      }
+    ]
+  },
+  "if-else": {
+    "description": "Blade conditional directives including @if, @elseif, @else, @unless, @isset, and @empty provide clean syntax for branching template markup without raw PHP tags. Authentication helpers like @auth and @guest further simplify conditional UI blocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Blade Templates",
+        "url": "https://laravel.com/php/docs/12.x/blade"
+      }
+    ]
+  },
+  "loops": {
+    "description": "Blade loop directives—@foreach, @forelse, @for, and @while—iterate over collections cleanly and expose a $loop variable with index, first/last flags, and iteration counts. Using @forelse handles empty-state markup without nested conditionals.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Blade Templates",
+        "url": "https://laravel.com/php/docs/12.x/blade"
+      }
+    ]
+  },
+  "databases-eloquent": {
+    "description": "Laravel abstracts SQLite, MySQL, MariaDB, PostgreSQL, and SQL Server behind a unified database layer supporting raw SQL, a fluent query builder, and the Eloquent ORM. Built-in PDO parameter binding defends against SQL injection across all query styles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Eloquent ORM",
+        "url": "https://laravel.com/php/docs/12.x/eloquent"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Query Builder",
+        "url": "https://laravel.com/php/docs/12.x/queries"
+      }
+    ]
+  },
+  "configuration": {
+    "description": "Database and application settings live in config/database.php and sibling config files, pulling environment-specific credentials from .env. You can configure multiple named connections, read/write replicas, and connection timeouts cleanly per environment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Configuration",
+        "url": "https://laravel.com/php/docs/12.x/configuration"
+      }
+    ]
+  },
+  "eloquent-orm": {
+    "description": "Eloquent implements the Active Record pattern by pairing each database table with a PHP model class for querying, inserting, updating, and soft-deleting records. Built-in mass-assignment guards, events, and collections streamline domain persistence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Eloquent ORM",
+        "url": "https://laravel.com/php/docs/12.x/eloquent"
+      }
+    ]
+  },
+  "blade-livewire": {
+    "description": "Combining Blade templates with Livewire components lets developers add live search, inline validation, modals, and pagination without leaving PHP. Wire directives like wire:model and wire:click bind browser events directly to server-side component properties and methods.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Livewire Official Site",
+        "url": "https://livewire.laravel.com/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Blade Templates",
+        "url": "https://laravel.com/php/docs/12.x/blade"
+      }
+    ]
+  },
+  "query-builder": {
+    "description": "Laravel's DB query builder offers a fluent, database-agnostic PHP interface for joins, aggregates, subqueries, and bulk updates without hydrating full Eloquent models. It uses prepared statements automatically and excels at reporting or high-throughput batch operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Query Builder",
+        "url": "https://laravel.com/php/docs/12.x/queries"
+      }
+    ]
+  },
+  "files": {
+    "description": "Handling file downloads, inline file previews, and uploaded file storage relies on response()->download(), response()->file(), and Laravel's Flysystem-backed Storage facade. Always validate MIME types and store user uploads outside the executable web root.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Responses",
+        "url": "https://laravel.com/php/docs/12.x/responses"
       }
     ]
   },
   "views": {
-    "description": "",
+    "description": "Returning views from routes or controllers via view('posts.index', ['posts' => $posts]) renders Blade templates with scoped variables and HTTP headers. View composers can also attach shared data automatically whenever specific templates render.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "official",
+        "title": "Laravel Documentation: Views",
+        "url": "https://laravel.com/php/docs/12.x/views"
       }
     ]
   },
   "migrations-seeders": {
-    "description": "",
+    "description": "Migrations act as version control for your database schema using expressive Schema::create and Schema::table blueprints, while seeders and model factories populate initial or synthetic records. Running php artisan migrate:fresh --seed rebuilds a clean local database in seconds.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "official",
+        "title": "Laravel Documentation: Database Migrations",
+        "url": "https://laravel.com/php/docs/12.x/migrations"
       }
     ]
   },
   "json": {
-    "description": "",
+    "description": "Returning arrays, Eloquent models, or response()->json() automatically serializes payloads with the application/json Content-Type header and configurable HTTP status codes. API Resource classes give fine-grained control over JSON structure and conditional fields.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
+        "kind": "official",
+        "title": "Laravel Documentation: Responses",
+        "url": "https://laravel.com/php/docs/12.x/responses"
       }
     ]
   },
   "redirects": {
-    "description": "",
+    "description": "Laravel's redirect() helper sends users to named routes, controller actions, or external URLs while optionally flashing one-time session messages or old form input. Methods like redirect()->back()->withErrors() streamline post-submit validation loops.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
+        "kind": "official",
+        "title": "Laravel Documentation: Responses",
+        "url": "https://laravel.com/php/docs/12.x/responses"
+      }
+    ]
+  },
+  "requests-responses": {
+    "description": "Illuminate\\Http\\Request encapsulates query strings, form bodies, JSON payloads, cookies, and uploaded files, while Response objects control status codes, headers, and output formats. Mastering both abstractions makes web and API endpoints predictable and easy to test.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: HTTP Requests",
+        "url": "https://laravel.com/php/docs/12.x/requests"
       },
       {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
+        "kind": "official",
+        "title": "Laravel Documentation: HTTP Responses",
+        "url": "https://laravel.com/php/docs/12.x/responses"
+      }
+    ]
+  },
+  "streamed-responses": {
+    "description": "Streamed responses via response()->stream(), streamDownload(), and streamJson() flush chunks incrementally to the client instead of buffering large payloads in memory. They are well suited for large CSV exports, server-sent events, and AI token streaming.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: HTTP Responses",
+        "url": "https://laravel.com/php/docs/12.x/responses"
+      }
+    ]
+  },
+  "retrieving-data-files": {
+    "description": "The Request object provides typed helpers—input(), query(), boolean(), date(), and file()—to extract sanitized user input and uploaded UploadedFile instances safely. Using validated() or safe() ensures only explicitly permitted fields reach your models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: HTTP Requests",
+        "url": "https://laravel.com/php/docs/12.x/requests"
       }
     ]
   },
   "pagination": {
-    "description": "",
+    "description": "Eloquent and the query builder paginate large result sets with paginate(), simplePaginate(), and cursorPaginate(), automatically reading the current page query parameter. Cursor pagination offers consistent performance on deep offsets and frequently updated tables.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Laravel Documentation: Pagination",
+        "url": "https://laravel.com/php/docs/12.x/pagination"
       }
     ]
   },
   "gates": {
-    "description": "",
+    "description": "Gates are closure-based authorization checks registered via Gate::define that determine whether an authenticated user may perform an action unrelated to a specific Eloquent model, such as viewing an admin dashboard. Check them with Gate::allows or Gate::authorize.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
+        "kind": "official",
+        "title": "Laravel Documentation: Authorization",
+        "url": "https://laravel.com/php/docs/12.x/authorization"
       }
     ]
   },
   "policies": {
-    "description": "",
+    "description": "Policies organize model-centric authorization rules—view, create, update, and delete—into dedicated classes auto-discovered by model naming convention. Enforcing policies through $user->can() or middleware keeps permission checks consistent across controllers and Blade views.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
+        "kind": "official",
+        "title": "Laravel Documentation: Authorization",
+        "url": "https://laravel.com/php/docs/12.x/authorization"
+      }
+    ]
+  },
+  "creating-responses": {
+    "description": "Controllers can return strings, Blade views, JSON arrays, or explicit response($content, $status)->header(...) instances to customize HTTP headers, cookies, and caching directives. Response macros let you package repeated API envelope formats cleanly.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
+        "kind": "official",
+        "title": "Laravel Documentation: HTTP Responses",
+        "url": "https://laravel.com/php/docs/12.x/responses"
+      }
+    ]
+  },
+  "forms": {
+    "description": "HTML forms in Laravel include the @csrf directive for cross-site request forgery protection and @method('PUT') or @method('DELETE') spoofing for RESTful updates. Pairing old() input helpers with @error directives preserves user entries when validation fails.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Validation",
+        "url": "https://laravel.com/php/docs/12.x/validation"
+      }
+    ]
+  },
+  "manual-validation": {
+    "description": "When you need custom failure handling instead of automatic redirects, Validator::make() lets you inspect $validator->fails(), add conditional after() hooks, and return tailored responses. This is useful in background jobs, console commands, or non-standard API flows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Validation",
+        "url": "https://laravel.com/php/docs/12.x/validation"
       }
     ]
   },
   "authorization": {
-    "description": "",
+    "description": "Authorization verifies what an already authenticated user is allowed to view or modify, using Laravel's Gates and model Policies. Centralizing permission rules prevents broken access control bugs and keeps authorization testable independently of controllers.",
     "resources": [
       {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "kind": "official",
+        "title": "Laravel Documentation: Authorization",
+        "url": "https://laravel.com/php/docs/12.x/authorization"
       }
     ]
   },
   "logging-debugging": {
-    "description": "",
+    "description": "Combining structured Monolog channels with interactive inspection tools like dd(), dump(), and Telescope lets developers trace slow queries, failed jobs, and unexpected exceptions rapidly. Good instrumentation shortens root-cause analysis in both local and staging environments.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "official",
+        "title": "Laravel Documentation: Logging",
+        "url": "https://laravel.com/php/docs/12.x/logging"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Telescope",
+        "url": "https://laravel.com/php/docs/12.x/telescope"
+      }
+    ]
+  },
+  "error-messages": {
+    "description": "Validation failures automatically flash an $errors MessageBag to the session for web requests or return a 422 JSON payload for API clients. Templates display field-level feedback with @error('field') while custom messages can be tailored in Form Request classes or lang files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Validation",
+        "url": "https://laravel.com/php/docs/12.x/validation"
+      }
+    ]
+  },
+  "with-starter-kits": {
+    "description": "Using Laravel's official starter kits sets up secure session authentication, password hashing, email verification, and password resets out of the box. Teams gain production-ready auth flows immediately while retaining full ownership of the published controllers and views.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Starter Kits",
+        "url": "https://laravel.com/php/docs/12.x/starter-kits"
+      }
+    ]
+  },
+  "validation": {
+    "description": "Laravel validates incoming requests through $request->validate() or dedicated Form Request classes supporting dozens of built-in rules for types, uniqueness, files, and nested arrays. Extracting complex validation into Form Requests keeps controllers lean and reusable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Validation",
+        "url": "https://laravel.com/php/docs/12.x/validation"
       }
     ]
   },
   "manual-authentication": {
-    "description": "",
+    "description": "When starter kits do not fit your login flow, Auth::attempt($credentials) verifies credentials against your configured user provider and starts an authenticated session. Always call $request->session()->regenerate() on login and invalidate() on logout to prevent session fixation.",
     "resources": [
       {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "kind": "official",
+        "title": "Laravel Documentation: Authentication",
+        "url": "https://laravel.com/php/docs/12.x/authentication"
+      }
+    ]
+  },
+  "sanctum": {
+    "description": "Laravel Sanctum provides lightweight authentication for SPAs using first-party session cookies alongside personal access tokens for mobile apps and simple APIs. It avoids full OAuth2 complexity while supporting scoped token abilities and straightforward token revocation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Sanctum",
+        "url": "https://laravel.com/php/docs/12.x/sanctum"
+      }
+    ]
+  },
+  "passport": {
+    "description": "Laravel Passport implements a full OAuth2 server built on League OAuth2 Server for applications that must issue third-party authorization codes, PKCE flows, and machine-to-machine client credentials tokens. Use Passport when external apps authenticate on behalf of your users.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Passport",
+        "url": "https://laravel.com/php/docs/12.x/passport"
       }
     ]
   },
   "authentication": {
-    "description": "",
+    "description": "Laravel's authentication subsystem separates guards (how users are authenticated per request, such as session or token) from providers (how users are loaded from Eloquent or the database). Configuring guards cleanly supports both browser sessions and API clients.",
     "resources": [
       {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "kind": "official",
+        "title": "Laravel Documentation: Authentication",
+        "url": "https://laravel.com/php/docs/12.x/authentication"
       }
     ]
   },
   "encryption-hashing": {
-    "description": "",
+    "description": "Laravel uses OpenSSL AES-256-CBC or AES-256-GCM authenticated encryption via the Crypt facade for reversible secrets and Bcrypt or Argon2 via the Hash facade for one-way password hashing. Never store passwords with reversible encryption or weak hash algorithms.",
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "Laravel Documentation: Hashing",
+        "url": "https://laravel.com/php/docs/12.x/hashing"
       }
     ]
   },
   "error-handling": {
-    "description": "",
+    "description": "Centralized exception handling in bootstrap/app.php controls how uncaught errors are logged, reported to external trackers, and rendered as HTML error pages or JSON responses. Setting APP_DEBUG=false in production ensures stack traces never leak sensitive details.",
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
+        "title": "Laravel Documentation: Error Handling",
+        "url": "https://laravel.com/php/docs/12.x/errors"
       }
     ]
   },
   "handling-exceptions": {
-    "description": "",
+    "description": "Using withExceptions in bootstrap/app.php, you can register custom reportable() callbacks for domain exceptions, throttle noisy error alerts, and customize renderable() responses. Custom exception classes can also define their own report() and render() methods.",
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
+        "title": "Laravel Documentation: Error Handling",
+        "url": "https://laravel.com/php/docs/12.x/errors"
       }
     ]
   },
   "logging-basics": {
-    "description": "",
+    "description": "Laravel wraps Monolog to provide PSR-3 log levels from debug to emergency through the Log facade, writing to single files, daily rotating logs, stderr, or Slack channels. Passing structured context arrays alongside messages makes production logs searchable.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "official",
+        "title": "Laravel Documentation: Logging",
+        "url": "https://laravel.com/php/docs/12.x/logging"
+      }
+    ]
+  },
+  "pest": {
+    "description": "Pest is a modern PHP testing framework built on top of PHPUnit that offers concise closure-based test syntax, fluent expectation APIs, architecture tests, and parallel execution. Laravel supports Pest natively as a first-class option during project scaffolding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pest PHP Official Documentation",
+        "url": "https://pestphp.com/"
+      }
+    ]
+  },
+  "telescope": {
+    "description": "Laravel Telescope is a first-party local debugging assistant that records incoming requests, exceptions, SQL queries, queued jobs, mail, cache hits, and scheduled tasks in a searchable dashboard. Gate or disable it in production to avoid unnecessary database overhead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Telescope",
+        "url": "https://laravel.com/php/docs/12.x/telescope"
+      }
+    ]
+  },
+  "debugbar": {
+    "description": "Laravel Debugbar integrates PHP Debug Bar as a collapsible bottom toolbar during local development, exposing executed SQL queries, route parameters, Blade views, session data, and request timing. Always install it as a dev-only Composer dependency so it never ships to production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Logging",
+        "url": "https://laravel.com/php/docs/12.x/logging"
+      }
+    ]
+  },
+  "message-customization": {
+    "description": "Customizing validation, error, and log messages keeps user-facing feedback clear while enriching backend logs with request IDs or user context via Log::withContext(). Override messages() in Form Requests or edit language files to tailor validation phrasing cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Validation",
+        "url": "https://laravel.com/php/docs/12.x/validation"
+      }
+    ]
+  },
+  "http-exceptions": {
+    "description": "Helper functions like abort(404), abort_if(), and abort_unless() throw HTTP exceptions that Laravel renders into matching status pages such as resources/views/errors/404.blade.php or JSON error responses. Publishing default error views lets you brand 4xx and 5xx pages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Error Handling",
+        "url": "https://laravel.com/php/docs/12.x/errors"
+      }
+    ]
+  },
+  "phpunit": {
+    "description": "PHPUnit is the standard xUnit testing framework for PHP, organizing tests into classes with assertion methods, data providers, and lifecycle hooks configured via phpunit.xml. Laravel extends PHPUnit with HTTP, database, queue, and mail fakes for thorough integration testing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHPUnit Official Documentation",
+        "url": "https://phpunit.de/documentation.html"
+      }
+    ]
+  },
+  "log-stacks-messages": {
+    "description": "Log stack channels combine multiple Monolog drivers—such as daily log files plus Slack alerts for critical errors—into a single logical destination configured in config/logging.php. Adding contextual key-value pairs and shared context keeps distributed logs correlatable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Logging",
+        "url": "https://laravel.com/php/docs/12.x/logging"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Laravel's testing suite makes it straightforward to exercise HTTP routes, Eloquent queries, jobs, and notifications against an isolated test database using RefreshDatabase. Running php artisan test executes suites with clear failure diffs and optional parallel workers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Testing",
+        "url": "https://laravel.com/php/docs/12.x/testing"
+      }
+    ]
+  },
+  "advanced-features": {
+    "description": "Beyond request-response CRUD, production Laravel apps rely on asynchronous queues, domain events, multi-channel notifications, scheduled tasks, and localization. Combining these built-in subsystems keeps web responses fast while handling background workflows reliably.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Queues",
+        "url": "https://laravel.com/php/docs/12.x/queues"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Events",
+        "url": "https://laravel.com/php/docs/12.x/events"
+      }
+    ]
+  },
+  "debugging-basics": {
+    "description": "Everyday Laravel debugging combines quick inspection helpers like dump(), dd(), and logger() with step debugging in Xdebug and query profiling. Verifying SQL bindings with toRawSql() or DB::listen() catches subtle query bugs early.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Error Handling",
+        "url": "https://laravel.com/php/docs/12.x/errors"
+      }
+    ]
+  },
+  "unit-feature-tests": {
+    "description": "Unit tests verify isolated PHP classes and pure logic without booting the full framework, whereas Feature tests boot Laravel to exercise HTTP endpoints, middleware, validation, and database writes end to end. Most Laravel apps rely heavily on Feature tests for high confidence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Testing",
+        "url": "https://laravel.com/php/docs/12.x/testing"
+      }
+    ]
+  },
+  "clis": {
+    "description": "Command-line tooling drives daily Laravel development, from scaffolding classes and running migrations to executing background workers and maintenance scripts. Building custom CLI commands lets teams automate recurring operational tasks with argument parsing and progress bars.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Artisan Console",
+        "url": "https://laravel.com/php/docs/12.x/artisan"
+      }
+    ]
+  },
+  "artisan": {
+    "description": "Artisan is Laravel's built-in CLI for generating models, migrations, controllers, and tests, inspecting routes, clearing caches, and running custom console commands. Custom commands defined in app/Console/Commands or routes/console.php support prompts, tables, and scheduling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Artisan Console",
+        "url": "https://laravel.com/php/docs/12.x/artisan"
+      }
+    ]
+  },
+  "sail": {
+    "description": "Laravel Sail is a lightweight CLI wrapper around Docker Compose that provides containerized PHP, MySQL, PostgreSQL, Redis, and Mailpit services out of the box. It gives teams identical Linux runtime environments without requiring prior Docker authoring experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Sail",
+        "url": "https://laravel.com/php/docs/12.x/sail"
+      }
+    ]
+  },
+  "queues-jobs": {
+    "description": "Queues defer slow tasks—such as sending emails, processing uploads, or calling external APIs—to background worker processes backed by Redis, database tables, or Amazon SQS. Laravel supports job retries, exponential backoff, batching, chaining, and failed-job inspection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Queues",
+        "url": "https://laravel.com/php/docs/12.x/queues"
+      }
+    ]
+  },
+  "code-style": {
+    "description": "Consistent PHP formatting following PSR-12 or Laravel's opinionated preset reduces noisy diffs and makes code reviews focus on behavior rather than whitespace. Automating formatting checks in CI prevents style drift across contributors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Pint",
+        "url": "https://laravel.com/php/docs/12.x/pint"
+      }
+    ]
+  },
+  "pint": {
+    "description": "Laravel Pint is a zero-configuration PHP code style fixer built on PHP-CS-Fixer that enforces Laravel's coding conventions automatically. Developers can customize presets via pint.json and run vendor/bin/pint --test in continuous integration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Pint",
+        "url": "https://laravel.com/php/docs/12.x/pint"
+      }
+    ]
+  },
+  "performance": {
+    "description": "Improving Laravel performance focuses on eliminating N+1 database queries, indexing frequently filtered columns, caching computed reads, offloading heavy work to queues, and enabling PHP OPcache. Measure real bottlenecks before introducing architectural complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Deployment",
+        "url": "https://laravel.com/php/docs/12.x/deployment"
+      }
+    ]
+  },
+  "optimization": {
+    "description": "Running php artisan optimize during deployment caches configuration, routes, events, and Blade views while composer install --optimize-autoloader --no-dev builds a fast classmap. Combining these build steps cuts framework bootstrap latency on every request.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Deployment",
+        "url": "https://laravel.com/php/docs/12.x/deployment"
+      }
+    ]
+  },
+  "health-route": {
+    "description": "Laravel registers a configurable /up health endpoint in bootstrap/app.php that returns HTTP 200 and dispatches a DiagnosingHealth event for load balancers and orchestrators. You can attach listeners to verify database or cache connectivity before marking an instance ready.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Deployment",
+        "url": "https://laravel.com/php/docs/12.x/deployment"
+      }
+    ]
+  },
+  "events-listeners": {
+    "description": "Events and listeners implement a clean observer pattern that decouples core actions—like OrderPlaced—from side effects such as invoicing, analytics, or emails. Listeners can implement ShouldQueue so slow reactions run asynchronously without delaying the user response.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Events",
+        "url": "https://laravel.com/php/docs/12.x/events"
+      }
+    ]
+  },
+  "octane": {
+    "description": "Laravel Octane supercharges application throughput by serving requests through long-lived FrankenPHP, Swoole, or RoadRunner workers that keep the framework booted in memory. Because state persists across requests, code must avoid leaking user data in static properties or singletons.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Octane",
+        "url": "https://laravel.com/php/docs/12.x/octane"
+      }
+    ]
+  },
+  "deployment-options": {
+    "description": "Laravel applications deploy cleanly to managed platforms like Laravel Cloud, provisioned VPS servers managed by Laravel Forge, or containerized Kubernetes and cloud PaaS environments. Selecting a target depends on team size, scaling needs, and infrastructure control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Deployment",
+        "url": "https://laravel.com/php/docs/12.x/deployment"
+      }
+    ]
+  },
+  "notifications": {
+    "description": "Laravel Notifications send short, structured updates across email, database records, SMS, Slack, and broadcast channels from a single Notification class. Queueing notifications and customizing per-channel formatting keeps user alerts reliable and maintainable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Notifications",
+        "url": "https://laravel.com/php/docs/12.x/notifications"
       }
     ]
   },
   "monitoring": {
-    "description": "",
+    "description": "Production monitoring tracks request latency, error rates, slow database queries, queue backlog depth, and server resource utilization continuously. Combining application metrics with uptime checks and structured logs alerts teams before users notice regressions.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "official",
+        "title": "Laravel Documentation: Logging",
+        "url": "https://laravel.com/php/docs/12.x/logging"
+      }
+    ]
+  },
+  "laravel-cloud": {
+    "description": "Laravel Cloud is Laravel's fully managed deployment platform that automates zero-downtime builds, autoscaling compute, managed databases, Redis caches, and custom domains directly from Git repositories. It removes manual server provisioning and Nginx tuning for production apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Deployment",
+        "url": "https://laravel.com/php/docs/12.x/deployment"
+      }
+    ]
+  },
+  "task-schedulling": {
+    "description": "Laravel's task scheduler lets you define recurring Artisan commands, queued jobs, and closures expressively in routes/console.php instead of maintaining scattered server cron entries. A single system cron running php artisan schedule:run every minute executes due tasks with overlap protection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Task Scheduling",
+        "url": "https://laravel.com/php/docs/12.x/scheduling"
+      }
+    ]
+  },
+  "pulse": {
+    "description": "Laravel Pulse is a free, open-source real-time performance dashboard that tracks slow requests, slow SQL queries, queued jobs, cache hit rates, and server CPU or memory usage. It gives teams lightweight production observability without third-party APM lock-in.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Telescope",
+        "url": "https://laravel.com/php/docs/12.x/telescope"
+      }
+    ]
+  },
+  "laravel-forge": {
+    "description": "Laravel Forge provisions and manages production servers on AWS, DigitalOcean, Hetzner, and custom VPS hosts with Nginx, PHP-FPM, SSL certificates, queue daemons, and zero-downtime Git deployments. It gives teams full server ownership without hand-configuring Linux stacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Forge Documentation",
+        "url": "https://laravel.com/forge/docs/introduction"
+      }
+    ]
+  },
+  "localization": {
+    "description": "Laravel localization retrieves translated strings from PHP arrays or JSON files in the lang directory using the __() helper, supporting placeholders and pluralization rules. Setting the active locale via middleware or user preferences enables multi-language interfaces cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Localization",
+        "url": "https://laravel.com/php/docs/12.x/localization"
       }
     ]
   },
   "tools-and-packages": {
-    "description": "",
+    "description": "Laravel's ecosystem combines first-party packages—like Sanctum, Octane, Pint, Sail, and Telescope—with community libraries installed via Composer and auto-discovered through package manifests. Evaluating maintenance health and PHP version support keeps dependencies reliable.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
+        "kind": "official",
+        "title": "Laravel Documentation: Package Development",
+        "url": "https://laravel.com/php/docs/12.x/packages"
+      }
+    ]
+  },
+  "package-management": {
+    "description": "Composer manages PHP library versions, semantic constraints, autoloading, and deterministic lockfiles across local and CI builds. Understanding composer.json scripts, require-dev separation, and Laravel's package auto-discovery keeps builds reproducible and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Composer Official Documentation",
+        "url": "https://getcomposer.org/doc/"
       },
       {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
+        "kind": "official",
+        "title": "Laravel Documentation: Package Development",
+        "url": "https://laravel.com/php/docs/12.x/packages"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "Deploying a Laravel app to production involves configuring PHP-FPM or Octane behind a reverse proxy, disabling debug mode, caching config and routes, running migrations safely, and supervising queue workers. Automated release pipelines ensure repeatable, low-risk rollouts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Deployment",
+        "url": "https://laravel.com/php/docs/12.x/deployment"
+      }
+    ]
+  },
+  "php": {
+    "description": "Deepening core PHP knowledge—strict types, enums, readonly classes, fibers, attributes, and memory management—directly elevates the quality of your Laravel code. Staying current with modern PHP 8.x releases unlocks cleaner patterns and measurable runtime speedups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/index.php"
+      }
+    ]
+  },
+  "visit-the-following-roadmaps-to-keep-learning": {
+    "description": "Once comfortable shipping Laravel applications, continue growing by studying backend architecture, relational database internals, distributed caching, and frontend engineering. Broadening beyond one framework equips you to design resilient end-to-end systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Service Container",
+        "url": "https://laravel.com/php/docs/12.x/container"
+      }
+    ]
+  },
+  "backend": {
+    "description": "Backend engineering expands beyond Laravel into API design, SQL query optimization, caching strategies, message brokers, observability, and security hardening. Applying these fundamentals ensures Laravel services scale cleanly under real production load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Queues",
+        "url": "https://laravel.com/php/docs/12.x/queues"
+      }
+    ]
+  },
+  "full-stack": {
+    "description": "Full-stack development pairs Laravel's server-side APIs, authentication, and persistence with accessible HTML, modern CSS, and interactive JavaScript or Livewire frontends. Owning the full vertical slice accelerates product iteration and improves end-to-end user experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Documentation: Frontend Overview",
+        "url": "https://laravel.com/php/docs/12.x/frontend"
       }
     ]
   }

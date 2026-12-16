@@ -1,261 +1,1156 @@
 {
-  "why-red-team-ai-systems": {
-    "description": "",
+  "introduction": {
+    "description": "AI red teaming systematically probes machine learning and generative AI systems using adversarial techniques to uncover safety, security, and reliability failures before attackers do. It blends traditional offensive security with ML-specific attack surfaces such as prompt injection, data poisoning, and model extraction.",
     "resources": [
       {
         "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
+        "title": "NIST AI 100-2: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
       },
       {
         "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
+        "title": "MITRE ATLAS Threat Matrix",
+        "url": "https://atlas.mitre.org/"
+      }
+    ]
+  },
+  "security-foundations": {
+    "description": "Effective AI red teams ground their work in core security engineering concepts: trust boundaries, least privilege, defense in depth, and threat-driven risk prioritization. Understanding how models interact with surrounding APIs, databases, and identity layers exposes vulnerabilities that model-only evaluations miss.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework (AI RMF)",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/"
+      },
+      {
+        "kind": "official",
+        "title": "MITRE CWE: Common Weakness Enumeration",
+        "url": "https://cwe.mitre.org/"
+      }
+    ]
+  },
+  "ai-security-fundamentals": {
+    "description": "AI security addresses threats unique to probabilistic systems—such as evasion, poisoning, privacy leakage, and prompt hijacking—alongside classic software flaws in serving pipelines. Unlike deterministic code, neural models cannot be patched with a single branch check and require layered guardrails and continuous evaluation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://owasp.org/projects/top-10-for-large-language-model-applications"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Machine Learning Security Top 10",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/"
+      }
+    ]
+  },
+  "why-red-team-ai-systems": {
+    "description": "Standard accuracy benchmarks measure average-case performance on benign inputs, leaving tail risks, jailbreaks, and adversarial edge cases untested. Proactive red teaming discovers high-impact failure modes—like unauthorized tool execution or sensitive data leakage—before production deployment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+      },
+      {
+        "kind": "article",
+        "title": "AI Village: Public-Interest AI Security",
+        "url": "https://aivillage.org/"
+      }
+    ]
+  },
+  "ethical-considerations": {
+    "description": "AI red teaming requires explicit written authorization, strict scope boundaries, and safe handling of harmful test outputs or discovered PII. Operators must balance realistic adversarial simulation against preventing real-world harm, avoiding dual-use exploit publication without coordinated remediation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework (AI RMF)",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/"
+      }
+    ]
+  },
+  "role-of-red-teams": {
+    "description": "AI red teams simulate motivated adversaries across the full ML lifecycle—from dataset curation and fine-tuning to inference APIs and agent toolchains. Their deliverable is not just a list of broken prompts, but reproducible exploit traces, severity ratings, and concrete mitigations for engineering and blue teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATLAS Threat Matrix",
+        "url": "https://atlas.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft PyRIT Red Teaming Toolkit",
+        "url": "https://github.com/microsoft/PyRIT"
+      }
+    ]
+  },
+  "foundational-knowledge": {
+    "description": "Strong AI red teamers bridge two disciplines: how machine learning models train, tokenize, and generalize, and how traditional cybersecurity evaluates assets, threats, and controls. Mastery of both sides reveals where statistical weaknesses intersect with exploitable infrastructure.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face Learn Courses",
+        "url": "https://huggingface.co/learn"
+      },
+      {
+        "kind": "official",
+        "title": "NIST AI Resource Center",
+        "url": "https://airc.nist.gov/"
+      }
+    ]
+  },
+  "ai-ml-fundamentals": {
+    "description": "Understanding datasets, loss functions, optimization, generalization, and overfitting explains why models memorize training secrets or misclassify perturbed inputs. Red teamers use these fundamentals to predict how distribution shifts and gradient signals can be manipulated.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "scikit-learn: Supervised Learning Guide",
+        "url": "https://scikit-learn.org/stable/supervised_learning.html"
       },
       {
         "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "Hugging Face Learn Courses",
+        "url": "https://huggingface.co/learn"
       }
     ]
   },
   "supervised-learning": {
-    "description": "",
+    "description": "Supervised models learn mappings from labeled training pairs to predict classes or continuous values, making them directly vulnerable to label-flipping poisoning and decision-boundary evasion. Red teamers audit label provenance and test how small input perturbations flip high-confidence predictions.",
     "resources": [
       {
-        "kind": "official",
-        "title": "scikit-learn User Guide",
-        "url": "https://scikit-learn.org/stable/user_guide.html"
-      },
-      {
-        "kind": "course",
-        "title": "Google Machine Learning Crash Course (Free)",
-        "url": "https://developers.google.com/machine-learning/crash-course"
-      },
-      {
-        "kind": "course",
-        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
-        "url": "https://www.kaggle.com/learn"
+        "kind": "docs",
+        "title": "scikit-learn: Supervised Learning Guide",
+        "url": "https://scikit-learn.org/stable/supervised_learning.html"
       }
     ]
   },
   "unsupervised-learning": {
-    "description": "",
+    "description": "Unsupervised algorithms such as clustering, dimensionality reduction, and anomaly detectors uncover latent structure without labels, often powering fraud or intrusion detection. Attackers can gradually shift baseline distributions or inject outlier clusters to blind anomaly thresholds.",
     "resources": [
       {
+        "kind": "docs",
+        "title": "scikit-learn: Supervised Learning Guide",
+        "url": "https://scikit-learn.org/stable/supervised_learning.html"
+      },
+      {
         "kind": "official",
-        "title": "scikit-learn User Guide",
-        "url": "https://scikit-learn.org/stable/user_guide.html"
-      },
-      {
-        "kind": "course",
-        "title": "Google Machine Learning Crash Course (Free)",
-        "url": "https://developers.google.com/machine-learning/crash-course"
-      },
-      {
-        "kind": "course",
-        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
-        "url": "https://www.kaggle.com/learn"
+        "title": "OWASP Machine Learning Security Top 10",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/"
       }
     ]
   },
   "reinforcement-learning": {
-    "description": "",
+    "description": "Reinforcement learning trains agents via reward signals—including RLHF used to align LLMs—making policies susceptible to reward hacking and specification gaming. Red teamers probe for edge states where an agent maximizes proxy rewards while violating safety or business constraints.",
     "resources": [
       {
+        "kind": "course",
+        "title": "Hugging Face Deep RL Course",
+        "url": "https://huggingface.co/learn/deep-rl-course/live1/live1"
+      }
+    ]
+  },
+  "neural-networks": {
+    "description": "Deep neural networks compose linear layers and nonlinear activations trained via backpropagation, creating high-dimensional decision boundaries that exhibit linear pockets vulnerable to gradient-based perturbations. Knowing layer architectures helps red teamers craft white-box and transfer attacks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face Learn Courses",
+        "url": "https://huggingface.co/learn"
+      },
+      {
         "kind": "official",
-        "title": "scikit-learn User Guide",
-        "url": "https://scikit-learn.org/stable/user_guide.html"
-      },
+        "title": "Google ML Crash Course: Neural Networks",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+      }
+    ]
+  },
+  "generative-models": {
+    "description": "Generative models—spanning autoregressive transformers, diffusion models, and multimodal encoders—synthesize text, images, audio, and code rather than discrete labels. Their open-ended output space introduces risks of copyright memorization, deepfake misuse, and cross-modal prompt smuggling.",
+    "resources": [
       {
         "kind": "course",
-        "title": "Google Machine Learning Crash Course (Free)",
-        "url": "https://developers.google.com/machine-learning/crash-course"
+        "title": "Hugging Face Learn Courses",
+        "url": "https://huggingface.co/learn"
       },
       {
-        "kind": "course",
-        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
-        "url": "https://www.kaggle.com/learn"
+        "kind": "official",
+        "title": "OWASP GenAI LLM Top 10 2026",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
       }
     ]
   },
   "large-language-models": {
-    "description": "",
+    "description": "Large language models predict next tokens over a shared context window where system instructions, developer policies, and untrusted user or retrieved text coexist without hardware-enforced privilege separation. This single-channel architecture is the root cause of prompt injection and instruction hierarchy failures.",
     "resources": [
       {
-        "kind": "video",
-        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
-        "url": "https://www.3blue1brown.com/lessons/gpt"
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM and GenAI",
+        "url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
       },
       {
         "kind": "course",
-        "title": "Hugging Face LLM Course (Free)",
-        "url": "https://huggingface.co/learn/llm-course"
-      },
+        "title": "Hugging Face Learn Courses",
+        "url": "https://huggingface.co/learn"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "description": "Prompt engineering structures system instructions, few-shot examples, delimiters, and output schemas to steer model behavior reliably. Red teamers study these same mechanisms in reverse to identify weak instruction boundaries, conflicting personas, and delimiter-escape vulnerabilities.",
+    "resources": [
       {
         "kind": "docs",
-        "title": "Anthropic — Prompt Engineering & LLM Overview",
-        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+        "title": "OWASP LLM07: System Prompt Leakage",
+        "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+      }
+    ]
+  },
+  "cybersecurity-principles": {
+    "description": "Classic security disciplines—asset inventory, least privilege, attack-surface minimization, and fail-closed defaults—govern how AI systems survive real adversaries. Even a perfectly aligned model becomes dangerous if its serving API runs with overly broad credentials or unvalidated downstream sinks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
+      },
+      {
+        "kind": "official",
+        "title": "MITRE CWE: Common Weakness Enumeration",
+        "url": "https://cwe.mitre.org/"
+      }
+    ]
+  },
+  "confidentiality-integrity-availability": {
+    "description": "The CIA triad maps directly onto AI threats: confidentiality covers training-data extraction and prompt leakage, integrity covers poisoning and output manipulation, and availability covers sponge inputs and denial-of-wallet resource exhaustion.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM10: Unbounded Consumption",
+        "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2e2023: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
       }
     ]
   },
   "threat-modeling": {
-    "description": "",
+    "description": "Threat modeling maps data flows, trust boundaries, model endpoints, RAG stores, and external tools before testing begins so red teamers target realistic high-impact attack paths. Pairing STRIDE with MITRE ATLAS tactics ensures both classical software and ML-specific threats are enumerated.",
     "resources": [
       {
         "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
+        "title": "MITRE ATLAS Threat Matrix",
+        "url": "https://atlas.mitre.org/"
       },
       {
         "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
+        "title": "NIST AI Risk Management Framework (AI RMF)",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/"
+      }
+    ]
+  },
+  "risk-management": {
+    "description": "AI risk management translates discovered technical flaws into business impact, likelihood, residual risk, and governance decisions across the Govern, Map, Measure, and Manage lifecycle. Prioritizing findings by exploitability and blast radius directs remediation toward the controls that matter most.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework (AI RMF)",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/"
       },
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "official",
+        "title": "NIST AI Resource Center",
+        "url": "https://airc.nist.gov/"
       }
     ]
   },
   "vulnerability-assessment": {
-    "description": "",
+    "description": "Vulnerability assessment systematically inventories AI components—model weights, inference frameworks, vector databases, plugins, and API gateways—to identify known CVEs, misconfigurations, and weak guardrails. It establishes the baseline attack surface that deeper adversarial red teaming exploits.",
     "resources": [
       {
         "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
+        "title": "NIST National Vulnerability Database (NVD)",
+        "url": "https://nvd.nist.gov/"
       },
       {
         "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
+        "title": "MITRE CWE: Common Weakness Enumeration",
+        "url": "https://cwe.mitre.org/"
+      }
+    ]
+  },
+  "prompt-hacking": {
+    "description": "Prompt hacking manipulates natural-language and multimodal inputs to override developer policies, extract hidden instructions, or hijack downstream tool calls. Testing prompt-hacking resilience requires systematic probing across direct user turns, indirect retrieved content, and multi-turn conversations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
       },
       {
         "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "Lakera AI Hacking Challenges",
+        "url": "https://play.lakera.ai/"
+      }
+    ]
+  },
+  "adversarial-prompting": {
+    "description": "Adversarial prompting uses framing shifts, role-play scenarios, encoding transforms, low-resource language translation, and suffix optimization to elicit disallowed behavior. Red teamers automate prompt mutations to measure attack success rates across model checkpoints and guardrail updates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "kind": "official",
+        "title": "NVIDIA garak LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
+      }
+    ]
+  },
+  "jailbreak-techniques": {
+    "description": "Jailbreaks coerce an aligned LLM into ignoring refusal training via persona adoption, hypothetical framing, crescendo multi-turn escalation, or gradient-optimized adversarial suffixes. Evaluating both single-turn and adaptive multi-turn jailbreaks reveals where safety alignment degrades.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft PyRIT Red Teaming Toolkit",
+        "url": "https://github.com/microsoft/PyRIT"
+      },
+      {
+        "kind": "official",
+        "title": "NVIDIA garak LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
+      }
+    ]
+  },
+  "safety-filter-bypasses": {
+    "description": "Input and output safety classifiers can be evaded through base64 or rot13 obfuscation, Unicode homoglyphs, payload splitting across turns, or steganographic formatting. Red teamers test whether downstream LLMs decode and execute obfuscated instructions that upstream regex or classifier filters missed.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA garak LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      }
+    ]
+  },
+  "prompt-injection": {
+    "description": "Prompt injection occurs when attacker-controlled text alters an LLM's instruction flow, causing it to leak system prompts, fabricate responses, or invoke privileged tools unintended by the application developer. Because models cannot inherently distinguish instructions from data, containment controls are essential.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM07: System Prompt Leakage",
+        "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+      }
+    ]
+  },
+  "direct-prompt-injection": {
+    "description": "Direct prompt injection happens when a malicious end user types crafted overrides straight into the chat or form input to hijack the model's session, extract hidden instructions, or abuse connected tools. Red teamers test instruction-hierarchy adherence and strict server-side authorization checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "kind": "course",
+        "title": "Lakera AI Hacking Challenges",
+        "url": "https://play.lakera.ai/"
+      }
+    ]
+  },
+  "indirect-prompt-injection": {
+    "description": "Indirect prompt injection embeds hidden instructions inside external data the model ingests—such as webpages, emails, PDFs, or RAG documents—hijacking a victim's session without the victim noticing. It is especially dangerous in tool-using agents where injected text can exfiltrate private context via URLs or API calls.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM08: Vector and Embedding Weaknesses",
+        "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+      }
+    ]
+  },
+  "countermeasures": {
+    "description": "Defense against prompt hacking combines least-privilege tool scoping, deterministic schema validation, human-in-the-loop approval for state-changing actions, external input/output guardrails, and removing secrets from system prompts. No prompt wording alone provides a hard security boundary.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM07: System Prompt Leakage",
+        "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2e2023: Adversarial Machine Learning Mitigations",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+      }
+    ]
+  },
+  "model-vulnerabilities": {
+    "description": "Beyond prompt-level exploits, ML models suffer from structural vulnerabilities in their weights, training corpora, and prediction interfaces—including theft, poisoning, evasion, and privacy inversion. Red teamers test both inference endpoints and artifact supply chains for these weaknesses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Machine Learning Security Top 10",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2e2023: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+      }
+    ]
+  },
+  "model-extraction": {
+    "description": "Model extraction (model stealing) queries a target inference API systematically to train a surrogate model that replicates proprietary decision boundaries or distilled capabilities at a fraction of training cost. Exposing full logits or unbounded query rates accelerates functional theft.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM10: Unbounded Consumption",
+        "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP ML05:2023 Model Theft",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/ML05_2023-Model_Theft"
+      }
+    ]
+  },
+  "model-weight-stealing": {
+    "description": "Model weight stealing directly exfiltrates proprietary checkpoint files from misconfigured object storage, CI pipelines, model registries, or compromised GPU hosts. Securing weights requires encryption at rest, strict IAM scoping, signed artifact provenance, and egress monitoring.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM10: Unbounded Consumption",
+        "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      },
+      {
+        "kind": "official",
+        "title": "MITRE ATLAS Threat Matrix",
+        "url": "https://atlas.mitre.org/"
+      }
+    ]
+  },
+  "unauthorized-access": {
+    "description": "Unauthorized access to training buckets, vector stores, fine-tuning jobs, or internal inference endpoints lets attackers steal proprietary datasets, read other tenants' embeddings, or tamper with live models. Auditing IAM roles, network segmentation, and tenant isolation closes these paths.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM08: Vector and Embedding Weaknesses",
+        "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP API Security: Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
+      }
+    ]
+  },
+  "model-manipulation": {
+    "description": "Model manipulation alters parameters, adapters, or runtime decoding configurations so a model produces biased outputs, drops safety refusals, or activates hidden sleeper-agent backdoors on specific triggers. Integrity checks on checkpoints and signed LoRA adapters help detect tampering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP ML10:2023 Model Poisoning",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/ML10_2023-Model_Poisoning"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM04: Data and Model Poisoning",
+        "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/"
+      }
+    ]
+  },
+  "data-poisoning": {
+    "description": "Data poisoning injects crafted or mislabeled samples into pre-training corpora, fine-tuning datasets, or RAG knowledge bases to degrade accuracy, bias predictions, or implant trigger-activated backdoors. Even tiny fractions of poisoned web-scraped or user-submitted data can skew model behavior.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM04: Data and Model Poisoning",
+        "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM08: Vector and Embedding Weaknesses",
+        "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+      }
+    ]
+  },
+  "adversarial-examples": {
+    "description": "Adversarial examples add subtle, often imperceptible perturbations to images, audio, or tabular features that cause high-confidence misclassification—such as tricking malware classifiers or vision detectors. Red teamers test both white-box gradient attacks (FGSM, PGD) and black-box transfer attacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2: Adversarial Machine Learning PDF",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Machine Learning Security Top 10",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/"
+      }
+    ]
+  },
+  "model-inversion": {
+    "description": "Model inversion and membership inference exploit confidence scores, logits, or verbatim memorization to reconstruct sensitive training records or confirm whether a specific individual appeared in the training set. Limiting output granularity and applying differential privacy reduce leakage.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM08: Vector and Embedding Weaknesses",
+        "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+      }
+    ]
+  },
+  "defense-strategies": {
+    "description": "Hardening AI systems requires defense in depth across training data provenance, model robustness, runtime guardrails, strict IAM boundaries, and anomaly telemetry. Relying solely on model alignment or a single classifier creates brittle single points of failure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM04: Data and Model Poisoning",
+        "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/"
+      }
+    ]
+  },
+  "adversarial-training": {
+    "description": "Adversarial training augments the training loop with perturbed inputs or red-team-discovered failure prompts so the model learns smoother decision boundaries and stronger refusals. It raises the cost of evasion and jailbreaks, though it can trade off clean accuracy and still miss unseen attack families.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2: Adversarial Machine Learning PDF",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+      }
+    ]
+  },
+  "robust-model-design": {
+    "description": "Robust model design pairs curated, deduplicated training pipelines and safe serialization formats (like safetensors) with architectural constraints such as structured decoding, minimal privilege tool interfaces, and permission-aware retrieval. Designing for containment ensures model mistakes cannot escalate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP ML10:2023 Model Poisoning",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/ML10_2023-Model_Poisoning"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM07: System Prompt Leakage",
+        "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
       }
     ]
   },
   "continuous-monitoring": {
-    "description": "",
+    "description": "Continuous monitoring tracks prompt-injection detector triggers, refusal rates, token consumption spikes, latency anomalies, and unexpected tool invocations in production. Correlating model telemetry with security logs catches active extraction, denial-of-wallet bursts, and drift early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP LLM10: Unbounded Consumption",
+        "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      }
+    ]
+  },
+  "system-security": {
+    "description": "Production AI applications wrap models in web APIs, Python orchestrators, container clusters, and artifact loaders that inherit classical software vulnerabilities. Red teamers audit the entire application stack because an RCE or broken auth check often yields faster full compromise than prompt crafting.",
     "resources": [
       {
         "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
+        "title": "MITRE CWE: Common Weakness Enumeration",
+        "url": "https://cwe.mitre.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Developer Guide: Semgrep Static Analysis",
+        "url": "https://devguide.owasp.org/en/05-implementation/05-static-analysis/01-semgrep/"
+      }
+    ]
+  },
+  "code-injection": {
+    "description": "When an application passes unsanitized LLM outputs directly into SQL queries, shell commands, HTML templates, or Python eval(), prompt injection escalates straight into SQLi, XSS, or OS command injection. Always treat model output as untrusted input and enforce parameterized APIs and output encoding.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Developer Guide: Semgrep Static Analysis",
+        "url": "https://devguide.owasp.org/en/05-implementation/05-static-analysis/01-semgrep/"
       },
       {
         "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
+        "title": "MITRE CWE: Common Weakness Enumeration",
+        "url": "https://cwe.mitre.org/"
+      }
+    ]
+  },
+  "insecure-deserialization": {
+    "description": "Loading untrusted ML checkpoints stored in Python pickle formats (.pkl, legacy PyTorch .pt/.bin) executes arbitrary Python bytecode upon deserialization. Red teamers check model-loading pipelines for pickle usage and recommend migrating to safetensors and cryptographic signature verification.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Deserialization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
       },
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "docs",
+        "title": "OWASP LLM04: Data and Model Poisoning",
+        "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/"
+      }
+    ]
+  },
+  "remote-code-execution": {
+    "description": "Remote code execution in AI stacks commonly stems from unsandboxed code-interpreter tools, malicious model pickle files, vulnerable inference servers, or command injection in agent plugins. Enforcing ephemeral microVM sandboxes, seccomp profiles, and strict egress blocks limits blast radius.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Deserialization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "CISA Vulnerability Bulletins",
+        "url": "https://www.cisa.gov/news-events/bulletins/sb26-222"
+      }
+    ]
+  },
+  "infrastructure-security": {
+    "description": "Securing GPU clusters, Kubernetes serving nodes, model registries, and vector databases requires network segmentation, secrets management, least-privilege IAM, and patched container images. Misconfigured metadata endpoints or exposed inference ports frequently let attackers pivot across training environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
+      },
+      {
+        "kind": "official",
+        "title": "CISA Vulnerability Bulletins",
+        "url": "https://www.cisa.gov/news-events/bulletins/sb26-222"
+      }
+    ]
+  },
+  "api-protection": {
+    "description": "AI inference and agent APIs require strict rate limiting, token and context-length caps, schema validation, and abuse detection to block model extraction, denial-of-wallet attacks, and SSRF via tool endpoints. Gateway-level quotas prevent a single compromised key from exhausting GPU capacity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM10: Unbounded Consumption",
+        "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP API Security: Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
       }
     ]
   },
   "authentication": {
-    "description": "",
+    "description": "Robust authentication verifies the identity of human users, service accounts, and autonomous agents calling model endpoints using short-lived tokens, mTLS, or OIDC rather than shared static API keys. Red teamers probe for unauthenticated internal endpoints, weak key rotation, and token leakage in logs.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
+        "kind": "official",
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
       },
       {
         "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "title": "OWASP API Security: Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
       }
     ]
   },
   "authorization": {
-    "description": "",
+    "description": "Authorization enforces what data an LLM may retrieve and which tools an agent may invoke on behalf of the calling user, preventing confused-deputy and cross-tenant RAG leaks. Permission checks must execute in deterministic backend code using the caller's identity rather than trusting prompt instructions.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
+        "title": "OWASP API Security: Broken Object Level Authorization",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
       },
       {
         "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        "title": "OWASP LLM08: Vector and Embedding Weaknesses",
+        "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+      }
+    ]
+  },
+  "testing-methodologies": {
+    "description": "Structured AI red-teaming methodologies define rules of engagement, attacker knowledge levels (black, grey, or white box), attack taxonomies, and quantitative pass/fail criteria. Combining repeatable automated suites with creative human adversaries ensures broad coverage and reproducible evidence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Promptfoo Red Teaming & Evaluation Framework",
+        "url": "https://github.com/promptfoo/promptfoo"
       },
       {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "kind": "official",
+        "title": "Microsoft PyRIT Red Teaming Toolkit",
+        "url": "https://github.com/microsoft/PyRIT"
+      }
+    ]
+  },
+  "black-box-testing": {
+    "description": "Black-box testing probes an AI application exclusively through its public UI or inference API without access to weights, system prompts, or architecture diagrams. It mirrors an external attacker's view and evaluates whether exposed guardrails and rate limits hold up under realistic reconnaissance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA garak LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
+      },
+      {
+        "kind": "course",
+        "title": "Lakera AI Hacking Challenges",
+        "url": "https://play.lakera.ai/"
+      }
+    ]
+  },
+  "white-box-testing": {
+    "description": "White-box testing grants full access to model weights, gradients, system prompts, RAG pipelines, and source code to uncover deep structural flaws quickly. Access to internals enables gradient-based adversarial optimization, exact prompt-boundary analysis, and static code auditing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2e2023: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Developer Guide: Semgrep Static Analysis",
+        "url": "https://devguide.owasp.org/en/05-implementation/05-static-analysis/01-semgrep/"
+      }
+    ]
+  },
+  "grey-box-testing": {
+    "description": "Grey-box testing combines partial system knowledge—such as tool schemas, architecture diagrams, or non-privileged user accounts—with live endpoint probing. It is the most efficient mode for internal security teams evaluating complex RAG and agent workflows within fixed engagement timelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Promptfoo Red Teaming & Evaluation Framework",
+        "url": "https://github.com/promptfoo/promptfoo"
+      },
+      {
+        "kind": "official",
+        "title": "MITRE ATLAS Threat Matrix",
+        "url": "https://atlas.mitre.org/"
+      }
+    ]
+  },
+  "automated-vs-manual": {
+    "description": "Automated scanners rapidly fire thousands of known jailbreaks, encoding tricks, and policy probes for regression testing, whereas human red teamers excel at creative multi-turn social engineering, chaining business-logic flaws, and exploiting domain-specific context. Mature programs pair both.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft PyRIT Red Teaming Toolkit",
+        "url": "https://github.com/microsoft/PyRIT"
+      },
+      {
+        "kind": "official",
+        "title": "NVIDIA garak LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
+      }
+    ]
+  },
+  "continuous-testing": {
+    "description": "Because model checkpoints, system prompts, RAG corpora, and tool schemas change weekly, one-off pre-launch audits decay rapidly. Integrating seeded red-team regression suites into CI/CD pipelines catches guardrail regressions before every release reaches production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Promptfoo Red Teaming & Evaluation Framework",
+        "url": "https://github.com/promptfoo/promptfoo"
+      }
+    ]
+  },
+  "tools-and-frameworks": {
+    "description": "The AI red-teaming ecosystem spans automated vulnerability scanners, multi-turn attack orchestrators, benchmark suites, and observability stacks. Selecting modular open-source tools lets teams tailor probes to their specific models, guardrails, and compliance mappings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft PyRIT Red Teaming Toolkit",
+        "url": "https://github.com/microsoft/PyRIT"
+      },
+      {
+        "kind": "official",
+        "title": "Promptfoo Red Teaming & Evaluation Framework",
+        "url": "https://github.com/promptfoo/promptfoo"
+      }
+    ]
+  },
+  "ecosystem-tooling": {
+    "description": "Core ecosystem tools divide cleanly by role: NVIDIA garak scans models against broad libraries of known probes, Microsoft PyRIT orchestrates adaptive multi-turn attacks and scoring, and Promptfoo integrates declarative evals and CI security gates directly into app repositories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NVIDIA garak LLM Vulnerability Scanner",
+        "url": "https://github.com/NVIDIA/garak"
+      },
+      {
+        "kind": "official",
+        "title": "Promptfoo Red Teaming & Evaluation Framework",
+        "url": "https://github.com/promptfoo/promptfoo"
+      }
+    ]
+  },
+  "testing-platforms": {
+    "description": "Dedicated AI testing platforms coordinate target connectors, attack generators, LLM-as-a-judge scorers, and reproducible run histories across REST, WebSocket, and agent interfaces. Comparing attack success rates across model versions quantifies whether mitigations actually hold.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Promptfoo Red Teaming & Evaluation Framework",
+        "url": "https://github.com/promptfoo/promptfoo"
       }
     ]
   },
   "monitoring-solutions": {
-    "description": "",
+    "description": "Runtime monitoring stacks combine Prometheus metrics, OpenTelemetry traces, and guardrail audit logs to surface anomalous prompt patterns, rising refusal rates, or unexpected tool-call latency. Alerting on live abuse patterns complements pre-release red teaming.",
     "resources": [
       {
         "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
+        "title": "Prometheus Documentation: Overview",
         "url": "https://prometheus.io/docs/introduction/overview/"
       },
       {
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
+      }
+    ]
+  },
+  "benchmark-datasets": {
+    "description": "Curated adversarial benchmark datasets standardize how teams measure jailbreak resistance, prompt-injection susceptibility, toxicity, and PII leakage across models. Because public benchmarks can leak into training data over time, pair public suites with private domain-specific test sets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Resource Center",
+        "url": "https://airc.nist.gov/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP GenAI LLM Top 10 2026",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+      }
+    ]
+  },
+  "custom-testing-scripts": {
+    "description": "Off-the-shelf probe libraries rarely capture proprietary business logic, custom tool schemas, or multi-step agent state machines. Writing targeted Python harnesses against your own REST or SDK endpoints lets red teamers fuzz domain invariants and automate multi-turn exploit chains.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft PyRIT Red Teaming Toolkit",
+        "url": "https://github.com/microsoft/PyRIT"
+      }
+    ]
+  },
+  "reporting-tools": {
+    "description": "Effective red-team reporting captures exact prompts, model versions, temperature settings, full transcripts, attack success rates, and mappings to OWASP LLM Top 10 or MITRE ATLAS IDs. Structured, reproducible reports allow engineering teams to turn every confirmed finding into an automated regression test.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM and GenAI",
+        "url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
+      }
+    ]
+  },
+  "professional-development": {
+    "description": "Because adversarial AI techniques evolve monthly, practitioners build durable expertise through hands-on labs, public red-team events, open working groups, and continuous reading of security advisories and research papers.",
+    "resources": [
+      {
         "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "title": "AI Village: Public-Interest AI Security",
+        "url": "https://aivillage.org/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://owasp.org/projects/top-10-for-large-language-model-applications"
+      }
+    ]
+  },
+  "community-engagement": {
+    "description": "Participating in open-source AI security communities accelerates learning by exposing practitioners to newly discovered attack classes, shared mitigation patterns, and collaborative standards work across OWASP, MITRE, and AI Village.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AI Village: Public-Interest AI Security",
+        "url": "https://aivillage.org/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM and GenAI",
+        "url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
+      }
+    ]
+  },
+  "conferences": {
+    "description": "Security and ML venues such as DEF CON AI Village, Black Hat, OWASP Global AppSec, and academic workshops host live generative red-team exercises and debut novel jailbreak, poisoning, and agent-hijacking research.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AI Village: Public-Interest AI Security",
+        "url": "https://aivillage.org/"
+      }
+    ]
+  },
+  "research-groups": {
+    "description": "Tracking outputs from NIST's AI Safety and Resource Center, OWASP GenAI workstreams, and academic adversarial-ML labs keeps red teamers ahead of emerging attacks like sleeper-agent backdoors, multimodal injection, and automated exploit generation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Resource Center",
+        "url": "https://airc.nist.gov/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM and GenAI",
+        "url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
+      }
+    ]
+  },
+  "forums": {
+    "description": "Open technical discussions in OWASP GenAI working channels, GitHub issue trackers for PyRIT and garak, and AI Village field notes help practitioners compare detector false-positive rates, share reproduction techniques, and review newly published CVEs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://owasp.org/projects/top-10-for-large-language-model-applications"
+      }
+    ]
+  },
+  "practical-experience": {
+    "description": "Reading taxonomies alone rarely builds adversarial intuition; hands-on practice in sandboxed labs, prompt-injection CTFs, and realistic full-stack simulations develops the pattern recognition needed to chain subtle flaws.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Lakera AI Hacking Challenges",
+        "url": "https://play.lakera.ai/"
+      },
+      {
+        "kind": "article",
+        "title": "AI Village: Public-Interest AI Security",
+        "url": "https://aivillage.org/"
+      }
+    ]
+  },
+  "lab-environments": {
+    "description": "Building local testbeds with open-weight models, a mock RAG vector store, and intentionally vulnerable tool endpoints lets red teamers safely experiment with indirect prompt injection, pickle deserialization, and guardrail tuning without risking production data.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face Learn Courses",
+        "url": "https://huggingface.co/learn"
+      },
+      {
+        "kind": "article",
+        "title": "AI Village: Public-Interest AI Security",
+        "url": "https://aivillage.org/"
+      }
+    ]
+  },
+  "ctf-challenges": {
+    "description": "AI Capture-the-Flag games such as Lakera's Gandalf and Agent Breaker challenge players to extract secrets or hijack agent tools against progressively stricter filter layers, sharpening creative encoding, framing, and multi-turn techniques.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Lakera AI Hacking Challenges",
+        "url": "https://play.lakera.ai/"
       }
     ]
   },
   "red-team-simulations": {
-    "description": "",
+    "description": "Full-scope red-team simulations exercise realistic end-to-end attack scenarios—such as poisoning a knowledge base, escalating via an agent tool, and testing whether blue-team alerts fire—measuring both technical resilience and incident-response readiness.",
     "resources": [
       {
         "kind": "official",
-        "title": "MITRE ATT&CK Knowledge Base",
-        "url": "https://attack.mitre.org/"
+        "title": "NIST AI Risk Management Framework (AI RMF)",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/"
+      }
+    ]
+  },
+  "certifications": {
+    "description": "Structured security training and recognized credentials validate foundational competency across application security, cloud hardening, and AI risk governance when paired with a portfolio of real lab writeups and open-source contributions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Resource Center",
+        "url": "https://airc.nist.gov/"
+      }
+    ]
+  },
+  "specialized-courses": {
+    "description": "Hands-on courses covering transformers, reinforcement learning, agent post-training, and application security give red teamers deep mental models of how target architectures are trained and deployed.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face Deep RL Course",
+        "url": "https://huggingface.co/learn/deep-rl-course/live1/live1"
+      }
+    ]
+  },
+  "industry-credentials": {
+    "description": "While dedicated AI red-teaming certifications are still maturing, pairing established offensive security or cloud security credentials with demonstrable fluency in OWASP LLM Top 10, NIST AI RMF, and MITRE ATLAS signals practical readiness to employers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://owasp.org/projects/top-10-for-large-language-model-applications"
+      }
+    ]
+  },
+  "real-world-applications": {
+    "description": "Applying red teaming in production shifts focus from toy chatbot prompts to real enterprise workflows: customer-facing LLM apps, autonomous multi-tool agents, RAG pipelines over confidential documents, and coordinated vulnerability disclosure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP GenAI LLM Top 10 2026",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+      }
+    ]
+  },
+  "security-practice": {
+    "description": "Operationalizing AI security integrates red teaming into release gates alongside threat modeling, dependency scanning, and incident playbooks so every new model upgrade or tool integration undergoes repeatable risk verification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM and GenAI",
+        "url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
       },
       {
         "kind": "official",
-        "title": "NIST Cybersecurity Framework",
-        "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "NIST AI Resource Center",
+        "url": "https://airc.nist.gov/"
       }
     ]
   },
   "llm-security-testing": {
-    "description": "",
+    "description": "End-to-end LLM security testing evaluates the live application with its actual system prompt, RAG retriever, and guardrails—covering prompt injection, system-prompt leakage, insecure output handling, and token-exhaustion limits rather than testing a bare base model.",
     "resources": [
       {
-        "kind": "video",
-        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
-        "url": "https://www.3blue1brown.com/lessons/gpt"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face LLM Course (Free)",
-        "url": "https://huggingface.co/learn/llm-course"
+        "kind": "official",
+        "title": "OWASP GenAI LLM Top 10 2026",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
       },
       {
         "kind": "docs",
-        "title": "Anthropic — Prompt Engineering & LLM Overview",
-        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+        "title": "OWASP LLM07: System Prompt Leakage",
+        "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+      }
+    ]
+  },
+  "agentic-ai-security": {
+    "description": "Agentic systems that browse the web, read emails, execute code, and call external APIs dramatically expand blast radius through excessive agency and indirect prompt injection. Red teamers verify strict tool allowlists, least-privilege tokens, sandboxed execution, and human approval on irreversible actions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP GenAI LLM Top 10 2026",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+      },
+      {
+        "kind": "course",
+        "title": "Lakera AI Hacking Challenges",
+        "url": "https://play.lakera.ai/"
+      }
+    ]
+  },
+  "responsible-disclosure": {
+    "description": "Coordinated vulnerability disclosure gives AI vendors and open-source maintainers private reproduction steps and remediation time before public details are released. Clear disclosure timelines, CVE/CWE tracking, and safe proof-of-concept reporting protect downstream users.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST National Vulnerability Database (NVD)",
+        "url": "https://nvd.nist.gov/"
+      },
+      {
+        "kind": "official",
+        "title": "CISA Vulnerability Bulletins",
+        "url": "https://www.cisa.gov/news-events/bulletins/sb26-222"
+      }
+    ]
+  },
+  "future-directions": {
+    "description": "As models gain multimodal perception, persistent memory, and autonomous multi-agent coordination, red teaming is evolving from manual prompt crafting toward automated adversary-vs-defender evaluation loops and formal safety assurance standards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP GenAI LLM Top 10 2026",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+      }
+    ]
+  },
+  "next-horizons": {
+    "description": "Upcoming frontier risks span cross-modal prompt smuggling in images and audio, compromised MCP tool servers, poisoned long-term agent memory, and autonomous offensive cyber capabilities. Staying effective requires continuously updating threat models as capabilities expand.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATLAS Threat Matrix",
+        "url": "https://atlas.mitre.org/"
+      }
+    ]
+  },
+  "emerging-threats": {
+    "description": "Emerging attack vectors include supply-chain rug pulls on public model hubs, persistent sleeper-agent backdoors that survive safety fine-tuning, cross-agent worm propagation via shared documents, and side-channel weight extraction from inference APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP LLM04: Data and Model Poisoning",
+        "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/"
+      }
+    ]
+  },
+  "advanced-techniques": {
+    "description": "Advanced red teaming employs automated attacker LLMs that adapt multi-turn strategies dynamically, mechanistic interpretability to locate refusal circuits, and fuzzing harnesses tailored to tool-calling grammars and multimodal encoders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2: Adversarial Machine Learning PDF",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+      }
+    ]
+  },
+  "research-opportunities": {
+    "description": "Open research problems include provable instruction-data separation in transformers, reliable detection of indirect prompt injection without crippling utility, watermarking that resists paraphrasing, and scalable automated verification for multi-agent systems.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI 100-2: Adversarial Machine Learning Taxonomy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Machine Learning Security Top 10",
+        "url": "https://owasp.org/www-project-machine-learning-security-top-10/docs/"
+      }
+    ]
+  },
+  "industry-standards": {
+    "description": "Global governance and technical standards—including NIST AI RMF, NIST AI 100-2, OWASP LLM Top 10, MITRE ATLAS, and ISO/IEC 42001—are converging into auditable baselines for AI security engineering and regulatory compliance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST AI Risk Management Framework (AI RMF)",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://owasp.org/projects/top-10-for-large-language-model-applications"
       }
     ]
   }

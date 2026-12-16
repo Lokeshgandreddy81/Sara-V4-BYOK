@@ -1,161 +1,1321 @@
 {
-  "ci-cd-integration": {
-    "description": "",
+  "introduction": {
+    "description": "Terraform lets teams define, preview, and provision cloud and on-premises infrastructure using human-readable configuration files. Its core workflow follows write, plan, and apply stages so engineers can review exact API changes before modifying production environments. Learning its fundamentals establishes how declarative code, provider plugins, and state files fit together.",
     "resources": [
       {
         "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
+        "title": "What is Terraform?",
+        "url": "https://developer.hashicorp.com/terraform/intro"
       },
       {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        "kind": "docs",
+        "title": "Terraform Documentation",
+        "url": "https://developer.hashicorp.com/terraform/docs"
+      }
+    ]
+  },
+  "what-is-terraform": {
+    "description": "Terraform is an infrastructure as code tool created by HashiCorp that manages resource lifecycles across cloud providers, SaaS APIs, and private data centers. You describe the desired end state in HCL files, and Terraform builds a dependency graph to create, update, or destroy objects in the right order. Unlike vendor-specific templates, a single workflow spans AWS, Azure, Google Cloud, and hundreds of external services.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Terraform?",
+        "url": "https://developer.hashicorp.com/terraform/intro"
+      }
+    ]
+  },
+  "usecases-and-benefits": {
+    "description": "Teams adopt Terraform for multi-cloud provisioning, self-service developer environments, Kubernetes cluster bootstrapping, and repeatable disaster recovery setups. Declarative configurations stored in version control enable peer review, automated drift detection, and consistent staging-to-production parity. Teams must still manage shared state carefully to avoid concurrent write conflicts or unintended resource replacements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Use Cases",
+        "url": "https://developer.hashicorp.com/terraform/intro/use-cases"
+      }
+    ]
+  },
+  "installing-terraform": {
+    "description": "Terraform ships as a single compiled binary distributed through package managers like Homebrew, apt, Chocolatey, or direct zip downloads from HashiCorp releases. Running terraform version confirms the active binary on your PATH, while version managers like tfenv or asdf help switch releases across repositories. Pinning required_version inside a terraform block prevents teammates from accidentally upgrading shared state files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Install Terraform",
+        "url": "https://developer.hashicorp.com/terraform/install"
+      }
+    ]
+  },
+  "cac-vs-iac": {
+    "description": "Infrastructure as Code tools like Terraform provision underlying cloud resources such as VPCs, load balancers, and virtual machines, whereas Configuration as Code tools like Ansible or Chef configure software and packages inside existing servers. Terraform favors immutable infrastructure by replacing instances rather than mutating them in place. Many production stacks pair Terraform for resource provisioning with Packer images or CaC tools for operating system setup.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform vs. Other Software",
+        "url": "https://developer.hashicorp.com/terraform/intro/vs"
+      },
+      {
+        "kind": "official",
+        "title": "What is Infrastructure as Code?",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+      }
+    ]
+  },
+  "project-initialization": {
+    "description": "Running terraform init prepares a working directory by downloading required provider plugins, fetching referenced child modules, and configuring the state backend. Initialization also generates or verifies the .terraform.lock.hcl dependency lock file so every teammate and CI runner installs identical provider binaries. Whenever you change backend settings or add a new module source, you must re-run terraform init.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: init",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+      },
+      {
+        "kind": "docs",
+        "title": "Dependency Lock File",
+        "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+      }
+    ]
+  },
+  "providers": {
+    "description": "Providers are plugins that translate Terraform resource and data source blocks into concrete upstream API calls for platforms such as AWS, GCP, GitHub, or Cloudflare. Each provider exposes its own schema of supported resource types, arguments, and authentication mechanisms. Because providers are versioned independently from Terraform core, teams can adopt new cloud features without upgrading the CLI.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Providers Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/providers"
+      }
+    ]
+  },
+  "terraform-registry": {
+    "description": "The public Terraform Registry hosts official, partner, and community providers alongside reusable modules that Terraform can download automatically during initialization. Provider addresses follow a hostname/namespace/type format, defaulting to registry.terraform.io when the hostname is omitted. Organizations with internal compliance rules can also publish approved modules and plugins in a private registry.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Registry",
+        "url": "https://registry.terraform.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Provider Requirements",
+        "url": "https://developer.hashicorp.com/terraform/language/providers/requirements"
+      }
+    ]
+  },
+  "configuring-providers": {
+    "description": "A provider block configures plugin-level settings such as target cloud region, endpoint URLs, default tags, or assumed IAM roles. You can define multiple configurations for the same provider by adding an alias argument, which is essential for multi-region or multi-account deployments. Avoid hardcoding credentials in provider blocks and instead rely on environment variables, OIDC tokens, or shared credential files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Provider Configuration",
+        "url": "https://developer.hashicorp.com/terraform/language/providers/configuration"
+      }
+    ]
+  },
+  "versions": {
+    "description": "Version constraints inside the terraform required_providers block control which provider releases Terraform may install, using operators such as ~> for pessimistic minor or patch pinning. Terraform records exact resolved hashes in .terraform.lock.hcl, which should be committed to version control for reproducible builds. Running terraform init -upgrade refreshes the lock file within your declared version bounds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Version Constraints",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/version-constraints"
+      },
+      {
+        "kind": "docs",
+        "title": "Dependency Lock File",
+        "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+      }
+    ]
+  },
+  "hashicorp-config-language-hcl": {
+    "description": "HashiCorp Configuration Language (HCL) is the declarative domain-specific language used in .tf files to describe infrastructure resources, inputs, expressions, and outputs. It balances human readability with structured machine parsing and supports an equivalent .tf.json representation for programmatic generation. Mastering HCL blocks, expressions, and built-in functions prevents brittle copy-pasted configurations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configuration Language Overview",
+        "url": "https://developer.hashicorp.com/terraform/language"
+      }
+    ]
+  },
+  "what-is-infrastructure-as-code": {
+    "description": "Infrastructure as Code manages compute, networking, and storage through versioned source files rather than manual console clicks or ad-hoc shell scripts. Storing infrastructure definitions alongside application code brings automated testing, code review, and full audit history to cloud operations. Teams eliminate snowflake environments by recreating identical stacks reliably from the same declarative source.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is Infrastructure as Code with Terraform?",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+      }
+    ]
+  },
+  "what-is-hcl": {
+    "description": "HCL is a configuration syntax designed by HashiCorp for tools like Terraform, Packer, and Nomad that combines block-structured declarations with rich expression evaluation. It supports string interpolation, conditionals, for expressions, and built-in functions while remaining easier to read and comment than raw JSON or verbose YAML. Terraform evaluates HCL declaratively, so file order and block order do not dictate execution sequence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Syntax Configuration Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/syntax/configuration"
+      },
+      {
+        "kind": "docs",
+        "title": "HCL GitHub Repository",
+        "url": "https://github.com/hashicorp/hcl"
+      }
+    ]
+  },
+  "basic-syntax": {
+    "description": "HCL configurations are composed of blocks, arguments, identifiers, and expressions organized across one or more .tf files in a directory. A block starts with a type such as resource or variable, followed by zero or more labels and a curly-brace body containing key-value arguments or nested blocks. Terraform supports single-line hash or double-slash comments as well as multi-line block comments, and merges all .tf files in a module directory together before evaluation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Configuration Syntax",
+        "url": "https://developer.hashicorp.com/terraform/language/syntax/configuration"
+      },
+      {
+        "kind": "docs",
+        "title": "Expressions Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions"
+      }
+    ]
+  },
+  "resources": {
+    "description": "Each resource block declares one or more real-world infrastructure objects such as an S3 bucket, DNS record, or virtual network. A block specifies a provider-defined resource type and a local name that combine into a unique address like aws_vpc.main within the module. Attributes exported by one resource can be referenced by others to pass IDs and establish implicit ordering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Resources Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/resources/syntax"
+      }
+    ]
+  },
+  "resource-behavior": {
+    "description": "During a plan, Terraform compares each resource block against prior state and the live remote API to decide whether to create, update in place, destroy and recreate, or destroy the object. Provider schemas mark certain immutable arguments as ForceNew, meaning any change to them triggers full replacement instead of an in-place patch. Understanding this diff behavior helps teams avoid unexpected downtime on stateful services like databases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Resource Behavior",
+        "url": "https://developer.hashicorp.com/terraform/language/resources/behavior"
+      }
+    ]
+  },
+  "resource-lifecycle": {
+    "description": "Every managed resource moves through creation, ongoing in-place updates, replacement when immutable fields change, and eventual destruction when removed from code. Terraform evaluates dependencies across the graph so upstream resources are created first and destroyed last. Customizing lifecycle rules lets you enforce zero-downtime replacement or block accidental deletion of critical assets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The lifecycle Meta-Argument",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+      },
+      {
+        "kind": "docs",
+        "title": "Resource Behavior",
+        "url": "https://developer.hashicorp.com/terraform/language/resources/behavior"
+      }
+    ]
+  },
+  "resource-meta-arguments": {
+    "description": "Resource meta-arguments are language-level controls supported across all resource types regardless of the underlying provider. They allow you to declare explicit ordering with depends_on, scale instances via count or for_each, select an aliased provider, and tune replacement safety with lifecycle blocks. Because meta-arguments alter resource addressing and graph edges, changing them after initial deployment often requires careful state refactoring.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Meta-Arguments Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments"
+      }
+    ]
+  },
+  "meta-arguments": {
+    "description": "Terraform provides built-in meta-arguments that apply uniformly to resource blocks and many module or data blocks, separate from provider-specific settings. They standardize how configurations express multiplicity, cross-region provider routing, explicit dependency edges, and lifecycle hooks. Combining meta-arguments cleanly keeps modules concise while preventing hidden ordering bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Meta-Arguments Reference",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments"
+      }
+    ]
+  },
+  "depends-on": {
+    "description": "The depends_on meta-argument accepts a list of resource or module references to declare hidden dependencies that Terraform cannot infer from attribute expressions. Common examples include waiting for an IAM role policy attachment to propagate before launching an EC2 instance that calls AWS APIs on boot. Use depends_on sparingly because it forces more conservative plans and can cause unnecessary known-after-apply cascades.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The depends_on Meta-Argument",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on"
+      }
+    ]
+  },
+  "count": {
+    "description": "Setting count to a whole number inside a resource or module block creates that many indexed instances addressed as resource.name[0], resource.name[1], and so on. Setting count with a conditional expression based on a boolean variable lets you toggle optional resources on or off. Avoid count for lists where items may be removed from the middle, because shifting integer indices forces Terraform to destroy and recreate subsequent instances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The count Meta-Argument",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
+      }
+    ]
+  },
+  "for-each": {
+    "description": "The for_each meta-argument iterates over a map or set of strings, creating one resource or module instance per key exposed through each.key and each.value. Because state addresses instances by stable string keys rather than list positions, adding or removing one entry leaves sibling instances untouched. All keys in for_each must be known at plan time rather than derived from uncreated resource attributes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The for_each Meta-Argument",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+      }
+    ]
+  },
+  "provider": {
+    "description": "The provider meta-argument overrides Terraform's default provider selection so a specific resource uses an aliased provider configuration such as aws.west. This pattern lets a single root configuration replicate S3 buckets, peer VPCs, or manage failover DNS records across multiple regions or cloud accounts. Child modules receive aliased providers through the providers map argument in the calling module block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Meta-Arguments: provider",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/providers"
+      }
+    ]
+  },
+  "lifecycle": {
+    "description": "A nested lifecycle block customizes resource changes using create_before_destroy, prevent_destroy, ignore_changes, and replace_triggered_by. Use create_before_destroy for zero-downtime swaps and ignore_changes to skip autoscaler-managed fields. Keep in mind that prevent_destroy only blocks deletion while the resource block remains in your configuration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The lifecycle Meta-Argument",
+        "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+      }
+    ]
+  },
+  "variables": {
+    "description": "Variables parameterize Terraform modules so the same codebase can deploy dev, staging, and production stacks without editing resource definitions. Terraform distinguishes between input variables supplied by callers, local values computed internally, and output values exposed after apply. Organizing variables cleanly with explicit types, defaults, and descriptions makes modules predictable and self-documenting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Input Variables",
+        "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+      }
+    ]
+  },
+  "input-variables": {
+    "description": "Declaring a variable block defines a named parameter referenced throughout the module as var.name, optionally specifying a type, default value, description, and sensitive flag. Root modules accept values through CLI -var flags, .tfvars files, or environment variables, while child modules receive them as arguments in the calling module block. Omitting a default makes the variable required so Terraform prompts or fails fast when a caller forgets to pass it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Input Variables Reference",
+        "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+      }
+    ]
+  },
+  "type-constraints": {
+    "description": "The type argument in a variable block enforces primitive types like string, number, and bool as well as collection and structural types such as list(string), map(number), set(string), and typed object schemas. Terraform supports optional() attributes with default values inside object schemas so module authors can evolve interfaces without breaking callers. Strong type constraints catch misconfigured inputs during plan time instead of failing midway through provider API calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Type Constraints",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/types"
+      }
+    ]
+  },
+  "environment-variables": {
+    "description": "Terraform automatically reads input variables from shell environment variables prefixed with TF_VAR_ followed by the exact variable name, such as TF_VAR_region=us-east-1. This mechanism is widely used in CI pipelines and local shells to inject credentials or per-environment overrides without writing secrets to disk. Terraform also honors CLI behavior variables like TF_LOG for debug tracing and TF_CLI_ARGS for default command flags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Environment Variables",
+        "url": "https://developer.hashicorp.com/terraform/cli/config/environment-variables"
+      },
+      {
+        "kind": "docs",
+        "title": "Input Variables Precedence",
+        "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+      }
+    ]
+  },
+  "variable-definition-file": {
+    "description": "Variable definition files ending in .tfvars or .tfvars.json assign concrete values to root module input variables using simple key-value syntax. Terraform auto-loads terraform.tfvars and any *.auto.tfvars files automatically, while custom environment files like prod.tfvars are passed explicitly via -var-file=prod.tfvars. Keep secret values out of committed .tfvars files and follow Terraform's precedence order when combining files with -var flags.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Variable Definitions (.tfvars) Files",
+        "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+      }
+    ]
+  },
+  "validation-rules": {
+    "description": "Nested validation blocks inside a variable declaration evaluate a boolean condition expression and return a custom error_message when an input violates business or naming rules. You can enforce CIDR formats, allowed AWS instance families, or tag length limits using built-in functions like regex or contains. Running checks at variable evaluation time gives callers clear, actionable feedback before any cloud API request executes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Custom Validation Rules",
+        "url": "https://developer.hashicorp.com/terraform/language/values/variables#custom-validation-rules"
+      },
+      {
+        "kind": "docs",
+        "title": "Custom Conditions Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/custom-conditions"
+      }
+    ]
+  },
+  "local-values": {
+    "description": "A locals block assigns short internal names to computed expressions so you can reference local.common_tags or local.subnet_map across a module without duplicating logic. Unlike input variables, locals cannot be overridden directly by callers and are scoped strictly to the module where they are declared. Overusing locals for trivial one-off values can obscure data flow, so reserve them for shared naming conventions, merged tag maps, or complex transformations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Local Values",
+        "url": "https://developer.hashicorp.com/terraform/language/values/locals"
+      }
+    ]
+  },
+  "outputs": {
+    "description": "Output values expose computed resource attributes such as VPC IDs, load balancer DNS names, or IAM role ARNs after a module runs. Child modules use outputs to return selected data to parent modules, while root modules print outputs to the CLI and store them in state for downstream automation. Carefully curating outputs keeps module interfaces stable even when internal resource structures change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Output Values",
+        "url": "https://developer.hashicorp.com/terraform/language/values/outputs"
+      }
+    ]
+  },
+  "output-syntax": {
+    "description": "An output block declares a label and a required value argument holding any valid HCL expression, alongside optional description, sensitive, depends_on, and precondition arguments. Parent configurations access child module outputs through module.name.output_name, whereas operators inspect root outputs using terraform output. Adding clear descriptions documents what each exported attribute represents for teammates and registry consumers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Output Values Syntax",
+        "url": "https://developer.hashicorp.com/terraform/language/values/outputs"
+      }
+    ]
+  },
+  "sensitive-outputs": {
+    "description": "Setting sensitive = true on an output block suppresses its value from terminal plan, apply, and terraform output logs to reduce accidental credential leaks in CI consoles. Terraform requires sensitive = true whenever an output expression derives from a sensitive variable or resource attribute. Keep in mind that marking an output sensitive does not encrypt or omit the value from the state file itself, so state storage must still be encrypted and access-controlled.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sensitive Output Values",
+        "url": "https://developer.hashicorp.com/terraform/language/values/outputs#sensitive-suppressing-values-in-cli-output"
+      },
+      {
+        "kind": "docs",
+        "title": "Sensitive Data in State",
+        "url": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+      }
+    ]
+  },
+  "preconditions": {
+    "description": "Precondition blocks inside output, resource, or data blocks verify assumptions about inputs or upstream attributes before Terraform evaluates the object or exports a value. Each precondition defines a boolean condition and a human-readable error_message, stopping execution early if invariants like encryption flags or expected AMI architectures are violated. Unlike variable validation, preconditions can reference data sources and other resources in the same module.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Custom Conditions: Preconditions and Postconditions",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/custom-conditions"
+      }
+    ]
+  },
+  "format-validate": {
+    "description": "Formatting and static validation catch syntax mistakes, inconsistent indentation, and provider-specific misconfigurations before you ever touch cloud credentials. Combining built-in commands like terraform fmt and terraform validate with linters such as TFLint creates fast feedback loops in pre-commit hooks and pull request checks. Running these checks first keeps code reviews focused on architectural impact rather than style nitpicks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: fmt",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/fmt"
+      },
+      {
+        "kind": "official",
+        "title": "Command: validate",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+      }
+    ]
+  },
+  "terraform-fmt": {
+    "description": "The terraform fmt command rewrites .tf and .tfvars files into HashiCorp's canonical style, aligning equals signs, normalizing indentation, and standardizing block spacing. Passing -recursive formats nested module directories in one pass, while -check -diff fails with a non-zero exit code in CI pipelines whenever unformatted files are committed. Running fmt automatically on save keeps git diffs clean and readable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: fmt",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/fmt"
+      }
+    ]
+  },
+  "terraform-validate": {
+    "description": "Running terraform validate parses configuration files and verifies internal consistency, including HCL syntax, attribute names, type compatibility, and valid references. It runs offline without accessing remote state or cloud APIs, though it requires terraform init to have installed provider schemas first. Because validate cannot detect runtime API limits or invalid cloud region names, it complements rather than replaces terraform plan.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: validate",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+      }
+    ]
+  },
+  "tflint": {
+    "description": "TFLint is a pluggable static analysis linter for Terraform that catches provider-specific errors, deprecated syntax, unused declarations, and naming violations that terraform validate misses. Through cloud rulesets such as tflint-ruleset-aws or tflint-ruleset-azurerm, it flags invalid instance types, unsupported regions, and insecure defaults before plan time. Teams configure rules in a .tflint.hcl file and run tflint --recursive in CI.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TFLint GitHub Repository",
+        "url": "https://github.com/terraform-linters/tflint"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "Deploying with Terraform follows a two-step preview and execution loop where Terraform reconciles desired HCL configuration against real cloud infrastructure tracked in state. Generating an execution plan first lets engineers inspect creations, in-place modifications, and destructive replacements before approving any API calls. Saving plan artifacts between review and apply prevents race conditions in shared environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Core Terraform Workflow",
+        "url": "https://developer.hashicorp.com/terraform/intro/core-workflow"
+      }
+    ]
+  },
+  "terraform-plan": {
+    "description": "The terraform plan command refreshes state against live provider APIs, compares current objects with your configuration, and prints a color-coded diff of proposed actions without making changes. Passing -out=tfplan serializes the exact execution plan to a binary file so a later apply executes only the reviewed operations. Flags such as -refresh-only help detect out-of-band console drift safely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: plan",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+      }
+    ]
+  },
+  "terraform-apply": {
+    "description": "Running terraform apply executes the actions proposed in a plan, calling provider APIs in dependency order and updating the state file as each resource finishes. You can pass a saved plan file like terraform apply tfplan to skip interactive confirmation while guaranteeing exact parity with the reviewed diff. Avoid using -auto-approve in interactive production terminals because an unnoticed replacement can cause immediate downtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: apply",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+      }
+    ]
+  },
+  "inspect-modify-state": {
+    "description": "Terraform provides dedicated CLI subcommands to inspect tracked resources, visualize dependency edges, and perform controlled state surgery without editing JSON by hand. Direct manual edits to terraform.tfstate risk corrupting serial numbers, lineage IDs, or resource schemas. Using built-in inspection and state commands ensures safe locking, backup snapshots, and compatibility across Terraform upgrades.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Inspecting State",
+        "url": "https://developer.hashicorp.com/terraform/cli/state/inspect"
+      },
+      {
+        "kind": "docs",
+        "title": "Command: state",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state"
+      }
+    ]
+  },
+  "graph": {
+    "description": "The terraform graph command outputs a visual representation of your configuration's dependency graph or a saved execution plan in Graphviz DOT format. Piping the output to dot -Tsvg produces diagrams that reveal hidden dependency chains, cycle errors, and why certain resources serialize instead of running in parallel. For large root modules, filtering or inspecting module-level graphs keeps the diagram readable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: graph",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/graph"
+      }
+    ]
+  },
+  "list": {
+    "description": "Running terraform state list prints the address of every resource instance currently tracked in the active state file, including module prefixes and count or for_each indices. You can pass address filters such as module.network to narrow large state listings when preparing targeted operations or refactoring moves. It is a fast read-only check before running terraform state show, mv, or rm.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: state list",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state/list"
+      }
+    ]
+  },
+  "output": {
+    "description": "The terraform output command reads root module output values from the current state snapshot without querying remote cloud APIs. Passing -raw prints unquoted strings suitable for shell scripts, while -json emits structured data that tools like jq or Ansible can consume cleanly. Sensitive outputs are redacted in default terminal output unless explicitly requested by name with -raw or -json.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: output",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/output"
+      }
+    ]
+  },
+  "clean-up": {
+    "description": "Tearing down ephemeral sandboxes, feature-branch preview stacks, and test environments prevents idle cloud bills and lingering IAM permissions. Terraform tracks every provisioned object in state so clean-up removes resources in reverse dependency order rather than leaving orphaned subnets or security groups behind. Always review the destroy plan first, especially when shared buckets or databases live in the same workspace.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: destroy",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/destroy"
+      }
+    ]
+  },
+  "terraform-destroy": {
+    "description": "The terraform destroy command is a convenience alias for terraform apply -destroy that tears down all remote objects managed by the current configuration and state. Previewing deletions first with terraform plan -destroy verifies which resources will be removed and whether any prevent_destroy lifecycle rules will block teardown. In long-lived production workspaces, teams typically remove individual resource blocks and run normal apply rather than invoking terraform destroy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: destroy",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/destroy"
+      }
+    ]
+  },
+  "state": {
+    "description": "Terraform state is a JSON snapshot that maps resource addresses in your HCL configuration to real-world object IDs, metadata, and cached attributes in remote APIs. Without state, Terraform could not determine which cloud resources it owns, track inter-resource dependencies for deletions, or compute incremental updates efficiently. Because state contains sensitive attributes and drives destructive actions, protecting its integrity and confidentiality is critical.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/state"
+      },
+      {
+        "kind": "docs",
+        "title": "Purpose of Terraform State",
+        "url": "https://developer.hashicorp.com/terraform/language/state/purpose"
+      }
+    ]
+  },
+  "remote-state": {
+    "description": "Storing state in a remote backend such as Amazon S3, Azure Blob Storage, GCS, or HCP Terraform keeps a single authoritative snapshot accessible to every team member and CI runner. Remote backends eliminate the risk of stale local terraform.tfstate files, support encryption at rest, and enable automated state locking. Other configurations can read exported root outputs via the terraform_remote_state data source, though loosely coupled outputs or parameter stores are often cleaner.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Remote State",
+        "url": "https://developer.hashicorp.com/terraform/language/state/remote"
+      },
+      {
+        "kind": "docs",
+        "title": "Backend Configuration",
+        "url": "https://developer.hashicorp.com/terraform/language/backend"
+      }
+    ]
+  },
+  "state-locking": {
+    "description": "State locking prevents two engineers or concurrent CI jobs from writing to the same state file simultaneously and corrupting infrastructure tracking. Backends that support locking, such as S3 with native lockfiles or DynamoDB, GCS, Azure Storage, and HCP Terraform, acquire a lock automatically during plan and apply operations. If a process crashes and leaves a stale lock behind, operators can inspect the lock ID and release it carefully after verifying no run is active.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State Locking",
+        "url": "https://developer.hashicorp.com/terraform/language/state/locking"
+      }
+    ]
+  },
+  "import-existing-resources": {
+    "description": "Importing brings manually created or legacy cloud resources under Terraform management without destroying and recreating them. Modern Terraform supports declarative import blocks that preview imports during terraform plan and can even generate starter HCL via terraform plan -generate-config-out, alongside the legacy terraform import CLI command. After importing, run a clean plan to verify zero unintended attribute diffs before applying.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Import Resources Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/import"
+      },
+      {
+        "kind": "docs",
+        "title": "State: Import Existing Resources",
+        "url": "https://developer.hashicorp.com/terraform/language/state/import"
+      }
+    ]
+  },
+  "splitting-state-files": {
+    "description": "Breaking a monolithic state file into smaller, domain-aligned states such as networking, data stores, and application services limits blast radius and speeds up plan refreshes. Each independent root module gets its own backend key so routine app deployments cannot accidentally touch core VPC routing or production databases. Cross-stack values can be shared through read-only data sources, SSM or Secret Manager parameters, or remote state outputs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Remote State and State Isolation",
+        "url": "https://developer.hashicorp.com/terraform/language/state/remote"
+      },
+      {
+        "kind": "docs",
+        "title": "Manage Similar Resources and Workspaces",
+        "url": "https://developer.hashicorp.com/terraform/language/state/workspaces"
+      }
+    ]
+  },
+  "versioning": {
+    "description": "Enabling object versioning on your remote state storage bucket preserves historical snapshots every time Terraform writes a state update. If a bad apply, accidental state rm, or corrupted push occurs, you can inspect and restore a known-good previous version directly from S3, GCS, or HCP Terraform state history. Pair bucket versioning with lifecycle retention rules and restricted delete permissions to safeguard recovery points.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "S3 Backend Configuration",
+        "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+      },
+      {
+        "kind": "docs",
+        "title": "State Storage Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/state"
+      }
+    ]
+  },
+  "sensitive-data": {
+    "description": "Terraform state files store full resource attributes in plain JSON, which frequently includes database passwords, TLS private keys, and API tokens even when variables or outputs are marked sensitive. Never commit terraform.tfstate or .tfstate.backup files to Git; instead store state in an encrypted remote backend with strict IAM access controls and audit logging. Newer Terraform releases also offer ephemeral resources and write-only arguments to keep certain secrets out of state altogether.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sensitive Data in State",
+        "url": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+      }
+    ]
+  },
+  "best-practices-for-state": {
+    "description": "Production Terraform teams store state remotely with encryption at rest, versioning enabled, and state locking enforced so local machines never hold the source of truth. Avoid direct JSON editing, isolate environments into separate state files, and prefer declarative moved or removed blocks over imperative CLI state mutations so changes go through pull request review. Regular drift checks and least-privilege backend IAM policies protect state from unauthorized reads or writes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "State Overview and Guidance",
+        "url": "https://developer.hashicorp.com/terraform/language/state"
+      },
+      {
+        "kind": "docs",
+        "title": "Refactoring Configuration",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+      }
+    ]
+  },
+  "basic-advanced-commands": {
+    "description": "Beyond init, plan, and apply, Terraform's state subcommands let operators list, inspect, relocate, forget, pull, push, and repair provider mappings inside state snapshots. Knowing when to use declarative HCL refactoring blocks like moved and import versus imperative state CLI commands keeps production changes auditable. Always back up state or rely on versioned remote storage before running mutating state commands.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: state",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state"
+      }
+    ]
+  },
+  "replace-option-in-apply": {
+    "description": "Passing -replace=ADDRESS to terraform plan or terraform apply forces Terraform to destroy and recreate a specific resource instance even when its configuration has not changed. It supersedes the deprecated terraform taint command because the replacement is visible inside a standard plan review instead of mutating state beforehand. Engineers use -replace to recover degraded compute instances or re-trigger bootstrap actions cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Planning Options: -replace",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/plan#replace-address"
+      },
+      {
+        "kind": "docs",
+        "title": "Command: taint (Deprecated)",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/taint"
+      }
+    ]
+  },
+  "show": {
+    "description": "Running terraform show renders a human-readable dump of the current state file or a saved binary plan file, while terraform state show ADDRESS inspects all attributes of one specific tracked resource. Adding -json outputs a structured representation suitable for policy checks, compliance audits, or custom reporting scripts. Note that terraform show reveals sensitive values from state, so handle its output carefully in shared CI logs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: show",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/show"
+      },
+      {
+        "kind": "official",
+        "title": "Command: state show",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state/show"
+      }
+    ]
+  },
+  "rm": {
+    "description": "The terraform state rm command detaches one or more resource instances from state without deleting the actual infrastructure in the cloud provider. It is useful when handing a resource over to another workspace or decommissioning Terraform management while keeping the live object running. Remember to remove the matching resource block from your HCL files or use a declarative removed block, otherwise the next apply will attempt to create a duplicate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: state rm",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state/rm"
+      }
+    ]
+  },
+  "mv": {
+    "description": "The terraform state mv command renames a resource or moves it into or out of a module in state so Terraform updates its tracking address without destroying the live object. For refactoring within the same configuration, declarative moved blocks are usually preferable because teammates review them in Git and CI applies them automatically. Still, terraform state mv remains handy for emergency fixes or moving objects between separate local state files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: state mv",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state/mv"
+      },
+      {
+        "kind": "docs",
+        "title": "Refactoring with moved Blocks",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+      }
+    ]
+  },
+  "state-pull-push": {
+    "description": "Running terraform state pull downloads the latest remote state snapshot to stdout for read-only inspection or emergency backup, while terraform state push uploads a local state file to the configured remote backend. Terraform refuses a push if the lineage mismatches or the serial number is not higher unless you pass -force, which can overwrite teammates' changes. Treat state push as a last-resort disaster recovery tool rather than a routine workflow.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: state pull",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state/pull"
+      },
+      {
+        "kind": "official",
+        "title": "Command: state push",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state/push"
+      }
+    ]
+  },
+  "state-replace-provider": {
+    "description": "The terraform state replace-provider command rewrites the fully qualified provider source address stored in state for resources whose provider moved to a new namespace or registry host. It is commonly needed when migrating from legacy implicit provider names, forks, or custom internal registries to a new publisher address without recreating infrastructure. Always back up state and verify the plan reports zero changes immediately afterward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: state replace-provider",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/state/replace-provider"
+      }
+    ]
+  },
+  "state-force-unlock": {
+    "description": "Running terraform force-unlock LOCK_ID manually clears a stuck state lock when an earlier CLI session or CI runner terminated abruptly without releasing it. Before forcing an unlock, confirm that no other team member or automation pipeline is actively running terraform apply against that backend. Passing the wrong lock ID is rejected as a safeguard, but unlocking during an active write can severely corrupt state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: force-unlock",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/force-unlock"
+      }
+    ]
+  },
+  "modules": {
+    "description": "A Terraform module is a self-contained directory of .tf files that packages related resources, variables, and outputs into a reusable infrastructure component. Modules let platform teams encode security defaults, tagging conventions, and networking patterns once and call them consistently across projects. Good modules expose concise, opinionated interfaces rather than thinly wrapping a single resource with dozens of pass-through variables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Modules Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/modules"
+      }
+    ]
+  },
+  "root-vs-child-modules": {
+    "description": "Every Terraform working directory where you run CLI commands is the root module, while any module invoked via a module block is a child module. Root modules define backend configuration, provider credentials, and environment-specific values, whereas child modules remain portable and inherit or receive providers explicitly from their caller. Keeping provider blocks out of child modules avoids state corruption when modules are destroyed or iterated with for_each.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module Composition and Structure",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/structure"
+      },
+      {
+        "kind": "docs",
+        "title": "Providers Within Modules",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/providers"
+      }
+    ]
+  },
+  "published-modules-usage": {
+    "description": "Calling a module from the public or private Terraform Registry requires setting source to its registry address and pinning a version constraint inside the module block. Registry sources support semantic versioning, automated documentation, and verified publisher badges, while Git URLs can also be pinned to immutable tags or commit SHAs. Always audit third-party modules for IAM permissions and pin versions so upstream breaking changes never surprise production plans.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module Sources",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/sources"
+      }
+    ]
+  },
+  "creating-local-modules": {
+    "description": "Local modules live in subdirectories of the same repository and are referenced with relative paths such as source = ./modules/vpc. Standard structure places resource definitions in main.tf, inputs in variables.tf, exported attributes in outputs.tf, and provider constraints in versions.tf. Because local modules share the same Git history as their caller, they are ideal for organizing a project before extracting stable components into a versioned registry.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Creating Modules",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop"
+      },
+      {
+        "kind": "docs",
+        "title": "Standard Module Structure",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/structure"
+      }
+    ]
+  },
+  "inputs-outputs": {
+    "description": "Child modules communicate strictly through declared variable blocks for inputs and output blocks for return values, creating clear boundaries between components. Callers pass arguments inside the module block and wire downstream resources using expressions like module.network.private_subnet_ids. Designing minimal, strongly typed inputs and stable outputs lets internal module implementations evolve without forcing changes in every consuming stack.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Calling a Child Module",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/syntax"
+      }
+    ]
+  },
+  "modules-best-practices": {
+    "description": "Effective Terraform modules stay shallow in nesting depth, group resources that share a lifecycle, and avoid hardcoding provider or backend blocks inside child directories. Document every variable and output, enforce minimum required_providers constraints, and use moved blocks when refactoring internal resource addresses so consumers upgrade without downtime. Favor flat module composition where the root module passes outputs between sibling modules instead of deeply nested chains.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Module Composition",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/composition"
+      },
+      {
+        "kind": "docs",
+        "title": "Standard Module Structure",
+        "url": "https://developer.hashicorp.com/terraform/language/modules/develop/structure"
+      }
+    ]
+  },
+  "provisioners": {
+    "description": "Provisioners execute scripts or copy files on local or remote machines during resource creation or destruction to model actions outside a provider's native API. Because Terraform cannot inspect or track side effects performed inside arbitrary shell scripts, provisioners break declarative drift detection and often make applies brittle. HashiCorp recommends treating provisioners strictly as a last resort when cloud-init, Packer images, or native provider resources cannot solve the task.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Provisioners",
+        "url": "https://developer.hashicorp.com/terraform/language/provisioners"
+      }
+    ]
+  },
+  "when-to-use": {
+    "description": "Use provisioners only when no declarative provider resource, cloud-init user_data script, container image, or configuration management agent can achieve the required bootstrapping. Provisioners require network reachability and SSH or WinRM credentials from the Terraform runner, which complicates private VPC deployments and CI security. Before adding a provisioner block, check whether pre-baked Packer AMIs or cloud-native SSM/startup scripts provide a cleaner, idempotent alternative.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Provisioners Overview and Alternatives",
+        "url": "https://developer.hashicorp.com/terraform/language/provisioners"
+      }
+    ]
+  },
+  "creation-destroy-time": {
+    "description": "By default, a provisioner runs once immediately after its parent resource is created, and a failure taints the resource so the next apply recreates it unless on_failure = continue is set. Adding when = destroy runs the provisioner before Terraform destroys the resource, which is useful for draining nodes or unregistering agents cleanly. Destroy-time provisioners should be idempotent and cannot run if create_before_destroy is enabled on the resource.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Creation-Time and Destroy-Time Provisioners",
+        "url": "https://developer.hashicorp.com/terraform/language/provisioners"
+      }
+    ]
+  },
+  "file-provisioner": {
+    "description": "The file provisioner copies local files or directories from the machine running Terraform onto a newly created remote host over SSH or WinRM using a connection block. You can supply either a source path on disk or inline content rendered via templatefile, along with a destination path on the target instance. Large binaries or secrets should generally be fetched from S3, artifact registries, or a secrets manager instead of pushed through the file provisioner.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Provisioners: file",
+        "url": "https://developer.hashicorp.com/terraform/language/provisioners"
+      }
+    ]
+  },
+  "local-exec-provisioner": {
+    "description": "The local-exec provisioner runs a shell command on the machine executing Terraform rather than on the remote resource, often to invoke CLI tools, trigger webhooks, or write inventory files. You can configure command, working_dir, interpreter, and environment arguments, and reference resource attributes through self.id or self.public_ip. Because it depends on local binaries installed on the runner, pipelines can fail inconsistently across developer laptops and CI containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Provisioners: local-exec",
+        "url": "https://developer.hashicorp.com/terraform/language/provisioners"
+      }
+    ]
+  },
+  "remote-exec-provisioner": {
+    "description": "The remote-exec provisioner connects to a newly provisioned server over SSH or WinRM via a connection block to execute inline commands, a single script, or a list of scripts. It is typically used for last-mile bootstrapping when cloud-init is unavailable, though opening inbound SSH ports to CI runners introduces security and firewall friction. Ensure the remote user has write access to the temporary script path and avoid embedding static passwords in connection blocks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Provisioners: remote-exec",
+        "url": "https://developer.hashicorp.com/terraform/language/provisioners"
+      }
+    ]
+  },
+  "custom-provisioners": {
+    "description": "Terraform historically allowed external third-party provisioner plugins placed in the local plugins directory, though HashiCorp strongly discourages custom provisioners in favor of full provider resources or actions. Third-party provisioner plugins are not distributed through the Terraform Registry and create maintenance burdens across CI environments. Modern configurations achieve custom side effects more reliably with terraform_data resources, provider plugins, or external automation pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The terraform_data Managed Resource Type",
+        "url": "https://developer.hashicorp.com/terraform/language/resources/terraform-data"
+      }
+    ]
+  },
+  "data-sources": {
+    "description": "A data block performs a read-only query against a provider API to fetch information about existing resources managed outside the current Terraform state, such as the latest Ubuntu AMI or a shared corporate VPC. Terraform reads data sources during the plan phase whenever their arguments are known, or defers reading until apply if they depend on uncreated resources. Using data sources decouples stacks cleanly without duplicating resource ownership across state files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Data Sources",
+        "url": "https://developer.hashicorp.com/terraform/language/data-sources"
+      }
+    ]
+  },
+  "template-files": {
+    "description": "The built-in templatefile(path, vars) function reads an external template file such as a cloud-init script, IAM policy JSON, or Kubernetes manifest and renders it with interpolated variables, loops, and conditionals. It replaces the deprecated template_file data source and evaluates cleanly during configuration parsing without requiring an extra provider. Keep templates concise and use jsonencode or yamlencode inside templates to avoid broken escaping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "templatefile Function",
+        "url": "https://developer.hashicorp.com/terraform/language/functions/templatefile"
+      },
+      {
+        "kind": "docs",
+        "title": "Strings and Templates",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/strings"
+      }
+    ]
+  },
+  "workspaces": {
+    "description": "CLI workspaces let one working directory manage multiple named state files via terraform workspace new, select, and list, exposed as terraform.workspace. They suit short-lived feature branches or dev sandboxes, but sharing one backend across prod and non-prod increases blast radius. Unlike CLI workspaces, HCP Terraform workspaces provide isolated execution, variables, and RBAC.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Workspaces",
+        "url": "https://developer.hashicorp.com/terraform/language/state/workspaces"
+      },
+      {
+        "kind": "docs",
+        "title": "Command: workspace",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/workspace"
+      }
+    ]
+  },
+  "ci-cd-integration": {
+    "description": "Automating Terraform in CI/CD pipelines runs formatting, validation, static security scans, and terraform plan on every pull request so reviewers inspect exact infrastructure diffs before merge. Applying changes automatically or through gated approvals on the main branch eliminates manual laptop runs and enforces consistent audit logs. Pipelines should use short-lived OIDC cloud credentials, concurrency locks per state, and saved plan files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Running Terraform in Automation",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform"
       }
     ]
   },
   "github-actions": {
-    "description": "",
+    "description": "GitHub Actions workflows commonly use hashicorp/setup-terraform to install a pinned CLI version, run fmt and validate checks, and post terraform plan diffs directly as pull request comments. Combining GitHub OIDC tokens with AWS, Azure, or GCP IAM roles removes long-lived static secrets from repository settings. Protecting production deployments with GitHub Environments adds manual reviewer approvals and concurrency groups that prevent overlapping applies.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
         "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "official",
+        "title": "Automate Terraform with GitHub Actions",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/automation/github-actions"
       }
     ]
   },
   "circle-ci": {
-    "description": "",
+    "description": "CircleCI pipelines orchestrate Terraform stages across reusable orbs or Docker executors running official HashiCorp images, persisting saved plan files between jobs with persist_to_workspace. Teams typically run plan on feature branches and attach a type: approval hold job before triggering terraform apply on the default branch. Using CircleCI contexts and OIDC identity tokens scopes cloud credentials cleanly per environment.",
     "resources": [
       {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        "kind": "docs",
+        "title": "CircleCI Documentation",
+        "url": "https://circleci.com/docs/"
       }
     ]
   },
   "gitlab-ci": {
-    "description": "",
+    "description": "GitLab CI/CD integrates tightly with Terraform through managed HTTP state backends, merge request plan widgets, and native OIDC ID tokens for cloud authentication. A .gitlab-ci.yml pipeline can run validate and plan jobs automatically on merge requests, store the plan artifact, and expose a manual apply job on protected branches. Using resource_group settings in GitLab CI prevents concurrent pipeline runs from racing on the same state.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
-      },
-      {
         "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
+        "title": "GitLab CI/CD Documentation",
+        "url": "https://docs.gitlab.com/ee/ci/"
       }
     ]
   },
   "jenkins": {
-    "description": "",
+    "description": "Jenkins declarative pipelines in a Jenkinsfile execute Terraform stages inside pinned container agents, archiving plan artifacts and using an input step to pause for human sign-off before apply. Credentials bindings inject short-lived tokens or service principal secrets into environment variables without echoing them into console logs. Teams should configure disableConcurrentBuilds() per workspace branch so simultaneous builds never collide on state locks.",
     "resources": [
       {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
-      },
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        "kind": "docs",
+        "title": "Jenkins User Documentation",
+        "url": "https://www.jenkins.io/doc/"
       }
     ]
   },
   "testing": {
-    "description": "",
+    "description": "Testing Terraform code verifies that modules produce valid plans, enforce security invariants, and provision working cloud resources without breaking existing consumers. A layered strategy combines fast static checks and plan-time assertions with native terraform test suites and ephemeral cloud integration runs. Always isolate test runs in dedicated sandbox accounts with automated cleanup so failed tests never leak billable resources.",
     "resources": [
       {
         "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
+        "title": "Tests Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/tests"
       },
       {
-        "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        "kind": "official",
+        "title": "Command: test",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/test"
       }
     ]
   },
   "unit-testing": {
-    "description": "",
+    "description": "Unit tests in Terraform validate module logic, variable validations, local transformations, and planned resource attributes quickly without creating real cloud infrastructure. Using terraform test with command = plan and mock_provider or override_resource blocks in .tftest.hcl files lets teams verify conditions and expect_failures offline in seconds. Because mocked tests do not call live provider APIs, they cannot catch real cloud quota limits or IAM permission errors.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
+        "title": "Tests: Provider Mocking",
+        "url": "https://developer.hashicorp.com/terraform/language/tests/mocking"
       },
       {
         "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
+        "title": "Tests Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/tests"
+      }
+    ]
+  },
+  "contract-testing": {
+    "description": "Contract testing ensures a Terraform module honors its promised input types, output schemas, naming formats, and resource invariants so downstream consumers can upgrade safely. Authors encode these guarantees with variable validation blocks, resource preconditions and postconditions, check blocks, and assert blocks in .tftest.hcl files. Catching breaking interface changes before publishing a new module version prevents cascading failures across consumer repositories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Custom Conditions",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/custom-conditions"
       },
       {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "kind": "official",
+        "title": "Checks Block Reference",
+        "url": "https://developer.hashicorp.com/terraform/language/checks"
       }
     ]
   },
   "integration-testing": {
-    "description": "",
+    "description": "Integration testing provisions real infrastructure in an isolated sandbox account using terraform test run blocks with command = apply or Go-based frameworks like Terratest. Tests verify that cloud APIs accept the configuration, resources wire together properly, and exported outputs match expected live behavior, then automatically destroy everything on completion. Running integration tests on pull requests or nightly schedules balances confidence against cloud costs and execution time.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
+        "title": "Tests Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/tests"
       },
       {
-        "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "kind": "docs",
+        "title": "Terratest Documentation",
+        "url": "https://terratest.gruntwork.io/"
       }
     ]
   },
   "end-to-end-testing": {
-    "description": "",
+    "description": "End-to-end testing deploys a full multi-module stack such as networking, compute, database, and ingress together and probes live application behavior via HTTP requests, DNS checks, or smoke scripts. Unlike isolated module tests, end-to-end suites confirm cross-stack wiring, security group rules, IAM policies, and TLS certificates work under realistic traffic. Because full-stack runs are slower and costlier, teams typically run them in staging pipelines or before major platform releases.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
+        "title": "Tests Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/tests"
+      },
+      {
+        "kind": "docs",
+        "title": "Terratest Documentation",
+        "url": "https://terratest.gruntwork.io/"
+      }
+    ]
+  },
+  "testing-modules": {
+    "description": "Reusable modules should bundle a tests/ directory containing .tftest.hcl files covering default configurations, edge-case variable combinations, expected validation failures, and real apply-and-destroy scenarios. Native terraform test automatically provisions any helper setup modules, evaluates assert blocks against live or mocked outputs, and tears down test resources in reverse order. Running module test suites in CI before tagging a semantic release keeps internal registries trustworthy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: test",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/test"
       },
       {
         "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
+        "title": "Tests: Provider Mocking",
+        "url": "https://developer.hashicorp.com/terraform/language/tests/mocking"
+      }
+    ]
+  },
+  "scaling-terraform": {
+    "description": "As organizations grow from one repository to dozens of teams and thousands of cloud resources, monolithic configurations become slow to plan, risky to apply, and hard to govern. Scaling Terraform requires decomposing large state files, standardizing versioned modules, automating CI/CD workflows, and enforcing cost and security guardrails early. Tools like Terragrunt, Infracost, policy engines, and HCP Terraform help coordinate changes safely across many accounts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Recommended Practices",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices"
+      }
+    ]
+  },
+  "splitting-large-state": {
+    "description": "Large state files holding hundreds or thousands of resources cause slow refresh cycles, frequent API rate-limit errors, and wide blast radii where one typo can disrupt unrelated services. Splitting state along architectural boundaries such as network foundation, shared data layer, and per-service compute stacks keeps plans fast and ownership clear. Coordinate cross-layer dependencies through read-only data sources or versioned outputs rather than tightly coupled monoliths.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Refactoring and State Decomposition",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices/part1"
+      }
+    ]
+  },
+  "parallelism": {
+    "description": "Terraform traverses its resource dependency graph concurrently, defaulting to up to 10 simultaneous provider operations during plan, apply, and destroy. You can tune this concurrency with the -parallelism=n flag, raising it to speed up large independent batches or lowering it when cloud APIs return throttling errors. Keep in mind that resources linked by implicit references or depends_on still serialize regardless of the parallelism limit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apply Options: -parallelism",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/apply#parallelism-n"
+      }
+    ]
+  },
+  "deployment-workflow": {
+    "description": "A scalable deployment workflow promotes immutable, versioned module releases through dev, staging, and production directories or workspaces using Git pull requests and automated CI runs. Separating plan review from apply execution gives teams visibility into cost estimates, policy checks, and security findings before merging. Standardizing directory layouts and branch promotion rules reduces drift and makes onboarding new engineers straightforward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Evolving Your Infrastructure with Terraform",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices/part2"
+      }
+    ]
+  },
+  "terragrunt": {
+    "description": "Terragrunt is a thin orchestration wrapper around Terraform and OpenTofu that keeps backend configurations, provider blocks, and multi-environment variable hierarchies DRY across dozens of stacks. Using terragrunt.hcl files, teams inherit shared root settings, declare cross-stack dependency blocks, and execute ordered runs across modules with terragrunt run-all. While it reduces boilerplate at scale, it adds an extra abstraction layer and learning curve that every contributor must maintain.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Terragrunt Documentation",
+        "url": "https://terragrunt.gruntwork.io/docs/"
       },
       {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "kind": "docs",
+        "title": "Terragrunt GitHub Repository",
+        "url": "https://github.com/gruntwork-io/terragrunt"
+      }
+    ]
+  },
+  "infracost": {
+    "description": "Infracost analyzes Terraform HCL or plan JSON files to estimate monthly cloud spending and posts line-by-line cost diffs directly onto pull requests before infrastructure is provisioned. It integrates with AWS, Azure, and Google Cloud pricing APIs and supports usage files for metered resources like data transfer or serverless invocations. Adding cost visibility to code reviews helps engineers catch oversized instances or accidental NAT gateway charges early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Infracost Documentation",
+        "url": "https://www.infracost.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Infracost GitHub Repository",
+        "url": "https://github.com/infracost/infracost"
+      }
+    ]
+  },
+  "secret-management": {
+    "description": "Hardcoding API keys, passwords, or private certificates inside .tf or .tfvars files exposes credentials in Git history and CI logs. Instead, inject runtime credentials via OIDC workload identity or short-lived tokens from HashiCorp Vault, AWS Secrets Manager, or GCP Secret Manager, and use ephemeral resources with write-only arguments where supported to avoid persisting secrets in state. Always encrypt remote state backends with KMS keys and restrict read access strictly to authorized automation roles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Manage Sensitive Data in State",
+        "url": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+      },
+      {
+        "kind": "official",
+        "title": "Inject Secrets into Terraform Using Vault",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/secrets/secrets-vault"
+      }
+    ]
+  },
+  "compliance-sentinel": {
+    "description": "Policy-as-code frameworks like HashiCorp Sentinel and Open Policy Agent (OPA) evaluate Terraform plan JSON against organizational rules between the plan and apply stages. Teams write policies to block unencrypted storage buckets, restrict allowed cloud regions, enforce mandatory cost-center tags, or require approved instance types. Configuring advisory versus hard-mandatory enforcement levels lets platform teams roll out new compliance guardrails gradually without halting delivery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Policy Enforcement Overview",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement"
+      }
+    ]
+  },
+  "trivy": {
+    "description": "Trivy is an open-source security scanner from Aqua Security that inspects Terraform HCL files and plan JSON for cloud misconfigurations alongside container, filesystem, and secret scanning. Running trivy config against a repository evaluates built-in policies (incorporating former tfsec checks) and custom Rego rules to flag public buckets, open security groups, or missing encryption. Its single binary and fast execution make it easy to wire into pre-commit hooks and CI gates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Trivy GitHub Repository",
+        "url": "https://github.com/aquasecurity/trivy"
+      },
+      {
+        "kind": "docs",
+        "title": "Trivy Misconfiguration Scanning",
+        "url": "https://aquasecurity.github.io/trivy/latest/docs/scanner/misconfiguration/"
+      }
+    ]
+  },
+  "kics": {
+    "description": "KICS (Keeping Infrastructure as Code Secure) is an open-source static analysis tool maintained by Checkmarx that scans Terraform, CloudFormation, Kubernetes, and Docker files for security vulnerabilities and compliance issues. It ships with thousands of Rego-based queries categorized by severity and exports SARIF, JSON, or HTML reports for CI code-scanning dashboards. Teams can suppress justified findings inline or author custom queries for internal security standards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "KICS Documentation",
+        "url": "https://docs.kics.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "KICS GitHub Repository",
+        "url": "https://github.com/Checkmarx/kics"
+      }
+    ]
+  },
+  "security": {
+    "description": "Securing Terraform pipelines spans static configuration scanning, least-privilege IAM roles for runners, encrypted remote state, and runtime policy enforcement on generated plans. Shifting security checks left into pull requests prevents public S3 buckets, wildcard IAM policies, and exposed database ports from ever reaching cloud accounts. Combining static analyzers like Checkov or Trivy with plan-time policy engines provides defense in depth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Policy Enforcement Overview",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement"
+      },
+      {
+        "kind": "docs",
+        "title": "Sensitive Data in State",
+        "url": "https://developer.hashicorp.com/terraform/language/state/sensitive-data"
+      }
+    ]
+  },
+  "terrascan": {
+    "description": "Terrascan is an open-source static code analyzer originally developed by Accurics and Tenable that evaluates Terraform HCL and plan files against hundreds of Rego policies mapped to CIS, PCI-DSS, and HIPAA benchmarks. It can run as a CLI tool in CI pipelines, as a pre-commit hook, or as a server validating IaC payloads before deployment. Custom policies allow security teams to extend built-in checks with organization-specific resource rules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Terrascan GitHub Repository",
+        "url": "https://github.com/tenable/terrascan"
+      }
+    ]
+  },
+  "checkov": {
+    "description": "Checkov is an open-source Python-based static analysis tool from Bridgecrew/Prisma Cloud that scans Terraform files and plan JSON using graph-based context to detect misconfigurations across related resources. Unlike simple single-block linters, its graph checks can verify relationships such as whether an S3 bucket has an attached encryption or public-access-block resource. Teams run checkov against Terraform directories in CI, export SARIF reports, and author custom Python or YAML policies.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Checkov Documentation",
+        "url": "https://www.checkov.io/"
+      },
+      {
+        "kind": "docs",
+        "title": "Checkov GitHub Repository",
+        "url": "https://github.com/bridgecrewio/checkov"
+      }
+    ]
+  },
+  "hcp": {
+    "description": "HCP Terraform (formerly Terraform Cloud) is HashiCorp's managed control plane that executes Terraform runs remotely, stores versioned encrypted state, and provides a web UI for team collaboration. It replaces DIY CI scripts and self-managed S3 backends with built-in locking, variable sets, private module registries, and policy enforcement. Organizations can run it as a SaaS platform or self-host Terraform Enterprise for strict data residency requirements.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HCP Terraform Documentation",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs"
+      }
+    ]
+  },
+  "what-and-when-to-use-hcp": {
+    "description": "Choose HCP Terraform when multiple engineers or teams need centralized remote state, consistent execution environments, RBAC approvals, and drift detection without building custom CI orchestration from scratch. Solo developers or teams already standardized on mature GitHub Actions or GitLab CI pipelines may prefer open-source backends to avoid per-resource SaaS pricing and vendor lock-in. Team size, compliance needs, and private agent requirements clarify whether a managed platform pays off.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "HCP Terraform Overview",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs"
+      }
+    ]
+  },
+  "enterprise-features": {
+    "description": "Paid HCP Terraform tiers and self-hosted Terraform Enterprise add SSO and SCIM user provisioning, fine-grained team RBAC, Sentinel and OPA policy sets, audit logging, drift detection, and self-hosted private agents for isolated networks. Organizations running regulated workloads use these capabilities to enforce separation of duties between plan reviewers and production approvers. Private registries and no-code modules also enable curated self-service for application teams.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Teams and Governance in HCP Terraform",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/teams"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Enterprise Documentation",
+        "url": "https://developer.hashicorp.com/terraform/enterprise"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Authenticating with HCP Terraform uses user, team, or organization API tokens stored locally via terraform login in credentials.tfrc.json or injected into CI pipelines as TF_TOKEN_app_terraform_io. For cloud provider authentication during remote runs, HCP Terraform supports dynamic provider credentials via OIDC so workspaces assume short-lived AWS, Azure, or GCP roles instead of storing static keys. Rotating tokens and scoping team tokens to specific workspaces minimizes credential exposure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Command: login",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/login"
+      },
+      {
+        "kind": "official",
+        "title": "Dynamic Provider Credentials",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/dynamic-provider-credentials"
+      }
+    ]
+  },
+  "vcs-integration": {
+    "description": "Connecting an HCP Terraform workspace to GitHub, GitLab, Bitbucket, or Azure DevOps automatically triggers speculative plans on pull requests and queues apply runs when changes merge into the tracked branch. You can scope triggers to specific subdirectories or file patterns in monorepos so unrelated commits do not launch noisy runs. VCS-driven workflows keep Git as the single source of truth while surfacing plan statuses directly in pull request checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "VCS Integration in HCP Terraform",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/vcs"
+      }
+    ]
+  },
+  "run-tasks": {
+    "description": "Run tasks integrate third-party external services directly into HCP Terraform run stages at pre-plan, post-plan, pre-apply, or post-apply via authenticated webhook payloads. Teams use run tasks to embed tools like Infracost, Snyk, Wiz, or custom CMDB checks directly into the workspace UI without maintaining separate CI glue. Each task can be configured as advisory to warn reviewers or mandatory to halt the run if a check fails.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Run Tasks in HCP Terraform",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/run-tasks"
       }
     ]
   }

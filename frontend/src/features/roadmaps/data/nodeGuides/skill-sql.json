@@ -2648,5 +2648,30 @@
         "url": "https://learn.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes"
       }
     ]
+  },
+  "ordering-pagination": {
+    "description": "SQL tables have no inherent row order, so deterministic paging requires an ORDER BY clause with a unique tie-breaker column and explicit NULLS FIRST or NULLS LAST behavior. LIMIT and OFFSET work for small datasets, while keyset pagination (WHERE (created_at, id) < ($1, $2) LIMIT 20) stays fast on deep pages and prevents skipped or duplicate rows during concurrent inserts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL: Sorting Rows (ORDER BY)",
+        "url": "https://www.postgresql.org/docs/current/queries-order.html"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke: Paging Through Results",
+        "url": "https://use-the-index-luke.com/sql/partial-results/fetch-next-page"
+      }
+    ]
+  },
+  "rollup-and-cube": {
+    "description": "ROLLUP and CUBE extend GROUP BY to compute subtotals and grand totals in a single table scan instead of chaining UNION ALL queries. ROLLUP produces hierarchical subtotals from left to right (such as year, quarter, then overall), whereas CUBE computes every possible subset of the listed columns; use GROUPING() to distinguish subtotal NULLs from real NULL values.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL: Table Expressions (GROUPING SETS, CUBE, and ROLLUP)",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ]
   }
 }

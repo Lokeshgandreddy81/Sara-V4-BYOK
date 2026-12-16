@@ -1,191 +1,1336 @@
 {
-  "spring-cloud-config-vault-integration": {
-    "description": "",
+  "ioc-container-dependency-injection": {
+    "description": "Spring's Inversion of Control container instantiates, wires, and manages application objects (beans) based on annotations or Java configuration rather than manual new calls. Delegating object assembly to the container decouples components and makes services straightforward to test.",
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
+        "title": "Spring Framework Reference: IoC Container and Beans",
+        "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+      }
+    ]
+  },
+  "ioc-container-foundations": {
+    "description": "Understanding how Spring discovers bean definitions, constructs the dependency graph, and resolves collaborators explains almost every framework behavior. Core container abstractions live in org.springframework.beans and org.springframework.context.",
+    "resources": [
       {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
+        "kind": "official",
+        "title": "Spring Framework Reference: IoC Container and Beans",
+        "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+      }
+    ]
+  },
+  "inversion-of-control-ioc-principle": {
+    "description": "Inversion of Control shifts responsibility for creating and locating collaborators from a class itself to an external container. Instead of instantiating concrete repositories internally, a service declares what it needs and lets Spring supply the implementation.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "official",
+        "title": "Spring Framework Reference: IoC Container and Beans",
+        "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+      }
+    ]
+  },
+  "applicationcontext-beanfactory": {
+    "description": "BeanFactory is Spring's foundational container interface for registering and retrieving beans, while ApplicationContext extends it with AOP integration, internationalization messages, application events, and eager singleton startup. Spring Boot applications always run inside a specialized ApplicationContext.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: IoC Container and Beans",
+        "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+      }
+    ]
+  },
+  "spring-bean-registry-container": {
+    "description": "During startup, Spring parses @Configuration classes and scanned components into BeanDefinition metadata stored in the registry before instantiating singletons. Inspecting registered bean definitions helps diagnose missing beans or unexpected overrides.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: IoC Container and Beans",
+        "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+      }
+    ]
+  },
+  "classpathscanningcandidatecomponentprovider": {
+    "description": "ClassPathScanningCandidateComponentProvider powers Spring's @ComponentScan by reading bytecode metadata on the classpath to discover classes annotated with @Component or custom meta-annotations without eagerly loading every class into the JVM.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: IoC Container and Beans",
+        "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+      }
+    ]
+  },
+  "dependency-injection-strategies": {
+    "description": "Spring injects collaborators through constructors, setter methods, or reflective field injection. Choosing constructor injection by default ensures required dependencies are immutable and immediately visible in plain unit tests without booting Spring.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Auto-Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"
+      }
+    ]
+  },
+  "constructor-injection-best-practice": {
+    "description": "Constructor injection passes mandatory dependencies through a class's constructor, allowing final fields, guaranteed valid object state, and effortless unit testing with plain mocks. Spring automatically autowires a bean's single constructor without requiring @Autowired.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Auto-Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"
+      }
+    ]
+  },
+  "setter-injection-optional-dependencies": {
+    "description": "Setter injection supplies optional or reconfigurable collaborators via annotated setter methods after object construction. It fits rare cases where sensible defaults exist or a dependency may legitimately be absent at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Auto-Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"
+      }
+    ]
+  },
+  "field-injection-autowired-not-recommended": {
+    "description": "Annotating private fields directly with @Autowired hides a class's true dependencies, prevents marking fields final, and forces tests to rely on reflection or a Spring context. Prefer constructor injection so overly coupled classes become obvious immediately.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Auto-Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"
+      }
+    ]
+  },
+  "circular-dependency-detection-resolution": {
+    "description": "Circular dependencies occur when Bean A requires Bean B while Bean B directly or transitively requires Bean A; Spring Boot blocks them by default to catch tangled designs early. Break cycles by extracting shared logic into a third service, using domain events, or deferring with @Lazy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Auto-Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"
+      }
+    ]
+  },
+  "stereotypes-bean-lifecycle": {
+    "description": "Stereotype annotations classify beans by architectural layer during component scanning, while bean scopes and lifecycle callbacks control when instances are created, initialized, and cleaned up.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Validation & Core",
+        "url": "https://docs.spring.io/spring-framework/reference/core/validation.html"
+      }
+    ]
+  },
+  "stereotype-annotations": {
+    "description": "Spring's stereotype annotations—@Component, @Service, @Repository, and @Controller—mark classes for classpath scanning while communicating each class's architectural role. Specialized stereotypes also enable layer-specific behaviors like exception translation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Annotated Controllers",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html"
+      }
+    ]
+  },
+  "component-generic-spring-bean": {
+    "description": "@Component is the base stereotype annotation for any Spring-managed helper, adapter, mapper, or utility class that does not belong specifically to the web, service, or persistence layers. All other stereotype annotations are meta-annotated with @Component.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Validation & Core",
+        "url": "https://docs.spring.io/spring-framework/reference/core/validation.html"
+      }
+    ]
+  },
+  "service-business-layer": {
+    "description": "@Service marks classes that encapsulate domain workflows, business rules, and transaction boundaries between controllers and repositories. Keeping orchestration inside @Service beans prevents thin controllers from accumulating persistence details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Declarative Transactions",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
+      }
+    ]
+  },
+  "repository-dao-data-layer": {
+    "description": "@Repository designates data-access objects and automatically enables Spring's PersistenceExceptionTranslationPostProcessor, converting low-level JDBC or JPA exceptions into Spring's consistent unchecked DataAccessException hierarchy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Data Access",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access.html"
+      }
+    ]
+  },
+  "configuration-bean-definitions": {
+    "description": "@Configuration classes declare explicit factory methods annotated with @Bean to register third-party library objects, HTTP clients, or custom-configured components that cannot carry @Component annotations. Inter-bean method calls inside @Configuration classes are proxied to preserve singleton semantics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Enabling",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/enabling.html"
+      }
+    ]
+  },
+  "bean-lifecycle-resolution": {
+    "description": "Every Spring bean progresses through instantiation, dependency population, BeanPostProcessor hooks, initialization callbacks, runtime use, and graceful shutdown destruction. Understanding this sequence explains how proxies, @Transactional, and @Async wrap target beans.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Logging & Lifecycle",
+        "url": "https://docs.spring.io/spring-boot/reference/features/logging.html"
+      }
+    ]
+  },
+  "bean-scopes-singleton-prototype": {
+    "description": "Beans default to singleton scope (one shared instance per ApplicationContext), which means beans should remain stateless for thread safety. Prototype scope creates a fresh instance on every injection or lookup, while web applications also support request and session scopes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Logging",
+        "url": "https://docs.spring.io/spring-boot/reference/features/logging.html"
+      }
+    ]
+  },
+  "lifecycle-postconstruct-predestroy": {
+    "description": "Jakarta's @PostConstruct runs a setup method immediately after dependency injection completes, whereas @PreDestroy runs cleanup logic—such as flushing buffers or closing executors—when the ApplicationContext shuts down gracefully.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Logging & Lifecycle",
+        "url": "https://docs.spring.io/spring-boot/reference/features/logging.html"
+      }
+    ]
+  },
+  "primary-qualifier-disambiguation": {
+    "description": "When multiple beans implement the same interface, Spring fails startup with NoUniqueBeanDefinitionException unless disambiguated. Mark the default implementation with @Primary or select a specific bean at the injection point with @Qualifier(\"beanName\").",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Externalized Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+      }
+    ]
+  },
+  "lazy-bean-initialization": {
+    "description": "Annotating a bean or injection point with @Lazy defers instantiating that bean until it is first requested rather than at startup. While useful for speeding up local startup or breaking rare cycles, lazy init delays detecting configuration errors until runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Externalized Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+      }
+    ]
+  },
+  "auto-configuration-starters": {
+    "description": "Spring Boot eliminates verbose XML and boilerplate Java config by inspecting libraries on your classpath and applying sensible, overridable defaults automatically. Curated starter dependencies bundle compatible versions of related libraries in a single coordinate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Auto-Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"
+      }
+    ]
+  },
+  "auto-configuration-architecture": {
+    "description": "Auto-configuration loads candidate @AutoConfiguration classes listed in META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports and evaluates conditional annotations against your classpath and properties. Running with --debug prints the full conditions evaluation report.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Logging (Debug Report)",
+        "url": "https://docs.spring.io/spring-boot/reference/features/logging.html"
+      }
+    ]
+  },
+  "springbootapplication-meta-annotation": {
+    "description": "@SpringBootApplication is a convenience meta-annotation combining @SpringBootConfiguration, @EnableAutoConfiguration, and @ComponentScan on your main class. Placing it in your root package ensures component scanning covers all subpackages cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Servlet Web Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+      }
+    ]
+  },
+  "enableautoconfiguration-mechanism": {
+    "description": "@EnableAutoConfiguration activates Spring Boot's classpath-driven bean registration, backing off automatically whenever you define your own custom bean of the same type. Specific auto-configurations can be excluded explicitly via its exclude attribute or spring.autoconfigure.exclude.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: SQL Databases",
+        "url": "https://docs.spring.io/spring-boot/reference/data/sql.html"
+      }
+    ]
+  },
+  "conditionalonclass-conditionalonproperty": {
+    "description": "Conditional annotations such as @ConditionalOnClass, @ConditionalOnMissingBean, and @ConditionalOnProperty guard bean registration based on classpath presence, existing user beans, or configuration flags. Library authors use them to build clean custom Spring Boot starters.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Externalized Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+      }
+    ]
+  },
+  "executable-fat-jar-spring-boot-loader": {
+    "description": "Spring Boot's Maven and Gradle plugins package application classes, nested dependency JARs, and an embedded Tomcat or Jetty server into a single runnable archive launched by JarLauncher. Layered JARs separate rarely changing dependencies from app classes for faster Docker builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Guide: Spring Boot with Docker",
+        "url": "https://spring.io/guides/gs/spring-boot-docker/"
+      }
+    ]
+  },
+  "spring-boot-starters-cli": {
+    "description": "Starter POMs aggregate transitive dependencies and align tested library versions via Spring Boot's parent BOM so teams avoid dependency-conflict headaches. Combined with Spring Initializr, teams can bootstrap production-ready projects in seconds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Guide: Spring Boot with Docker",
+        "url": "https://spring.io/guides/gs/spring-boot-docker/"
+      }
+    ]
+  },
+  "spring-initializr-start-spring-io": {
+    "description": "Spring Initializr (start.spring.io) generates clean Maven or Gradle project skeletons with your chosen Java version, Spring Boot release, packaging, and starters. It also exposes an HTTP API used directly by IntelliJ IDEA, VS Code, and CLI scripts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Guide: Spring Boot with Docker",
+        "url": "https://spring.io/guides/gs/spring-boot-docker/"
+      }
+    ]
+  },
+  "spring-boot-starter-web": {
+    "description": "Adding spring-boot-starter-web pulls in Spring MVC, Jackson JSON serialization, and an embedded Apache Tomcat servlet container automatically. It provides everything needed to build synchronous REST APIs and server-rendered web endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Servlet Web Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+      }
+    ]
+  },
+  "spring-boot-starter-data-jpa": {
+    "description": "spring-boot-starter-data-jpa bundles Spring Data JPA, Hibernate ORM, HikariCP connection pooling, and Spring's transaction infrastructure. Pair it with a JDBC driver such as PostgreSQL or MySQL to enable auto-configured repositories and entity scanning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: SQL Databases",
+        "url": "https://docs.spring.io/spring-boot/reference/data/sql.html"
+      }
+    ]
+  },
+  "spring-boot-starter-validation": {
+    "description": "spring-boot-starter-validation integrates Hibernate Validator with Jakarta Bean Validation so @Valid and @Validated annotations automatically verify request DTOs and @ConfigurationProperties objects at runtime.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Validation",
+        "url": "https://docs.spring.io/spring-framework/reference/core/validation.html"
+      }
+    ]
+  },
+  "externalized-configuration-profiles": {
+    "description": "Externalized configuration lets the exact same compiled JAR run across local, staging, and production environments by injecting environment-specific URLs, credentials, and feature flags from external sources.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Externalized Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+      }
+    ]
+  },
+  "configuration-sources": {
+    "description": "Spring Boot binds configuration from application files, environment variables, JVM system properties, command-line arguments, ConfigData imports, and cloud config servers into a unified Environment abstraction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Externalized Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+      }
+    ]
+  },
+  "application-properties-vs-application-yml": {
+    "description": "application.properties uses flat dot-separated keys, whereas application.yml expresses nested hierarchies and multi-document profile blocks cleanly in YAML. Both bind identically through Spring Boot's relaxed binding rules; pick one format consistently per project.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Externalized Configuration",
+        "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+      }
+    ]
+  },
+  "property-precedence-hierarchy": {
+    "description": "Spring Boot resolves overlapping keys through a strict precedence order where command-line arguments override OS environment variables, which override external files, which override packaged application.yml defaults. Knowing this order prevents baffling config overrides in containers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Cloud Reference Documentation",
+        "url": "https://docs.spring.io/spring-cloud/docs/current/reference/html/"
+      }
+    ]
+  },
+  "command-line-environment-overrides": {
+    "description": "Operators override packaged defaults at deploy time via --server.port=9090 CLI flags or uppercase underscore environment variables like SPRING_DATASOURCE_URL. Relaxed binding automatically maps uppercase env vars to kebab-case or camelCase properties.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Guide: Spring Boot with Docker",
+        "url": "https://spring.io/guides/gs/spring-boot-docker/"
+      }
+    ]
+  },
+  "spring-cloud-config-vault-integration": {
+    "description": "Spring Cloud Config centralizes versioned configuration in Git or native backends for microservice fleets, while Spring Cloud Vault injects dynamic, short-lived secrets from HashiCorp Vault without storing passwords in source control.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Cloud Reference Documentation",
+        "url": "https://docs.spring.io/spring-cloud/docs/current/reference/html/"
+      }
+    ]
+  },
+  "type-safe-properties-profiles": {
+    "description": "Binding related configuration keys into strongly typed classes with validation catches typos and missing secrets immediately at startup rather than failing mid-request. Profiles further isolate beans and settings per runtime environment.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Cloud Reference Documentation",
+        "url": "https://docs.spring.io/spring-cloud/docs/current/reference/html/"
+      }
+    ]
+  },
+  "value-annotation-for-property-injection": {
+    "description": "@Value(\"${app.timeout:30}\") injects individual property values or SpEL expressions into fields or constructor parameters with optional defaults. Use @Value sparingly for one-off flags and prefer @ConfigurationProperties for grouped settings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Cloud Reference Documentation",
+        "url": "https://docs.spring.io/spring-cloud/docs/current/reference/html/"
+      }
+    ]
+  },
+  "configurationproperties-type-safe-config": {
+    "description": "@ConfigurationProperties(prefix = \"app.mail\") binds an entire tree of hierarchical properties—including lists, maps, durations, and nested objects—into a validated Java object with full IDE autocomplete metadata.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Logging & Properties",
+        "url": "https://docs.spring.io/spring-boot/reference/features/logging.html"
+      }
+    ]
+  },
+  "java-17-records-as-config-properties": {
+    "description": "Modern Spring Boot supports binding @ConfigurationProperties directly onto immutable Java 17+ record types via constructor binding, eliminating mutable setters while supporting @Validated constraints and @DefaultValue annotations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Cloud Reference Documentation",
+        "url": "https://docs.spring.io/spring-cloud/docs/current/reference/html/"
+      }
+    ]
+  },
+  "environment-profiles-profile-spring-profiles-active": {
+    "description": "Activating profiles via spring.profiles.active=prod loads profile-specific application-prod.yml files and selectively registers beans annotated with @Profile(\"prod\"). Keep profile proliferation minimal to avoid untested environment drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Guide: Spring Boot with Docker",
+        "url": "https://spring.io/guides/gs/spring-boot-docker/"
       }
     ]
   },
   "rest-controllers-endpoint-mapping": {
-    "description": "",
+    "description": "Spring MVC dispatches incoming HTTP requests through DispatcherServlet to annotated controller methods that bind URL paths, query parameters, and JSON bodies automatically into Java objects.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Spring Framework Reference: Annotated Controllers",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html"
       }
     ]
   },
   "controllers-http-verbs": {
-    "description": "",
+    "description": "RESTful controllers map resource URLs and HTTP verbs (GET, POST, PUT, PATCH, DELETE) to focused handler methods while delegating business rules to service beans. Consistent URI design and idempotent semantics make APIs predictable for clients.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
+        "kind": "official",
+        "title": "Spring Framework Reference: Annotated Controllers",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html"
+      }
+    ]
+  },
+  "restcontroller-responsebody": {
+    "description": "@RestController combines @Controller and @ResponseBody so every handler method's return value is serialized directly to the HTTP response body—typically JSON via Jackson—instead of resolving an HTML view template.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
+        "kind": "official",
+        "title": "Spring Framework Reference: Annotated Controllers",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html"
+      }
+    ]
+  },
+  "requestmapping-uri-templates": {
+    "description": "@RequestMapping declares base paths on controller classes—such as /api/v1/orders—and supports URI template variables like /{orderId} plus media-type constraints via consumes and produces attributes.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "kind": "official",
+        "title": "Spring Framework Reference: Annotated Controllers",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html"
+      }
+    ]
+  },
+  "getmapping-postmapping-putmapping": {
+    "description": "Composed shortcut annotations @GetMapping, @PostMapping, and @PutMapping bind safe reads, resource creation, and full resource replacement concisely without verbose method = RequestMethod.* boilerplate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Annotated Controllers",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html"
+      }
+    ]
+  },
+  "deletemapping-patchmapping": {
+    "description": "@DeleteMapping handles idempotent resource removal—often returning 204 No Content—while @PatchMapping applies partial updates to specific fields without requiring the client to resend the entire resource representation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: MVC Configuration",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/config.html"
+      }
+    ]
+  },
+  "request-parameters-responses": {
+    "description": "Spring MVC extracts data from path segments, query strings, headers, and deserialized request bodies using parameter annotations, while ResponseEntity and HttpMessageConverters shape outgoing status codes, headers, and formats.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Servlet Web Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+      }
+    ]
+  },
+  "pathvariable-requestparam": {
+    "description": "@PathVariable binds dynamic segments from the URI template (like /users/{id}) to identify a specific resource, whereas @RequestParam extracts query string parameters (?page=0&status=active) for filtering, sorting, and pagination with optional defaults.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: MVC Configuration",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/config.html"
+      }
+    ]
+  },
+  "requestbody-requestheader": {
+    "description": "@RequestBody deserializes the HTTP request payload into a typed Java DTO via Jackson or another HttpMessageConverter, while @RequestHeader reads incoming headers such as Idempotency-Key, Accept-Language, or correlation IDs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Servlet Web Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html"
       }
     ]
   },
   "responseentity-t-http-status-codes": {
-    "description": "",
+    "description": "Returning ResponseEntity<T> gives handlers full control over HTTP status codes (such as 201 Created with a Location header or 204 No Content), custom response headers, and typed payloads without hardcoding servlet API calls.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        "kind": "official",
+        "title": "Spring Boot Reference: Servlet Web Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+      }
+    ]
+  },
+  "content-negotiation-json-xml": {
+    "description": "Spring MVC inspects the client's Accept header and configured HttpMessageConverters to serialize the same controller return object into JSON, XML (with jackson-dataformat-xml), or other media types automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: MVC Configuration",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/config.html"
+      }
+    ]
+  },
+  "dtos-validation-exception-handling": {
+    "description": "Robust REST APIs decouple external contracts from database entities using immutable DTOs, validate incoming payloads declaratively before business logic runs, and translate exceptions into consistent machine-readable error responses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Validation",
+        "url": "https://docs.spring.io/spring-framework/reference/core/validation.html"
+      }
+    ]
+  },
+  "dtos-input-validation": {
+    "description": "Pairing dedicated request/response DTOs with Jakarta Bean Validation constraints ensures malformed requests are rejected with 400 Bad Request and clear field errors before touching services or repositories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Validation",
+        "url": "https://docs.spring.io/spring-framework/reference/core/validation.html"
+      }
+    ]
+  },
+  "dto-pattern-entity-decoupling": {
+    "description": "Exposing JPA @Entity classes directly in controllers risks lazy-loading serialization failures, accidental mass-assignment vulnerabilities, and breaking API clients whenever database columns change. Dedicated DTOs keep API contracts stable and minimal.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MapStruct Official Documentation",
+        "url": "https://mapstruct.org/documentation/"
+      }
+    ]
+  },
+  "java-records-for-immutable-dtos": {
+    "description": "Java records provide concise, immutable carrier types with automatic constructors, accessors, equals, and hashCode that Jackson serializes and deserializes natively, making them ideal for Spring Boot request and response DTOs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MapStruct Official Documentation",
+        "url": "https://mapstruct.org/documentation/"
+      }
+    ]
+  },
+  "mapstruct-object-mapping-library": {
+    "description": "MapStruct is a compile-time annotation processor that generates plain, type-safe Java mapping implementations between JPA entities and DTOs without runtime reflection overhead. Setting componentModel = \"spring\" registers mappers directly as injectable beans.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MapStruct Official Documentation",
+        "url": "https://mapstruct.org/documentation/"
+      }
+    ]
+  },
+  "jakarta-validation-valid-notnull-size": {
+    "description": "Annotating controller parameters with @Valid triggers Jakarta Bean Validation constraints—such as @NotBlank, @NotNull, @Email, @Size, and @Positive—throwing MethodArgumentNotValidException when any field violates its contract.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Validation",
+        "url": "https://docs.spring.io/spring-framework/reference/core/validation.html"
+      }
+    ]
+  },
+  "global-exception-handling": {
+    "description": "Centralizing exception-to-HTTP mapping keeps try/catch clutter out of controllers and guarantees every 4xx and 5xx error shares a uniform JSON structure without leaking internal stack traces.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: MVC Configuration",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/config.html"
+      }
+    ]
+  },
+  "restcontrolleradvice-controlleradvice": {
+    "description": "@RestControllerAdvice applies cross-cutting exception handlers globally across all @RestController classes (or scoped packages), returning serialized error payloads cleanly from a single component.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: MVC Configuration",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/config.html"
+      }
+    ]
+  },
+  "exceptionhandler-methods": {
+    "description": "Methods annotated with @ExceptionHandler(ResourceNotFoundException.class) intercept specific domain or validation exceptions and build tailored HTTP status codes and payloads, keeping error translation explicit and testable.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: MVC Configuration",
+        "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/config.html"
+      }
+    ]
+  },
+  "rfc-7807-problemdetail-standard": {
+    "description": "Spring Framework 6 and Spring Boot 3 natively support RFC 7807 / RFC 9457 ProblemDetail responses (application/problem+json) with standard type, title, status, detail, and instance fields plus extensible custom properties.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Servlet Web Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+      }
+    ]
+  },
+  "standardized-api-error-response-schema": {
+    "description": "Returning a predictable error schema—including machine-readable error codes, timestamps, trace IDs, and per-field validation arrays—lets frontend and mobile clients render actionable messages and simplifies support debugging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Logging & Diagnostics",
+        "url": "https://docs.spring.io/spring-boot/reference/features/logging.html"
+      }
+    ]
+  },
+  "jpa-entities-relational-mapping": {
+    "description": "Jakarta Persistence (JPA) backed by Hibernate maps Java domain classes to relational database tables, managing entity state transitions, dirty checking, identity generation, and foreign-key relationships.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hibernate ORM Official Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      }
+    ]
+  },
+  "entities-primary-keys": {
+    "description": "Designing clean JPA entities starts with choosing stable surrogate primary keys, explicit column constraints, and safe equals/hashCode implementations that remain consistent before and after persistence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hibernate ORM Official Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      }
+    ]
+  },
+  "jpa-hibernate-orm-architecture": {
+    "description": "JPA defines the standard specification (EntityManager, PersistenceContext, JPQL), while Hibernate ORM supplies the default implementation providing first-level caching, automatic dirty checking, flush ordering, and dialect-specific SQL generation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hibernate ORM Official Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      }
+    ]
+  },
+  "entity-table-id-primary-keys": {
+    "description": "@Entity marks a persistent class requiring a no-arg constructor, @Table specifies the target table name, indexes, and unique constraints, and @Id designates the primary key field managed by the persistence context.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hibernate ORM Official Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      }
+    ]
+  },
+  "generatedvalue-strategies-identity-sequence": {
+    "description": "@GeneratedValue configures primary key generation: SEQUENCE supports JDBC insert batching via allocationSize (preferred on PostgreSQL and Oracle), whereas IDENTITY relies on database auto-increment columns and disables Hibernate insert batching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hibernate ORM Official Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      }
+    ]
+  },
+  "column-enumerated-temporal": {
+    "description": "@Column defines nullability, lengths, and column names, while @Enumerated(EnumType.STRING) stores enum names safely instead of fragile ordinal integers. Modern JPA maps java.time types like Instant and LocalDate natively without legacy @Temporal annotations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hibernate ORM Official Documentation",
+        "url": "https://hibernate.org/orm/documentation/"
+      }
+    ]
+  },
+  "relationship-mapping": {
+    "description": "Modeling foreign-key associations accurately in JPA—including choosing the owning side, lazy fetching, and cascade rules—prevents unintended SQL cascades, circular serialization, and severe query fan-out.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Data JPA Reference Documentation",
+        "url": "https://docs.spring.io/spring-data/jpa/reference/index.html"
+      }
+    ]
+  },
+  "manytoone-onetomany-relationships": {
+    "description": "@ManyToOne sits on the child entity owning the foreign-key column (@JoinColumn), while a bidirectional @OneToMany(mappedBy = \"...\") references it from the parent. Keep helper methods synchronized on both sides when modifying bidirectional collections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: SQL Databases",
+        "url": "https://docs.spring.io/spring-boot/reference/data/sql.html"
+      }
+    ]
+  },
+  "manytomany-composite-keys": {
+    "description": "@ManyToMany links two entities through a join table (@JoinTable), preferably backed by Set rather than List to avoid full join-table rewrites. When the link carries extra attributes like timestamps, model the join table as an explicit entity with @EmbeddedId or @IdClass.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: SQL Databases",
+        "url": "https://docs.spring.io/spring-boot/reference/data/sql.html"
+      }
+    ]
+  },
+  "fetchtype-lazy-vs-eager-n-1-problem": {
+    "description": "To-one associations default to EAGER in JPA, so explicitly set FetchType.LAZY on @ManyToOne and @OneToOne to avoid over-fetching. Solve the N+1 query problem on required associations using JPQL JOIN FETCH, @EntityGraph, or DTO projections.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Data JPA Reference Documentation",
+        "url": "https://docs.spring.io/spring-data/jpa/reference/index.html"
+      }
+    ]
+  },
+  "cascadetype-orphanremoval": {
+    "description": "CascadeType propagates EntityManager operations like PERSIST or REMOVE from parent to children, while orphanRemoval = true deletes child rows automatically when removed from the parent's collection. Use CascadeType.ALL only on true parent-owned aggregates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: SQL Databases",
+        "url": "https://docs.spring.io/spring-boot/reference/data/sql.html"
+      }
+    ]
+  },
+  "repositories-transaction-management": {
+    "description": "Spring Data JPA generates repository implementations from Java interfaces at startup, while Spring's declarative transaction manager ensures multi-step database mutations commit or roll back atomically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Data JPA Reference Documentation",
+        "url": "https://docs.spring.io/spring-data/jpa/reference/index.html"
       },
       {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
+        "kind": "official",
+        "title": "Spring Framework Reference: Declarative Transactions",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
+      }
+    ]
+  },
+  "spring-data-repositories": {
+    "description": "Declaring an interface extending JpaRepository or ListCrudRepository eliminates boilerplate DAO implementations while supporting derived queries, pagination, projections, and custom query fragments.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "kind": "official",
+        "title": "Spring Data JPA Reference Documentation",
+        "url": "https://docs.spring.io/spring-data/jpa/reference/index.html"
+      }
+    ]
+  },
+  "jparepository-crudrepository": {
+    "description": "CrudRepository supplies basic save, findById, and delete operations, whereas JpaRepository extends it with pagination, sorting, flush(), saveAllAndFlush(), and batch deletes tailored for relational JPA workloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Data JPA Reference Documentation",
+        "url": "https://docs.spring.io/spring-data/jpa/reference/index.html"
+      }
+    ]
+  },
+  "derived-query-methods-findby": {
+    "description": "Spring Data parses method names like findByStatusAndCreatedAtAfterOrderByIdDesc into validated JPQL queries at startup. Keep derived names concise and switch to explicit @Query methods when filters grow beyond two or three clauses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Data JPA Reference Documentation",
+        "url": "https://docs.spring.io/spring-data/jpa/reference/index.html"
       }
     ]
   },
   "pagination-sorting-pageable-page-t": {
-    "description": "",
+    "description": "Accepting a Pageable parameter returns a Page<T> (with total count and page metadata) or a lighter Slice<T> (skipping the expensive count query) alongside dynamic Sort orders directly from repository queries.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Spring Framework Reference: Data Access",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access.html"
+      }
+    ]
+  },
+  "specifications-criteria-api-for-dynamic-queries": {
+    "description": "Extending JpaSpecificationExecutor lets you compose type-safe JPA Criteria API predicates dynamically at runtime—ideal for multi-filter search screens where any combination of optional query parameters may be supplied.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Data Access",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access.html"
+      }
+    ]
+  },
+  "queries-transaction-management": {
+    "description": "Combining explicit JPQL or native SQL queries with properly scoped @Transactional boundaries gives you fine-grained control over performance, locking, and atomic multi-table updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Framework Reference: Declarative Transactions",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
       }
     ]
   },
   "query-jpql-native-sql-queries": {
-    "description": "",
+    "description": "@Query lets you write entity-oriented JPQL (including constructor DTO projections and JOIN FETCH) or set nativeQuery = true for database-specific SQL features like window functions, CTEs, and JSONB operators.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
+        "kind": "official",
+        "title": "Spring Framework Reference: Data Access",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access.html"
+      }
+    ]
+  },
+  "modifying-for-updates-deletes": {
+    "description": "Bulk UPDATE and DELETE statements in @Query require @Modifying and an active transaction. Set clearAutomatically = true so stale entities already loaded in Hibernate's first-level cache do not hide the database changes.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "official",
+        "title": "Spring Framework Reference: Data Access",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access.html"
       }
     ]
   },
   "transactional-declarative-transactions": {
-    "description": "",
+    "description": "@Transactional wraps public Spring bean methods in an AOP proxy that begins a transaction, rolls back automatically on unchecked RuntimeExceptions, and commits on normal return. Marking read-only queries with @Transactional(readOnly = true) skips Hibernate dirty checking for better performance.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "official",
+        "title": "Spring Framework Reference: Declarative Transactions",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
       }
     ]
   },
   "transaction-propagation-isolation-levels": {
-    "description": "",
+    "description": "Propagation settings (REQUIRED, REQUIRES_NEW, MANDATORY) control how nested service calls join or suspend active transactions, while isolation levels (READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE) trade concurrency throughput against dirty, non-repeatable, and phantom reads.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
+        "kind": "official",
+        "title": "Spring Framework Reference: Declarative Transactions",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
+      }
+    ]
+  },
+  "security-architecture-filter-chains": {
+    "description": "Spring Security protects servlet applications via an ordered chain of Servlet Filters that authenticate callers, enforce authorization rules, and guard against web exploits before requests ever reach DispatcherServlet.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
+        "kind": "official",
+        "title": "Spring Security Reference: Servlet Architecture",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
+      }
+    ]
+  },
+  "filter-chain-architecture": {
+    "description": "Every request passes through DelegatingFilterProxy into FilterChainProxy, which selects the matching SecurityFilterChain and runs security filters for headers, CORS, CSRF, authentication, and exception translation.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "official",
+        "title": "Spring Security Reference: Servlet Architecture",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
+      }
+    ]
+  },
+  "securityfilterchain-bean-configuration": {
+    "description": "In Spring Security 6, teams configure HTTP security by declaring one or more SecurityFilterChain @Bean definitions instead of extending the removed WebSecurityConfigurerAdapter. Multiple beans ordered with @Order can isolate API and web-UI rules cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Servlet Architecture",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
+      }
+    ]
+  },
+  "httpsecurity-lambda-dsl-spring-security-6": {
+    "description": "Spring Security 6 standardizes on the Lambda DSL—such as http.authorizeHttpRequests(auth -> ...).csrf(csrf -> ...)—eliminating confusing .and() chaining and keeping each security concern visually scoped in its own lambda block.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Servlet Architecture",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
+      }
+    ]
+  },
+  "delegatingfilterproxy-filter-chain": {
+    "description": "DelegatingFilterProxy bridges the servlet container's filter lifecycle with Spring's ApplicationContext so Spring-managed filter beans—specifically FilterChainProxy—can participate in dependency injection and request matching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Servlet Architecture",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
       }
     ]
   },
   "cors-csrf-configuration": {
-    "description": "",
+    "description": "Spring Security enables CSRF synchronizer tokens by default for browser session apps while stateless bearer-token APIs typically disable CSRF and configure CorsConfigurationSource explicitly to allow trusted frontend origins.",
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
+        "title": "Spring Security Reference: Servlet Architecture",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
+      }
+    ]
+  },
+  "authentication-infrastructure": {
+    "description": "Spring Security decouples credential extraction from credential verification through AuthenticationManager, AuthenticationProvider, UserDetailsService, and PasswordEncoder, storing the verified principal in SecurityContextHolder.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Authentication",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/index.html"
+      }
+    ]
+  },
+  "userdetailsservice-userdetails": {
+    "description": "UserDetailsService defines a single loadUserByUsername method that fetches account credentials, enabled flags, and granted authorities into a UserDetails object during username/password or token verification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Authentication",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/index.html"
+      }
+    ]
+  },
+  "passwordencoder-bcryptpasswordencoder": {
+    "description": "PasswordEncoder hashes credentials with slow, salted adaptive algorithms like BCrypt or Argon2 via PasswordEncoderFactories.createDelegatingPasswordEncoder(), enabling seamless future hash upgrades without invalidating existing users.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Authentication",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/index.html"
+      }
+    ]
+  },
+  "authenticationmanager-authenticationprovider": {
+    "description": "AuthenticationManager (typically ProviderManager) delegates authentication requests to one or more AuthenticationProvider implementations—such as DaoAuthenticationProvider or JwtAuthenticationProvider—until one verifies or rejects the credentials.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Authentication",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/index.html"
+      }
+    ]
+  },
+  "sessioncreationpolicy-stateless": {
+    "description": "Configuring SessionCreationPolicy.STATELESS instructs Spring Security never to create or consult an HttpSession, requiring every API request to carry its own self-contained credentials such as a signed JWT bearer token.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Authentication",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/index.html"
+      }
+    ]
+  },
+  "jwt-oauth2-method-security": {
+    "description": "Modern Spring Boot APIs rely on signed JWTs or OAuth2/OIDC identity providers for stateless authentication, paired with URL-level and method-level authorization rules to enforce least-privilege access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: OAuth2 Resource Server",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html"
       },
       {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
+        "kind": "official",
+        "title": "Spring Security Reference: Method Security",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html"
+      }
+    ]
+  },
+  "jwt-authentication": {
+    "description": "JWT authentication verifies cryptographically signed tokens on each request, extracting user identity and role claims into the SecurityContext without hitting a central session store on every call.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "official",
+        "title": "Spring Security Reference: OAuth2 Resource Server",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html"
+      }
+    ]
+  },
+  "json-web-tokens-jwt-architecture": {
+    "description": "A JWT consists of a Base64URL-encoded header, claims payload (sub, iss, aud, exp, scope), and cryptographic signature (RS256/ES256 or HS256). Always validate signature, issuer, audience, and expiration—and never store secrets in unencrypted JWT payloads.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: OAuth2 Resource Server",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html"
+      }
+    ]
+  },
+  "custom-onceperrequestfilter-for-jwt-verification": {
+    "description": "When issuing custom JWTs without a full OAuth2 Resource Server, extending OncePerRequestFilter guarantees your token parser runs once per request dispatch, populating SecurityContextHolder before UsernamePasswordAuthenticationFilter.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Authentication",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/index.html"
+      }
+    ]
+  },
+  "access-tokens-refresh-token-rotation": {
+    "description": "Short-lived access tokens (5–15 minutes) limit exposure if stolen, while opaque refresh tokens stored securely in HttpOnly cookies issue fresh access tokens and rotate on every use so replay attempts immediately revoke the token family.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: OAuth2 Resource Server",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html"
+      }
+    ]
+  },
+  "token-revocation-blacklisting-strategies": {
+    "description": "Because stateless JWTs remain valid until expiry, immediate logout or compromise revocation uses either short TTLs with revocable refresh tokens, a Redis denylist keyed by jti until expiration, or OAuth2 opaque token introspection.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: OAuth2 Resource Server",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html"
+      }
+    ]
+  },
+  "oauth2-authorization": {
+    "description": "OAuth 2.0 separates identity issuance from protected APIs, letting Spring Boot services validate tokens issued by external authorization servers and map scopes or roles into GrantedAuthority checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: OAuth2 Resource Server",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html"
+      }
+    ]
+  },
+  "oauth2-resource-server-spring-security-oauth2": {
+    "description": "spring-boot-starter-oauth2-resource-server validates incoming Bearer JWTs automatically against an issuer's JWKS endpoint with minimal configuration, eliminating hand-rolled signature verification filters and key-rotation bugs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Method Security",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html"
+      }
+    ]
+  },
+  "openid-connect-oidc-keycloak-auth0": {
+    "description": "OpenID Connect layers an ID token and standardized discovery metadata (/.well-known/openid-configuration) atop OAuth 2.0. Integrating Keycloak, Auth0, or Okta with Spring Boot centralizes SSO, MFA, and user lifecycle management outside your microservice.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Method Security",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html"
+      }
+    ]
+  },
+  "role-based-access-control-rbac": {
+    "description": "RBAC assigns permissions through roles (such as ROLE_ADMIN or ROLE_EDITOR) checked via hasRole() and hasAuthority() in HttpSecurity route matchers and service methods. Mapping OIDC realm or group claims via JwtAuthenticationConverter keeps role enforcement consistent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Method Security",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html"
+      }
+    ]
+  },
+  "preauthorize-secured-method-security": {
+    "description": "Enabling @EnableMethodSecurity lets you guard individual service methods with @PreAuthorize SpEL expressions—such as hasRole('ADMIN') or #userId == authentication.name—enforcing fine-grained ownership checks regardless of which controller calls the service.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Security Reference: Method Security",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html"
+      }
+    ]
+  },
+  "unit-slice-integration-testing": {
+    "description": "A balanced Spring Boot test pyramid combines fast plain-JUnit unit tests, focused slice tests for web and JPA layers, and realistic integration tests backed by Testcontainers and WireMock.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Testing Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+      }
+    ]
+  },
+  "spring-boot-test-slices": {
+    "description": "Test slice annotations load only a narrow subset of Spring Boot auto-configurations—such as MVC controllers or JPA repositories—delivering much faster feedback than booting the full ApplicationContext for every test class.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Testing Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+      }
+    ]
+  },
+  "springboottest-full-context-testing": {
+    "description": "@SpringBootTest boots the entire application context (with optional real embedded server via RANDOM_PORT) to verify end-to-end wiring across security filters, controllers, transactions, and persistence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Testing Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+      }
+    ]
+  },
+  "webmvctest-for-controller-slices": {
+    "description": "@WebMvcTest initializes only the web layer—controllers, filters, @ControllerAdvice, and JSON converters—while omitting services and repositories so you can verify routing, validation, and status codes quickly with mocked service beans.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Testing Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+      }
+    ]
+  },
+  "datajpatest-for-repository-slices": {
+    "description": "@DataJpaTest configures only JPA entities, Hibernate, and Spring Data repositories, wrapping each test method in a transaction that rolls back automatically. Pair it with @AutoConfigureTestDatabase(replace = NONE) and Testcontainers to test real SQL dialects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Testing Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
       }
     ]
   },
   "mockmvc-for-http-endpoint-simulation": {
-    "description": "",
+    "description": "MockMvc exercises Spring MVC's full DispatcherServlet pipeline—URI matching, validation, serialization, security filters, and exception handlers—in memory without starting a network socket, making controller tests fast and deterministic.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        "kind": "official",
+        "title": "Spring Boot Reference: Testing Applications",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+      }
+    ]
+  },
+  "mocking-testcontainers": {
+    "description": "Pairing Mockito mocks for isolated unit tests with Testcontainers and WireMock for realistic integration boundaries gives high confidence without brittle shared staging databases or flaky third-party API calls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testcontainers Guide for Java",
+        "url": "https://testcontainers.com/guides/getting-started-with-testcontainers-for-java/"
       },
       {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
+        "kind": "official",
+        "title": "WireMock Official Documentation",
+        "url": "https://wiremock.org/docs/"
+      }
+    ]
+  },
+  "mockbean-mockito-mocking": {
+    "description": "Mockito stubs collaborators in plain unit tests, while Spring Boot's @MockitoBean (which replaces the deprecated @MockBean in Spring Boot 3.4+) swaps a real bean inside a Spring test context with a Mockito mock for slice testing.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "web.dev — Introduction to HTTP/2",
-        "url": "https://web.dev/articles/performance-http2"
+        "kind": "official",
+        "title": "AssertJ Fluent Assertions Documentation",
+        "url": "https://assertj.github.io/"
+      }
+    ]
+  },
+  "assertj-fluent-assertions": {
+    "description": "AssertJ—included automatically by spring-boot-starter-test—provides fluent, type-safe assertions like assertThat(orders).hasSize(2).extracting(Order::status) with clear failure diffs for collections, exceptions, and JSON.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AssertJ Fluent Assertions Documentation",
+        "url": "https://assertj.github.io/"
+      }
+    ]
+  },
+  "testcontainers-real-postgresql-in-docker": {
+    "description": "Testcontainers spins up disposable Docker containers—such as real PostgreSQL, Redis, or Kafka—for integration tests, and Spring Boot's @ServiceConnection wires container connection properties automatically without fragile H2 dialect workarounds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Testcontainers Guide for Java",
+        "url": "https://testcontainers.com/guides/getting-started-with-testcontainers-for-java/"
       }
     ]
   },
   "wiremock-for-external-rest-service-stubs": {
-    "description": "",
+    "description": "WireMock runs a local programmable HTTP server during tests to stub third-party REST APIs, simulate timeouts or 503 retries, and assert exact outgoing request headers and payloads from RestClient or WebClient.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "WireMock Official Documentation",
+        "url": "https://wiremock.org/docs/"
+      }
+    ]
+  },
+  "actuator-metrics-observability": {
+    "description": "Production-ready Spring Boot services expose health probes, JVM and HTTP metrics, structured logs, and distributed traces so operators detect latency spikes and dependency outages rapidly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Overview",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/index.html"
+      }
+    ]
+  },
+  "spring-boot-actuator": {
+    "description": "Adding spring-boot-starter-actuator equips an application with operational HTTP and JMX endpoints for health checks, build info, thread dumps, and live metrics. Always restrict sensitive actuator endpoints behind internal networks or admin roles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Enabling Actuator",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/enabling.html"
+      }
+    ]
+  },
+  "spring-boot-actuator-actuator": {
+    "description": "Actuator mounts management endpoints under /actuator by default, configured via management.endpoints.web.exposure.include. Separating the management port from public traffic keeps operational diagnostics inaccessible from the internet.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Endpoints",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+      }
+    ]
+  },
+  "actuator-health-readiness-liveness-probes": {
+    "description": "/actuator/health aggregates database, disk, and broker checks, while /actuator/health/liveness and /actuator/health/readiness expose dedicated Kubernetes probes so orchestrators restart stuck pods and route traffic only to ready instances.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Endpoints",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+      }
+    ]
+  },
+  "actuator-info-metrics-prometheus": {
+    "description": "/actuator/info publishes Git commit and build metadata, /actuator/metrics inspects individual Micrometer meters on demand, and /actuator/prometheus renders all metrics in Prometheus scrape format when micrometer-registry-prometheus is on the classpath.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Metrics",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/metrics.html"
+      }
+    ]
+  },
+  "custom-healthindicator-metrics": {
+    "description": "Implementing HealthIndicator checks custom downstream dependencies, while injecting MeterRegistry lets services record business-specific Counters, Timers, and Gauges—such as checkout failures or active queue depth.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Metrics",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/metrics.html"
+      }
+    ]
+  },
+  "observability-deployment": {
+    "description": "Shipping Spring Boot to production combines Micrometer metrics, Grafana visualization, distributed tracing, and slim containerized images built with multi-stage Dockerfiles or Cloud Native Buildpacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Overview",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/index.html"
+      }
+    ]
+  },
+  "micrometer-prometheus-scraping": {
+    "description": "Micrometer acts as Spring Boot's vendor-neutral metrics facade, automatically timing HTTP endpoints, JDBC pools, and JVM garbage collection while micrometer-registry-prometheus exposes /actuator/prometheus for Prometheus pull scraping.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Micrometer Reference: Prometheus",
+        "url": "https://docs.micrometer.io/micrometer/reference/implementations/prometheus.html"
+      }
+    ]
+  },
+  "grafana-dashboards-for-jvm-monitoring": {
+    "description": "Grafana queries Prometheus time-series metrics to visualize JVM heap utilization, GC pauses, HikariCP pool saturation, HTTP p95 latency, and error rates on unified dashboards with threshold-based alerting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Grafana Documentation: JVM Monitoring Integration",
+        "url": "https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/integrations/integration-reference/integration-jvm/"
+      }
+    ]
+  },
+  "distributed-tracing-with-micrometer-tracing-zipkin": {
+    "description": "Micrometer Tracing propagates W3C Trace Context headers across HTTP and messaging calls, exporting spans to Zipkin or OpenTelemetry backends while injecting traceId and spanId automatically into application logs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Boot Reference: Actuator Tracing",
+        "url": "https://docs.spring.io/spring-boot/reference/actuator/tracing.html"
+      }
+    ]
+  },
+  "docker-containerization-multi-stage-builds": {
+    "description": "Multi-stage Dockerfiles compile the Spring Boot JAR in a full JDK builder stage and copy extracted layers into a minimal non-root JRE runtime image—or teams use mvn spring-boot:build-image with Paketo Buildpacks for optimized OCI images.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Spring Guide: Spring Boot with Docker",
+        "url": "https://spring.io/guides/gs/spring-boot-docker/"
       }
     ]
   }

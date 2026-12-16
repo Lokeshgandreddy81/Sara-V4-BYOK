@@ -3128,5 +3128,90 @@
         "url": "https://www.swift.org/blog/"
       }
     ]
+  },
+  "http-https": {
+    "description": "HTTP defines the stateless request-response protocol—methods, headers, status codes, and caching semantics—that iOS apps use via URLSession to talk to backend services, while HTTPS wraps that transport in TLS encryption. On Apple platforms, App Transport Security enforces modern TLS configurations by default to protect user credentials and API payloads from eavesdropping or tampering on untrusted Wi-Fi networks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "HTTP Overview and Guides (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+      }
+    ]
+  },
+  "rest": {
+    "description": "REST structures web APIs around addressable resource URLs manipulated with standard HTTP verbs like GET, POST, PUT, PATCH, and DELETE alongside predictable status codes. In iOS development, REST endpoints typically return JSON payloads decoded into strongly typed Swift structs via Codable. Designing clean pagination, idempotent retries, and ETag caching keeps mobile network usage responsive and battery-friendly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "REST Architectural Style (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/REST"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets iOS clients query a strongly typed API schema for the exact fields a screen needs in a single round trip, eliminating over-fetching on cellular connections and avoiding multiple chained REST calls. Code generators turn GraphQL queries into compile-time-checked Swift models so schema changes surface immediately during builds. Normalized client caches further simplify offline display and UI consistency across screens.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/"
+      }
+    ]
+  },
+  "package-managers": {
+    "description": "iOS package managers automate resolving, fetching, versioning, and linking third-party libraries and internal modules across Xcode targets. Swift Package Manager is built directly into Swift and Xcode using a declarative Package.swift manifest, largely superseding CocoaPods and Carthage for modern projects. Pinning semantic versions and committing Package.resolved guarantees reproducible builds across developer machines and CI runners.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift Package Manager Documentation",
+        "url": "https://docs.swift.org/latest/documentation/packagemanagerdocs/"
+      }
+    ]
+  },
+  "code-quality-tools": {
+    "description": "Static analysis, linters, and formatters like SwiftLint enforce consistent Swift style conventions and flag subtle hazards such as force unwraps, retain cycles, or overly complex functions during compilation. Running automated rules in Xcode build phases, pre-commit hooks, and pull-request checks keeps large iOS codebases uniform without wasting code-review time on formatting nitpicks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SwiftLint (GitHub)",
+        "url": "https://github.com/realm/swiftlint"
+      }
+    ]
+  },
+  "automated-testing": {
+    "description": "Automated testing on iOS verifies business logic with fast unit tests, validates user flows with UI tests that drive screens via accessibility identifiers, and tracks regressions with performance benchmarks. Using XCTest or Swift Testing inside Xcode lets teams run deterministic suites on every pull request with mocked networking and storage layers, catching crashes before TestFlight or App Store releases.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "XCTest Complete Guide",
+        "url": "https://www.headspin.io/blog/xctest-a-complete-guide"
+      }
+    ]
+  },
+  "azure-devops": {
+    "description": "Azure DevOps provides Git repositories, work tracking, and YAML-driven Azure Pipelines with macOS-hosted agents capable of compiling Xcode workspaces, running XCTest suites, signing IPA archives, and distributing builds to TestFlight or App Store Connect. Storing signing certificates and provisioning profiles in secure pipeline libraries automates repeatable iOS releases across enterprise teams.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Azure DevOps Documentation (Microsoft Learn)",
+        "url": "https://learn.microsoft.com/en-us/azure/devops/?view=azure-devops"
+      }
+    ]
+  },
+  "latest-ios-sdk": {
+    "description": "Staying current with the latest iOS SDK and Xcode releases ensures apps adopt new Swift language features, updated SwiftUI APIs, privacy manifests, and Apple's mandatory App Store SDK submission requirements. Testing early against annual beta releases surfaces deprecated APIs, behavioral changes, and layout regressions well ahead of public OS launches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Swift.org Official Platform & Releases",
+        "url": "https://www.swift.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Portal",
+        "url": "https://developer.apple.com/register/"
+      }
+    ]
   }
 }

@@ -1,19 +1,4 @@
 {
-  "intrusion-detection-ids-ips": {
-    "description": "Intrusion Detection Systems (IDS) monitor network traffic or host activity for suspicious signatures and anomalies, while Intrusion Prevention Systems (IPS) sit inline to block malicious flows automatically.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "MITRE ATT&CK — Detection Strategies",
-        "url": "https://attack.mitre.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "Suricata Documentation — Intrusion Detection and Prevention",
-        "url": "https://docs.suricata.io/en/latest/"
-      }
-    ]
-  },
   "basic-it-hardware": {
     "description": "Computer hardware fundamentals explain how processors, volatile memory, firmware, buses, and storage interact beneath the operating system. Security analysts rely on this foundation to understand DMA attacks, firmware persistence, side-channel leakage, and forensic evidence acquisition.",
     "resources": [
@@ -43,14 +28,9 @@
     "description": "BIOS and UEFI firmware initialize hardware and hand control to the OS bootloader before security agents ever start. UEFI Secure Boot verifies cryptographic signatures along the boot chain to block rootkits and bootkits from persisting in SPI flash or the EFI System Partition.",
     "resources": [
       {
-        "kind": "official",
-        "title": "The Linux Kernel Documentation",
-        "url": "https://docs.kernel.org/"
-      },
-      {
         "kind": "article",
-        "title": "Hardware Security Module - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Hardware_security_module"
+        "title": "UEFI — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/UEFI"
       }
     ]
   },
@@ -149,8 +129,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "GNU Bash Reference Manual",
-        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+        "title": "systemd Manual Page — freedesktop.org",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemd.html"
       }
     ]
   },
@@ -168,14 +148,9 @@
     "description": "The Linux kernel arbitrates syscalls, namespaces, capabilities, and loadable kernel modules (LKMs) in ring 0. Restricting module loading, enabling kernel lockdown, and leveraging eBPF or LSMs like SELinux and AppArmor defend against kernel rootkits and container escapes.",
     "resources": [
       {
-        "kind": "official",
-        "title": "The Linux Kernel Documentation",
-        "url": "https://docs.kernel.org/"
-      },
-      {
         "kind": "docs",
-        "title": "Docker Engine Security",
-        "url": "https://docs.docker.com/engine/security/"
+        "title": "Linux Kernel Labs: Kernel Modules",
+        "url": "https://linux-kernel-labs.github.io/refs/heads/master/labs/kernel_modules.html"
       }
     ]
   },
@@ -219,8 +194,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Microsoft Defender for Endpoint Overview",
-        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+        "title": "Microsoft Learn: PowerShell Documentation",
+        "url": "https://learn.microsoft.com/en-us/powershell/"
       }
     ]
   },
@@ -254,8 +229,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "NIST SP 800-122: Protecting PII",
-        "url": "https://csrc.nist.gov/pubs/sp/800/122/final"
+        "title": "Apple Platform Security: System Integrity Protection",
+        "url": "https://support.apple.com/en-in/guide/security/secb7ea06b49/web"
       }
     ]
   },
@@ -326,6 +301,16 @@
         "kind": "official",
         "title": "RFC 793: Transmission Control Protocol",
         "url": "https://www.rfc-editor.org/info/rfc793/"
+      }
+    ]
+  },
+  "http-https-tls-ssl-handshake": {
+    "description": "The TLS handshake authenticates the server through X.509 certificates, negotiates a modern cipher suite, and derives ephemeral symmetric session keys before HTTP traffic flows. Understanding TLS 1.3 message exchanges helps defenders spot downgrade attempts, misconfigured certificates, and weak ciphers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Transport Layer Security (TLS)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
       }
     ]
   },
@@ -483,9 +468,9 @@
     "description": "Social engineering manipulates human psychology through phishing, pretexting, vishing, and baiting to bypass technical defenses. Combining phishing-resistant MFA such as FIDO2 passkeys with clear verification workflows reduces reliance on human vigilance alone.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Passkeys - MDN Web Docs",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys"
+        "kind": "article",
+        "title": "Social Engineering (Security) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Social_engineering_(security)"
       }
     ]
   },
@@ -538,9 +523,9 @@
     "description": "DES uses a 56-bit key that can be brute-forced in hours, while 3DES still suffers from a 64-bit block size vulnerable to Sweet32 birthday attacks after 32 GB of traffic. Modern standards deprecate both algorithms in favor of AES-GCM or ChaCha20-Poly1305.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Transport Layer Security (TLS) - MDN Web Docs",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
+        "kind": "article",
+        "title": "Data Encryption Standard — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Data_Encryption_Standard"
       }
     ]
   },
@@ -824,6 +809,16 @@
       }
     ]
   },
+  "log-retention-policies-compliance": {
+    "description": "Log retention policies define how long security, authentication, and system audit trails must stay searchable and tamper-evident to satisfy incident investigations and regulatory mandates. Balancing hot storage for rapid SIEM queries with immutable archival storage controls costs while preserving forensic evidence.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-92: Guide to Computer Security Log Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-92.pdf"
+      }
+    ]
+  },
   "network-endpoint-defense": {
     "description": "Network and endpoint defenses combine perimeter inspection, internal segmentation, and host-level telemetry to block and detect adversaries at every hop. Pairing NGFWs and IDS/IPS sensors with EDR agents closes visibility gaps created by encrypted traffic and remote work.",
     "resources": [
@@ -839,6 +834,21 @@
       }
     ]
   },
+  "intrusion-detection-ids-ips": {
+    "description": "Intrusion Detection Systems (IDS) monitor network traffic or host activity for suspicious signatures and anomalies, while Intrusion Prevention Systems (IPS) sit inline to block malicious flows automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK — Detection Strategies",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Suricata Documentation — Intrusion Detection and Prevention",
+        "url": "https://docs.suricata.io/en/latest/"
+      }
+    ]
+  },
   "snort-suricata-signature-based": {
     "description": "Snort and Suricata are open-source network intrusion detection and prevention engines that inspect packets against signature rulesets and protocol parsers. Suricata adds multithreaded processing, native TLS/DNS/HTTP JSON logging (eve.json), and file extraction for rapid SOC enrichment.",
     "resources": [
@@ -851,6 +861,16 @@
         "kind": "official",
         "title": "Snort Setup Guides and Documentation",
         "url": "https://www.snort.org/documents"
+      }
+    ]
+  },
+  "zeek-network-security-monitoring": {
+    "description": "Zeek passively inspects mirrored network traffic and turns raw packets into structured, correlated protocol logs for DNS, HTTP, TLS, SSH, and file transfers. Security analysts query Zeek logs to hunt command-and-control beacons, lateral movement, and anomalous data exfiltration.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Zeek Official Documentation",
+        "url": "https://docs.zeek.org/"
       }
     ]
   },
@@ -1359,6 +1379,16 @@
       }
     ]
   },
+  "masscan-high-speed-internet-scanning": {
+    "description": "Masscan transmits asynchronous TCP SYN probes at millions of packets per second using its own custom network stack to map open ports across massive IP ranges. Defenders and authorized red teams pair Masscan's rapid discovery with targeted Nmap fingerprinting while respecting rate limits and scope.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Masscan on GitHub",
+        "url": "https://github.com/robertdavidgraham/masscan"
+      }
+    ]
+  },
   "banner-grabbing-service-version-detection": {
     "description": "Banner grabbing connects to open ports with netcat, curl, or Nmap -sV to read protocol greeting strings from SSH, SMTP, HTTP, or database daemons. Matching reported product names and version numbers against CVE databases quickly flags outdated, exploitable services.",
     "resources": [
@@ -1401,6 +1431,16 @@
         "kind": "official",
         "title": "CVE Program",
         "url": "https://www.cve.org/"
+      }
+    ]
+  },
+  "openvas-greenbone-community-edition": {
+    "description": "Greenbone Community Edition wraps the OpenVAS scanner with regularly updated vulnerability feeds to detect missing patches, weak services, and known CVEs across enterprise hosts. Scheduling authenticated scans and triaging findings by exploitability helps teams prioritize remediation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Greenbone Community Documentation",
+        "url": "https://greenbone.github.io/"
       }
     ]
   },
@@ -1493,9 +1533,9 @@
     "description": "Offline password auditing tools like Hashcat (GPU-accelerated) and John the Ripper test captured NTLM, Kerberoast, or shadow hashes using wordlists, mangling rules, and mask attacks. Demonstrating weak password recovery proves why length policies and Argon2id hashing matter.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Argon2 Hash Reference",
-        "url": "https://argon2.online/"
+        "kind": "official",
+        "title": "Hashcat on GitHub",
+        "url": "https://github.com/hashcat/hashcat"
       }
     ]
   },
@@ -1683,9 +1723,9 @@
     "description": "Web content discovery tools like ffuf, Gobuster, and dirsearch send high-speed wordlist requests to uncover hidden admin panels, backup archives, API routes, and virtual hosts. Filtering by response length, word count, and status code cuts through custom 404 pages.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Hack The Box",
-        "url": "https://www.hackthebox.com/"
+        "kind": "official",
+        "title": "ffuf Web Fuzzer on GitHub",
+        "url": "https://github.com/ffuf/ffuf"
       }
     ]
   },
@@ -1844,8 +1884,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Security Overview of AWS Lambda",
-        "url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/security-overview-aws-lambda/security-overview-aws-lambda.pdf"
+        "title": "AWS Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
       }
     ]
   },
@@ -1904,8 +1944,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Kubernetes Security Concepts",
-        "url": "https://kubernetes.io/docs/concepts/security/"
+        "title": "Google Cloud: Security Command Center Overview",
+        "url": "https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview"
       }
     ]
   },
@@ -2159,13 +2199,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP ZAP",
-        "url": "https://www.zaproxy.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cross-Origin Resource Sharing (CORS) - MDN",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        "title": "OWASP ZAP Official Documentation",
+        "url": "https://www.zaproxy.org/docs/"
       }
     ]
   },
@@ -2196,6 +2231,26 @@
         "kind": "official",
         "title": "OWASP Application Security Verification Standard",
         "url": "https://asvs.owasp.org/"
+      }
+    ]
+  },
+  "ci-cd-pipeline-security": {
+    "description": "CI/CD pipeline security protects source repositories, build runners, artifact registries, and deployment credentials from supply-chain tampering. Enforcing branch protections, signed artifacts, least-privilege tokens, and isolated build stages closes common paths attackers use to inject malicious releases.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 CI/CD Security Risks",
+        "url": "https://owasp.org/projects/top-10-cicd-security-risks"
+      }
+    ]
+  },
+  "pre-commit-hooks-secret-scanning-trufflehog-gitleaks": {
+    "description": "Secret scanners like Gitleaks and TruffleHog inspect staged diffs and Git history for API keys, private certificates, and hardcoded passwords before credentials reach a remote repository. Running them as pre-commit hooks and CI checks stops accidental leaks at the developer workstation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gitleaks on GitHub",
+        "url": "https://github.com/gitleaks/gitleaks"
       }
     ]
   },
@@ -2234,6 +2289,16 @@
       }
     ]
   },
+  "infrastructure-as-code-iac-scanning-checkov-tfsec": {
+    "description": "Static IaC scanners such as Checkov parse Terraform, CloudFormation, and Kubernetes manifests to flag overly permissive security groups, unencrypted storage buckets, and privileged containers before provisioning. Embedding policy-as-code checks in pull requests prevents cloud misconfigurations from ever reaching production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Checkov Official Documentation",
+        "url": "https://www.checkov.io/"
+      }
+    ]
+  },
   "supply-chain-security-slsa-framework": {
     "description": "SLSA (Supply-chain Levels for Software Artifacts) defines progressive security levels for protecting build pipelines against source tampering, compromised runners, and artifact substitution. Higher SLSA levels require isolated, hermetic CI builds that emit cryptographically signed provenance attestations.",
     "resources": [
@@ -2249,13 +2314,18 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Sigstore Cosign on GitHub",
-        "url": "https://github.com/sigstore/cosign"
-      },
+        "title": "Sigstore Cosign Documentation",
+        "url": "https://docs.sigstore.dev/cosign/"
+      }
+    ]
+  },
+  "hardening-github-actions-runner-security": {
+    "description": "Hardening GitHub Actions workflows involves pinning third-party actions to full commit SHAs, scoping GITHUB_TOKEN permissions to read-only defaults, and avoiding untrusted pull-request code in privileged contexts. Using short-lived OIDC federation instead of static cloud keys further limits credential exposure.",
+    "resources": [
       {
         "kind": "official",
-        "title": "SLSA Framework",
-        "url": "https://slsa.dev/"
+        "title": "GitHub Docs: Security Hardening for GitHub Actions",
+        "url": "https://docs.github.com/actions/security-guides"
       }
     ]
   },
@@ -2424,6 +2494,16 @@
       }
     ]
   },
+  "data-classification-retention-policies": {
+    "description": "Data classification assigns sensitivity tiers such as public, internal, confidential, and restricted so encryption, access controls, and retention schedules match actual business risk. Clear lifecycle rules ensure regulated records are protected during active use and purged once no longer required.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NIST SP 800-60 Rev. 2: Security Categorization Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/60/r2/iwd"
+      }
+    ]
+  },
   "security-awareness-training-phishing-simulations": {
     "description": "Security awareness programs educate employees on recognizing phishing lures, reporting suspicious requests quickly, handling sensitive data properly, and locking devices. Constructive phishing simulations measure click and report rates without shaming staff, reinforcing a strong reporting culture.",
     "resources": [
@@ -2493,9 +2573,9 @@
     "description": "Blue Team Labs Online focuses specifically on defensive security investigations, offering browser-based scenarios in SIEM log analysis, incident response, threat intelligence, and digital forensics. Analysts practice triaging realistic attack artifacts using Wireshark, Splunk, and Volatility.",
     "resources": [
       {
-        "kind": "course",
-        "title": "TryHackMe Cyber Training",
-        "url": "https://tryhackme.com/"
+        "kind": "official",
+        "title": "Blue Team Labs Online",
+        "url": "https://blueteamlabs.online/"
       }
     ]
   },
@@ -2503,9 +2583,9 @@
     "description": "CyberDefenders curates blue-team challenges centered on PCAP analysis, disk forensics, memory dumps, malware triage, and threat hunting. Working through its DFIR labs builds speed in reconstructing real attack timelines from raw evidence files.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Wireshark Documentation",
-        "url": "https://www.wireshark.org/docs/"
+        "kind": "official",
+        "title": "CyberDefenders Blue Team Labs",
+        "url": "https://cyberdefenders.org/blue-team-labs/"
       }
     ]
   },
@@ -2564,8 +2644,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "RFC 793: Transmission Control Protocol",
-        "url": "https://www.rfc-editor.org/info/rfc793/"
+        "title": "CompTIA Network+ Certification",
+        "url": "https://www.comptia.org/en/certifications/network/"
       }
     ]
   },
@@ -2584,8 +2664,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "NIST SP 800-82: Operational Technology Security",
-        "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/ipd"
+        "title": "Blue Team Level 1 (BTL1) Overview",
+        "url": "https://www.centri.org/certifications/blue-team-level-1"
       }
     ]
   },

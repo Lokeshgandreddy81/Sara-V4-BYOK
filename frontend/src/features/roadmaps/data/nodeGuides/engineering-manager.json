@@ -1,131 +1,1416 @@
 {
-  "shared-documentation-tracking-commitments": {
-    "description": "",
+  "role-mindset-shift": {
+    "description": "Moving from an individual contributor to an engineering manager changes how success is measured: output shifts from personal pull requests to the sustained impact, health, and growth of an entire team. Embracing this transition requires redefining daily habits, calendars, and sources of professional satisfaction.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
+        "kind": "official",
+        "title": "Developing Great Managers at Google (re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google"
       },
       {
         "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
+        "title": "Engineering Management's Foundational Skills (Will Larson)",
+        "url": "https://lethain.com/categories-engineering-leadership/"
+      }
+    ]
+  },
+  "mindset-evolution": {
+    "description": "New managers must replace immediate technical problem-solving instincts with leverage-oriented thinking: clarifying goals, removing systemic bottlenecks, and empowering teammates to own solutions. Recognizing when to step back instead of jumping into the code is the hardest early adjustment.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Management's Foundational Skills (Will Larson)",
+        "url": "https://lethain.com/categories-engineering-leadership/"
+      }
+    ]
+  },
+  "individual-contributor-vs-manager-role": {
+    "description": "Individual contributors create value primarily through direct technical execution, architecture, and mentoring, whereas managers hold accountability for team outcomes, hiring, performance reviews, and organizational alignment. Treating management as a distinct career track rather than a senior promotion prevents role confusion.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Manager Archetypes (Will Larson)",
+        "url": "https://lethain.com/engineering-manager-archetypes/"
+      },
+      {
+        "kind": "article",
+        "title": "Staff Engineer Archetypes (Will Larson)",
+        "url": "https://lethain.com/staff-engineer-archetypes/"
+      }
+    ]
+  },
+  "the-multiplier-effect-scaling-through-others": {
+    "description": "A manager's output equals the collective output of their team and the neighboring teams they influence. High-leverage activities—such as sharpening decision criteria, unblocking cross-team dependencies, and coaching engineers—multiply impact far beyond what one person could code alone.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developing Great Managers at Google (re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google"
+      }
+    ]
+  },
+  "letting-go-of-coding-as-primary-output": {
+    "description": "Remaining on the critical path of feature code creates bottlenecks whenever management duties pull your attention away and deprives engineers of growth opportunities. Staying technically sharp through design reviews, incident analysis, and non-critical tooling preserves credibility without competing with your team.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Manager Archetypes (Will Larson)",
+        "url": "https://lethain.com/engineering-manager-archetypes/"
+      }
+    ]
+  },
+  "maker-s-schedule-vs-manager-s-schedule": {
+    "description": "Managers operate in hourly meeting blocks, whereas makers need uninterrupted half-day stretches to load complex mental models and write software. Protecting engineers' focus blocks—by batching meetings and avoiding ad-hoc mid-afternoon interruptions—directly boosts team flow.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Maker's Schedule, Manager's Schedule (Paul Graham)",
+        "url": "https://www.paulgraham.com/makersschedule.html"
+      },
+      {
+        "kind": "article",
+        "title": "Maker's Schedule, Manager's Schedule (Scrum.org)",
+        "url": "https://www.scrum.org/resources/blog/makers-schedule-managers-schedule"
+      }
+    ]
+  },
+  "management-archetypes": {
+    "description": "Engineering management roles vary widely by company stage and team size, spanning hands-on Tech Lead Managers, people-focused Team Managers, delivery-oriented leaders, and multi-team Group or Executive Managers. Knowing which archetype your organization expects prevents misaligned priorities.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Manager Archetypes (Will Larson)",
+        "url": "https://lethain.com/engineering-manager-archetypes/"
+      }
+    ]
+  },
+  "tech-lead-manager-tlm": {
+    "description": "A Tech Lead Manager combines people management for a small squad (typically two to five engineers) with direct technical leadership and architecture ownership. The role demands disciplined boundary-setting because splitting attention between coding and people care becomes unsustainable as headcount grows.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Manager Archetypes (Will Larson)",
+        "url": "https://lethain.com/engineering-manager-archetypes/"
+      }
+    ]
+  },
+  "people-focused-engineering-manager": {
+    "description": "A people-focused engineering manager partners with a dedicated Tech Lead for day-to-day architectural calls while concentrating on career development, hiring, team health, and stakeholder alignment. This separation scales cleanly for teams of five to ten engineers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developing Great Managers at Google (re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google"
+      }
+    ]
+  },
+  "process-delivery-focused-em": {
+    "description": "Delivery-focused engineering managers emphasize predictable execution, cross-team dependency tracking, clear scoping, and lightweight agile rituals. They remove coordination drag so engineers spend more time shipping high-value work and less time chasing ambiguous requirements.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Management's Foundational Skills (Will Larson)",
+        "url": "https://lethain.com/categories-engineering-leadership/"
+      }
+    ]
+  },
+  "director-vp-track-vision": {
+    "description": "Advancing into Director and VP roles shifts focus from managing individual contributors to managing managers, setting multi-quarter engineering strategy, allocating budgets, and shaping organizational structure. Success depends on clear written alignment and delegating operational decisions effectively.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Manager Archetypes (Will Larson)",
+        "url": "https://lethain.com/engineering-manager-archetypes/"
+      },
+      {
+        "kind": "article",
+        "title": "Writing an Engineering Strategy (Will Larson)",
+        "url": "https://lethain.com/eng-strategies/"
+      }
+    ]
+  },
+  "leadership-principles": {
+    "description": "Durable leadership rests on explicit mental models for coaching, feedback, delegation, and organizational influence rather than ad-hoc intuition. Studying proven management frameworks gives engineering managers a shared vocabulary for navigating high-stakes people and delivery trade-offs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developing Great Managers at Google (re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google"
+      }
+    ]
+  },
+  "core-leadership-models": {
+    "description": "No single leadership style fits every engineer or crisis; effective managers adapt between servant, situational, and candid coaching approaches depending on context and team maturity. Grounding decisions in consistent principles builds predictability and trust across the organization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Radical Candor: Kim Scott's Feedback Framework",
+        "url": "https://www.radicalcandor.com/our-approach"
+      }
+    ]
+  },
+  "servant-leadership": {
+    "description": "Servant leadership prioritizes clearing obstacles, supplying context, and supporting engineers' growth rather than commanding from the top down. By asking what the team needs to succeed and absorbing organizational friction, managers unlock higher autonomy and ownership.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developing Great Managers at Google (re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google"
+      }
+    ]
+  },
+  "situational-leadership-theory": {
+    "description": "Situational leadership matches management style—directing, coaching, supporting, or delegating—to an engineer's competence and commitment on a specific task rather than their overall seniority. A Staff engineer entering an unfamiliar domain may welcome close guidance, while a mid-level engineer owning a familiar service thrives with autonomy.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Atlassian Team Playbook — Team Health Monitor",
+        "url": "https://www.atlassian.com/team-playbook/health-monitor"
+      }
+    ]
+  },
+  "radical-candor-care-personally-challenge-directly": {
+    "description": "Kim Scott's Radical Candor pairs genuine personal care with direct, specific challenge so feedback is both kind and unmistakable. Avoiding the extremes of Ruinous Empathy (sugar-coating problems) and Obnoxious Aggression (blunt criticism without care) accelerates trust and performance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Radical Candor: Kim Scott's Feedback Framework",
+        "url": "https://www.radicalcandor.com/our-approach"
+      }
+    ]
+  },
+  "managing-up-down-across-the-org": {
+    "description": "Engineering managers operate as connectors in three directions: clarifying strategy and removing friction for direct reports, surfacing risks and trade-offs concisely to executives, and negotiating dependencies with peer teams. Strong lateral relationships prevent cross-team bottlenecks before they escalate.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "One-on-Ones with Executives (Will Larson)",
+        "url": "https://lethain.com/one-on-ones-with-executives/"
+      },
+      {
+        "kind": "article",
+        "title": "Engineering Management's Foundational Skills (Will Larson)",
+        "url": "https://lethain.com/categories-engineering-leadership/"
+      }
+    ]
+  },
+  "essential-literature": {
+    "description": "Foundational engineering leadership books distill decades of hard-won lessons on leverage, organizational design, career progression, and software delivery performance. Reading across operational management, systems thinking, and team topology builds a durable reference toolkit.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Concepts (Team Topologies)",
+        "url": "https://teamtopologies.com/key-concepts"
+      }
+    ]
+  },
+  "high-output-management-andy-grove": {
+    "description": "Andy Grove's classic frames management around production-line thinking, managerial leverage, task-relevant maturity, and structured 1-on-1 meetings. Its core formula—a manager's output equals the output of their organization plus neighboring organizations under their influence—remains the bedrock of tech management.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Management's Foundational Skills (Will Larson)",
+        "url": "https://lethain.com/categories-engineering-leadership/"
+      }
+    ]
+  },
+  "an-elegant-puzzle-systems-of-engineering": {
+    "description": "Will Larson's An Elegant Puzzle applies systems thinking to engineering organizations, covering team sizing, technical migrations, career ladders, hiring funnels, and managing through hypergrowth. It treats organizational problems as interconnected stocks and flows rather than isolated people issues.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Manager Archetypes (Will Larson)",
+        "url": "https://lethain.com/engineering-manager-archetypes/"
+      }
+    ]
+  },
+  "the-manager-s-path-camille-fournier": {
+    "description": "Camille Fournier's The Manager's Path maps the full progression from mentoring interns and tech leading to managing teams, managing managers, and serving as VP or CTO. It provides concrete checklists for what good management looks like at every rung of the leadership ladder.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Staff Engineer Archetypes (Will Larson)",
+        "url": "https://lethain.com/staff-engineer-archetypes/"
+      }
+    ]
+  },
+  "team-topologies-accelerate": {
+    "description": "Team Topologies (Skelton and Pais) defines four team types—stream-aligned, enabling, complicated-subsystem, and platform—and three interaction modes to minimize cognitive load, while Accelerate (Forsgren, Humble, Kim) proves empirically how DORA delivery capabilities drive organizational performance.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Concepts (Team Topologies)",
+        "url": "https://teamtopologies.com/key-concepts"
+      },
+      {
+        "kind": "official",
+        "title": "DORA Capabilities",
+        "url": "https://dora.dev/capabilities/"
+      }
+    ]
+  },
+  "effective-1-on-1s": {
+    "description": "Recurring 1-on-1 meetings are a manager's highest-leverage tool for building trust, surfacing hidden friction early, exchanging candid feedback, and steering long-term career growth. Unlike status standups, 1-on-1s belong primarily to the direct report's needs and reflections.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Conducting a 1:1 Meeting: Agendas & Best Practices (Atlassian)",
+        "url": "https://www.atlassian.com/blog/loom/one-on-one-meeting"
       },
       {
         "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
+        "title": "1-on-1 Meeting Template and Agenda (Atlassian)",
+        "url": "https://www.atlassian.com/software/confluence/templates/1-on-1-meeting"
+      }
+    ]
+  },
+  "meeting-structure": {
+    "description": "A consistent 1-on-1 structure—predictable cadence, shared running document, report-first agenda, and documented follow-ups—keeps conversations focused and psychological safety high. Resisting the urge to cancel 1-on-1s during busy weeks signals that people remain the top priority.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "1-on-1 Meeting Template and Agenda (Atlassian)",
+        "url": "https://www.atlassian.com/software/confluence/templates/1-on-1-meeting"
+      }
+    ]
+  },
+  "weekly-vs-bi-weekly-cadence": {
+    "description": "Weekly 30-minute 1-on-1s work best for new hires, engineers tackling high-ambiguity projects, or teammates needing closer coaching, while bi-weekly 45-minute sessions can suit seasoned, highly autonomous reports. Adjust frequency explicitly as project intensity and tenure evolve.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Conducting a 1:1 Meeting: Agendas & Best Practices (Atlassian)",
+        "url": "https://www.atlassian.com/blog/loom/one-on-one-meeting"
+      }
+    ]
+  },
+  "agenda-co-ownership-report-first-focus": {
+    "description": "Inviting direct reports to populate a shared agenda ahead of time and opening with their topics prevents 1-on-1s from turning into top-down status interrogations. Managers still bring strategic context, feedback, and organizational updates to cover in the second half.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "1-on-1 Meeting Template and Agenda (Atlassian)",
+        "url": "https://www.atlassian.com/software/confluence/templates/1-on-1-meeting"
+      }
+    ]
+  },
+  "active-listening-open-ended-inquiry": {
+    "description": "Active listening means giving undivided attention, reflecting back what you heard, and asking open-ended 'what' and 'how' questions instead of rushing to prescribe fixes. Giving engineers space to articulate problems often helps them uncover root causes and solutions themselves.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Conducting a 1:1 Meeting: Agendas & Best Practices (Atlassian)",
+        "url": "https://www.atlassian.com/blog/loom/one-on-one-meeting"
+      }
+    ]
+  },
+  "shared-documentation-tracking-commitments": {
+    "description": "Maintaining a single chronological shared doc for every 1-on-1 preserves context across weeks, captures action items with clear owners, and creates an objective record for performance reviews. Following through reliably on commitments logged in the doc builds lasting managerial credibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "1-on-1 Meeting Template and Agenda (Atlassian)",
+        "url": "https://www.atlassian.com/software/confluence/templates/1-on-1-meeting"
+      }
+    ]
+  },
+  "agenda-themes": {
+    "description": "Great 1-on-1s rotate intentionally beyond tactical blockers to cover energy levels, interpersonal dynamics, organizational context, and multi-quarter career goals. Dedicating at least one session per month strictly to career development keeps growth from being crowded out by urgent sprints.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Conducting a 1:1 Meeting: Agendas & Best Practices (Atlassian)",
+        "url": "https://www.atlassian.com/blog/loom/one-on-one-meeting"
+      }
+    ]
+  },
+  "unblocking-day-to-day-friction": {
+    "description": "Asking where work feels unnecessarily slow—flaky CI pipelines, unclear product specs, slow cross-team reviews, or missing permissions—lets managers intervene on systemic drag. Resolving recurring workflow friction multiplies productivity across the whole squad.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Conducting a 1:1 Meeting: Agendas & Best Practices (Atlassian)",
+        "url": "https://www.atlassian.com/blog/loom/one-on-one-meeting"
+      }
+    ]
+  },
+  "wellbeing-energy-burnout-check-ins": {
+    "description": "Checking in on workload sustainability, on-call fatigue, and energy levels in 1-on-1s detects early warning signs of burnout long before attrition or quality drops appear. Normalizing candid conversations about pacing makes it safe for engineers to flag overload early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Team Health Monitors (Atlassian Team Playbook)",
+        "url": "https://www.atlassian.com/team-playbook/health-monitor"
+      }
+    ]
+  },
+  "long-term-career-aspirations-growth": {
+    "description": "Exploring where an engineer wants to be in one to three years—whether deepening technical mastery, branching into product or infra, or exploring leadership—allows managers to align upcoming projects with personal ambitions. Regular career check-ins turn retention from luck into an active partnership.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Developing Great Managers at Google (re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google"
+      }
+    ]
+  },
+  "peer-relationships-team-feedback": {
+    "description": "Using 1-on-1s to ask how collaboration feels across engineering, product, and design surfaces brewing misunderstandings and unsung contributions. Gathering regular peer perspectives gives managers balanced signal for both coaching and recognition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understand Team Effectiveness (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness"
+      }
+    ]
+  },
+  "coaching-career-growth": {
+    "description": "Developing engineers combines clear competency expectations, structured growth plans, real-time feedback loops, and intentional project sponsorship. Strong coaching expands both an individual's capability and the team's overall technical bench strength.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Improve Talent Development With the SBI Feedback Model (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/sbi-feedback-model-a-quick-win-to-improve-talent-conversations-development/"
+      }
+    ]
+  },
+  "growth-frameworks": {
+    "description": "Structured growth frameworks turn vague ambitions like 'become senior' into concrete skills, observable behaviors, and milestone projects. Combining career ladders with Individual Development Plans gives engineers clarity on how to level up fairly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Designations, Levels and Calibrations (Will Larson)",
+        "url": "https://lethain.com/perf-management-system/"
+      }
+    ]
+  },
+  "coaching-vs-mentoring-vs-directing": {
+    "description": "Directing gives explicit instructions during urgent or unfamiliar tasks, mentoring shares experience and pattern-matching from someone who has walked the path, and coaching uses probing questions to help engineers discover their own solutions. Skilled managers switch deliberately among all three modes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Improve Talent Development With the SBI Feedback Model (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/sbi-feedback-model-a-quick-win-to-improve-talent-conversations-development/"
+      }
+    ]
+  },
+  "individual-development-plans-idps": {
+    "description": "An Individual Development Plan maps two or three targeted growth goals for the next one to two quarters alongside concrete on-the-job projects, learning resources, and review checkpoints. Tying IDP goals to real team deliverables ensures development happens during normal work rather than only in spare time.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Improve Talent Development With the SBI Feedback Model (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/sbi-feedback-model-a-quick-win-to-improve-talent-conversations-development/"
+      }
+    ]
+  },
+  "engineering-career-ladders-competencies": {
+    "description": "Engineering career ladders articulate expected scope, technical depth, autonomy, and influence at each level across parallel IC and management tracks. Clear, behavior-anchored ladders anchor hiring, coaching, and promotion decisions in consistent criteria rather than subjective precedent.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Staff Engineer Archetypes (Will Larson)",
+        "url": "https://lethain.com/staff-engineer-archetypes/"
+      }
+    ]
+  },
+  "identifying-stretch-projects-sponsorship": {
+    "description": "Engineers grow fastest when entrusted with high-visibility stretch projects slightly beyond their current comfort zone, backed by active sponsorship from their manager. Sponsorship means advocating for a report's work in leadership forums and connecting them to high-impact opportunities—not merely offering private advice.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Staff Engineer Archetypes (Will Larson)",
+        "url": "https://lethain.com/staff-engineer-archetypes/"
+      }
+    ]
+  },
+  "feedback-loops": {
+    "description": "Healthy feedback loops flow continuously in all directions—downward, upward, and peer-to-peer—so course corrections happen in real time rather than as surprises at annual reviews. Grounding feedback in observable facts and mutual intent keeps conversations constructive.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use SBI (Situation-Behavior-Impact) to Inquire About Intent (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"
+      }
+    ]
+  },
+  "sbi-model-situation-behavior-impact": {
+    "description": "The Situation-Behavior-Impact (SBI) model structures feedback around three objective elements: the specific time and setting, the exact observable actions taken, and the concrete effect on people or outcomes. Adding a fourth step—inquiring about Intent—reduces defensiveness and turns feedback into dialogue.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use SBI (Situation-Behavior-Impact) to Inquire About Intent (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"
+      },
+      {
+        "kind": "article",
+        "title": "Improve Talent Development With the SBI Feedback Model (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/sbi-feedback-model-a-quick-win-to-improve-talent-conversations-development/"
+      }
+    ]
+  },
+  "continuous-real-time-feedback-loops": {
+    "description": "Delivering specific praise or corrective guidance within hours or days of an event keeps memory fresh and allows immediate adjustment. Waiting months for formal review cycles compounds small misalignments and erodes trust.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Radical Candor: Kim Scott's Feedback Framework",
+        "url": "https://www.radicalcandor.com/our-approach"
+      }
+    ]
+  },
+  "receiving-360-upward-feedback-gracefully": {
+    "description": "Actively soliciting upward feedback—by asking specific questions like 'What could I start or stop doing to support you better?'—sets the standard for the entire team. Thanking the speaker, resisting immediate justification, and visibly acting on themes proves that candor is safe.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Radical Candor: Kim Scott's Feedback Framework",
+        "url": "https://www.radicalcandor.com/our-approach"
+      }
+    ]
+  },
+  "managing-defensive-reactions-effectively": {
+    "description": "Critical feedback naturally triggers defensive explanations or withdrawal; managers defuse this by staying calm, separating observable behavior from personal character, and inviting the engineer's perspective. Giving someone time to process before brainstorming next steps yields stronger commitment.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use SBI (Situation-Behavior-Impact) to Inquire About Intent (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"
+      }
+    ]
+  },
+  "psychological-safety-trust": {
+    "description": "Psychological safety is the shared belief that teammates can speak up with questions, dissent, or mistakes without fear of ridicule or punishment. High-trust teams detect architectural flaws and production risks earlier while maintaining sustainable pace and morale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understand Team Effectiveness (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness"
+      }
+    ]
+  },
+  "trust-building": {
+    "description": "Trust accumulates through consistent small actions: honoring commitments, modeling fallibility, running blameless retrospectives, and welcoming respectful disagreement. Once established, high trust eliminates defensive bureaucracy and speeds up decision-making.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understand Team Effectiveness (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness"
+      }
+    ]
+  },
+  "google-s-project-aristotle-high-performing-teams": {
+    "description": "Google's multi-year Project Aristotle study found that how teammates interact matters far more than who is on the team, identifying five drivers of effectiveness led by psychological safety, followed by dependability, structure and clarity, meaning, and impact.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understand Team Effectiveness (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness"
+      },
+      {
+        "kind": "article",
+        "title": "Google's Project Aristotle (Psych Safety)",
+        "url": "https://psychsafety.com/googles-project-aristotle/"
+      }
+    ]
+  },
+  "blameless-culture-psychological-safety": {
+    "description": "A blameless culture assumes engineers acted reasonably given the information and tools available at the time, directing investigation toward system safeguards, missing alerts, and process gaps instead of individual fault. Removing fear of punishment encourages transparent reporting of near-misses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Postmortem Culture: Learning from Failure (Google SRE)",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+      }
+    ]
+  },
+  "vulnerability-admitting-mistakes-openly": {
+    "description": "When an engineering manager openly acknowledges their own blind spots, misjudgments, or knowledge gaps, they signal that learning outweighs looking infallible. Modeled vulnerability lowers the social cost for junior and senior engineers alike to ask for help early.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google's Project Aristotle (Psych Safety)",
+        "url": "https://psychsafety.com/googles-project-aristotle/"
+      }
+    ]
+  },
+  "constructive-disagreement-healthy-dissent": {
+    "description": "Psychological safety is not artificial niceness; it enables vigorous debate over architecture, priorities, and trade-offs without personal attacks. Encouraging teams to stress-test proposals openly and then commit once a decision is made avoids both groupthink and passive resistance.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google's Project Aristotle (Psych Safety)",
+        "url": "https://psychsafety.com/googles-project-aristotle/"
+      }
+    ]
+  },
+  "team-health": {
+    "description": "Sustained delivery depends on actively monitoring team energy, workload balance, recognition, and engagement rather than treating morale as an afterthought. Periodic health checks catch creeping fatigue and process decay before top performers burn out.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Team Health Monitors (Atlassian Team Playbook)",
+        "url": "https://www.atlassian.com/team-playbook/health-monitor"
+      }
+    ]
+  },
+  "preventing-developer-burnout-compassion-fatigue": {
+    "description": "Developer burnout stems from chronic overload, unmanageable on-call pages, unclear priorities, and lack of autonomy—not just long hours. Managers protect teams by capping operational toil, pushing back on unrealistic deadlines, and ensuring genuine recovery after intense launches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Being On-Call (Google SRE Book)",
+        "url": "https://sre.google/sre-book/being-on-call/"
+      }
+    ]
+  },
+  "team-engagement-quarterly-sentiment-surveys": {
+    "description": "Quarterly team health monitors and anonymous engagement surveys quantify morale, clarity, tooling satisfaction, and psychological safety over time. Sharing results transparently and committing to one or two concrete improvements per quarter keeps survey participation high.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Team Health Monitors (Atlassian Team Playbook)",
+        "url": "https://www.atlassian.com/team-playbook/health-monitor"
+      }
+    ]
+  },
+  "sustainable-pacing-work-life-boundaries": {
+    "description": "Software engineering is a marathon; perpetual crunch degrades code quality, increases incident rates, and accelerates attrition. Modeling healthy boundaries—taking real time off, avoiding off-hours messages, and scoping realistic milestones—builds long-term delivery reliability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "All-Remote Guide (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/"
+      }
+    ]
+  },
+  "recognition-praise-celebrating-wins": {
+    "description": "Specific, timely recognition reinforces the exact behaviors a manager wants repeated—including unglamorous work like paying down tech debt, mentoring, and thorough code reviews. Tailoring public versus private praise to individual preferences makes acknowledgment genuinely motivating.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Understand Team Effectiveness (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness"
+      }
+    ]
+  },
+  "conflict-inclusive-culture": {
+    "description": "Diverse engineering teams naturally encounter interpersonal friction, architectural disagreements, and distributed-communication gaps. Addressing conflict promptly while building inclusive, async-friendly norms ensures every voice contributes to better technical decisions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Team Health Monitors (Atlassian Team Playbook)",
+        "url": "https://www.atlassian.com/team-playbook/health-monitor"
+      }
+    ]
+  },
+  "conflict-resolution": {
+    "description": "Unresolved conflict drains team energy and fractures collaboration, whereas well-facilitated conflict clarifies assumptions and strengthens relationships. Managers intervene early by separating facts from stories, surfacing shared goals, and setting firm behavioral boundaries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use SBI (Situation-Behavior-Impact) to Inquire About Intent (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"
+      }
+    ]
+  },
+  "crucial-conversations-framework": {
+    "description": "When stakes are high, opinions differ, and emotions run strong, structured dialogue techniques keep conversations productive: start with shared purpose, state observable facts before interpretations, invite opposing views, and restore safety whenever silence or defensiveness appears.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use SBI (Situation-Behavior-Impact) to Inquire About Intent (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"
+      }
+    ]
+  },
+  "resolving-peer-interpersonal-conflicts": {
+    "description": "Start peer conflict resolution by coaching each engineer to speak directly with the other using specific examples and curiosity. If friction persists, facilitate a neutral joint session focused on working agreements and shared team outcomes rather than adjudicating blame.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Radical Candor: Kim Scott's Feedback Framework",
+        "url": "https://www.radicalcandor.com/our-approach"
+      }
+    ]
+  },
+  "mediation-in-architectural-stalemates": {
+    "description": "Technical deadlocks often stem from unstated assumptions about scale, timeline, or reversibility rather than pure code preference. Asking each side to document options, trade-offs, and failure modes in a short RFC or ADR—and naming a clear decision owner—breaks stalemates objectively.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architectural Decision Records (ADRs)",
+        "url": "https://adr.github.io/"
+      }
+    ]
+  },
+  "addressing-toxic-behavior-decisively": {
+    "description": "Tolerating brilliant jerks or persistent disrespect destroys psychological safety and drives away strong teammates regardless of individual output. Managers must give explicit, documented behavioral feedback immediately and escalate with HR if conduct does not change.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Radical Candor: Kim Scott's Feedback Framework",
+        "url": "https://www.radicalcandor.com/our-approach"
+      }
+    ]
+  },
+  "inclusion-remote-work": {
+    "description": "Inclusive engineering cultures actively remove structural biases and design workflows so remote, hybrid, and underrepresented teammates have equal access to information, mentorship, and high-visibility projects. Written-first habits level the playing field across time zones and communication styles.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "All-Remote Guide (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/"
       }
     ]
   },
   "diversity-equity-inclusion-dei-advocacy": {
-    "description": "",
+    "description": "Advocating for diversity, equity, and inclusion means auditing hiring pipelines, meeting dynamics, promo criteria, and glue-work distribution so opportunities are genuinely fair. Diverse engineering teams spot edge cases, accessibility gaps, and customer needs that homogeneous groups miss.",
     "resources": [
       {
-        "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
-      },
+        "kind": "docs",
+        "title": "Diversity, Inclusion and Belonging (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/job-description-library/people-group/diversity-inclusion-partner/"
+      }
+    ]
+  },
+  "unconscious-bias-mitigation": {
+    "description": "Structured rubrics in hiring, written evidence packets in calibrations, and rotating facilitators in meetings counter affinity, recency, and confirmation bias. Relying on defined behavioral criteria rather than 'gut feel' produces fairer and more accurate people decisions.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
+        "kind": "official",
+        "title": "A Guide to Structured Interviewing (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices"
+      }
+    ]
+  },
+  "managing-distributed-remote-teams": {
+    "description": "Leading distributed teams requires deliberate norms for overlapping collaboration windows, explicit decision ownership, and intentional social connection without mandatory screen fatigue. Treating all participants as remote-first prevents hybrid setups from sidelining non-colocated engineers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "All-Remote Guide (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/"
       }
     ]
   },
   "asynchronous-communication-documentation-culture": {
-    "description": "",
+    "description": "An async-first documentation culture records decisions, design specs, and operational runbooks in searchable handbooks rather than burying context in fleeting chat threads or hallway conversations. High-quality writing reduces meeting load and lets engineers across time zones work autonomously.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
+        "kind": "docs",
+        "title": "The GitLab Handbook",
+        "url": "https://handbook.gitlab.com/"
+      }
+    ]
+  },
+  "hiring-onboarding": {
+    "description": "Building a strong engineering team starts with forecasting capacity accurately, running fair and predictive interview loops, and guiding new hires through structured onboarding. Investing upfront in hiring rigor and ramp-up experience pays dividends for years.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Guide to Structured Interviewing (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices"
+      }
+    ]
+  },
+  "interviewing-sourcing": {
+    "description": "Effective hiring begins before the first interview by clarifying role scope, writing jargon-free job descriptions, and aligning interviewers on standardized scoring rubrics. Partnering closely with recruiters on sourcing and funnel conversion keeps open roles moving smoothly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Guide to Structured Interviewing (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices"
+      }
+    ]
+  },
+  "headcount-planning-capacity-forecasting": {
+    "description": "Headcount planning links product roadmap ambitions and operational load to realistic hiring timelines, accounting for sourcing lead times, onboarding ramp, and attrition. Making trade-offs explicit helps leadership choose between hiring, descoping, or deferring initiatives.",
+    "resources": [
       {
         "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
+        "title": "Is Engineering Strategy Useful? (Irrational Exuberance)",
+        "url": "https://lethain.com/is-engineering-strategy-useful/"
+      }
+    ]
+  },
+  "writing-inclusive-clear-job-descriptions": {
+    "description": "Clear job descriptions separate genuine must-have skills from nice-to-have preferences, state concrete problems the role will solve, and avoid exclusionary jargon or inflated credential checklists. Focusing on actual responsibilities broadens the qualified applicant pool.",
+    "resources": [
       {
         "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
+        "title": "Diversity, Inclusion and Belonging (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/job-description-library/people-group/diversity-inclusion-partner/"
+      }
+    ]
+  },
+  "standardized-rubric-based-interview-loops": {
+    "description": "Structured interview loops ask every candidate for a role consistent questions scored against behaviorally anchored rubrics across technical, problem-solving, and collaboration dimensions. Standardization increases hiring predictive validity while reducing bias and improving candidate satisfaction.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Guide to Structured Interviewing (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices"
+      }
+    ]
+  },
+  "assessing-culture-add-vs-culture-fit": {
+    "description": "Evaluating 'culture fit' often devolves into hiring people with similar backgrounds and hobbies, whereas 'culture add' tests alignment with core working values while welcoming fresh perspectives and complementary strengths. Defining observable value behaviors prevents subjective bias.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Diversity, Inclusion and Belonging (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/job-description-library/people-group/diversity-inclusion-partner/"
+      }
+    ]
+  },
+  "candidate-onboarding-experience": {
+    "description": "A candidate's experience from realistic technical screens through their first 90 days shapes both offer acceptance and long-term retention. Clear feedback, well-prepared dev environments, and assigned buddies accelerate time-to-impact.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitLab Onboarding Buddies (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/handbook/people-group/general-onboarding/onboarding-buddies/"
+      }
+    ]
+  },
+  "realistic-technical-evaluations-pair-coding": {
+    "description": "Work-sample interviews—such as collaborative debugging, code review, or pair-programming on a realistic domain problem—predict on-the-job engineering performance better than obscure algorithm trivia. Letting candidates use familiar tools and talk through trade-offs reveals how they actually collaborate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Guide to Structured Interviewing (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices"
+      }
+    ]
+  },
+  "candidate-debriefs-calibration": {
+    "description": "Effective hiring debriefs require interviewers to submit independent written scorecards before seeing peers' feedback to avoid anchoring bias. Facilitators weigh rubric evidence across signals rather than letting the loudest voice or a single uncalibrated opinion dominate.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Guide to Structured Interviewing (Google re:Work)",
+        "url": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices"
+      }
+    ]
+  },
+  "structured-30-60-90-day-onboarding-plans": {
+    "description": "A 30-60-90 day plan gives new engineers concrete milestones—shipping an early change and learning team norms in month one, owning a scoped feature in month two, and contributing to design and on-call by month three. Clear expectations reduce new-hire anxiety and expose onboarding gaps quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitLab Onboarding Buddies (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/handbook/people-group/general-onboarding/onboarding-buddies/"
+      }
+    ]
+  },
+  "assigning-onboarding-buddies-first-week-prs": {
+    "description": "Pairing each new hire with a peer onboarding buddy provides a low-pressure guide for unwritten norms, codebase navigation, and local setup. Preparing a small, well-scoped starter ticket so the engineer merges a real pull request in week one builds early momentum and validates dev tooling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GitLab Onboarding Buddies (The GitLab Handbook)",
+        "url": "https://handbook.gitlab.com/handbook/people-group/general-onboarding/onboarding-buddies/"
+      }
+    ]
+  },
+  "performance-management": {
+    "description": "Performance management aligns individual goals with business priorities, rewards impact fairly through calibrated reviews and promotions, and addresses underperformance transparently. When feedback flows continuously all year, formal review cycles hold zero surprises.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Designations, Levels and Calibrations (Will Larson)",
+        "url": "https://lethain.com/perf-management-system/"
+      }
+    ]
+  },
+  "performance-evaluations": {
+    "description": "Fair performance evaluations anchor ratings against written career-ladder expectations rather than informal comparisons between teammates. Combining self-reviews, peer input, and concrete delivery evidence produces defensible reviews, promotions, and compensation decisions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Designations, Levels and Calibrations (Will Larson)",
+        "url": "https://lethain.com/perf-management-system/"
       }
     ]
   },
   "setting-clear-smart-goals-team-okrs": {
-    "description": "",
+    "description": "Objectives and Key Results (OKRs) pair ambitious qualitative objectives with three to five measurable, outcome-oriented key results, while SMART goals keep individual targets specific and time-bound. Framing goals around customer or system outcomes rather than ticket counts empowers teams to choose better solutions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OKR Guide & Template (Atlassian)",
+        "url": "https://www.atlassian.com/team-playbook/plays/okrs"
+      }
+    ]
+  },
+  "bi-annual-annual-performance-reviews": {
+    "description": "Formal review cycles synthesize a period's self-reflections, peer feedback, and observable project outcomes against level criteria. Strong written reviews cite concrete examples of strengths, articulate clear next-level gaps, and connect directly to ongoing coaching conversations.",
     "resources": [
       {
         "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
+        "title": "Designations, Levels and Calibrations (Will Larson)",
+        "url": "https://lethain.com/perf-management-system/"
+      }
+    ]
+  },
+  "org-wide-calibration-sessions": {
+    "description": "Calibration brings peer managers together to review ratings against the same career ladder so a 'Senior' or 'Exceeds Expectations' bar stays consistent across teams. Reading written evidence packets rather than relying on verbal pitches reduces eloquence bias.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Designations, Levels and Calibrations (Will Larson)",
+        "url": "https://lethain.com/perf-management-system/"
+      }
+    ]
+  },
+  "promotion-packages-compensation-management": {
+    "description": "Compelling promotion cases document sustained performance at the target level using business outcomes, technical scope, and cross-team peer endorsements. Managers also shepherd compensation reviews thoughtfully, explaining salary bands, equity refreshes, and market adjustments clearly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Designations, Levels and Calibrations (Will Larson)",
+        "url": "https://lethain.com/perf-management-system/"
+      }
+    ]
+  },
+  "underperformance-handling": {
+    "description": "Addressing underperformance early and compassionately respects both the struggling individual and the teammates carrying extra load. Clear written expectations, structured coaching plans, and close HR partnership ensure fairness whether the engineer turns performance around or transitions out.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Improve Talent Development With the SBI Feedback Model (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/sbi-feedback-model-a-quick-win-to-improve-talent-conversations-development/"
+      }
+    ]
+  },
+  "early-detection-of-performance-dips": {
+    "description": "Performance dips—missed commitments, rising PR rework, disengagement, or communication friction—often stem from unclear expectations, skill gaps, burnout, or personal challenges. Diagnosing the root cause early in 1-on-1s gives the engineer the best chance to recover before formal action is needed.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Improve Talent Development With the SBI Feedback Model (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/sbi-feedback-model-a-quick-win-to-improve-talent-conversations-development/"
+      }
+    ]
+  },
+  "structuring-performance-improvement-plans-pips": {
+    "description": "A fair Performance Improvement Plan defines specific, measurable deliverables aligned to the engineer's level, a realistic timeframe (often 30 to 60 days), and weekly written check-ins with active coaching. Ambiguous or impossible PIPs destroy team trust and create legal risk.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Use SBI (Situation-Behavior-Impact) to Inquire About Intent (CCL)",
+        "url": "https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"
+      }
+    ]
+  },
+  "partnering-with-people-hr-legal": {
+    "description": "Looping in HR Business Partners and Legal early during chronic performance issues, leaves, accommodations, or workplace investigations ensures consistent policy application and compliance with local employment laws. Timely, objective written documentation protects everyone involved.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The GitLab Handbook",
+        "url": "https://handbook.gitlab.com/"
+      }
+    ]
+  },
+  "compassionate-offboarding-exit-interviews": {
+    "description": "Handling involuntary exits or voluntary departures with dignity—clear communication, smooth knowledge handoff, and respectful transition messaging—preserves trust among remaining teammates. Structured exit interviews also surface systemic retention issues managers can fix.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The GitLab Handbook",
+        "url": "https://handbook.gitlab.com/"
+      }
+    ]
+  },
+  "delivery-project-execution": {
+    "description": "Reliable software delivery blends right-sized planning workflows with disciplined risk management, incremental releases, and transparent status communication. Good execution hygiene helps teams ship valuable outcomes predictably without drowning in process ceremony.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kanban vs. Scrum: Choosing the Best Agile Framework (Atlassian)",
+        "url": "https://www.atlassian.com/agile/kanban/kanban-vs-scrum"
+      }
+    ]
+  },
+  "agile-methodologies": {
+    "description": "Agile frameworks—Scrum, Kanban, Shape Up, and hybrids—provide structures for prioritizing work, limiting multitasking, and gathering fast feedback. Engineering managers tailor rituals to the team's work profile rather than following textbook ceremonies blindly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kanban vs. Scrum: Choosing the Best Agile Framework (Atlassian)",
+        "url": "https://www.atlassian.com/agile/kanban/kanban-vs-scrum"
+      }
+    ]
+  },
+  "scrum-vs-kanban-vs-shape-up": {
+    "description": "Scrum organizes product delivery into fixed-length sprints with defined roles and ceremonies, Kanban emphasizes continuous flow with work-in-progress limits suited to interrupt-driven or ops teams, and Shape Up bets on six-week fixed-time, variable-scope cycles followed by cool-downs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Kanban vs. Scrum: Choosing the Best Agile Framework (Atlassian)",
+        "url": "https://www.atlassian.com/agile/kanban/kanban-vs-scrum"
+      },
+      {
+        "kind": "official",
+        "title": "Shape Up (Basecamp)",
+        "url": "https://basecamp.com/shapeup"
+      }
+    ]
+  },
+  "sprint-planning-backlog-refinement": {
+    "description": "Backlog refinement continuously breaks down upcoming epics, clarifies acceptance criteria, and resolves open questions so sprint planning stays crisp and focused on committing to a realistic sprint goal aligned with team capacity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "What is Backlog Refinement? (Atlassian)",
+        "url": "https://www.atlassian.com/agile/scrum/backlog-refinement"
+      }
+    ]
+  },
+  "estimation-story-pointing-trade-offs": {
+    "description": "Relative sizing (story points or T-shirt sizes) helps teams discuss complexity and uncertainty without false hourly precision, though treating velocity as an individual performance metric quickly corrupts estimates. For senior teams, decomposing work into small vertical slices often beats elaborate pointing.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Story Points and Estimation in Agile (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management/estimation"
+      }
+    ]
+  },
+  "wip-limits-flow-optimization": {
+    "description": "Work-in-progress (WIP) limits cap how many tasks can sit in active development or code review simultaneously, exposing bottlenecks and encouraging teammates to swarm and finish work before starting new tickets. Lower WIP directly reduces context switching and cycle time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Comprehensive Kanban Tutorial (Atlassian)",
+        "url": "https://www.atlassian.com/agile/tutorials/how-to-do-kanban-with-jira"
+      }
+    ]
+  },
+  "execution-hygiene": {
+    "description": "Execution hygiene turns ambiguous multi-week initiatives into tracked milestones by mapping cross-team dependencies, surfacing critical-path risks early, decoupling deployment from release, and communicating honest status upward.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shape Up (Basecamp)",
+        "url": "https://basecamp.com/shapeup"
+      }
+    ]
+  },
+  "dependency-management-across-teams": {
+    "description": "Cross-team handoffs are the biggest source of schedule slippage in growing engineering orgs. Mapping external dependencies during planning, agreeing on API contracts early, or restructuring teams to reduce coupling prevents last-minute blocking.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Concepts (Team Topologies)",
+        "url": "https://teamtopologies.com/key-concepts"
+      }
+    ]
+  },
+  "risk-mitigation-critical-path-analysis": {
+    "description": "Identifying the critical path—the longest chain of dependent tasks that governs launch date—and tackling the riskiest technical unknowns first via spikes or prototypes prevents late-stage surprises. Explicit pre-mortems help teams design fallback plans before deadlines tighten.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shape Up (Basecamp)",
+        "url": "https://basecamp.com/shapeup"
+      }
+    ]
+  },
+  "continuous-deployment-feature-flagging": {
+    "description": "Continuous integration and feature toggles separate code deployment from customer release, allowing teams to merge small, tested increments frequently while gating incomplete features behind runtime flags. Progressive rollouts and instant kill switches sharply reduce release blast radius.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Feature Toggles (Martin Fowler)",
+        "url": "https://martinfowler.com/articles/feature-toggles.html"
       },
       {
         "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
+        "title": "Continuous Integration (Martin Fowler)",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "transparent-progress-reporting-to-leadership": {
+    "description": "Concise, recurring written updates—using clear Red/Yellow/Green status, milestones hit, active risks, and decisions needed—keep stakeholders informed without ad-hoc status chases. Flagging yellow early with mitigation options builds far more trust than hiding slippage until launch week.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "One-on-Ones with Executives (Will Larson)",
+        "url": "https://lethain.com/one-on-ones-with-executives/"
+      }
+    ]
+  },
+  "engineering-metrics-productivity": {
+    "description": "Measuring engineering effectiveness requires balanced, team-level indicators spanning delivery throughput, system stability, and developer experience. Well-chosen metrics guide continuous improvement, whereas naive individual quotas invite gaming and erode trust.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DORA's Software Delivery Performance Metrics",
+        "url": "https://dora.dev/guides/dora-metrics/"
+      },
+      {
+        "kind": "docs",
+        "title": "The SPACE Framework of Developer Productivity",
+        "url": "https://space-framework.com/"
+      }
+    ]
+  },
+  "dora-metrics": {
+    "description": "DORA's research-backed metrics track software delivery throughput (Deployment Frequency and Lead Time for Changes) alongside stability (Change Failure Rate and Failed Deployment Recovery Time). Top-performing teams excel at both speed and reliability rather than trading one off against the other.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DORA's Software Delivery Performance Metrics",
+        "url": "https://dora.dev/guides/dora-metrics/"
+      },
+      {
+        "kind": "docs",
+        "title": "DORA Metrics (GitLab Docs)",
+        "url": "https://docs.gitlab.com/user/analytics/dora_metrics/"
+      }
+    ]
+  },
+  "deployment-frequency-df": {
+    "description": "Deployment Frequency measures how often a team successfully releases changes to production. Moving from monthly releases to daily or on-demand deployments shrinks batch size, speeds up customer feedback, and makes isolating regressions far easier.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DORA's Software Delivery Performance Metrics",
+        "url": "https://dora.dev/guides/dora-metrics/"
+      }
+    ]
+  },
+  "lead-time-for-changes-lttc": {
+    "description": "Lead Time for Changes tracks the elapsed time from a code commit to that change running in production. High lead times usually expose bottlenecks in code review queues, slow CI test suites, manual QA gates, or heavyweight change-approval boards.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DORA Metrics (GitLab Docs)",
+        "url": "https://docs.gitlab.com/user/analytics/dora_metrics/"
+      }
+    ]
+  },
+  "change-failure-rate-cfr": {
+    "description": "Change Failure Rate captures the percentage of production deployments that cause a service degradation requiring a rollback, hotfix, or remediation. Keeping CFR low relies on automated testing, small PR batches, canary deployments, and observability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "DORA's Software Delivery Performance Metrics",
+        "url": "https://dora.dev/guides/dora-metrics/"
+      }
+    ]
+  },
+  "failed-deployment-recovery-time-mttr": {
+    "description": "Failed Deployment Recovery Time (formerly MTTR) measures how long it takes a team to restore normal service after a deployment triggers an outage or degradation. Fast recovery depends on clear alerting, automated rollbacks, feature flags, and practiced incident runbooks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "DORA Metrics (GitLab Docs)",
+        "url": "https://docs.gitlab.com/user/analytics/dora_metrics/"
+      }
+    ]
+  },
+  "space-holistic-devex": {
+    "description": "Delivery metrics alone miss developer burnout, tooling drag, and collaboration bottlenecks. Combining the SPACE framework with Developer Experience (DevEx) surveys captures both system telemetry and how friction feels to engineers daily.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The SPACE Framework of Developer Productivity",
+        "url": "https://space-framework.com/"
+      }
+    ]
+  },
+  "the-space-framework-for-productivity": {
+    "description": "Developed by Nicole Forsgren and collaborators, the SPACE framework evaluates productivity across five dimensions: Satisfaction and well-being, Performance, Activity, Communication and collaboration, and Efficiency and flow. Teams should select a handful of metrics spanning at least three dimensions—including at least one perceptual measure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The SPACE Framework of Developer Productivity",
+        "url": "https://space-framework.com/"
       },
       {
         "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "title": "The SPACE Framework Guide (TeamRetro)",
+        "url": "https://www.teamretro.com/guides/agile-metrics/space-framework/"
+      }
+    ]
+  },
+  "cycle-time-pr-review-latency": {
+    "description": "Tracking PR pickup time, review turnaround, and merge cycle time pinpoints where work stalls waiting on human handoffs. Setting team SLAs for review response and keeping PRs small cuts context-switching overhead across the entire squad.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "The SPACE Framework Guide (TeamRetro)",
+        "url": "https://www.teamretro.com/guides/agile-metrics/space-framework/"
+      }
+    ]
+  },
+  "avoiding-vanity-metrics-loc-commit-counts": {
+    "description": "Measuring individuals by lines of code, commit volume, or closed ticket counts violates Goodhart's Law—incentivizing bloated code, trivial commits, and avoidance of mentoring or debugging. Reserve productivity metrics for team-level system diagnosis, never individual surveillance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "The SPACE Framework of Developer Productivity",
+        "url": "https://space-framework.com/"
       }
     ]
   },
   "developer-experience-devex-build-speeds": {
-    "description": "",
+    "description": "Developer Experience focuses on feedback loops, cognitive load, and flow state—directly affected by local build speeds, CI test flakiness, and deployment ergonomics. Investing in fast, reliable developer tooling compounds engineering velocity across every feature team.",
     "resources": [
       {
         "kind": "article",
-        "title": "DevRel Collective — Community Resources",
-        "url": "https://devrelcollective.fun/"
+        "title": "The SPACE Framework Guide (TeamRetro)",
+        "url": "https://www.teamretro.com/guides/agile-metrics/space-framework/"
+      }
+    ]
+  },
+  "technical-governance": {
+    "description": "Engineering managers steward long-term system health alongside product delivery by establishing clear architectural decision records, sustainable tech-debt budgets, reliability targets, and blameless incident practices.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Writing an Engineering Strategy (Will Larson)",
+        "url": "https://lethain.com/eng-strategies/"
+      }
+    ]
+  },
+  "technical-strategy": {
+    "description": "An effective technical strategy diagnoses the organization's real engineering constraints, establishes explicit guiding policies with clear trade-offs, and aligns teams behind coherent multi-quarter actions rather than vague aspirational slogans.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Writing an Engineering Strategy (Will Larson)",
+        "url": "https://lethain.com/eng-strategies/"
       },
       {
         "kind": "article",
-        "title": "Mary Thengvall — Developer Relations Guides",
-        "url": "https://www.marythengvall.com/blog"
+        "title": "Is Engineering Strategy Useful? (Will Larson)",
+        "url": "https://lethain.com/is-engineering-strategy-useful/"
       }
     ]
   },
   "crafting-1-3-year-technical-vision-roadmap": {
-    "description": "",
+    "description": "A multi-year technical vision forecasts how architecture, platform tooling, and team boundaries must evolve to meet projected scale and product bets. Synthesizing recurring themes from recent design documents anchors the vision in real engineering constraints.",
     "resources": [
       {
         "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
+        "title": "Writing an Engineering Strategy (Will Larson)",
+        "url": "https://lethain.com/eng-strategies/"
+      }
+    ]
+  },
+  "architecture-decision-records-adrs": {
+    "description": "Architecture Decision Records are lightweight, version-controlled documents capturing the context, considered options, chosen decision, and accepted trade-offs behind significant technical choices. ADRs preserve institutional memory so future engineers understand why systems were built the way they are.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Architectural Decision Records (ADRs)",
+        "url": "https://adr.github.io/"
       },
       {
-        "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "kind": "docs",
+        "title": "ADR Templates",
+        "url": "https://adr.github.io/adr-templates/"
       }
     ]
   },
   "tech-debt-prioritization-20-rule": {
-    "description": "",
+    "description": "Reserving a standing capacity allocation (commonly 15–20% of sprint bandwidth) for refactoring, upgrades, and tooling prevents technical debt from compounding into full-stop rewrites. Prioritize debt in high-churn areas where cruft actively slows upcoming product features.",
     "resources": [
       {
         "kind": "article",
-        "title": "SVPG — Silicon Valley Product Group Articles",
-        "url": "https://www.svpg.com/articles/"
+        "title": "Technical Debt (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TechnicalDebt.html"
       },
       {
         "kind": "article",
-        "title": "Lenny's Newsletter — Product Guides",
-        "url": "https://www.lennysnewsletter.com/"
+        "title": "Technical Debt Quadrant (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TechnicalDebtQuadrant.html"
+      }
+    ]
+  },
+  "balancing-feature-delivery-vs-reliability": {
+    "description": "Product velocity and system reliability pull against each other unless governed by shared agreements. Using error budgets and explicit tech-health allocations lets engineering and product decide objectively when to ship features versus pause and harden infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Service Level Objectives (Google SRE Book)",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "reliability-architecture": {
+    "description": "Operational maturity rests on disciplined build-versus-buy judgments, user-centric SLOs, healthy on-call rotations, and blameless incident learning. Managers make reliability visible so operational excellence is funded alongside roadmap features.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Atlassian Incident Management Handbook",
+        "url": "https://www.atlassian.com/incident-management/handbook"
+      }
+    ]
+  },
+  "build-vs-buy-vs-open-source-evaluations": {
+    "description": "Build capabilities that differentiate your core business; buy or adopt mature open-source solutions for commodity infrastructure like auth, billing, or observability. Evaluate total cost of ownership—including maintenance, upgrades, security patching, and vendor lock-in—not just initial license price.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Is Engineering Strategy Useful? (Will Larson)",
+        "url": "https://lethain.com/is-engineering-strategy-useful/"
+      }
+    ]
+  },
+  "service-level-objectives-slos-error-budgets": {
+    "description": "Service Level Objectives set explicit reliability targets (such as 99.9% successful requests over 30 days) measured by user-facing SLIs, while the remaining error budget defines how much unreliability is acceptable. When an error budget is exhausted, teams shift priority from launches to stability fixes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Service Level Objectives (Google SRE Book)",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "incident-response-on-call-health": {
+    "description": "Effective incident response uses clear roles (Incident Commander, Communications Lead, Subject Matter Experts), severity levels, and runbooks to restore service quickly. Monitoring pager load and capping operational toil prevents on-call fatigue and attrition.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Being On-Call (Google SRE Workbook)",
+        "url": "https://sre.google/workbook/on-call/"
+      },
+      {
+        "kind": "official",
+        "title": "The Atlassian Incident Management Handbook",
+        "url": "https://www.atlassian.com/incident-management/handbook"
+      }
+    ]
+  },
+  "blameless-postmortems-root-cause-analysis-rca": {
+    "description": "Blameless postmortems reconstruct incident timelines, contributing factors, detection gaps, and prioritized remediation tasks without assigning personal guilt. Tracking postmortem action items to completion turns painful outages into permanent architectural resilience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Postmortem Culture: Learning from Failure (Google SRE)",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+      }
+    ]
+  },
+  "strategic-alignment-influence": {
+    "description": "Senior engineering managers extend their impact beyond their own team by partnering closely with Product, Design, Sales, and Security while communicating crisp business trade-offs to executives.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "OKRs Play — Atlassian Team Playbook",
+        "url": "https://www.atlassian.com/team-playbook/plays/okrs"
+      }
+    ]
+  },
+  "cross-functional-partnership": {
+    "description": "Shipping products customers love requires tight collaboration across disciplines—co-owning roadmaps with Product and Design, framing engineering investments in customer terms, and negotiating scope transparently when constraints shift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OKR Guide & Template (Atlassian)",
+        "url": "https://www.atlassian.com/team-playbook/plays/okrs"
+      }
+    ]
+  },
+  "the-product-triad-em-pm-product-designer": {
+    "description": "In the product triad, the Product Manager focuses on value and viability, the Product Designer on usability, and the Engineering Manager on technical feasibility and delivery sustainability. Shared discovery and a single unified backlog eliminate 'throw-it-over-the-wall' friction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Engineering Management's Foundational Skills (Will Larson)",
+        "url": "https://lethain.com/categories-engineering-leadership/"
+      }
+    ]
+  },
+  "translating-technical-debt-into-business-value": {
+    "description": "Non-technical stakeholders rarely fund 'refactoring' in the abstract, so managers translate debt into concrete business risks: slower feature lead time, rising cloud spend, outage exposure, or customer churn. Framing cleanup as an enabler for upcoming roadmap bets secures durable buy-in.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Technical Debt (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TechnicalDebt.html"
+      }
+    ]
+  },
+  "saying-no-constructively-scope-negotiation": {
+    "description": "Constructive pushback replaces flat refusal with transparent trade-offs: 'We can hit that date if we cut feature B, or deliver both two weeks later—which matters most?' Making opportunity costs explicit turns adversarial deadline fights into collaborative prioritization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shape Up (Basecamp)",
+        "url": "https://basecamp.com/shapeup"
+      }
+    ]
+  },
+  "partnering-with-sales-support-security": {
+    "description": "Regular touchpoints with Sales, Customer Support, and Security keep engineering grounded in real deal blockers, recurring customer pain points, and compliance requirements. Establishing clear escalation channels protects engineers from ad-hoc interruptions while speeding up customer responses.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Atlassian Incident Management Handbook",
+        "url": "https://www.atlassian.com/incident-management/handbook"
+      }
+    ]
+  },
+  "executive-presence-org-design": {
+    "description": "Operating at the organizational level involves communicating concisely with VPs and CTOs, managing cloud and tooling budgets responsibly, evolving team topologies as headcount scales, and presenting strategy with clarity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "One-on-Ones with Executives (Will Larson)",
+        "url": "https://lethain.com/one-on-ones-with-executives/"
+      }
+    ]
+  },
+  "managing-up-communicating-with-vps-and-ctos": {
+    "description": "Executives need high-signal summaries that lead with the recommendation, surface key risks and options, and clarify what decision or support is requested. Anticipating second-order business questions and avoiding unnecessary implementation jargon earns rapid executive trust.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "One-on-Ones with Executives (Will Larson)",
+        "url": "https://lethain.com/one-on-ones-with-executives/"
+      }
+    ]
+  },
+  "quarterly-budgeting-tooling-cloud-cost-optimization": {
+    "description": "Engineering leaders own unit economics across headcount, SaaS developer tools, and cloud infrastructure. Reviewing cost-allocation tags, right-sizing compute, eliminating idle environments, and forecasting quarterly spend keep infrastructure growth proportional to revenue.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Well-Architected: Cost Optimization Pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html"
+      }
+    ]
+  },
+  "strategic-organizational-restructuring-scaling": {
+    "description": "As products and teams grow, Conway's Law dictates that communication structures mirror system architecture. Thoughtful reorgs align teams around independent value streams, minimize handoffs, and communicate changes transparently to preserve psychological safety during transitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Key Concepts (Team Topologies)",
+        "url": "https://teamtopologies.com/key-concepts"
       },
       {
         "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "title": "Team Topologies: Organizing for Fast Flow",
+        "url": "https://teamtopologies.com/key-concepts-content"
+      }
+    ]
+  },
+  "high-impact-executive-presentations": {
+    "description": "Executive presentations work best when structured top-down: open with the headline outcome or decision needed, support it with concise metrics and trade-off tables, and keep deep technical appendices ready for follow-up questions. Pre-socializing contentious proposals avoids surprises in the room.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Writing an Engineering Strategy (Will Larson)",
+        "url": "https://lethain.com/eng-strategies/"
       }
     ]
   }

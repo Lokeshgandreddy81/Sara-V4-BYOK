@@ -1,71 +1,701 @@
 {
-  "claude-code": {
-    "description": "",
+  "what-is-vibe-coding": {
+    "description": "Vibe coding is an AI-first software development workflow where you steer large language models and coding agents through natural language, examples, and iterative feedback rather than typing every line by hand. Shipping reliable software this way still relies on clear specs, tests, and disciplined version control.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Claude Code Roadmap",
-        "roadmapId": "skill-claude-code"
+        "kind": "official",
+        "title": "Claude Code Overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "the-vibe-coder-mindset": {
+    "description": "Effective vibe coders shift from manual syntax authoring to architectural direction, tight feedback loops, and ruthless verification. You treat AI tools as fast collaborators whose output must be constrained by clear goals, small iterations, and automated checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Prompt Engineering Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "ai-assisted-coding-tools": {
+    "description": "Modern AI coding tools span inline autocomplete, agentic IDEs, terminal-native CLI agents, and browser-based app generators. Choosing the right interface for each phase—prototyping UI, refactoring backends, or running tests—dramatically improves output quality.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot"
+      },
+      {
+        "kind": "official",
+        "title": "Cursor AI Coding Agent",
+        "url": "https://cursor.com/"
+      }
+    ]
+  },
+  "claude-code": {
+    "description": "Claude Code is Anthropic's terminal-native coding agent that reads repositories, edits multiple files, runs shell commands and test suites, and integrates with MCP tools. Its CLAUDE.md instructions, hooks, and subagents support structured end-to-end engineering workflows.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Code Overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "Cursor is an AI-native code editor built around multi-file agentic editing, inline command edits, and repository-scoped project rules. Developers use it to combine fast manual code inspection with autonomous multi-step generation inside a familiar IDE.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cursor Official Site",
+        "url": "https://cursor.com/"
+      }
+    ]
+  },
+  "devin": {
+    "description": "Devin is Cognition's autonomous software engineering agent that runs in its own sandboxed cloud environment with shell, editor, and browser access. Teams delegate well-scoped bug fixes, migrations, and pull requests to Devin asynchronously via Slack or GitHub.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Devin Tutorial Library",
+        "url": "https://docs.devin.ai/tutorial-library"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "Google's Gemini models and Gemini CLI bring long-context repository reasoning, multimodal mockup understanding, and terminal-based agentic editing to software development. Large context windows help analyze whole modules, logs, and docs in a single prompt.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Gemini CLI Documentation (Google Cloud)",
+        "url": "https://docs.cloud.google.com/gemini/docs/codeassist/gemini-cli"
+      }
+    ]
+  },
+  "copilot": {
+    "description": "GitHub Copilot provides inline code completions, IDE chat, agent mode, and automated pull request reviews integrated directly with GitHub repositories. Custom repository instructions and MCP extensions tailor Copilot to team conventions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot"
+      }
+    ]
+  },
+  "codex": {
+    "description": "OpenAI Codex runs both as a local terminal CLI and cloud coding agent capable of inspecting repositories, editing code, running test suites, and opening pull requests. Developers configure model reasoning effort and approval modes to match task risk.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAI Codex Documentation",
+        "url": "https://developers.openai.com/codex"
+      },
+      {
+        "kind": "docs",
+        "title": "Codex CLI Guide",
+        "url": "https://learn.chatgpt.com/docs/codex/cli"
+      }
+    ]
+  },
+  "frontend-focused": {
+    "description": "Frontend-focused AI builders specialize in turning natural language prompts, wireframes, and screenshots into live React, Tailwind, and full-stack web prototypes with instant visual previews. They excel at rapid UI exploration before hardening code in a local repo.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "v0 by Vercel Documentation",
+        "url": "https://v0.app/docs"
+      }
+    ]
+  },
+  "v0": {
+    "description": "v0 by Vercel generates interactive Next.js, React, Tailwind CSS, and shadcn/ui interfaces from text prompts or uploaded designs, complete with live previews and one-click deployment. Teams use it to iterate on layouts and export clean component code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "v0 by Vercel Documentation",
+        "url": "https://v0.app/docs"
+      }
+    ]
+  },
+  "lovable": {
+    "description": "Lovable is a prompt-driven full-stack web app builder that scaffolds frontend views, backend data models, and authentication while syncing two-way with GitHub repositories. It lets founders and engineers move quickly from idea to deployed prototype.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "v0 by Vercel Documentation (AI Frontend Prototyping)",
+        "url": "https://v0.app/docs"
+      }
+    ]
+  },
+  "plan-before-you-code": {
+    "description": "Jumping straight into code generation without a plan produces tangled files and mismatched requirements. Spending a few minutes defining scope, data flow, and milestones before writing code dramatically lowers rework.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "ai-tools-can-help-with-planning": {
+    "description": "Before generating implementation code, ask your AI assistant to interview you on requirements, propose an architecture, and list edge cases in a written plan. Reviewing a markdown blueprint catches bad assumptions before any files are modified.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "plan-what-you-need-to-develop-mvp-different-phases": {
+    "description": "Break your product into a minimal vertical slice (MVP) followed by discrete phases such as persistence, auth, and polish. Scoping each phase keeps AI context focused and ensures you always have a working app to test.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Define Success Criteria (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "work-step-by-step-rather-than-trying-to-build-everything-at-once": {
+    "description": "Asking an agent to build an entire multi-screen application in one shot compounds small mistakes across dozens of files. Implementing and verifying one small slice at a time keeps diffs inspectable and bugs trivial to isolate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Be Clear and Direct (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "illustrate-ai-with-examples-mockups-code-samples-images": {
+    "description": "Multimodal models follow visual and structural examples far more faithfully than abstract adjectives. Providing wireframes, screenshots, JSON payloads, or a reference component gives the model an exact target to match.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Examples / Multishot Prompting (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
+      },
+      {
+        "kind": "docs",
+        "title": "Vision Capabilities (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/vision"
+      }
+    ]
+  },
+  "tech-stack-and-coding": {
+    "description": "The languages, frameworks, and architectural conventions you choose directly affect how reliably AI writes and debugs code. Well-documented stacks, explicit style guides, and clean module boundaries maximize agent accuracy.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "establishing-standards-early": {
+    "description": "Setting up TypeScript strictness, linters, folder conventions, and component patterns at project kickoff gives AI agents concrete guardrails from the first file. Early standards prevent inconsistent patterns from multiplying across generated code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/"
+      }
+    ]
+  },
+  "pick-a-popular-tech-stack-rather-than-new-niche-ones": {
+    "description": "LLMs perform significantly better on mature, widely adopted stacks like TypeScript, React, Python, and PostgreSQL because their training data and tooling ecosystems are deep and stable. Niche or brand-new frameworks often trigger hallucinated APIs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "if-you-have-style-coding-preferences-document-them-for-ai": {
+    "description": "AI agents cannot guess unwritten preferences like functional vs. class style, preferred test runners, or naming rules. Recording concise standards in a project rules file ensures every session generates code matching your taste.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using Cursor Project Rules",
+        "url": "https://documentation.ai/docs/write-and-publish/cursor"
+      }
+    ]
+  },
+  "ask-ai-to-keep-the-code-modular-and-aim-for-smaller-files": {
+    "description": "Monolithic thousand-line files waste context tokens and increase the chance that an edit accidentally breaks unrelated features. Instruct agents to separate UI, business logic, and data access into focused, cohesive modules.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Code Smell (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/CodeSmell.html"
+      }
+    ]
+  },
+  "refactoring-sessions": {
+    "description": "Fast AI-assisted iteration inevitably leaves behind duplicated helpers, dead props, and sprawling components. Scheduling dedicated refactoring passes—protected by automated tests—keeps the codebase clean and fast to iterate on.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Code Smell (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/CodeSmell.html"
+      }
+    ]
+  },
+  "regularly-ask-ai-to-review-and-refactor-the-codebase": {
+    "description": "Periodically prompt your coding agent in a fresh session to audit recent modules for duplication, dead code, overly long functions, and type safety gaps. Reviewing and applying small cleanup PRs prevents technical debt from stalling future prompts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Code Overview",
+        "url": "https://code.claude.com/docs/en/overview"
       }
     ]
   },
   "prompting-best-practices": {
-    "description": "",
+    "description": "High-signal prompts specify exact files, observable goals, constraints, and acceptance criteria so the model does not have to guess. Treating prompts like concise engineering tickets consistently produces cleaner, more accurate diffs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Anthropic Prompt Engineering Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "be-specific-about-what-you-want-rather-than-high-level-instructions": {
+    "description": "Vague prompts like 'make the dashboard better' invite sweeping, unwanted rewrites. Name the exact component, data shape, edge cases, and visual or behavioral outcome you want so the agent makes surgical edits.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OpenAI — Prompt Engineering Guide",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+        "title": "Be Clear and Direct (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "ask-for-one-task-at-a-time-rather-than-five-different-items": {
+    "description": "Bundling five unrelated features or bug fixes into one prompt causes models to drop requirements or entangle changes across files. Submitting one focused task per turn yields cleaner commits and easier verification.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Be Clear and Direct (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "tell-ai-what-not-to-do-based-on-previous-mistakes": {
+    "description": "When an agent repeatedly falls into a trap—like modifying generated files, installing unwanted packages, or bypassing validation—add explicit negative constraints to your prompt or rules file. Pairing 'do not' rules with the preferred alternative works best.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "give-ai-mockups-reference-files-and-materials": {
+    "description": "Attaching API schemas, Figma screenshots, existing reference components, or sample datasets grounds the model in your real system instead of generic boilerplate. Concrete artifacts cut back-and-forth clarifications sharply.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use Examples / Multishot Prompting (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
+      },
+      {
+        "kind": "docs",
+        "title": "Use XML Tags to Structure Prompts (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags"
+      }
+    ]
+  },
+  "use-act-as-framing-when-helpful-e-g-ux-researcher": {
+    "description": "Assigning a focused role such as security auditor, accessibility reviewer, or UX researcher steers the model's evaluation criteria and vocabulary. Role framing is especially effective during design critiques and review passes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Giving Claude a Role with a System Prompt",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts"
+      }
+    ]
+  },
+  "use-skills-and-custom-instructions-created-by-others": {
+    "description": "Reusable prompt skills, rule packs, and custom instruction templates encode battle-tested workflows for testing, frameworks, and reviews. Importing vetted community or team skills saves setup time while keeping behavior consistent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Copilot Documentation",
+        "url": "https://docs.github.com/en/copilot"
+      },
+      {
+        "kind": "official",
+        "title": "Claude Code Overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "explicitly-tell-ai-to-think-or-brainstorm-before-complex-problems": {
+    "description": "For tricky migrations, concurrency bugs, or architectural trade-offs, instruct the model to analyze options and outline a step-by-step plan before editing code. Giving the model room to reason reduces premature, brittle patches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Let Claude Think (Chain of Thought)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought"
+      }
+    ]
+  },
+  "context-retention": {
+    "description": "Persistent project memory files carry architecture decisions, build commands, and gotchas across separate chat sessions. Good context retention stops you from repeating the same setup instructions every morning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Code Overview",
+        "url": "https://code.claude.com/docs/en/overview"
+      }
+    ]
+  },
+  "regularly-update-your-context-document-e-g-claude-md": {
+    "description": "Files like CLAUDE.md or AGENTS.md sit at the repository root and load automatically into each coding session. Whenever you discover a non-obvious build command, convention, or pitfall, add a concise bullet so future runs avoid the same mistake.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "keep-context-document-up-to-date": {
+    "description": "Stale or bloated context documents actively mislead coding agents by referencing deleted files or obsolete patterns. Prune outdated rules during refactors and keep project instruction files short, scannable, and accurate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Using Cursor Project Rules",
+        "url": "https://documentation.ai/docs/write-and-publish/cursor"
       }
     ]
   },
   "context": {
-    "description": "",
+    "description": "Managing the model's active context window is central to sustained code quality. Keeping relevant files in view while clearing stale conversation history prevents attention dilution and creeping hallucinations.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OpenAI — Prompt Engineering Guide",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+        "title": "Context Windows (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+      }
+    ]
+  },
+  "clear-context-regularly": {
+    "description": "Long conversations accumulate outdated diffs, failed attempts, and tangential logs that degrade reasoning quality and increase token costs. Reset or compact context after finishing each feature or milestone.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Context Editing (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-editing"
+      }
+    ]
+  },
+  "if-ai-fails-after-3-prompts-stop-and-start-a-fresh-chat": {
+    "description": "Once a session gets stuck in a retry loop, prior broken patches bias the model toward repeating the same flawed approach. Stop after two or three failed attempts, revert bad edits, and open a clean session with a sharper problem statement.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Context Editing (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-editing"
+      }
+    ]
+  },
+  "leverage-long-context-windows-when-available-and-necessary": {
+    "description": "Large context windows let you feed entire schemas, multi-file call graphs, or full API docs when cross-cutting changes require global visibility. Place key documents near the top and pair them with specific questions for best recall.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Long Context Prompting Tips (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/long-context-tips"
+      }
+    ]
+  },
+  "for-unrelated-tasks-proactively-clean-and-start-new-sessions": {
+    "description": "Switching from frontend styling to database migrations inside the same thread pollutes attention with irrelevant file contents. Starting a fresh session per distinct task keeps prompts fast, focused, and accurate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Context Windows (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+      }
+    ]
+  },
+  "ask-ai-to-use-subagents-if-possible": {
+    "description": "Delegating codebase exploration, test analysis, or parallel file audits to isolated subagents keeps verbose search results out of your main conversation window. Each subagent returns a concise summary while preserving main-thread focus.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Create Custom Subagents (Claude Code Docs)",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      }
+    ]
+  },
+  "debugging": {
+    "description": "AI agents excel at parsing stack traces and proposing fixes, but blind patch-applying can mask underlying defects. Structured debugging pairs real error output, targeted instrumentation, and human root-cause verification.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Code Overview (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
+      }
+    ]
+  },
+  "let-ai-debug-but-understand-the-root-cause": {
+    "description": "Never accept a fix that merely silences an error with a broad try-catch or magic fallback without knowing why the bug happened. Ask the agent to explain the exact failure mechanism so you can confirm the fix addresses the real cause.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Let Claude Think (Chain of Thought)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought"
+      }
+    ]
+  },
+  "if-errors-persist-ask-ai-to-create-a-list-of-possible-causes": {
+    "description": "When the first fix does not resolve a bug, pause patching and ask the model to enumerate 3 to 5 ranked hypotheses along with how to falsify each one. Hypothesis-driven debugging breaks guessing loops quickly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Let Claude Think (Chain of Thought)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought"
+      }
+    ]
+  },
+  "prompt-error-messages-directly-and-let-ai-diagnose": {
+    "description": "Pasting verbatim compiler errors, full stack traces, HTTP payloads, and failing test output gives the model exact line numbers and failure signals. Paraphrasing errors often omits the single clue needed for an instant diagnosis.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Be Clear and Direct (Anthropic Docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+      }
+    ]
+  },
+  "tell-ai-to-add-temporary-logs-to-locate-the-bug-faster": {
+    "description": "For elusive runtime or async bugs, have the agent insert targeted diagnostic logs around state transitions, run the reproduction, and inspect the actual output. Once verified, remove all temporary logging before committing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Claude Code Overview",
+        "url": "https://code.claude.com/docs/en/overview"
       }
     ]
   },
   "install-and-ask-ai-to-use-mcp-e-g-playwright-for-browser": {
-    "description": "",
+    "description": "Model Context Protocol (MCP) servers connect coding agents directly to live browsers, databases, and issue trackers. Wiring up Playwright MCP lets an agent click through your UI, inspect console errors, and verify visual fixes autonomously.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
+        "title": "Model Context Protocol Introduction",
+        "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
       },
       {
         "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
+        "title": "Playwright MCP Server on GitHub",
+        "url": "https://github.com/microsoft/playwright-mcp"
+      }
+    ]
+  },
+  "master-version-control": {
+    "description": "Git is the safety net that makes fast AI experimentation fearless. Clean branches, frequent atomic commits, and reliable rollbacks guarantee that a bad generation never destroys working progress.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "commit-often-with-clear-messages": {
+    "description": "Frequent, descriptive commits create fine-grained checkpoints you can inspect or bisect whenever a regression appears. Writing concise messages that explain the why makes AI-assisted history readable for the whole team.",
+    "resources": [
       {
         "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "title": "How to Write a Git Commit Message",
+        "url": "https://cbea.ms/git-commit/"
+      }
+    ]
+  },
+  "start-each-new-feature-with-a-clean-git-slate": {
+    "description": "Create a dedicated branch from an up-to-date, clean working tree before kicking off a new AI task. Starting clean ensures git diff shows only the agent's new edits and makes discarding an unsuccessful attempt trivial.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "use-git-commit-regularly-after-every-successful-ai-task": {
+    "description": "As soon as an AI-generated slice compiles and passes tests, commit it immediately before prompting for the next change. Atomic checkpoints prevent a later misfired edit from tangling with already-verified code.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "if-you-need-to-revert-use-git-rather-than-ai-native-revert": {
+    "description": "Editor undo buffers and chat-based revert buttons can miss generated files, lockfile updates, or partial multi-file edits. Using git checkout, git restore, or git revert guarantees an exact, deterministic rollback to a known-good state.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  "ask-ai-to-handle-your-git-and-github-cli-tasks": {
+    "description": "Terminal coding agents can stage hunks, draft commit messages, resolve merge conflicts, and open pull requests using git and the GitHub CLI (gh). Always review the final diff and PR target before pushing or merging.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub CLI Documentation",
+        "url": "https://docs.github.com/en/github-cli"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub CLI Manual",
+        "url": "https://cli.github.com/manual/"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Automated tests turn AI coding from optimistic guesswork into a closed-loop engineering workflow. Giving agents runnable unit and end-to-end checks lets them verify their own edits before handing work back to you.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Test Driven Development (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html"
+      }
+    ]
+  },
+  "force-ai-to-test-by-default": {
+    "description": "Require agents to run the build, type-checker, and test suite after every change—either via project rules or automated hooks. Without an executable verification loop, agents stop as soon as code looks plausible rather than when it actually works.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Best Practices for Claude Code",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "consider-test-driven-development-tdd-with-ai": {
+    "description": "Writing failing tests first—or having the agent draft tests from your spec before touching implementation—gives the model an unambiguous, machine-checkable goal. Red-green-refactor cycles pair naturally with autonomous coding loops.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Test Driven Development (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html"
       }
     ]
   },
   "ask-ai-to-write-tests-e2e-tests-help-build-stable-products": {
-    "description": "",
+    "description": "Have your agent author unit tests for core logic and Playwright end-to-end tests for critical user flows like signup, checkout, or form submission. Strong E2E coverage catches regressions when rapid UI iterations shift component internals.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vitest Official Guide",
-        "url": "https://vitest.dev/guide/"
+        "title": "Playwright: Writing Tests",
+        "url": "https://playwright.dev/docs/writing-tests"
+      }
+    ]
+  },
+  "when-finding-a-bug-ask-ai-to-write-a-breaking-test-first": {
+    "description": "Before fixing a reported defect, instruct the agent to write an automated test that reproduces the failure. Watching that test fail and then turn green proves the patch actually fixes the bug and prevents it from returning later.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Test Driven Development (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html"
+      }
+    ]
+  },
+  "once-tests-pass-refactor-regularly-with-confidence": {
+    "description": "A passing test suite gives both you and your AI agent the confidence to simplify messy generated code, extract shared utilities, and tighten types without breaking behavior. Re-running tests after each cleanup step confirms safety.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Test Driven Development (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html"
+      }
+    ]
+  },
+  "security-best-practices": {
+    "description": "AI-generated code can accidentally introduce missing authorization checks, insecure defaults, or leaked credentials if security is left implicit. Embedding secret hygiene, security audits, and spec-driven contracts keeps fast builds production-safe.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "never-hardcode-your-secrets": {
+    "description": "Keep API keys, database URLs, and signing secrets completely out of prompts, source files, and committed configs. Store credentials in ignored local .env files or cloud secret managers and configure secret scanning on your repository.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "never-hardcode-secrets-or-credentials-use-env-variables": {
+    "description": "Load all runtime credentials from environment variables validated at startup, and commit only a sanitized .env.example template. Separating config from code lets you rotate leaked keys instantly and deploy cleanly across staging and production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Twelve-Factor App: Config",
+        "url": "https://12factor.net/config"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "explicitly-ask-ai-to-perform-a-security-audit-of-the-application": {
+    "description": "Run dedicated security review prompts asking the agent to inspect auth middleware, input validation, SQL/NoSQL queries, CORS, and dependency exposure against OWASP standards. Pair AI audits with deterministic SAST scanners before launch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Application Security Verification Standard (ASVS)",
+        "url": "https://asvs.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP DevSecOps Guideline: Static Application Security Testing",
+        "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-3-Build/2-3-1-Static-Analysis/2-3-1-1-Static-Application-Security-Testing/"
+      }
+    ]
+  },
+  "implement-spec-driven-development-sdd": {
+    "description": "Spec-Driven Development writes clear, versioned functional and technical specifications—including schemas, edge cases, and acceptance tests—before generating code. Anchoring AI agents to a living spec prevents requirement drift across multi-session builds.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/open-api/"
       },
       {
         "kind": "official",
-        "title": "Playwright Official Documentation",
-        "url": "https://playwright.dev/docs/intro"
-      },
-      {
-        "kind": "article",
-        "title": "Testing Library — Guiding Principles",
-        "url": "https://testing-library.com/docs/guiding-principles"
+        "title": "Anthropic Prompt Engineering Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
       }
     ]
   }

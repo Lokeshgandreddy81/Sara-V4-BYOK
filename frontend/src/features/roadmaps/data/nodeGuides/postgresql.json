@@ -104,8 +104,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "psql - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/app-psql.html"
+        "title": "PostgreSQL Docs: Managing Databases",
+        "url": "https://www.postgresql.org/docs/current/managing-databases.html"
       }
     ]
   },
@@ -114,8 +114,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Database Roles - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/user-manag.html"
+        "title": "PostgreSQL Docs: Schemas",
+        "url": "https://www.postgresql.org/docs/current/ddl-schemas.html"
       }
     ]
   },
@@ -124,8 +124,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Table Partitioning - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+        "title": "PostgreSQL Docs: CREATE TABLE",
+        "url": "https://www.postgresql.org/docs/current/sql-createtable.html"
       }
     ]
   },
@@ -134,8 +134,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "PostgreSQL Documentation - Product Categories",
-        "url": "https://www.postgresql.org/download/product-categories/"
+        "title": "PostgreSQL Docs: Table Basics",
+        "url": "https://www.postgresql.org/docs/current/ddl-basics.html"
       }
     ]
   },
@@ -359,6 +359,26 @@
       }
     ]
   },
+  "package-managers": {
+    "description": "Installing PostgreSQL through official operating-system repositories such as PGDG for APT and DNF delivers timely security patches, clean service units, and matching contrib extensions. Pinning major versions avoids surprise binary-format upgrades during routine system updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Downloads",
+        "url": "https://www.postgresql.org/download/"
+      }
+    ]
+  },
+  "using-docker": {
+    "description": "Running PostgreSQL in Docker provides isolated, disposable database instances for local development, integration tests, and reproducible version upgrades. Mounting named volumes for PGDATA and configuring health checks ensures data persists cleanly across container restarts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Learn: Getting Started",
+        "url": "https://docs.docker.com/learn/"
+      }
+    ]
+  },
   "using-systemd": {
     "description": "On modern Linux servers, systemd manages the PostgreSQL daemon lifecycle through unit files, boot startup, automatic restart policies, and journald logging. Administrators also configure logind settings such as RemoveIPC=no so systemd does not tear down PostgreSQL shared memory segments.",
     "resources": [
@@ -459,8 +479,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Database Roles - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/user-manag.html"
+        "title": "PostgreSQL Docs: CREATE SCHEMA",
+        "url": "https://www.postgresql.org/docs/current/sql-createschema.html"
       }
     ]
   },
@@ -469,8 +489,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Table Partitioning - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+        "title": "PostgreSQL Docs: Table Basics",
+        "url": "https://www.postgresql.org/docs/current/ddl-basics.html"
       }
     ]
   },
@@ -574,8 +594,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Window Functions Reference - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+        "title": "PostgreSQL Docs: Subquery Expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
       }
     ]
   },
@@ -584,8 +604,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Window Functions Reference - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+        "title": "PostgreSQL Docs: Table Expressions and GROUP BY",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
       }
     ]
   },
@@ -604,8 +624,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Window Functions Tutorial - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+        "title": "PostgreSQL Docs: WITH Queries (CTEs)",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html"
       }
     ]
   },
@@ -718,9 +738,9 @@
     "description": "Configuring log_min_duration_statement, log_checkpoints, log_lock_waits, log_autovacuum_min_duration, and log_line_prefix turns PostgreSQL logs into an actionable diagnostic feed. Pairing structured logging with statistics views exposes slow queries, lock contention, and I/O bottlenecks.",
     "resources": [
       {
-        "kind": "article",
-        "title": "pgBadger Release Notes - PostgreSQL",
-        "url": "https://www.postgresql.org/about/news/pgbadger-v124-released-2772/"
+        "kind": "official",
+        "title": "PostgreSQL Docs: Error Reporting and Logging",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-logging.html"
       }
     ]
   },
@@ -729,8 +749,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "PostgreSQL Community",
-        "url": "https://www.postgresql.org/community/"
+        "title": "PostgreSQL Docs: CREATE EXTENSION",
+        "url": "https://www.postgresql.org/docs/current/sql-createextension.html"
       }
     ]
   },
@@ -879,13 +899,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Secure TCP/IP Connections with SSL - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/ssl-tcp.html"
-      },
-      {
-        "kind": "article",
-        "title": "PostgreSQL SSL Authentication Guide - Teleport",
-        "url": "https://goteleport.com/learn/postgresql-ssl-authentication-guide/"
+        "title": "PostgreSQL Docs: sepgsql (SELinux Integration)",
+        "url": "https://www.postgresql.org/docs/current/sepgsql.html"
       }
     ]
   },
@@ -1063,14 +1078,9 @@
     "description": "pgBackRest is a battle-tested PostgreSQL backup and restore manager offering parallel full, differential, and incremental backups, asynchronous WAL archiving, page checksum verification, and native S3/GCS/Azure object storage support. Its delta restore speeds up recovery by copying only changed files.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Patroni Integration - Percona Docs",
-        "url": "https://docs.percona.com/postgresql/18/solutions/patroni-info.html"
-      },
-      {
-        "kind": "article",
-        "title": "Dalibo Open Source Projects",
-        "url": "https://www.dalibo.com/en/philosophie"
+        "kind": "official",
+        "title": "pgBackRest User Guide",
+        "url": "https://pgbackrest.org/user-guide.html"
       }
     ]
   },
@@ -1194,8 +1204,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Ansible Documentation",
-        "url": "https://docs.ansible.com/"
+        "title": "Salt Project Documentation",
+        "url": "https://docs.saltproject.io/"
       }
     ]
   },
@@ -1203,9 +1213,9 @@
     "description": "Puppet enforces desired server state continuously through a declarative DSL and agent-master catalog runs, preventing configuration drift on long-lived PostgreSQL hosts. The puppetlabs-postgresql module manages server packages, roles, extensions, and pg_hba entries reliably.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Terraform Tutorials - HashiCorp",
-        "url": "https://developer.hashicorp.com/terraform/tutorials"
+        "kind": "official",
+        "title": "Puppet on GitHub",
+        "url": "https://github.com/puppetlabs/puppet"
       }
     ]
   },
@@ -1213,9 +1223,19 @@
     "description": "Chef models infrastructure as Ruby-based cookbooks and recipes that converge PostgreSQL servers toward a defined baseline of packages, directories, and configuration files. Organizations using Chef integrate database provisioning with automated compliance testing via InSpec.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Terraform Tutorials - HashiCorp",
-        "url": "https://developer.hashicorp.com/terraform/tutorials"
+        "kind": "official",
+        "title": "Chef Official Documentation",
+        "url": "https://docs.chef.io/"
+      }
+    ]
+  },
+  "devops-roadmap": {
+    "description": "Operating PostgreSQL reliably in production intersects with DevOps practices including infrastructure as code, automated backups, CI/CD schema migrations, and observability. Broadening into Linux, containers, and deployment pipelines equips database engineers to manage resilient clusters at scale.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "DevOps Roadmap — roadmap.sh",
+        "url": "https://roadmap.sh/devops"
       }
     ]
   },
@@ -1514,8 +1534,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Dalibo Labs Open Source Tools",
-        "url": "https://labs.dalibo.com/"
+        "title": "temBoard on GitHub",
+        "url": "https://github.com/dalibo/temboard"
       }
     ]
   },
@@ -1523,9 +1543,9 @@
     "description": "check_pgactivity is a Nagios-compatible monitoring plugin crafted for PostgreSQL that runs targeted health checks for connection limits, table bloat, autovacuum age, replication delay, and invalid indexes. Operations teams wire it into Nagios, Icinga, or Zabbix for actionable threshold alerts.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Dalibo Open Source Projects",
-        "url": "https://www.dalibo.com/en/philosophie"
+        "kind": "official",
+        "title": "check_pgactivity on GitHub",
+        "url": "https://github.com/OPMDG/check_pgactivity"
       }
     ]
   },
@@ -1533,9 +1553,9 @@
     "description": "check_pgbackrest verifies that pgBackRest backups are fresh, complete, and that WAL archives contain no missing segments needed for point-in-time recovery. Running it continuously catches stalled WAL archiving or expired retention policies before an emergency restore is needed.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Dalibo Open Source Projects",
-        "url": "https://www.dalibo.com/en/philosophie"
+        "kind": "official",
+        "title": "check_pgbackrest on GitHub",
+        "url": "https://github.com/pgstef/check_pgbackrest"
       }
     ]
   },
@@ -1569,8 +1589,8 @@
     "resources": [
       {
         "kind": "official",
-        "title": "Table Partitioning - PostgreSQL Documentation",
-        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+        "title": "PostgreSQL Docs: Modifying Tables (ALTER TABLE)",
+        "url": "https://www.postgresql.org/docs/current/ddl-alter.html"
       }
     ]
   },
@@ -1928,9 +1948,9 @@
     "description": "Effective PostgreSQL tuning starts by characterizing the workload—read-to-write ratio, concurrency, working set size, and query shape—rather than copying generic config templates. Benchmarking changes with pgbench and realistic production query replays verifies whether each adjustment actually improves p95 latency.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Zabbix Documentation",
-        "url": "https://www.zabbix.com/documentation/current/en/start"
+        "kind": "official",
+        "title": "PostgreSQL Docs: Server Configuration",
+        "url": "https://www.postgresql.org/docs/current/runtime-config.html"
       }
     ]
   },
@@ -2208,9 +2228,9 @@
     "description": "top (and interactive variants like htop) displays real-time per-process CPU usage, memory footprint, load averages, and iowait percentages on Linux database servers. Watching PostgreSQL backend rows in top quickly shows whether a server is CPU-bound, waiting on disk, or swapping.",
     "resources": [
       {
-        "kind": "course",
-        "title": "The Missing Semester of Your CS Education - MIT",
-        "url": "https://missing.csail.mit.edu/"
+        "kind": "docs",
+        "title": "top(1) — Linux Manual Page",
+        "url": "https://man7.org/linux/man-pages/man1/top.1.html"
       }
     ]
   },
@@ -2218,9 +2238,9 @@
     "description": "The sysstat suite provides iostat, mpstat, pidstat, and sar for measuring block device throughput, await latency, queue depth, per-core CPU utilization, and historical system trends. Tracking iostat -xz during checkpoints confirms whether storage IOPS or latency is throttling PostgreSQL.",
     "resources": [
       {
-        "kind": "article",
-        "title": "The USE Method - Brendan Gregg",
-        "url": "https://www.brendangregg.com/usemethod.html"
+        "kind": "official",
+        "title": "Sysstat Home Page",
+        "url": "https://sysstat.github.io/"
       }
     ]
   },
@@ -2228,9 +2248,9 @@
     "description": "iotop monitors real-time disk read and write bandwidth per Linux process so DBAs can see immediately whether autovacuum, checkpointer, pg_basebackup, or a runaway query backend is saturating storage I/O.",
     "resources": [
       {
-        "kind": "course",
-        "title": "The Missing Semester of Your CS Education - MIT",
-        "url": "https://missing.csail.mit.edu/"
+        "kind": "docs",
+        "title": "iotop(8) — Linux Manual Page",
+        "url": "https://www.man7.org/linux/man-pages/man8/iotop.8.html"
       }
     ]
   },
@@ -2258,9 +2278,9 @@
     "description": "pgCluu is a PostgreSQL performance auditing tool by Gilles Darold that collects both cluster statistics and host OS sar metrics over a sampling window and generates interactive HTML reports. It pairs naturally with pgBadger during formal database health audits.",
     "resources": [
       {
-        "kind": "article",
-        "title": "pgBadger Release Notes - PostgreSQL",
-        "url": "https://www.postgresql.org/about/news/pgbadger-v124-released-2772/"
+        "kind": "official",
+        "title": "pgCluu on GitHub",
+        "url": "https://github.com/darold/pgcluu"
       }
     ]
   },
@@ -2268,9 +2288,9 @@
     "description": "awk processes structured text streams field by field, letting DBAs aggregate slow-query durations, group error frequencies, and extract specific columns from PostgreSQL logs or CSV exports directly in the shell without writing a full script.",
     "resources": [
       {
-        "kind": "article",
-        "title": "GNU Debugger - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/GNU_Debugger"
+        "kind": "official",
+        "title": "GNU Awk User's Guide",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html"
       }
     ]
   },
@@ -2278,9 +2298,9 @@
     "description": "grep searches PostgreSQL log files rapidly using literal strings or regular expressions to isolate FATAL errors, deadlock graphs, checkpoint spikes, or specific session PIDs during live troubleshooting.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "strace(1) - Linux manual page",
-        "url": "https://man7.org/linux/man-pages/man1/strace.1.html"
+        "kind": "official",
+        "title": "GNU grep Manual",
+        "url": "https://www.gnu.org/software/grep/manual/grep.html"
       }
     ]
   },
@@ -2288,9 +2308,9 @@
     "description": "sed performs non-interactive stream editing on text files, useful for redacting sensitive values from log excerpts, normalizing SQL dump scripts, or slicing timestamped log ranges during database diagnostics.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "What is eBPF? - eBPF.io",
-        "url": "https://ebpf.io/what-is-ebpf/"
+        "kind": "official",
+        "title": "GNU sed Manual",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html"
       }
     ]
   },
@@ -2471,6 +2491,16 @@
         "kind": "official",
         "title": "Recognized Contributors - PostgreSQL",
         "url": "https://www.postgresql.org/community/contributors/"
+      }
+    ]
+  },
+  "advanced-topics": {
+    "description": "Advanced SQL constructs—transactions, subqueries, grouping sets, set operations, common table expressions, and lateral joins—let you express complex analytical and business logic directly in PostgreSQL without pulling raw tables into application memory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Window Functions Tutorial - PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
       }
     ]
   }

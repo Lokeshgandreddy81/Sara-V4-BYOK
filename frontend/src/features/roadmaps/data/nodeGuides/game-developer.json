@@ -159,6 +159,16 @@
       }
     ]
   },
+  "async-await-coroutines": {
+    "description": "Coroutines and async/await let game scripts sequence multi-frame actions like animations, cooldowns, and asset loads without blocking the main simulation loop. Understanding frame timing, cancellation tokens, and allocation overhead prevents subtle stutters and orphaned tasks across scene transitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Unity Manual: Coroutines",
+        "url": "https://docs.unity3d.com/6000.4/Documentation/Manual/Coroutines.html"
+      }
+    ]
+  },
   "c-generics-linq-considerations": {
     "description": "C# generics provide type-safe collections and reusable algorithms without runtime boxing, making them well-suited for inventory, event, and pooling systems. LINQ improves readability in editor tools and setup code, but its iterator and closure allocations should be avoided inside per-frame gameplay loops.",
     "resources": [
@@ -263,9 +273,9 @@
     "description": "CPUs load memory in fixed 64-byte cache lines, so iterating over contiguous arrays prefetches upcoming elements automatically while pointer-chasing through scattered heap objects triggers costly cache misses. Packing frequently accessed fields together dramatically speeds up physics, AI, and rendering passes.",
     "resources": [
       {
-        "kind": "official",
-        "title": "raylib C Data-Oriented Game Library",
-        "url": "https://github.com/raysan5/raylib"
+        "kind": "article",
+        "title": "Game Programming Patterns: Data Locality",
+        "url": "https://gameprogrammingpatterns.com/data-locality.html"
       }
     ]
   },
@@ -339,8 +349,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Entity Component System Overview",
-        "url": "https://en.wikipedia.org/wiki/Entity_component_system"
+        "title": "Bit Field — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bit_field"
       }
     ]
   },
@@ -444,8 +454,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Quaternion and Spherical Rotations",
-        "url": "https://en.wikipedia.org/wiki/Quaternion"
+        "title": "Polar Coordinate System — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Polar_coordinate_system"
       }
     ]
   },
@@ -494,8 +504,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Perlin Noise and Seeded Generation",
-        "url": "https://en.wikipedia.org/wiki/Perlin_noise"
+        "title": "Pseudorandom Number Generator — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pseudorandom_number_generator"
       }
     ]
   },
@@ -1324,6 +1334,16 @@
       }
     ]
   },
+  "entity-component-architecture": {
+    "description": "Entity-Component architecture replaces rigid inheritance hierarchies by composing game objects out of small, reusable behavior and data components. Decoupling physics, rendering, audio, and AI modules makes designers' prefabs easier to iterate on without creating brittle base classes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game Programming Patterns: Component",
+        "url": "https://gameprogrammingpatterns.com/component.html"
+      }
+    ]
+  },
   "entity-component-system-ecs": {
     "description": "Entity Component System (ECS) separates identity (lightweight entity IDs), state (plain data components), and behavior (systems iterating over matching component tuples). By favoring composition over deep inheritance trees, ECS makes adding hybrid entity behaviors straightforward and cache-friendly.",
     "resources": [
@@ -1511,6 +1531,16 @@
         "kind": "official",
         "title": "Steamworks Partner Services",
         "url": "https://partner.steamgames.com/steamdirect"
+      }
+    ]
+  },
+  "binary-vs-json-protocol-buffers": {
+    "description": "Human-readable JSON works well for editor tooling and config files, whereas compact binary formats like Protocol Buffers cut payload size and parsing time for save files and network packets. Choosing schema-versioned binary serialization keeps hot paths allocation-light while remaining backward-compatible across patches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Protocol Buffers Overview",
+        "url": "https://protobuf.dev/overview/"
       }
     ]
   },
@@ -1714,6 +1744,16 @@
       }
     ]
   },
+  "impact-feedback-particle-fx": {
+    "description": "Impact feedback combines particle emitters, hit-stop frames, camera shake, and audio cues to give player actions tactile weight and instant readability. Tuning emission bursts, GPU particle lifetimes, and pooling avoids frame drops during intense combat scenes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Particle System — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Particle_system"
+      }
+    ]
+  },
   "tweening-easing-animations": {
     "description": "Tweening smoothly interpolates transforms, opacity, and UI scales over time using non-linear easing curves like ease-out-back or elastic bounce. Procedural tweens give menus, health bars, and pickup pop-ups snappy physical momentum without hand-keying animation clips.",
     "resources": [
@@ -1761,6 +1801,16 @@
         "kind": "docs",
         "title": "Unreal UMG HUD Designer Guide",
         "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-user-guide?application_version=4.27"
+      }
+    ]
+  },
+  "accessibility-colorblind-modes-subtitles-text-sizing": {
+    "description": "Game accessibility features such as colorblind-safe palettes, customizable subtitles, scalable UI fonts, and remappable inputs make games playable for a wider audience. Designing icons with distinct shapes alongside color cues ensures critical gameplay states stay readable under every visual setting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Xbox Accessibility Guidelines",
+        "url": "https://learn.microsoft.com/en-us/xbox/accessibility/guidelines"
       }
     ]
   },
@@ -1864,6 +1914,16 @@
       }
     ]
   },
+  "hierarchical-pathfinding-hpa": {
+    "description": "Hierarchical Pathfinding A* (HPA*) partitions large game maps into clusters with precomputed border portals so agents plan coarse routes across sectors before refining local steps. Reducing the search graph by orders of magnitude lets hundreds of units navigate expansive worlds within a tight frame budget.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Brilliant Wiki: A* Search",
+        "url": "https://brilliant.org/wiki/a-star-search/"
+      }
+    ]
+  },
   "dynamic-obstacle-avoidance-rvo-orca": {
     "description": "Reciprocal Velocity Obstacles (RVO) and Optimal Reciprocal Collision Avoidance (ORCA) let dozens of moving agents smoothly negotiate around each other without oscillating or piling up. Each agent computes a collision-free velocity cone assuming neighbors share half the avoidance effort.",
     "resources": [
@@ -1954,8 +2014,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Behavior Trees & Control Architectures",
-        "url": "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+        "title": "Game Programming Patterns: State",
+        "url": "https://gameprogrammingpatterns.com/state.html"
       }
     ]
   },
@@ -1964,8 +2024,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Game AI Control Models",
-        "url": "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+        "title": "Game Programming Patterns: State",
+        "url": "https://gameprogrammingpatterns.com/state.html"
       }
     ]
   },
@@ -2034,8 +2094,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Bézier Response Curves Reference",
-        "url": "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+        "title": "Utility System (Game AI) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Utility_system"
       }
     ]
   },
@@ -2274,6 +2334,16 @@
       }
     ]
   },
+  "simd-vectorization-sse-avx-neon": {
+    "description": "SIMD instructions such as x86 SSE/AVX and ARM NEON process four to sixteen floating-point values in a single CPU instruction, dramatically accelerating matrix transforms, physics integration, and culling loops. Organizing entity data in Structure-of-Arrays layouts unlocks full vector lane utilization.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Single Instruction, Multiple Data — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Single_instruction,_multiple_data"
+      }
+    ]
+  },
   "gpu-optimization": {
     "description": "GPU optimization focuses on minimizing state changes, culling invisible triangles early, keeping shader register pressure low, and respecting VRAM bandwidth limits. Profiling individual render passes pinpoints whether vertex processing, shadow maps, or translucent overdraw dominates frame cost.",
     "resources": [
@@ -2389,6 +2459,26 @@
       }
     ]
   },
+  "udp-vs-tcp-in-game-networking": {
+    "description": "Real-time action games favor UDP over TCP because TCP's ordered retransmission causes head-of-line blocking that stalls fresh position snapshots behind a single lost packet. Building lightweight reliability only for critical events on top of UDP delivers responsive, low-jitter multiplayer feel.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gaffer on Games: UDP vs. TCP",
+        "url": "https://gafferongames.com/post/udp_vs_tcp/"
+      }
+    ]
+  },
+  "unreal-replication-system": {
+    "description": "Unreal Engine's replication system synchronizes actor state, replicated properties, and remote procedure calls from an authoritative server to connected clients. Managing relevancy, dormancy, and replication conditions minimizes bandwidth while keeping multiplayer worlds consistent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Unreal Engine: Networking and Multiplayer",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/networking-and-multiplayer-in-unreal-engine"
+      }
+    ]
+  },
   "unity-netcode-for-gameobjects": {
     "description": "Unity Netcode for GameObjects (NGO) is Unity's first-party multiplayer package offering NetworkBehaviours, synchronized NetworkVariables, client/server RPCs, and scene synchronization. It pairs with Unity Relay and Transport for rapid co-op and session-based multiplayer.",
     "resources": [
@@ -2403,9 +2493,9 @@
     "description": "Photon (Fusion/Quantum) supplies managed global relays and tick-accurate prediction or deterministic rollback, Mirror offers a popular open-source Unity networking stack, and Heroic Labs Nakama provides an open-source backend for matchmaking, leaderboards, chat, and authoritative rooms.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "Steamworks Matchmaking & Publishing",
-        "url": "https://partner.steamgames.com/steamdirect"
+        "kind": "official",
+        "title": "Mirror Networking on GitHub",
+        "url": "https://github.com/mirrornetworking/mirror"
       }
     ]
   },
@@ -2429,6 +2519,16 @@
       }
     ]
   },
+  "steamworks-sdk-achievements-cloud-saves-workshop": {
+    "description": "The Steamworks SDK exposes native APIs for unlocking player achievements, syncing save files via Steam Cloud, and distributing user-generated mods through Steam Workshop. Integrating platform callbacks cleanly behind a service wrapper keeps PC builds portable across storefronts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Steamworks Documentation: Getting Started",
+        "url": "https://partner.steamgames.com/doc/gettingstarted"
+      }
+    ]
+  },
   "console-certification-playstation-xbox-nintendo-switch": {
     "description": "Console certification (TRC on PlayStation, XR on Xbox, Lotcheck on Nintendo Switch) enforces strict technical requirements covering controller disconnects, suspend/resume handling, user-profile switches, save-data corruption recovery, and frame-rate stability. Testing against checklists throughout beta avoids costly release delays.",
     "resources": [
@@ -2449,6 +2549,31 @@
       }
     ]
   },
+  "ci-cd-live-operations": {
+    "description": "Live operations pipelines coordinate automated build validation, content hotfixes, feature flags, and staged rollouts so studios can update running games without breaking live player sessions. Pairing reproducible build artifacts with rapid rollback procedures minimizes downtime during seasonal launches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GameCI Documentation",
+        "url": "https://game.ci/docs/"
+      }
+    ]
+  },
+  "continuous-integration-automated-builds-github-actions": {
+    "description": "Continuous integration pipelines compile game targets, execute unit and smoke tests, and package platform binaries automatically on every pull request or nightly schedule. Using containerized engine runners like GameCI catches broken asset references and compile errors before they block the team.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "GameCI Documentation",
+        "url": "https://game.ci/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      }
+    ]
+  },
   "asset-packaging-delta-patching": {
     "description": "Asset packaging organizes game data into compressed archive chunks (like Unreal .pak/.utoc or Unity bundles) aligned for fast sequential disk reads. Structuring chunks stably allows storefronts like Steam to compute small binary delta patches so players download megabytes instead of re-downloading the entire game.",
     "resources": [
@@ -2456,6 +2581,16 @@
         "kind": "official",
         "title": "Steamworks Distribution Program",
         "url": "https://partner.steamgames.com/steamdirect"
+      }
+    ]
+  },
+  "crash-reporting-sentry-backtrace-live-analytics": {
+    "description": "Crash reporting SDKs such as Sentry capture native minidumps, managed stack traces, hardware specs, and breadcrumbs whenever a player's client crashes in the wild. Symbolicating reports automatically lets engineers prioritize top crash signatures and verify stability after each patch.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Sentry Documentation",
+        "url": "https://docs.sentry.io/"
       }
     ]
   }

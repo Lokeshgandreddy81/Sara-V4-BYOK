@@ -1,241 +1,1076 @@
 {
-  "html": {
-    "description": "",
+  "introduction": {
+    "description": "WordPress is an open-source PHP and MySQL content management system powering everything from personal blogs to enterprise publishing platforms and headless backends. Learning its request lifecycle, hook system, and separation of core, themes, and plugins lets you extend sites cleanly without modifying core files.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated HTML Roadmap",
-        "roadmapId": "skill-html"
+        "kind": "official",
+        "title": "WordPress Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Block Editor Handbook",
+        "url": "https://developer.wordpress.org/block-editor/"
+      }
+    ]
+  },
+  "frontend-fundamentals": {
+    "description": "Every WordPress theme and custom block ultimately renders HTML, CSS, and JavaScript in the browser. Understanding semantic markup, responsive layout, and DOM scripting ensures your templates and editor blocks remain accessible, fast, and maintainable across devices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Technology for Developers",
+        "url": "https://developer.mozilla.org/en-US/docs/Web"
+      }
+    ]
+  },
+  "html": {
+    "description": "WordPress themes output HTML through PHP template files or block markup comments parsed into semantic elements like header, main, article, and nav. Writing valid, semantic HTML improves screen-reader navigation, search engine indexing, and clean CSS targeting.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/"
+      }
+    ]
+  },
+  "css": {
+    "description": "Theme styling in WordPress relies on CSS custom properties, cascade layers, and responsive Flexbox or Grid rules declared in style.css or generated from theme.json. Managing selector specificity carefully prevents theme styles from clashing with core block stylesheets and third-party plugins.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Coding Standards Handbook",
+        "url": "https://developer.wordpress.org/coding-standards/wordpress-coding-standards/"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "Modern WordPress uses vanilla JavaScript and React-based @wordpress packages for Gutenberg blocks, interactivity, and REST API calls, while legacy themes still enqueue jQuery. Loading scripts with defer or in the footer avoids render-blocking delays on page load.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "JavaScript in WordPress Plugins",
+        "url": "https://developer.wordpress.org/plugins/javascript/"
+      }
+    ]
+  },
+  "backend-fundamentals": {
+    "description": "On the server, WordPress boots PHP on each uncached HTTP request, loads wp-config.php, queries MySQL or MariaDB, fires registered hooks, and returns HTML or JSON. Knowing how PHP-FPM, web servers, and database connections interact helps you diagnose slow requests and fatal errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual",
+        "url": "https://www.php.net/manual/en/index.php"
+      }
+    ]
+  },
+  "php": {
+    "description": "WordPress core, plugins, and classic themes are written in PHP, using functions, classes, namespaces, and arrays to assemble pages and handle form submissions. Writing strict, modern PHP 8+ code with proper type checks and error handling prevents deprecation notices and runtime crashes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Documentation",
+        "url": "https://www.php.net/docs.php"
+      }
+    ]
+  },
+  "mysql-mariadb": {
+    "description": "WordPress stores posts, metadata, users, terms, and autoloaded options across a relational MySQL or MariaDB schema led by wp_posts, wp_postmeta, and wp_options. Understanding InnoDB indexing, JOIN costs, and autoload bloat keeps database queries responsive as content scales.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MariaDB Documentation",
+        "url": "https://mariadb.org/documentation/"
+      }
+    ]
+  },
+  "what-is-a-cms": {
+    "description": "A content management system separates content storage and editorial workflows from presentation templates so non-technical authors can publish and update pages safely. WordPress pairs a database-backed editorial dashboard with an extensible theme and plugin architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Block Editor Documentation",
+        "url": "https://wordpress.org/documentation/article/wordpress-block-editor/"
+      }
+    ]
+  },
+  "how-the-web-works-http": {
+    "description": "Browsers fetch WordPress pages over HTTP and HTTPS using request methods like GET and POST, cookies for authentication, and status codes such as 200, 301, 404, and 500. Understanding HTTP headers like Cache-Control and Vary is required for configuring reverse proxies, CDNs, and REST APIs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN HTTP Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+      }
+    ]
+  },
+  "wordpress-org-vs-wordpress-com": {
+    "description": "WordPress.org distributes the free, self-hosted GPL software where you control your own server, wp-config.php, custom code, and database. WordPress.com is a managed commercial hosting service built on WordPress where infrastructure, updates, and plugin restrictions depend on your plan tier.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Editing wp-config.php Handbook",
+        "url": "https://developer.wordpress.org/advanced-administration/wordpress/wp-config/"
+      }
+    ]
+  },
+  "installation-setup": {
+    "description": "Installing WordPress requires a PHP runtime, a MySQL or MariaDB database, a web server such as Nginx or Apache, and a configured wp-config.php file. Standardizing your setup workflow ensures local, staging, and production environments stay consistent.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WP-CLI Commands Reference",
+        "url": "https://developer.wordpress.org/cli/commands/"
+      }
+    ]
+  },
+  "local-development-stack": {
+    "description": "Developing WordPress locally lets you test theme changes, plugin updates, and database migrations without risking a live site. A good local stack mirrors production PHP and MariaDB versions while providing Mailpit or Mailcatcher, Xdebug, and WP-CLI access.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LocalWP Features Overview",
+        "url": "https://localwp.com/features/"
+      }
+    ]
+  },
+  "localwp": {
+    "description": "LocalWP is a free desktop application that provisions isolated WordPress sites with native Nginx or Apache, hot-swappable PHP versions, MySQL, SSL certificates, and built-in WP-CLI shells. It also provides Mailcatcher for testing outbound emails and site blueprints for rapid project scaffolding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "LocalWP Official Site",
+        "url": "https://localwp.com/"
+      }
+    ]
+  },
+  "docker-docker-compose": {
+    "description": "Running WordPress with Docker Compose defines reproducible containers for PHP-FPM, Nginx or Apache, MariaDB, and optional Redis object caching in a version-controlled compose.yaml file. Containerized stacks eliminate host OS drift across teams and match CI pipelines closely.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Compose Documentation",
+        "url": "https://docs.docker.com/compose/"
       },
       {
         "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        "title": "Docker Compose Quickstart",
+        "url": "https://docs.docker.com/compose/gettingstarted/"
+      }
+    ]
+  },
+  "xampp-mamp": {
+    "description": "XAMPP and MAMP bundle Apache, MySQL or MariaDB, and PHP into a single local installer for running PHP applications on macOS, Windows, or Linux. While quick for learning PHP basics, they share one global runtime across projects unless you configure virtual hosts manually.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MariaDB Server Documentation",
+        "url": "https://mariadb.com/docs/server"
+      }
+    ]
+  },
+  "wp-cli-cli-tools": {
+    "description": "WP-CLI lets you manage WordPress from the terminal—installing core, running serialized-safe wp search-replace, toggling plugins, flushing rewrites, and executing cron events without a browser. Scripting repetitive maintenance and deployment tasks with WP-CLI avoids timeouts and manual dashboard errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WP-CLI Commands Reference",
+        "url": "https://developer.wordpress.org/cli/commands/"
       },
       {
-        "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
+        "kind": "docs",
+        "title": "WP-CLI Handbook",
+        "url": "https://make.wordpress.org/cli/handbook/"
+      }
+    ]
+  },
+  "file-structure": {
+    "description": "A standard WordPress installation separates core files in wp-admin and wp-includes from user-managed assets in wp-content, with index.php and wp-config.php at the root. Keeping all custom code inside wp-content ensures core updates overwrite only wp-admin and wp-includes safely.",
+    "resources": [
       {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
+        "kind": "official",
+        "title": "Backing Up WordPress Files",
+        "url": "https://developer.wordpress.org/advanced-administration/security/backup/files/"
+      }
+    ]
+  },
+  "wp-config-php": {
+    "description": "wp-config.php stores database connection credentials, table prefixes, authentication salts, debugging flags like WP_DEBUG and WP_DEBUG_LOG, and memory limits. In production, lock its file permissions, disable dashboard file editing with DISALLOW_FILE_EDIT, and never commit live secrets to Git.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Editing wp-config.php",
+        "url": "https://developer.wordpress.org/advanced-administration/wordpress/wp-config/"
+      }
+    ]
+  },
+  "wp-content-themes-plugins-uploads": {
+    "description": "The wp-content directory houses your active themes, plugins, must-use plugins (mu-plugins), language packs, and media uploads organized by year and month. Separating version-controlled theme and plugin code from user-uploaded media in wp-content/uploads simplifies deployments and backups.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Backing Up WordPress Files",
+        "url": "https://developer.wordpress.org/advanced-administration/security/backup/files/"
+      }
+    ]
+  },
+  "htaccess-nginx-rewrite-rules": {
+    "description": "Pretty permalinks route non-existent file paths to index.php using Apache mod_rewrite rules in .htaccess or Nginx try_files directives. Misconfigured rewrite blocks break REST API endpoints and custom post type URLs, so flush rewrite rules after registering new routes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hardening WordPress Server Rules",
+        "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+      }
+    ]
+  },
+  "the-loop-queries": {
+    "description": "The Loop is WordPress's standard PHP iteration pattern that steps through the posts retrieved by the main query or a custom WP_Query instance. Inside each iteration, WordPress sets up the global $post object so template tags output fields for the current item.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Loop – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/classic-themes/basics/the-loop/"
+      }
+    ]
+  },
+  "have-posts-the-post": {
+    "description": "have_posts() checks whether the current query has remaining posts to iterate, while the_post() advances the loop counter and populates the global $post data. Always call wp_reset_postdata() after a secondary loop so the main query context is restored cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Loop – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/classic-themes/basics/the-loop/"
+      }
+    ]
+  },
+  "wp-query-class": {
+    "description": "WP_Query is the primary PHP class for querying posts, pages, and custom post types by taxonomy, author, date, meta fields, and sorting order without writing raw SQL. Avoid query_posts() because it clobbers the main query; use pre_get_posts to modify the main query or instantiate a fresh WP_Query.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WP_Query Class Reference",
+        "url": "https://developer.wordpress.org/reference/classes/wp_query/"
+      }
+    ]
+  },
+  "template-tags-the-title-the-content": {
+    "description": "Template tags such as the_title(), the_content(), the_excerpt(), and the_permalink() output formatted post fields inside The Loop while running core filters like the_content. Use their get_* counterparts when you need to manipulate or escape the returned string before echoing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Loop – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/classic-themes/basics/the-loop/"
       }
     ]
   },
   "pagination-custom-queries": {
-    "description": "",
+    "description": "Paginating a custom WP_Query requires passing the current paged query variable (or page on a static front page) and supplying max_num_pages to paginate_links(). Forcing no_found_rows => true skips SQL_CALC_FOUND_ROWS on non-paginated queries for faster database performance.",
     "resources": [
       {
+        "kind": "official",
+        "title": "WP_Query Pagination Parameters",
+        "url": "https://developer.wordpress.org/reference/classes/wp_query/"
+      }
+    ]
+  },
+  "hooks-actions-filters": {
+    "description": "Hooks implement WordPress's event-driven plugin API, letting themes and plugins execute custom code at specific lifecycle points without altering core files. Actions trigger side effects and return nothing, whereas filters transform a passed value and must always return it.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/hooks/"
+      },
+      {
         "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
+        "title": "Hooks – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/hooks/"
+      }
+    ]
+  },
+  "add-action-do-action": {
+    "description": "add_action() binds a callback function to a named action hook such as init or save_post, while do_action() defines and fires a custom extension point in your own theme or plugin. Prefix custom hook names with your plugin slug to avoid collisions across the ecosystem.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
+        "kind": "official",
+        "title": "Hooks – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/hooks/"
+      }
+    ]
+  },
+  "add-filter-apply-filters": {
+    "description": "add_filter() registers a callback that receives, modifies, and returns a value, and apply_filters() exposes a value for other code to customize. Forgetting to return a value from a filter callback silently blanks out titles, content, or query arguments downstream.",
+    "resources": [
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Hooks – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/hooks/"
+      }
+    ]
+  },
+  "hook-priority-arguments": {
+    "description": "Both add_action() and add_filter() accept an integer priority (default 10, where lower numbers run earlier) and an accepted_args count (default 1) specifying how many parameters the callback receives. Matching priority and callback signatures exactly is also required when calling remove_action() or remove_filter().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/hooks/"
+      }
+    ]
+  },
+  "common-hooks-init-wp-enqueue-scripts": {
+    "description": "Core lifecycle hooks fire in a predictable sequence: after_setup_theme configures theme features, init registers custom post types and taxonomies, and wp_enqueue_scripts queues frontend CSS and JS. Admin screens use admin_enqueue_scripts and admin_init so heavy backend assets never load for site visitors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hooks – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/hooks/"
+      }
+    ]
+  },
+  "style-script-enqueueing": {
+    "description": "WordPress manages CSS and JavaScript through a dependency graph rather than hardcoded link or script tags in header.php. Enqueueing assets via core functions prevents duplicate library loads, enforces dependency ordering, and supports cache-busting query strings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "wp_enqueue_script() Reference",
+        "url": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/"
+      }
+    ]
+  },
+  "wp-enqueue-script": {
+    "description": "wp_enqueue_script() registers and loads a JavaScript file by unique handle, URL, dependency array, version string, and loading arguments such as in_footer or strategy set to defer or async. Call it inside wp_enqueue_scripts on the frontend or admin_enqueue_scripts in wp-admin.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "wp_enqueue_script() Function Reference",
+        "url": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/"
+      }
+    ]
+  },
+  "wp-enqueue-style": {
+    "description": "wp_enqueue_style() queues a CSS stylesheet with a unique handle, source URL, dependency handles, version string for cache busting, and optional media query attribute. Relying on wp_head() and wp_enqueue_scripts ensures child themes and optimization plugins can dequeue or reorder stylesheets cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "wp_enqueue_style() Function Reference",
+        "url": "https://developer.wordpress.org/reference/functions/wp_enqueue_style/"
+      }
+    ]
+  },
+  "wp-localize-script-passing-data": {
+    "description": "wp_localize_script() attaches a PHP associative array to an already-registered script handle, printing a global JavaScript object for passing AJAX URLs, REST endpoints, nonces, and translated strings. For arbitrary non-translation data, WordPress also recommends wp_add_inline_script() with wp_json_encode().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "wp_localize_script() Function Reference",
+        "url": "https://developer.wordpress.org/reference/functions/wp_localize_script/"
       }
     ]
   },
   "dependency-management-versioning": {
-    "description": "",
+    "description": "Passing dependency handles like wp-element or jquery in $deps guarantees prerequisite scripts load first, while passing filemtime() or a build asset hash in $ver busts browser and CDN caches automatically on deploy. Passing null omits the version string and can serve stale cached assets after updates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "wp_enqueue_style() Function Reference",
+        "url": "https://developer.wordpress.org/reference/functions/wp_enqueue_style/"
+      }
+    ]
+  },
+  "shortcodes": {
+    "description": "Shortcodes register square-bracket macros via add_shortcode() that parse attributes with shortcode_atts() and return dynamic HTML inside post content. Handlers must always return rather than echo output, and new projects should favor Gutenberg blocks for live visual editing and faster rendering.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Shortcodes – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/shortcodes/"
+      },
+      {
+        "kind": "docs",
+        "title": "Shortcode API – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/shortcode/"
+      }
+    ]
+  },
+  "themes-architecture": {
+    "description": "A WordPress theme controls visual presentation and layout while leaving business logic, custom post types, and data persistence to plugins so users can switch designs without losing content. Modern WordPress supports both PHP-based classic themes and HTML/JSON block themes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classic Themes – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/classic-themes/"
+      },
+      {
+        "kind": "official",
+        "title": "Global Settings and Styles (theme.json)",
+        "url": "https://developer.wordpress.org/themes/global-settings-and-styles/"
+      }
+    ]
+  },
+  "block-themes-full-site-editing": {
+    "description": "Block themes define every page region—headers, footers, archives, and single posts—using HTML template files composed of Gutenberg block markup and configured via theme.json. Site owners can customize templates, typography, and color palettes directly in the Site Editor without writing PHP.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Global Settings and Styles (theme.json)",
+        "url": "https://developer.wordpress.org/themes/global-settings-and-styles/"
+      }
+    ]
+  },
+  "classic-themes-php-based": {
+    "description": "Classic themes render pages with PHP template files such as index.php, single.php, archive.php, and page.php, wired together with functions.php and template tags. They remain common on legacy enterprise sites and custom builds that rely heavily on PHP templating or ACF.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classic Themes – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/classic-themes/"
+      }
+    ]
+  },
+  "child-themes": {
+    "description": "A child theme inherits templates, styles, and functions from a parent theme declared via the Template header in style.css, letting you override specific files safely. Keeping customizations in a child theme ensures parent theme security and feature updates never overwrite your changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Child Themes – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/advanced-topics/child-themes/"
+      }
+    ]
+  },
+  "template-hierarchy": {
+    "description": "WordPress selects which template file renders a URL by walking a specificity tree—for example, single-{post_type}-{slug}.php down to single.php, singular.php, and finally index.php. Block themes follow the same resolution order with .html files inside the templates/ directory.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Template Hierarchy (Block Themes)",
+        "url": "https://developer.wordpress.org/themes/templates/template-hierarchy/"
+      },
+      {
+        "kind": "docs",
+        "title": "Template Hierarchy (Classic Themes)",
+        "url": "https://developer.wordpress.org/themes/classic-themes/basics/template-hierarchy/"
+      }
+    ]
+  },
+  "classic-vs-block-themes": {
+    "description": "Choosing between classic and block themes trades PHP template control against Site Editor visual editing, design tokens in theme.json, and automatic on-demand block asset loading. Hybrid themes can adopt theme.json and block patterns incrementally without rewriting every PHP template at once.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classic Themes – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/classic-themes/"
+      },
+      {
+        "kind": "official",
+        "title": "Global Settings and Styles (theme.json)",
+        "url": "https://developer.wordpress.org/themes/global-settings-and-styles/"
+      }
+    ]
+  },
+  "classic": {
+    "description": "Classic theming centers on server-rendered PHP templates, register_nav_menus(), register_sidebar(), and the Customizer for site-wide options. It gives developers direct PHP control over every DOM node but requires code changes for layout edits outside post content.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Classic Themes – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/classic-themes/"
+      }
+    ]
+  },
+  "functions-php-style-css": {
+    "description": "style.css carries the mandatory theme metadata header (Theme Name, Author, Version, and Template for child themes), while functions.php acts like a theme-scoped plugin loaded on every request. Use after_setup_theme in functions.php to enable title-tag, post-thumbnails, and HTML5 markup support.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Child Themes – Theme Handbook",
+        "url": "https://developer.wordpress.org/themes/advanced-topics/child-themes/"
+      }
+    ]
+  },
+  "header-footer-sidebar-parts": {
+    "description": "Classic themes split shared chrome into header.php, footer.php, sidebar.php, and reusable partials loaded with get_header(), get_footer(), get_sidebar(), and get_template_part(). Calling wp_head() before </head> and wp_footer() before </body> is mandatory so plugins can inject scripts and metadata.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Template Hierarchy (Classic Themes)",
+        "url": "https://developer.wordpress.org/themes/classic-themes/basics/template-hierarchy/"
+      }
+    ]
+  },
+  "customizer-api-widgets": {
+    "description": "The Customize API provides a live-preview sidebar for classic theme settings using panels, sections, settings, and controls registered on customize_register. Widget areas registered via register_sidebar() allow editors to place dynamic blocks or legacy widgets into sidebars and footers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Theme Options – The Customize API",
+        "url": "https://developer.wordpress.org/themes/classic-themes/customize-api/"
+      }
+    ]
+  },
+  "block-fse": {
+    "description": "Full Site Editing (FSE) replaces PHP template assembly and the Customizer with HTML block templates, reusable template parts, and Global Styles managed in Appearance > Editor. User edits to templates are stored in the wp_template and wp_template_part post types, overriding theme files non-destructively.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Template Hierarchy (Block Themes)",
+        "url": "https://developer.wordpress.org/themes/templates/template-hierarchy/"
+      }
+    ]
+  },
+  "theme-json-configuration": {
+    "description": "theme.json defines a theme's design system—color palettes, fluid typography scales, spacing presets, layout widths, and per-block defaults—while generating CSS custom properties automatically. It also controls which editor UI panels are enabled or locked down for content authors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Global Settings and Styles (theme.json)",
+        "url": "https://developer.wordpress.org/themes/global-settings-and-styles/"
+      }
+    ]
+  },
+  "block-patterns-template-parts": {
+    "description": "Block patterns are predefined multi-block layouts placed in a theme's patterns/ directory so editors can insert hero sections, pricing grids, or CTAs in one click. Template parts live in parts/ and represent structural regions like header.html and footer.html synced across multiple templates.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Template Hierarchy (Block Themes)",
+        "url": "https://developer.wordpress.org/themes/templates/template-hierarchy/"
+      }
+    ]
+  },
+  "custom-gutenberg-blocks": {
+    "description": "Custom blocks are scaffolded with @wordpress/create-block, declaring metadata, attributes, and scripts in block.json and implementing React edit() and save() or PHP render.php callbacks. Dynamic blocks rendered in PHP avoid validation errors when markup changes later across existing posts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Block Editor Handbook",
+        "url": "https://developer.wordpress.org/block-editor/"
+      }
+    ]
+  },
+  "page-editors": {
+    "description": "WordPress content editing centers on the native Gutenberg Block Editor, though many agencies still evaluate third-party visual builders for rapid marketing landing pages. Weighing DOM weight, lock-in, and Core Web Vitals impact helps you pick the right editing workflow for each project.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Block Editor Documentation",
+        "url": "https://wordpress.org/documentation/article/wordpress-block-editor/"
+      }
+    ]
+  },
+  "block-editor-gutenberg": {
+    "description": "Gutenberg stores structured content as semantic HTML annotated with HTML comment delimiters (<!-- wp:paragraph -->) rather than opaque shortcodes. It provides List View, reusable synced patterns, block locking, and extensible JavaScript slots for custom editorial sidebars.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Block Editor Documentation",
+        "url": "https://wordpress.org/documentation/article/wordpress-block-editor/"
+      },
+      {
+        "kind": "docs",
+        "title": "Block Editor Handbook",
+        "url": "https://developer.wordpress.org/block-editor/"
+      }
+    ]
+  },
+  "third-party-builders-elementor-bricks": {
+    "description": "Visual page builders like Elementor and Bricks provide drag-and-drop styling, dynamic data bindings, and theme building without writing templates by hand. Always audit their generated DOM depth, CSS/JS payloads, and exit strategy (data portability) before adopting them on performance-sensitive sites.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
+        "title": "Core Web Vitals on web.dev",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  "custom-post-types-taxonomies": {
+    "description": "Custom Post Types (CPTs) and custom taxonomies let you model structured domain entities—such as portfolios, events, or documentation—separately from standard blog posts and pages. Register them in a plugin rather than a theme so content stays accessible if the theme changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "register_post_type() Reference",
+        "url": "https://developer.wordpress.org/reference/functions/register_post_type/"
       },
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
+        "kind": "official",
+        "title": "register_taxonomy() Reference",
+        "url": "https://developer.wordpress.org/reference/functions/register_taxonomy/"
+      }
+    ]
+  },
+  "register-post-type": {
+    "description": "Calling register_post_type() on the init hook creates a new content type in wp_posts with configurable labels, rewrite slugs, archive support, and capabilities. Set show_in_rest => true to enable the Gutenberg Block Editor and expose the post type in the REST API.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "register_post_type() Function Reference",
+        "url": "https://developer.wordpress.org/reference/functions/register_post_type/"
+      }
+    ]
+  },
+  "register-taxonomy": {
+    "description": "register_taxonomy() attaches custom hierarchical (category-like) or flat (tag-like) classifications to one or more post types on the init hook. Enable show_in_rest => true and show_admin_column => true so editors can assign and filter terms easily in the block editor and post list.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "register_taxonomy() Function Reference",
+        "url": "https://developer.wordpress.org/reference/functions/register_taxonomy/"
+      }
+    ]
+  },
+  "advanced-custom-fields-acf": {
+    "description": "Advanced Custom Fields (ACF) provides a structured UI and PHP API (get_field(), the_field()) for attaching typed metadata, repeaters, and flexible layouts to posts, users, and options pages. Store field group definitions in Local JSON (acf-json/) so schema changes are tracked in Git across environments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Custom Meta Boxes – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/metadata/custom-meta-boxes/"
+      }
+    ]
+  },
+  "meta-boxes-options-api": {
+    "description": "Custom meta boxes registered with add_meta_box() collect per-post metadata saved in wp_postmeta via update_post_meta(), whereas the Options API (get_option(), update_option()) persists site-wide configuration in wp_options. Always verify nonces and capabilities before saving meta box submissions, and avoid autoloading large option blobs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Custom Meta Boxes – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/metadata/custom-meta-boxes/"
       },
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "docs",
+        "title": "Settings API – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/settings/"
+      }
+    ]
+  },
+  "plugin-development": {
+    "description": "Plugins package reusable functionality—custom post types, integrations, shortcodes, blocks, and admin tools—independent of the active theme. Well-architected plugins prefix all global symbols or use PHP namespaces, load assets conditionally, and clean up data cleanly on uninstall.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/"
+      }
+    ]
+  },
+  "plugin-header-architecture": {
+    "description": "Every plugin starts with a main PHP file containing a Plugin Name docblock header (plus Version, Requires PHP, and Text Domain) so WordPress detects it in wp-content/plugins. Guard direct file access with defined('ABSPATH') || exit and organize classes into src/ or includes/ subdirectories.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/"
+      }
+    ]
+  },
+  "admin-menu-settings-api": {
+    "description": "add_menu_page() and add_options_page() create wp-admin screens, while the Settings API (register_setting(), add_settings_section(), add_settings_field()) renders native forms and handles nonce verification, manage_options checks, and sanitization callbacks automatically via options.php.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Settings API – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/settings/settings-api/"
+      },
+      {
+        "kind": "docs",
+        "title": "Settings API – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/settings/"
+      }
+    ]
+  },
+  "activation-deactivation-hooks": {
+    "description": "register_activation_hook() runs once when a plugin is enabled—ideal for creating custom tables, adding roles, or flushing rewrite rules—while register_deactivation_hook() clears scheduled cron events and temporary state. Reserve permanent data deletion for uninstall.php or register_uninstall_hook().",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/"
+      }
+    ]
+  },
+  "custom-database-tables-wpdb": {
+    "description": "When high-volume relational data outgrows wp_postmeta's key-value schema, create custom tables with dbDelta() and query them through the global $wpdb class. Always wrap dynamic values in $wpdb->prepare() with %d, %f, or %s placeholders to eliminate SQL injection vulnerabilities.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "wpdb Class Reference",
+        "url": "https://developer.wordpress.org/reference/classes/wpdb/"
+      }
+    ]
+  },
+  "ajax-wp-cron-jobs": {
+    "description": "Legacy WordPress AJAX routes requests through admin-ajax.php using wp_ajax_{action} and wp_ajax_nopriv_{action} hooks, though new endpoints generally prefer the REST API. WP-Cron schedules recurring tasks on page visits; on production sites, disable DISABLE_WP_CRON and trigger wp cron event run via system cron for reliability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Cron – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/cron/"
+      },
+      {
+        "kind": "docs",
+        "title": "Understanding WP-Cron Scheduling",
+        "url": "https://developer.wordpress.org/plugins/cron/understanding-wp-cron-scheduling/"
+      }
+    ]
+  },
+  "transients-api": {
+    "description": "The Transients API (set_transient(), get_transient(), delete_transient()) caches expensive API responses or complex queries with an expiration TTL. Transients store values in wp_options by default and automatically route to Redis or Memcached when a persistent object cache drop-in is active.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Transients – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/transients/"
+      }
+    ]
+  },
+  "advanced-php-modern-workflows": {
+    "description": "Modern WordPress engineering adopts PHP 8+ object-oriented architecture, Composer dependencies, environment variables, automated linters, and Git-based deployments. Treating a WordPress site like a standard PHP application eliminates fragile FTP edits and plugin version drift.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Roots Modern WordPress Development",
+        "url": "https://roots.io/"
+      }
+    ]
+  },
+  "oop-in-wordpress-psr-standards": {
+    "description": "Structuring plugins with namespaced classes, dependency injection, and PSR-4 autoloading avoids global function collisions and makes business logic unit-testable outside WordPress boot cycles. Register hooks in dedicated bootstrap methods rather than side-effecting inside class constructors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Manual",
+        "url": "https://www.php.net/manual/en/index.php"
+      }
+    ]
+  },
+  "composer-autoloading": {
+    "description": "Composer manages third-party PHP libraries, WordPress core, and WPackagist plugins declaratively via composer.json and composer.lock, while generating a PSR-4 vendor/autoload.php map. Run composer install --no-dev --optimize-autoloader in CI builds for fast, deterministic production deployments.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Composer Documentation",
+        "url": "https://getcomposer.org/doc/"
+      },
+      {
+        "kind": "docs",
+        "title": "Composer Basic Usage",
+        "url": "https://getcomposer.org/doc/01-basic-usage.md"
+      }
+    ]
+  },
+  "roots-stack-bedrock-sage": {
+    "description": "Roots Bedrock restructures WordPress with Composer dependency management, environment-specific .env config, and a web/ document root that keeps wp-config and vendor files out of public access. Roots Sage pairs with Bedrock as a starter theme using Laravel Blade templates, Vite, and Tailwind CSS.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Roots Bedrock",
+        "url": "https://roots.io/bedrock/"
+      },
+      {
+        "kind": "docs",
+        "title": "Roots Sage Deployment Docs",
+        "url": "https://roots.io/sage/docs/deployment/"
+      }
+    ]
+  },
+  "wordpress-coding-standards-wpcs": {
+    "description": "WordPress Coding Standards (WPCS) is a PHP_CodeSniffer ruleset enforcing consistent formatting, Yoda conditions, proper escaping, nonce checks, and internationalization across PHP, JS, CSS, and HTML. Running phpcs in pre-commit hooks and CI catches security and style regressions before review.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Coding Standards Handbook",
+        "url": "https://developer.wordpress.org/coding-standards/wordpress-coding-standards/"
+      }
+    ]
+  },
+  "wordpress-rest-api-headless": {
+    "description": "The built-in WordPress REST API exposes posts, pages, taxonomies, media, and users as JSON endpoints under /wp-json/wp/v2/. It powers the Gutenberg editor natively and enables decoupled mobile apps, single-page applications, and headless static or SSR frontends.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress REST API Handbook",
+        "url": "https://developer.wordpress.org/rest-api/"
       }
     ]
   },
   "register-rest-route-custom-endpoints": {
-    "description": "",
+    "description": "Call register_rest_route() on rest_api_init to expose custom namespaced endpoints (such as myplugin/v1/items) with explicit HTTP methods, argument validation/sanitization schemas, and a mandatory permission_callback. Return a WP_REST_Response or WP_Error rather than calling die() or wp_send_json().",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
-      },
-      {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
-      },
-      {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "official",
+        "title": "Adding Custom Endpoints – REST API Handbook",
+        "url": "https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/"
       }
     ]
   },
   "authentication-jwt-app-passwords": {
-    "description": "",
+    "description": "Logged-in browser requests authenticate to the REST API via cookies paired with an X-WP-Nonce header, while server-to-server scripts use core Application Passwords over HTTPS Basic Auth. External SPAs and mobile clients commonly add JWT or OAuth 2.0 plugins for stateless token authentication.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
+        "kind": "official",
+        "title": "Authentication – REST API Handbook",
+        "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/"
+      }
+    ]
+  },
+  "wpgraphql-graphql-alternative": {
+    "description": "WPGraphQL adds a single typed /graphql endpoint to WordPress so clients can request exact post, taxonomy, ACF, and menu fields in one round trip without over-fetching. It integrates cleanly with GraphiQL for schema exploration and supports Relay-style cursor pagination.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WPGraphQL Documentation",
+        "url": "https://www.wpgraphql.com/docs/introduction"
+      }
+    ]
+  },
+  "headless-frontends-next-js-astro": {
+    "description": "Headless WordPress uses WordPress purely as an editorial CMS while Next.js or Astro renders the public frontend via SSG, ISR, or SSR from REST or WPGraphQL APIs. Plan early for draft previews, webhook-triggered cache revalidation, form handling, and SEO metadata parity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js App Router Documentation",
+        "url": "https://nextjs.org/docs/app"
+      }
+    ]
+  },
+  "security-hardening": {
+    "description": "Hardening WordPress combines secure coding practices with server-level defenses: enforcing HTTPS, least-privilege file permissions (755/644), disabling the dashboard file editor, blocking PHP execution in uploads, and patching core and plugins promptly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hardening WordPress – Advanced Administration",
+        "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
       },
       {
         "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "title": "Security – Advanced Administration Handbook",
+        "url": "https://developer.wordpress.org/advanced-administration/security/"
       }
     ]
   },
   "sanitization-escaping-sanitize-text-field-esc-html": {
-    "description": "",
+    "description": "Sanitize untrusted input early on arrival with functions like sanitize_text_field(), sanitize_email(), and absint(), and escape output late at render time with esc_html(), esc_attr(), esc_url(), or wp_kses_post(). Context-aware escaping prevents stored and reflected XSS even if database values are tampered with.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "MDN — HTML: HyperText Markup Language",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        "kind": "official",
+        "title": "Sanitizing Data – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/security/sanitizing/"
       },
       {
         "kind": "course",
-        "title": "web.dev — Learn HTML",
-        "url": "https://web.dev/learn/html"
-      },
+        "title": "Introduction to Securely Developing Plugins",
+        "url": "https://learn.wordpress.org/tutorial/introduction-to-securely-developing-plugins/"
+      }
+    ]
+  },
+  "nonces-csrf-protection": {
+    "description": "WordPress nonces are user- and action-scoped cryptographic tokens valid for up to 24 hours that defend forms, admin URLs, and AJAX handlers against Cross-Site Request Forgery (CSRF). Generate them with wp_nonce_field() or wp_create_nonce() and verify them with check_admin_referer() or wp_verify_nonce() alongside capability checks.",
+    "resources": [
       {
-        "kind": "video",
-        "title": "Harvard CS50W — HTML & CSS Lecture",
-        "url": "https://cs50.harvard.edu/web/"
+        "kind": "official",
+        "title": "Nonces – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/security/nonces/"
+      }
+    ]
+  },
+  "user-roles-capabilities-current-user-can": {
+    "description": "WordPress authorization maps roles (Administrator, Editor, Author, Contributor, Subscriber) to granular capabilities such as edit_posts and manage_options. Always gate privileged actions with current_user_can() rather than checking role names directly, and never rely on a nonce check alone for authorization.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Roles and Capabilities – Plugin Handbook",
+        "url": "https://developer.wordpress.org/plugins/users/roles-and-capabilities/"
       }
     ]
   },
   "firewalls-two-factor-authentication": {
-    "description": "",
+    "description": "Placing a Web Application Firewall (WAF) at the CDN or server edge filters SQLi, XSS, and credential-stuffing traffic before it consumes PHP workers. Enforcing Two-Factor Authentication (TOTP or passkeys) on all administrator and editor accounts blocks account takeovers even when passwords leak.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Hardening WordPress – Advanced Administration",
+        "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+      }
+    ]
+  },
+  "vulnerability-scanning": {
+    "description": "Because most WordPress breaches exploit outdated third-party plugins, continuous vulnerability monitoring against CVE databases and WP-CLI checksum verification (wp core verify-checksums) are essential. Pair automated dependency alerts in CI with regular file-integrity checks to catch unauthorized modifications quickly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Security – Advanced Administration Handbook",
+        "url": "https://developer.wordpress.org/advanced-administration/security/"
+      }
+    ]
+  },
+  "performance-optimization": {
+    "description": "Optimizing WordPress spans every layer: full-page caching to bypass PHP on anonymous hits, persistent object caching to cut database load, lean queries, and frontend asset optimization. Always profile bottlenecks with real metrics before installing extra caching plugins.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
+        "title": "Learn Core Web Vitals",
+        "url": "https://web.dev/explore/learn-core-web-vitals"
+      }
+    ]
+  },
+  "object-caching-redis-memcached": {
+    "description": "By default, WP_Object_Cache lives only for a single PHP request; adding a persistent Redis or Memcached drop-in (wp-content/object-cache.php) shares cached queries, options, and transients across requests. Persistent object caching dramatically reduces database CPU load on WooCommerce, membership, and logged-in dashboards.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WP_Object_Cache Class Reference",
+        "url": "https://developer.wordpress.org/reference/classes/wp_object_cache/"
+      }
+    ]
+  },
+  "page-caching-cdn-integration": {
+    "description": "Full-page caching serves pre-rendered HTML directly from Nginx FastCGI cache, Varnish, or a CDN edge, dropping TTFB from hundreds of milliseconds to tens while bypassing PHP and MySQL. Configure cache-bypass rules for logged-in cookies, cart sessions, and wp-admin, and purge selectively on post updates.",
+    "resources": [
       {
         "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "title": "MDN HTTP Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
       }
     ]
   },
   "database-indexing-query-monitor": {
-    "description": "",
+    "description": "Query Monitor reveals slow SQL queries, duplicate lookups, hook execution timings, HTTP API calls, and autoloaded wp_options size on every page load. Adding composite indexes on custom tables and eliminating unindexed wp_postmeta LIKE queries resolves most database bottlenecks.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
+        "kind": "official",
+        "title": "Query Monitor WordPress Plugin",
+        "url": "https://wordpress.org/plugins/query-monitor/"
+      }
+    ]
+  },
+  "core-web-vitals-asset-minification": {
+    "description": "Meeting Core Web Vitals targets (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) in WordPress requires preloading the hero image, serving WebP/AVIF with explicit width and height, deferring non-critical JS, and inlining critical CSS. Dequeue unused plugin stylesheets on pages where those widgets do not appear.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Web Vitals on web.dev",
+        "url": "https://web.dev/articles/vitals"
       },
       {
         "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
+        "title": "Learn Core Web Vitals",
+        "url": "https://web.dev/explore/learn-core-web-vitals"
+      }
+    ]
+  },
+  "devops-maintenance": {
+    "description": "Production WordPress operations rely on automated off-site backups, version-controlled deployments, staging environments, and disciplined update cadences. Treating infrastructure and maintenance as repeatable automated workflows eliminates risky manual edits on live servers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Backups – Advanced Administration",
+        "url": "https://developer.wordpress.org/advanced-administration/security/backup/"
+      }
+    ]
+  },
+  "automated-backups-recovery": {
+    "description": "A complete WordPress backup captures both the MySQL/MariaDB database dump and wp-content files (uploads, themes, plugins) plus wp-config.php, stored off-site on an automated schedule. Periodically test full restores into a scratch environment to verify recovery time and dump integrity before an incident occurs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "WordPress Backups – Advanced Administration",
+        "url": "https://developer.wordpress.org/advanced-administration/security/backup/"
       },
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "docs",
+        "title": "Backing Up Your Database",
+        "url": "https://developer.wordpress.org/advanced-administration/security/backup/database/"
+      }
+    ]
+  },
+  "automated-deployments-ci-cd-via-github-actions": {
+    "description": "GitHub Actions workflows automate PHPCS linting, PHPUnit tests, Composer and Vite builds, and atomic zero-downtime releases via rsync, SSH, or container deploys on every merge to main. Keep wp-content/uploads and wp-config secrets outside the Git artifact so deployments never wipe user media.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/actions"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Actions Workflows Concepts",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows"
       }
     ]
   },
   "site-migrations-staging-workflows": {
-    "description": "",
+    "description": "Migrating WordPress between staging and production requires transferring files and the database, then running wp search-replace to rewrite domain URLs safely inside PHP-serialized strings. Avoid raw SQL string replacements, which corrupt serialized widget and option lengths, and keep search engines blocked on staging.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
+        "kind": "official",
+        "title": "Migrating WordPress – Advanced Administration",
+        "url": "https://developer.wordpress.org/advanced-administration/upgrade/migrating/"
+      }
+    ]
+  },
+  "update-strategies-for-core-plugins": {
+    "description": "Test core, theme, and plugin updates on staging first with automated backups and visual or smoke checks before promoting to production. Enable automatic minor security releases while pinning major plugin upgrades in Composer or running controlled weekly maintenance windows.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "official",
+        "title": "WP-CLI Commands Reference",
+        "url": "https://developer.wordpress.org/cli/commands/"
       }
     ]
   },
   "seo-multisite-accessibility": {
-    "description": "",
+    "description": "Production WordPress sites often grow to require technical SEO metadata, multi-site network governance, multi-language localization, and WCAG accessibility conformance. Building these capabilities into your theme and plugin architecture early avoids costly retrofits later.",
     "resources": [
       {
-        "kind": "course",
-        "title": "web.dev — Learn Accessibility",
-        "url": "https://web.dev/learn/accessibility"
-      },
+        "kind": "official",
+        "title": "Google Search Central Documentation",
+        "url": "https://developers.google.com/search/docs"
+      }
+    ]
+  },
+  "basics-of-seo-schema-sitemap-opengraph": {
+    "description": "WordPress generates core XML sitemaps at /wp-sitemap.xml and clean permalinks out of the box, while SEO plugins or custom theme hooks add canonical tags, JSON-LD Schema.org structured data, and OpenGraph social cards. Ensure your theme outputs a single semantic h1 per page and never leaves the 'Discourage search engines' checkbox enabled in production.",
+    "resources": [
       {
         "kind": "official",
-        "title": "W3C WAI — Accessibility Fundamentals",
-        "url": "https://www.w3.org/WAI/fundamentals/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Accessibility Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+        "title": "Google SEO Starter Guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
       }
     ]
   },
   "multisite-network-setup": {
-    "description": "",
+    "description": "WordPress Multisite runs multiple subdirectory or subdomain sites from a single core codebase and database, sharing themes, plugins, and user accounts while isolating per-site content tables. Evaluate plugin multisite compatibility and Super Admin governance carefully before enabling WP_ALLOW_MULTISITE, as splitting a network back into standalone sites is complex.",
     "resources": [
       {
-        "kind": "course",
-        "title": "web.dev — Learn Accessibility",
-        "url": "https://web.dev/learn/accessibility"
-      },
+        "kind": "official",
+        "title": "WordPress Multisite / Network Handbook",
+        "url": "https://developer.wordpress.org/advanced-administration/multisite/"
+      }
+    ]
+  },
+  "localization-i18n-e": {
+    "description": "Internationalization (i18n) wraps every user-facing string in gettext helpers like __(), _e(), esc_html__(), and _n() paired with a unique text domain matching your theme or plugin slug. Generate .pot catalogs with wp i18n make-pot so translators can produce .po, .mo, and JSON block translation files cleanly.",
+    "resources": [
       {
         "kind": "official",
-        "title": "W3C WAI — Accessibility Fundamentals",
-        "url": "https://www.w3.org/WAI/fundamentals/"
+        "title": "Internationalization – Common APIs Handbook",
+        "url": "https://developer.wordpress.org/apis/internationalization/"
       }
     ]
   },
   "accessibility-wcag-2-1-compliance": {
-    "description": "",
+    "description": "WordPress core targets WCAG 2.1 Level AA conformance, requiring keyboard-operable navigation, visible focus rings, 4.5:1 text contrast, skip-to-content links, proper landmark roles, and descriptive alt text. Test custom themes and Gutenberg blocks with keyboard-only navigation and screen readers before launch.",
     "resources": [
       {
-        "kind": "course",
-        "title": "web.dev — Learn Accessibility",
-        "url": "https://web.dev/learn/accessibility"
-      },
-      {
         "kind": "official",
-        "title": "W3C WAI — Accessibility Fundamentals",
-        "url": "https://www.w3.org/WAI/fundamentals/"
+        "title": "W3C WCAG 2.1 Specification",
+        "url": "https://www.w3.org/TR/WCAG21/"
       },
       {
         "kind": "docs",
-        "title": "MDN — Accessibility Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+        "title": "WordPress Coding Standards (Accessibility)",
+        "url": "https://developer.wordpress.org/coding-standards/wordpress-coding-standards/"
       }
     ]
   }

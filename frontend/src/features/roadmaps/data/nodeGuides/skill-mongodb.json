@@ -1,91 +1,1431 @@
 {
   "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
-    "description": "",
+    "description": "Use the interactive MongoDB learning path on roadmap.sh alongside official documentation to track progress across document modeling, querying, indexing, replication, sharding, and cluster security. Pairing structured milestones with hands-on mongosh labs helps connect individual database features to production architecture decisions.",
     "resources": [
       {
         "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "title": "MongoDB Developer Roadmap",
+        "url": "https://roadmap.sh/mongodb"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Database Manual Overview",
+        "url": "https://www.mongodb.com/docs/manual/"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "MongoDB skills pair directly with backend engineering, API design, DevOps, and data platform tracks where document stores power operational services and event pipelines. Exploring adjacent roadmaps clarifies how database schemas, drivers, and cluster operations fit into full production systems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MongoDB Developer Roadmap",
+        "url": "https://roadmap.sh/mongodb"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Client Libraries & Drivers",
+        "url": "https://www.mongodb.com/docs/drivers/"
+      }
+    ]
+  },
+  "bson-vs-json": {
+    "description": "JSON is a human-readable text format with limited scalar types, whereas BSON is MongoDB's binary-encoded serialization format designed for fast traversal and compact storage. BSON adds length prefixes for quick scanning and native types such as ObjectId, Date, Int64, Decimal128, and BinData.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "JSON and BSON Explained",
+        "url": "https://www.mongodb.com/resources/basics/json-and-bson"
+      },
+      {
+        "kind": "official",
+        "title": "BSON Binary JSON Specification",
+        "url": "https://bsonspec.org/spec.html"
+      }
+    ]
+  },
+  "sql-vs-nosql": {
+    "description": "Relational SQL databases organize data into normalized tables with rigid schemas and multi-table joins, while NoSQL document stores like MongoDB group related fields into self-contained documents. Choosing between them depends on access patterns, schema evolution speed, join complexity, and horizontal scaling requirements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Modeling in MongoDB",
+        "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+      },
+      {
+        "kind": "official",
+        "title": "What is MongoDB? Database Overview",
+        "url": "https://www.mongodb.com/docs/manual/"
+      }
+    ]
+  },
+  "mongodb-basics": {
+    "description": "MongoDB organizes data into databases containing collections of flexible BSON documents rather than fixed rows and columns. Getting started involves installing a local server or Atlas cluster, connecting with mongosh or Compass, and practicing basic CRUD queries and indexes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is MongoDB? Overview",
+        "url": "https://www.mongodb.com/docs/manual/"
+      },
+      {
+        "kind": "article",
+        "title": "MongoDB CRUD Operations Guide",
+        "url": "https://www.mongodb.com/resources/products/fundamentals/crud"
+      }
+    ]
+  },
+  "embedded-objects-arrays": {
+    "description": "Embedding subdocuments and arrays inside a parent document keeps frequently co-accessed data together on disk so reads return complete records in a single query without joins. Keeping embedded arrays bounded avoids hitting the 16 MB document limit and prevents excessive write amplification.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Modeling in MongoDB",
+        "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+      },
+      {
+        "kind": "docs",
+        "title": "Query an Array of Embedded Documents",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/query-array-of-documents/"
+      }
+    ]
+  },
+  "string": {
+    "description": "BSON strings store UTF-8 encoded text prefixed with their byte length and terminated by a null byte, making them the standard type for names, identifiers, and free-form content. MongoDB compares strings using binary byte order by default or language-specific rules when a collation is configured.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB BSON Types Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-types/"
+      }
+    ]
+  },
+  "double": {
+    "description": "The BSON Double type stores 64-bit IEEE 754 binary floating-point numbers and is the default numeric representation in JavaScript and mongosh. Because binary floats introduce rounding error on base-10 fractions, use Double for scientific measurements or metrics and Decimal128 for exact currency.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BSON Specification (Double)",
+        "url": "https://bsonspec.org/spec.html"
+      }
+    ]
+  },
+  "object": {
+    "description": "A BSON Object (embedded document) nests ordered key-value pairs inside another document, allowing hierarchical domain models such as addresses or order metadata to live atomically in one record. Dot notation lets queries, projections, and indexes target individual nested fields directly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BSON Specification (Document)",
+        "url": "https://bsonspec.org/spec.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Data Modeling in MongoDB",
+        "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+      }
+    ]
+  },
+  "array": {
+    "description": "BSON Arrays store ordered lists of values—scalars, embedded documents, or nested arrays—encoded internally as documents with sequential numeric string keys. MongoDB supports multikey indexes on array fields and specialized operators like $elemMatch, $all, and $size for matching elements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Array Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/arrays/"
+      },
+      {
+        "kind": "docs",
+        "title": "Multikey Indexes in MongoDB",
+        "url": "https://www.mongodb.com/docs/manual/core/indexes/index-types/index-multikey/"
+      }
+    ]
+  },
+  "undefined": {
+    "description": "The BSON Undefined type (type code 6) is a deprecated legacy type retained only for backwards compatibility with older drivers and documents. Modern MongoDB applications should represent missing or empty fields using explicit null values or by omitting the field entirely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB Extended JSON v2",
+        "url": "https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/"
+      }
+    ]
+  },
+  "binary-data": {
+    "description": "BSON BinData stores raw byte arrays tagged with a one-byte subtype indicating how drivers should interpret the payload, such as UUIDs (subtype 4), encrypted fields (subtype 6), or packed vector arrays (subtype 9). Storing compact binary UUIDs instead of 36-character strings saves significant index memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB BSON Types Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-types/"
+      }
+    ]
+  },
+  "boolean": {
+    "description": "BSON Boolean stores a compact one-byte true or false flag used for feature switches, status indicators, and soft-delete markers. Because boolean fields have low cardinality on their own, they are most effective as part of a compound index or a partial index filter expression.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BSON Specification (Boolean)",
+        "url": "https://bsonspec.org/spec.html"
+      }
+    ]
+  },
+  "object-id": {
+    "description": "ObjectId is MongoDB's default 12-byte primary key for _id, composed of a 4-byte Unix epoch timestamp, a 5-byte process-unique random value, and a 3-byte incrementing counter. Because the leading bytes encode creation time in big-endian order, ObjectIds sort roughly chronologically and generate without central coordination.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "ObjectId() Reference - MongoDB Docs",
+        "url": "https://www.mongodb.com/docs/manual/reference/method/objectid/"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Extended JSON v2",
+        "url": "https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/"
+      }
+    ]
+  },
+  "null": {
+    "description": "BSON Null represents an explicit absence of value and sorts immediately above MinKey in MongoDB's cross-type comparison order. Note that equality queries like { field: null } match both documents where the field is null and documents where the field does not exist, unless narrowed with $type or $exists.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BSON Comparison and Sort Order",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/"
+      },
+      {
+        "kind": "docs",
+        "title": "Query Documents - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/query-documents/"
+      }
+    ]
+  },
+  "date": {
+    "description": "BSON Date stores a signed 64-bit integer representing milliseconds since the Unix epoch in UTC, covering roughly 290 million years before and after 1970. Use ISODate() or new Date() for application timestamps so date aggregation operators and TTL expiration indexes work natively.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB BSON Types Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-types/"
+      }
+    ]
+  },
+  "data-model-data-types": {
+    "description": "Effective MongoDB schema design aligns document structure and BSON types with application read and write patterns rather than normalizing every entity into separate collections. Choosing between embedding and referencing, bounding array growth, and selecting exact numeric or binary types directly governs query latency and RAM usage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Modeling in MongoDB",
+        "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+      },
+      {
+        "kind": "article",
+        "title": "JSON and BSON Overview",
+        "url": "https://www.mongodb.com/resources/basics/json-and-bson"
+      }
+    ]
+  },
+  "what-is-mongodb": {
+    "description": "MongoDB is a general-purpose, distributed document database that stores records as flexible BSON documents inside collections. It combines rich ad-hoc querying, aggregation pipelines, secondary indexes, and multi-document ACID transactions with built-in replication and horizontal sharding.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is MongoDB? Database Manual",
+        "url": "https://www.mongodb.com/docs/manual/"
+      }
+    ]
+  },
+  "when-to-use-mongodb": {
+    "description": "MongoDB excels for workloads with evolving or polymorphic schemas, hierarchical aggregate records, high write throughput, geospatial or catalog search, and horizontal scaling across regions. Workloads dominated by deeply normalized relational joins or rigid tabular reporting may be simpler to model in a relational SQL database.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Data Modeling in MongoDB",
+        "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+      },
+      {
+        "kind": "official",
+        "title": "What is MongoDB? Overview",
+        "url": "https://www.mongodb.com/docs/manual/"
+      }
+    ]
+  },
+  "what-is-mongodb-atlas": {
+    "description": "MongoDB Atlas is MongoDB's fully managed multi-cloud database service across AWS, Azure, and Google Cloud, automating cluster provisioning, patching, backups, and scaling. Beyond core database hosting, Atlas integrates full-text Search, Vector Search, Performance Advisor, and enterprise security controls.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Atlas Documentation",
+        "url": "https://www.mongodb.com/docs/atlas/"
+      }
+    ]
+  },
+  "mongodb-terminology": {
+    "description": "MongoDB maps familiar relational concepts to its document model: databases hold collections (analogous to tables), collections hold documents (analogous to rows), and documents contain fields (analogous to columns). Operational terms like replica set, oplog, mongod, mongos, and shard define its distributed deployment topology.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB Glossary",
+        "url": "https://www.mongodb.com/docs/manual/reference/glossary/"
+      }
+    ]
+  },
+  "counting-documents": {
+    "description": "Use db.collection.countDocuments() for an exact count of documents matching a query filter, even on sharded clusters or after unclean shutdowns, because it executes an aggregation rather than reading cached metadata. For fast approximate collection totals without a filter, estimatedDocumentCount() reads collection metadata in constant time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "db.collection.countDocuments() Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/method/db.collection.countdocuments/"
+      }
+    ]
+  },
+  "regular-expression": {
+    "description": "The BSON Regular Expression type stores a pattern string alongside alphabetically ordered option flags such as i (case-insensitive) or m (multiline). Storing or querying with anchored prefix regexes allows MongoDB to leverage B-tree indexes, whereas unanchored patterns require full index or collection scans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$regex Query Predicate Operator",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/query/regex/"
+      }
+    ]
+  },
+  "symbol": {
+    "description": "BSON Symbol (type code 14) is a deprecated string-like type originally intended for languages with distinct symbol primitives such as Ruby. Current MongoDB drivers and shells map Symbol values to standard UTF-8 String types, and new schemas should always use String instead.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "JSON and BSON Overview",
+        "url": "https://www.mongodb.com/resources/basics/json-and-bson"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "BSON supports storing executable JavaScript code (type code 13) for legacy server-side evaluation features such as $where, $function, and mapReduce. Because server-side JavaScript adds execution overhead and security risk, MongoDB recommends replacing it with native aggregation operators and disabling scripting with --noscripting when unused.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Security Checklist (Server-Side Scripting)",
+        "url": "https://www.mongodb.com/docs/manual/administration/security-checklist/"
+      }
+    ]
+  },
+  "collections-methods": {
+    "description": "MongoDB collection methods provide the primary CRUD, inspection, and maintenance interface in mongosh and language drivers, including insertOne, find, updateMany, deleteOne, aggregate, createIndex, and validate. Understanding each method's write acknowledgment, atomicity scope, and return payload prevents subtle bugs in application data layers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB CRUD Operations Manual",
+        "url": "https://www.mongodb.com/docs/manual/crud/"
+      },
+      {
+        "kind": "article",
+        "title": "What are CRUD Operations? - MongoDB",
+        "url": "https://www.mongodb.com/resources/products/fundamentals/crud"
+      }
+    ]
+  },
+  "insert-and-relevant": {
+    "description": "MongoDB inserts new documents via insertOne() for single records and insertMany() for batched writes, automatically generating a unique ObjectId for _id when omitted. Passing ordered: false to insertMany() lets remaining documents succeed even if one document triggers a duplicate key error.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Create Documents - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/insert-documents/"
+      }
+    ]
+  },
+  "find-and-relevant": {
+    "description": "The find() method queries a collection using a filter document and an optional projection, returning a lazy cursor that streams matching documents in batches. Use findOne() when you only need a single document, and chain sort(), limit(), and explain() to shape results and verify index usage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query Documents - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/query-documents/"
+      },
+      {
+        "kind": "docs",
+        "title": "Iterate a Cursor in mongosh",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/iterate-a-cursor/"
+      }
+    ]
+  },
+  "int32-int": {
+    "description": "BSON Int32 stores a 4-byte signed two's-complement integer ranging from -2,147,483,648 to 2,147,483,647, using half the storage of a 64-bit Double or Long. In mongosh, wrap values with Int32() when you need an explicit 32-bit integer instead of JavaScript's default Double.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BSON Specification (int32)",
+        "url": "https://bsonspec.org/spec.html"
+      }
+    ]
+  },
+  "int64-long": {
+    "description": "BSON Int64 (Long) stores an 8-byte signed integer for large counters, snowflake IDs, or nanosecond durations that exceed 32-bit limits or JavaScript's safe integer precision (2^53 - 1). Construct explicit 64-bit integers with Long() in mongosh or language-native 64-bit types in drivers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "BSON Specification (int64)",
+        "url": "https://bsonspec.org/spec.html"
+      }
+    ]
+  },
+  "decimal128": {
+    "description": "BSON Decimal128 implements IEEE 754-2008 128-bit decimal floating-point arithmetic with up to 34 decimal digits of exact precision. Use Decimal128() for financial balances, tax calculations, and interest rates where binary floating-point rounding discrepancies are unacceptable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB BSON Types Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-types/"
+      }
+    ]
+  },
+  "timestamp": {
+    "description": "BSON Timestamp is a 64-bit internal type composed of a 32-bit Unix epoch seconds value and a 32-bit incrementing ordinal used by MongoDB's replication oplog to order operations. Application schemas should store event times with the standard BSON Date type rather than Timestamp.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Replica Set Oplog - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/replica-set-oplog/"
+      },
+      {
+        "kind": "docs",
+        "title": "BSON Comparison and Sort Order",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/"
+      }
+    ]
+  },
+  "max-key": {
+    "description": "BSON MaxKey (type code 127) is a special internal sentinel value that always compares greater than every other BSON type and value. MongoDB uses MaxKey internally to define upper bounds on sharded chunk ranges and index scans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BSON Comparison and Sort Order",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/"
+      },
+      {
+        "kind": "docs",
+        "title": "Zones in Sharded Clusters",
+        "url": "https://www.mongodb.com/docs/manual/core/zone-sharding/"
+      }
+    ]
+  },
+  "min-key": {
+    "description": "BSON MinKey (type code -1) is an internal sentinel value that always compares lower than every other BSON type, including null and numbers. It serves as the lower boundary for sharded zone ranges and index-backed full-collection range predicates like { _id: { $gte: MinKey } }.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Zones in Sharded Clusters",
+        "url": "https://www.mongodb.com/docs/manual/core/zone-sharding/"
+      },
+      {
+        "kind": "docs",
+        "title": "db.collection.countDocuments() Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/method/db.collection.countdocuments/"
+      }
+    ]
+  },
+  "useful-concepts": {
+    "description": "Reliable MongoDB applications depend on operational primitives beyond basic CRUD: cursor batching for streaming large result sets, configurable read and write concerns for durability guarantees, and automatic retryable reads and writes for seamless failover handling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB CRUD Operations Manual",
+        "url": "https://www.mongodb.com/docs/manual/crud/"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Glossary",
+        "url": "https://www.mongodb.com/docs/manual/reference/glossary/"
+      }
+    ]
+  },
+  "update-and-relevant": {
+    "description": "Modify existing documents with updateOne(), updateMany(), or replaceOne() using atomic update operators such as $set, $inc, and $push, or an aggregation pipeline for field-dependent transformations. Setting upsert: true inserts a new document when no record matches the filter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Update Documents - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/update-documents/"
+      },
+      {
+        "kind": "docs",
+        "title": "Updates with Aggregation Pipeline",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/update-documents-with-aggregation-pipeline/"
+      }
+    ]
+  },
+  "delete-and-relevant": {
+    "description": "Remove documents from a collection using deleteOne() to delete the first matching record or deleteMany() to purge all matches, while drop() deletes an entire collection and its indexes far faster than deleting every document individually. Single-document deletes are atomic, whereas multi-document deletes are not atomic unless wrapped in a transaction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Delete Documents - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/delete-documents/"
+      }
+    ]
+  },
+  "bulkwrite-and-relevant": {
+    "description": "db.collection.bulkWrite() bundles multiple insert, update, replace, and delete operations into a single server round-trip to maximize throughput on batch jobs. Ordered execution (the default) stops at the first error, while unordered execution runs operations in parallel and reports all failures together.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "db.collection.bulkWrite() Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/method/db.collection.bulkwrite/"
+      },
+      {
+        "kind": "docs",
+        "title": "bulkWrite Database Command",
+        "url": "https://www.mongodb.com/docs/manual/reference/command/bulkwrite/"
+      }
+    ]
+  },
+  "validate": {
+    "description": "The validate command and db.collection.validate() helper inspect a collection's data files, BSON conformance, and indexes for corruption, and can repair count/size metadata or multikey index discrepancies. Because validation acquires an exclusive collection lock, run it on a secondary replica set member during maintenance windows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "validate Database Command",
+        "url": "https://www.mongodb.com/docs/manual/reference/command/validate/"
+      }
+    ]
+  },
+  "read-write-concerns": {
+    "description": "Write concern controls how many replica set members (such as w: 'majority') and whether the on-disk journal must acknowledge a write before returning to the client. Read concern (local, majority, snapshot, linearizable) determines the isolation and durability level of data returned by read operations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Write Concern - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/write-concern/"
+      },
+      {
+        "kind": "docs",
+        "title": "Read Concern - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/read-concern/"
+      }
+    ]
+  },
+  "cursors": {
+    "description": "Queries return a server-side cursor that streams documents in batches rather than loading an entire result set into memory at once. Drivers and mongosh iterate cursors via next(), hasNext(), forEach(), or async iterators, and idle cursors automatically time out on the server after 10 minutes by default.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Iterate a Cursor in mongosh",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/iterate-a-cursor/"
+      }
+    ]
+  },
+  "retryable-reads-writes": {
+    "description": "Modern MongoDB drivers automatically retry transient network errors and replica set primary elections once for supported reads and single-statement writes using unique transaction identifiers. This prevents duplicate writes on network timeouts and masks brief failovers without custom application retry loops.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Retryable Writes - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/retryable-writes/"
+      },
+      {
+        "kind": "docs",
+        "title": "Replica Set Elections",
+        "url": "https://www.mongodb.com/docs/manual/core/replica-set-elections/"
+      }
+    ]
+  },
+  "performance-optimization": {
+    "description": "Optimizing MongoDB workloads centers on aligning compound indexes with the Equality-Sort-Range (ESR) rule, keeping the active working set and indexes inside RAM, projecting only needed fields, and inspecting slow queries with explain() and the database profiler.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Profiler - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/database-profiler/"
+      },
+      {
+        "kind": "docs",
+        "title": "Aggregation Pipeline Optimization",
+        "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline-optimization/"
+      }
+    ]
+  },
+  "array-operators": {
+    "description": "Array query operators inspect list fields inside documents without requiring client-side filtering: $all verifies that every listed value is present, $size matches exact array lengths, and $elemMatch enforces multiple predicates against the same array element.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Array Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/arrays/"
+      }
+    ]
+  },
+  "projection-operators": {
+    "description": "Projection documents limit which fields MongoDB returns over the network, reducing bandwidth and enabling covered queries when all requested fields reside in an index. Array projection operators like positional $, $elemMatch, and $slice trim returned arrays to only the needed elements.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Positional $ Projection Operator",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/projection/positional/"
+      },
+      {
+        "kind": "docs",
+        "title": "$slice Projection Operator",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/projection/slice/"
+      }
+    ]
+  },
+  "project": {
+    "description": "The $project aggregation stage reshapes each document passing through a pipeline by including or excluding fields, suppressing _id, renaming paths, or computing new expressions. Unlike find() projections, $project can construct new nested objects and calculated fields from aggregation operators.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$project Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/project/"
+      }
+    ]
+  },
+  "include": {
+    "description": "Inclusion projections specify { field: 1 } in find() or $project to return only the chosen fields (plus _id unless explicitly set to 0), minimizing payload size and memory overhead. You cannot mix inclusion and exclusion fields in the same projection except when suppressing _id.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$project Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/project/"
+      },
+      {
+        "kind": "docs",
+        "title": "Query Documents - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/query-documents/"
+      }
+    ]
+  },
+  "in": {
+    "description": "The $in comparison operator matches documents where a field equals any value in a supplied array, acting like a concise SQL IN clause or multi-branch $or on a single field. MongoDB can satisfy $in filters efficiently using an index on that field, scanning each listed key in order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Comparison Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/comparison/"
+      }
+    ]
+  },
+  "nin": {
+    "description": "The $nin operator selects documents whose field value does not match any element in a specified array, and it also matches documents where the field is missing. Because negation predicates are rarely selective, $nin queries often scan large portions of an index unless paired with a selective equality filter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Comparison Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/comparison/"
+      }
+    ]
+  },
+  "all": {
+    "description": "The $all array operator matches documents whose array field contains every value listed in the query array regardless of element order or extra items. It is functionally equivalent to an $and of equality checks on the same array field and can leverage a multikey index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Array Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/arrays/"
+      }
+    ]
+  },
+  "exclude": {
+    "description": "Exclusion projections use { field: 0 } in find() or $project to strip large or sensitive fields—such as password hashes or audit blobs—while returning the rest of the document. When schema fields grow over time, inclusion projections are usually safer than exclusion projections for strict API contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$project Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/project/"
+      }
+    ]
+  },
+  "slice": {
+    "description": "The $slice projection operator returns a subset of elements from an array field—either the first N items, the last N items with a negative count, or a paginated window [skip, limit]. It keeps response payloads small for documents with long comment or activity arrays.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$slice Projection Operator",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/projection/slice/"
+      }
+    ]
+  },
+  "elemmatch": {
+    "description": "The $elemMatch operator ensures that at least one single element within an array satisfies all specified query conditions simultaneously, preventing false positives where different array elements satisfy different criteria. As a projection operator, $elemMatch returns only the first matching element from the array.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$elemMatch Query Predicate Operator",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/query/elemmatch/"
+      },
+      {
+        "kind": "docs",
+        "title": "Query an Array of Embedded Documents",
+        "url": "https://www.mongodb.com/docs/manual/tutorial/query-array-of-documents/"
+      }
+    ]
+  },
+  "size": {
+    "description": "The $size array operator matches documents whose array field has an exact number of elements, such as finding orders with exactly three line items. Because $size cannot use indexes directly or accept range expressions, high-traffic schemas that filter by array length often maintain a separate indexed count field.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Array Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/arrays/"
+      }
+    ]
+  },
+  "query-operators": {
+    "description": "MongoDB Query Language (MQL) predicate operators—spanning comparison, logical, element, array, evaluation, and geospatial categories—express rich filters inside find(), update(), delete(), and $match stages. Combining selective operators with matching indexes keeps query execution fast as collections scale.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query Predicate Operators Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/"
+      }
+    ]
+  },
+  "creating-indexes": {
+    "description": "Indexes are B-tree data structures created with db.collection.createIndex() that let MongoDB locate matching and sorted documents without scanning every record in a collection. Every collection automatically maintains a unique index on _id, while additional indexes trade modest write overhead and RAM for faster reads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Indexes - MongoDB Database Manual",
+        "url": "https://www.mongodb.com/docs/manual/indexes/"
+      },
+      {
+        "kind": "docs",
+        "title": "Manage Indexes in MongoDB Atlas",
+        "url": "https://www.mongodb.com/docs/atlas/atlas-ui/indexes/"
+      }
+    ]
+  },
+  "single-field": {
+    "description": "A single-field index orders entries by one top-level or embedded document field in ascending (1) or descending (-1) direction. For single-field indexes, MongoDB can traverse the B-tree in either direction, so sort direction only becomes critical in compound indexes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Single Field Indexes - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/indexes/index-types/index-single/"
+      }
+    ]
+  },
+  "compound": {
+    "description": "Compound indexes combine up to 32 fields in a single B-tree, supporting queries on the full key or any leading prefix of fields. Ordering fields by the ESR guideline—Equality filters first, Sort fields second, Range predicates last—maximizes selectivity and avoids expensive in-memory sorts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Compound Indexes - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/"
+      }
+    ]
+  },
+  "text": {
+    "description": "Self-managed text indexes tokenize and stem string fields to support $text keyword searches with optional language rules and field weights, limited to one text index per collection. For richer relevance scoring, faceting, and autocomplete on Atlas, MongoDB recommends Atlas Search indexes instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Text Indexes on Self-Managed Deployments",
+        "url": "https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/"
+      }
+    ]
+  },
+  "expiring": {
+    "description": "TTL (Time-To-Live) indexes are single-field indexes on a Date field configured with expireAfterSeconds so a background thread automatically purges expired documents. They are ideal for session tokens, caches, and rolling event logs without writing external cleanup cron jobs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "TTL Indexes - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/index-ttl/"
+      }
+    ]
+  },
+  "geospatial-indexes": {
+    "description": "MongoDB provides 2dsphere indexes for Earth-like spherical GeoJSON geometry and 2d indexes for flat planar coordinates, accelerating proximity ($near), containment ($geoWithin), and intersection ($geoIntersects) queries. Always store longitude before latitude in GeoJSON coordinate arrays.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Geospatial Indexes - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/indexes/index-types/index-geospatial/"
+      }
+    ]
+  },
+  "comparison-operators": {
+    "description": "Comparison operators ($eq, $ne, $gt, $gte, $lt, $lte, $in, $nin) filter documents by exact equality, set membership, or ordered ranges. Inequality operators enforce BSON type bracketing so numeric ranges only match numeric values rather than accidentally matching strings or dates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Comparison Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/comparison/"
+      }
+    ]
+  },
+  "element-operators": {
+    "description": "Element query operators inspect document structure and schema metadata rather than field values: $exists tests whether a key is present in a document, while $type matches fields stored as a specific BSON type. They are indispensable when migrating polymorphic collections or auditing mixed-type fields.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Query Predicate Operators Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB BSON Types Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-types/"
+      }
+    ]
+  },
+  "eq": {
+    "description": "The $eq operator matches documents whose field equals a specified scalar, object, or array element, behaving identically to shorthand { field: value } filters. Explicit $eq syntax is especially helpful when safely constructing dynamic queries from untrusted user input to prevent operator injection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Comparison Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/comparison/"
+      }
+    ]
+  },
+  "gt": {
+    "description": "The $gt operator selects documents where a field's value is strictly greater than a given threshold, applying BSON type bracketing so only values of the same BSON type match. When backed by a single-field or ESR-aligned compound index, $gt performs a fast bounded index range scan.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Comparison Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/comparison/"
+      }
+    ]
+  },
+  "lt": {
+    "description": "The $lt operator matches documents where a field's value is strictly less than a target threshold, commonly paired with $gte for half-open date or numeric windows. Because it uses type bracketing, querying { age: { $lt: 30 } } ignores string or null values in the age field.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Comparison Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/comparison/"
+      }
+    ]
+  },
+  "exists": {
+    "description": "The $exists operator filters documents based on whether a field is present (true) or absent (false), treating fields whose value is null as existing. Sparse indexes can accelerate { field: { $exists: true } } queries, whereas { $exists: false } typically requires scanning non-sparse indexes or the collection.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Sparse Indexes - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/index-sparse/"
+      },
+      {
+        "kind": "docs",
+        "title": "Query Predicate Operators Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/"
+      }
+    ]
+  },
+  "type": {
+    "description": "The $type query operator matches documents where a field's stored value belongs to one or more specified BSON types, identified by string alias (such as 'string', 'date', or 'number') or numeric code. It helps isolate schema drift where an integer was accidentally saved as a string.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB BSON Types Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/bson-types/"
+      },
+      {
+        "kind": "docs",
+        "title": "Query Predicate Operators Reference",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/"
+      }
+    ]
+  },
+  "lte": {
+    "description": "The $lte operator matches documents where a field is less than or equal to a specified bound, inclusive of the endpoint. Pairing $gte and $lte on an indexed timestamp or price field lets MongoDB scan only the contiguous slice of B-tree keys within that interval.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MongoDB Comparison Query Operators",
+        "url": "https://www.geeksforgeeks.org/mongodb/mongodb-comparison-query-operators/"
+      }
+    ]
+  },
+  "gte": {
+    "description": "The $gte operator matches documents where a field is greater than or equal to a given bound, commonly used for inclusive start dates, minimum ratings, or keyset pagination cursors. Combining $gte on _id with a sort avoids the linear degradation of large skip() offsets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MongoDB Comparison Query Operators",
+        "url": "https://www.geeksforgeeks.org/mongodb/mongodb-comparison-query-operators/"
+      }
+    ]
+  },
+  "ne": {
+    "description": "The $ne operator matches documents where a field does not equal the specified value, including documents that omit the field altogether. Because $ne does not enforce type bracketing and usually matches most of a collection, combine it with more selective indexed predicates whenever possible.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MongoDB Comparison Query Operators",
+        "url": "https://www.geeksforgeeks.org/mongodb/mongodb-comparison-query-operators/"
+      }
+    ]
+  },
+  "regex": {
+    "description": "The $regex operator performs Perl-compatible regular expression pattern matching on string fields with options like case-insensitivity (i) and multiline (m). Case-sensitive prefix patterns anchored with ^ (such as /^abc/) can use B-tree index bounds, whereas unanchored or case-insensitive regexes scan every index key.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$regex Query Predicate Operator",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/query/regex/"
+      }
+    ]
+  },
+  "atlas-search-indexes": {
+    "description": "Atlas Search indexes are Lucene-backed search definitions that power full-text relevance ranking, fuzzy matching, autocomplete, faceted filtering, and highlighting via the $search aggregation stage. Unlike basic B-tree or $text indexes, they support custom analyzers and compound scoring directly alongside operational data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB Search Operators & Collectors",
+        "url": "https://www.mongodb.com/docs/search/query/operators-collectors/overview/"
+      },
+      {
+        "kind": "docs",
+        "title": "Deploy Atlas Search with Atlas CLI",
+        "url": "https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-deploy-fts/"
+      }
+    ]
+  },
+  "query-optimization": {
+    "description": "Query optimization uses explain('executionStats') and the database profiler to compare totalKeysExamined and totalDocsExamined against nReturned, uncovering full collection scans (COLLSCAN) and blocking in-memory sorts. Designing selective ESR compound indexes and covered queries dramatically cuts latency and CPU load.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Profiler - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/database-profiler/"
+      },
+      {
+        "kind": "docs",
+        "title": "Indexes - MongoDB Database Manual",
+        "url": "https://www.mongodb.com/docs/manual/indexes/"
+      }
+    ]
+  },
+  "aggregation": {
+    "description": "MongoDB's aggregation framework transforms and summarizes collections through multi-stage data processing pipelines executed on the database server. Pipelines handle filtering, grouping, joins ($lookup), array reshaping, window calculations, and materialized views without pulling raw documents into application memory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregation Operations - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/aggregation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Aggregation Pipeline Optimization",
+        "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline-optimization/"
+      }
+    ]
+  },
+  "and": {
+    "description": "The $and logical operator performs a short-circuiting conjunction over an array of query expressions, returning documents that satisfy every clause. While comma-separated fields imply an implicit AND, explicit $and is required when applying multiple operators or $or expressions to the same field.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Logical Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/logical/"
+      }
+    ]
+  },
+  "or": {
+    "description": "The $or logical operator matches documents that satisfy at least one predicate in an array of expressions. For $or queries to avoid a full collection scan, every branch inside the $or clause must be supported by an index.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Logical Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/logical/"
+      }
+    ]
+  },
+  "not": {
+    "description": "The $not operator negates a single operator expression on a specific field, matching documents that fail the predicate as well as documents that lack the field entirely. Unlike $nor, $not wraps field-level operators such as { price: { $not: { $gt: 100 } } } or regular expressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Logical Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/logical/"
+      }
+    ]
+  },
+  "nor": {
+    "description": "The $nor operator performs a logical NOR across an array of query clauses, selecting only documents that fail every listed expression (including documents missing those fields). Like other negation filters, $nor has low index selectivity and performs best when combined with an indexed narrowing predicate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Logical Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/logical/"
+      }
+    ]
+  },
+  "logical-operators": {
+    "description": "MongoDB's four logical query operators—$and, $or, $not, and $nor—compose complex boolean predicates from simpler field filters. Understanding how the query planner intersects or unions indexes across logical branches helps avoid unintended collection scans.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Logical Query Predicate Operators",
+        "url": "https://www.mongodb.com/docs/manual/reference/mql/query-predicates/logical/"
+      }
+    ]
+  },
+  "pipelines-stages-and-operators": {
+    "description": "An aggregation pipeline is an ordered array of stages—such as $match, $unwind, $group, and $project—where each stage transforms the stream of documents passed to the next, powered by expression operators inside stages. Placing $match and $sort early allows MongoDB to use collection indexes and shrink intermediate data volume.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregation Operations - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/aggregation/"
+      },
+      {
+        "kind": "docs",
+        "title": "Aggregation Pipeline Optimization",
+        "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline-optimization/"
+      }
+    ]
+  },
+  "common-operators": {
+    "description": "Aggregation expressions rely on core accumulator, arithmetic, string, date, and array operators—such as $sum, $avg, $push, $cond, and $filter—to compute metrics and reshape documents inside $group and $project stages. Performing these transformations server-side eliminates redundant network transfers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregation Operations - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/aggregation/"
+      }
+    ]
+  },
+  "match": {
+    "description": "The $match aggregation stage filters the document stream using standard MQL query predicates so only qualifying documents proceed downstream. Placing $match at the very start of a pipeline allows it to leverage collection indexes and dramatically reduces work for subsequent $group or $lookup stages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$match Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/match/"
+      }
+    ]
+  },
+  "group": {
+    "description": "The $group stage partitions input documents by a specified _id key (a field, compound document, expression, or null for the whole collection) and computes summary values using accumulators like $sum, $avg, and $push. Because $group does not preserve input order, follow it with $sort when deterministic ordering is needed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$group Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/group/"
+      }
+    ]
+  },
+  "sort": {
+    "description": "The $sort aggregation stage orders documents by one or more fields in ascending (1) or descending (-1) direction and can leverage an index when placed at the start of a pipeline or right after an indexed $match. Pairing $sort with $limit enables a top-k coalesced sort that keeps memory usage bounded.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregation Pipeline Optimization",
+        "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline-optimization/"
+      },
+      {
+        "kind": "docs",
+        "title": "Aggregation Operations - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/aggregation/"
+      }
+    ]
+  },
+  "language-drivers": {
+    "description": "Official MongoDB drivers for Node.js, Python (PyMongo), Java, C#, Go, Rust, and other languages handle connection pooling, BSON serialization, server discovery, automatic failover, and retryable operations. Using the idiomatic driver for your runtime ensures protocol compatibility and optimal connection lifecycle management.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Client Libraries & Drivers",
+        "url": "https://www.mongodb.com/docs/drivers/"
+      }
+    ]
+  },
+  "mongodb-connectors": {
+    "description": "MongoDB connectors bridge operational collections with external analytics, streaming, and BI ecosystems—including Apache Kafka, Apache Spark, and SQL-compatible BI tools—without writing brittle custom ETL scripts. Change streams often back these connectors to propagate inserts and updates in near real time.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Tools and Connectors",
+        "url": "https://www.mongodb.com/docs/tools-and-connectors/"
+      }
+    ]
+  },
+  "transactions": {
+    "description": "MongoDB supports multi-document ACID transactions across multiple collections, databases, and shards with snapshot isolation, guaranteeing all-or-nothing commits. Because single-document writes are already atomic and faster, schema design should still prefer embedding when possible and reserve transactions for cross-document invariants.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Transactions - MongoDB Database Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/transactions/"
+      }
+    ]
+  },
+  "skip": {
+    "description": "The $skip aggregation stage discards the first N documents from the pipeline stream and forwards the remainder, typically used with $sort and $limit for offset pagination. Because skipping large offsets still scans discarded entries, range-based pagination using an indexed cursor field scales much better.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$skip Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/skip/"
+      }
+    ]
+  },
+  "limit": {
+    "description": "The $limit aggregation stage caps the number of documents forwarded to subsequent stages, reducing memory and network transfer for top-N queries and paginated feeds. When placed right after $sort, MongoDB's optimizer coalesces both stages into a bounded top-N sort.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Aggregation Pipeline Optimization",
+        "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline-optimization/"
+      },
+      {
+        "kind": "docs",
+        "title": "$skip Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/skip/"
+      }
+    ]
+  },
+  "unwind": {
+    "description": "The $unwind stage deconstructs an array field, emitting one output document per array element so downstream stages can filter, group, or aggregate individual items. Setting preserveNullAndEmptyArrays: true retains documents whose array is missing, null, or empty instead of dropping them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$unwind Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/"
+      }
+    ]
+  },
+  "lookup": {
+    "description": "The $lookup stage performs a left outer join from the input collection to another collection in the same database, attaching matching foreign documents as a new array field. Indexing the foreignField is critical to prevent $lookup from scanning the joined collection for every input document.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$lookup Aggregation Stage",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/"
+      }
+    ]
+  },
+  "sum": {
+    "description": "The $sum operator totals numeric values across grouped documents inside $group or $bucket stages (including { $sum: 1 } to count records), and also sums numeric elements of an array inside $project or $addFields. Non-numeric values are silently ignored rather than throwing type errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "$sum Accumulator Operator",
+        "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/sum/"
+      }
+    ]
+  },
+  "kafka": {
+    "description": "The MongoDB Kafka Connector integrates MongoDB with Apache Kafka as both a source connector (publishing collection change streams to Kafka topics) and a sink connector (writing Kafka events into MongoDB collections). It enables decoupled event-driven architectures and real-time CDC pipelines.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Kafka Connector Documentation",
+        "url": "https://www.mongodb.com/docs/kafka-connector/current/"
+      }
+    ]
+  },
+  "spark": {
+    "description": "The MongoDB Connector for Spark exposes MongoDB collections as Spark DataFrames and Structured Streaming sources or sinks, pushing filter and projection predicates down to MongoDB aggregation pipelines. This lets data teams run distributed analytics and ML training over live operational documents.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Connector for Spark",
+        "url": "https://www.mongodb.com/docs/spark-connector/current/"
+      }
+    ]
+  },
+  "elastic-search": {
+    "description": "Teams sometimes pair MongoDB with Elasticsearch via change streams or Kafka pipelines to offload complex full-text search, log analytics, or custom Lucene scoring. Evaluating whether native Atlas Search or a dedicated Elasticsearch sync pipeline fits better depends on existing search infrastructure and operational complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB Tools and Connectors",
+        "url": "https://www.mongodb.com/docs/tools-and-connectors/"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Search Operators & Collectors",
+        "url": "https://www.mongodb.com/docs/search/query/operators-collectors/overview/"
+      }
+    ]
+  },
+  "developer-tools": {
+    "description": "MongoDB's developer toolchain includes MongoDB Compass for visual schema inspection and aggregation pipeline building, mongosh for scriptable CLI administration, and the Database Tools suite (mongodump, mongoexport, mongostat) for backups and diagnostics.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "What is MongoDB Compass?",
+        "url": "https://www.mongodb.com/docs/compass/"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Database Tools",
+        "url": "https://www.mongodb.com/docs/database-tools/"
+      }
+    ]
+  },
+  "replicasets": {
+    "description": "A replica set is a group of mongod processes maintaining identical copies of a dataset, with one primary receiving writes and secondaries replicating changes asynchronously via the oplog. If the primary fails, voting members hold an election within seconds to promote a new primary automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Replica Set Elections",
+        "url": "https://www.mongodb.com/docs/manual/core/replica-set-elections/"
+      },
+      {
+        "kind": "docs",
+        "title": "Replica Set Oplog",
+        "url": "https://www.mongodb.com/docs/manual/core/replica-set-oplog/"
+      }
+    ]
+  },
+  "backup-recovery": {
+    "description": "Production backup strategies balance recovery point objectives (RPO), recovery time objectives (RTO), and cluster load using continuous cloud snapshots with point-in-time recovery, filesystem snapshots, or logical mongodump exports. Regularly testing restores on staging clusters verifies backup integrity before an incident occurs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Backup Methods for Self-Managed Deployments",
+        "url": "https://www.mongodb.com/docs/manual/core/backups/"
+      }
+    ]
+  },
+  "mongodump": {
+    "description": "mongodump is a command-line utility that exports a MongoDB deployment's collections and metadata into compact BSON files or a compressed archive. Running it with --oplog captures concurrent writes during the dump so a replica set can be restored to a consistent point in time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "mongodump Reference - MongoDB Docs",
+        "url": "https://www.mongodb.com/docs/database-tools/mongodump/"
+      }
+    ]
+  },
+  "mongorestore": {
+    "description": "mongorestore loads BSON dump directories or archive files created by mongodump back into a target mongod or mongos deployment, rebuilding collection indexes from exported metadata. It supports --gzip decompression, namespace remapping (--nsFrom/--nsTo), and --oplogReplay for point-in-time recovery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "mongorestore Reference - MongoDB Docs",
+        "url": "https://www.mongodb.com/docs/database-tools/mongorestore/"
+      }
+    ]
+  },
+  "scaling-mongodb": {
+    "description": "MongoDB scales vertically by adding RAM, CPU, and faster storage to keep working sets in memory, and horizontally by distributing reads to secondaries or partitioning data across shards. Effective scaling starts with right-sized schemas and indexes before introducing sharded cluster complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Sharding Introduction and Architecture",
+        "url": "https://www.mongodb.com/docs/manual/sharding/"
+      }
+    ]
+  },
+  "sharded-clusters": {
+    "description": "A sharded cluster horizontally partitions large collections across multiple replica-set shards using a shard key, coordinated by config server replica sets and mongos query routers. Choosing a high-cardinality, evenly distributed shard key prevents hot shards and avoids scatter-gather queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Sharding Introduction and Architecture",
+        "url": "https://www.mongodb.com/docs/manual/sharding/"
+      },
+      {
+        "kind": "docs",
+        "title": "Zones in Sharded Clusters",
+        "url": "https://www.mongodb.com/docs/manual/core/zone-sharding/"
+      }
+    ]
+  },
+  "tuning-configuration": {
+    "description": "Tuning a self-managed MongoDB deployment involves sizing the WiredTiger cache, setting appropriate OS file descriptor limits, disabling transparent huge pages, right-sizing the oplog window, and configuring slow-query profiling thresholds so bottlenecks surface before saturation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Database Profiler - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/reference/database-profiler/"
+      },
+      {
+        "kind": "docs",
+        "title": "Replica Set Oplog Configuration",
+        "url": "https://www.mongodb.com/docs/manual/core/replica-set-oplog/"
+      }
+    ]
+  },
+  "role-based-access-control": {
+    "description": "MongoDB enforces Role-Based Access Control (RBAC) so authenticated users can only execute actions explicitly granted by built-in or custom roles scoped to specific databases, collections, or cluster resources. Following least privilege and separating user-admin accounts from application accounts limits blast radius.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Role-Based Access Control - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/authorization/"
+      }
+    ]
+  },
+  "x-509-certificate-auth": {
+    "description": "X.509 certificate authentication uses mutually verified TLS certificates issued by a shared Certificate Authority to authenticate both application clients (stored in the $external database) and internal replica set or sharded cluster members without transmitting passwords.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "X.509 Certificate Authentication",
+        "url": "https://www.mongodb.com/docs/manual/core/security-x.509/"
+      }
+    ]
+  },
+  "kerberos-authentication": {
+    "description": "MongoDB Enterprise integrates with MIT Kerberos (GSSAPI) so clients and database servers authenticate using centralized KDC tickets and keytab files rather than database-local passwords. Each mongod and mongos instance requires a service principal, synchronized clocks, and forward/reverse DNS records.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Kerberos Authentication - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/kerberos/"
+      }
+    ]
+  },
+  "mongodb-security": {
+    "description": "Hardening MongoDB requires defense in depth: enabling authentication and least-privilege RBAC, encrypting traffic with TLS, binding to private networks with IP allowlists, encrypting data at rest or in use, disabling unused server-side scripting, and forwarding audit logs centrally.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Security Checklist - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/administration/security-checklist/"
+      }
+    ]
+  },
+  "indexing": {
+    "description": "At scale, indexing strategy governs both read latency and write throughput: unused or redundant indexes waste WiredTiger cache and slow inserts, while missing compound, partial, or sparse indexes force expensive collection scans. Periodically auditing index usage with $indexStats keeps deployments lean.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Indexes - MongoDB Database Manual",
+        "url": "https://www.mongodb.com/docs/manual/indexes/"
+      },
+      {
+        "kind": "docs",
+        "title": "Manage Indexes in MongoDB Atlas",
+        "url": "https://www.mongodb.com/docs/atlas/atlas-ui/indexes/"
       }
     ]
   },
   "encryption": {
-    "description": "",
+    "description": "MongoDB protects sensitive data across all three states: TLS/SSL encrypts network traffic in transit, WiredTiger encryption protects data files at rest, and Client-Side Field Level Encryption or Queryable Encryption secures sensitive fields in use before they ever leave the application.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
+        "kind": "docs",
+        "title": "Security Checklist - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/administration/security-checklist/"
       },
       {
         "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
+        "title": "TLS/SSL Transport Encryption",
+        "url": "https://www.mongodb.com/docs/manual/core/security-transport-encryption/"
+      }
+    ]
+  },
+  "ldap-proxy-auth": {
+    "description": "MongoDB Enterprise can delegate credential checks to an external LDAP directory and map returned LDAP group Distinguished Names to admin database roles for centralized authorization. Note that MongoDB 8.0+ deprecates native LDAP authentication in favor of OIDC/OAuth 2.0 workload identity federation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "LDAP Authorization - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/security-ldap-external/"
+      }
+    ]
+  },
+  "mongodb-audit": {
+    "description": "MongoDB Enterprise's auditing framework records system events—such as authentication attempts, schema changes, role modifications, and CRUD operations—to syslog, console, or JSON/BSON files. Configurable audit filters let compliance teams capture high-value security events without overwhelming disk I/O.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Auditing on Self-Managed Deployments",
+        "url": "https://www.mongodb.com/docs/manual/core/auditing/"
+      }
+    ]
+  },
+  "for-ecosystem-and-more-check-these-other-tracks-involving-graphql": {
+    "description": "MongoDB frequently serves as the backing document store for GraphQL APIs and modern full-stack ecosystems, where flexible BSON documents map cleanly onto nested GraphQL object types. Exploring complementary API and stack roadmaps helps connect database design to client data fetching.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MongoDB Client Libraries & Drivers",
+        "url": "https://www.mongodb.com/docs/drivers/"
       },
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "article",
+        "title": "MongoDB Developer Roadmap",
+        "url": "https://roadmap.sh/mongodb"
       }
     ]
   },
   "frontend-roadmap": {
-    "description": "",
+    "description": "Frontend developers working with MongoDB-backed applications benefit from understanding how JSON payloads, cursor pagination, optimistic UI updates, and GraphQL or REST projections shape API contracts. Reviewing the frontend roadmap connects client-side state management to backend query design.",
     "resources": [
       {
         "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "title": "MongoDB Developer Roadmap",
+        "url": "https://roadmap.sh/mongodb"
+      },
+      {
+        "kind": "article",
+        "title": "What are CRUD Operations? - MongoDB",
+        "url": "https://www.mongodb.com/resources/products/fundamentals/crud"
+      }
+    ]
+  },
+  "encryption-at-rest": {
+    "description": "MongoDB's WiredTiger encryption at rest encrypts database files on disk using per-database keys wrapped by a master key managed through a KMIP server or cloud KMS (and is always enabled on Atlas). Combining encryption at rest with TLS ensures stolen storage volumes cannot be read offline.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Encryption at Rest - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/security-encryption-at-rest/"
       }
     ]
   },
   "queryable-encryption": {
-    "description": "",
+    "description": "Queryable Encryption encrypts sensitive document fields client-side using randomized encryption before sending them over the wire while still allowing equality and range queries directly on encrypted data. Database administrators and cloud providers never gain access to plaintext values or decryption keys.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
+        "kind": "docs",
+        "title": "Queryable Encryption - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/queryable-encryption/"
       },
       {
         "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
+        "title": "Queryable Encryption Features",
+        "url": "https://www.mongodb.com/docs/manual/core/queryable-encryption/features/"
+      }
+    ]
+  },
+  "client-side-field-level": {
+    "description": "Client-Side Field Level Encryption (CSFLE) lets MongoDB drivers automatically or explicitly encrypt specific fields inside the application using customer-managed KMS keys prior to network transmission. Deterministic encryption enables equality lookups on encrypted fields, while randomized encryption offers maximum confidentiality.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Client-Side Field Level Encryption",
+        "url": "https://www.mongodb.com/docs/manual/core/csfle/"
       },
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "docs",
+        "title": "CSFLE Features - MongoDB Manual",
+        "url": "https://www.mongodb.com/docs/manual/core/csfle/features/"
       }
     ]
   },
   "tls-ssl-encryption": {
-    "description": "",
+    "description": "Configuring TLS/SSL encrypts all network traffic between application drivers, mongos routers, and mongod replica set members using strong ciphers (minimum 128-bit) and forward secrecy. Production clusters should enforce TLS on both client and internal cluster connections with OCSP certificate revocation checks.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
         "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "TLS/SSL Transport Encryption",
+        "url": "https://www.mongodb.com/docs/manual/core/security-transport-encryption/"
       }
     ]
   },
   "backend-roadmap": {
-    "description": "",
+    "description": "Backend engineers pair MongoDB mastery with API design, caching, message queues, observability, and deployment automation to operate resilient services. Studying the backend track situates MongoDB's indexing, transactions, and sharding decisions inside broader distributed-system trade-offs.",
     "resources": [
       {
         "kind": "article",
-        "title": "Intercom on Product Management",
-        "url": "https://www.intercom.com/blog/product-management/"
+        "title": "MongoDB Developer Roadmap",
+        "url": "https://roadmap.sh/mongodb"
+      },
+      {
+        "kind": "docs",
+        "title": "MongoDB Tools and Connectors",
+        "url": "https://www.mongodb.com/docs/tools-and-connectors/"
       }
     ]
   }

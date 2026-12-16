@@ -1,161 +1,2126 @@
 {
-  "viewport-meta-tag-for-responsive-design": {
-    "description": "",
+  "document-structure-elements": {
+    "description": "HTML documents organize web content into a nested tree of elements whose metadata and visible markup live in distinct root sections. Getting the document skeleton, encoding, and global attributes right prevents rendering bugs across browsers and assistive technologies.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        "title": "MDN: Basic HTML Syntax",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
       },
       {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
+        "kind": "docs",
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "document-skeleton": {
+    "description": "Every valid web page starts with a minimal boilerplate consisting of a DOCTYPE declaration, an html root element, a head block for metadata, and a body block for rendered content. Establishing this skeleton cleanly ensures predictable DOM parsing and standards-mode layout.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Basic HTML Syntax",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+      }
+    ]
+  },
+  "doctype-html-declaration": {
+    "description": "Placing <!DOCTYPE html> as the very first line of an HTML file instructs browsers to parse and render the page in standards mode rather than legacy quirks mode. Omitting it or preceding it with whitespace or comments can trigger inconsistent box-model calculations.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Basic HTML Syntax",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
       },
       {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+        "kind": "docs",
+        "title": "MDN: HTML Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference"
+      }
+    ]
+  },
+  "html-lang-en-root-element": {
+    "description": "The html element is the top-level root wrapping both head and body, and its lang attribute declares the primary human language using BCP 47 tags such as en or en-US. Screen readers use lang to choose pronunciation rules, while browsers rely on it for hyphenation and translation prompts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <html> Root Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/html"
+      }
+    ]
+  },
+  "head-vs-body-architecture": {
+    "description": "An HTML document splits machine-readable metadata inside head—such as title, stylesheets, scripts, and meta declarations—from user-visible content inside body. Keeping non-visual configuration out of body avoids duplicate reflows and ensures search crawlers inspect metadata early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <head> Document Metadata Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: What's in the Head? Webpage Metadata",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      }
+    ]
+  },
+  "meta-charset-utf-8-encoding": {
+    "description": "Declaring <meta charset=\"UTF-8\"> within the first 1,024 bytes of head tells the HTML parser to decode bytes as UTF-8, covering nearly all scripts, symbols, and emoji. Without an explicit UTF-8 declaration, accented characters and punctuation can render as garbled mojibake.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: What's in the Head? Webpage Metadata",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      },
+      {
+        "kind": "official",
+        "title": "Google Search Central: Meta Tags",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/special-tags"
+      }
+    ]
+  },
+  "viewport-meta-tag-for-responsive-design": {
+    "description": "Adding <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> matches the layout viewport width to the device's CSS pixel width instead of zooming out from a 980px desktop canvas. Avoid setting user-scalable=no or maximum-scale=1, which blocks pinch-to-zoom accessibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Viewport Meta Tag",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Viewport Concepts",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts"
+      }
+    ]
+  },
+  "elements-attributes": {
+    "description": "HTML elements define document structure through opening tags, content, and closing tags, while attributes attach configuration and state to those elements. Mastering element content models and standard attributes keeps markup valid and predictable for CSS and JavaScript.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Attribute Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"
+      }
+    ]
+  },
+  "elements-tags-void-elements-br-hr-img": {
+    "description": "Standard HTML elements wrap inner content between opening and closing tags, whereas void elements such as br, hr, img, input, and meta cannot contain children and never take a closing tag. Properly nesting non-void elements prevents parser auto-closing errors that break layout trees.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Basic HTML Syntax",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "global-attributes-id-class-title-hidden": {
+    "description": "Global attributes can be placed on any HTML element to provide unique document identifiers via id, reusable styling hooks via class, advisory tooltips via title, or visibility removal via hidden. Because title tooltips are inaccessible on touch and keyboard devices, never rely on them for critical information.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Global Attributes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement"
+      }
+    ]
+  },
+  "data-attributes-data-for-custom-state": {
+    "description": "Custom data-* attributes store private, page-specific state directly on semantic HTML elements without inventing non-standard attributes. JavaScript reads and writes them as camelCase keys on element.dataset, and CSS can style variants using attribute selectors like [data-state=\"open\"].",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Data Attributes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: data-* Global Attributes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/data-*"
+      }
+    ]
+  },
+  "tabindex-0-1-positive-values": {
+    "description": "The tabindex attribute controls keyboard focusability: tabindex=\"0\" inserts a non-interactive element into the natural DOM tab order, while tabindex=\"-1\" allows programmatic focus via JavaScript without adding a tab stop. Positive tabindex values disrupt natural reading order and should be avoided.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: tabindex Global Attribute",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex"
+      }
+    ]
+  },
+  "contenteditable-spellcheck": {
+    "description": "Setting contenteditable=\"true\" or contenteditable=\"plaintext-only\" turns any HTML element into an inline editable region, while spellcheck=\"true\" or \"false\" hints whether the browser should highlight spelling mistakes. Use plaintext-only when you want user text editing without pasted rich-HTML markup.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: contenteditable Global Attribute",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Global Attributes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes"
+      }
+    ]
+  },
+  "text-formatting-links-lists": {
+    "description": "Text-level semantics, hyperlinks, and list structures turn raw prose into scannable, navigable documents for readers, search engines, and screen readers. Choosing the right inline and block tags conveys meaning independently of visual styling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Headings and Paragraphs",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "text-formatting": {
+    "description": "HTML text elements distinguish structural headings and paragraphs from inline emphasis, technical code fragments, and machine-readable dates. Relying on semantic text tags instead of generic spans with CSS gives assistive tools accurate cues about tone and structure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Headings and Paragraphs",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs"
+      }
+    ]
+  },
+  "heading-hierarchy-h1-through-h6": {
+    "description": "The h1 through h6 elements establish a six-level outline where h1 marks the primary topic and nested levels descend sequentially without skipping ranks. Screen reader users jump between headings to scan pages, so always style font size with CSS rather than picking heading levels for appearance.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <h1>-<h6> Section Heading Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Headings and Paragraphs",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs"
+      }
+    ]
+  },
+  "p-br-hr-structural-separators": {
+    "description": "Paragraphs belong in p elements, whereas br inserts a meaningful line break inside addresses or poetry and hr marks a thematic break between story scenes or topic shifts. Never stack multiple br tags to create vertical whitespace when CSS margins should handle spacing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Headings and Paragraphs",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "strong-vs-b-semantic-vs-visual": {
+    "description": "Both strong and b render bold by default, but strong communicates high importance, seriousness, or urgency such as warnings, whereas b draws visual attention to keywords or product names without adding semantic weight. Reserve strong for text whose priority matters even when read aloud.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "em-vs-i-stress-emphasis-vs-voice": {
+    "description": "Use em to indicate verbal stress emphasis that changes how a sentence is interpreted, and use i for idiomatic phrases, technical terms, ship names, or foreign words set off in an alternate voice. Screen readers can alter inflection for em while treating i as neutral stylistic offset.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+      }
+    ]
+  },
+  "code-pre-kbd-samp-for-code": {
+    "description": "HTML provides distinct technical text tags: code marks inline source fragments, pre preserves whitespace for multi-line blocks (often wrapping code), kbd represents keyboard or user input, and samp denotes sample program output. Separating these roles improves documentation clarity and styling.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <code> Inline Code Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/code"
+      }
+    ]
+  },
+  "time-with-datetime-attribute": {
+    "description": "The time element wraps human-readable dates, times, or durations while its datetime attribute supplies an ISO 8601 machine-readable value like 2026-12-16 or PT2H30M. Search engines, browsers, and calendar integrations can parse exact timestamps without guessing locale date formats.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <time> Date and Time Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLTimeElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLTimeElement"
+      }
+    ]
+  },
+  "links-lists": {
+    "description": "Hyperlinks connect documents and in-page anchors across the web, while list elements group related items, ordered steps, and term-definition pairs. Using native anchor and list semantics gives assistive technologies item counts and reliable keyboard navigation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <a> Anchor Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <ul> Unordered List Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul"
+      }
+    ]
+  },
+  "a-anchor-tag-href-attribute": {
+    "description": "The anchor element a with an href attribute creates a focusable hyperlink to web pages, files, mailto: addresses, tel: numbers, or document fragments. Write descriptive link text that explains the destination out of context instead of generic labels like Click here.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <a> Anchor Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+      }
+    ]
+  },
+  "relative-vs-absolute-urls": {
+    "description": "Absolute URLs include the full scheme and host (https://example.com/docs) for external sites and canonical references, whereas relative URLs (/docs or ./guide.html) resolve against the current document or base element. Relative paths simplify staging and domain migrations for internal links.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <a> Anchor Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+      }
+    ]
+  },
+  "target-blank-rel-noopener-noreferrer": {
+    "description": "Opening external links in a new tab with target=\"_blank\" should be paired with rel=\"noopener noreferrer\" to block reverse tabnabbing via window.opener and withhold the HTTP Referer header. Modern browsers imply noopener on _blank links, but declaring both preserves defense in depth.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <a> Anchor Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Attribute Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"
+      }
+    ]
+  },
+  "anchor-jump-links-section-id": {
+    "description": "Fragment links such as href=\"#pricing\" scroll directly to the element with a matching id=\"pricing\" attribute on the same page. They power tables of contents, footnote citations, and skip-to-content shortcuts that let keyboard users bypass repetitive navigation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <a> Anchor Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+      }
+    ]
+  },
+  "unordered-ul-ordered-ol-and-list-items-li": {
+    "description": "Use ul when item sequence does not change meaning and ol when step order or ranking matters, placing every entry inside a direct li child. Nested sublists must live inside a parent li rather than directly inside ul or ol to stay valid and accessible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <ul> Unordered List Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul"
+      }
+    ]
+  },
+  "description-lists-dl-dt-dd": {
+    "description": "The dl element groups name-value pairs made of one or more dt terms followed by one or more dd descriptions, ideal for glossaries, FAQ entries, and metadata panels. Avoid using dl solely to indent text visually when CSS margins are appropriate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <dl> Description List Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl"
+      }
+    ]
+  },
+  "tables-tabular-data": {
+    "description": "HTML tables represent two-dimensional datasets with rows, columns, and explicit header relationships so users and screen readers can cross-reference cells accurately. Reserve tables strictly for tabular data rather than page layout, which belongs in CSS Grid or Flexbox.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <table> Table Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+      }
+    ]
+  },
+  "table-architecture": {
+    "description": "Well-structured tables separate header rows, body records, and summary footers while binding every data cell to its corresponding column or row header. Clean structural markup allows browsers to repeat headers when printing and helps assistive technology announce cell context.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <table> Table Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLTableElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableElement"
+      }
+    ]
+  },
+  "table-tr-th-td-core-structure": {
+    "description": "A table wraps rows defined by tr, with th marking column or row headers and td holding individual data cells. Using th instead of bold-styled td ensures screen readers announce header labels as users move horizontally or vertically across cells.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <table> Table Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+      }
+    ]
+  },
+  "thead-tbody-tfoot-semantic-grouping": {
+    "description": "Grouping rows into thead for column headers, one or more tbody blocks for data records, and tfoot for totals clarifies table structure for styling, scripting, and pagination. When printing multi-page tables, browsers can automatically repeat thead and tfoot on every page.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <tfoot> Table Foot Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tfoot"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <table> Table Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+      }
+    ]
+  },
+  "scope-attribute-on-header-cells-col-row": {
+    "description": "Adding scope=\"col\" or scope=\"row\" (and colgroup or rowgroup for grouped headers) on th elements explicitly binds each header to the cells it describes. This disambiguates tables that have both top column headers and left-side row headers for screen readers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <table> Table Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+      }
+    ]
+  },
+  "advanced-tabular-data": {
+    "description": "Complex datasets often require merged cells, accessible table titles, column-level styling, and mobile overflow handling so wide grids stay legible on small viewports. Combining semantic table markup with responsive wrappers prevents broken horizontal layouts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <table> Table Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLTableElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableElement"
+      }
+    ]
+  },
+  "colspan-rowspan-grid-cell-spanning": {
+    "description": "The colspan and rowspan attributes let a single th or td span across multiple columns or rows to represent grouped headers or merged categories. Because complex spans can confuse assistive technology, pair multi-level headers with explicit headers and id attributes when needed.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Attribute Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"
+      }
+    ]
+  },
+  "caption-element-for-accessible-summaries": {
+    "description": "Placing a caption element as the first child of table supplies a visible title and accessible name for the entire dataset. Screen reader users browsing a list of tables hear each caption immediately, helping them decide whether to inspect the rows inside.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <tfoot> Table Foot Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tfoot"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLTableElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableElement"
+      }
+    ]
+  },
+  "colgroup-and-col-column-styling": {
+    "description": "The colgroup and col elements sit after caption and before thead to group columns and apply width, background, border, or visibility styles across entire vertical tracks without repeating classes on every td. Use the span attribute on col to cover multiple adjacent columns at once.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <tfoot> Table Foot Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tfoot"
+      }
+    ]
+  },
+  "responsive-table-scroll-wrappers": {
+    "description": "Wrapping a wide table in a container with overflow-x: auto lets mobile users scroll horizontally without breaking page width or losing native table semantics. Add tabindex=\"0\" and an aria-label or role=\"region\" on the scroll wrapper so keyboard users can scroll it cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLTableElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableElement"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: tabindex Global Attribute",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex"
+      }
+    ]
+  },
+  "structural-landmark-elements": {
+    "description": "HTML5 landmark elements replace generic div containers with regions that browsers and screen readers recognize natively as banners, navigation bars, main content, sidebars, and footers. Proper landmark architecture lets assistive technology users jump straight to any region.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Structuring Documents",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      }
+    ]
+  },
+  "page-landmarks": {
+    "description": "Top-level page landmarks—header, nav, main, and footer—map directly to ARIA banner, navigation, main, and contentinfo roles without requiring extra role attributes. Keeping landmarks clear and non-redundant streamlines keyboard and screen reader navigation across every page.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Structuring Documents",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      }
+    ]
+  },
+  "header-element-for-introductory-content": {
+    "description": "The header element wraps introductory content such as site branding, primary titles, or section metadata. When placed directly inside body it exposes the ARIA banner landmark role, whereas inside an article or section it acts as a local header rather than a page-level landmark.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <header> Header Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header"
+      }
+    ]
+  },
+  "nav-element-for-major-navigation-links": {
+    "description": "Use nav exclusively for major navigation blocks such as primary menus, breadcrumbs, or tables of contents, rather than wrapping every group of footer links. When a page contains multiple nav landmarks, label each with aria-label or aria-labelledby so screen readers can distinguish them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <nav> Navigation Section Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav"
+      }
+    ]
+  },
+  "main-element-single-instance-per-page": {
+    "description": "The main element identifies the dominant, unique content of a document, excluding repeated chrome like global headers, navbars, and footers. A page must have at most one visible main element, and giving it an id lets a skip-to-content link focus it directly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <main> Main Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/main"
+      }
+    ]
+  },
+  "footer-element-for-author-copyright-information": {
+    "description": "The footer element holds closing metadata for its nearest ancestor sectioning element or body, including copyright notices, author credits, and legal links. At the top level of body it maps to the ARIA contentinfo landmark, while inside an article it remains a scoped section footer.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <footer> Footer Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer"
+      }
+    ]
+  },
+  "content-sections": {
+    "description": "Sectioning elements—article, section, aside, and address—divide body content into meaningful, reusable units that search engines and reader modes can parse reliably. Selecting the narrowest semantic container prevents ambiguous document structure.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Structuring Documents",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      }
+    ]
+  },
+  "aside-for-sidebars-and-tangential-content": {
+    "description": "The aside element marks content only indirectly related to the surrounding prose, such as sidebars, pull quotes, glossary notes, or related-post lists. At the page level it exposes the complementary landmark role, letting users skip or jump to supplementary panels effortlessly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <aside> Aside Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/aside"
+      }
+    ]
+  },
+  "article-for-self-contained-compositions": {
+    "description": "Wrap any self-contained composition that could be syndicated or reused independently—such as a blog post, news story, forum comment, or product card—in an article element. Articles can be nested, as when user comments live inside the article they respond to.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <article> Article Contents Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article"
+      }
+    ]
+  },
+  "section-for-thematic-grouping-of-content": {
+    "description": "The section element groups thematically related content when no more specific tag like article or nav fits, and it should almost always begin with a heading. A section only becomes an ARIA region landmark when given an accessible name via aria-labelledby or aria-label.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <section> Generic Section Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section"
+      }
+    ]
+  },
+  "address-for-contact-information": {
+    "description": "The address element supplies contact details—such as email links, phone numbers, social handles, or physical addresses—for the author or owner of the nearest ancestor article or the entire document. Do not use address for arbitrary postal addresses unrelated to authorship or ownership.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Structuring Documents",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      }
+    ]
+  },
+  "interactive-grouping-semantics": {
+    "description": "Modern HTML ships built-in semantic containers and interactive widgets—including figure, details, dialog, and search—that replace brittle JavaScript UI hacks. Pairing these tags with valid document outlines keeps markup lean, accessible, and standards-compliant.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Structuring Documents",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <details> Disclosure Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"
+      }
+    ]
+  },
+  "interactive-semantic-tags": {
+    "description": "Native interactive elements handle keyboard activation, focus management, and accessibility states automatically without third-party UI libraries. Leveraging browser-native disclosure, modal, and search elements cuts JavaScript bundle weight while improving reliability.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <dialog> Dialog Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <search> Search Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search"
+      }
+    ]
+  },
+  "figure-and-figcaption-media-pair": {
+    "description": "The figure element groups self-contained media—such as an image, chart, code listing, or quotation—with an optional figcaption as its first or last child. Moving a figure to a sidebar or appendix should not break the main prose, and figcaption automatically supplies its accessible name.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <figure> Figure Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure"
+      }
+    ]
+  },
+  "details-summary-native-accordion": {
+    "description": "Pairing details with a child summary creates a zero-JavaScript disclosure widget that toggles open and closed on click or keyboard activation. Giving multiple details elements the same name attribute forms an exclusive accordion where opening one panel closes the others.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <details> Disclosure Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLDetailsElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement"
+      }
+    ]
+  },
+  "dialog-native-modal-element-showmodal": {
+    "description": "Calling showModal() on a dialog element renders it in the browser top layer with a styleable ::backdrop pseudo-element, inert background interaction, and built-in Escape key dismissal. Inside a dialog, a form with method=\"dialog\" closes the modal and passes the clicked button's value to returnValue.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <dialog> Dialog Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+      }
+    ]
+  },
+  "search-landmark-for-search-interfaces-html-2023": {
+    "description": "Introduced to the HTML Living Standard in 2023, the search element wraps site search or client-side filtering controls and exposes the implicit ARIA search landmark role without needing role=\"search\". Keep search results outside the search element in main content.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <search> Search Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search"
+      }
+    ]
+  },
+  "outline-validation": {
+    "description": "Maintaining a clean heading outline, avoiding generic div soup, and checking markup against an automated HTML validator catches structural defects before they reach production. Valid HTML ensures browsers, crawlers, and assistive tools build identical DOM trees.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <h1>-<h6> Section Heading Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      },
+      {
+        "kind": "official",
+        "title": "About the W3C Nu Html Checker",
+        "url": "https://validator.unl.edu/about.html"
+      }
+    ]
+  },
+  "document-outline-algorithm-rules": {
+    "description": "Because no browser or screen reader ever implemented the theoretical HTML5 nested-sectioning outline algorithm, document hierarchy depends entirely on explicit h1 through h6 levels. Nest heading ranks sequentially without skipping from h2 to h4 so assistive outlines stay accurate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <h1>-<h6> Section Heading Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      }
+    ]
+  },
+  "single-h1-per-page-best-practice": {
+    "description": "Using a single h1 per page to represent the primary page title gives screen reader users a reliable starting landmark and signals the core topic clearly to search engines. Reserve h2 through h6 for subsections and style visual hierarchy independently via CSS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <h1>-<h6> Section Heading Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      }
+    ]
+  },
+  "avoiding-div-soup-anti-pattern": {
+    "description": "Div soup occurs when developers nest generic div and span elements for buttons, navigation bars, headings, and lists instead of native semantic tags. Replacing clickable divs with button, a, nav, and ul restores keyboard focus, screen reader announcements, and simpler CSS.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Structuring Documents",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      },
+      {
+        "kind": "official",
+        "title": "W3C: Using ARIA (First Rule of ARIA)",
+        "url": "https://www.w3.org/TR/using-aria/"
+      }
+    ]
+  },
+  "html-validator-w3c-nu-html-checker": {
+    "description": "The Nu Html Checker parses HTML documents against the WHATWG HTML Living Standard to flag unclosed tags, duplicate IDs, invalid attribute combinations, and broken content models. Running validation in CI catches silent parser recovery bugs across browsers.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "About the W3C Nu Html Checker",
+        "url": "https://validator.unl.edu/about.html"
+      }
+    ]
+  },
+  "form-elements-controls": {
+    "description": "HTML forms collect user input and transmit structured payloads to servers or client-side handlers using native controls with built-in keyboard and accessibility support. Pairing form containers with explicit labels and semantic groupings makes complex data entry usable for everyone.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <form> Form Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+      }
+    ]
+  },
+  "form-container-labels": {
+    "description": "Every form starts with a form container defining submission transport, paired with label, fieldset, legend, and button elements that tie instructions and actions to controls. Proper labeling expands click targets and ensures screen readers announce each field's purpose.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <form> Form Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <label> Label Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+      }
+    ]
+  },
+  "form-tag-action-method-enctype": {
+    "description": "The form element's action sets the target endpoint URL, method chooses GET (query string for idempotent lookups), POST (request body for mutations), or dialog, and enctype sets payload encoding. Always specify enctype=\"multipart/form-data\" when a form includes file uploads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <form> Form Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLFormElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement"
+      }
+    ]
+  },
+  "label-with-for-attribute-wrapped-input": {
+    "description": "Associating a label with a control via for matching the input's id—or wrapping the input inside label—gives assistive technology a programmatic name and lets users focus or toggle the control by clicking the label text. Never rely on placeholder text as a substitute for a visible label.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <label> Label Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+      }
+    ]
+  },
+  "fieldset-legend-for-form-sections": {
+    "description": "Wrapping related fields such as shipping addresses or radio button groups in a fieldset with a leading legend provides both a visual section title and an accessible group name. Setting disabled on a fieldset disables all descendant controls outside its legend in one attribute.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <fieldset> Field Set Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset"
+      }
+    ]
+  },
+  "button-type-submit-button-reset": {
+    "description": "A button inside a form defaults to type=\"submit\", so always specify type=\"button\" for non-submitting UI triggers to avoid accidental form submissions. Reserve type=\"reset\" carefully because clearing all user-entered fields unexpectedly can frustrate visitors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <button> Button Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLButtonElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement"
+      }
+    ]
+  },
+  "form-controls-choice-inputs": {
+    "description": "Beyond single-line inputs, HTML offers dedicated controls for dropdown lists, multi-line text areas, autocomplete suggestions, live calculation outputs, and progress or gauge indicators. Native controls adapt automatically to mobile operating systems and assistive tech.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <select> Select Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <textarea> Textarea Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea"
+      }
+    ]
+  },
+  "select-optgroup-option-dropdowns": {
+    "description": "The select element renders a single- or multi-choice menu built from option items, which can be organized into labeled optgroup categories. Adding the multiple attribute allows multi-selection, and the value attribute on option separates submitted payloads from display labels.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <select> Select Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+      }
+    ]
+  },
+  "textarea-for-multi-line-text-input": {
+    "description": "Use textarea for multi-line plain-text input such as comments, messages, or bios, configuring visible dimensions with rows and cols or CSS sizing and resize rules. Unlike input, textarea places its initial value between its opening and closing tags.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <textarea> Textarea Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLTextAreaElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement"
+      }
+    ]
+  },
+  "datalist-for-autocomplete-input-suggestions": {
+    "description": "Linking an input's list attribute to a datalist element's id provides native typeahead suggestions via child option tags while still permitting arbitrary custom entries. Unlike select, datalist never restricts submission to the predefined options alone.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <datalist> Data List Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist"
+      }
+    ]
+  },
+  "output-element-for-calculation-results": {
+    "description": "The output element displays the live result of a calculation or user interaction and references contributing inputs via a space-separated for attribute. It carries an implicit ARIA status role so screen readers announce updated totals without interrupting focus.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <output> Output Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLOutputElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLOutputElement"
+      }
+    ]
+  },
+  "progress-and-meter-elements": {
+    "description": "Use progress to show task completion such as a file upload (omitting value for an indeterminate spinner), and use meter for a scalar measurement within a known range such as disk usage or password strength with low, high, and optimum thresholds.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <progress> Progress Indicator Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <meter> Meter Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter"
+      }
+    ]
+  },
+  "modern-input-types": {
+    "description": "HTML5 expanded the input element's type attribute beyond plain text to cover emails, numbers, dates, colors, ranges, and file uploads. Choosing the exact semantic input type unlocks native pickers, tailored mobile keyboards, and automatic browser validation.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <input> Input Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTML5 Input Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/HTML5_input_types"
+      }
+    ]
+  },
+  "textual-numeric-types": {
+    "description": "Textual and numeric input types—including text, password, email, tel, url, number, and search—adapt input behavior and on-screen keyboards to the expected data format. Unsupported types gracefully fall back to a standard text input.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML5 Input Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/HTML5_input_types"
+      }
+    ]
+  },
+  "text-password-hidden-inputs": {
+    "description": "Standard type=\"text\" captures single-line strings, type=\"password\" masks characters for secrets and integrates with password managers via autocomplete=\"current-password\" or \"new-password\", and type=\"hidden\" submits non-visible tokens like CSRF nonces without rendering a control.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <input> Input Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+      }
+    ]
+  },
+  "email-tel-url-inputs-triggers-mobile-keyboards": {
+    "description": "Using type=\"email\", type=\"tel\", and type=\"url\" prompts touch devices to display dedicated virtual keyboards with @, numeric dialpad, or .com keys. Email and URL types enforce basic syntax validation automatically, whereas tel accepts international phone formats without built-in regex rules.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML5 Input Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/HTML5_input_types"
+      }
+    ]
+  },
+  "number-input-min-max-step": {
+    "description": "The type=\"number\" input restricts entry to numeric values and supports min, max, and step attributes (using step=\"any\" for arbitrary decimals). Avoid type=\"number\" for credit cards, postal codes, or OTPs where leading zeros matter; use type=\"text\" with inputmode=\"numeric\" instead.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <input> Input Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+      }
+    ]
+  },
+  "search-input-with-native-clear-icon": {
+    "description": "Setting type=\"search\" creates a single-line query field that strips line breaks, displays a native clear button in supporting browsers, and switches mobile keyboards' Return key to Search. Pair it with a search landmark or form for accessible site-wide queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML5 Input Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/HTML5_input_types"
+      }
+    ]
+  },
+  "specialized-input-types": {
+    "description": "Specialized input types handle binary selections, mutually exclusive choices, calendar pickers, color swatches, sliders, and file uploads directly in the browser. Relying on native widgets reduces JavaScript dependencies and preserves platform conventions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <input> Input Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+      }
+    ]
+  },
+  "checkbox-radio-grouped-by-name": {
+    "description": "Checkboxes allow independent multi-select toggles, whereas radio buttons sharing the same name attribute form a mutually exclusive group where selecting one deselects the others. Always wrap radio groups in a fieldset with a legend so keyboard and screen reader users hear the shared question.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <input> Input Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <fieldset> Field Set Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset"
+      }
+    ]
+  },
+  "date-time-datetime-local-pickers": {
+    "description": "The date, time, and datetime-local input types render locale-aware calendar and clock pickers while normalizing their submitted values to ISO 8601 strings (YYYY-MM-DD, HH:MM, and YYYY-MM-DDTHH:MM). Note that datetime-local carries no time zone, so store or convert zones explicitly on the server.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML5 Input Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/HTML5_input_types"
+      }
+    ]
+  },
+  "color-picker-type-color": {
+    "description": "An input with type=\"color\" opens the operating system's native color picker and submits a lowercase seven-character hexadecimal sRGB string such as #1a73e8. Always initialize its value with a valid six-digit hex code because empty or named colors are rejected.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <input> Input Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+      }
+    ]
+  },
+  "range-slider-type-range": {
+    "description": "The type=\"range\" input presents a slider for approximate numeric selection bounded by min, max, and step attributes, defaulting to 0 through 100. Pair sliders with a live output element or datalist tick marks when users need to see the exact chosen value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML5 Input Types",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/HTML5_input_types"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <output> Output Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output"
+      }
+    ]
+  },
+  "file-input-accept-multiple-capture": {
+    "description": "File inputs let users pick local files for upload, using accept to filter MIME types or extensions (like image/*,.pdf), multiple to allow multi-file selection, and capture=\"user\" or \"environment\" on mobile to invoke the camera directly. Always validate file types and sizes on the server as well.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTML Attribute Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"
+      }
+    ]
+  },
+  "native-validation-constraints": {
+    "description": "HTML constraint validation lets browsers verify required fields, formats, lengths, and numeric bounds declaratively before form submission. Combining native attributes with CSS validation pseudo-classes and the Constraint Validation API delivers instant feedback while server validation remains mandatory.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Constraint Validation Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+      }
+    ]
+  },
+  "validation-attributes": {
+    "description": "Declarative attributes such as required, pattern, minlength, maxlength, min, max, and step enforce client-side rules directly in markup without custom validation libraries. Each attribute maps to a specific ValidityState flag that scripts can inspect.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Constraint Validation Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+      }
+    ]
+  },
+  "required-attribute": {
+    "description": "Adding the boolean required attribute on input, select, or textarea blocks form submission when the control is empty and triggers the valueMissing validity error. On a radio group, placing required on any single radio button ensures the user selects one option from the group.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Constraint Validation Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+      }
+    ]
+  },
+  "pattern-attribute-regex-matching": {
+    "description": "The pattern attribute validates text-like inputs against a regular expression implicitly anchored to match the entire value, flagging failures as patternMismatch. Always document the expected format in visible helper text or a title attribute so users know how to fix mismatches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Constraint Validation Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+      }
+    ]
+  },
+  "minlength-maxlength-attributes": {
+    "description": "The minlength and maxlength attributes constrain user-typed text lengths in UTF-16 code units, raising tooShort or tooLong errors when violated. Note that browsers only enforce minlength when the field is non-empty and only evaluate length constraints on user-edited values.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Constraint Validation Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+      }
+    ]
+  },
+  "min-max-step-constraints": {
+    "description": "Numeric, range, and date-time inputs accept min and max bounds plus a step increment to prevent out-of-range or off-grid values, reporting rangeUnderflow, rangeOverflow, or stepMismatch errors. Remember that step defaults to 1 on number inputs, rejecting decimals unless step is adjusted.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Constraint Validation Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+      }
+    ]
+  },
+  "novalidate-attribute-to-bypass-native-ui": {
+    "description": "Placing novalidate on a form—or formnovalidate on a specific submit button such as Save Draft—suppresses the browser's built-in validation tooltip popups on submit. Teams use novalidate when rendering custom accessible error summaries while still calling the Constraint Validation API in JavaScript.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <form> Form Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+      }
+    ]
+  },
+  "validation-styling-js-api": {
+    "description": "CSS validation pseudo-classes and the DOM Constraint Validation API bridge declarative HTML constraints with polished error styling and custom business-logic checks. Together they let you show errors only after user interaction and announce clear inline messages.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: :user-invalid Pseudo-class",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLFormElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement"
       }
     ]
   },
   "valid-and-invalid-css-pseudo-classes": {
-    "description": "",
+    "description": "The :valid and :invalid CSS pseudo-classes style form controls immediately based on whether their current values satisfy HTML constraints. Because :invalid matches empty required fields on initial page load, combine color cues with icons and avoid flashing premature error borders.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        "title": "MDN: :valid CSS Pseudo-class",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:valid"
       },
       {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
+        "kind": "docs",
+        "title": "MDN: :invalid CSS Pseudo-class",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:invalid"
+      }
+    ]
+  },
+  "user-valid-user-invalid-pseudo-classes": {
+    "description": "Unlike :valid and :invalid, :user-valid and :user-invalid only match after the user has interacted with a field or attempted to submit the form. This Baseline CSS feature eliminates the classic UX bug of highlighting untouched required inputs in red the moment a page loads.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: :user-valid CSS Pseudo-class",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-valid"
       },
       {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+        "kind": "docs",
+        "title": "MDN: :user-invalid CSS Pseudo-class",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid"
+      }
+    ]
+  },
+  "constraint-validation-api-checkvalidity": {
+    "description": "Calling checkValidity() on a form or control returns a boolean and fires an invalid event on failing fields without showing native popups, whereas reportValidity() also displays the browser error message. Inspect element.validity to branch on specific flags like typeMismatch or valueMissing.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLFormElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLButtonElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement"
+      }
+    ]
+  },
+  "setcustomvalidity-for-custom-error-messages": {
+    "description": "The setCustomValidity(message) method attaches a custom validation error—such as mismatched password confirmation fields—that blocks submission until cleared. Always call setCustomValidity(\"\") with an empty string on input once the value becomes valid, or the field stays permanently invalid.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLTextAreaElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLOutputElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLOutputElement"
+      }
+    ]
+  },
+  "responsive-images-modern-formats": {
+    "description": "Optimizing images in HTML combines intrinsic sizing, lazy loading, fetch priority hints, responsive resolution switching, and next-generation codecs like AVIF and WebP. Well-configured image markup cuts transfer weight dramatically while protecting Core Web Vitals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Responsive Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Images"
+      }
+    ]
+  },
+  "core-image-optimization": {
+    "description": "Core HTML image optimization starts on the img element itself: meaningful alt text for accessibility, explicit width and height for aspect-ratio reservation, lazy loading below the fold, and priority hints for hero visuals.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <img> Image Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Images"
+      }
+    ]
+  },
+  "img-element-required-alt-attribute": {
+    "description": "Every img element requires an alt attribute that conveys the image's meaning when it fails to load or is read by a screen reader. Use an empty alt=\"\" for purely decorative graphics so assistive tools skip them instead of announcing raw filenames.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <img> Image Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      }
+    ]
+  },
+  "explicit-width-height-to-prevent-cumulative-layout-shift-cls": {
+    "description": "Setting intrinsic width and height attributes on img lets browsers compute the image's aspect ratio before bytes finish downloading and reserve exact layout space. Combined with CSS max-width: 100% and height: auto, this prevents jarring page jumps that hurt Cumulative Layout Shift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Images"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <img> Image Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      }
+    ]
+  },
+  "loading-lazy-for-native-lazy-loading": {
+    "description": "Adding loading=\"lazy\" defers fetching off-screen images until the user scrolls near them, saving bandwidth and accelerating initial page load without JavaScript observers. Never apply loading=\"lazy\" to above-the-fold Largest Contentful Paint hero images, which should load eagerly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <img> Image Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      }
+    ]
+  },
+  "decoding-async-fetchpriority-high": {
+    "description": "Setting decoding=\"async\" allows browsers to decode large images off the critical rendering path without blocking text paint, while fetchpriority=\"high\" tells the preload scanner to elevate the main hero image above lower-priority assets for faster LCP.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <img> Image Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      }
+    ]
+  },
+  "responsive-imagery": {
+    "description": "Responsive HTML imagery serves different file dimensions, aspect-ratio crops, or modern codecs tailored to each device's viewport and pixel density. Using srcset, sizes, and picture prevents mobile browsers from downloading multi-megabyte desktop banners.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Responsive Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
       }
     ]
   },
   "picture-element-art-direction-format-switching": {
-    "description": "",
+    "description": "The picture element wraps one or more source elements plus a required fallback img, letting browsers choose different crops via media queries (art direction) or modern codecs via type attributes. Apply CSS styling such as object-fit to the inner img rather than picture.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
+        "kind": "docs",
+        "title": "MDN: <picture> Picture Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
       },
       {
         "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+        "title": "MDN: HTMLPictureElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLPictureElement"
       }
     ]
   },
   "srcset-and-sizes-attributes-for-resolution-switching": {
-    "description": "",
+    "description": "The srcset attribute lists candidate image URLs tagged with width descriptors (480w, 800w) or pixel-density descriptors (1x, 2x), while sizes tells the browser how wide the rendered slot will be at each breakpoint. The browser then picks the smallest asset that looks sharp on the user's display.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
+        "kind": "docs",
+        "title": "MDN: Using Responsive Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+      }
+    ]
+  },
+  "source-type-image-avif-and-image-webp-fallbacks": {
+    "description": "Ordering <source type=\"image/avif\"> before <source type=\"image/webp\"> and a fallback JPEG or PNG img inside picture delivers the best compression each browser supports. Browsers inspect the MIME type and skip unsupported formats without downloading wasted bytes.",
+    "resources": [
       {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
+        "kind": "docs",
+        "title": "MDN: <picture> Picture Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
+      }
+    ]
+  },
+  "modern-formats-avif-webp-svg": {
+    "description": "AVIF offers the smallest photographic file sizes with HDR support, WebP provides broad compatibility for both lossy and lossless raster images, and SVG stays resolution-independent for logos, icons, and diagrams. Matching format to asset type maximizes visual sharpness per kilobyte.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Images"
       },
       {
         "kind": "docs",
-        "title": "Wireshark Official User's Guide",
-        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+        "title": "MDN: <picture> Picture Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
+      }
+    ]
+  },
+  "audio-video-media-tracks": {
+    "description": "HTML5 native audio and video elements embed playable media directly in the browser without plugins, paired with track elements for synchronized captions, subtitles, and chapters. Proper codec fallbacks and text tracks ensure reliable, accessible playback across devices.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <video> Video Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <audio> Audio Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio"
+      }
+    ]
+  },
+  "media-playback": {
+    "description": "Native media playback relies on video and audio elements, child source tags for codec negotiation, and preload hints to balance startup speed against bandwidth. Both elements inherit from HTMLMediaElement for scripted playback control.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <video> Video Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLVideoElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement"
+      }
+    ]
+  },
+  "video-element-multiple-source-formats": {
+    "description": "Nesting multiple source elements inside video—such as WebM (VP9 or AV1) followed by MP4 (H.264) with explicit type attributes—lets browsers pick the first codec they decode natively. Include fallback download links inside the video tag for environments where playback fails.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <video> Video Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"
+      }
+    ]
+  },
+  "video-attributes-controls-autoplay-muted-loop-playsinline": {
+    "description": "Boolean attributes shape video UX: controls exposes native play and volume UI, loop restarts playback automatically, and playsinline prevents iOS Safari from forcing fullscreen mode. Modern browsers block autoplay with sound, so decorative background videos must include muted alongside autoplay.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <video> Video Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"
+      }
+    ]
+  },
+  "poster-attribute-for-video-thumbnail-previews": {
+    "description": "The poster attribute specifies an image URL displayed inside the video frame before the user starts playback or while the stream buffers. Pairing poster with preload=\"metadata\" or \"none\" avoids downloading heavy video frames until the visitor clicks play.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: HTMLVideoElement Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement"
+      }
+    ]
+  },
+  "audio-element-for-podcasts-sound": {
+    "description": "The audio element embeds podcasts, voice notes, and sound clips with native transport controls when the controls attribute is present. Supply multiple source formats like Ogg/Opus and MP3, and set preload=\"metadata\" on podcast feeds so pages do not pre-download entire episodes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <audio> Audio Embed Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio"
+      }
+    ]
+  },
+  "accessibility-subtitles": {
+    "description": "Timed text tracks make audio and video accessible to deaf, hard-of-hearing, multilingual, and muted-environment audiences. HTML supports native subtitles, closed captions, audio descriptions, and chapter markers through WebVTT files.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <track> Embed Text Track Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: WebVTT API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API"
+      }
+    ]
+  },
+  "track-element-for-subtitles-captions": {
+    "description": "The void track element sits inside video or audio to link an external .vtt file via src, with default enabling one preferred track automatically. Cross-origin track files require a crossorigin attribute on the parent media element and matching CORS headers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <track> Embed Text Track Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track"
+      }
+    ]
+  },
+  "kind-subtitles-vs-kind-captions": {
+    "description": "Setting kind=\"subtitles\" translates spoken dialogue for viewers who can hear the audio but speak another language, whereas kind=\"captions\" transcribes dialogue plus sound effects and speaker cues for deaf or hard-of-hearing viewers. Other valid kinds include descriptions, chapters, and metadata.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <track> Embed Text Track Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track"
+      }
+    ]
+  },
+  "webvtt-vtt-format-syntax": {
+    "description": "WebVTT (.vtt) files are UTF-8 plain-text documents starting with the WEBVTT header, followed by cue blocks containing start --> end timestamps, optional positioning settings, and caption text. You can style rendered cues from CSS using the ::cue pseudo-element.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: WebVTT File Format",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: WebVTT API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API"
+      }
+    ]
+  },
+  "srclang-label-attributes": {
+    "description": "On a track element, srclang specifies the BCP 47 language code (mandatory when kind=\"subtitles\"), while label supplies the human-readable menu name shown in the player's caption selector. No two tracks on the same media element may share identical kind, srclang, and label values.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: <track> Embed Text Track Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track"
+      }
+    ]
+  },
+  "svg-canvas": {
+    "description": "HTML supports two complementary web graphics models: declarative, DOM-based SVG for crisp scalable icons and diagrams, and imperative, pixel-based Canvas for high-throughput 2D or WebGL rendering. Choosing the right primitive balances accessibility, styling flexibility, and frame rate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Introducing SVG from Scratch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Canvas API Tutorial",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial"
+      }
+    ]
+  },
+  "scalable-vector-graphics-svg": {
+    "description": "SVG describes resolution-independent vector artwork in XML markup that scales cleanly on retina displays and can be styled with CSS or animated via JavaScript. Because SVG nodes live in the DOM when inlined, they support crisp typography, theming, and fine-grained accessibility.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Introducing SVG from Scratch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      }
+    ]
+  },
+  "inline-svg-vs-img-embedded-svg": {
+    "description": "Inlining an svg element directly in HTML lets CSS target internal paths, inherit currentColor, and attach DOM event listeners, at the cost of larger HTML payloads and no external file caching. Embedding via <img src=\"icon.svg\"> enables browser caching and sandboxing but blocks CSS styling of inner shapes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Introducing SVG from Scratch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      }
+    ]
+  },
+  "viewbox-coordinate-system": {
+    "description": "The viewBox=\"min-x min-y width height\" attribute defines an SVG's internal user coordinate space and aspect ratio independently of its rendered CSS width and height. Paired with preserveAspectRatio, viewBox lets vector graphics scale smoothly inside any responsive container.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: SVG viewBox Attribute",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+      }
+    ]
+  },
+  "path-circle-rect-polygon": {
+    "description": "SVG combines basic geometric primitives—rect, circle, ellipse, line, polyline, and polygon—with the versatile path element whose d attribute encodes move, line, arc, and Bezier curve commands. Any complex icon or map outline can be drawn compactly with path.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: SVG <path> Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Introducing SVG from Scratch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
       }
     ]
   },
   "styling-svg-with-css-fill-stroke-currentcolor": {
-    "description": "",
+    "description": "Inline SVG shapes accept CSS presentation properties such as fill, stroke, stroke-width, and opacity, allowing hover states and dark-mode themes without duplicating assets. Setting fill=\"currentColor\" or stroke=\"currentColor\" makes icons automatically match their parent element's text color.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        "title": "MDN: Introducing SVG from Scratch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      }
+    ]
+  },
+  "svg-accessibility-role-img-title-desc": {
+    "description": "For meaningful inline SVGs, add role=\"img\" plus child title and desc elements linked via aria-labelledby so screen readers announce a clear description rather than traversing raw shapes. For purely decorative icons next to visible button text, add aria-hidden=\"true\" and focusable=\"false\".",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using ARIA Roles, States, and Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Techniques"
+      }
+    ]
+  },
+  "html5-canvas": {
+    "description": "The HTML5 canvas element provides an immediate-mode bitmap drawing surface controlled from JavaScript, suited for real-time charts, photo editors, particle effects, and browser games. Because canvas pixels are not DOM nodes, supply fallback content or ARIA descriptions when graphics convey data.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Canvas API Tutorial",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial"
+      }
+    ]
+  },
+  "canvas-element-coordinate-space": {
+    "description": "A canvas defaults to 300 by 150 pixels with its origin (0, 0) at the top-left corner and y increasing downward. Always set the drawing buffer size via HTML width and height attributes scaled by window.devicePixelRatio rather than stretching it with CSS alone, which blurs output.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Canvas API Tutorial",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial"
+      }
+    ]
+  },
+  "2d-context-canvas-getcontext-2d": {
+    "description": "Calling canvas.getContext('2d') returns a CanvasRenderingContext2D interface for drawing paths, rectangles, text, gradients, images, and raw ImageData pixels. Wrap state changes like transforms and clipping regions in ctx.save() and ctx.restore() to keep rendering predictable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Canvas API Tutorial",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial"
+      }
+    ]
+  },
+  "requestanimationframe-animation-loop": {
+    "description": "window.requestAnimationFrame() schedules a draw callback right before the browser's next repaint, synchronizing motion with the display refresh rate and pausing automatically in background tabs. Always multiply movement by elapsed delta time from the callback timestamp so speed stays identical on 60Hz and 120Hz screens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Window.requestAnimationFrame()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+      }
+    ]
+  },
+  "webgl-3d-graphics-canvas-integration": {
+    "description": "Requesting canvas.getContext('webgl2') unlocks hardware-accelerated 2D and 3D GPU rendering backed by OpenGL ES 3.0 shaders, vertex buffers, and textures. Developers either write GLSL shaders directly or build on libraries like Three.js and Babylon.js atop the same canvas element.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: WebGL API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+      }
+    ]
+  },
+  "web-accessibility-a11y-aria": {
+    "description": "Web accessibility ensures people using screen readers, keyboards, voice control, or high-contrast displays can perceive and operate every interface equally. Strong semantic HTML carries most of the accessibility tree automatically, while WAI-ARIA fills gaps for custom interactive widgets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
       },
       {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
+        "kind": "docs",
+        "title": "MDN: Using ARIA Roles, States, and Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Techniques"
+      }
+    ]
+  },
+  "accessibility-fundamentals": {
+    "description": "Core accessibility engineering rests on WCAG conformance criteria: text alternatives for media, full keyboard operability, clear visual contrast, and predictable focus order. Auditing these fundamentals during HTML authoring prevents costly retrofits later.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "W3C: Understanding WCAG 2.2",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/"
+      }
+    ]
+  },
+  "wcag-2-2-principles-pour-perceivable-operable-understandable-robust": {
+    "description": "WCAG 2.2 organizes all accessibility criteria under four POUR principles: Perceivable (alt text, captions, contrast), Operable (keyboard access, target size, focus visibility), Understandable (clear labels, error suggestions), and Robust (valid semantics across assistive technologies).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
       },
+      {
+        "kind": "official",
+        "title": "W3C: Understanding WCAG 2.2",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/"
+      }
+    ]
+  },
+  "keyboard-navigation-focus-trapping-skip-to-content-links": {
+    "description": "Every interactive control must be reachable via Tab and activatable via Enter or Space with a visible focus ring, while a skip-to-content link at the top of body jumps directly to main. Modal dialogs should trap focus inside until dismissed and restore focus to the triggering element on close.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "W3C: Understanding WCAG 2.2",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <main> Main Element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/main"
+      }
+    ]
+  },
+  "descriptive-alt-text-guidelines-for-images": {
+    "description": "Effective alt text states the information or action an image conveys in context—skipping redundant prefixes like Image of—while functional icon links describe their destination. Mark decorative flourishes with alt=\"\" and provide structured text summaries for complex charts.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "color-contrast-ratios-aa-aaa-standards": {
+    "description": "WCAG Level AA requires at least a 4.5:1 luminance contrast ratio for normal text and 3:1 for large text (18pt or 14pt bold) and UI components, while Level AAA raises text contrast to 7:1. Never use color alone to communicate form errors, links, or status states.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "W3C: Understanding WCAG 2.2",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/"
+      }
+    ]
+  },
+  "wai-aria-essentials": {
+    "description": "WAI-ARIA attributes expose roles, accessible names, live states, and dynamic updates to the browser accessibility tree without altering visual rendering or keyboard behavior. Because ARIA adds no built-in interactivity, custom ARIA widgets always require matching JavaScript keyboard handlers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using ARIA Roles, States, and Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Techniques"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: ARIA States and Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes"
+      }
+    ]
+  },
+  "wai-aria-roles-role-alert-role-dialog-role-region": {
+    "description": "ARIA roles classify custom components for assistive tech: role=\"alert\" announces urgent messages immediately, role=\"dialog\" marks modal or non-modal windows, and role=\"region\" paired with an accessible name creates a navigable landmark. Prefer native dialog or section elements whenever possible.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using ARIA Roles, States, and Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Techniques"
+      }
+    ]
+  },
+  "aria-labels-aria-label-aria-labelledby-aria-describedby": {
+    "description": "Use aria-labelledby to reference visible heading or label IDs as an element's accessible name, aria-label when no visible text exists (such as an icon-only button), and aria-describedby to link supplementary hints or validation errors. Note that aria-labelledby takes precedence over aria-label.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: ARIA States and Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes"
+      }
+    ]
+  },
+  "aria-states-aria-expanded-aria-hidden-aria-disabled": {
+    "description": "Dynamic ARIA states track UI transitions: aria-expanded reflects whether a disclosure or menu trigger is open, aria-hidden=\"true\" removes decorative elements from the accessibility tree (never place it on focusable controls), and aria-disabled=\"true\" marks controls unavailable while keeping them focusable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: ARIA States and Properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes"
+      }
+    ]
+  },
+  "aria-live-regions-polite-vs-assertive": {
+    "description": "Adding aria-live=\"polite\" to a status container instructs screen readers to announce injected text at the next natural pause, whereas aria-live=\"assertive\" interrupts speech immediately and should be reserved for critical alerts. Pair with aria-atomic=\"true\" when the whole message must be reread.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: ARIA Live Regions Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: aria-live Attribute",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live"
+      }
+    ]
+  },
+  "first-rule-of-aria-don-t-use-aria-when-semantic-html-exists": {
+    "description": "The W3C First Rule of ARIA states that if a native HTML element or attribute already provides the semantics and behavior you need—such as button, a, input, or nav—use it instead of bolting ARIA onto a div. Native controls ship with tested keyboard, focus, and screen reader behavior out of the box.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "W3C: Using ARIA (First Rule of ARIA)",
+        "url": "https://www.w3.org/TR/using-aria/"
+      }
+    ]
+  },
+  "seo-meta-tags-social-sharing": {
+    "description": "HTML head metadata governs how search engines index pages, deduplicate URLs, render search snippets, and generate rich link previews across social platforms. Clean titles, canonical links, robots directives, Open Graph tags, and JSON-LD structured data maximize discoverability.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Supported Meta Tags",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/special-tags"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Webpage Metadata",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      }
+    ]
+  },
+  "search-engine-optimization": {
+    "description": "Technical HTML SEO focuses on unambiguous document titles, descriptive meta snippets, canonical consolidation, crawler directives, and XML sitemaps. Getting these fundamentals right ensures crawlers spend budget on your primary pages and present accurate listings.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Supported Meta Tags",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/special-tags"
+      }
+    ]
+  },
+  "title-tag-best-practices-50-60-characters": {
+    "description": "Every page needs a unique, descriptive title element inside head—typically 50 to 60 characters—so browser tabs, bookmarks, and search result title links stay concise without truncation. Front-load the page's core topic and avoid repetitive boilerplate or keyword stuffing.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Influencing Title Links",
+        "url": "https://developers.google.com/search/docs/appearance/title-link"
+      }
+    ]
+  },
+  "meta-name-description-150-160-characters": {
+    "description": "The <meta name=\"description\"> tag summarizes a page's value proposition in roughly 150 to 160 characters for search result snippets. While not a direct ranking factor, a specific, page-unique meta description improves organic click-through rate and reduces Google snippet rewrites.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Supported Meta Tags",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/special-tags"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Webpage Metadata",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      }
+    ]
+  },
+  "link-rel-canonical-to-prevent-duplicate-content": {
+    "description": "Placing <link rel=\"canonical\" href=\"https://example.com/page\"> in head tells search engines which absolute HTTPS URL is the authoritative version when tracking parameters, sort orders, or mirrors create duplicates. Include a self-referential canonical on primary pages too.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Consolidate Duplicate URLs",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      },
+      {
+        "kind": "official",
+        "title": "Google Search Central: What is URL Canonicalization",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      }
+    ]
+  },
+  "meta-name-robots-content-index-follow": {
+    "description": "The <meta name=\"robots\"> tag controls page-level indexing and snippet rules using directives such as noindex, nofollow, nosnippet, and max-image-preview:large. Remember that crawlers must be allowed to fetch the page in robots.txt in order to read a noindex meta tag.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Robots Meta Tag Specifications",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: <meta name=\"robots\">",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/robots"
+      }
+    ]
+  },
+  "sitemap-xml-and-robots-txt-integration": {
+    "description": "An XML sitemap at the site root lists canonical URLs (up to 50,000 URLs or 50MB per file) to guide crawler discovery, while robots.txt governs which paths bots may crawl and advertises the sitemap via a Sitemap: directive. Never use robots.txt to hide pages you want deindexed; use noindex instead.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Build and Submit a Sitemap",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+      }
+    ]
+  },
+  "social-media-rich-snippets": {
+    "description": "Social preview tags and JSON-LD structured data turn plain URLs into rich link cards on messaging apps and enhanced search results featuring ratings, breadcrumbs, or prices. Validating both metadata layers before launch prevents broken thumbnails and invalid schema errors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Intro to Structured Data",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+      }
+    ]
+  },
+  "open-graph-protocol-og-title-og-image-og-description-og-url": {
+    "description": "Open Graph meta property tags—og:title, og:description, og:image, og:url, and og:type—control how platforms such as LinkedIn, Facebook, Slack, Discord, and iMessage render link preview cards. Supply an absolute HTTPS URL for og:image at 1200x630 pixels for crisp previews.",
+    "resources": [
       {
         "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+        "title": "Open Graph Protocol Overview",
+        "url": "https://en.wikipedia.org/wiki/Open_Graph_protocol"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Webpage Metadata",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+      }
+    ]
+  },
+  "twitter-card-meta-tags-twitter-card-twitter-image": {
+    "description": "Twitter/X Card meta tags—led by twitter:card (summary or summary_large_image), twitter:title, twitter:description, and twitter:image—customize how shared links render on X. When twitter:title or twitter:image are omitted, X falls back to matching Open Graph properties.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Open Graph Protocol Overview",
+        "url": "https://en.wikipedia.org/wiki/Open_Graph_protocol"
+      }
+    ]
+  },
+  "structured-data-json-ld-script-type-application-ld-json": {
+    "description": "Embedding Schema.org structured data inside a <script type=\"application/ld+json\"> block in head or body lets search engines parse entities without coupling metadata to visible HTML tags. Google recommends JSON-LD over Microdata or RDFa for easier maintenance and validation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Intro to Structured Data",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+      },
+      {
+        "kind": "official",
+        "title": "Google Search Central: Schema Markup Testing Tools",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data"
+      }
+    ]
+  },
+  "schema-org-types-article-product-breadcrumblist-faqpage": {
+    "description": "Common Schema.org types unlock targeted search enhancements: Article highlights author and publish dates, Product surfaces price and availability, BreadcrumbList shows site hierarchy, and FAQPage models question-answer pairs. Always keep structured data faithful to visible page content.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Google Search Central: Structured Data Search Gallery",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
       }
     ]
   },
   "web-components-standards": {
-    "description": "",
+    "description": "Web Components combine three browser-native specifications—Custom Elements, Shadow DOM, and HTML Templates—to build encapsulated, framework-agnostic UI widgets. Components built on these standards run anywhere HTML runs without compiler lock-in.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
+        "kind": "docs",
+        "title": "MDN: Using Custom Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using Shadow DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"
+      }
+    ]
+  },
+  "custom-elements-templates": {
+    "description": "Custom Elements let developers register new HTML tag names backed by JavaScript classes, while template and slot elements supply inert, reusable markup skeletons with light-DOM insertion points.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Custom Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Using Templates and Slots",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots"
+      }
+    ]
+  },
+  "template-and-slot-elements": {
+    "description": "The template element holds inert HTML that is parsed once without rendering or executing scripts until cloned via template.content.cloneNode(true). Inside a shadow root, unnamed and named slot elements project user-supplied light-DOM children into designated layout placeholders.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Templates and Slots",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots"
+      }
+    ]
+  },
+  "custom-elements-customelements-define": {
+    "description": "Calling customElements.define('user-card', UserCard) registers a class extending HTMLElement as a reusable tag whose name must contain a hyphen to avoid colliding with future native elements. Once registered, the browser automatically upgrades existing and newly inserted matching tags.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Custom Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+      }
+    ]
+  },
+  "lifecycle-callbacks-connectedcallback-disconnectedcallback": {
+    "description": "Custom elements expose lifecycle hooks invoked by the browser: connectedCallback() runs when the element joins the document (ideal for rendering and event listeners), disconnectedCallback() cleans up subscriptions on removal, and adoptedCallback() fires when moved between documents.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Custom Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+      }
+    ]
+  },
+  "observedattributes-attributechangedcallback": {
+    "description": "Declaring a static observedAttributes getter array tells the browser which HTML attributes to watch, invoking attributeChangedCallback(name, oldValue, newValue) whenever one is added, updated, or removed. This enables reactive updates directly from declarative HTML attributes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Custom Elements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
       }
     ]
   },
   "shadow-dom-encapsulation": {
-    "description": "",
+    "description": "Shadow DOM attaches a scoped DOM subtree and stylesheet boundary to a host element so internal markup and CSS cannot leak out or collide with page-wide styles. Controlled styling hooks such as CSS custom properties and ::part() allow safe theming across the boundary.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
+        "kind": "docs",
+        "title": "MDN: Using Shadow DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: ShadowRoot Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot"
       }
     ]
   },
   "shadow-dom-element-attachshadow-mode-open": {
-    "description": "",
+    "description": "Calling element.attachShadow({ mode: 'open' }) creates a ShadowRoot accessible via element.shadowRoot for inspection and testing, whereas mode: 'closed' hides that reference from external scripts. Open mode is preferred for most component libraries so DevTools and assistive integrations remain straightforward.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
+        "kind": "docs",
+        "title": "MDN: Using Shadow DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"
+      }
+    ]
+  },
+  "scoped-styles-inside-shadow-root": {
+    "description": "Styles defined in a shadow root's style tag or shared via shadowRoot.adoptedStyleSheets apply exclusively inside that shadow tree without affecting the outer document. Inheritable properties like color and CSS custom properties still cascade across the shadow boundary for theming.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using Shadow DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: ShadowRoot Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot"
       }
     ]
   },
   "css-part-slotted-selectors": {
-    "description": "",
+    "description": "Exposing internal shadow nodes with a part attribute lets page CSS style them cleanly via host::part(name), while ::slotted(selector) inside a shadow stylesheet styles top-level light-DOM nodes projected into a slot. Together they balance strict encapsulation with intentional customization.",
     "resources": [
       {
         "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        "title": "MDN: ::part() CSS Pseudo-element",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::part"
       },
       {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+        "kind": "docs",
+        "title": "MDN: CSS Pseudo-elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
       }
     ]
   },
   "declarative-shadow-dom-template-shadowrootmode-open": {
-    "description": "",
+    "description": "Adding shadowrootmode=\"open\" on a template element inside a host lets the HTML parser attach a shadow root immediately during initial streaming without waiting for JavaScript. This enables zero-flash server-side rendering (SSR) of Web Components.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Eloquent JavaScript (Free Online Book)",
-        "url": "https://eloquentjavascript.net/"
+        "kind": "docs",
+        "title": "MDN: Using Templates and Slots",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: ShadowRoot Web API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot"
+      }
+    ]
+  },
+  "storage-native-web-apis": {
+    "description": "Modern browsers pair HTML documents with native client-side storage engines and platform APIs—from localStorage, IndexedDB, and cookies to Service Workers, Intersection Observer, and Navigator capabilities—enabling fast, offline-capable web apps.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web Storage API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Service Worker API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"
+      }
+    ]
+  },
+  "browser-storage": {
+    "description": "Client-side persistence spans synchronous key-value Web Storage, asynchronous transactional IndexedDB databases, and HTTP cookies transmitted on requests. Selecting the right storage tier depends on payload size, offline queries, and security boundaries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web Storage API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: IndexedDB API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"
+      }
+    ]
+  },
+  "localstorage-sessionstorage-5mb-synchronous": {
+    "description": "localStorage persists string key-value pairs per origin across browser restarts, while sessionStorage clears when its tab closes; both offer roughly 5MB and execute synchronously on the main thread. Never store sensitive auth tokens in Web Storage because any XSS script can read them.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web Storage API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Storage Interface",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage"
+      }
+    ]
+  },
+  "indexeddb-for-large-structured-datastores": {
+    "description": "IndexedDB is an asynchronous, transactional NoSQL object store built into browsers and Web Workers for storing large structured datasets, binary files, and blobs with indexed queries. It avoids blocking UI frames and powers offline-first web applications.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: IndexedDB API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"
+      }
+    ]
+  },
+  "cookies-httponly-secure-samesite-vs-storage": {
+    "description": "Unlike Web Storage, HTTP cookies are automatically sent to matching servers on requests and are capped around 4KB each. Protect session cookies with HttpOnly (blocking JavaScript access against XSS), Secure (HTTPS only), and SameSite=Lax or Strict (mitigating CSRF).",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Using HTTP Cookies",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+      }
+    ]
+  },
+  "modern-browser-capabilities": {
+    "description": "Web app manifests, service workers, viewport observers, and secure-context Navigator APIs bridge traditional web pages with installable app experiences, offline resilience, and native hardware integration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web Application Manifest",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Intersection Observer API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+      }
+    ]
+  },
+  "progressive-web-app-manifest-manifest-webmanifest": {
+    "description": "Linking a JSON manifest via <link rel=\"manifest\" href=\"/manifest.webmanifest\"> tells browsers an app's name, icons, start_url, display mode (such as standalone), and theme_color so users can install the site to their home screen or desktop with a native splash screen.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Web Application Manifest",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Web App Manifest Members Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference"
+      }
+    ]
+  },
+  "service-worker-registration-offline-caching": {
+    "description": "Registering a Service Worker over HTTPS via navigator.serviceWorker.register() installs an event-driven background proxy that intercepts network fetch events and serves assets from Cache Storage. This enables offline fallbacks, stale-while-revalidate caching, and background sync.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Service Worker API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"
+      }
+    ]
+  },
+  "intersection-observer-api-for-viewport-detection": {
+    "description": "IntersectionObserver asynchronously notifies a callback whenever observed elements enter or leave the viewport or a scrollable root container at configurable thresholds and rootMargins. It replaces janky scroll-event polling for infinite lists, lazy hydration, and visibility analytics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Intersection Observer API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+      }
+    ]
+  },
+  "navigator-apis-clipboard-share-geolocation": {
+    "description": "Secure-context Navigator APIs expose native OS integrations behind user gestures and permission prompts: navigator.clipboard reads and writes system clipboard data asynchronously, navigator.share() invokes the OS share sheet, and navigator.geolocation retrieves device coordinates.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN: Clipboard API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN: Web Share API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API"
       }
     ]
   }

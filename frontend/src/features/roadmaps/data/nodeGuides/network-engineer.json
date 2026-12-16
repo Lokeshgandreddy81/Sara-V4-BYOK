@@ -774,8 +774,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "IEEE 802.1Q and Ethernet Bridging",
-        "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q"
+        "title": "CSMA/CD — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Carrier-sense_multiple_access_with_collision_detection"
       }
     ]
   },
@@ -851,6 +851,16 @@
         "kind": "article",
         "title": "IEEE 802.1Q Bridged Networks",
         "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q"
+      }
+    ]
+  },
+  "spanning-tree-high-availability": {
+    "description": "Spanning Tree Protocol prevents Layer 2 broadcast storms by blocking redundant switch links into a loop-free logical tree while keeping backup paths ready for failover. Configuring root bridge priority, RSTP, and port guards ensures rapid convergence without accidental topology loops.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Wireshark Wiki: Spanning Tree Protocol (STP)",
+        "url": "https://wiki.wireshark.org/STP"
       }
     ]
   },
@@ -939,8 +949,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Virtual Router Redundancy Protocol",
-        "url": "https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol"
+        "title": "Link Aggregation (LACP) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Link_aggregation"
       }
     ]
   },
@@ -949,8 +959,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Virtual Router Redundancy Protocol",
-        "url": "https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol"
+        "title": "Link Aggregation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Link_aggregation"
       }
     ]
   },
@@ -971,6 +981,16 @@
         "kind": "article",
         "title": "VRRP - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol"
+      }
+    ]
+  },
+  "glbp-gateway-load-balancing-protocol": {
+    "description": "Gateway Load Balancing Protocol provides first-hop redundancy while actively distributing outbound host traffic across up to four routers in a subnet. An elected Active Virtual Gateway responds to ARP requests with distinct virtual MAC addresses so every redundant uplink carries traffic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Gateway Load Balancing Protocol — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gateway_Load_Balancing_Protocol"
       }
     ]
   },
@@ -999,8 +1019,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Open Shortest Path First - Simple",
-        "url": "https://simple.wikipedia.org/wiki/Open_Shortest_Path_First"
+        "title": "Longest Prefix Match — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Longest_prefix_match"
       }
     ]
   },
@@ -1009,8 +1029,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Open Shortest Path First - Simple",
-        "url": "https://simple.wikipedia.org/wiki/Open_Shortest_Path_First"
+        "title": "Administrative Distance — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Administrative_distance"
       }
     ]
   },
@@ -1019,8 +1039,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Open Shortest Path First - Simple",
-        "url": "https://simple.wikipedia.org/wiki/Open_Shortest_Path_First"
+        "title": "Static Routing — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Static_routing"
       }
     ]
   },
@@ -1029,8 +1049,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Open Shortest Path First - Simple",
-        "url": "https://simple.wikipedia.org/wiki/Open_Shortest_Path_First"
+        "title": "Default Route — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Default_route"
       }
     ]
   },
@@ -1039,8 +1059,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Open Shortest Path First - Simple",
-        "url": "https://simple.wikipedia.org/wiki/Open_Shortest_Path_First"
+        "title": "Distance-Vector Routing Protocol — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Distance-vector_routing_protocol"
       }
     ]
   },
@@ -1138,9 +1158,9 @@
     "description": "IS-IS is a link-state IGP favored by large ISPs and cloud backbones because it runs directly over Layer 2 using extensible TLV encodings, making dual-stack IPv4/IPv6 and Segment Routing additions straightforward. It organizes routers into Level 1 intra-area and Level 2 backbone hierarchies rather than OSPF's Area 0 model.",
     "resources": [
       {
-        "kind": "official",
-        "title": "RFC 2328: OSPF Version 2",
-        "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+        "kind": "article",
+        "title": "IS-IS Routing Protocol — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IS-IS"
       }
     ]
   },
@@ -1359,8 +1379,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Network Security Architecture (NIST)",
-        "url": "https://www.nist.gov/publications/zero-trust-architecture"
+        "title": "Intrusion Detection System — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Intrusion_detection_system"
       }
     ]
   },
@@ -1844,8 +1864,8 @@
     "resources": [
       {
         "kind": "article",
-        "title": "Wi-Fi 7 Deployment Considerations",
-        "url": "https://en.wikipedia.org/wiki/Wi-Fi_7"
+        "title": "Wireless Site Survey — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wireless_site_survey"
       }
     ]
   },
@@ -1983,9 +2003,9 @@
     "description": "iPerf3 runs active client-server TCP and UDP memory-to-memory tests to measure true achievable throughput, TCP retransmits, UDP jitter, and packet loss across WAN links or Wi-Fi cells, helping verify whether a circuit meets its contracted SLA.",
     "resources": [
       {
-        "kind": "article",
-        "title": "Tcpdump - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Tcpdump"
+        "kind": "official",
+        "title": "iPerf3 on GitHub (ESnet)",
+        "url": "https://github.com/esnet/iperf"
       }
     ]
   },
@@ -1993,9 +2013,9 @@
     "description": "Core CLI verification commands such as show ip interface brief, show interfaces (checking CRC, input errors, and duplex), show ip route, show cdp/lldp neighbors, and show ip ospf/bgp summary let engineers rapidly validate physical, Layer 2, and Layer 3 state on production routers and switches.",
     "resources": [
       {
-        "kind": "official",
-        "title": "RFC 5340: OSPF for IPv6",
-        "url": "https://www.ietf.org/proceedings/86/rfc/rfc5340.txt"
+        "kind": "article",
+        "title": "Cisco IOS — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cisco_IOS"
       }
     ]
   },
@@ -2003,9 +2023,9 @@
     "description": "Copper cable certifiers and Time-Domain Reflectometers (TDR) locate exact meter distances to opens, shorts, and split pairs, while Digital Optical Monitoring (DOM / show interfaces transceiver detail) checks SFP/QSFP transmit and receive optical power in dBm to catch dirty fiber connectors or failing lasers.",
     "resources": [
       {
-        "kind": "official",
-        "title": "RFC 5340: OSPF for IPv6",
-        "url": "https://www.ietf.org/proceedings/86/rfc/rfc5340.txt"
+        "kind": "article",
+        "title": "Time-Domain Reflectometer — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Time-domain_reflectometer"
       }
     ]
   },
@@ -2069,6 +2089,16 @@
       }
     ]
   },
+  "streaming-telemetry-gnmi-grpc": {
+    "description": "Model-driven streaming telemetry uses gNMI over gRPC to push structured operational counters from routers and switches at sub-second intervals instead of polling SNMP tables. Subscribing to OpenConfig paths reduces device CPU overhead and delivers fresher visibility into microbursts and interface flaps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenConfig gNMI on GitHub",
+        "url": "https://github.com/openconfig/gnmi"
+      }
+    ]
+  },
   "syslog-centralization-severity-levels": {
     "description": "Syslog (RFC 5424) forwards timestamped device events—classified by facility and eight severity levels from 0 (Emergency) to 7 (Debug)—to centralized collectors over UDP 514 or TLS-encrypted TCP 6514. Centralizing logs preserves forensic history if a router reboots or is compromised.",
     "resources": [
@@ -2116,6 +2146,16 @@
         "kind": "docs",
         "title": "Zabbix Network Device Monitoring",
         "url": "https://www.zabbix.com/documentation/current/en/manual"
+      }
+    ]
+  },
+  "solarwinds-npm": {
+    "description": "SolarWinds Network Performance Monitor polls enterprise routers, switches, and firewalls via SNMP, NetFlow, and synthetic probes to surface latency, packet loss, and interface saturation. Visualizing hop-by-hop path performance helps operations teams isolate faulty links across hybrid networks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "SolarWinds NPM Documentation",
+        "url": "https://documentation.solarwinds.com/en/success_center/npm/content/npm_documentation.htm"
       }
     ]
   },
@@ -2264,6 +2304,16 @@
       }
     ]
   },
+  "yang-data-modeling-language-rfc-6020": {
+    "description": "YANG is a hierarchical data modeling language defined in RFC 6020 that describes network device configuration, operational state, and RPCs in a vendor-neutral schema. Protocols like NETCONF, RESTCONF, and gNMI validate payloads against YANG models to automate reliable multi-vendor provisioning.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RFC 6020: YANG Data Modeling Language",
+        "url": "https://www.rfc-editor.org/info/rfc6020/"
+      }
+    ]
+  },
   "restconf-http-rest-for-network-config": {
     "description": "RESTCONF (RFC 8040) exposes YANG-modeled device configuration and operational state over HTTPS using standard HTTP methods (GET, POST, PUT, PATCH, DELETE) and JSON or XML payloads, making network devices consumable by standard web and CI/CD tooling.",
     "resources": [
@@ -2351,6 +2401,26 @@
         "kind": "docs",
         "title": "Terraform Official Documentation",
         "url": "https://developer.hashicorp.com/terraform/docs"
+      }
+    ]
+  },
+  "git-for-network-configurations-gitops": {
+    "description": "Managing router and switch configurations in Git establishes a versioned source of truth where every topology or ACL change goes through pull requests, peer review, and audit history. GitOps workflows reconcile live devices against the repository so drift is detected and rolled back cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Argo CD: GitOps Core Concepts",
+        "url": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      }
+    ]
+  },
+  "ci-cd-pipelines-for-network-changes": {
+    "description": "Network CI/CD pipelines lint configuration templates, spin up virtualized topologies in tools like Containerlab, and run reachability or routing assertions before touching production hardware. Automating pre-flight validation catches typoed BGP policies and broken ACLs before an outage occurs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Containerlab Documentation",
+        "url": "https://containerlab.dev/manual/dev/doc/"
       }
     ]
   },
@@ -2464,6 +2534,16 @@
       }
     ]
   },
+  "internet-gateways-igw-nat-gateways": {
+    "description": "An Internet Gateway attaches to a cloud VPC to enable bidirectional routing for public subnets with public IP addresses, while a NAT Gateway lets private-subnet instances initiate outbound internet connections without exposing them to unsolicited inbound traffic. Pairing both with explicit route tables enforces clean network segmentation.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS VPC: NAT Gateways Guide",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      }
+    ]
+  },
   "route-tables-vpc-peering": {
     "description": "VPC route tables control where subnet traffic is forwarded using longest-prefix matching across local routes, gateways, and peering links. VPC Peering connects two VPCs privately over the cloud backbone without single points of failure, though peering is strictly non-transitive.",
     "resources": [
@@ -2513,14 +2593,9 @@
     "description": "Azure Virtual Network (VNet) is the regional private network boundary in Microsoft Azure, supporting custom RFC 1918 address spaces, Availability Zone-spanning subnets, Service Endpoints, Private Link, and Azure Route Server BGP integration.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "What is Azure Virtual Network?",
-        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
-      },
-      {
         "kind": "official",
-        "title": "Azure Virtual Network Product Page",
-        "url": "https://azure.microsoft.com/en-in/products/virtual-network"
+        "title": "Microsoft Learn: Azure Virtual Network Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
       }
     ]
   },

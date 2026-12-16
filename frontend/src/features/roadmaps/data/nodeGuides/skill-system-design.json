@@ -1,276 +1,666 @@
 {
-  "traffic-management-cdns": {
-    "description": "",
+  "scalability-trade-offs": {
+    "description": "Designing scalable systems requires balancing latency, throughput, consistency, availability, and operational cost under real-world failure modes. Every architectural choice shifts bottlenecks rather than erasing them, so engineers quantify traffic profiles and SLAs before adding distributed complexity.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Cloud Design Patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+      }
+    ]
+  },
+  "core-principles": {
+    "description": "Foundational distributed-system principles include stateless compute tiers, horizontal scale-out, bounded timeouts, graceful degradation, and explicit failure isolation. Applying these baselines early prevents single points of failure and keeps capacity growth predictable as user load climbs.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Cloud Design Patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "horizontal-vs-vertical-scaling": {
+    "description": "Vertical scaling upgrades a single server's CPU, RAM, or NVMe storage with minimal code changes until hardware ceilings and failover risk intervene. Horizontal scaling spreads traffic across stateless nodes behind load balancers, unlocking elastic capacity at the cost of distributed coordination.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Load Balancing at the Frontend",
+        "url": "https://sre.google/sre-book/load-balancing-frontend/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Sharding Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
+      }
+    ]
+  },
+  "latency-vs-throughput-metrics": {
+    "description": "Latency measures the time a single request takes from client to response—tracked at p50, p95, and p99 percentiles—while throughput measures completed operations per second. Batching or queuing can raise throughput while inflating tail latency, so systems must tune both targets deliberately.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "availability-high-availability-99-999-sla": {
+    "description": "Availability expresses the fraction of time or requests a service succeeds, where 99.9% allows roughly 8.76 hours of annual downtime and 99.999% permits just 5.26 minutes. Achieving five nines demands active-active redundancy, automated failover, error budgets, and zero-downtime deployments.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ]
+  },
+  "cap-theorem-consistency-availability-partition-tolerance": {
+    "description": "The CAP theorem proves that when a network partition splits a distributed data store, it must choose between linearizable consistency (rejecting or blocking writes on the minority side) or availability (serving potentially stale responses). Because real networks drop packets, partition tolerance is mandatory.",
     "resources": [
       {
         "kind": "article",
-        "title": "MDN — Publishing Your Website & Hosting Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+        "title": "Wikipedia: CAP Theorem",
+        "url": "https://en.wikipedia.org/wiki/CAP_theorem"
+      },
+      {
+        "kind": "docs",
+        "title": "Jepsen: Consistency Models",
+        "url": "https://jepsen.io/consistency"
+      }
+    ]
+  },
+  "pacelc-theorem": {
+    "description": "PACELC extends CAP by observing that even without network partitions, replicated systems face a continuous trade-off between latency and consistency. Waiting for synchronous cross-region replication guarantees fresh reads at higher latency, while asynchronous replication stays fast at the risk of stale reads.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia: CAP Theorem",
+        "url": "https://en.wikipedia.org/wiki/CAP_theorem"
+      },
+      {
+        "kind": "docs",
+        "title": "Jepsen: Consistency Models",
+        "url": "https://jepsen.io/consistency"
+      }
+    ]
+  },
+  "strong-vs-eventual-consistency": {
+    "description": "Strong consistency guarantees every read observes the most recent committed write, simplifying financial ledgers and inventory locks at the expense of coordination latency. Eventual consistency lets replicas converge asynchronously for higher availability and lower latency, requiring conflict resolution or idempotent merges.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Jepsen: Consistency Models",
+        "url": "https://jepsen.io/consistency"
       },
       {
         "kind": "article",
-        "title": "Cloudflare — What is a CDN?",
-        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+        "title": "MongoDB: NoSQL Databases Explained",
+        "url": "https://www.mongodb.com/resources/basics/databases/nosql-explained"
+      }
+    ]
+  },
+  "back-of-the-envelope-capacity-estimation": {
+    "description": "Back-of-the-envelope estimation converts daily active users and payload sizes into queries per second, peak bandwidth, storage growth, and cache RAM budgets using powers of two and rough latency numbers. Quick order-of-magnitude math immediately reveals whether a workload fits on one database or requires sharding.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      },
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Table of Contents",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "traffic-management-cdns": {
+    "description": "Traffic management steers global client requests from DNS resolution through edge CDNs, load balancers, reverse proxies, and API gateways before reaching application servers. Layering edge caching and intelligent routing trims round-trip latency and absorbs sudden traffic spikes safely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Load Balancing at the Frontend",
+        "url": "https://sre.google/sre-book/load-balancing-frontend/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs: CDN Glossary",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+      }
+    ]
+  },
+  "dns-geo-dns-routing": {
+    "description": "DNS maps hostnames to IP addresses, while Geo-DNS and latency-based routing return the closest healthy regional endpoint based on the resolver's location. Low TTL values speed up regional failover during outages, though recursive resolvers and clients may still cache records until expiry.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google SRE Book: Load Balancing at the Frontend",
+        "url": "https://sre.google/sre-book/load-balancing-frontend/"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon Route 53 Overview",
+        "url": "https://aws.amazon.com/route53/"
       }
     ]
   },
   "load-balancers-layer-4-vs-layer-7": {
-    "description": "",
+    "description": "Layer 4 load balancers route TCP or UDP flows using only IP addresses and ports for ultra-low overhead and high packet throughput. Layer 7 load balancers terminate TLS and inspect HTTP paths, headers, and cookies, enabling path-based routing, canary splits, and request-level retries.",
     "resources": [
       {
-        "kind": "article",
-        "title": "MDN — Publishing Your Website & Hosting Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+        "kind": "docs",
+        "title": "NGINX Admin Guide: Load Balancer",
+        "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/"
       },
       {
-        "kind": "article",
-        "title": "Cloudflare — What is a CDN?",
-        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+        "kind": "official",
+        "title": "HAProxy Official Site",
+        "url": "https://www.haproxy.org/"
       }
     ]
   },
   "load-balancing-algorithms-round-robin-least-connections": {
-    "description": "",
+    "description": "Round Robin cycles evenly across servers, Weighted Round Robin accounts for uneven host capacity, and Least Connections routes new requests to whichever backend currently holds the fewest active connections. Consistent hashing or IP hash adds session stickiness when upstream caches benefit from locality.",
     "resources": [
       {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "kind": "docs",
+        "title": "F5 NGINX Docs: HTTP Load Balancing",
+        "url": "https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/"
       },
       {
         "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "title": "Google SRE Book: Load Balancing in the Datacenter",
+        "url": "https://sre.google/sre-book/load-balancing-datacenter/"
+      }
+    ]
+  },
+  "reverse-proxies-nginx-envoy-haproxy": {
+    "description": "Reverse proxies such as NGINX, Envoy, and HAProxy sit in front of backend fleets to handle TLS termination, HTTP/2 multiplexing, response compression, health checks, and upstream connection pooling. Envoy also serves as the programmable data plane for sidecar service meshes with dynamic discovery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "NGINX Admin Guide: Load Balancer",
+        "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/"
+      },
+      {
+        "kind": "official",
+        "title": "HAProxy Official Site",
+        "url": "https://www.haproxy.org/"
       }
     ]
   },
   "content-delivery-networks-cdns-edge-compute": {
-    "description": "",
+    "description": "CDNs cache static assets, media segments, and cacheable API responses at globally distributed points of presence close to end users, cutting origin load and RTT. Edge compute runtimes execute lightweight authentication, redirects, and HTML personalization directly at edge nodes before hitting origin servers.",
     "resources": [
       {
-        "kind": "article",
-        "title": "MDN — Publishing Your Website & Hosting Basics",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is a CDN?",
-        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+        "kind": "docs",
+        "title": "MDN Web Docs: CDN Glossary",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
       }
     ]
   },
   "api-gateways-rate-limiting": {
-    "description": "",
+    "description": "An API gateway acts as the unified entry point for external clients, centralizing JWT verification, request validation, protocol translation, routing, and per-tenant rate limiting. Enforcing quotas at the gateway shields downstream microservices from abusive bursts and noisy neighbors.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Amazon API Gateway Overview",
+        "url": "https://aws.amazon.com/api-gateway/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Rate Limiting Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern"
+      }
+    ]
+  },
+  "distributed-caching-patterns": {
+    "description": "Caching stores hot query results and computed payloads in fast memory to slash read latency and protect primary databases from overload. Selecting the right population, invalidation, and eviction strategy prevents stale reads, memory thrashing, and sudden cache-miss storms.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
       },
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
+        "kind": "docs",
+        "title": "Microsoft Learn: Cache-Aside Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "cache-aside-lazy-loading": {
+    "description": "In cache-aside (lazy loading), the application checks the cache first, falls back to the database on a miss, and populates the cache with a TTL before returning. On writes, the app updates the database first and then deletes the stale cache key to avoid race-induced stale entries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Cache-Aside Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
       },
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
+      }
+    ]
+  },
+  "write-through-write-behind-write-back": {
+    "description": "Write-through updates the cache and backing database synchronously on every write, guaranteeing strong cache freshness at the cost of higher write latency. Write-behind (write-back) acknowledges writes immediately in cache and flushes batches asynchronously, boosting throughput while risking data loss on node crashes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Cache-Aside Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  "refresh-ahead-caching": {
+    "description": "Refresh-ahead caching proactively reloads hot keys from the backing store shortly before their TTL expires so user requests continue hitting warm memory without stalling on origin queries. It cuts tail-latency spikes on predictable traffic, though misconfigured thresholds can waste database I/O refreshing cold keys.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
+      }
+    ]
+  },
+  "in-memory-caches-redis-memcached": {
+    "description": "Redis and Memcached serve sub-millisecond reads from RAM to offload relational databases. Memcached excels as a simple multi-threaded key-value object cache, whereas Redis adds rich data structures (sorted sets, hashes, streams), atomic Lua scripts, persistence options, and cluster replication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Memcached Official Site",
+        "url": "https://memcached.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Amazon ElastiCache Overview",
+        "url": "https://aws.amazon.com/elasticache/"
+      }
+    ]
+  },
+  "eviction-policies-lru-lfu-fifo-ttl": {
+    "description": "When cache memory fills up, eviction policies decide which keys to discard: LRU drops the least recently accessed entries, LFU preserves persistently popular keys, FIFO evicts oldest insertions, and TTL removes keys past their expiration window. Choosing allkeys-lru vs volatile-ttl depends on access skew.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Redis Docs: Key Eviction",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      },
+      {
+        "kind": "docs",
+        "title": "Redis Docs: Eviction Policy Reference",
+        "url": "https://redis.io/docs/latest/operate/rs/databases/memory-performance/eviction-policy/"
+      }
+    ]
+  },
+  "mitigating-cache-stampede-thundering-herd": {
+    "description": "A cache stampede occurs when a popular key expires and thousands of concurrent requests miss simultaneously, hammering the backing database with duplicate expensive queries. Mitigations include singleflight request coalescing, distributed mutex locks, probabilistic early recomputation, and randomized TTL jitter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
+      },
+      {
+        "kind": "docs",
+        "title": "Redis Docs: Key Eviction",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      }
+    ]
+  },
+  "cache-penetration-cache-breakdown-defenses": {
+    "description": "Cache penetration happens when queries repeatedly request nonexistent IDs that bypass the cache and hit the database directly, which can be blocked by Bloom filters and short-TTL negative caching. Cache breakdown targets a single expired hot key and is mitigated via mutex locks or logical expiration.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/"
+      },
+      {
+        "kind": "docs",
+        "title": "Redis Docs: Eviction Policy Reference",
+        "url": "https://redis.io/docs/latest/operate/rs/databases/memory-performance/eviction-policy/"
+      }
+    ]
+  },
+  "data-partitioning-consistency": {
+    "description": "Scaling stateful data stores beyond a single machine requires replication for read scale and durability alongside horizontal sharding for write and storage capacity. Each distribution technique introduces trade-offs in replication lag, cross-shard joins, and multi-service transaction coordination.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Sharding Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
+      },
+      {
+        "kind": "docs",
+        "title": "Jepsen: Consistency Models",
+        "url": "https://jepsen.io/consistency"
       }
     ]
   },
   "relational-rdbms-vs-nosql-vs-newsql": {
-    "description": "",
+    "description": "Relational databases like PostgreSQL provide normalized schemas, rich SQL joins, and strict ACID transactions on a single node. NoSQL stores (document, key-value, wide-column, graph) favor flexible schemas and effortless horizontal scale, while NewSQL combines SQL semantics with distributed consensus.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/index.html"
       },
       {
         "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "title": "MongoDB: NoSQL Databases Explained",
+        "url": "https://www.mongodb.com/resources/basics/databases/nosql-explained"
       }
     ]
   },
   "acid-vs-base-properties": {
-    "description": "",
+    "description": "ACID guarantees atomicity, consistency, isolation, and durability so concurrent transactions never expose half-applied state. BASE (Basically Available, Soft state, Eventual consistency) relaxes immediate cross-node synchronization so distributed stores stay writable and low-latency under partition risk.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/index.html"
       },
       {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
+        "kind": "docs",
+        "title": "Microsoft Learn: Saga Design Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+      }
+    ]
+  },
+  "primary-replica-replication-replication-lag": {
+    "description": "Primary-replica replication routes writes to a leader node that streams write-ahead logs to read replicas, scaling read-heavy workloads and enabling failover. Asynchronous replication introduces replication lag where a user may not immediately see their own write unless read-your-writes routing is applied.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/index.html"
       },
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "docs",
+        "title": "Jepsen: Consistency Models",
+        "url": "https://jepsen.io/consistency"
+      }
+    ]
+  },
+  "database-sharding-horizontal-partitioning": {
+    "description": "Horizontal sharding splits rows across independent database servers using a shard key such as tenant_id or hashed user_id so writes and storage scale out linearly. Choosing a high-cardinality shard key prevents hot shards, while cross-shard queries and rebalancing require careful routing metadata.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Sharding Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
       }
     ]
   },
   "consistent-hashing-virtual-nodes": {
-    "description": "",
+    "description": "Consistent hashing maps both keys and storage nodes onto a circular hash ring so adding or removing a node remaps only roughly 1/N of keys instead of rehashing the entire dataset. Assigning multiple virtual nodes per physical server smooths load skew across heterogeneous hardware.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
+        "kind": "docs",
+        "title": "F5 NGINX Docs: HTTP Load Balancing",
+        "url": "https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/"
       },
       {
         "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "Microsoft Learn: Sharding Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
       }
     ]
   },
   "distributed-transactions-two-phase-commit-2pc": {
-    "description": "",
+    "description": "Two-phase commit coordinates atomic commits across multiple databases using a prepare/vote phase followed by a commit or rollback phase led by a coordinator. While 2PC preserves strong atomicity, it holds locks across network round trips and blocks participants if the coordinator crashes mid-protocol.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
         "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "title": "Wikipedia: Two-Phase Commit Protocol",
+        "url": "https://en.wikipedia.org/wiki/Two-phase_commit_protocol"
       }
     ]
   },
   "saga-pattern-for-microservices-transactions": {
-    "description": "",
+    "description": "The Saga pattern replaces blocking distributed locks with a sequence of local transactions across microservices, coordinated via event choreography or a central orchestrator. If a downstream step fails, previously committed services execute explicit compensating transactions to restore business consistency.",
     "resources": [
       {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
+        "kind": "docs",
+        "title": "Microsoft Learn: Saga Design Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+      }
+    ]
+  },
+  "message-brokers-event-streaming": {
+    "description": "Asynchronous messaging decouples producers from consumers, smoothing traffic spikes and enabling independent scaling across microservices. Choosing between task-oriented queues and durable append-only event logs dictates ordering guarantees, replayability, and consumer failure semantics.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "RabbitMQ vs. Apache Kafka Comparison",
+        "url": "https://www.rabbitmq.com/docs/compare/kafka"
       },
       {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
+  "point-to-point-message-queues-rabbitmq-sqs": {
+    "description": "Point-to-point queues such as RabbitMQ and Amazon SQS deliver each message to a single competing worker and remove it upon acknowledgment. Visibility timeouts, per-message retries, and dead-letter routing make queues ideal for background jobs, webhooks, and load leveling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "RabbitMQ Official Documentation",
+        "url": "https://www.rabbitmq.com/docs"
       },
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
+        "kind": "docs",
+        "title": "AWS Docs: Amazon SQS Queue Types",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
       }
     ]
   },
   "log-based-event-streaming-apache-kafka": {
-    "description": "",
+    "description": "Apache Kafka stores events in partitioned, append-only commit logs retained on disk for configurable windows rather than deleting them upon read. Independent consumer groups track their own offsets, allowing real-time analytics, audit pipelines, and historical replay from the same stream.",
     "resources": [
       {
         "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
       },
       {
         "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "title": "RabbitMQ vs. Apache Kafka Comparison",
+        "url": "https://www.rabbitmq.com/docs/compare/kafka"
+      }
+    ]
+  },
+  "pub-sub-architectural-models": {
+    "description": "Publish-subscribe decouples event emitters from subscribers by broadcasting messages to topics or fan-out exchanges so multiple downstream services react independently. Adding a new analytics or notification consumer requires zero changes to the upstream producer.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Official Documentation",
+        "url": "https://www.rabbitmq.com/docs"
+      }
+    ]
+  },
+  "delivery-semantics-at-least-once-exactly-once": {
+    "description": "At-most-once delivery drops messages on failure for maximum speed, while at-least-once retries until acknowledged and may deliver duplicates. True end-to-end exactly-once processing requires transactional producers combined with idempotent consumers or deduplication tables.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "docs",
+        "title": "AWS Docs: Amazon SQS Queue Types",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
+      }
+    ]
+  },
+  "dead-letter-queues-dlq-poison-messages": {
+    "description": "Poison messages that repeatedly crash workers due to malformed payloads or schema mismatches can stall an entire queue if retried forever. Dead-letter queues isolate messages after a max receive count so healthy traffic continues flowing while operators inspect and redrive failures.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "AWS Docs: Using Dead-Letter Queues in Amazon SQS",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      },
+      {
+        "kind": "docs",
+        "title": "RabbitMQ vs. Apache Kafka Comparison",
+        "url": "https://www.rabbitmq.com/docs/compare/kafka"
+      }
+    ]
+  },
+  "idempotent-consumer-pattern": {
+    "description": "An idempotent consumer records processed message IDs or enforces unique database constraints so receiving the same event twice produces the exact same final state. Combining at-least-once broker delivery with idempotent handlers eliminates double-charges and duplicate notifications safely.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter",
+        "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Saga Design Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+      }
+    ]
+  },
+  "event-sourcing-cqrs-pattern": {
+    "description": "Event sourcing persists every state transition as an immutable domain event rather than overwriting rows in place, yielding a complete audit log and deterministic replay. Pairing it with CQRS separates write command models from denormalized read projections optimized for fast queries.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Event Sourcing Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Cloud Design Patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+      }
+    ]
+  },
+  "fault-tolerance-distributed-systems": {
+    "description": "Fault-tolerant architectures assume hardware, networks, and dependencies will fail partially and design containment boundaries so localized glitches never cascade into full outages. Combining timeouts, jittered retries, circuit breakers, bulkheads, and full observability keeps degradation predictable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter",
+        "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Cloud Design Patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+      }
+    ]
+  },
+  "circuit-breaker-pattern-hystrix-resilience4j": {
+    "description": "A circuit breaker tracks recent downstream error rates and trips from Closed to Open once failures cross a threshold, failing fast instead of piling up blocked threads. After a cooldown timer, a Half-Open probe tests recovery before restoring full traffic—a pattern implemented cleanly in Resilience4j.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Circuit Breaker Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+      },
+      {
+        "kind": "docs",
+        "title": "Resilience4j Documentation",
+        "url": "https://resilience4j.readme.io/docs/grafana-1"
       }
     ]
   },
   "rate-limiting-algorithms-token-bucket-leaky-bucket": {
-    "description": "",
+    "description": "Token bucket refills tokens at a steady rate up to a burst capacity, allowing controlled short bursts, while leaky bucket drains requests at a fixed outflow rate to smooth traffic strictly. Sliding window logs and counters trade Redis memory overhead against boundary-spike accuracy.",
     "resources": [
       {
         "kind": "docs",
-        "title": "OpenAPI Specification",
-        "url": "https://swagger.io/specification/"
+        "title": "Microsoft Learn: Rate Limiting Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern"
       },
       {
-        "kind": "article",
-        "title": "Microsoft REST API Guidelines",
-        "url": "https://github.com/microsoft/api-guidelines"
+        "kind": "official",
+        "title": "Amazon API Gateway Overview",
+        "url": "https://aws.amazon.com/api-gateway/"
+      }
+    ]
+  },
+  "bulkhead-graceful-degradation": {
+    "description": "The bulkhead pattern partitions thread pools, connection pools, or compute quotas per downstream dependency or tenant so one stalled service cannot exhaust shared capacity. Graceful degradation pairs isolation with fallbacks—serving cached data or disabling non-critical widgets while core checkout stays up.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn: Bulkhead Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead"
       },
       {
-        "kind": "article",
-        "title": "Google Cloud API Design Guide",
-        "url": "https://cloud.google.com/apis/design"
+        "kind": "docs",
+        "title": "Microsoft Learn: Circuit Breaker Pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
       }
     ]
   },
   "distributed-tracing-opentelemetry-jaeger": {
-    "description": "",
+    "description": "Distributed tracing propagates a W3C trace context across HTTP and RPC hops, linking every service's spans into a single end-to-end waterfall timeline. Instrumenting code with OpenTelemetry and exporting to Jaeger pinpoints exactly which downstream query or retry loop caused tail-latency spikes.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
+        "kind": "docs",
+        "title": "OpenTelemetry Concepts: Signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
       },
       {
         "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "title": "Jaeger Distributed Tracing Documentation",
+        "url": "https://www.jaegertracing.io/docs/latest/"
       }
     ]
   },
   "metrics-centralized-logging-alerting-prometheus-grafana-elk": {
-    "description": "",
+    "description": "Prometheus scrapes multi-dimensional time-series metrics for dashboards and SLO burn-rate alerts in Grafana, while structured centralized logging aggregates searchable event records with trace IDs. Pairing metrics for fast symptom detection with logs for deep root-cause forensics cuts mean time to recovery.",
     "resources": [
       {
         "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
+        "title": "Prometheus Documentation: Overview",
         "url": "https://prometheus.io/docs/introduction/overview/"
       },
       {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "kind": "docs",
+        "title": "OpenTelemetry Logs Specification",
+        "url": "https://opentelemetry.io/docs/concepts/signals/logs/"
       }
     ]
   },
   "zero-trust-architecture-mutual-tls-mtls": {
-    "description": "",
+    "description": "Zero trust eliminates implicit perimeter trust by authenticating, authorizing, and encrypting every service-to-service call regardless of network location. Mutual TLS (mTLS) requires both client and server to verify short-lived X.509 certificates, stopping lateral movement even inside compromised subnets.",
     "resources": [
       {
         "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf"
       }
     ]
   }
