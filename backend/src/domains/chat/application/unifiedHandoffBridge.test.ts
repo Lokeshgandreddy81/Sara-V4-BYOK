@@ -228,3 +228,56 @@ test("validated handoff contracts always fit the persisted swarm schema", () => 
   assert.equal(TypedHandoffContractSchema.safeParse(result.contract).success, true);
   assert.equal(result.contract.findings.length, TYPED_HANDOFF_LIMITS.findings);
 });
+
+test("strict grounding rejects only handoffs with nothing grounded, and never silently", () => {
+  const records = new Map<string, SubagentRecord>([
+    ["vague", makeRecord({ conversationId: "vague", role: "Vague", summary: "Done." })],
+    [
+      "analysis",
+      makeRecord({
+        conversationId: "analysis",
+        role: "Analyst",
+        summary: "Token refresh happens in middleware before every authenticated route.",
+      }),
+    ],
+    [
+      "cited",
+      makeRecord({
+        conversationId: "cited",
+        role: "Cited",
+        summary: "Done.",
+        evidence: [
+          {
+            citation: "[1]",
+            path: "src/auth.ts",
+            startLine: 10,
+            endLine: 12,
+            verified: true,
+          },
+        ],
+      }),
+    ],
+  ]);
+  const getRecord = (id: string) => records.get(id);
+
+  const partial = buildStructuredHandoffBlock({
+    handoffIds: ["vague", "analysis", "cited"],
+    getRecord,
+    strictGrounding: true,
+  });
+  assert.equal(partial.ok, true);
+  if (!partial.ok) return;
+  assert.deepEqual(partial.resolvedIds, ["analysis", "cited"]);
+  assert.deepEqual(Object.keys(partial.contracts), ["analysis", "cited"]);
+  assert.match(partial.missingIds.join(" "), /Vague \(ungrounded handoff rejected/);
+  assert.match(partial.context, /ungrounded handoff rejected/);
+  assert.match(partial.contracts["cited"]!.findings[0] ?? "", /^Verified: \[1\]/);
+
+  const strict = buildStructuredHandoffBlock({
+    handoffIds: ["vague"],
+    getRecord,
+    allowPartial: false,
+    strictGrounding: true,
+  });
+  assert.equal(strict.ok, false);
+});

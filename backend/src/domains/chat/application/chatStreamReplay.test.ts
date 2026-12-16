@@ -7,6 +7,7 @@ import {
   clearInMemoryReplaysForTest,
   createChatStreamReplay,
   pruneExpiredReplays,
+  settleReplayDiskWritesForTest,
   subscribeChatStreamReplay,
   type BufferedSseEvent,
 } from "./chatStreamReplay.js";
@@ -226,4 +227,36 @@ test("coalesces adjacent token events beyond 1500 events without dropping middle
     assert.equal(reconstructed, expectedChunks.join(""));
   }
   clearInMemoryReplaysForTest();
+});
+
+test("terminal done and finish lines never land on disk before earlier queued events", async () => {
+  const persistDir = fs.mkdtempSync(path.join(os.tmpdir(), "replay-order-test-"));
+  try {
+    clearInMemoryReplaysForTest();
+    const runId = "replay-order-123456";
+    const handle = createChatStreamReplay({ runId, ownerId: "user-1", persistDir });
+    // A full batch starts an async append; the terminal lines arrive while it is in flight.
+    for (let i = 0; i < 64; i += 1) handle.record("progress", { type: "status", summary: `s${i}` });
+    handle.record("done", { ok: true });
+    handle.finish();
+
+    await settleReplayDiskWritesForTest();
+    const lines = fs
+      .readFileSync(path.join(persistDir, `${runId}.jsonl`), "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as { kind: string; id?: number; event?: string });
+
+    const events = lines.filter((line) => line.kind === "event");
+    assert.equal(events.length, 65);
+    assert.deepEqual(
+      events.map((line) => line.id),
+      [...events.map((line) => line.id!)].sort((a, b) => a - b)
+    );
+    assert.equal(events.at(-1)?.event, "done");
+    assert.equal(lines.at(-1)?.kind, "finish");
+  } finally {
+    clearInMemoryReplaysForTest();
+    fs.rmSync(persistDir, { recursive: true, force: true });
+  }
 });

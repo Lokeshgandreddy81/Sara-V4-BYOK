@@ -169,7 +169,8 @@ export interface ChatAgentMessage {
   content: string;
   kind?: ChatAgentMessageKind;
   status?: "sent" | "completed" | "failed";
-  handoffContract?: TypedHandoffContract;
+  /** One validated contract per upstream specialist, in handoff order (at most `handoffFrom`). */
+  handoffContracts?: TypedHandoffContract[];
 }
 
 export interface ChatAgentToolEvent {

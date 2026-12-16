@@ -194,6 +194,13 @@ function createSwarmTelemetry(
     totalElapsedMs: 0,
     hitRequestTimeout: false,
     fallbackPlanUsed: params.plan?.planningFallback ?? false,
+    handoffCompleteness: {
+      total: 0,
+      valid: 0,
+      repaired: 0,
+      rejected: 0,
+    },
+    verifierReworkRounds: 0,
     plannedSpecialistCount: params.plan?.specialists.length ?? 0,
     totalModelCalls: 0,
     usage: {
@@ -1734,6 +1741,7 @@ async function runAgentSwarmOrchestrationInternal(
         telemetry.verification.issuesCount = parsedAudit.issues.length;
         telemetry.verification.parseStatus = parsedAudit.parseStatus;
         if (parsedAudit.issues.length > 0) {
+          telemetry.verifierReworkRounds = (telemetry.verifierReworkRounds ?? 0) + 1;
           const auditMessage: ChatAgentMessage = {
             id: `${swarmId}-verification`,
             from: "verifier",
@@ -1944,14 +1952,26 @@ export async function runAgentSwarmOrchestration(
     params.onProgress?.(event);
   };
 
+  const onDelta = params.onDelta
+    ? (delta: string) => {
+        if (delta.length > 0 && telemetry.ttftMs === undefined) {
+          telemetry.ttftMs = Math.max(0, Math.round(performance.now() - runStartedAt));
+        }
+        params.onDelta?.(delta);
+      }
+    : undefined;
+
   try {
     const result = await runAgentSwarmOrchestrationInternal(
-      { ...params, budgetClock, onProgress },
+      { ...params, ...(onDelta ? { onDelta } : {}), budgetClock, onProgress },
       runId,
       supervisionMode,
       telemetry,
       runStartedAt
     );
+    if (telemetry.ttftMs === undefined) {
+      telemetry.ttftMs = Math.max(0, Math.round(performance.now() - runStartedAt));
+    }
     telemetry.provider = result.providerUsed;
     telemetry.model = result.modelUsed;
     return result;

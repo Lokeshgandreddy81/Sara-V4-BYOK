@@ -138,7 +138,7 @@ export interface SubagentUiProjector {
     content: string;
     kind?: ChatAgentMessage["kind"];
     status?: ChatAgentMessage["status"];
-    handoffContract?: ChatAgentMessage["handoffContract"];
+    handoffContracts?: ChatAgentMessage["handoffContracts"];
   }) => void;
   recordToolEvent: (event: ChatAgentToolEvent) => void;
   finalize: (outcome?: "completed" | "failed" | "cancelled") => ChatSwarmState | undefined;
@@ -365,7 +365,9 @@ export function createSubagentUiProjector(params: {
       content: input.content.slice(0, 600),
       ...(input.kind ? { kind: input.kind } : { kind: "update" }),
       ...(input.status ? { status: input.status } : { status: "completed" }),
-      ...(input.handoffContract ? { handoffContract: input.handoffContract } : {}),
+      ...(input.handoffContracts?.length
+        ? { handoffContracts: input.handoffContracts.slice(0, CHAT_SWARM_LIMITS.handoffFrom) }
+        : {}),
     };
     if (state.messages.length >= CHAT_SWARM_LIMITS.messages) {
       state.messages.shift();

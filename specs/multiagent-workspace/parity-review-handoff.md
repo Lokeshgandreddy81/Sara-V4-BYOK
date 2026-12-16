@@ -1,7 +1,7 @@
 # Review handoff: multi-agent lifecycle, typed handoffs and approval-state parity
 
 - **Branch:** `multiagent-parity-hardening` (not pushed)
-- **Commit:** `57c8f180` on top of `ea497b38` (`main`)
+- **Commits:** `57c8f180` (feature and B1–B6 fixes), then the round-2 hardening commit described in section 9, on top of `ea497b38` (`main`)
 - **Size:** 26 files, +1,428 / −102
 - **Authors:** Neon implemented the feature. Claude verified it, then fixed six blocking defects and added regression tests. The fixes are in the same commit.
 - **Ask:** an independent review. Flag anything below that you disagree with, and anything this document doesn't mention.
@@ -36,7 +36,7 @@ Every gate passed at `57c8f180`, run from the repo root:
 - **New `ChatSubagentNode.currentAction?: string`** for live step narration. The schema caps it at 200 characters.
 - **`ChatAgentMessageKind`** adds `finding`, `blocker`, `artifact` and `question` to the existing six kinds.
 - **New `TypedHandoffContract`**: `{ goal, findings, verifiedFacts, openQuestions, artifacts, citations, confidence, nextOwner }`.
-  - It is carried as `ChatAgentMessage.handoffContract`.
+  - It is carried as `ChatAgentMessage.handoffContracts`: one contract per upstream, at most `CHAT_SWARM_LIMITS.handoffFrom` (round 2; it was a single `handoffContract`).
   - It is validated by `TypedHandoffContractSchema` (`schemas/index.ts:1043`), which is also wired into the persisted swarm-message schema (`:1150`).
   - Its bounds live in `TYPED_HANDOFF_LIMITS` (`types/chatProgress.ts:39`), the single source for producers and readers.
 - **`ChatPermissionRequest`** adds `subagentId` and `subagentName`.
@@ -57,7 +57,7 @@ Every gate passed at `57c8f180`, run from the repo root:
   - `evaluateToolCall` takes `subagentId`, `subagentName` and `onApprovalStateChange`. It fires `waiting_approval` before prompting (`:1044`) and `running` once the request settles (`:1003`), whether by approval, denial, timeout or abort.
 - **`subagentExecutor.ts`**
   - Wires the approval callback for top-level children (`:2041`), so only the gated child's UI node changes status.
-  - Attaches the first handoff contract to the handoff UI message.
+  - Attaches every upstream handoff contract to the handoff UI message (round 2).
 - **`subagentUiProjection.ts`**
   - Keeps `currentAction` up to date from tool events and clears it on terminal states.
   - Treats `waiting_approval` as live when assigning leases and when finalizing.
@@ -66,7 +66,7 @@ Every gate passed at `57c8f180`, run from the repo root:
 - **`chatStreamReplay.ts`**
   - The terminal `done` and `error` events are flushed synchronously (`:381`).
 - **`swarmTelemetry.ts`**
-  - Declares `ttftMs`, `handoffCompleteness` and `verifierReworkRounds`. **Nothing sets them yet.**
+  - Declares `ttftMs`, `handoffCompleteness` and `verifierReworkRounds`. Round 2 sets them; see section 9.
 
 ### Persistence (`backend/src/domains/chat/repositories`)
 
@@ -117,14 +117,14 @@ Also fixed: every contract is clamped to `TYPED_HANDOFF_LIMITS`, so an oversized
 
 ## 5. Places to look hardest
 
-1. **Only the first handoff contract reaches the UI.** `Object.values(contracts)[0]` is attached to the coordination message in both `dynamicLeadOrchestrator.ts` and `subagentExecutor.ts`. A handoff from several upstreams shows only one contract in the UI. The model still gets all of them in the prompt text.
-2. **Rejecting ungrounded handoffs is off in production.** `strictGrounding` defaults to `false`, and neither caller sets it. `subagentExecutor.ts:2903` also passes no `evidenceLedger`. In practice handoffs are only repaired or downgraded, never rejected.
+1. ~~**Only the first handoff contract reaches the UI.**~~ _Fixed in round 2._ `Object.values(contracts)[0]` is attached to the coordination message in both `dynamicLeadOrchestrator.ts` and `subagentExecutor.ts`. A handoff from several upstreams shows only one contract in the UI. The model still gets all of them in the prompt text.
+2. ~~**Rejecting ungrounded handoffs is off in production.**~~ _Changed in round 2: on in the subagent executor, with narrowed semantics (section 9)._ `strictGrounding` defaults to `false`, and neither caller sets it. `subagentExecutor.ts:2903` also passes no `evidenceLedger`. In practice handoffs are only repaired or downgraded, never rejected.
 3. **The handoff prompt changed.** In the `buildStructuredHandoffBlock` path, the raw summary excerpt went from 1,400 to 900 characters and now follows the formatted contract. Worth checking against prompt-quality expectations.
 4. **The approval callback can briefly report `running` on Stop.** `stopInstance` aborts the controller before setting `killed`. The terminal update follows, so the final state is correct.
-5. **Tool slots and approvals.** The semaphore is acquired after the "Executing …" activity is emitted, so a queued tool looks like it is running. A gated tool holds its slot for the whole approval wait, up to 5 minutes.
-6. **Sync write in `chatStreamReplay.ts`.** The flush for `done`/`error` uses `appendFileSync` outside `entry.writeChain`. It can land on disk before earlier async lines that are still queued. `finish()` already behaved this way.
+5. ~~**Tool slots and approvals.**~~ _Fixed in round 2._ The semaphore is acquired after the "Executing …" activity is emitted, so a queued tool looks like it is running. A gated tool holds its slot for the whole approval wait, up to 5 minutes.
+6. ~~**Sync write in `chatStreamReplay.ts`.**~~ _Fixed in round 2._ The flush for `done`/`error` uses `appendFileSync` outside `entry.writeChain`. It can land on disk before earlier async lines that are still queued. `finish()` already behaved this way.
 7. **Theme and layout (not checked visually):**
-   - the handoff card's `bg-white/80` is remapped for dark mode only inside `data-chat-surface="opencode"`;
+   - ~~the handoff card's `bg-white/80`~~ (now `--border-weak` / `--surface-raised` tokens);
    - amber, sky and rose dots in dark and black themes;
    - truncation of the dock's "name · action" line at narrow widths.
 8. **Places that only check for `running`.** About 27 frontend checks still look only for `"running"`. `pinnedPlanBanner.ts` and `AgentWorkspaceLayoutMenu.tsx` render `waiting_approval` as pending.
@@ -167,3 +167,32 @@ cd ../frontend && npx tsx --test src/features/chat/components/thinkingProgress.t
 ## 8. Known issues
 
 The non-blocking findings are listed under "Known issues" in [README.md](README.md), in the "multi-agent parity review (2026-12-16)" block. Items 4–8 in section 5 overlap with that list.
+
+## 9. Round 2 hardening
+
+Requested follow-ups, and what changed:
+
+- **Chaos invariants.** An unreviewed draft of new tests in `multiAgentChaosEval.test.ts` had 15 TypeScript errors; it used APIs that do not exist (`runTurn`, a `wait` tool, envelope-shaped session results, `mode`/`requestId`). It was replaced with six tests against the real APIs:
+  - write-scope conflict, including nested scopes and release once the owner settles;
+  - evidence inheritance;
+  - handoff validation, with and without strict grounding;
+  - per-subagent approval state across approve, deny and abort;
+  - handoff-completeness counting.
+- **Telemetry (wiring drafted alongside those tests, reviewed and corrected here).**
+  - `ttftMs` has a single owner, `agentSwarmOrchestrator`, measured from run start to the first answer delta, or to the answer when nothing streamed. The dynamic lead used to set it from its own later start; that is removed.
+  - `handoffCompleteness` counts a contract only when its spawn or follow-up is accepted (`acceptHandoff`, which also inherits the evidence), and a refusal through `rejectHandoff`. Before this, every attempt rejected by the concurrency limit, and each retry, was counted.
+  - `verifierReworkRounds` counts audits with issues (static swarm) and conflict reconciliations (dynamic lead).
+- **Replay order.** In `chatStreamReplay.ts` a terminal flush is synchronous only when no async append is in flight; otherwise it joins `writeChain`. The existing restart chaos test relied on the old out-of-order write: it read the file in the same tick, before earlier async lines landed. It now waits for queued writes via `settleReplayDiskWritesForTest`.
+- **Tool slots.**
+  - `providerToolLoop` takes the slot before narrating `Executing …`. A waiting call emits `Queued …`.
+  - `executeCustomTool` gets a `ProviderToolExecutionContext` with `withoutToolSlot`. `executeGuardedChildTool` runs the approval wait through it, so a pending approval no longer holds one of the six slots.
+- **Handoff lineage.**
+  - `handoffContracts[]` replaces `handoffContract` in contracts, backend, normalizer and inspector. The inspector renders one card per upstream, titled by that upstream's goal.
+  - The normalizer drops invalid contracts individually.
+- **Grounding.**
+  - The subagent executor keeps no `EvidenceLedger`; its evidence is each record's verified `evidence` / `documentEvidence`, which `buildTypedHandoffContract` already reads. So there was no ledger to wire in.
+  - `strictGrounding` is now on there, and was narrowed to reject only handoffs with vague findings and no verified fact or citation. The original rule would also have dropped concrete but uncited analysis, which most subagent work is.
+  - A rejected upstream appears to the downstream agent as a coverage gap, or as an error when `AllowPartialHandoff` is false.
+- **Inspector card.** It was already on theme tokens in `57c8f180`. That styling change reached the commit without review; it was checked and kept.
+
+New finding, not fixed (needs a decision): subagent tool calls are permission-checked twice. See the last items under "Known issues" in [README.md](README.md).

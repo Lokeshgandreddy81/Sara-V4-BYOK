@@ -235,13 +235,15 @@ Non-blocking findings from the Item 18 (P2) review (follow-ups, not fixed):
 
 Non-blocking findings from the multi-agent parity review (2026-12-16; follow-ups, not fixed):
 
-- The new `SwarmRunTelemetry` fields `ttftMs`, `handoffCompleteness` and `verifierReworkRounds` are declared but never set.
+- ~~The new `SwarmRunTelemetry` fields `ttftMs`, `handoffCompleteness` and `verifierReworkRounds` are declared but never set.~~ Resolved: `agentSwarmOrchestrator` owns `ttftMs`; the dynamic lead counts handoffs only when a spawn or follow-up is accepted (`acceptHandoff`) or refused (`rejectHandoff`); audit issues and conflict reconciliations count as rework rounds.
 - `writeScopes` on `spawn_agent` are only checked against siblings at spawn time; nothing stops a specialist writing outside its declared scope while it runs.
 - `stopInstance` aborts before it marks the child `killed`, so the approval callback can emit a brief `running` update before the terminal update.
-- A tool call waiting for approval holds one of the six `providerToolLoop` slots for up to the 5-minute approval timeout.
+- ~~A tool call waiting for approval holds one of the six `providerToolLoop` slots for up to the 5-minute approval timeout.~~ Resolved: `executeCustomTool` receives `withoutToolSlot`, and subagent approval waits run outside the slot. A call waiting for a slot now narrates `Queued …`, not `Executing …`.
 - `subagentId` / `subagentName` on `ChatPermissionRequest` are not read by the frontend yet, so there is no per-agent inline approval card.
 - About 27 frontend checks still test only `status === "running"`; `pinnedPlanBanner` and `AgentWorkspaceLayoutMenu` show `waiting_approval` as pending. A shared "agent is live" helper would remove the drift.
 - `WorkspaceActivitySection` auto-expands when work starts but does not collapse again once idle.
-- The inspector's handoff card uses `bg-white/80`, which is remapped for dark mode only inside `data-chat-surface="opencode"`; theme tokens would be safer.
-- `chatStreamReplay` now flushes `done`/`error` synchronously, outside the async write chain (as `finish()` already did), so the line can land on disk before earlier queued lines.
+- ~~The inspector's handoff card uses `bg-white/80`, which is remapped for dark mode only inside `data-chat-surface="opencode"`; theme tokens would be safer.~~ Resolved: the card uses `--border-weak` and `--surface-raised`, and renders one card per upstream contract (`handoffContracts`).
+- ~~`chatStreamReplay` now flushes `done`/`error` synchronously, outside the async write chain (as `finish()` already did), so the line can land on disk before earlier queued lines.~~ Resolved: a terminal flush writes synchronously only when no async append is in flight; otherwise it joins `writeChain`, so lines stay in order.
 - `EvidenceLedger.inheritedForSlot` records handoff inheritance but nothing reads it yet besides tests; downstream specialists see upstream evidence through the handoff context text.
+- Subagent tool calls are permission-checked twice: once by the child's `providerToolLoop` (which `chat.service` gives the run's `permissionCoordinator`) and again in `executeGuardedChildTool`. With "approve once", an asked tool prompts twice; only the second prompt carries `subagentId` and drives `waiting_approval`. Dropping the loop-level check for subagent loops would also drop it for nested-spawn and swarm-board tools, which `executeGuardedChildTool` does not see, so this needs a deliberate decision.
+- Strict grounding in the subagent executor rejects only handoffs with vague findings and no verified fact or citation; concrete but uncited analysis still passes at reduced confidence. The dynamic lead does not use strict grounding.

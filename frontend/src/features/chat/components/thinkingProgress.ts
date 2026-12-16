@@ -130,11 +130,14 @@ function normalizeAgentMessageKind(value: unknown): ChatAgentMessage["kind"] | u
     : undefined;
 }
 
-/** An invalid contract is dropped on its own; it never discards the message that carries it. */
-function normalizeHandoffContract(value: unknown): ChatAgentMessage["handoffContract"] {
-  if (value === undefined) return undefined;
-  const parsed = TypedHandoffContractSchema.safeParse(value);
-  return parsed.success ? parsed.data : undefined;
+/** Invalid contracts are dropped one by one; they never discard the message that carries them. */
+function normalizeHandoffContracts(value: unknown): ChatAgentMessage["handoffContracts"] {
+  if (!Array.isArray(value)) return undefined;
+  const contracts = value.slice(0, CHAT_SWARM_LIMITS.handoffFrom).flatMap((item) => {
+    const parsed = TypedHandoffContractSchema.safeParse(item);
+    return parsed.success ? [parsed.data] : [];
+  });
+  return contracts.length > 0 ? contracts : undefined;
 }
 
 function normalizeCurrentAction(value: unknown): string | undefined {
@@ -434,8 +437,8 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
       ...(message.status === "sent" || message.status === "completed" || message.status === "failed"
         ? { status: message.status }
         : {}),
-      ...(normalizeHandoffContract(message.handoffContract)
-        ? { handoffContract: normalizeHandoffContract(message.handoffContract)! }
+      ...(normalizeHandoffContracts(message.handoffContracts)
+        ? { handoffContracts: normalizeHandoffContracts(message.handoffContracts)! }
         : {}),
     });
   }
@@ -726,7 +729,7 @@ export function applyChatProgressEvent(
       return current;
     }
     const validKind = normalizeAgentMessageKind(rawMsg.kind);
-    const handoffContract = normalizeHandoffContract(rawMsg.handoffContract);
+    const handoffContracts = normalizeHandoffContracts(rawMsg.handoffContracts);
     const validStatus =
       rawMsg.status === "sent" || rawMsg.status === "completed" || rawMsg.status === "failed"
         ? rawMsg.status
@@ -750,7 +753,7 @@ export function applyChatProgressEvent(
         .slice(0, 600),
       ...(validKind ? { kind: validKind } : {}),
       ...(validStatus ? { status: validStatus } : {}),
-      ...(handoffContract ? { handoffContract } : {}),
+      ...(handoffContracts ? { handoffContracts } : {}),
     };
     const exists = current.swarm.messages.some((m) => m.id === msg.id);
     let nextMessages: ChatAgentMessage[];

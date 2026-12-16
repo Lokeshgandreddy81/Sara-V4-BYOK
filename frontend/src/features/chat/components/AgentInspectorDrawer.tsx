@@ -842,40 +842,46 @@ export function AgentInspectorDrawer({
                       </span>
                     ) : null}
                     <p className="mt-0.5 text-[var(--text-weak,#5c5c5c)]">{note.content}</p>
-                    {note.handoffContract ? (
-                      <div className="mt-1.5 space-y-1 rounded border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-[12px] text-[var(--text-weak,#5c5c5c)]">
+                    {note.handoffContracts?.map((contract, index) => (
+                      <div
+                        key={`${note.id}-contract-${index}`}
+                        data-testid="handoff-contract-card"
+                        className="mt-1.5 space-y-1 rounded border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-[12px] text-[var(--text-weak,#5c5c5c)]"
+                      >
                         <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[var(--text-strong,#161616)]">
-                          <span>Typed handoff · {note.handoffContract.nextOwner}</span>
-                          <span className="uppercase text-[var(--text-muted,#808080)]">
-                            {note.handoffContract.confidence} confidence
+                          <span className="min-w-0 truncate">
+                            Typed handoff · {contract.goal || contract.nextOwner}
+                          </span>
+                          <span className="shrink-0 uppercase text-[var(--text-muted,#808080)]">
+                            {contract.confidence} confidence
                           </span>
                         </div>
-                        {note.handoffContract.findings.length > 0 ? (
+                        {contract.findings.length > 0 ? (
                           <p className="text-[var(--text-weak,#5c5c5c)]">
                             <span className="font-medium text-[var(--text-strong,#161616)]">
                               Findings:
                             </span>{" "}
-                            {note.handoffContract.findings.slice(0, 3).join(" · ")}
+                            {contract.findings.slice(0, 3).join(" · ")}
                           </p>
                         ) : null}
-                        {note.handoffContract.verifiedFacts.length > 0 ? (
+                        {contract.verifiedFacts.length > 0 ? (
                           <p className="text-[var(--text-weak,#5c5c5c)]">
                             <span className="font-medium text-[var(--text-strong,#161616)]">
                               Verified:
                             </span>{" "}
-                            {note.handoffContract.verifiedFacts.slice(0, 3).join(" · ")}
+                            {contract.verifiedFacts.slice(0, 3).join(" · ")}
                           </p>
                         ) : null}
-                        {note.handoffContract.openQuestions.length > 0 ? (
+                        {contract.openQuestions.length > 0 ? (
                           <p className="text-[var(--text-weak,#5c5c5c)]">
                             <span className="font-medium text-[var(--text-strong,#161616)]">
                               Open questions:
                             </span>{" "}
-                            {note.handoffContract.openQuestions.slice(0, 2).join(" · ")}
+                            {contract.openQuestions.slice(0, 2).join(" · ")}
                           </p>
                         ) : null}
                       </div>
-                    ) : null}
+                    ))}
                   </li>
                 ))}
               </ul>

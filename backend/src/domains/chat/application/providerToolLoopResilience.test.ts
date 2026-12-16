@@ -926,3 +926,76 @@ test("runProviderToolLoop never fabricates Task completed on incomplete empty po
 
   assert.equal(zeroToolEmptyResult.finalText, "");
 });
+
+test("tool slots: a queued call never narrates as executing, and an approval wait frees its slot", async () => {
+  let turnIndex = 0;
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "openai",
+    modelUsed: "gpt-6.2-sol",
+    async runToolTurn() {
+      turnIndex += 1;
+      if (turnIndex === 1) {
+        return makeTurnResult({
+          stopReason: "tool_use",
+          toolCalls: [
+            { id: "gated", name: "Write", input: { path: "a.md", content: "a" } },
+            { id: "sibling", name: "read_file", input: { path: "b.md" } },
+          ],
+        });
+      }
+      return makeTurnResult({ text: "Both done." });
+    },
+  };
+
+  const timeline: string[] = [];
+  const toolEvents: ChatAgentToolEvent[] = [];
+  let releaseApproval!: () => void;
+  const approval = new Promise<void>((resolve) => {
+    releaseApproval = resolve;
+  });
+
+  const result = await runProviderToolLoop({
+    adapter,
+    messages: [{ role: "user", content: "Write a.md and read b.md." }],
+    systemInstruction: "Test",
+    conversationId: "conv-slots",
+    tools: DUMMY_TOOLS,
+    maxConcurrentTools: 1,
+    onActivity: (summary) => timeline.push(`activity:${summary}`),
+    onToolEvent: (event) => toolEvents.push(event),
+    executeCustomTool: async (name, _input, _signal, context) => {
+      timeline.push(`start:${name}`);
+      if (name === "Write") {
+        assert.ok(context, "the loop must hand each tool its execution context");
+        // The sibling can only finish while this call waits outside its slot.
+        await context.withoutToolSlot(async () => {
+          timeline.push("approval:waiting");
+          await approval;
+        });
+      } else {
+        releaseApproval();
+      }
+      timeline.push(`end:${name}`);
+      return { content: `${name} ok` };
+    },
+  });
+
+  assert.equal(result.finalText, "Both done.");
+  // read_file queues as soon as Write takes the only slot, and runs only once Write steps out.
+  assert.deepEqual(timeline, [
+    "activity:Queued read_file",
+    "activity:Executing Write",
+    "start:Write",
+    "approval:waiting",
+    "activity:Executing read_file",
+    "start:read_file",
+    "end:read_file",
+    "end:Write",
+  ]);
+  assert.deepEqual(
+    toolEvents
+      .filter((event) => event.id === "sibling" && event.status === "running")
+      .map((event) => event.summary),
+    ["Running read_file", "Queued read_file", "Running read_file"]
+  );
+});

@@ -1052,7 +1052,7 @@ test("approval state, live step narration, typed kinds and handoff contracts sur
       round: 1,
       content: "Handed off settled findings.",
       kind: "handoff",
-      handoffContract: contract,
+      handoffContracts: [contract, { ...contract, goal: "Audit billing", nextOwner: "Deployer" }],
     },
   });
   progress = applyChatProgressEvent(progress, {
@@ -1063,9 +1063,9 @@ test("approval state, live step narration, typed kinds and handoff contracts sur
       from: "Sara",
       to: "Deployer",
       round: 1,
-      content: "Malformed contract is dropped, message kept.",
+      content: "Malformed contract is dropped, the rest kept.",
       kind: "handoff",
-      handoffContract: { ...contract, confidence: "certain" },
+      handoffContracts: [{ ...contract, confidence: "certain" }, contract],
     } as never,
   });
   assert.ok(progress?.mode === "swarm");
@@ -1073,8 +1073,12 @@ test("approval state, live step narration, typed kinds and handoff contracts sur
     progress.swarm.messages.map((message) => message.kind),
     ["finding", "blocker", "artifact", "question", "handoff", "handoff"]
   );
-  assert.deepEqual(progress.swarm.messages[4]?.handoffContract, contract);
-  assert.equal(progress.swarm.messages[5]?.handoffContract, undefined);
+  // Every upstream contract survives, in order; invalid ones are dropped individually.
+  assert.deepEqual(
+    progress.swarm.messages[4]?.handoffContracts?.map((item) => item.goal),
+    ["Audit session handling", "Audit billing"]
+  );
+  assert.deepEqual(progress.swarm.messages[5]?.handoffContracts, [contract]);
 
   const live = {
     ...progress.swarm,
@@ -1088,5 +1092,8 @@ test("approval state, live step narration, typed kinds and handoff contracts sur
   const reloaded = normalizeChatSwarmState(JSON.parse(JSON.stringify(archive)).metadata.swarmState);
   assert.equal(reloaded?.agents[0]?.status, "waiting_approval");
   assert.equal(reloaded?.agents[0]?.currentAction, "Awaiting deploy");
-  assert.deepEqual(reloaded?.messages[4]?.handoffContract, contract);
+  assert.deepEqual(
+    reloaded?.messages[4]?.handoffContracts,
+    progress.swarm.messages[4]?.handoffContracts
+  );
 });

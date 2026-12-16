@@ -4,7 +4,7 @@ import {
   DEFAULT_MAX_RUN_TOKENS,
   type SpecialistBudgetOptions,
 } from "./specialistBudget.js";
-import { CHAT_AGENT_ARCHETYPES } from "@charan-interiors/contracts";
+import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "@charan-interiors/contracts";
 import type {
   ChatAgentMessage,
   ChatAgentMessageKind,
@@ -789,6 +789,13 @@ function leadPrompt(
 }
 
 export interface DynamicLeadTelemetry {
+  handoffCompleteness?: {
+    total: number;
+    valid: number;
+    repaired: number;
+    rejected: number;
+  };
+  verifierReworkRounds?: number;
   leadTurns?: number;
   dynamicSpawns?: number;
   waitCalls?: number;
@@ -923,6 +930,14 @@ export interface DynamicLeadResult {
 export async function runDynamicLeadOrchestrator(
   params: DynamicLeadOrchestratorParams
 ): Promise<DynamicLeadResult> {
+  // ttftMs is measured by the run owner (agentSwarmOrchestrator) from the true run start.
+  const handoffCompleteness = (params.telemetry.handoffCompleteness ??= {
+    total: 0,
+    valid: 0,
+    repaired: 0,
+    rejected: 0,
+  });
+  params.telemetry.verifierReworkRounds ??= 0;
   const maxLeadTurns = Math.max(1, params.limits?.maxLeadTurns ?? DEFAULT_MAX_LEAD_TURNS);
   const maxTotalSpawns = Math.max(1, params.limits?.maxTotalSpawns ?? DEFAULT_MAX_TOTAL_SPAWNS);
   const maxConcurrentAgents = Math.max(
@@ -1261,6 +1276,8 @@ export async function runDynamicLeadOrchestrator(
     context: string;
     contracts: Record<string, TypedHandoffContract>;
     evidenceIds: string[];
+    /** How many contracts passed validation as-is vs. needed repair. */
+    validation: { valid: number; repaired: number };
   } | null => {
     if (agentIds.length > 8) return null;
     const selected: StatefulAgentThread[] = [];
@@ -1282,6 +1299,7 @@ export async function runDynamicLeadOrchestrator(
     if (selected.length === 0 && agentIds.length > 0) return null;
     const contracts: Record<string, TypedHandoffContract> = {};
     const inheritableEvidenceIds = new Set<string>();
+    const validation = { valid: 0, repaired: 0 };
     const sections = selected.map((thread) => {
       const env = thread.latestEnvelope!;
       const slotEvidence = evidenceLedger
@@ -1309,6 +1327,8 @@ export async function runDynamicLeadOrchestrator(
         nextOwner: (nextOwner ?? "Downstream specialist").slice(0, 100),
       };
       const validated = validateAndRepairHandoffContract(rawContract, { evidenceLedger });
+      if (validated.repaired) validation.repaired += 1;
+      else validation.valid += 1;
       contracts[thread.node.id] = validated.contract;
       return `### ${thread.node.name}\n${formatTypedHandoffContract(validated.contract)}\n${formatStructuredEnvelope(
         env,
@@ -1327,17 +1347,35 @@ export async function runDynamicLeadOrchestrator(
       context: sections.join("\n\n").slice(0, 8_000),
       contracts,
       evidenceIds: [...inheritableEvidenceIds],
+      validation,
     };
   };
 
-  /** Records upstream evidence as inherited by an accepted downstream slot; never call before acceptance. */
-  const inheritHandoffEvidence = (
+  /**
+   * Commits a handoff once its spawn or follow-up is accepted: the target slot inherits upstream
+   * evidence and the contracts count toward handoff completeness. Never call before acceptance,
+   * so rejected or retried attempts neither leak evidence nor inflate telemetry.
+   */
+  const acceptHandoff = (
     targetSlotIndex: number,
-    handoff: { evidenceIds: readonly string[] } | null | undefined
+    handoff:
+      | { evidenceIds: readonly string[]; validation: { valid: number; repaired: number } }
+      | null
+      | undefined
   ): void => {
-    if (handoff && handoff.evidenceIds.length > 0) {
+    if (!handoff) return;
+    if (handoff.evidenceIds.length > 0) {
       evidenceLedger.inheritForSlot(targetSlotIndex, handoff.evidenceIds);
     }
+    handoffCompleteness.valid += handoff.validation.valid;
+    handoffCompleteness.repaired += handoff.validation.repaired;
+    handoffCompleteness.total += handoff.validation.valid + handoff.validation.repaired;
+  };
+
+  /** Counts a requested handoff that was refused (cycle, invalid source, or failed upstream). */
+  const rejectHandoff = (): void => {
+    handoffCompleteness.total += 1;
+    handoffCompleteness.rejected += 1;
   };
 
   const hasHandoffCycle = (candidateId: string, handoffIds: string[]): boolean => {
@@ -1369,7 +1407,7 @@ export async function runDynamicLeadOrchestrator(
   const emitCoordinationMessage = (
     thread: StatefulAgentThread,
     kind: "followup" | "handoff" | "reconciliation",
-    handoffContract?: TypedHandoffContract
+    handoffContracts?: readonly TypedHandoffContract[]
   ): string => {
     const event: ChatAgentMessage = {
       id: `${params.swarmId}-coord-${thread.node.id}-${thread.followupCount}`,
@@ -1382,7 +1420,9 @@ export async function runDynamicLeadOrchestrator(
           : "Sara sent a focused follow-up.",
       kind,
       status: "sent",
-      ...(handoffContract ? { handoffContract } : {}),
+      ...(handoffContracts?.length
+        ? { handoffContracts: handoffContracts.slice(0, CHAT_SWARM_LIMITS.handoffFrom) }
+        : {}),
     };
     appendSwarmMessage(event);
     thread.coordinationMessageIds.push(event.id);
@@ -1899,6 +1939,9 @@ export async function runDynamicLeadOrchestrator(
     const allowPartialHandoff = input.allowPartialHandoff === true;
     const nextAgentId = `${params.swarmId}-dynamic-${spawnCount + 1}`;
     if (hasHandoffCycle(nextAgentId, requestedHandoffs)) {
+      if (requestedHandoffs.length > 0) {
+        rejectHandoff();
+      }
       return { status: "rejected", reason: "handoff_cycle" };
     }
     const hasPendingHandoffs = requestedHandoffs.some((id) => {
@@ -1999,7 +2042,12 @@ export async function runDynamicLeadOrchestrator(
                 : spawnCount >= maxTotalSpawns
                   ? "spawn_limit"
                   : null;
-    if (rejection) return { status: "rejected", reason: rejection };
+    if (rejection) {
+      if (rejection === "invalid_handoff_source" && requestedHandoffs.length > 0) {
+        rejectHandoff();
+      }
+      return { status: "rejected", reason: rejection };
+    }
 
     spawnCount += 1;
     params.telemetry.dynamicSpawns = (params.telemetry.dynamicSpawns ?? 0) + 1;
@@ -2121,15 +2169,14 @@ export async function runDynamicLeadOrchestrator(
       appendSwarmMessage(resumeMsg);
     }
     if (!hasPendingHandoffs) {
-      inheritHandoffEvidence(slotIndex, handoffResult);
+      acceptHandoff(slotIndex, handoffResult);
       if (handoffIds.length > 0) {
         const reconcilesHint = handoffIds.some((id) => surfacedConflictAgentIds.has(id));
-        const firstContract = handoffResult ? Object.values(handoffResult.contracts)[0] : undefined;
-        emitCoordinationMessage(
-          thread,
-          reconcilesHint ? "reconciliation" : "handoff",
-          firstContract
-        );
+        if (reconcilesHint) {
+          params.telemetry.verifierReworkRounds = (params.telemetry.verifierReworkRounds ?? 0) + 1;
+        }
+        const contracts = handoffResult ? Object.values(handoffResult.contracts) : [];
+        emitCoordinationMessage(thread, reconcilesHint ? "reconciliation" : "handoff", contracts);
       }
       void runAgentTurn(thread);
       return { agentId, title, status: "running", handoffFrom: handoffIds };
@@ -2204,18 +2251,27 @@ export async function runDynamicLeadOrchestrator(
         thread.node.name
       );
       if (resolvedHandoff === null || circuitBreakerTripped) {
+        if (resolvedHandoff === null) {
+          rejectHandoff();
+        }
         setAgentStatus(thread, "failed", "Upstream handoff specialist did not complete.");
         return;
       }
-      inheritHandoffEvidence(thread.slotIndex, resolvedHandoff);
+      acceptHandoff(thread.slotIndex, resolvedHandoff);
       thread.assignmentPrompt = buildAssignmentPrompt(resolvedHandoff.context);
       thread.startedAt = performance.now();
       thread.node.startedAt = Date.now();
       delete thread.node.summary;
       setAgentStatus(thread, "running");
       const reconcilesHint = handoffIds.some((id) => surfacedConflictAgentIds.has(id));
-      const firstContract = Object.values(resolvedHandoff.contracts)[0];
-      emitCoordinationMessage(thread, reconcilesHint ? "reconciliation" : "handoff", firstContract);
+      if (reconcilesHint) {
+        params.telemetry.verifierReworkRounds = (params.telemetry.verifierReworkRounds ?? 0) + 1;
+      }
+      emitCoordinationMessage(
+        thread,
+        reconcilesHint ? "reconciliation" : "handoff",
+        Object.values(resolvedHandoff.contracts)
+      );
       await runAgentTurn(thread);
     })();
     thread.worker = queuedWorker;
@@ -2387,14 +2443,16 @@ export async function runDynamicLeadOrchestrator(
     const handoff = requestedHandoffs.length
       ? handoffContext(requestedHandoffs, agentId, false, thread.node.name)
       : null;
-    if (requestedHandoffs.length > 4 || (requestedHandoffs.length > 0 && handoff === null))
+    if (requestedHandoffs.length > 4 || (requestedHandoffs.length > 0 && handoff === null)) {
+      rejectHandoff();
       return { agentId, status: "rejected", reason: "invalid_handoff_source" };
+    }
 
     followupCount += 1;
     thread.followupCount += 1;
     params.telemetry.followupCalls = (params.telemetry.followupCalls ?? 0) + 1;
     const followupNumber = thread.followupCount;
-    inheritHandoffEvidence(thread.slotIndex, handoff);
+    acceptHandoff(thread.slotIndex, handoff);
     const followupText = `${followup}${handoff?.context ? `\n\n[Handoff Context]\n${handoff.context}` : ""}${blackboardText()}`;
     thread.lastSeenBoardSeq = boardSeq;
     appendThreadMessage(thread, { role: "user", content: followupText });
@@ -2406,6 +2464,7 @@ export async function runDynamicLeadOrchestrator(
       thread.followupAssessmentPending = true;
     }
     if (followsConflictHint) {
+      params.telemetry.verifierReworkRounds = (params.telemetry.verifierReworkRounds ?? 0) + 1;
       for (const event of conflictEvents) {
         if (
           !event.resolvedBy &&
@@ -2414,11 +2473,11 @@ export async function runDynamicLeadOrchestrator(
           event.resolvedBy = "targeted Sara follow-up";
       }
     }
-    const firstContract = handoff ? Object.values(handoff.contracts)[0] : undefined;
+    const contracts = handoff ? Object.values(handoff.contracts) : [];
     emitCoordinationMessage(
       thread,
       followsConflictHint ? "reconciliation" : handoff?.context ? "handoff" : "followup",
-      firstContract
+      contracts
     );
     setAgentStatus(thread, "running", "Working on Sara's follow-up.");
     void runAgentTurn(thread);

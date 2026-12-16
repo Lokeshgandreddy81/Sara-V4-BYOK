@@ -1558,6 +1558,16 @@ test("one bounded verifier audits a real structured conflict and Sara receives i
   );
   assert.equal(records[0]?.verification.outcome, "issues_found");
   assert.equal(records[0]?.verification.issuesCount, 1);
+  // One audit with issues drives one correction pass; TTFT is set by the run owner.
+  assert.equal(records[0]?.verifierReworkRounds, 1);
+  assert.equal(typeof records[0]?.ttftMs, "number");
+  assert.ok(records[0]!.ttftMs! >= 0);
+  assert.deepEqual(records[0]?.handoffCompleteness, {
+    total: 0,
+    valid: 0,
+    repaired: 0,
+    rejected: 0,
+  });
   assert.equal(JSON.stringify(records[0]).includes(sentinel), false);
   assert.ok(
     events.some((event) => event.type === "swarm_message" && event.message.kind === "verification")

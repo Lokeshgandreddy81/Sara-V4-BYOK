@@ -140,6 +140,7 @@ export function validateAndRepairHandoffContract(
   contract: TypedHandoffContract,
   options?: {
     evidenceLedger?: EvidenceLedger | undefined;
+    /** Reject (`valid: false`) a handoff with vague findings and no verified fact or citation. */
     strictGrounding?: boolean | undefined;
   }
 ): HandoffValidationResult {
@@ -206,9 +207,13 @@ export function validateAndRepairHandoffContract(
     repaired = true;
   }
 
+  // Strict grounding rejects only a handoff with nothing to stand on: vague findings and no
+  // verified fact or citation. Concrete but uncited analysis passes, flagged by its confidence.
   const valid =
     !options?.strictGrounding ||
-    (!hasVagueFindings && (next.verifiedFacts.length > 0 || next.citations.length > 0));
+    !hasVagueFindings ||
+    next.verifiedFacts.length > 0 ||
+    next.citations.length > 0;
 
   return {
     valid,

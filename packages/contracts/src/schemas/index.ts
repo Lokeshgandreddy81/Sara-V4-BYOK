@@ -1147,7 +1147,10 @@ const ChatSwarmStateSchema = z.object({
           ])
           .optional(),
         status: z.enum(["sent", "completed", "failed"]).optional(),
-        handoffContract: TypedHandoffContractSchema.optional(),
+        handoffContracts: z
+          .array(TypedHandoffContractSchema)
+          .max(CHAT_SWARM_LIMITS.handoffFrom)
+          .optional(),
       })
     )
     .max(CHAT_SWARM_LIMITS.messages),

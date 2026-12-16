@@ -64,8 +64,18 @@ export interface ProviderToolLoopOptions {
   executeCustomTool: (
     name: string,
     input: Record<string, unknown>,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    context?: ProviderToolExecutionContext
   ) => Promise<{ content: string; isError?: boolean }> | { content: string; isError?: boolean };
+}
+
+/** Passed to `executeCustomTool` so a tool can give up its concurrency slot while it blocks. */
+export interface ProviderToolExecutionContext {
+  /**
+   * Runs `task` without holding a tool slot (for example while waiting on a user approval),
+   * then takes a slot again before returning. Rejects if the run aborts while re-queued.
+   */
+  withoutToolSlot: <T>(task: () => Promise<T>) => Promise<T>;
 }
 
 export interface ProviderToolLoopResult {
@@ -343,20 +353,67 @@ export async function runProviderToolLoop(
       }
     }
 
-    options.onActivity?.(`Executing ${call.name}`);
-    let result: { content: string; isError?: boolean };
-    let slotAcquired = false;
+    // Take a slot before narrating execution, so a queued call never shows as executing.
+    const mustQueue = activeToolCount >= maxConcurrentTools || toolSlotWaiters.length > 0;
+    if (mustQueue) {
+      options.onActivity?.(`Queued ${call.name}`);
+      options.onToolEvent?.({
+        id: call.id,
+        agentId,
+        toolName: call.name,
+        status: "running",
+        summary: `Queued ${call.name}`,
+      });
+    }
+    const slot = { held: false };
     try {
       await acquireToolSlot(options.signal);
-      slotAcquired = true;
-      result = await options.executeCustomTool(call.name, call.input, options.signal);
+      slot.held = true;
+    } catch {
+      emitTerminal("failed", `${call.name} cancelled`);
+      return buildToolOutcome(call, "Error: Tool execution was cancelled.", true);
+    }
+    if (mustQueue) {
+      options.onToolEvent?.({
+        id: call.id,
+        agentId,
+        toolName: call.name,
+        status: "running",
+        summary: `Running ${call.name}`,
+      });
+    }
+    options.onActivity?.(`Executing ${call.name}`);
+    const executionContext: ProviderToolExecutionContext = {
+      withoutToolSlot: async (task) => {
+        if (!slot.held) return task();
+        slot.held = false;
+        releaseToolSlot();
+        try {
+          return await task();
+        } finally {
+          await acquireToolSlot(options.signal);
+          slot.held = true;
+        }
+      },
+    };
+    let result: { content: string; isError?: boolean };
+    try {
+      result = await options.executeCustomTool(
+        call.name,
+        call.input,
+        options.signal,
+        executionContext
+      );
     } catch (err) {
       result = {
         content: `Error: ${err instanceof Error ? err.message : "Tool execution failed."}`,
         isError: true,
       };
     } finally {
-      if (slotAcquired) releaseToolSlot();
+      if (slot.held) {
+        slot.held = false;
+        releaseToolSlot();
+      }
     }
 
     const isError = Boolean(result.isError);
