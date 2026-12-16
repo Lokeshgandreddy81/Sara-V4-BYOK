@@ -163,14 +163,18 @@ const PresentationFrame: React.FC<{
     className="my-5 overflow-hidden rounded-2xl border-0 bg-transparent shadow-none"
     aria-label={title}
   >
-    <header className="border-b-0 bg-gradient-to-br from-slate-50/50 via-white to-blue-50/30 px-5 py-5 sm:px-7 sm:py-6">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-700">
+    <header className="border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-5 py-5 sm:px-7 sm:py-6">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted,#737373)]">
         Learning presentation
       </p>
-      <h2 className="mt-2 font-serif text-[24px] leading-tight tracking-[-0.025em] text-neutral-950 sm:text-[30px]">
+      <h2 className="mt-2 font-serif text-[24px] leading-tight tracking-[-0.025em] text-[var(--text-strong,#161616)] sm:text-[30px]">
         {title}
       </h2>
-      {subtitle && <p className="mt-2 max-w-3xl text-sm leading-6 text-neutral-600">{subtitle}</p>}
+      {subtitle && (
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--text-weak,#5c5c5c)]">
+          {subtitle}
+        </p>
+      )}
     </header>
     <div className="space-y-4 px-4 py-4 sm:space-y-5 sm:px-6 sm:py-6">{children}</div>
   </article>
@@ -796,16 +800,18 @@ const PresentationDiagram: React.FC<{ data: PresentationDiagramBlock }> = ({ dat
       aria-label={data.title || "Concept relationship diagram"}
     >
       {data.title && (
-        <h3 className="mb-2 text-[15px] font-semibold tracking-[-0.01em] text-neutral-900">
+        <h3 className="mb-2 text-[15px] font-semibold tracking-[-0.01em] text-[var(--text-strong,#161616)]">
           {data.title}
         </h3>
       )}
-      <p className="mb-2 text-[11px] text-neutral-500">Pan to explore · Tab to focus a concept</p>
+      <p className="mb-2 text-[11px] text-[var(--text-muted,#737373)]">
+        Pan to explore · Tab to focus a concept
+      </p>
       <ReactFlowProvider>
         <DiagramCanvasControls />
         <div
           ref={canvasRef}
-          className="h-[340px] overflow-hidden rounded-lg bg-gradient-to-br from-neutral-50/70 via-white to-blue-50/30 sm:h-[320px]"
+          className="h-[340px] overflow-hidden rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] sm:h-[320px]"
           role="region"
           aria-label="Interactive diagram canvas"
         >
