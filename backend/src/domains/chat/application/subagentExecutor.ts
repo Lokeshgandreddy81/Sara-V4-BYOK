@@ -63,6 +63,7 @@ import {
   type SubagentRecord,
 } from "./subagentPrimitives.js";
 import { createDoomLoopGuard, type DoomLoopGuard } from "./doomLoopGuard.js";
+import type { ProviderToolExecutionContext } from "./providerToolLoop.js";
 import {
   filterSpecialistCoordinationTools,
   filterSpecialistTools,
@@ -352,6 +353,7 @@ export interface AnthropicSubagentLoopParams {
   repo?: unknown;
   signal?: AbortSignal;
   workspaceDir?: string | undefined;
+  skipLoopPermissionCheck?: boolean | undefined;
   onDelta?: ((delta: string) => void) | undefined;
   onToolEvent?: ((event: ChatAgentToolEvent) => void) | undefined;
   consumeSteeringNotes?: () => string[];
@@ -360,7 +362,8 @@ export interface AnthropicSubagentLoopParams {
   executeCustomTool?: (
     name: string,
     input: Record<string, unknown>,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    context?: ProviderToolExecutionContext
   ) => Promise<{ content: string; isError?: boolean }> | { content: string; isError?: boolean };
 }
 
@@ -1134,7 +1137,14 @@ export function createSubagentToolCoordinator(
     toolInput: Record<string, unknown>,
     signal: AbortSignal,
     run: () => Promise<{ content: string; isError?: boolean }>,
-    options: { originGated?: boolean } = {}
+    options: {
+      originGated?: boolean;
+      subagentId?: string;
+      subagentName?: string;
+      onApprovalStateChange?: (state: "waiting_approval" | "running") => void;
+      /** From the tool loop: lets an approval wait release the loop's concurrency slot. */
+      toolContext?: ProviderToolExecutionContext | undefined;
+    } = {}
   ): Promise<{ content: string; isError?: boolean }> => {
     const loopCheck = doomLoopGuard.checkBeforeExecute(toolName, toolInput);
     if (loopCheck.blocked) {
@@ -1146,11 +1156,20 @@ export function createSubagentToolCoordinator(
 
     // Origin-gated browser tools ask once per site inside the toolkit instead of per call.
     if (params.permissionCoordinator && !options.originGated) {
-      const permDecision = await params.permissionCoordinator.evaluateToolCall(
-        toolName,
-        toolInput,
-        { signal }
-      );
+      const coordinator = params.permissionCoordinator;
+      const evaluate = () =>
+        coordinator.evaluateToolCall(toolName, toolInput, {
+          signal,
+          ...(options.subagentId ? { subagentId: options.subagentId } : {}),
+          ...(options.subagentName ? { subagentName: options.subagentName } : {}),
+          ...(options.onApprovalStateChange
+            ? { onApprovalStateChange: options.onApprovalStateChange }
+            : {}),
+        });
+      // A user approval can take minutes: do not hold a tool slot that siblings could use.
+      const permDecision = options.toolContext
+        ? await options.toolContext.withoutToolSlot(evaluate)
+        : await evaluate();
       if (permDecision.decision === "deny") {
         return {
           content: `Error: ${permDecision.reason}`,
@@ -1832,6 +1851,7 @@ export function createSubagentToolCoordinator(
                   repo: params.skillRepo,
                   signal: combinedSignal,
                   workspaceDir: inst.record.workspaceDir,
+                  skipLoopPermissionCheck: true,
                   ...(inst.record.parentAgentId === null && !inst.suppressParentWakeup
                     ? {
                         onDelta: handleSubagentDelta,
@@ -1845,7 +1865,7 @@ export function createSubagentToolCoordinator(
                   consumeSteeringNotes: () => drainSteeringNotes(inst),
                   consumePendingNotifications: () => drainNotifications(inst.record.conversationId),
                   waitForPendingWakeup: (sig) => waitForWakeup(inst.record.conversationId, sig),
-                  executeCustomTool: async (toolName, toolInput) => {
+                  executeCustomTool: async (toolName, toolInput, _toolSignal, toolContext) => {
                     if (
                       !isSpecialistToolAllowed(toolName, inst.definition.builtinToolNames ?? [])
                     ) {
@@ -1861,7 +1881,36 @@ export function createSubagentToolCoordinator(
                           isError: true,
                         };
                       }
-                      return executeScopedTool(toolName, toolInput, inst.record.conversationId);
+                      return executeGuardedChildTool(
+                        doomLoopGuard,
+                        toolName,
+                        toolInput,
+                        combinedSignal,
+                        () => executeScopedTool(toolName, toolInput, inst.record.conversationId),
+                        {
+                          toolContext,
+                          subagentId: inst.record.conversationId,
+                          subagentName: inst.record.role,
+                          onApprovalStateChange: (approvalState) => {
+                            if (inst.record.status === "killed" || disposed) return;
+                            if (inst.record.parentAgentId === null && !inst.suppressParentWakeup) {
+                              uiProjector.upsertAgent({
+                                id: inst.record.conversationId,
+                                name: inst.record.role,
+                                role: inst.record.typeName,
+                                objective: inst.record.role,
+                                status: approvalState,
+                                ...agentAccountingPayload(inst.record),
+                                startedAt: inst.record.startedAt,
+                                currentAction:
+                                  approvalState === "waiting_approval"
+                                    ? `Waiting for approval: ${toolName}`
+                                    : `Running ${toolName}`,
+                              });
+                            }
+                          },
+                        }
+                      );
                     }
                     const allowBuiltinWrite =
                       inst.definition.builtinToolNames?.includes(toolName) ?? false;
@@ -2024,6 +2073,27 @@ export function createSubagentToolCoordinator(
                         originGated:
                           GATED_BROWSER_TOOL_NAMES.has(toolName) &&
                           (inst.definition.builtinToolNames ?? []).includes(toolName),
+                        toolContext,
+                        subagentId: inst.record.conversationId,
+                        subagentName: inst.record.role,
+                        onApprovalStateChange: (approvalState) => {
+                          if (inst.record.status === "killed" || disposed) return;
+                          if (inst.record.parentAgentId === null && !inst.suppressParentWakeup) {
+                            uiProjector.upsertAgent({
+                              id: inst.record.conversationId,
+                              name: inst.record.role,
+                              role: inst.record.typeName,
+                              objective: inst.record.role,
+                              status: approvalState,
+                              ...agentAccountingPayload(inst.record),
+                              startedAt: inst.record.startedAt,
+                              currentAction:
+                                approvalState === "waiting_approval"
+                                  ? `Waiting for approval: ${toolName}`
+                                  : `Running ${toolName}`,
+                            });
+                          }
+                        },
                       }
                     );
                   },
@@ -2583,7 +2653,7 @@ export function createSubagentToolCoordinator(
         repo: params.skillRepo,
         signal: subagentSignal,
         workspaceDir: parentWorkspaceDir,
-        executeCustomTool: async (toolName, toolInput) => {
+        executeCustomTool: async (toolName, toolInput, _toolSignal, toolContext) => {
           if (!isSpecialistCoordinationTool(toolName)) {
             return {
               content: `Tool '${toolName}' is unavailable to specialists in this release.`,
@@ -2625,7 +2695,8 @@ export function createSubagentToolCoordinator(
               return params.executeSandboxTool(toolName, toolInput, {
                 signal: subagentSignal,
               });
-            }
+            },
+            { toolContext }
           );
         },
       });
@@ -2868,10 +2939,13 @@ export function createSubagentToolCoordinator(
           : normalizeSubagentWorkspaceMode(input["Workspace"]);
       const handoffIds = normalizeHandoffIds(input["HandoffFrom"]);
       const allowPartialHandoff = input["AllowPartialHandoff"] !== false;
+      // Upstream evidence here is each record's verified repository and document citations,
+      // which buildTypedHandoffContract reads directly; this runtime keeps no EvidenceLedger.
       const handoffResolution = buildStructuredHandoffBlock({
         handoffIds,
         getRecord: (id) => instances.get(id)?.record,
         allowPartial: allowPartialHandoff,
+        strictGrounding: true,
       });
       if (!handoffResolution.ok) {
         return {
@@ -3035,12 +3109,14 @@ export function createSubagentToolCoordinator(
         !instance.suppressParentWakeup &&
         handoffResolution.resolvedIds.length > 0
       ) {
+        const handoffContracts = Object.values(handoffResolution.contracts);
         uiProjector.appendMessage({
           from: "Sara",
           to: role,
           content: `Handed off settled findings from ${handoffResolution.resolvedIds.length} upstream ${handoffResolution.resolvedIds.length === 1 ? "specialist" : "specialists"}.`,
           kind: "handoff",
           status: "completed",
+          ...(handoffContracts.length > 0 ? { handoffContracts } : {}),
         });
       }
       runInstanceTurn(instance);
@@ -3834,7 +3910,7 @@ export function createSubagentToolCoordinator(
             ...event,
             agentId: member.conversationId,
           }),
-        executeCustomTool: async (toolName, toolInput) => {
+        executeCustomTool: async (toolName, toolInput, _toolSignal, toolContext) => {
           if (!isSpecialistCoordinationTool(toolName)) {
             return {
               content: `Tool '${toolName}' is unavailable to specialists in this release.`,
@@ -3848,11 +3924,17 @@ export function createSubagentToolCoordinator(
           ) {
             return executeWorkerTool(toolName, toolInput);
           }
-          return executeGuardedChildTool(doomLoopGuard, toolName, toolInput, signal, () =>
-            params.executeSandboxTool(toolName, toolInput, {
-              workspaceDir: member.workspaceDir,
-              conversationId: member.conversationId,
-            })
+          return executeGuardedChildTool(
+            doomLoopGuard,
+            toolName,
+            toolInput,
+            signal,
+            () =>
+              params.executeSandboxTool(toolName, toolInput, {
+                workspaceDir: member.workspaceDir,
+                conversationId: member.conversationId,
+              }),
+            { toolContext }
           );
         },
       });

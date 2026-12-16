@@ -35,7 +35,8 @@ import type {
   WorkspaceSpendEntry,
 } from "@charan-interiors/contracts";
 import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInboxPanel";
-import { WorkspaceActivitySection } from "./WorkspaceActivitySection";
+import { SidebarAgentCount, SidebarAgentList } from "./SidebarAgentNest";
+import { groupWorkspaceSessionsByConversation } from "../state/workspaceNavigation";
 import { WorkspaceSpendPanel } from "./WorkspaceSpendPanel";
 import type { ChatConversation } from "./chatTypes";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
@@ -307,6 +308,19 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const [showAllBranchParentIds, setShowAllBranchParentIds] = useState<Record<string, boolean>>(
       {}
     );
+    // Explicit open/closed choices per chat; without one, a chat's agents show while it is open,
+    // while any of them is live, or while a deep-link filter is narrowing them.
+    const [agentNestToggles, setAgentNestToggles] = useState<Record<string, boolean>>({});
+    const agentGroupsByConversation = useMemo(
+      () =>
+        groupWorkspaceSessionsByConversation(workspaceSessions, {
+          status: initialWorkspaceFilter ?? "all",
+          projectId: initialWorkspaceProjectId ?? "all",
+        }),
+      [initialWorkspaceFilter, initialWorkspaceProjectId, workspaceSessions]
+    );
+    const hasAgentFilter =
+      (initialWorkspaceFilter ?? "all") !== "all" || (initialWorkspaceProjectId ?? "all") !== "all";
     const onSearchQueryChangeRef = useRef(onSearchQueryChange);
     onSearchQueryChangeRef.current = onSearchQueryChange;
 
@@ -806,16 +820,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   onOpenApproval={onOpenWorkspaceApproval}
                 />
               )}
-              {onOpenWorkspaceSession && !trimmedSearchQuery && (
-                <WorkspaceActivitySection
-                  sessions={workspaceSessions}
-                  projects={projectGroups}
-                  activeChildId={activeWorkspaceChildId}
-                  onOpenSession={onOpenWorkspaceSession}
-                  initialStatus={initialWorkspaceFilter}
-                  initialProjectId={initialWorkspaceProjectId}
-                />
-              )}
               {workspaceSpend && !trimmedSearchQuery && (
                 <WorkspaceSpendPanel spend={workspaceSpend} onOpenRun={onOpenSpendRun} />
               )}
@@ -931,6 +935,13 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                       const visibleBranches = showAllBranches
                         ? childBranches
                         : childBranches.slice(0, 2);
+                      const agentGroup = onOpenWorkspaceSession
+                        ? agentGroupsByConversation.get(conv.id)
+                        : undefined;
+                      const isAgentsExpanded = agentGroup
+                        ? (agentNestToggles[conv.id] ??
+                          (isActive || agentGroup.liveCount > 0 || hasAgentFilter))
+                        : false;
 
                       return (
                         <React.Fragment key={conv.id}>
@@ -1013,6 +1024,18 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                   <span>{childBranches.length}</span>
                                 </button>
                               )}
+                              {agentGroup && editingId !== conv.id && (
+                                <SidebarAgentCount
+                                  group={agentGroup}
+                                  expanded={isAgentsExpanded}
+                                  onToggle={() =>
+                                    setAgentNestToggles((prev) => ({
+                                      ...prev,
+                                      [conv.id]: !isAgentsExpanded,
+                                    }))
+                                  }
+                                />
+                              )}
                             </div>
 
                             <div className="shrink-0 flex items-center gap-1">
@@ -1058,8 +1081,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                   aria-hidden="true"
                                   className={`pointer-events-none hidden sm:block absolute right-full inset-y-0 w-5 ${
                                     isActive
-                                      ? "bg-gradient-to-r from-transparent to-[#e7e7e7]"
-                                      : "bg-gradient-to-r from-transparent to-[#f0f0f0]"
+                                      ? "bg-gradient-to-r from-transparent to-[var(--surface-inset,#e7e7e7)]"
+                                      : "bg-gradient-to-r from-transparent to-[var(--surface-raised,#f0f0f0)]"
                                   }`}
                                 />
                                 <button
@@ -1155,6 +1178,14 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                 </button>
                               )}
                             </div>
+                          )}
+                          {agentGroup && isAgentsExpanded && onOpenWorkspaceSession && (
+                            <SidebarAgentList
+                              conversationTitle={conv.title}
+                              group={agentGroup}
+                              activeChildId={activeWorkspaceChildId}
+                              onOpenSession={onOpenWorkspaceSession}
+                            />
                           )}
                         </React.Fragment>
                       );
@@ -1437,6 +1468,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.approvalError !== next.approvalError) return false;
     if (prev.workspaceSessions !== next.workspaceSessions) return false;
     if (prev.activeWorkspaceChildId !== next.activeWorkspaceChildId) return false;
+    if (prev.initialWorkspaceFilter !== next.initialWorkspaceFilter) return false;
+    if (prev.initialWorkspaceProjectId !== next.initialWorkspaceProjectId) return false;
     if (prev.onOpenWorkspaceSession !== next.onOpenWorkspaceSession) return false;
     if ((prev.projectGroups?.length ?? 0) !== (next.projectGroups?.length ?? 0)) return false;
     if (prev.forkLineageById !== next.forkLineageById) return false;

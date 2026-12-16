@@ -16,6 +16,7 @@ import {
   AUTO_PERMISSION_RULES,
   DEFAULT_PERMISSION_RULES,
   createRunPermissionCoordinator,
+  type RunPermissionCoordinator,
 } from "./toolPermissionGate.js";
 
 function createDeferred(): { promise: Promise<void>; resolve: () => void } {
@@ -732,6 +733,105 @@ test("subagentSwarmTool retries transient worker errors and clears error on reco
     assert.match(alpha.lastOutput ?? "", /Worker succeeded after transient retry\./);
   } finally {
     await board.dispose();
+    await fs.rm(base, { recursive: true, force: true });
+  }
+});
+
+test("subagent tool calls check permission once with subagentId and skipLoopPermissionCheck", async () => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-single-perm-"));
+  const parentWorkspaceDir = path.join(base, "workspace");
+  await fs.mkdir(parentWorkspaceDir, { recursive: true });
+
+  const calls: Array<{
+    toolName: string;
+    subagentId?: string | undefined;
+    subagentName?: string | undefined;
+    hasApprovalCallback: boolean;
+  }> = [];
+  const skipFlags: Array<boolean | undefined> = [];
+
+  const permissionCoordinator: RunPermissionCoordinator = {
+    runId: "run-single-perm",
+    ownerId: "user-single-perm",
+    interactive: true,
+    evaluateToolCall: async (toolName, _input, opts) => {
+      calls.push({
+        toolName,
+        subagentId: opts?.subagentId,
+        subagentName: opts?.subagentName,
+        hasApprovalCallback: typeof opts?.onApprovalStateChange === "function",
+      });
+      opts?.onApprovalStateChange?.("waiting_approval");
+      opts?.onApprovalStateChange?.("running");
+      return { decision: "allow" };
+    },
+    resolvePermissionDecision: () => "resolved",
+    getSessionRules: () => [],
+    dispose: () => {},
+  };
+
+  let wakeup!: () => void;
+  const done = new Promise<void>((resolve) => {
+    wakeup = resolve;
+  });
+
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-single-perm",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir,
+    permissionCoordinator,
+    baseSubagentTools: [{ name: "read_file" }],
+    writeTools: [{ name: "Write" }],
+    executeSandboxTool: async (name) => ({ content: `ok:${name}` }),
+    runToolLoop: async ({ skipLoopPermissionCheck, executeCustomTool }) => {
+      skipFlags.push(skipLoopPermissionCheck);
+      await executeCustomTool?.(
+        "manage_subagents",
+        { Action: "list" },
+        new AbortController().signal
+      );
+      await executeCustomTool?.(
+        "define_subagent",
+        {
+          Name: "helper",
+          Description: "Helper",
+          SystemPrompt: "Help.",
+        },
+        new AbortController().signal
+      );
+      wakeup();
+      return { finalText: "done" };
+    },
+  });
+
+  try {
+    await coordinator.executeTool("define_subagent", {
+      Name: "writer",
+      Description: "Writer with subagent tools",
+      SystemPrompt: "Manage agents.",
+      EnableSubagentTools: true,
+    });
+    await coordinator.executeTool("invoke_subagent", {
+      TypeName: "writer",
+      Role: "Subagent Manager",
+      Prompt: "List subagents",
+    });
+    await done;
+
+    assert.deepEqual(skipFlags, [true]);
+    const childCalls = calls.filter((c) => Boolean(c.subagentId));
+    assert.equal(childCalls.length, 2);
+    assert.equal(childCalls[0]?.toolName, "manage_subagents");
+    assert.equal(childCalls[0]?.subagentName, "Subagent Manager");
+    assert.equal(childCalls[0]?.hasApprovalCallback, true);
+    assert.equal(childCalls[1]?.toolName, "define_subagent");
+    assert.equal(childCalls[1]?.subagentName, "Subagent Manager");
+    assert.equal(childCalls[1]?.hasApprovalCallback, true);
+  } finally {
+    await coordinator.dispose();
     await fs.rm(base, { recursive: true, force: true });
   }
 });

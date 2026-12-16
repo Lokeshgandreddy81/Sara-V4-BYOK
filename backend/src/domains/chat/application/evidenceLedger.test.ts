@@ -39,3 +39,42 @@ test("ledger issues sequential deterministic IDs independently per specialist sl
     ["ev_s0_1", "ev_s0_2"]
   );
 });
+
+test("inherited upstream evidence stays out of the downstream slot's own observations", () => {
+  const ledger = new EvidenceLedger(0, () => 0);
+  const register = (slotIndex: number, status: "ok" | "empty") =>
+    ledger.register({
+      slotIndex,
+      capabilityId: "workspace_files",
+      toolName: "read_file",
+      sourceLabel: "src/auth.ts",
+      excerpt: "Session tokens rotate hourly.",
+      status,
+    });
+  const upstreamOk = register(0, "ok");
+  const upstreamEmpty = register(0, "empty");
+  const downstreamOwn = register(1, "ok");
+
+  const inherited = ledger.inheritForSlot(1, [
+    upstreamOk.id,
+    upstreamOk.id,
+    upstreamEmpty.id,
+    downstreamOwn.id,
+    "ev_s9_404",
+  ]);
+
+  assert.deepEqual(
+    inherited.map((record) => record.id),
+    [upstreamOk.id]
+  );
+  assert.deepEqual(
+    ledger.inheritedForSlot(1).map((record) => record.id),
+    [upstreamOk.id]
+  );
+  assert.deepEqual(
+    ledger.forSlot(1).map((record) => record.id),
+    [downstreamOwn.id]
+  );
+  assert.equal(ledger.inheritedForSlot(2).length, 0);
+  assert.deepEqual(ledger.inheritForSlot(1, [upstreamOk.id]), []);
+});

@@ -17,6 +17,7 @@ export interface ChatProgressTask {
 export type ChatSubagentStatus =
   | "queued"
   | "running"
+  | "waiting_approval"
   | "idle"
   | "closed"
   | "aborted"
@@ -32,6 +33,18 @@ export const CHAT_SWARM_LIMITS = {
   messages: 96,
   toolEvents: 192,
   handoffFrom: 8,
+} as const;
+
+/** Bounds every producer clamps a TypedHandoffContract to, and every reader validates against. */
+export const TYPED_HANDOFF_LIMITS = {
+  goal: 200,
+  nextOwner: 100,
+  itemChars: 400,
+  findings: 6,
+  verifiedFacts: 8,
+  openQuestions: 4,
+  artifacts: 12,
+  citations: 16,
 } as const;
 
 export const CHAT_AGENT_ARCHETYPES = ["explorer", "analyst", "critic", "planner"] as const;
@@ -103,6 +116,8 @@ export interface ChatSubagentNode extends ChatSubagentAccounting {
   decisionAxis?: PlannedDecisionAxis | null;
   delegatedInstruction?: string;
   status: ChatSubagentStatus;
+  /** Live tool/step narration shown in the dock/inspector (e.g. "Reading auth.ts…"). */
+  currentAction?: string;
   /** Epoch milliseconds when this agent began its current run. */
   startedAt?: number;
   specialistResult?: SpecialistEnvelope;
@@ -123,14 +138,39 @@ export interface ChatAgentContextMessage {
   content: string;
 }
 
+export type ChatAgentMessageKind =
+  | "update"
+  | "verification"
+  | "followup"
+  | "handoff"
+  | "reconciliation"
+  | "decision"
+  | "finding"
+  | "blocker"
+  | "artifact"
+  | "question";
+
+export interface TypedHandoffContract {
+  goal: string;
+  findings: string[];
+  verifiedFacts: string[];
+  openQuestions: string[];
+  artifacts: string[];
+  citations: string[];
+  confidence: ConfidenceLevel;
+  nextOwner: string;
+}
+
 export interface ChatAgentMessage {
   id: string;
   from: string;
   to: string;
   round: number;
   content: string;
-  kind?: "update" | "verification" | "followup" | "handoff" | "reconciliation" | "decision";
+  kind?: ChatAgentMessageKind;
   status?: "sent" | "completed" | "failed";
+  /** One validated contract per upstream specialist, in handoff order (at most `handoffFrom`). */
+  handoffContracts?: TypedHandoffContract[];
 }
 
 export interface ChatAgentToolEvent {
@@ -208,6 +248,8 @@ export interface ChatPermissionRequest {
   details?: string[];
   sandboxScope?: "workspace" | "read_only" | "external";
   effort?: string;
+  subagentId?: string;
+  subagentName?: string;
 }
 
 export type ChatProgressEvent =

@@ -17,6 +17,7 @@ export class EvidenceLedger {
   private readonly recordsById = new Map<string, EvidenceRecord>();
   private readonly recordsBySlot = new Map<number, EvidenceRecord[]>();
   private readonly nextIndexBySlot = new Map<number, number>();
+  private readonly inheritedIdsBySlot = new Map<number, Set<string>>();
 
   constructor(
     private readonly startedAt: number,
@@ -44,5 +45,34 @@ export class EvidenceLedger {
 
   forSlot(slotIndex: number): readonly EvidenceRecord[] {
     return this.recordsBySlot.get(slotIndex) ?? [];
+  }
+
+  /**
+   * Records verified upstream evidence as inherited by a downstream slot. Inherited records keep
+   * their original IDs and slot ownership and are tracked apart from `forSlot`, so they never count
+   * as observations the downstream specialist made itself.
+   */
+  inheritForSlot(targetSlot: number, ids: readonly string[]): EvidenceRecord[] {
+    const inheritedIds = this.inheritedIdsBySlot.get(targetSlot) ?? new Set<string>();
+    const inherited: EvidenceRecord[] = [];
+    for (const id of ids) {
+      const rec = this.recordsById.get(id);
+      if (!rec || rec.status !== "ok" || rec.slotIndex === targetSlot || inheritedIds.has(id)) {
+        continue;
+      }
+      inheritedIds.add(id);
+      inherited.push(rec);
+    }
+    if (inherited.length > 0) this.inheritedIdsBySlot.set(targetSlot, inheritedIds);
+    return inherited;
+  }
+
+  inheritedForSlot(slotIndex: number): EvidenceRecord[] {
+    const ids = this.inheritedIdsBySlot.get(slotIndex);
+    if (!ids) return [];
+    return [...ids].flatMap((id) => {
+      const rec = this.recordsById.get(id);
+      return rec ? [rec] : [];
+    });
   }
 }

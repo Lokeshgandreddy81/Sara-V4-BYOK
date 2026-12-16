@@ -210,3 +210,33 @@ test("resolveActiveRunPermission returns unavailable when unauthenticated withou
     globalThis.fetch = originalFetch;
   }
 });
+
+test("parseChatPermissionRequest keeps the requesting subagent so the UI can show it there", () => {
+  const base = {
+    type: "permission",
+    id: "perm-sub",
+    title: "Write file",
+    actionKind: "workspace_write",
+    target: "db/migrations/0042.sql",
+    summary: "Create the sessions migration",
+  };
+  const fromAgent = parseChatPermissionRequest({
+    ...base,
+    subagentId: "  conv-child-7 ",
+    subagentName: "  Schema   migration ",
+  });
+  assert.equal(fromAgent?.subagentId, "conv-child-7");
+  assert.equal(fromAgent?.subagentName, "Schema migration");
+
+  const fromSara = parseChatPermissionRequest(base);
+  assert.equal(fromSara?.subagentId, undefined);
+  assert.equal(fromSara?.subagentName, undefined);
+
+  // A name without an id cannot be routed to a row, so it is dropped.
+  const nameOnly = parseChatPermissionRequest({ ...base, subagentName: "Ghost" });
+  assert.equal(nameOnly?.subagentName, undefined);
+  assert.equal(
+    parseChatPermissionRequest({ ...base, subagentId: "x".repeat(500) })?.subagentId?.length,
+    200
+  );
+});

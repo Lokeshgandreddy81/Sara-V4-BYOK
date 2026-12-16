@@ -3,6 +3,7 @@ import { LoaderCircle, X } from "lucide-react";
 import type { ChatSubagentNode } from "@charan-interiors/contracts";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
 import { formatSubagentDuration } from "./subagentDuration";
+import { isLiveSubagentStatus } from "../state/workspaceNavigation";
 
 interface SubagentLifecycleDockProps {
   swarmId: string;
@@ -25,8 +26,12 @@ export function SubagentLifecycleDock({
   onCancelAgent,
 }: SubagentLifecycleDockProps) {
   const runningAgents = useMemo(
-    () => agents.filter((agent) => agent.status === "running"),
+    () => agents.filter((agent) => isLiveSubagentStatus(agent.status)),
     [agents]
+  );
+  const waitingApprovalCount = useMemo(
+    () => runningAgents.filter((agent) => agent.status === "waiting_approval").length,
+    [runningAgents]
   );
   const [isOpen, setIsOpen] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -79,7 +84,12 @@ export function SubagentLifecycleDock({
   }, [isOpen]);
 
   if (runningAgents.length === 0) return null;
-  const countLabel = `${runningAgents.length} subagent${runningAgents.length === 1 ? "" : "s"}`;
+  // "working" marks this as the live subset, so it never reads as a rival to the panel's total.
+  const workingLabel = `${runningAgents.length} subagent${runningAgents.length === 1 ? "" : "s"} working`;
+  const countLabel =
+    waitingApprovalCount > 0
+      ? `${workingLabel} · ${waitingApprovalCount} awaiting approval`
+      : workingLabel;
 
   const stopAgent = async (agentId: string) => {
     if (stoppingAgentIds.has(agentId)) return;
@@ -163,13 +173,35 @@ export function SubagentLifecycleDock({
                 const archetype = agent.archetype
                   ? agent.archetype.charAt(0).toUpperCase() + agent.archetype.slice(1)
                   : "General";
+                const actionText =
+                  agent.currentAction?.trim() ||
+                  (agent.status === "waiting_approval"
+                    ? "Awaiting approval…"
+                    : agent.status === "queued"
+                      ? "Queued…"
+                      : null);
                 return (
                   <li
                     key={agent.id}
                     data-agent-id={agent.id}
+                    data-agent-status={agent.status}
                     className="group col-span-4 grid min-h-8 min-w-0 grid-cols-subgrid items-center rounded-[6px] px-1.5 py-1 hover:bg-[var(--surface-inset,#f2f2f2)] focus-within:bg-[var(--surface-inset,#f2f2f2)] [@media(hover:none)]:min-h-11"
                   >
-                    <SubagentProgressIndicator testId="subagent-dock-spinner" />
+                    {agent.status === "waiting_approval" ? (
+                      <span
+                        data-testid="subagent-dock-waiting"
+                        aria-label="Awaiting approval"
+                        className="h-2 w-2 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none"
+                      />
+                    ) : agent.status === "queued" ? (
+                      <span
+                        data-testid="subagent-dock-queued"
+                        aria-label="Queued"
+                        className="h-2 w-2 rounded-full bg-neutral-400"
+                      />
+                    ) : (
+                      <SubagentProgressIndicator testId="subagent-dock-spinner" />
+                    )}
                     <button
                       type="button"
                       data-slot="session-activity-select"
@@ -185,7 +217,7 @@ export function SubagentLifecycleDock({
                         {archetype}
                       </span>
                       <span className="min-w-0 truncate font-[440] leading-5 text-[var(--text-weak,#5c5c5c)]">
-                        {agent.name}
+                        {actionText ? `${agent.name} · ${actionText}` : agent.name}
                       </span>
                     </button>
                     <span
@@ -244,7 +276,15 @@ export function SubagentLifecycleDock({
             data-composer-pill-icon
             className="flex h-4 w-4 shrink-0 items-center justify-center"
           >
-            <SubagentProgressIndicator testId="subagent-dock-spinner" />
+            {waitingApprovalCount > 0 &&
+            runningAgents.every((agent) => agent.status === "waiting_approval") ? (
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none"
+              />
+            ) : (
+              <SubagentProgressIndicator testId="subagent-dock-spinner" />
+            )}
           </span>
           <span className="min-w-0 truncate tabular-nums">{countLabel}</span>
         </button>

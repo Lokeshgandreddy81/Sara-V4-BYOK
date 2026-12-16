@@ -3906,3 +3906,179 @@ test("a steering note arriving just before finalization runs one bounded follow-
     followUps: 1,
   });
 });
+
+function evidenceSession(): NonNullable<Parameters<typeof setup>[0]["runAgentSession"]> {
+  return async ({ evidenceLedger, slotIndex }) => {
+    const item = evidenceLedger.register({
+      toolName: "read_file",
+      slotIndex,
+      capabilityId: "workspace_files",
+      sourceLabel: `slot-${slotIndex}.md`,
+      excerpt: `Observation from slot ${slotIndex}.`,
+      status: "ok",
+    });
+    return {
+      text: JSON.stringify({
+        confidence: "high",
+        hasBlockingGap: false,
+        headline: `Slot ${slotIndex} reviewed.`,
+        conclusion: `Slot ${slotIndex} has a verified observation.`,
+        keyPoints: [
+          {
+            claim: `Slot ${slotIndex} observation`,
+            basis: "tool_evidence",
+            confidence: "high",
+            evidenceRefs: [item.id],
+          },
+        ],
+        assumptions: [],
+        gaps: [],
+      }),
+      modelUsed: "gemini-3.8-flash",
+      providerUsed: "google",
+    };
+  };
+}
+
+test("a rejected handoff spawn never leaks upstream evidence into the next specialist's slot", async () => {
+  const upstreamId = "swarm-test-dynamic-1";
+  const script: Array<SwarmToolTurnResult> = [
+    turn({
+      toolCalls: [
+        {
+          id: "spawn-a",
+          name: "spawn_agent",
+          input: { title: "Upstream", objective: "Inspect gate.", useWorkspaceTools: true },
+        },
+      ],
+    }),
+    turn({ toolCalls: [{ id: "wait-a", name: "wait_agent", input: {} }] }),
+    // Rejected by the concurrency limit while the upstream agent still holds the only slot.
+    turn({
+      toolCalls: [
+        {
+          id: "spawn-b",
+          name: "spawn_agent",
+          input: {
+            title: "Rejected downstream",
+            objective: "Build on the gate review.",
+            handoffFrom: [upstreamId],
+            useWorkspaceTools: true,
+          },
+        },
+      ],
+    }),
+    turn({ toolCalls: [{ id: "close-a", name: "close_agent", input: { agentId: upstreamId } }] }),
+    turn({
+      toolCalls: [
+        {
+          id: "spawn-c",
+          name: "spawn_agent",
+          input: { title: "Unrelated", objective: "Review pricing copy.", useWorkspaceTools: true },
+        },
+      ],
+    }),
+    turn({ toolCalls: [{ id: "wait-c", name: "wait_agent", input: {} }] }),
+    turn({
+      toolCalls: [
+        { id: "close-c", name: "close_agent", input: { agentId: "swarm-test-dynamic-2" } },
+      ],
+    }),
+    turn({
+      toolCalls: [
+        {
+          id: "spawn-d",
+          name: "spawn_agent",
+          input: {
+            title: "Accepted downstream",
+            objective: "Extend the gate review.",
+            handoffFrom: [upstreamId],
+            useWorkspaceTools: true,
+          },
+        },
+      ],
+    }),
+    turn({ toolCalls: [{ id: "wait-d", name: "wait_agent", input: {} }] }),
+  ];
+  let calls = 0;
+  let sawConcurrencyRejection = false;
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "google",
+    modelUsed: "gemini-3.8-flash",
+    async runToolTurn({ messages }) {
+      calls += 1;
+      if (calls === 4)
+        sawConcurrencyRejection = JSON.stringify(messages).includes("concurrency_limit");
+      return script[calls - 1] ?? turn({ text: "Done.", stopReason: "end_turn" });
+    },
+  };
+  const seen = new Map<number, { own: string[]; inherited: string[] }>();
+  const session = evidenceSession();
+  await setup({
+    adapter,
+    limits: { maxConcurrentAgents: 1, maxTotalSpawns: 4 },
+    runAgentSession: async (request) => {
+      seen.set(request.slotIndex, {
+        own: request.evidenceLedger.forSlot(request.slotIndex).map((record) => record.id),
+        inherited: request.evidenceLedger
+          .inheritedForSlot(request.slotIndex)
+          .map((record) => record.id),
+      });
+      return session(request);
+    },
+  });
+
+  assert.equal(sawConcurrencyRejection, true);
+  // Slot 1 went to the unrelated specialist after the rejected handoff spawn.
+  assert.deepEqual(seen.get(1), { own: [], inherited: [] });
+  // The accepted handoff inherits upstream evidence without counting it as its own.
+  assert.deepEqual(seen.get(2), { own: [], inherited: ["ev_s0_1"] });
+});
+
+test("wait_agent delivers each settlement once in full, then as a headline stub", async () => {
+  let calls = 0;
+  let toolResults: Array<Record<string, unknown>> = [];
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "google",
+    modelUsed: "gemini-3.8-flash",
+    async runToolTurn({ messages }) {
+      calls += 1;
+      if (calls === 1)
+        return turn({
+          toolCalls: [
+            {
+              id: "spawn-a",
+              name: "spawn_agent",
+              input: { title: "Reviewer", objective: "Inspect gate.", useWorkspaceTools: true },
+            },
+          ],
+        });
+      if (calls === 2 || calls === 3)
+        return turn({
+          toolCalls: [
+            {
+              id: `wait-${calls}`,
+              name: "wait_agent",
+              input: { agentIds: ["swarm-test-dynamic-1"] },
+            },
+          ],
+        });
+      toolResults = priorToolResults(messages);
+      return turn({ text: "Done.", stopReason: "end_turn" });
+    },
+  };
+  await setup({ adapter, runAgentSession: evidenceSession() });
+
+  const waits = toolResults.filter((result) => Array.isArray(result["completed"]));
+  assert.equal(waits.length, 2);
+  for (const wait of waits) assert.equal("newlySettled" in wait, false);
+  const [first, second] = waits.map(
+    (wait) => (wait["completed"] as Array<Record<string, unknown>>)[0]!
+  );
+  assert.equal(first!["alreadyDelivered"], undefined);
+  assert.equal(first!["findings"], "Slot 0 has a verified observation.");
+  assert.deepEqual(first!["evidenceIds"], ["ev_s0_1"]);
+  assert.equal(second!["alreadyDelivered"], true);
+  assert.equal(second!["headline"], "Slot 0 reviewed.");
+  assert.equal(second!["findings"], undefined);
+});

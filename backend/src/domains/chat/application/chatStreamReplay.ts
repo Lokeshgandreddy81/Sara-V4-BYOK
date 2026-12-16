@@ -44,6 +44,8 @@ interface ReplayEntry {
   pendingDiskLines: string[];
   flushTimer?: ReturnType<typeof setTimeout> | undefined;
   writeChain: Promise<void>;
+  /** Async appends queued on `writeChain` that have not settled yet. */
+  asyncWritesInFlight: number;
 }
 
 const MAX_BUFFERED_EVENTS = 1_500;
@@ -114,7 +116,9 @@ function flushPendingDiskLines(entry: ReplayEntry, sync = false): void {
   const logPath = entry.logPath;
   const payload = entry.pendingDiskLines.join("");
   entry.pendingDiskLines = [];
-  if (sync) {
+  // A sync append may only bypass the chain when nothing is queued on it; otherwise it could
+  // land before earlier lines. Then the terminal lines join the chain and stay in order.
+  if (sync && entry.asyncWritesInFlight === 0) {
     try {
       fs.appendFileSync(logPath, payload, {
         encoding: "utf8",
@@ -125,6 +129,7 @@ function flushPendingDiskLines(entry: ReplayEntry, sync = false): void {
     }
     return;
   }
+  entry.asyncWritesInFlight += 1;
   entry.writeChain = entry.writeChain
     .then(() =>
       fsPromises.appendFile(logPath, payload, {
@@ -134,6 +139,9 @@ function flushPendingDiskLines(entry: ReplayEntry, sync = false): void {
     )
     .catch(() => {
       // Best-effort durable log: in-memory replay continues even if disk is unavailable.
+    })
+    .finally(() => {
+      entry.asyncWritesInFlight -= 1;
     });
 }
 
@@ -210,6 +218,7 @@ function hydrateReplayFromDisk(runId: string, persistDir?: string): ReplayEntry 
       logPath: paths.filePath,
       pendingDiskLines: [],
       writeChain: Promise.resolve(),
+      asyncWritesInFlight: 0,
     };
   } catch {
     return null;
@@ -287,6 +296,11 @@ export function clearInMemoryReplaysForTest(): void {
   replayEntries.clear();
 }
 
+/** Resolves once every queued disk append has landed, as a process would before restarting. */
+export async function settleReplayDiskWritesForTest(): Promise<void> {
+  await Promise.all([...replayEntries.values()].map((entry) => entry.writeChain));
+}
+
 export function createChatStreamReplay(params: {
   runId: string;
   ownerId: string;
@@ -309,6 +323,7 @@ export function createChatStreamReplay(params: {
     ...(paths ? { logDir: paths.dir, logPath: paths.filePath } : {}),
     pendingDiskLines: [],
     writeChain: Promise.resolve(),
+    asyncWritesInFlight: 0,
   };
   replayEntries.set(params.runId, entry);
   if (paths) {
@@ -374,7 +389,12 @@ export function createChatStreamReplay(params: {
         }
       }
       entry.events.push(item);
-      queueJsonlLine(entry, { kind: "event", ...item }, event !== "token", false);
+      queueJsonlLine(
+        entry,
+        { kind: "event", ...item },
+        event !== "token",
+        event === "done" || event === "error"
+      );
       for (const subscriber of entry.subscribers) {
         subscriber(item);
       }

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import {
   getModelMeta,
+  type ChatPermissionRequest,
   type ComparisonTablePayload,
   type PromptGenieMissFeedback,
   type PromptGenieMissReason,
@@ -55,6 +56,7 @@ import { ExecutionTraceSummary } from "./ExecutionTraceSummary";
 import { TimelineSeparator } from "./TimelineSeparator";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
 import { chatRunStore } from "../state/chatRunStore";
+import type { PermissionDecision } from "../state/permissionGate";
 
 const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
   if (!timestamp) return null;
@@ -464,6 +466,9 @@ interface ChatMessagesProps {
   onCancelAgent?: (swarmId: string, agentId: string) => Promise<boolean>;
   onRetryAgent?: (swarmId: string, agentId: string) => void;
   awaitingApprovalAgentIds?: ReadonlySet<string>;
+  /** The live run's pending permission request, shown on the subagent row that asked. */
+  pendingPermission?: ChatPermissionRequest | null;
+  onPermissionDecision?: (decision: PermissionDecision, permissionId?: string) => void;
   onResizeAgentPreview?: (event: React.PointerEvent<HTMLDivElement>) => void;
   showInlineAgentPreview?: boolean;
   renderMessageSupplement?: (message: ChatMessage) => React.ReactNode;
@@ -560,6 +565,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onCancelAgent,
     onRetryAgent,
     awaitingApprovalAgentIds,
+    pendingPermission = null,
+    onPermissionDecision,
     onResizeAgentPreview,
     showInlineAgentPreview = true,
     renderMessageSupplement,
@@ -1501,6 +1508,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             onCancelAgent={onCancelAgent}
                             onRetryAgent={onRetryAgent}
                             awaitingApprovalAgentIds={awaitingApprovalAgentIds}
+                            pendingPermission={pendingPermission}
+                            onPermissionDecision={onPermissionDecision}
                             onResizeAgentPreview={onResizeAgentPreview}
                             showInlineAgentPreview={showInlineAgentPreview}
                           />

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type {
   ChatAgentToolEvent,
+  ChatPermissionRequest,
   ChatSubagentNode,
   ChatSwarmState,
   SubagentAttemptRecord,
@@ -29,8 +30,10 @@ import {
 import { OPENCODE_QUESTION_NEUTRAL_BTN } from "./intelligent-ui/OpenCodeQuestionCard";
 import { PatchReviewCard, type PatchReviewActionState } from "./PatchReviewCard";
 import { SubagentProgressIndicator } from "./SubagentProgressIndicator";
+import { SubagentApprovalBar } from "./SubagentApprovalBar";
+import type { PermissionDecision } from "../state/permissionGate";
 import { formatSubagentDuration } from "./subagentDuration";
-import { CHILD_RETRY_PROMPT } from "../state/workspaceNavigation";
+import { CHILD_RETRY_PROMPT, isLiveSubagentStatus } from "../state/workspaceNavigation";
 import { useSwarmHistory } from "./useSwarmHistory";
 
 interface AgentInspectorDrawerProps {
@@ -50,7 +53,16 @@ interface AgentInspectorDrawerProps {
   previewMinWidth?: number;
   previewMaxWidth?: number;
   embedded?: boolean;
+  /**
+   * `focus` is the full-screen agent view: the surrounding bar owns navigation, so the back
+   * button is hidden, and wide screens split the body into the work and its context.
+   */
+  variant?: "panel" | "focus";
   headerActions?: React.ReactNode;
+  /** The run's pending permission request; shown here when this agent is the one asking. */
+  pendingPermission?: ChatPermissionRequest | null;
+  /** Gets the request id the user answered, so a newer request is never resolved by mistake. */
+  onPermissionDecision?: (decision: PermissionDecision, permissionId?: string) => void;
   /** Persisted attempt history (initial run, retries, follow-ups) from the child detail endpoint. */
   attempts?: readonly SubagentAttemptRecord[];
   onBranchAgent?: (agent: ChatSubagentNode) => void | Promise<void>;
@@ -133,6 +145,7 @@ function mergeAgentToolEvents(
 function statusLabel(agent: ChatSubagentNode) {
   if (agent.reviewStatus === "pending") return "Reviewing";
   if (agent.reviewStatus === "failed") return "Review failed";
+  if (agent.status === "waiting_approval") return "Awaiting approval";
   if (agent.status === "running") return "Thinking";
   if (agent.status === "queued") return "Queued";
   if (agent.status === "idle") return "Ready for follow-up";
@@ -178,7 +191,10 @@ export function AgentInspectorDrawer({
   previewMinWidth = 360,
   previewMaxWidth = 900,
   embedded = false,
+  variant = "panel",
   headerActions,
+  pendingPermission = null,
+  onPermissionDecision,
   attempts,
   onBranchAgent,
   isBranching = false,
@@ -210,6 +226,14 @@ export function AgentInspectorDrawer({
   const activity = useSwarmHistory(scope, "Agent activity pages", displayedToolEvents, 12);
   const followUps = useSwarmHistory(scope, "Follow-up pages", childFollowUps, 12);
   const activeToolEvent = displayedToolEvents.find((event) => event.status === "running");
+  // What the agent is doing right now, when the stream says so. Shown in the header in place of
+  // a generic "Thinking" so the title never contradicts the live step.
+  const liveAction =
+    agent.status === "running"
+      ? activeToolEvent?.summary?.trim() || agent.currentAction?.trim() || null
+      : agent.status === "waiting_approval"
+        ? agent.currentAction?.trim() || null
+        : null;
   const agentArchetypeCount = agent.archetype
     ? swarm.agents.filter((candidate) => candidate.archetype === agent.archetype).length
     : 0;
@@ -386,7 +410,7 @@ export function AgentInspectorDrawer({
     return () => window.clearInterval(timer);
   }, [agent.id, agent.startedAt, agent.status]);
 
-  const canCancel = agent.status === "running" || agent.status === "queued";
+  const canCancel = isLiveSubagentStatus(agent.status);
   const hasChildPrompt = childPrompt.trim().length > 0;
   const submitChildMessage = () => {
     if (!onMessageAgent || isSendingFollowUp) return;
@@ -422,6 +446,7 @@ export function AgentInspectorDrawer({
     setCancelError(null);
   }, [agent.id, agent.status]);
 
+  const isFocus = variant === "focus";
   const titleId = embedded ? `agent-inspector-title-${agent.id}` : "agent-inspector-title";
   const canSwitchSiblings = !embedded && Boolean(onSelectAgent) && swarm.agents.length > 1;
   const currentAgentIndex = canSwitchSiblings
@@ -435,6 +460,363 @@ export function AgentInspectorDrawer({
     currentAgentIndex >= 0
       ? swarm.agents[(currentAgentIndex + 1) % swarm.agents.length]
       : undefined;
+
+  const taskCard = (
+    <>
+      <section
+        aria-label="Task"
+        data-testid="child-task-card"
+        className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4 py-3"
+      >
+        <h3 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-weak,#5c5c5c)]">
+          Task
+        </h3>
+        <p
+          data-testid="child-objective"
+          aria-label="Objective"
+          className="mt-1 whitespace-pre-wrap break-words text-[13.5px] leading-6 text-[var(--text-strong,#161616)]"
+        >
+          {agent.objective}
+        </p>
+      </section>
+    </>
+  );
+  const approvalBar = (
+    <>
+      {pendingPermission?.subagentId === agent.id && onPermissionDecision ? (
+        <SubagentApprovalBar request={pendingPermission} onDecision={onPermissionDecision} />
+      ) : null}
+    </>
+  );
+  const lineageSection = (
+    <>
+      {agent.handoffFrom?.length ? (
+        <section aria-label="Handoff lineage">
+          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Handoff lineage</h3>
+          <ul className="mt-1 list-disc pl-5">
+            {agent.handoffFrom.map((agentId) => (
+              <li key={agentId}>{resolveAgentDisplayName(agentId)}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </>
+  );
+  const contextDetails = (
+    <>
+      <ContextManifestSection
+        manifest={agent.contextManifest}
+        resolveAgentName={resolveAgentDisplayName}
+      />
+      <EffectiveAccessSection access={agent.effectiveAccess} />
+      <AttemptHistorySection attempts={attempts ?? agent.attempts} />
+    </>
+  );
+  const responseSection = (
+    <>
+      <section className="space-y-2.5" aria-label="Agent response" aria-live="polite">
+        {(agent.status === "running" || agent.status === "waiting_approval") && !liveAction && (
+          <div className="mb-2 text-[13px] text-neutral-600 dark:text-neutral-600" role="status">
+            {agent.status === "waiting_approval"
+              ? "Waiting for your approval…"
+              : "Thinking through the assignment…"}
+          </div>
+        )}
+        {hasStructuredResult && result ? (
+          <div className="space-y-3">
+            <div className="assistant-markdown min-w-0">
+              <AssistantResponse
+                content={result.conclusion || result.headline}
+                isStreaming={false}
+                showSpeechPlayback={false}
+              />
+            </div>
+            {result.keyPoints.length > 0 && (
+              <ul className="list-disc space-y-1.5 pl-5 leading-6">
+                {result.keyPoints.map((point, index) => (
+                  <li key={`${index}-${point.claim}`}>
+                    {point.claim}{" "}
+                    <span className="text-xs text-neutral-500 dark:text-neutral-600">
+                      {point.basis} · {point.confidence}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {result.assumptions.length > 0 && (
+              <div>
+                <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Assumptions</h3>
+                <ul className="mt-1 list-disc pl-5">
+                  {result.assumptions.map((value) => (
+                    <li key={value}>{value}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {result.gaps.length > 0 && (
+              <div>
+                <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
+                  Open questions
+                </h3>
+                <ul className="mt-1 list-disc pl-5">
+                  {result.gaps.map((value) => (
+                    <li key={value}>{value}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        ) : result?.parseStatus === "prose_fallback" ? (
+          <p className="text-sm text-neutral-500">
+            The agent&apos;s answer could not be formatted.
+          </p>
+        ) : agent.summary ? (
+          <div
+            data-testid={agent.status === "running" ? "agent-live-stream" : undefined}
+            className="assistant-markdown min-w-0"
+          >
+            <AssistantResponse
+              content={agent.summary}
+              isStreaming={agent.status === "running"}
+              showSpeechPlayback={false}
+            />
+          </div>
+        ) : agent.status === "running" ? null : (
+          <p className="text-sm text-neutral-500">No answer was returned.</p>
+        )}
+      </section>
+      {agent.recoveryStatus && (
+        <p className="text-xs text-neutral-500">
+          {agent.recoveryStatus === "primary_model"
+            ? "Recovered on primary model"
+            : "Recovered after retry"}
+        </p>
+      )}
+    </>
+  );
+  const takeawaySections = (
+    <>
+      {takeaways.map((item, index) => (
+        <section key={`${item.title}-${index}`}>
+          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Takeaway</h3>
+          <p className="mt-1">{item.takeaway}</p>
+        </section>
+      ))}
+    </>
+  );
+  const scratchSection = (
+    <>
+      {agent.scratchFiles?.length ? (
+        <section aria-label="Scratch artifacts" className="space-y-1.5">
+          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Scratch artifacts</h3>
+          <ul className="flex flex-wrap gap-1.5" role="list">
+            {agent.scratchFiles.slice(0, 8).map((file) => (
+              <li
+                key={file}
+                className="inline-flex items-center rounded-md bg-[var(--surface-raised,#fafafa)] px-2 py-1 font-mono text-[12px] text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
+              >
+                {file}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </>
+  );
+  const patchSection = (
+    <>
+      {patchPreview && (
+        <section aria-label="Patch proposal" className="space-y-2">
+          <PatchReviewCard
+            patch={patchPreview}
+            defaultExpanded
+            actionState={patchActionState}
+            onLoadDetail={onLoadPatchDetail}
+            onApply={onApplyPatch}
+            onReject={onRejectPatch}
+            onVerify={onVerifyPatch}
+            onRollback={onRollbackPatch}
+            onComment={onCommentPatch}
+            onRequestRevision={onRequestPatchRevision}
+          />
+        </section>
+      )}
+    </>
+  );
+  const activitySection = (
+    <>
+      {displayedToolEvents.length > 0 && (
+        <section aria-label="Tool results" className="space-y-2">
+          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Recent activity</h3>
+          <ul className="divide-y divide-neutral-100 border-y border-neutral-100">
+            {activity.items.map((event) => {
+              const durationLabel = formatToolDuration(event.durationMs);
+              const statusLabel = event.status === "completed" ? "Done" : event.status;
+              return (
+                <li
+                  key={event.id}
+                  className="flex items-start justify-between gap-3 py-2.5 text-[13px] leading-5 text-[var(--text-strong,#161616)]"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span
+                        role="img"
+                        aria-label={`Activity ${statusLabel}`}
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${event.status === "running" ? "bg-[var(--accent-brand,#0047ff)]" : event.status === "failed" ? "bg-neutral-500" : "bg-neutral-300"}`}
+                      />
+                      <span className="truncate font-medium text-neutral-900">
+                        {formatToolName(event.toolName)}
+                      </span>
+                      <span className="shrink-0 text-[11px] text-neutral-500">{statusLabel}</span>
+                    </div>
+                    {event.summary ? (
+                      <p className="mt-0.5 break-words pl-3.5 text-[12px] leading-4 text-[var(--text-weak,#5c5c5c)]">
+                        {event.summary}
+                      </p>
+                    ) : null}
+                  </div>
+                  {durationLabel ? (
+                    <span className="shrink-0 text-[11px] leading-5 tabular-nums text-[var(--text-muted,#808080)]">
+                      {durationLabel}
+                    </span>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+          {activity.controls}
+        </section>
+      )}
+    </>
+  );
+  const receiptsSection = (
+    <>
+      <SteeringReceiptsSection receipts={agent.steeringReceipts} />
+    </>
+  );
+  const notesSection = (
+    <>
+      {coordinationNotes.length > 0 && (
+        <section aria-label="Peer and coordination notes" className="space-y-1.5">
+          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
+            Peer &amp; coordination notes
+          </h3>
+          <ul className="space-y-1.5">
+            {notes.items.map((note) => (
+              <li
+                key={note.id}
+                className="rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-1.5 text-[13px] leading-5 text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
+              >
+                <span className="font-medium">
+                  {resolveAgentDisplayName(note.from)} → {resolveAgentDisplayName(note.to)}
+                </span>
+                {note.kind ? (
+                  <span className="ml-1.5 text-[11px] uppercase tracking-[0.06em] text-[var(--text-weak,#5c5c5c)]">
+                    {note.kind}
+                  </span>
+                ) : null}
+                <p className="mt-0.5 text-[var(--text-weak,#5c5c5c)]">{note.content}</p>
+                {note.handoffContracts?.map((contract, index) => (
+                  <div
+                    key={`${note.id}-contract-${index}`}
+                    data-testid="handoff-contract-card"
+                    className="mt-1.5 space-y-1 rounded border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-[12px] text-[var(--text-weak,#5c5c5c)]"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[var(--text-strong,#161616)]">
+                      <span className="min-w-0 truncate">
+                        Typed handoff · {contract.goal || contract.nextOwner}
+                      </span>
+                      <span className="shrink-0 uppercase text-[var(--text-weak,#5c5c5c)]">
+                        {contract.confidence} confidence
+                      </span>
+                    </div>
+                    {contract.findings.length > 0 ? (
+                      <p className="text-[var(--text-weak,#5c5c5c)]">
+                        <span className="font-medium text-[var(--text-strong,#161616)]">
+                          Findings:
+                        </span>{" "}
+                        {contract.findings.slice(0, 3).join(" · ")}
+                      </p>
+                    ) : null}
+                    {contract.verifiedFacts.length > 0 ? (
+                      <p className="text-[var(--text-weak,#5c5c5c)]">
+                        <span className="font-medium text-[var(--text-strong,#161616)]">
+                          Verified:
+                        </span>{" "}
+                        {contract.verifiedFacts.slice(0, 3).join(" · ")}
+                      </p>
+                    ) : null}
+                    {contract.openQuestions.length > 0 ? (
+                      <p className="text-[var(--text-weak,#5c5c5c)]">
+                        <span className="font-medium text-[var(--text-strong,#161616)]">
+                          Open questions:
+                        </span>{" "}
+                        {contract.openQuestions.slice(0, 2).join(" · ")}
+                      </p>
+                    ) : null}
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ul>
+          {notes.controls}
+        </section>
+      )}
+    </>
+  );
+  const decisionsSection = (
+    <>
+      {agreedDecisions.length > 0 && (
+        <section aria-label="Agreed constraints" className="space-y-1.5">
+          <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Agreed constraints</h3>
+          <ul className="list-disc space-y-1 pl-5 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
+            {agreedDecisions.map((item) => (
+              <li key={`${item.topic}-${item.decision}`}>
+                <span className="font-medium text-[var(--text-strong,#161616)]">{item.topic}:</span>{" "}
+                {item.decision}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+  const followUpsSection = (
+    <>
+      {childFollowUps.length > 0 && (
+        <section
+          aria-label="Child session follow-ups"
+          className="space-y-2.5 pt-2 border-t border-neutral-100"
+        >
+          {followUps.items.map((item) => (
+            <div
+              key={item.id}
+              className={
+                item.role === "user"
+                  ? "flex justify-end"
+                  : "text-[13px] leading-relaxed text-neutral-800"
+              }
+            >
+              {item.role === "user" ? (
+                <div className="max-w-[88%] rounded-2xl bg-neutral-100 px-3.5 py-2 text-[13px] text-neutral-900">
+                  {item.content}
+                </div>
+              ) : (
+                <div className="assistant-markdown min-w-0">
+                  <AssistantResponse
+                    content={item.content}
+                    isStreaming={false}
+                    showSpeechPlayback={false}
+                  />
+                </div>
+              )}
+            </div>
+          ))}
+          {followUps.controls}
+        </section>
+      )}
+    </>
+  );
 
   return (
     <aside
@@ -480,21 +862,25 @@ export function AgentInspectorDrawer({
           className="flex min-w-0 items-center justify-between gap-2"
         >
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
-            <button
-              ref={closeRef}
-              type="button"
-              aria-label={embedded ? `Close ${agent.name}` : "Back to chat"}
-              title={embedded ? `Close ${agent.name}` : "Back to chat"}
-              onClick={onClose}
-              className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
-            >
-              <ArrowLeft size={15} strokeWidth={1.85} aria-hidden="true" />
-            </button>
+            {isFocus ? null : (
+              <button
+                ref={closeRef}
+                type="button"
+                aria-label={embedded ? `Close ${agent.name}` : "Back to chat"}
+                title={embedded ? `Close ${agent.name}` : "Back to chat"}
+                onClick={onClose}
+                className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
+              >
+                <ArrowLeft size={15} strokeWidth={1.85} aria-hidden="true" />
+              </button>
+            )}
             <span
               className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--text-muted,#808080)]"
               aria-hidden="true"
             >
-              {agent.status === "running" ? (
+              {agent.status === "waiting_approval" ? (
+                <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none" />
+              ) : agent.status === "running" ? (
                 <SubagentProgressIndicator />
               ) : isFailed(agent) ? (
                 <X size={14} />
@@ -513,9 +899,20 @@ export function AgentInspectorDrawer({
             >
               {agent.name}
             </h2>
-            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[11.5px] tabular-nums text-[var(--text-muted,#808080)]">
+            <span className="flex min-w-0 shrink items-center gap-1 whitespace-nowrap text-[11.5px] tabular-nums text-[var(--text-weak,#5c5c5c)]">
               <span aria-hidden="true">·</span>
-              <span>{statusLabel(agent)}</span>
+              {liveAction ? (
+                <span
+                  data-testid="agent-live-action"
+                  title={liveAction}
+                  className="min-w-0 max-w-[22rem] truncate"
+                >
+                  <span className="sr-only">{statusLabel(agent)}: </span>
+                  {liveAction}
+                </span>
+              ) : (
+                <span>{statusLabel(agent)}</span>
+              )}
               {elapsedLabel && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -616,285 +1013,52 @@ export function AgentInspectorDrawer({
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 dark:text-neutral-800 sm:px-8">
-        <div className="mx-auto max-w-3xl space-y-4">
-          <div className="flex justify-end">
-            <div
-              data-testid="child-objective"
-              aria-label="Objective"
-              className="max-w-[88%] rounded-2xl bg-neutral-100 px-4 py-2.5 text-neutral-800 dark:bg-neutral-100 dark:text-neutral-800"
-            >
-              {agent.objective}
+        {isFocus ? (
+          <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+            <div data-testid="agent-focus-main" className="min-w-0 space-y-4">
+              {taskCard}
+              {approvalBar}
+              {responseSection}
+              {patchSection}
+              {activitySection}
+              {followUpsSection}
             </div>
-          </div>
-
-          {agent.handoffFrom?.length ? (
-            <section aria-label="Handoff lineage">
-              <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                Handoff lineage
-              </h3>
-              <ul className="mt-1 list-disc pl-5">
-                {agent.handoffFrom.map((agentId) => (
-                  <li key={agentId}>{resolveAgentDisplayName(agentId)}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          <ContextManifestSection
-            manifest={agent.contextManifest}
-            resolveAgentName={resolveAgentDisplayName}
-          />
-          <EffectiveAccessSection access={agent.effectiveAccess} />
-          <AttemptHistorySection attempts={attempts ?? agent.attempts} />
-
-          <section className="space-y-2.5" aria-label="Agent response" aria-live="polite">
-            {agent.status === "running" && (
-              <div
-                className="mb-2 text-[13px] text-neutral-600 dark:text-neutral-600"
-                role="status"
-              >
-                {activeToolEvent?.summary ?? "Thinking through the assignment…"}
-              </div>
-            )}
-            {hasStructuredResult && result ? (
-              <div className="space-y-3">
-                <div className="assistant-markdown min-w-0">
-                  <AssistantResponse
-                    content={result.conclusion || result.headline}
-                    isStreaming={false}
-                    showSpeechPlayback={false}
-                  />
-                </div>
-                {result.keyPoints.length > 0 && (
-                  <ul className="list-disc space-y-1.5 pl-5 leading-6">
-                    {result.keyPoints.map((point, index) => (
-                      <li key={`${index}-${point.claim}`}>
-                        {point.claim}{" "}
-                        <span className="text-xs text-neutral-500 dark:text-neutral-600">
-                          {point.basis} · {point.confidence}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {result.assumptions.length > 0 && (
-                  <div>
-                    <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                      Assumptions
-                    </h3>
-                    <ul className="mt-1 list-disc pl-5">
-                      {result.assumptions.map((value) => (
-                        <li key={value}>{value}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {result.gaps.length > 0 && (
-                  <div>
-                    <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                      Open questions
-                    </h3>
-                    <ul className="mt-1 list-disc pl-5">
-                      {result.gaps.map((value) => (
-                        <li key={value}>{value}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            ) : result?.parseStatus === "prose_fallback" ? (
-              <p className="text-sm text-neutral-500">
-                The agent&apos;s answer could not be formatted.
-              </p>
-            ) : agent.summary ? (
-              <div
-                data-testid={agent.status === "running" ? "agent-live-stream" : undefined}
-                className="assistant-markdown min-w-0"
-              >
-                <AssistantResponse
-                  content={agent.summary}
-                  isStreaming={agent.status === "running"}
-                  showSpeechPlayback={false}
-                />
-              </div>
-            ) : agent.status === "running" ? null : (
-              <p className="text-sm text-neutral-500">No answer was returned.</p>
-            )}
-          </section>
-          {agent.recoveryStatus && (
-            <p className="text-xs text-neutral-500">
-              {agent.recoveryStatus === "primary_model"
-                ? "Recovered on primary model"
-                : "Recovered after retry"}
-            </p>
-          )}
-          {takeaways.map((item, index) => (
-            <section key={`${item.title}-${index}`}>
-              <h3 className="font-medium text-neutral-950 dark:text-neutral-950">Takeaway</h3>
-              <p className="mt-1">{item.takeaway}</p>
-            </section>
-          ))}
-          {agent.scratchFiles?.length ? (
-            <section aria-label="Scratch artifacts" className="space-y-1.5">
-              <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                Scratch artifacts
-              </h3>
-              <ul className="flex flex-wrap gap-1.5" role="list">
-                {agent.scratchFiles.slice(0, 8).map((file) => (
-                  <li
-                    key={file}
-                    className="inline-flex items-center rounded-md bg-[var(--surface-raised,#fafafa)] px-2 py-1 font-mono text-[12px] text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
-                  >
-                    {file}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-          {patchPreview && (
-            <section aria-label="Patch proposal" className="space-y-2">
-              <PatchReviewCard
-                patch={patchPreview}
-                defaultExpanded
-                actionState={patchActionState}
-                onLoadDetail={onLoadPatchDetail}
-                onApply={onApplyPatch}
-                onReject={onRejectPatch}
-                onVerify={onVerifyPatch}
-                onRollback={onRollbackPatch}
-                onComment={onCommentPatch}
-                onRequestRevision={onRequestPatchRevision}
-              />
-            </section>
-          )}
-          {displayedToolEvents.length > 0 && (
-            <section aria-label="Tool results" className="space-y-2">
-              <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                Recent activity
-              </h3>
-              <ul className="divide-y divide-neutral-100 border-y border-neutral-100">
-                {activity.items.map((event) => {
-                  const durationLabel = formatToolDuration(event.durationMs);
-                  const statusLabel = event.status === "completed" ? "Done" : event.status;
-                  return (
-                    <li
-                      key={event.id}
-                      className="flex items-start justify-between gap-3 py-2.5 text-[13px] leading-5 text-[var(--text-strong,#161616)]"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="flex min-w-0 items-center gap-2">
-                          <span
-                            role="img"
-                            aria-label={`Activity ${statusLabel}`}
-                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${event.status === "running" ? "bg-[var(--accent-brand,#0047ff)]" : event.status === "failed" ? "bg-neutral-500" : "bg-neutral-300"}`}
-                          />
-                          <span className="truncate font-medium text-neutral-900">
-                            {formatToolName(event.toolName)}
-                          </span>
-                          <span className="shrink-0 text-[11px] text-neutral-500">
-                            {statusLabel}
-                          </span>
-                        </div>
-                        {event.summary ? (
-                          <p className="mt-0.5 break-words pl-3.5 text-[12px] leading-4 text-[var(--text-weak,#5c5c5c)]">
-                            {event.summary}
-                          </p>
-                        ) : null}
-                      </div>
-                      {durationLabel ? (
-                        <span className="shrink-0 text-[11px] leading-5 tabular-nums text-[var(--text-muted,#808080)]">
-                          {durationLabel}
-                        </span>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-              {activity.controls}
-            </section>
-          )}
-          <SteeringReceiptsSection receipts={agent.steeringReceipts} />
-          {coordinationNotes.length > 0 && (
-            <section aria-label="Peer and coordination notes" className="space-y-1.5">
-              <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                Peer &amp; coordination notes
-              </h3>
-              <ul className="space-y-1.5">
-                {notes.items.map((note) => (
-                  <li
-                    key={note.id}
-                    className="rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-1.5 text-[13px] leading-5 text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
-                  >
-                    <span className="font-medium">
-                      {resolveAgentDisplayName(note.from)} → {resolveAgentDisplayName(note.to)}
-                    </span>
-                    {note.kind ? (
-                      <span className="ml-1.5 text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted,#808080)]">
-                        {note.kind}
-                      </span>
-                    ) : null}
-                    <p className="mt-0.5 text-[var(--text-weak,#5c5c5c)]">{note.content}</p>
-                  </li>
-                ))}
-              </ul>
-              {notes.controls}
-            </section>
-          )}
-          {agreedDecisions.length > 0 && (
-            <section aria-label="Agreed constraints" className="space-y-1.5">
-              <h3 className="font-medium text-neutral-950 dark:text-neutral-950">
-                Agreed constraints
-              </h3>
-              <ul className="list-disc space-y-1 pl-5 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
-                {agreedDecisions.map((item) => (
-                  <li key={`${item.topic}-${item.decision}`}>
-                    <span className="font-medium text-[var(--text-strong,#161616)]">
-                      {item.topic}:
-                    </span>{" "}
-                    {item.decision}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {childFollowUps.length > 0 && (
-            <section
-              aria-label="Child session follow-ups"
-              className="space-y-2.5 pt-2 border-t border-neutral-100"
+            <aside
+              aria-label="Agent context"
+              data-testid="agent-focus-context"
+              className="min-w-0 space-y-4 lg:border-l lg:border-[var(--border-weak,rgba(0,0,0,0.08))] lg:pl-8"
             >
-              {followUps.items.map((item) => (
-                <div
-                  key={item.id}
-                  className={
-                    item.role === "user"
-                      ? "flex justify-end"
-                      : "text-[13px] leading-relaxed text-neutral-800"
-                  }
-                >
-                  {item.role === "user" ? (
-                    <div className="max-w-[88%] rounded-2xl bg-neutral-100 px-3.5 py-2 text-[13px] text-neutral-900">
-                      {item.content}
-                    </div>
-                  ) : (
-                    <div className="assistant-markdown min-w-0">
-                      <AssistantResponse
-                        content={item.content}
-                        isStreaming={false}
-                        showSpeechPlayback={false}
-                      />
-                    </div>
-                  )}
-                </div>
-              ))}
-              {followUps.controls}
-            </section>
-          )}
-        </div>
+              {lineageSection}
+              {notesSection}
+              {decisionsSection}
+              {takeawaySections}
+              {scratchSection}
+              {receiptsSection}
+              {contextDetails}
+            </aside>
+          </div>
+        ) : (
+          <div className="mx-auto max-w-3xl space-y-4">
+            {taskCard}
+            {approvalBar}
+            {lineageSection}
+            {contextDetails}
+            {responseSection}
+            {takeawaySections}
+            {scratchSection}
+            {patchSection}
+            {activitySection}
+            {receiptsSection}
+            {notesSection}
+            {decisionsSection}
+            {followUpsSection}
+          </div>
+        )}
       </div>
 
       {canCancel || onMessageAgent ? (
         <footer className="relative z-10 w-full min-w-0 shrink-0 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent px-5 pt-3 pb-2 sm:px-7 sm:pb-2.5">
-          <div className="mx-auto max-w-3xl">
+          <div className={isFocus ? "mx-auto max-w-6xl lg:pr-[340px]" : "mx-auto max-w-3xl"}>
             {followUpError ? (
               <p
                 role="alert"
@@ -1066,10 +1230,12 @@ export function AgentInspectorDrawer({
         </footer>
       ) : (
         <footer className="relative z-10 w-full min-w-0 shrink-0 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent px-5 pt-3 pb-2 sm:px-7 sm:pb-2.5">
-          <div className="mx-auto max-w-3xl rounded-xl border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#fafafa)] px-4 py-3">
-            <p className="text-[13px] font-[440] leading-[20px] text-[var(--text-muted,#8c8c8c)]">
-              This agent&apos;s preview is read-only.
-            </p>
+          <div className={isFocus ? "mx-auto max-w-6xl lg:pr-[340px]" : "mx-auto max-w-3xl"}>
+            <div className="rounded-xl border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#fafafa)] px-4 py-3">
+              <p className="text-[13px] font-[440] leading-[20px] text-[var(--text-muted,#8c8c8c)]">
+                This agent&apos;s preview is read-only.
+              </p>
+            </div>
           </div>
         </footer>
       )}

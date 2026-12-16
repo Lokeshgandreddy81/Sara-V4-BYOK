@@ -8,6 +8,7 @@ import { SubagentRunRepository } from "../repositories/subagentRunRepository.js"
 import {
   clearInMemoryReplaysForTest,
   createChatStreamReplay,
+  settleReplayDiskWritesForTest,
   subscribeChatStreamReplay,
   type BufferedSseEvent,
 } from "./chatStreamReplay.js";
@@ -34,7 +35,7 @@ function seedConversation(
   ).run(id, userId);
 }
 
-test("Item 20 P3 / Invariant 4: two tabs and mid-stream reconnect observe at most one terminal done event with zero duplicate tokens", () => {
+test("Item 20 P3 / Invariant 4: two tabs and mid-stream reconnect observe at most one terminal done event with zero duplicate tokens", async () => {
   const env = createIsolatedChaosEnv("sara-item20-p3-replay-");
   const replayDir = path.join(env.rootDir, "replays");
   fs.mkdirSync(replayDir, { recursive: true });
@@ -101,6 +102,7 @@ test("Item 20 P3 / Invariant 4: two tabs and mid-stream reconnect observe at mos
     );
 
     // Simulate process restart + Tab B reconnecting from Last-Event-ID = 3 (right before `done`).
+    await settleReplayDiskWritesForTest();
     clearInMemoryReplaysForTest();
     const reconnected = subscribeChatStreamReplay({
       runId,

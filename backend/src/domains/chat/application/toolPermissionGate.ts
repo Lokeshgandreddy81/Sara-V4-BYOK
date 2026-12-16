@@ -100,7 +100,13 @@ export interface RunPermissionCoordinator {
   evaluateToolCall: (
     toolName: string,
     input: Record<string, unknown>,
-    options?: { signal?: AbortSignal | undefined; alwaysAsk?: boolean | undefined }
+    options?: {
+      signal?: AbortSignal | undefined;
+      alwaysAsk?: boolean | undefined;
+      subagentId?: string | undefined;
+      subagentName?: string | undefined;
+      onApprovalStateChange?: ((state: "waiting_approval" | "running") => void) | undefined;
+    }
   ) => Promise<ToolPermissionDecision>;
   resolvePermissionDecision: (params: CoordinatorResolveParams) => ResolvePermissionStatus;
   getSessionRules: () => readonly PermissionRule[];
@@ -720,7 +726,8 @@ function titleForAction(classified: ClassifiedToolAction, toolName: string): str
 
 function buildPermissionRequest(
   toolName: string,
-  classified: ClassifiedToolAction
+  classified: ClassifiedToolAction,
+  subagent?: { subagentId?: string | undefined; subagentName?: string | undefined }
 ): ChatPermissionRequest {
   const id = `perm-${randomUUID().replace(/-/g, "").slice(0, 16)}`;
   const title =
@@ -740,6 +747,8 @@ function buildPermissionRequest(
     summary,
     details,
     sandboxScope: classified.sandboxScope,
+    ...(subagent?.subagentId ? { subagentId: subagent.subagentId } : {}),
+    ...(subagent?.subagentName ? { subagentName: subagent.subagentName } : {}),
   };
 }
 
@@ -920,7 +929,13 @@ export function createRunPermissionCoordinator(
     async evaluateToolCall(
       toolName: string,
       input: Record<string, unknown>,
-      options?: { signal?: AbortSignal | undefined; alwaysAsk?: boolean | undefined }
+      options?: {
+        signal?: AbortSignal | undefined;
+        alwaysAsk?: boolean | undefined;
+        subagentId?: string | undefined;
+        subagentName?: string | undefined;
+        onApprovalStateChange?: ((state: "waiting_approval" | "running") => void) | undefined;
+      }
     ): Promise<ToolPermissionDecision> {
       if (disposed) {
         return { decision: "deny", reason: "Permission coordinator is disposed." };
@@ -957,12 +972,16 @@ export function createRunPermissionCoordinator(
         };
       }
 
-      const request = buildPermissionRequest(toolName, classified);
+      const request = buildPermissionRequest(toolName, classified, {
+        subagentId: options?.subagentId,
+        subagentName: options?.subagentName,
+      });
 
       return new Promise<ToolPermissionDecision>((resolve) => {
         let settled = false;
         let timer: ReturnType<typeof setTimeout> | undefined;
         const signal = options?.signal;
+        let markedWaiting = false;
 
         const settle = (decision: ToolPermissionDecision): void => {
           if (settled) return;
@@ -977,6 +996,14 @@ export function createRunPermissionCoordinator(
           }
           if (signal) {
             signal.removeEventListener("abort", onAbort);
+          }
+          if (markedWaiting) {
+            markedWaiting = false;
+            try {
+              options?.onApprovalStateChange?.("running");
+            } catch {
+              // Ignore state callback errors during cleanup.
+            }
           }
         };
 
@@ -1013,6 +1040,8 @@ export function createRunPermissionCoordinator(
         }, timeoutMs);
 
         try {
+          markedWaiting = true;
+          options?.onApprovalStateChange?.("waiting_approval");
           params.onAskPermission?.(request);
         } catch (err) {
           if (pending.delete(request.id)) {

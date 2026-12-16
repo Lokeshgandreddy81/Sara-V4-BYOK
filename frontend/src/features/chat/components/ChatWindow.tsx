@@ -11,6 +11,7 @@ import { ChatSidebar, type ActiveRunSidebarItem } from "./ChatSidebar";
 import { ChatMessages } from "./ChatMessages";
 import { ConversationScrubber } from "./ConversationScrubber";
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
+import { AgentFocusHeader } from "./AgentFocusHeader";
 import {
   AgentHandoffDagView,
   AgentWorkspaceLayoutMenu,
@@ -134,6 +135,7 @@ import {
   CHILD_RETRY_PROMPT,
   buildFallbackSwarmForPersistedChild,
   findSwarmIdForChild,
+  isLiveSubagentStatus,
   updateWorkspaceSearch,
 } from "../state/workspaceNavigation";
 import { buildPatchRevisionPrompt } from "../state/patchRevision";
@@ -430,6 +432,8 @@ export interface ChatWindowProps {
   /** Deep link: the parent run and child to open in the inspector once loaded. */
   initialRunId?: string;
   initialChildAgentId?: string;
+  /** Deep link: `full` opens that child in the full-screen agent view instead of the side panel. */
+  initialAgentPane?: "full";
   /** Deep link: initial status and project filters for the child sessions list. */
   initialWorkspaceFilter?: WorkspaceSessionFilter;
   initialWorkspaceProjectId?: string;
@@ -473,6 +477,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   initialConversationId,
   initialRunId,
   initialChildAgentId,
+  initialAgentPane,
   initialWorkspaceFilter,
   initialWorkspaceProjectId,
   initialView = "chat",
@@ -563,7 +568,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     const timer = window.setTimeout(() => setBranchComposerNotice(null), 2500);
     return () => window.clearTimeout(timer);
   }, [branchComposerNotice]);
-  const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>("auto");
+  const [agentWorkspaceLayout, setAgentWorkspaceLayout] = useState<AgentWorkspaceLayout>(() =>
+    initialConversationId && initialChildAgentId && initialAgentPane === "full" ? "full" : "auto"
+  );
   const inspectedSubagent = inspectedSubagents[0] ?? null;
   // A child to open once its conversation's messages (or live swarm) contain it.
   const [pendingChildOpen, setPendingChildOpen] = useState<{
@@ -1169,7 +1176,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         (item) => item.id === run.conversationId || item.id === run.runKey
       );
       const swarm = run.thinkingProgress?.mode === "swarm" ? run.thinkingProgress.swarm : null;
-      const subagentCount = swarm?.agents.filter((agent) => agent.status === "running").length ?? 0;
+      const subagentCount =
+        swarm?.agents.filter((agent) => isLiveSubagentStatus(agent.status)).length ?? 0;
       const phase = swarm
         ? subagentCount === 0 && ["planning", "spawning"].includes(swarm.phase)
           ? "Delegating"
@@ -2358,6 +2366,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     openAgentEntries.length > 1 ||
     (openAgentEntries.length === 1 &&
       (agentWorkspaceLayout === "full" || agentWorkspaceLayout === "dag"));
+  // One worker in the full view gets the two-column focus layout; several share the grid.
+  const isSingleAgentFocus = agentWorkspaceLayout === "full" && openAgentEntries.length === 1;
   const workspaceGridSpec = resolveAgentWorkspaceGridSpec(
     openAgentEntries.length,
     agentWorkspaceLayout
@@ -2404,16 +2414,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   ]);
 
   // Mirror the active conversation and open child in the URL so a reload reopens them.
-  const lastSyncedChildRef = useRef<{ conversationId: string; childId: string | null }>({
+  const lastSyncedChildRef = useRef<{
+    conversationId: string;
+    childId: string | null;
+    pane: "full" | null;
+  }>({
     conversationId: "",
     childId: null,
+    pane: null,
   });
   useEffect(() => {
     if (pendingChildOpen) return;
     const childId = inspectedSubagent?.agentId ?? null;
+    const pane = childId && agentWorkspaceLayout === "full" ? "full" : null;
     const previous = lastSyncedChildRef.current;
-    if (childId === previous.childId && activeConversationId === previous.conversationId) return;
-    lastSyncedChildRef.current = { conversationId: activeConversationId, childId };
+    if (
+      childId === previous.childId &&
+      pane === previous.pane &&
+      activeConversationId === previous.conversationId
+    ) {
+      return;
+    }
+    lastSyncedChildRef.current = { conversationId: activeConversationId, childId, pane };
     if (!activeConversationId || isTemporaryChat || isDraftConversationId(activeConversationId)) {
       return;
     }
@@ -2421,6 +2443,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       conversationId: activeConversationId,
       runId: childId ? inspectedSubagent?.swarmId : null,
       childId,
+      pane,
     });
     if (nextSearch !== window.location.search) {
       window.history.replaceState(
@@ -2429,7 +2452,21 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         `${window.location.pathname}${nextSearch}${window.location.hash}`
       );
     }
-  }, [activeConversationId, inspectedSubagent, isTemporaryChat, pendingChildOpen]);
+  }, [
+    activeConversationId,
+    agentWorkspaceLayout,
+    inspectedSubagent,
+    isTemporaryChat,
+    pendingChildOpen,
+  ]);
+
+  // The full view is a visit to one worker, not a sticky mode: once nothing is open, the next
+  // agent opened from the chat appears in the side panel again.
+  useEffect(() => {
+    if (inspectedSubagents.length === 0 && !pendingChildOpen && agentWorkspaceLayout === "full") {
+      setAgentWorkspaceLayout("auto");
+    }
+  }, [agentWorkspaceLayout, inspectedSubagents.length, pendingChildOpen]);
 
   const refreshWorkspaceInbox = useCallback(async (userId: string) => {
     const [sessions, approvalsResult, spendDashboard, presets] = await Promise.all([
@@ -2604,6 +2641,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         runId: session.parentRunId,
         childId: session.id,
       });
+      // From the sidebar a child is a destination of its own: open it full screen.
+      setAgentWorkspaceLayout("full");
       if (activeView !== "chat") handleSelectView("chat");
     },
     [activeView, handleSelectView, setActiveConversationId, setIsTemporaryChat]
@@ -3138,7 +3177,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       const fallbackSummary =
         agent.specialistResult?.conclusion || agent.specialistResult?.headline || agent.summary;
 
-      const isLive = agent.status === "running" || agent.status === "queued";
+      const isLive = isLiveSubagentStatus(agent.status);
       void sendSubagentFollowUp({
         conversationId,
         subagentId: agent.id,
@@ -3902,9 +3941,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const handlePermissionDecision = useCallback(
-    (decision: PermissionDecision) => {
+    (decision: PermissionDecision, permissionId?: string) => {
       if (localPermissionPrompt) {
         const { request, resolve } = localPermissionPrompt;
+        if (permissionId && permissionId !== request.id) return;
         if (decision === "approve_thread") {
           grantThreadPermissionKind(request.actionKind);
         }
@@ -3914,6 +3954,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       }
       const streamPermission = currentRun?.permissionRequest;
       if (!streamPermission || !currentRunKey) return;
+      // A bar answers the request it showed; if another agent's request replaced it, do nothing.
+      if (permissionId && permissionId !== streamPermission.id) return;
       if (decision === "approve_thread") {
         grantThreadPermissionKind(streamPermission.actionKind);
       }
@@ -4473,11 +4515,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onExportConversation={(id, format) => void handleExportConversation(id, format)}
         onOpenScheduledTasks={handleOpenScheduledTasks}
         onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
-        workspaceSessions={
-          activeConversationId && !isTemporaryChat
-            ? workspaceSessions.filter((session) => session.conversationId === activeConversationId)
-            : []
-        }
+        workspaceSessions={workspaceSessions}
         workspaceApprovals={workspaceApprovals}
         approvalBusyId={approvalBusyId}
         approvalError={approvalError}
@@ -5318,6 +5356,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onCancelAgent={handleCancelAgent}
                       onRetryAgent={handleRetryAgent}
                       awaitingApprovalAgentIds={pendingPatchAgentIds}
+                      pendingPermission={localPermissionPrompt ? null : activePermissionRequest}
+                      onPermissionDecision={handlePermissionDecision}
                       onResizeAgentPreview={handleAgentPreviewResizeStart}
                       showInlineAgentPreview={false}
                       teamPresets={teamPresets}
@@ -5895,11 +5935,25 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 ])
               }
               headerActions={
-                <AgentWorkspaceLayoutMenu
-                  layout={agentWorkspaceLayout}
-                  onChangeLayout={setAgentWorkspaceLayout}
-                />
+                <>
+                  <button
+                    type="button"
+                    data-testid="agent-expand-full"
+                    aria-label={`Open ${openAgentEntries[0]!.agent.name} full screen`}
+                    title="Open full screen"
+                    onClick={() => setAgentWorkspaceLayout("full")}
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] cursor-pointer sm:h-7 sm:w-7"
+                  >
+                    <Maximize2 size={14} strokeWidth={1.85} aria-hidden="true" />
+                  </button>
+                  <AgentWorkspaceLayoutMenu
+                    layout={agentWorkspaceLayout}
+                    onChangeLayout={setAgentWorkspaceLayout}
+                  />
+                </>
               }
+              pendingPermission={localPermissionPrompt ? null : activePermissionRequest}
+              onPermissionDecision={handlePermissionDecision}
               patchPreview={activeConversationPatches.find(
                 (patch) => patch.subagentId === openAgentEntries[0]!.agent.id
               )}
@@ -6105,7 +6159,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <section
               aria-label="Subagent workspace"
               data-testid="agent-workspace-grid"
-              className={`agent-preview-pane fixed inset-0 z-[70] flex h-[100dvh] w-full min-h-0 flex-col border-l-0 bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-neutral-800 xl:h-auto xl:border-l xl:border-neutral-200 xl:pt-0 xl:pb-0 ${
+              data-agent-view={agentWorkspaceLayout === "full" ? "full" : "grid"}
+              className={`agent-preview-pane fixed inset-0 z-[70] flex h-[100dvh] w-full min-h-0 flex-col border-l-0 bg-[var(--surface-base,#ffffff)] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-[var(--text-strong,#161616)] xl:h-auto xl:border-l xl:border-[var(--border-weak,rgba(0,0,0,0.08))] xl:pt-0 xl:pb-0 ${
                 agentWorkspaceLayout === "full" ? "is-full-workspace" : ""
               }`}
             >
@@ -6131,27 +6186,63 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   className="agent-preview-resizer absolute inset-y-0 left-0 z-10 w-2 cursor-col-resize touch-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-400"
                 />
               )}
-              <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-neutral-100 bg-white px-4 sm:px-5">
-                <div className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-neutral-600 tabular-nums">
-                  <span>
-                    {openAgentEntries.length}{" "}
-                    {openAgentEntries.length === 1 ? "subagent" : "subagents"}
-                  </span>
+              {agentWorkspaceLayout === "full" ? (
+                <AgentFocusHeader
+                  parentTitle={activeConversation?.title?.trim() || "Chat"}
+                  agents={openAgentEntries[0]!.swarm.agents}
+                  activeAgentIds={openAgentEntries.map((entry) => entry.agent.id)}
+                  onBack={() => setAgentWorkspaceLayout("auto")}
+                  onSelectAgent={(agentId) =>
+                    setInspectedSubagents([
+                      {
+                        runKey: currentRunKey,
+                        swarmId: openAgentEntries[0]!.swarm.swarmId,
+                        agentId,
+                      },
+                    ])
+                  }
+                  actions={
+                    <>
+                      <AgentWorkspaceLayoutMenu
+                        layout={agentWorkspaceLayout}
+                        onChangeLayout={setAgentWorkspaceLayout}
+                      />
+                      <button
+                        type="button"
+                        data-testid="agent-focus-close"
+                        aria-label="Close agent view"
+                        title="Close agent view"
+                        onClick={() => handleCloseAgentInspector()}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] cursor-pointer sm:h-7 sm:w-7"
+                      >
+                        <X size={15} strokeWidth={1.85} aria-hidden="true" />
+                      </button>
+                    </>
+                  }
+                />
+              ) : (
+                <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-neutral-100 bg-white px-4 sm:px-5">
+                  <div className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-neutral-600 tabular-nums">
+                    <span>
+                      {openAgentEntries.length}{" "}
+                      {openAgentEntries.length === 1 ? "subagent" : "subagents"}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <AgentWorkspaceLayoutMenu
+                      layout={agentWorkspaceLayout}
+                      onChangeLayout={setAgentWorkspaceLayout}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleCloseAgentInspector()}
+                      className="rounded-md border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                    >
+                      Close all
+                    </button>
+                  </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                  <AgentWorkspaceLayoutMenu
-                    layout={agentWorkspaceLayout}
-                    onChangeLayout={setAgentWorkspaceLayout}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleCloseAgentInspector()}
-                    className="rounded-md border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                  >
-                    Close all
-                  </button>
-                </div>
-              </div>
+              )}
               {agentWorkspaceLayout === "dag" && openAgentEntries[0]?.swarm ? (
                 <div className="min-h-0 flex-1 overflow-hidden">
                   <AgentHandoffDagView
@@ -6184,7 +6275,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   {openAgentEntries.map((entry, index) => (
                     <div
                       key={`${entry.swarm.swarmId}:${entry.agent.id}`}
-                      className="min-h-0 min-w-0 bg-white"
+                      className="min-h-0 min-w-0 bg-[var(--surface-base,#ffffff)]"
                       style={
                         workspaceGridSpec.heroLeftTriple && index === 0
                           ? { gridRow: "span 2 / span 2" }
@@ -6193,9 +6284,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     >
                       <AgentInspectorDrawer
                         embedded
+                        variant={isSingleAgentFocus ? "focus" : "panel"}
                         swarm={entry.swarm}
                         agent={entry.agent}
-                        onClose={() => handleCloseAgentInspector(entry.agent.id)}
+                        pendingPermission={localPermissionPrompt ? null : activePermissionRequest}
+                        onPermissionDecision={handlePermissionDecision}
+                        onClose={() =>
+                          isSingleAgentFocus
+                            ? setAgentWorkspaceLayout("auto")
+                            : handleCloseAgentInspector(entry.agent.id)
+                        }
                         patchPreview={activeConversationPatches.find(
                           (patch) => patch.subagentId === entry.agent.id
                         )}

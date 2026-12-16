@@ -7,6 +7,7 @@ import {
   normalizeChatSwarmState,
   parseChatClarificationRequest,
   resolveClarificationAssistantContent,
+  retainProgressOnPermissionPause,
   retainTaskProgressOnPause,
 } from "./thinkingProgress.js";
 
@@ -981,4 +982,164 @@ test("invalid accounting is rejected at archive time and the client retains the 
     );
     assert.deepEqual(normalizeChatSwarmState(swarmState)?.agents[0], worker);
   }
+});
+
+test("approval state, live step narration, typed kinds and handoff contracts survive live events and reload", () => {
+  const agent = {
+    id: "deployer",
+    name: "Deployer",
+    role: "Ops",
+    objective: "Ship the fix",
+    status: "running",
+  } as const;
+  const contract = {
+    goal: "Audit session handling",
+    findings: ["Session tokens rotate hourly."],
+    verifiedFacts: ["[ev_s0_1] src/auth.ts: rotate()"],
+    openQuestions: [],
+    artifacts: ["src/auth.ts"],
+    citations: ["ev_s0_1"],
+    confidence: "high",
+    nextOwner: "Deployer",
+  } as const;
+  let progress = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId: "swarm-gate",
+    goal: "Ship the fix",
+    agents: [agent],
+  });
+
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId: "swarm-gate",
+    agent: { ...agent, status: "waiting_approval", currentAction: "Waiting for approval: bash" },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.equal(progress.swarm.agents[0]?.status, "waiting_approval");
+  assert.equal(progress.swarm.agents[0]?.currentAction, "Waiting for approval: bash");
+
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId: "swarm-gate",
+    agent: { ...agent, currentAction: "Reading auth.ts" },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.equal(progress.swarm.agents[0]?.status, "running");
+  assert.equal(progress.swarm.agents[0]?.currentAction, "Reading auth.ts");
+
+  // A full-node update without currentAction means the step ended: no stale narration.
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId: "swarm-gate",
+    agent: { ...agent },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.equal(progress.swarm.agents[0]?.currentAction, undefined);
+
+  for (const kind of ["finding", "blocker", "artifact", "question"] as const) {
+    progress = applyChatProgressEvent(progress, {
+      type: "swarm_message",
+      swarmId: "swarm-gate",
+      message: { id: `m-${kind}`, from: "Deployer", to: "Sara", round: 1, content: kind, kind },
+    });
+  }
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_message",
+    swarmId: "swarm-gate",
+    message: {
+      id: "m-handoff",
+      from: "Sara",
+      to: "Deployer",
+      round: 1,
+      content: "Handed off settled findings.",
+      kind: "handoff",
+      handoffContracts: [contract, { ...contract, goal: "Audit billing", nextOwner: "Deployer" }],
+    },
+  });
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_message",
+    swarmId: "swarm-gate",
+    message: {
+      id: "m-bad-contract",
+      from: "Sara",
+      to: "Deployer",
+      round: 1,
+      content: "Malformed contract is dropped, the rest kept.",
+      kind: "handoff",
+      handoffContracts: [{ ...contract, confidence: "certain" }, contract],
+    } as never,
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(
+    progress.swarm.messages.map((message) => message.kind),
+    ["finding", "blocker", "artifact", "question", "handoff", "handoff"]
+  );
+  // Every upstream contract survives, in order; invalid ones are dropped individually.
+  assert.deepEqual(
+    progress.swarm.messages[4]?.handoffContracts?.map((item) => item.goal),
+    ["Audit session handling", "Audit billing"]
+  );
+  assert.deepEqual(progress.swarm.messages[5]?.handoffContracts, [contract]);
+
+  const live = {
+    ...progress.swarm,
+    agents: [{ ...agent, status: "waiting_approval" as const, currentAction: "Awaiting deploy" }],
+  };
+  const archive = AppendConversationMessageRequestSchema.parse({
+    role: "assistant",
+    content: "Finished",
+    metadata: { swarmState: live },
+  });
+  const reloaded = normalizeChatSwarmState(JSON.parse(JSON.stringify(archive)).metadata.swarmState);
+  assert.equal(reloaded?.agents[0]?.status, "waiting_approval");
+  assert.equal(reloaded?.agents[0]?.currentAction, "Awaiting deploy");
+  assert.deepEqual(
+    reloaded?.messages[4]?.handoffContracts,
+    progress.swarm.messages[4]?.handoffContracts
+  );
+});
+
+test("a settled swarm never leaves an approval-paused or queued agent looking live", () => {
+  const started = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId: "swarm-ghost",
+    goal: "Ship the migration",
+    agents: [
+      { id: "a", name: "Writer", role: "Write", objective: "Write it", status: "waiting_approval" },
+      { id: "b", name: "Tester", role: "Test", objective: "Test it", status: "queued" },
+      { id: "c", name: "Docs", role: "Docs", objective: "Doc it", status: "completed" },
+    ],
+  });
+  for (const [phase, expected] of [
+    ["cancelled", "cancelled"],
+    ["failed", "failed"],
+    ["completed", "completed"],
+  ] as const) {
+    const settled = applyChatProgressEvent(started, {
+      type: "swarm_phase",
+      swarmId: "swarm-ghost",
+      phase,
+    });
+    assert.equal(settled?.mode, "swarm");
+    if (settled?.mode !== "swarm") continue;
+    assert.deepEqual(
+      settled.swarm.agents.map((agent) => agent.status),
+      [expected, expected, "completed"],
+      phase
+    );
+  }
+});
+
+test("a permission pause keeps a live swarm on screen; other progress follows the task rule", () => {
+  const swarm = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId: "swarm-pause",
+    goal: "Ship",
+    agents: [{ id: "a", name: "Writer", role: "W", objective: "o", status: "waiting_approval" }],
+  });
+  assert.equal(retainProgressOnPermissionPause(swarm), swarm);
+  const tasks = { mode: "tasks" as const, tasks: [] };
+  assert.equal(retainProgressOnPermissionPause(tasks), tasks);
+  assert.equal(retainProgressOnPermissionPause({ mode: "status", summary: "Working" }), null);
+  assert.equal(retainProgressOnPermissionPause(null), null);
 });

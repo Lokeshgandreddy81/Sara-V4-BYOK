@@ -54,6 +54,15 @@ export function parseChatPermissionRequest(
     typeof raw.effort === "string" && raw.effort.trim()
       ? raw.effort.trim().slice(0, 32)
       : undefined;
+  // Set when a subagent (not Sara) is asking; the UI shows the prompt on that agent too.
+  const subagentId =
+    typeof raw.subagentId === "string" && raw.subagentId.trim()
+      ? raw.subagentId.trim().slice(0, 200)
+      : undefined;
+  const subagentName =
+    subagentId && typeof raw.subagentName === "string" && raw.subagentName.trim()
+      ? raw.subagentName.replace(/\s+/g, " ").trim().slice(0, 100)
+      : undefined;
   return {
     id,
     title: title.slice(0, 100),
@@ -63,6 +72,8 @@ export function parseChatPermissionRequest(
     ...(details && details.length > 0 ? { details } : {}),
     ...(sandboxScope ? { sandboxScope } : {}),
     ...(effort ? { effort } : {}),
+    ...(subagentId ? { subagentId } : {}),
+    ...(subagentName ? { subagentName } : {}),
   };
 }
 

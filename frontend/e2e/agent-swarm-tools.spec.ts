@@ -51,7 +51,7 @@ test("subagent lifecycle transitions from delegation through individual terminat
   await expect(page.getByTestId("subagent-lifecycle-dock")).toHaveCount(0);
   await page.getByTestId("start-agents").click();
   const dock = page.getByTestId("subagent-lifecycle-dock");
-  await expect(dock).toHaveText("2 subagents");
+  await expect(dock).toHaveText("2 subagents working");
   await page.getByTestId("chat-agent-row").first().waitFor();
   await expect(page.locator("[data-testid='subagent-progress-indicator']")).toHaveCount(2);
 
@@ -91,7 +91,7 @@ test("subagent lifecycle transitions from delegation through individual terminat
   await expect(firstTimer).toBeVisible();
   await expect(firstTimer).toHaveCSS("opacity", "1");
   await popover.getByRole("button", { name: "Terminate Cache review" }).click();
-  await expect(dock).toHaveText("1 subagent");
+  await expect(dock).toHaveText("1 subagent working");
   await expect(popover.getByText("Cache review")).toHaveCount(0);
   await expect(
     page.locator('[data-agent-id="explorer-one"] [data-testid="subagent-progress-indicator"]')

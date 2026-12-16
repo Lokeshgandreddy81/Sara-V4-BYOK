@@ -7,11 +7,26 @@ import test from "node:test";
 import {
   clearInMemoryReplaysForTest,
   createChatStreamReplay,
+  settleReplayDiskWritesForTest,
   subscribeChatStreamReplay,
 } from "./chatStreamReplay.js";
 import { SharedArtifactStore, createSharedArtifactTools } from "./sharedArtifactStore.js";
 import { estimateRunCostUsd, resolveSameProviderFallbackModel } from "./swarmModelTier.js";
-import { buildBatchConvergenceBrief, buildStructuredHandoffBlock } from "./unifiedHandoffBridge.js";
+import {
+  buildBatchConvergenceBrief,
+  buildStructuredHandoffBlock,
+  validateAndRepairHandoffContract,
+} from "./unifiedHandoffBridge.js";
+import type { ChatPermissionRequest, ChatRequest } from "@charan-interiors/contracts";
+import {
+  runDynamicLeadOrchestrator,
+  type DynamicLeadTelemetry,
+} from "./dynamicLeadOrchestrator.js";
+import { EvidenceLedger } from "./evidenceLedger.js";
+import { SwarmBudgetClock } from "./swarmBudgetClock.js";
+import type { SwarmToolTurnAdapter, SwarmToolTurnResult } from "./swarmToolTurnAdapter.js";
+import { SwarmToolCoalescer } from "./swarmWorkspaceTools.js";
+import { createRunPermissionCoordinator } from "./toolPermissionGate.js";
 import { resolveDefaultSubagentTier, type SubagentRecord } from "./subagentPrimitives.js";
 import { createSubagentToolCoordinator } from "./subagentExecutor.js";
 import {
@@ -52,7 +67,7 @@ function makeChaosRecord(
   };
 }
 
-test("chaos: durable disk-backed SSE replay survives in-memory restart and preserves Last-Event-ID", () => {
+test("chaos: durable disk-backed SSE replay survives in-memory restart and preserves Last-Event-ID", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "sara-replay-chaos-"));
   try {
     const runId = `chaos-restart-${Date.now()}`;
@@ -68,7 +83,8 @@ test("chaos: durable disk-backed SSE replay survives in-memory restart and prese
     handle.record("done", { content: "Executive report: complete." });
     handle.finish();
 
-    // Simulate process restart wiping all in-memory state.
+    // Simulate process restart wiping all in-memory state once queued disk writes have landed.
+    await settleReplayDiskWritesForTest();
     clearInMemoryReplaysForTest();
 
     const resumed = subscribeChatStreamReplay({
@@ -716,4 +732,466 @@ test("chaos: interrupted background run resume prompt preserves settled speciali
   assert.match(resumePrompt, /do NOT re-run these specialists/);
   assert.match(resumePrompt, /API Auditor: SSE replay verified\./);
   assert.match(resumePrompt, /Load Tester \(running\)/);
+});
+
+function chaosLeadTelemetry(): DynamicLeadTelemetry {
+  return {
+    totalModelCalls: 0,
+    usage: {
+      inputTokens: 0,
+      outputTokens: 0,
+      totalTokens: 0,
+      callsWithUsage: 0,
+      callsMissingUsage: 0,
+    },
+    tools: {
+      callsAttempted: 0,
+      callsSucceeded: 0,
+      callsEmpty: 0,
+      callsFailed: 0,
+      callsAborted: 0,
+      coalescedHits: 0,
+      toolElapsedTotalMs: 0,
+    },
+  };
+}
+
+function leadTurn(overrides: Partial<SwarmToolTurnResult> = {}): SwarmToolTurnResult {
+  return { text: "", toolCalls: [], stopReason: "tool_use", usage: null, ...overrides };
+}
+
+function leadToolResults(messages: unknown): Array<Record<string, unknown>> {
+  const rows = JSON.parse(JSON.stringify(messages)) as Array<{
+    content?: Array<{ type: string; content?: string }>;
+  }>;
+  return rows
+    .flatMap((message) => message.content ?? [])
+    .filter((block) => block.type === "tool_result")
+    .map((block) => JSON.parse(block.content ?? "{}") as Record<string, unknown>);
+}
+
+/** Drives the dynamic lead through a fixed script of lead turns; returns every tool result seen. */
+async function runScriptedLead(options: {
+  swarmId: string;
+  script: SwarmToolTurnResult[];
+  telemetry: DynamicLeadTelemetry;
+  limits?: Parameters<typeof runDynamicLeadOrchestrator>[0]["limits"];
+  beforeTurn?: (turnNumber: number) => void;
+  runAgentSession?: Parameters<typeof runDynamicLeadOrchestrator>[0]["runAgentSession"];
+}) {
+  let calls = 0;
+  let lastResults: Array<Record<string, unknown>> = [];
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "google",
+    modelUsed: "gemini-3.8-flash",
+    async runToolTurn({ messages }) {
+      calls += 1;
+      options.beforeTurn?.(calls);
+      lastResults = leadToolResults(messages);
+      return options.script[calls - 1] ?? leadTurn({ text: "Done.", stopReason: "end_turn" });
+    },
+  };
+  const result = await runDynamicLeadOrchestrator({
+    adapter,
+    payload: {
+      model: "gemini-3.8-flash",
+      messages: [{ role: "user", content: "Coordinate the change." }],
+    } satisfies ChatRequest,
+    baseParams: { modelId: "gemini-3.8-flash" },
+    systemInstruction: "You are Sara.",
+    goal: "Coordinate the change",
+    swarmId: options.swarmId,
+    signal: new AbortController().signal,
+    budgetClock: new SwarmBudgetClock(),
+    workspaceTools: [
+      {
+        name: "read_file",
+        capabilityId: "workspace_files",
+        readOnly: true,
+        description: "Read a file",
+        inputSchema: { type: "object" },
+        execute: async () => ({ status: "ok", sourceLabel: "fixture.md", excerpt: "Fixture." }),
+      },
+    ],
+    workspaceToolsEnabled: true,
+    coalescer: new SwarmToolCoalescer(),
+    generateChat: async () => ({
+      text: "{}",
+      modelUsed: "gemini-3.8-flash",
+      providerUsed: "google",
+    }),
+    generateChatStream: async (_params, onDelta) => {
+      onDelta("Final answer.");
+      return { text: "Final answer.", modelUsed: "gemini-3.8-flash", providerUsed: "google" };
+    },
+    runAgentSession:
+      options.runAgentSession ??
+      (async ({ evidenceLedger, slotIndex }) => {
+        const item = evidenceLedger.register({
+          toolName: "read_file",
+          slotIndex,
+          capabilityId: "workspace_files",
+          sourceLabel: `slot-${slotIndex}.md`,
+          excerpt: `Observation ${slotIndex}.`,
+          status: "ok",
+        });
+        return {
+          text: JSON.stringify({
+            confidence: "high",
+            hasBlockingGap: false,
+            headline: `Slot ${slotIndex} reviewed.`,
+            conclusion: `Slot ${slotIndex} is verified.`,
+            keyPoints: [
+              {
+                claim: `Slot ${slotIndex} observation`,
+                basis: "tool_evidence",
+                confidence: "high",
+                evidenceRefs: [item.id],
+              },
+            ],
+            assumptions: [],
+            gaps: [],
+          }),
+          modelUsed: "gemini-3.8-flash",
+          providerUsed: "google",
+        };
+      }),
+    ...(options.limits ? { limits: options.limits } : {}),
+    telemetry: options.telemetry,
+  });
+  return { result, lastResults: () => lastResults };
+}
+
+function spawnCall(id: string, input: Record<string, unknown>) {
+  return { id, name: "spawn_agent", input: { useWorkspaceTools: true, ...input } };
+}
+
+test("invariant: overlapping writeScopes are rejected while the owner is live, then released", async () => {
+  let releaseWriters!: () => void;
+  const writersGate = new Promise<void>((resolve) => {
+    releaseWriters = resolve;
+  });
+  const telemetry = chaosLeadTelemetry();
+  const { result, lastResults } = await runScriptedLead({
+    swarmId: "swarm-scope",
+    telemetry,
+    limits: { maxConcurrentAgents: 3, maxTotalSpawns: 4 },
+    script: [
+      leadTurn({
+        toolCalls: [
+          spawnCall("a", {
+            title: "Chat writer",
+            objective: "Edit the chat route.",
+            writeScopes: ["src/api/chat.ts"],
+          }),
+        ],
+      }),
+      leadTurn({
+        toolCalls: [
+          spawnCall("b", {
+            title: "API writer",
+            objective: "Refactor the API folder.",
+            writeScopes: ["./src/api/"],
+          }),
+          spawnCall("c", {
+            title: "Docs writer",
+            objective: "Update the docs.",
+            writeScopes: ["docs"],
+          }),
+        ],
+      }),
+      leadTurn({ toolCalls: [{ id: "wait", name: "wait_agent", input: { mode: "all" } }] }),
+      leadTurn({
+        toolCalls: [
+          spawnCall("d", {
+            title: "Chat follow-up writer",
+            objective: "Polish the chat route.",
+            writeScopes: ["src/api/chat.ts"],
+          }),
+        ],
+      }),
+      leadTurn({ toolCalls: [{ id: "wait-d", name: "wait_agent", input: {} }] }),
+    ],
+    beforeTurn: (turnNumber) => {
+      if (turnNumber === 3) {
+        releaseWriters();
+      }
+    },
+    runAgentSession: async ({ slotIndex }) => {
+      await writersGate;
+      return {
+        text: JSON.stringify({
+          confidence: "medium",
+          hasBlockingGap: false,
+          headline: `Writer ${slotIndex} finished.`,
+          conclusion: `Writer ${slotIndex} finished.`,
+          keyPoints: [],
+          assumptions: [],
+          gaps: [],
+        }),
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+      };
+    },
+  });
+
+  const rejection = lastResults().find((item) => item["reason"] === "write_scope_conflict");
+  assert.equal(rejection?.["conflictingAgentId"], "swarm-scope-dynamic-1");
+  assert.equal(rejection?.["conflictingScope"], "src/api");
+  assert.deepEqual(
+    result.swarmState.agents.map((agent) => agent.name),
+    ["Chat writer", "Docs writer", "Chat follow-up writer"]
+  );
+  // Three accepted spawns: the conflict consumed no slot, and the scope freed once its owner settled.
+  assert.equal(telemetry.dynamicSpawns, 3);
+});
+
+test("invariant: write_scope_conflict names the owning agent and the overlapping scope", async () => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const { lastResults } = await runScriptedLead({
+    swarmId: "swarm-conflict",
+    telemetry: chaosLeadTelemetry(),
+    script: [
+      leadTurn({
+        toolCalls: [
+          spawnCall("a", { title: "Owner", objective: "Own src.", writeScopes: ["src/api"] }),
+        ],
+      }),
+      leadTurn({
+        toolCalls: [
+          spawnCall("b", {
+            title: "Intruder",
+            objective: "Touch a nested file.",
+            writeScopes: ["src/api/chat.ts"],
+          }),
+        ],
+      }),
+    ],
+    beforeTurn: (turnNumber) => {
+      if (turnNumber === 3) release();
+    },
+    runAgentSession: async () => {
+      await gate;
+      return {
+        text: '{"confidence":"low","hasBlockingGap":false,"headline":"Done","conclusion":"Done","keyPoints":[],"assumptions":[],"gaps":[]}',
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+      };
+    },
+    limits: { maxConcurrentAgents: 3, maxTotalSpawns: 4 },
+  });
+  const conflict = lastResults().find((item) => item["reason"] === "write_scope_conflict");
+  assert.ok(conflict, "the nested scope must conflict with its live parent scope");
+  assert.equal(conflict["status"], "rejected");
+  assert.equal(conflict["conflictingAgentId"], "swarm-conflict-dynamic-1");
+  assert.equal(conflict["conflictingScope"], "src/api/chat.ts");
+});
+
+test("invariant: inherited evidence never counts as the downstream slot's own observations", () => {
+  const ledger = new EvidenceLedger(1_000, () => 1_050);
+  const verified = ledger.register({
+    slotIndex: 0,
+    capabilityId: "workspace_files",
+    toolName: "read_file",
+    sourceLabel: "backend/src/server.ts",
+    excerpt: "PORT=3001",
+    status: "ok",
+  });
+  const empty = ledger.register({
+    slotIndex: 0,
+    capabilityId: "workspace_files",
+    toolName: "read_file",
+    sourceLabel: "missing.ts",
+    excerpt: "",
+    status: "empty",
+  });
+
+  assert.deepEqual(
+    ledger.inheritForSlot(1, [verified.id, empty.id, "ev_s9_404"]).map((record) => record.id),
+    [verified.id]
+  );
+  assert.equal(ledger.forSlot(1).length, 0);
+  assert.deepEqual(
+    ledger.inheritedForSlot(1).map((record) => record.id),
+    [verified.id]
+  );
+  assert.deepEqual(ledger.inheritForSlot(1, [verified.id]), [], "inheritance is idempotent");
+});
+
+test("invariant: handoff validation strips unbacked citations and flags or rejects ungrounded claims", () => {
+  const ledger = new EvidenceLedger(1_000, () => 1_010);
+  const backed = ledger.register({
+    slotIndex: 0,
+    capabilityId: "workspace_files",
+    toolName: "read_file",
+    sourceLabel: "config.json",
+    excerpt: "timeoutMs=5000",
+    status: "ok",
+  });
+
+  const repaired = validateAndRepairHandoffContract(
+    {
+      goal: "Check timeouts",
+      findings: ["TBD"],
+      verifiedFacts: ["timeoutMs=5000 in config.json"],
+      openQuestions: [],
+      artifacts: [],
+      citations: [backed.id, "ev_s4_404"],
+      confidence: "high",
+      nextOwner: "Verifier",
+    },
+    { evidenceLedger: ledger }
+  );
+  assert.equal(repaired.repaired, true);
+  assert.equal(repaired.valid, true);
+  assert.deepEqual(repaired.contract.citations, [backed.id]);
+  assert.deepEqual(repaired.contract.findings, ["Verified: timeoutMs=5000 in config.json"]);
+
+  const ungrounded = {
+    goal: "Unverified",
+    findings: ["Done."],
+    verifiedFacts: [],
+    openQuestions: [],
+    artifacts: [],
+    citations: ["ev_s4_999"],
+    confidence: "high" as const,
+    nextOwner: "Verifier",
+  };
+  const flagged = validateAndRepairHandoffContract(ungrounded, { evidenceLedger: ledger });
+  assert.equal(flagged.valid, true, "without strict grounding the handoff passes, flagged");
+  assert.equal(flagged.contract.confidence, "low");
+  assert.deepEqual(flagged.contract.citations, []);
+  assert.match(flagged.contract.openQuestions[0] ?? "", /lacked grounded findings/);
+
+  const rejected = validateAndRepairHandoffContract(ungrounded, {
+    evidenceLedger: ledger,
+    strictGrounding: true,
+  });
+  assert.equal(rejected.valid, false);
+});
+
+test("invariant: an approval gate pauses only the gated subagent and restores it on every settle path", async () => {
+  const asked: ChatPermissionRequest[] = [];
+  const coordinator = createRunPermissionCoordinator({
+    runId: "perm-chaos-1",
+    ownerId: "user-1",
+    onAskPermission: (request) => {
+      asked.push(request);
+    },
+  });
+  const gatedStates: string[] = [];
+  const siblingStates: string[] = [];
+  const gatedOptions = (signal?: AbortSignal) => ({
+    subagentId: "agent-gated",
+    subagentName: "Writer",
+    onApprovalStateChange: (state: "waiting_approval" | "running") => gatedStates.push(state),
+    ...(signal ? { signal } : {}),
+  });
+
+  const approvedPromise = coordinator.evaluateToolCall(
+    "Write",
+    { path: "notes.md", content: "hi" },
+    gatedOptions()
+  );
+  const sibling = await coordinator.evaluateToolCall(
+    "read_file",
+    { path: "README.md" },
+    {
+      subagentId: "agent-sibling",
+      subagentName: "Reader",
+      onApprovalStateChange: (state) => siblingStates.push(state),
+    }
+  );
+  // The sibling settles while the gated call is still waiting on the user.
+  assert.equal(sibling.decision, "allow");
+  assert.deepEqual(siblingStates, []);
+  assert.deepEqual(gatedStates, ["waiting_approval"]);
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0]?.subagentId, "agent-gated");
+  assert.equal(asked[0]?.subagentName, "Writer");
+
+  coordinator.resolvePermissionDecision({ permissionId: asked[0]!.id, approved: true });
+  assert.equal((await approvedPromise).decision, "allow");
+  assert.deepEqual(gatedStates, ["waiting_approval", "running"]);
+
+  const deniedPromise = coordinator.evaluateToolCall(
+    "Write",
+    { path: "secret.md", content: "no" },
+    gatedOptions()
+  );
+  coordinator.resolvePermissionDecision({ permissionId: asked[1]!.id, approved: false });
+  assert.equal((await deniedPromise).decision, "deny");
+
+  const controller = new AbortController();
+  const abortedPromise = coordinator.evaluateToolCall(
+    "Write",
+    { path: "later.md", content: "x" },
+    gatedOptions(controller.signal)
+  );
+  controller.abort();
+  assert.equal((await abortedPromise).decision, "deny");
+  assert.deepEqual(gatedStates, [
+    "waiting_approval",
+    "running",
+    "waiting_approval",
+    "running",
+    "waiting_approval",
+    "running",
+  ]);
+  coordinator.dispose();
+});
+
+test("invariant: lead telemetry counts each accepted or refused handoff once, and rework rounds", async () => {
+  const telemetry = chaosLeadTelemetry();
+  const upstream = "swarm-tele-dynamic-1";
+  await runScriptedLead({
+    swarmId: "swarm-tele",
+    telemetry,
+    limits: { maxConcurrentAgents: 1, maxTotalSpawns: 4 },
+    script: [
+      leadTurn({ toolCalls: [spawnCall("a", { title: "Upstream", objective: "Inspect gate." })] }),
+      leadTurn({ toolCalls: [{ id: "wait-a", name: "wait_agent", input: {} }] }),
+      // Refused by the concurrency limit: the handoff was never delivered, so it is not counted.
+      leadTurn({
+        toolCalls: [
+          spawnCall("b1", {
+            title: "Downstream",
+            objective: "Extend the gate review.",
+            handoffFrom: [upstream],
+          }),
+        ],
+      }),
+      leadTurn({
+        toolCalls: [{ id: "close-a", name: "close_agent", input: { agentId: upstream } }],
+      }),
+      leadTurn({
+        toolCalls: [
+          spawnCall("b2", {
+            title: "Downstream",
+            objective: "Extend the gate review.",
+            handoffFrom: [upstream],
+          }),
+        ],
+      }),
+      leadTurn({ toolCalls: [{ id: "wait-b", name: "wait_agent", input: {} }] }),
+      leadTurn({
+        toolCalls: [
+          spawnCall("c", {
+            title: "Orphan",
+            objective: "Build on a missing specialist.",
+            handoffFrom: ["swarm-tele-dynamic-404"],
+          }),
+        ],
+      }),
+    ],
+  });
+
+  const completeness = telemetry.handoffCompleteness!;
+  assert.equal(completeness.total, 2);
+  assert.equal(completeness.valid + completeness.repaired, 1);
+  assert.equal(completeness.rejected, 1);
+  assert.equal(telemetry.verifierReworkRounds, 0);
 });

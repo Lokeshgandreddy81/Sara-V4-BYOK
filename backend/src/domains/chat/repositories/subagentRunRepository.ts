@@ -408,7 +408,11 @@ export class SubagentRunRepository {
     this.db = asDatabaseClient(db);
   }
 
-  async upsertRun(userId: string, record: SubagentRunRecordInput): Promise<StoredSubagentRun> {
+  async upsertRun(userId: string, input: SubagentRunRecordInput): Promise<StoredSubagentRun> {
+    // `waiting_approval` is a live-only sub-state of `running`: the worker still owns the row and
+    // its lease, and the pending permission itself drives the "awaiting approval" bucket.
+    const record: SubagentRunRecordInput =
+      input.status === "waiting_approval" ? { ...input, status: "running" } : input;
     const now = Date.now();
     const updatedAt = record.updatedAt ?? now;
     const startedAt = record.startedAt ?? updatedAt;

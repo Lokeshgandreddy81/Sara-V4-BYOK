@@ -552,7 +552,7 @@ async function runAnthropicSkillsToolLoop(params: {
           ...(loopParams.maxIterations ? { maxIterations: loopParams.maxIterations } : {}),
           ...(loopParams.signal ? { signal: loopParams.signal } : {}),
           ...(subWorkspaceDir ? { workspaceDir: subWorkspaceDir } : {}),
-          permissionCoordinator,
+          ...(!loopParams.skipLoopPermissionCheck ? { permissionCoordinator } : {}),
           ...(loopParams.onToolEvent ? { onToolEvent: loopParams.onToolEvent } : {}),
           ...(loopParams.consumeSteeringNotes
             ? { consumeSteeringNotes: loopParams.consumeSteeringNotes }

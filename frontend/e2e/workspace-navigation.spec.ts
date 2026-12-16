@@ -431,41 +431,64 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   await mockApi(page, calls);
 
   await page.goto("/chat?conversation=conv-beta", { waitUntil: "domcontentloaded" });
-  const section = page.getByTestId("workspace-activity");
-  await expect(section).toBeVisible();
-  // Only conv-beta's child sessions are shown in the active-session list.
-  await expect(page.getByTestId("workspace-session-row")).toHaveCount(2);
-  await expect(sessionRow(page, "child-active")).toHaveCount(0);
+  // Agents nest under the chat that started them; there is no flat list above Recents.
+  await expect(page.getByTestId("workspace-activity")).toHaveCount(0);
+  const betaGroup = page.getByRole("group", { name: "Conversation: Beta parser" });
+  const betaCount = betaGroup.getByTestId("sidebar-agent-count");
+  await expect(betaCount).toHaveAttribute("aria-expanded", "true");
+  await expect(betaCount).toHaveAttribute("data-status-bucket", "interrupted");
+  const betaAgents = page.getByRole("list", { name: "Agents in Beta parser" });
+  await expect(betaAgents.getByTestId("workspace-session-row")).toHaveCount(2);
+  await expect(betaAgents).not.toContainText("Beta parser");
+  // Alpha is not open, but it has a live agent, so its agents show too.
+  const alphaCount = page
+    .getByRole("group", { name: "Conversation: Alpha migration" })
+    .getByTestId("sidebar-agent-count");
+  await expect(alphaCount).toHaveAttribute("aria-expanded", "true");
+  await expect(alphaCount).toHaveAttribute("data-status-bucket", "awaiting_approval");
+  // A chat's agents collapse and expand from its pill.
+  await betaCount.click();
+  await expect(betaAgents).toHaveCount(0);
+  await betaCount.click();
+  await expect(betaAgents.getByTestId("workspace-session-row")).toHaveCount(2);
 
-  // Status filters narrow the active chat's list.
-  for (const [filter, childId] of [
-    ["interrupted", "child-interrupted"],
-    ["finished", "child-finished"],
-  ] as const) {
-    await section.getByTestId("workspace-status-filter").click();
-    await section.locator(`[data-filter-value="${filter}"]`).click();
-    await expect(page.getByTestId("workspace-session-row")).toHaveCount(1);
-    await expect(sessionRow(page, childId)).toBeVisible();
-  }
+  // A status deep link narrows every nested list.
+  await page.goto("/chat?conversation=conv-beta&filter=interrupted", {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.getByTestId("workspace-session-row")).toHaveCount(1);
+  await expect(sessionRow(page, "child-interrupted")).toBeVisible();
 
-  // Opening a filtered row deep-links to the exact child and opens its detail pane.
-  await section.getByTestId("workspace-status-filter").click();
-  await section.locator('[data-filter-value="interrupted"]').click();
+  // Opening a child from the sidebar fills the screen, leaving a way back to its chat.
   await sessionRow(page, "child-interrupted").click();
+  const fullView = page.locator('[data-testid="agent-workspace-grid"][data-agent-view="full"]');
+  await expect(fullView).toBeVisible();
   const drawer = page.getByTestId("agent-inspector-drawer");
-  await expect(drawer).toBeVisible();
   await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
+  await expect(fullView.getByRole("button", { name: "Back to Beta parser" })).toBeVisible();
+  const tabs = fullView.getByRole("tab");
+  await expect(tabs).toHaveCount(2);
+  await expect(fullView.getByRole("tab", { name: "Tokenizer fixer" })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  );
+  await expect(drawer.getByTestId("agent-focus-context")).toBeVisible();
   await expect(page).toHaveURL(/conversation=conv-beta/);
   await expect(page).toHaveURL(/run=run-beta/);
   await expect(page).toHaveURL(/child=child-interrupted/);
+  await expect(page).toHaveURL(/pane=full/);
   await expect(sessionRow(page, "child-interrupted")).toHaveAttribute("aria-current", "true");
 
-  // The chat canvas keeps the compact task list.
-  await expect(page.getByTestId("compact-task-list").first()).toBeVisible();
-
-  // Reloading the deep link restores the same child detail pane.
+  // Reloading the deep link restores the same child in the same full view.
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(drawer).toBeVisible();
+  await expect(fullView).toBeVisible();
+  await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
+
+  // Sibling tabs switch workers without leaving the view.
+  await fullView.getByRole("tab", { name: "Docs reviewer" }).click();
+  await expect(drawer.getByRole("heading", { name: "Docs reviewer" })).toBeVisible();
+  await expect(page).toHaveURL(/child=child-finished/);
+  await fullView.getByRole("tab", { name: "Tokenizer fixer" }).click();
   await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
 
   // Every detail section renders.
@@ -491,6 +514,22 @@ test("workspace navigation: sidebar filters, deep links, reload, detail pane and
   const receipts = drawer.getByRole("region", { name: "Steering receipts" });
   await expect(receipts).toContainText("Applied");
   await expect(receipts).toContainText("Prefer the smallest diff");
+
+  // Back returns to the chat with the same child in the side panel.
+  await fullView.getByRole("button", { name: "Back to Beta parser" }).click();
+  await expect(fullView).toHaveCount(0);
+  await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
+  await expect(page).not.toHaveURL(/pane=full/);
+  await expect(page).toHaveURL(/child=child-interrupted/);
+  // The chat canvas keeps the compact task list.
+  await expect(page.getByTestId("compact-task-list").first()).toBeVisible();
+  // Expand opens the side panel's child full screen again.
+  await drawer.getByTestId("agent-expand-full").click();
+  await expect(fullView).toBeVisible();
+  await expect(page).toHaveURL(/pane=full/);
+  await page.keyboard.press("Escape");
+  await expect(fullView).toHaveCount(0);
+  await expect(drawer.getByRole("heading", { name: "Tokenizer fixer" })).toBeVisible();
 
   // Retry sends the retry prompt to the interrupted child.
   await drawer.getByTestId("retry-agent-button").click();

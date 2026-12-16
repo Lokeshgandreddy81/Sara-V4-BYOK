@@ -92,6 +92,17 @@ export interface SwarmRunTelemetry {
   subagentRetries?: number;
   circuitBreakerTripped?: boolean;
   directBypass?: boolean;
+  /** Run start to the first answer delta (or to the answer, when nothing streamed). */
+  ttftMs?: number;
+  /** Accepted handoff contracts (valid as-is or repaired) and refused handoff requests. */
+  handoffCompleteness?: {
+    total: number;
+    valid: number;
+    repaired: number;
+    rejected: number;
+  };
+  /** Correction passes triggered by verification: audit issues, or conflict reconciliation. */
+  verifierReworkRounds?: number;
   plannedSpecialistCount: number;
   totalModelCalls: number;
   usage: {

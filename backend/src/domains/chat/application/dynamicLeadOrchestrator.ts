@@ -4,9 +4,10 @@ import {
   DEFAULT_MAX_RUN_TOKENS,
   type SpecialistBudgetOptions,
 } from "./specialistBudget.js";
-import { CHAT_AGENT_ARCHETYPES } from "@charan-interiors/contracts";
+import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "@charan-interiors/contracts";
 import type {
   ChatAgentMessage,
+  ChatAgentMessageKind,
   ChatAgentArchetype,
   ChatMessage,
   ChatAgentToolEvent,
@@ -16,7 +17,12 @@ import type {
   ChatSwarmDigest,
   ChatSwarmState,
   SpecialistEnvelope,
+  TypedHandoffContract,
 } from "@charan-interiors/contracts";
+import {
+  formatTypedHandoffContract,
+  validateAndRepairHandoffContract,
+} from "./unifiedHandoffBridge.js";
 import type { LlmGenerateParams, LlmGenerateResult } from "../providers/llm.service.js";
 import type {
   SwarmToolTurnAdapter,
@@ -124,6 +130,12 @@ const SPAWN_AGENT_TOOL: SwarmToolTurnDefinition = {
       },
       expectedReturn: { type: "string" },
       archetype: { type: "string", enum: [...ARCHETYPES] },
+      writeScopes: {
+        type: "array",
+        items: { type: "string" },
+        description:
+          "Optional file or directory scopes this specialist owns for writes. Prevents concurrent write conflicts with sibling specialists.",
+      },
       resumeFromAgentId: {
         type: "string",
         description:
@@ -185,7 +197,15 @@ const SHARE_NOTE_TOOL: SwarmToolTurnDefinition = {
 };
 
 type AgentLifecycle =
-  "queued" | "running" | "idle" | "closed" | "aborted" | "failed" | "timed_out" | "cancelled";
+  | "queued"
+  | "running"
+  | "waiting_approval"
+  | "idle"
+  | "closed"
+  | "aborted"
+  | "failed"
+  | "timed_out"
+  | "cancelled";
 
 export function parseHandoffSources(
   value: unknown,
@@ -224,6 +244,7 @@ interface StatefulAgentThread {
   controller: AbortController;
   slotIndex: number;
   handoffFrom: string[];
+  writeScopes?: string[];
   archetype: AgentArchetype;
   assignmentPrompt: string;
   startedAt: number;
@@ -768,6 +789,13 @@ function leadPrompt(
 }
 
 export interface DynamicLeadTelemetry {
+  handoffCompleteness?: {
+    total: number;
+    valid: number;
+    repaired: number;
+    rejected: number;
+  };
+  verifierReworkRounds?: number;
   leadTurns?: number;
   dynamicSpawns?: number;
   waitCalls?: number;
@@ -902,6 +930,14 @@ export interface DynamicLeadResult {
 export async function runDynamicLeadOrchestrator(
   params: DynamicLeadOrchestratorParams
 ): Promise<DynamicLeadResult> {
+  // ttftMs is measured by the run owner (agentSwarmOrchestrator) from the true run start.
+  const handoffCompleteness = (params.telemetry.handoffCompleteness ??= {
+    total: 0,
+    valid: 0,
+    repaired: 0,
+    rejected: 0,
+  });
+  params.telemetry.verifierReworkRounds ??= 0;
   const maxLeadTurns = Math.max(1, params.limits?.maxLeadTurns ?? DEFAULT_MAX_LEAD_TURNS);
   const maxTotalSpawns = Math.max(1, params.limits?.maxTotalSpawns ?? DEFAULT_MAX_TOTAL_SPAWNS);
   const maxConcurrentAgents = Math.max(
@@ -963,9 +999,11 @@ export async function runDynamicLeadOrchestrator(
     to: string;
     topic?: string;
     content: string;
-    kind: "update" | "decision";
+    kind: ChatAgentMessageKind;
   }> = [];
   let boardSeq = 0;
+  let lastDeliveredBoardSeq = 0;
+  const deliveredSettlementIds = new Set<string>();
   const conflictEvents: ConvergenceConflictEvent[] = [];
   let surfacedConflictAgentIds = new Set<string>();
   const thoughtDetails = ["Dynamic lead orchestration enabled."];
@@ -1232,8 +1270,15 @@ export async function runDynamicLeadOrchestrator(
   const handoffContext = (
     agentIds: string[],
     targetId?: string,
-    allowPartial = false
-  ): string | null => {
+    allowPartial = false,
+    nextOwner?: string
+  ): {
+    context: string;
+    contracts: Record<string, TypedHandoffContract>;
+    evidenceIds: string[];
+    /** How many contracts passed validation as-is vs. needed repair. */
+    validation: { valid: number; repaired: number };
+  } | null => {
     if (agentIds.length > 8) return null;
     const selected: StatefulAgentThread[] = [];
     const unavailable: string[] = [];
@@ -1252,19 +1297,85 @@ export async function runDynamicLeadOrchestrator(
       }
     }
     if (selected.length === 0 && agentIds.length > 0) return null;
-    const sections = selected.map(
-      (thread) =>
-        `### ${thread.node.name}\n${formatStructuredEnvelope(thread.latestEnvelope!, {
+    const contracts: Record<string, TypedHandoffContract> = {};
+    const inheritableEvidenceIds = new Set<string>();
+    const validation = { valid: 0, repaired: 0 };
+    const sections = selected.map((thread) => {
+      const env = thread.latestEnvelope!;
+      const slotEvidence = evidenceLedger
+        .forSlot(thread.slotIndex)
+        .filter((rec) => rec.status === "ok");
+      const evidenceIds = [
+        ...new Set([
+          ...env.keyPoints.flatMap((kp) => kp.evidenceRefs ?? []),
+          ...slotEvidence.map((rec) => rec.id),
+        ]),
+      ];
+      for (const id of evidenceIds) inheritableEvidenceIds.add(id);
+      const rawContract: TypedHandoffContract = {
+        goal: thread.node.objective.slice(0, 200),
+        findings: [env.headline, ...env.keyPoints.map((kp) => kp.claim)]
+          .filter(Boolean)
+          .slice(0, 6),
+        verifiedFacts: slotEvidence
+          .slice(0, 6)
+          .map((rec) => `[${rec.id}] ${rec.sourceLabel}: ${rec.excerpt.slice(0, 140)}`),
+        openQuestions: env.gaps.slice(0, 4),
+        artifacts: [...thread.scratchFiles].slice(0, 8),
+        citations: evidenceIds.slice(0, 16),
+        confidence: env.confidence,
+        nextOwner: (nextOwner ?? "Downstream specialist").slice(0, 100),
+      };
+      const validated = validateAndRepairHandoffContract(rawContract, { evidenceLedger });
+      if (validated.repaired) validation.repaired += 1;
+      else validation.valid += 1;
+      contracts[thread.node.id] = validated.contract;
+      return `### ${thread.node.name}\n${formatTypedHandoffContract(validated.contract)}\n${formatStructuredEnvelope(
+        env,
+        {
           evidenceLedger,
           slotIndex: thread.slotIndex,
-        })}`
-    );
+        }
+      )}`;
+    });
     if (unavailable.length > 0) {
       sections.push(
         `[Partial Handoff Coverage Gap]\nUnavailable upstream specialists: ${unavailable.join(", ")}. Treat these areas as unverified gaps.`
       );
     }
-    return sections.join("\n\n").slice(0, 8_000);
+    return {
+      context: sections.join("\n\n").slice(0, 8_000),
+      contracts,
+      evidenceIds: [...inheritableEvidenceIds],
+      validation,
+    };
+  };
+
+  /**
+   * Commits a handoff once its spawn or follow-up is accepted: the target slot inherits upstream
+   * evidence and the contracts count toward handoff completeness. Never call before acceptance,
+   * so rejected or retried attempts neither leak evidence nor inflate telemetry.
+   */
+  const acceptHandoff = (
+    targetSlotIndex: number,
+    handoff:
+      | { evidenceIds: readonly string[]; validation: { valid: number; repaired: number } }
+      | null
+      | undefined
+  ): void => {
+    if (!handoff) return;
+    if (handoff.evidenceIds.length > 0) {
+      evidenceLedger.inheritForSlot(targetSlotIndex, handoff.evidenceIds);
+    }
+    handoffCompleteness.valid += handoff.validation.valid;
+    handoffCompleteness.repaired += handoff.validation.repaired;
+    handoffCompleteness.total += handoff.validation.valid + handoff.validation.repaired;
+  };
+
+  /** Counts a requested handoff that was refused (cycle, invalid source, or failed upstream). */
+  const rejectHandoff = (): void => {
+    handoffCompleteness.total += 1;
+    handoffCompleteness.rejected += 1;
   };
 
   const hasHandoffCycle = (candidateId: string, handoffIds: string[]): boolean => {
@@ -1295,7 +1406,8 @@ export async function runDynamicLeadOrchestrator(
 
   const emitCoordinationMessage = (
     thread: StatefulAgentThread,
-    kind: "followup" | "handoff" | "reconciliation"
+    kind: "followup" | "handoff" | "reconciliation",
+    handoffContracts?: readonly TypedHandoffContract[]
   ): string => {
     const event: ChatAgentMessage = {
       id: `${params.swarmId}-coord-${thread.node.id}-${thread.followupCount}`,
@@ -1308,6 +1420,9 @@ export async function runDynamicLeadOrchestrator(
           : "Sara sent a focused follow-up.",
       kind,
       status: "sent",
+      ...(handoffContracts?.length
+        ? { handoffContracts: handoffContracts.slice(0, CHAT_SWARM_LIMITS.handoffFrom) }
+        : {}),
     };
     appendSwarmMessage(event);
     thread.coordinationMessageIds.push(event.id);
@@ -1328,6 +1443,15 @@ export async function runDynamicLeadOrchestrator(
     thread.coordinationMessageIds = [];
   };
 
+  const BOARD_MESSAGE_KINDS: ReadonlySet<ChatAgentMessageKind> = new Set([
+    "update",
+    "decision",
+    "finding",
+    "blocker",
+    "artifact",
+    "question",
+  ]);
+
   const postPeerBoardNote = (
     fromThread: StatefulAgentThread,
     input: Record<string, unknown>
@@ -1337,7 +1461,9 @@ export async function runDynamicLeadOrchestrator(
     const content = safeCoordinationText(input.content, 320);
     if (!content) return { status: "rejected", reason: "invalid_content" };
     const topic = safeCoordinationText(input.topic, 60);
-    const kind = input.kind === "decision" ? "decision" : "update";
+    const rawKind =
+      typeof input.kind === "string" ? (input.kind as ChatAgentMessageKind) : "update";
+    const kind: ChatAgentMessageKind = BOARD_MESSAGE_KINDS.has(rawKind) ? rawKind : "update";
     const rawTo = typeof input.to === "string" ? input.to.trim() : "";
     const targetById = rawTo ? threads.get(rawTo) : undefined;
     const targetByName =
@@ -1374,7 +1500,7 @@ export async function runDynamicLeadOrchestrator(
     };
     appendSwarmMessage(message);
     fromThread.lastSeenBoardSeq = Math.max(fromThread.lastSeenBoardSeq, boardSeq);
-    return { status: "posted", to: targetName, boardSeq };
+    return { status: "posted", to: targetName, kind, boardSeq };
   };
 
   const readPeerBoard = (callerThread?: StatefulAgentThread): Record<string, unknown> => {
@@ -1396,14 +1522,17 @@ export async function runDynamicLeadOrchestrator(
     {
       name: "post_note",
       description:
-        "Post a concise finding, question, or decision to the shared swarm board so peer specialists and Sara see it immediately.",
+        "Post a typed message (finding, blocker, decision, artifact, question, or update) to the shared swarm board so peer specialists and Sara see it immediately.",
       inputSchema: {
         type: "object",
         properties: {
           content: { type: "string", maxLength: 320 },
           topic: { type: "string", maxLength: 60 },
           to: { type: "string" },
-          kind: { type: "string", enum: ["update", "decision"] },
+          kind: {
+            type: "string",
+            enum: ["update", "decision", "finding", "blocker", "artifact", "question"],
+          },
         },
         required: ["content"],
       },
@@ -1810,6 +1939,9 @@ export async function runDynamicLeadOrchestrator(
     const allowPartialHandoff = input.allowPartialHandoff === true;
     const nextAgentId = `${params.swarmId}-dynamic-${spawnCount + 1}`;
     if (hasHandoffCycle(nextAgentId, requestedHandoffs)) {
+      if (requestedHandoffs.length > 0) {
+        rejectHandoff();
+      }
       return { status: "rejected", reason: "handoff_cycle" };
     }
     const hasPendingHandoffs = requestedHandoffs.some((id) => {
@@ -1827,10 +1959,45 @@ export async function runDynamicLeadOrchestrator(
           Boolean(upstream.latestEnvelope);
         return !settledWithEnvelope && !allowPartialHandoff;
       });
-    const context =
+    const writeScopes = Array.isArray(input.writeScopes)
+      ? [
+          ...new Set(
+            input.writeScopes
+              .filter((s): s is string => typeof s === "string")
+              .map((s) => s.trim().replace(/^\.\//, "").replace(/\/+$/, ""))
+              .filter(Boolean)
+          ),
+        ].slice(0, 12)
+      : [];
+    if (writeScopes.length > 0) {
+      const scopesOverlap = (a: string, b: string) =>
+        a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+      for (const existing of threads.values()) {
+        const isOwning =
+          existing.node.status === "running" ||
+          existing.node.status === "queued" ||
+          existing.node.status === "waiting_approval";
+        if (!isOwning || !existing.writeScopes?.length) continue;
+        const conflict = writeScopes.find((scope) =>
+          existing.writeScopes!.some((owned) => scopesOverlap(scope, owned))
+        );
+        if (conflict) {
+          return {
+            status: "rejected",
+            reason: "write_scope_conflict",
+            conflictingAgentId: existing.node.id,
+            conflictingScope: conflict,
+            hint: "Wait for the owning specialist or assign non-overlapping writeScopes",
+          };
+        }
+      }
+    }
+    const titlePreview = safeAgentTitle(input.title, `Specialist ${spawnCount + 1}`);
+    const handoffResult =
       hasPendingHandoffs || hasInvalidHandoff
         ? null
-        : handoffContext(requestedHandoffs, undefined, allowPartialHandoff);
+        : handoffContext(requestedHandoffs, undefined, allowPartialHandoff, titlePreview);
+    const context = handoffResult?.context ?? null;
     const resumeFromAgentId =
       typeof input.resumeFromAgentId === "string" ? input.resumeFromAgentId.trim() : "";
     const resumedPrior = resumeFromAgentId ? priorThreadsMap.get(resumeFromAgentId) : undefined;
@@ -1875,7 +2042,12 @@ export async function runDynamicLeadOrchestrator(
                 : spawnCount >= maxTotalSpawns
                   ? "spawn_limit"
                   : null;
-    if (rejection) return { status: "rejected", reason: rejection };
+    if (rejection) {
+      if (rejection === "invalid_handoff_source" && requestedHandoffs.length > 0) {
+        rejectHandoff();
+      }
+      return { status: "rejected", reason: rejection };
+    }
 
     spawnCount += 1;
     params.telemetry.dynamicSpawns = (params.telemetry.dynamicSpawns ?? 0) + 1;
@@ -1973,6 +2145,7 @@ export async function runDynamicLeadOrchestrator(
       controller,
       slotIndex,
       handoffFrom: handoffIds,
+      ...(writeScopes.length > 0 ? { writeScopes } : {}),
       archetype: requestedArchetype,
       assignmentPrompt: buildAssignmentPrompt(context),
       startedAt: performance.now(),
@@ -1996,9 +2169,14 @@ export async function runDynamicLeadOrchestrator(
       appendSwarmMessage(resumeMsg);
     }
     if (!hasPendingHandoffs) {
+      acceptHandoff(slotIndex, handoffResult);
       if (handoffIds.length > 0) {
         const reconcilesHint = handoffIds.some((id) => surfacedConflictAgentIds.has(id));
-        emitCoordinationMessage(thread, reconcilesHint ? "reconciliation" : "handoff");
+        if (reconcilesHint) {
+          params.telemetry.verifierReworkRounds = (params.telemetry.verifierReworkRounds ?? 0) + 1;
+        }
+        const contracts = handoffResult ? Object.values(handoffResult.contracts) : [];
+        emitCoordinationMessage(thread, reconcilesHint ? "reconciliation" : "handoff", contracts);
       }
       void runAgentTurn(thread);
       return { agentId, title, status: "running", handoffFrom: handoffIds };
@@ -2066,18 +2244,34 @@ export async function runDynamicLeadOrchestrator(
         setAgentStatus(thread, "failed", "Specialist budget exhausted while queued.");
         return;
       }
-      const resolvedContext = handoffContext(handoffIds, agentId, allowPartialHandoff);
-      if (resolvedContext === null || circuitBreakerTripped) {
+      const resolvedHandoff = handoffContext(
+        handoffIds,
+        agentId,
+        allowPartialHandoff,
+        thread.node.name
+      );
+      if (resolvedHandoff === null || circuitBreakerTripped) {
+        if (resolvedHandoff === null) {
+          rejectHandoff();
+        }
         setAgentStatus(thread, "failed", "Upstream handoff specialist did not complete.");
         return;
       }
-      thread.assignmentPrompt = buildAssignmentPrompt(resolvedContext);
+      acceptHandoff(thread.slotIndex, resolvedHandoff);
+      thread.assignmentPrompt = buildAssignmentPrompt(resolvedHandoff.context);
       thread.startedAt = performance.now();
       thread.node.startedAt = Date.now();
       delete thread.node.summary;
       setAgentStatus(thread, "running");
       const reconcilesHint = handoffIds.some((id) => surfacedConflictAgentIds.has(id));
-      emitCoordinationMessage(thread, reconcilesHint ? "reconciliation" : "handoff");
+      if (reconcilesHint) {
+        params.telemetry.verifierReworkRounds = (params.telemetry.verifierReworkRounds ?? 0) + 1;
+      }
+      emitCoordinationMessage(
+        thread,
+        reconcilesHint ? "reconciliation" : "handoff",
+        Object.values(resolvedHandoff.contracts)
+      );
       await runAgentTurn(thread);
     })();
     thread.worker = queuedWorker;
@@ -2121,7 +2315,7 @@ export async function runDynamicLeadOrchestrator(
       ? input.agentIds.filter((id): id is string => typeof id === "string")
       : [];
     const isActiveStatus = (status: ChatSubagentNode["status"]) =>
-      status === "running" || status === "queued";
+      status === "running" || status === "queued" || status === "waiting_approval";
     const selected = explicitIds.length
       ? agents.filter((agent) => explicitIds.includes(agent.id))
       : agents.filter((agent) => isActiveStatus(agent.status));
@@ -2131,6 +2325,20 @@ export async function runDynamicLeadOrchestrator(
     const targetPromises = targets
       .map((agent) => threads.get(agent.id)?.worker)
       .filter((promise): promise is Promise<void> => Boolean(promise));
+    const collectDeltaNotes = () => {
+      const notes = peerBoard
+        .filter((entry) => entry.seq > lastDeliveredBoardSeq && entry.from !== "Sara")
+        .slice(-8)
+        .map((entry) => ({
+          from: entry.from,
+          to: entry.to,
+          ...(entry.topic ? { topic: entry.topic } : {}),
+          content: entry.content,
+          kind: entry.kind,
+        }));
+      lastDeliveredBoardSeq = boardSeq;
+      return notes;
+    };
     if (targets.length === 0)
       return serializeWaitResult(
         selected,
@@ -2138,7 +2346,9 @@ export async function runDynamicLeadOrchestrator(
         threads,
         evidenceLedger,
         getWaitSignals(selected),
-        buildConvergenceBrief(agents, blackboard, conflictEvents)
+        buildConvergenceBrief(agents, blackboard, conflictEvents),
+        collectDeltaNotes(),
+        deliveredSettlementIds
       );
     const mode =
       input.mode === "all" || (input.mode !== "any" && targets.length <= 1) ? "all" : "any";
@@ -2184,16 +2394,6 @@ export async function runDynamicLeadOrchestrator(
       status: "completed",
     });
     const stillRunning = targets.filter((agent) => isActiveStatus(agent.status));
-    const specialistPeerNotes = peerBoard
-      .filter((entry) => entry.from !== "Sara")
-      .slice(-6)
-      .map((entry) => ({
-        from: entry.from,
-        to: entry.to,
-        ...(entry.topic ? { topic: entry.topic } : {}),
-        content: entry.content,
-        kind: entry.kind,
-      }));
     return serializeWaitResult(
       selected,
       stillRunning,
@@ -2203,7 +2403,8 @@ export async function runDynamicLeadOrchestrator(
       stillRunning.length === 0
         ? buildConvergenceBrief(agents, blackboard, conflictEvents)
         : undefined,
-      specialistPeerNotes
+      collectDeltaNotes(),
+      deliveredSettlementIds
     );
   };
 
@@ -2239,15 +2440,20 @@ export async function runDynamicLeadOrchestrator(
     const requestedHandoffs = Array.isArray(input.includeHandoffFrom)
       ? input.includeHandoffFrom.filter((id): id is string => typeof id === "string")
       : [];
-    const handoff = handoffContext(requestedHandoffs, agentId);
-    if (requestedHandoffs.length > 4 || (requestedHandoffs.length > 0 && handoff === null))
+    const handoff = requestedHandoffs.length
+      ? handoffContext(requestedHandoffs, agentId, false, thread.node.name)
+      : null;
+    if (requestedHandoffs.length > 4 || (requestedHandoffs.length > 0 && handoff === null)) {
+      rejectHandoff();
       return { agentId, status: "rejected", reason: "invalid_handoff_source" };
+    }
 
     followupCount += 1;
     thread.followupCount += 1;
     params.telemetry.followupCalls = (params.telemetry.followupCalls ?? 0) + 1;
     const followupNumber = thread.followupCount;
-    const followupText = `${followup}${handoff ? `\n\n[Handoff Context]\n${handoff}` : ""}${blackboardText()}`;
+    acceptHandoff(thread.slotIndex, handoff);
+    const followupText = `${followup}${handoff?.context ? `\n\n[Handoff Context]\n${handoff.context}` : ""}${blackboardText()}`;
     thread.lastSeenBoardSeq = boardSeq;
     appendThreadMessage(thread, { role: "user", content: followupText });
     const followsConflictHint =
@@ -2258,6 +2464,7 @@ export async function runDynamicLeadOrchestrator(
       thread.followupAssessmentPending = true;
     }
     if (followsConflictHint) {
+      params.telemetry.verifierReworkRounds = (params.telemetry.verifierReworkRounds ?? 0) + 1;
       for (const event of conflictEvents) {
         if (
           !event.resolvedBy &&
@@ -2266,9 +2473,11 @@ export async function runDynamicLeadOrchestrator(
           event.resolvedBy = "targeted Sara follow-up";
       }
     }
+    const contracts = handoff ? Object.values(handoff.contracts) : [];
     emitCoordinationMessage(
       thread,
-      followsConflictHint ? "reconciliation" : handoff ? "handoff" : "followup"
+      followsConflictHint ? "reconciliation" : handoff?.context ? "handoff" : "followup",
+      contracts
     );
     setAgentStatus(thread, "running", "Working on Sara's follow-up.");
     void runAgentTurn(thread);
@@ -2795,19 +3004,28 @@ function serializeWaitResult(
   ledger: EvidenceLedger,
   signals: { coordinationHints: AgentCoordinationHint[]; reconciliationAllowed: boolean },
   convergenceSummary?: string,
-  peerNotes: Array<{ from: string; to: string; topic?: string; content: string; kind: string }> = []
+  peerNotes: Array<{
+    from: string;
+    to: string;
+    topic?: string;
+    content: string;
+    kind: string;
+  }> = [],
+  deliveredSettlementIds?: Set<string>
 ): string {
   const runningIds = new Set(stillRunning.map((agent) => agent.id));
   const completed = agents
     .filter((agent) => !runningIds.has(agent.id))
     .map((agent) => {
       const thread = threads.get(agent.id);
+      const settlementKey = `${agent.id}:${agent.status}:${thread?.followupCount ?? 0}`;
+      const alreadyDelivered = deliveredSettlementIds?.has(settlementKey) ?? false;
       const evidence = thread
         ? ledger.forSlot(thread.slotIndex).filter((record) => record.status === "ok")
         : [];
       const envelopeRefs =
         agent.specialistResult?.keyPoints.flatMap((point) => point.evidenceRefs ?? []) ?? [];
-      return {
+      const fullEntry = {
         agentId: agent.id,
         title: agent.name,
         status: agent.status,
@@ -2818,7 +3036,19 @@ function serializeWaitResult(
         evidenceIds: [...new Set([...envelopeRefs, ...evidence.map((record) => record.id)])],
         ...(thread?.scratchFiles.length ? { scratchFiles: [...thread.scratchFiles] } : {}),
       };
+      if (!alreadyDelivered) {
+        deliveredSettlementIds?.add(settlementKey);
+        return fullEntry;
+      }
+      return {
+        agentId: agent.id,
+        title: agent.name,
+        status: agent.status,
+        alreadyDelivered: true,
+        headline: fullEntry.headline,
+      };
     });
+  // Each settlement appears once: in full when new, as a headline stub once already delivered.
   return boundedJson({
     completed,
     stillRunning: stillRunning.map((agent) => ({ agentId: agent.id, title: agent.name })),
