@@ -1,17 +1,7 @@
 {
   "react-frameworks": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
       {
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
@@ -19,193 +9,8 @@
       }
     ]
   },
-  "why-next-js": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "next-js": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "remix": {
-    "description": "Within Next.js, Remix belongs to the React Frameworks area. Learn how Remix works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "ssr": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "spa": {
-    "description": "Within Next.js, SPA belongs to the React Frameworks area. Learn how SPA works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "csr": {
-    "description": "Within Next.js, CSR belongs to the React Frameworks area. Learn how CSR works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "ssg": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "rendering-strategies": {
-    "description": "Within Next.js, Rendering Strategies belongs to the React Frameworks area. Learn how Rendering Strategies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "related-roadmaps": {
-    "description": "Within Next.js, Related Roadmaps belongs to the React Frameworks area. Learn how Related Roadmaps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "javascript-basics": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -224,63 +29,13 @@
       }
     ]
   },
-  "why-frontend-frameworks": {
-    "description": "Within Next.js, Why Frontend Frameworks belongs to the React Frameworks area. Learn how Why Frontend Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "why-react": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
       {
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
         "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "spa-vs-ssr": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
@@ -304,359 +59,29 @@
       }
     ]
   },
-  "introduction": {
-    "description": "Within Next.js, Introduction belongs to the Phase 1 — React Frameworks area. Learn how Introduction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "create-next-app": {
-    "description": "Within Next.js, create-next-app belongs to the Phase 1 — React Frameworks area. Learn how create-next-app works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "getting-started": {
-    "description": "Within Next.js, Getting Started belongs to the create-next-app area. Learn how Getting Started works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "routing": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "description": "",
     "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
       {
         "kind": "docs",
         "title": "Wireshark Official User's Guide",
         "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "next-js-routing-basics": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "parallel-routes": {
-    "description": "Within Next.js, Parallel Routes belongs to the Getting Started area. Learn how Parallel Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "pages": {
-    "description": "Within Next.js, Pages belongs to the Getting Started area. Learn how Pages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "app": {
-    "description": "Within Next.js, App belongs to the Getting Started area. Learn how App works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
   "routing-terminology": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "description": "",
     "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
       {
         "kind": "docs",
         "title": "Wireshark Official User's Guide",
         "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
-      }
-    ]
-  },
-  "intercepting-routes": {
-    "description": "Within Next.js, Intercepting Routes belongs to the Routing Terminology area. Learn how Intercepting Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "why-use-app-router": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "types-of-routers": {
-    "description": "Within Next.js, Types of routers belongs to the Phase 1 — React Frameworks area. Learn how Types of routers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "rendering-pages": {
-    "description": "Within Next.js, Rendering Pages belongs to the Phase 1 — React Frameworks area. Learn how Rendering Pages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "use-cases": {
-    "description": "Within Next.js, Use cases belongs to the Rendering Pages area. Learn how Use cases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "layouts-and-templates": {
-    "description": "Within Next.js, Layouts and Templates belongs to the Phase 1 — React Frameworks area. Learn how Layouts and Templates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "route-matcher": {
-    "description": "Within Next.js, Route Matcher belongs to the Layouts and Templates area. Learn how Route Matcher works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "loading-and-streaming": {
-    "description": "Within Next.js, Loading and Streaming belongs to the Phase 2 — Loading and Streaming area. Learn how Loading and Streaming works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "using-cookies": {
-    "description": "Within Next.js, Using Cookies belongs to the Loading and Streaming area. Learn how Using Cookies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
   "routing-patterns": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "description": "",
     "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
       {
         "kind": "docs",
         "title": "Wireshark Official User's Guide",
@@ -664,98 +89,8 @@
       }
     ]
   },
-  "static-vs-dynamic": {
-    "description": "Within Next.js, Static vs Dynamic belongs to the Routing Patterns area. Learn how Static vs Dynamic works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "api-endpoints": {
-    "description": "Within Next.js, API Endpoints belongs to the Routing Patterns area. Learn how API Endpoints works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "setting-headers": {
-    "description": "Within Next.js, Setting Headers belongs to the Routing Patterns area. Learn how Setting Headers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "error-states": {
-    "description": "Within Next.js, Error States belongs to the Phase 2 — Loading and Streaming area. Learn how Error States works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "caching": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -766,176 +101,11 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "streaming": {
-    "description": "Within Next.js, Streaming belongs to the API Endpoints area. Learn how Streaming works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "reditects": {
-    "description": "Within Next.js, Reditects belongs to the API Endpoints area. Learn how Reditects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "structuring-routes": {
-    "description": "Within Next.js, Structuring Routes belongs to the API Endpoints area. Learn how Structuring Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "proxy": {
-    "description": "Within Next.js, Proxy belongs to the Structuring Routes area. Learn how Proxy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "internationalization": {
-    "description": "Within Next.js, Internationalization belongs to the Proxy area. Learn how Internationalization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "client": {
-    "description": "Within Next.js, Client belongs to the Proxy area. Learn how Client works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "server": {
-    "description": "Within Next.js, Server belongs to the Proxy area. Learn how Server works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "working-with-data": {
-    "description": "Within Next.js, Working with data belongs to the Internationalization area. Learn how Working with data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "parallel-vs-sequential": {
-    "description": "Within Next.js, Parallel vs Sequential belongs to the Working with data area. Learn how Parallel vs Sequential works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "memoization-in-fetch": {
-    "description": "Within Next.js, Memoization in Fetch belongs to the Working with data area. Learn how Memoization in Fetch works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "fetching-locations": {
-    "description": "Within Next.js, Fetching Locations belongs to the Working with data area. Learn how Fetching Locations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
   "caching-data": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -949,64 +119,9 @@
       }
     ]
   },
-  "handling-sensitive-data": {
-    "description": "Within Next.js, Handling Sensitive Data belongs to the Phase 2 — Loading and Streaming area. Learn how Handling Sensitive Data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "preloading-data": {
-    "description": "Within Next.js, Preloading Data belongs to the Handling Sensitive Data area. Learn how Preloading Data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "rendering": {
-    "description": "Within Next.js, Rendering belongs to the Handling Sensitive Data area. Learn how Rendering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "react-cache": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
       {
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
@@ -1014,53 +129,8 @@
       }
     ]
   },
-  "revalidating-cached-data": {
-    "description": "Within Next.js, Revalidating Cached Data belongs to the Handling Sensitive Data area. Learn how Revalidating Cached Data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "data-fetching-patterns": {
-    "description": "Within Next.js, Data Fetching Patterns belongs to the Phase 3 — Data Fetching Patterns area. Learn how Data Fetching Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "server-actions": {
-    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "node-js": {
-    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -1084,321 +154,6 @@
       }
     ]
   },
-  "edge": {
-    "description": "Within Next.js, Edge belongs to the Server Actions area. Learn how Edge works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "revalidation-errors": {
-    "description": "Within Next.js, Revalidation Errors belongs to the Server Actions area. Learn how Revalidation Errors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "runtimes-and-types": {
-    "description": "Within Next.js, Runtimes and Types belongs to the Phase 3 — Data Fetching Patterns area. Learn how Runtimes and Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "ways-to-write-css": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
-      }
-    ]
-  },
-  "css-modules": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
-      }
-    ]
-  },
-  "client-rendered": {
-    "description": "Within Next.js, Client Rendered belongs to the Phase 3 — Data Fetching Patterns area. Learn how Client Rendered works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "images": {
-    "description": "Within Next.js, Images belongs to the Client Rendered area. Learn how Images works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "tailwind-css": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
-      }
-    ]
-  },
-  "server-rendered": {
-    "description": "Within Next.js, Server Rendered belongs to the Phase 3 — Data Fetching Patterns area. Learn how Server Rendered works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "videos": {
-    "description": "Within Next.js, Videos belongs to the Server Rendered area. Learn how Videos works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "sass": {
-    "description": "Within Next.js, Sass belongs to the Server Rendered area. Learn how Sass works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "runtimes": {
-    "description": "Within Next.js, Runtimes belongs to the Phase 3 — Data Fetching Patterns area. Learn how Runtimes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "css-in-js": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
-      }
-    ]
-  },
-  "writing-css": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "article",
-        "title": "CSS-Tricks — Complete Guide to Flexbox",
-        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
-      }
-    ]
-  },
-  "composition": {
-    "description": "Within Next.js, Composition belongs to the Phase 3 — Data Fetching Patterns area. Learn how Composition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "fonts": {
-    "description": "Within Next.js, Fonts belongs to the Composition area. Learn how Fonts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "metadata": {
-    "description": "Within Next.js, Metadata belongs to the Writing CSS area. Learn how Metadata works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "package-bundling": {
-    "description": "Within Next.js, Package Bundling belongs to the Writing CSS area. Learn how Package Bundling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "typescript": {
     "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
     "resources": [
@@ -1419,63 +174,8 @@
       }
     ]
   },
-  "optimizations": {
-    "description": "Within Next.js, Optimizations belongs to the Writing CSS area. Learn how Optimizations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "lazy-loading": {
-    "description": "Within Next.js, Lazy Loading belongs to the Optimizations area. Learn how Lazy Loading works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "analytics": {
-    "description": "Within Next.js, Analytics belongs to the Optimizations area. Learn how Analytics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "eslint": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1495,7 +195,7 @@
     ]
   },
   "prettier": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1511,36 +211,6 @@
         "kind": "docs",
         "title": "Biome Documentation",
         "url": "https://biomejs.dev/guides/getting-started/"
-      }
-    ]
-  },
-  "configuring": {
-    "description": "Within Next.js, Configuring belongs to the Optimizations area. Learn how Configuring works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "instrumentation": {
-    "description": "Within Next.js, Instrumentation belongs to the Configuring area. Learn how Instrumentation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
@@ -1561,81 +231,6 @@
         "kind": "article",
         "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "static-assets": {
-    "description": "Within Next.js, Static Assets belongs to the Configuring area. Learn how Static Assets works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "scripts": {
-    "description": "Within Next.js, Scripts belongs to the Configuring area. Learn how Scripts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "setting-things-up": {
-    "description": "Within Next.js, Setting things Up belongs to the Configuring area. Learn how Setting things Up works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "environment-variables": {
-    "description": "Within Next.js, Environment Variables belongs to the Phase 4 — Configuring area. Learn how Environment Variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "third-party-libraries": {
-    "description": "Within Next.js, Third Party Libraries belongs to the Environment Variables area. Learn how Third Party Libraries works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
@@ -1660,7 +255,7 @@
     ]
   },
   "memory-usage": {
-    "description": "Within Next.js, Memory Usage belongs to the Markdown and MDX area. Learn how Memory Usage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
+    "description": "",
     "resources": [
       {
         "kind": "course",
@@ -1671,21 +266,11 @@
         "kind": "article",
         "title": "Diátaxis — Systematic Technical Documentation",
         "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
   "testing": {
-    "description": "Within Next.js, Testing belongs to the Markdown and MDX area. Learn how Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
+    "description": "",
     "resources": [
       {
         "kind": "course",
@@ -1696,36 +281,11 @@
         "kind": "article",
         "title": "Diátaxis — Systematic Technical Documentation",
         "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "deployment": {
-    "description": "Within Next.js, Deployment belongs to the Phase 4 — Configuring area. Learn how Deployment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
       }
     ]
   },
   "node-js-server": {
-    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1759,53 +319,8 @@
       }
     ]
   },
-  "preparing-for-production": {
-    "description": "Within Next.js, Preparing for Production belongs to the Deployment area. Learn how Preparing for Production works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "deployment-options": {
-    "description": "Within Next.js, Deployment Options belongs to the Deployment area. Learn how Deployment Options works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "testing-frameworks": {
-    "description": "Within Next.js, Testing Frameworks belongs to the Deployment area. Learn how Testing Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "vitest": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1825,7 +340,7 @@
     ]
   },
   "jest": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1844,53 +359,8 @@
       }
     ]
   },
-  "static-export": {
-    "description": "Within Next.js, Static Export belongs to the Deployment Options area. Learn how Static Export works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "adapters": {
-    "description": "Within Next.js, Adapters belongs to the Deployment Options area. Learn how Adapters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
-  "visit-the-following-related-roadmaps": {
-    "description": "Within Next.js, Visit the following related roadmaps belongs to the Deployment Options area. Learn how Visit the following related roadmaps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "playwright": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1910,7 +380,7 @@
     ]
   },
   "cypress": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1930,22 +400,12 @@
     ]
   },
   "react": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated React Roadmap",
         "roadmapId": "skill-react"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
       },
       {
         "kind": "course",
@@ -1954,23 +414,8 @@
       }
     ]
   },
-  "frontend": {
-    "description": "Within Next.js, Frontend belongs to the Visit the following related roadmaps area. Learn how Frontend works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Next.js projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Next.js Official Documentation",
-        "url": "https://nextjs.org/docs"
-      },
-      {
-        "kind": "course",
-        "title": "Next.js Learn — Interactive Free Course",
-        "url": "https://nextjs.org/learn"
-      }
-    ]
-  },
   "javascript": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",

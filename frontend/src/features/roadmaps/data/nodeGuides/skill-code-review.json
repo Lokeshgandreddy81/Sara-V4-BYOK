@@ -1,21 +1,6 @@
 {
-  "code-styles": {
-    "description": "Within Code Review, Code Styles belongs to the Automate Here (Smaller Effort for Changes Later On) area. Learn how Code Styles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
   "linters-formatters": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -35,7 +20,7 @@
     ]
   },
   "prettier-formatting": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -51,26 +36,11 @@
         "kind": "docs",
         "title": "Biome Documentation",
         "url": "https://biomejs.dev/guides/getting-started/"
-      }
-    ]
-  },
-  "eslint-static-analysis": {
-    "description": "Effective code reviews catch correctness, security, and maintainability issues early while spreading architectural knowledge across the team. Keep pull requests small, automate formatting/linting in CI, and give kind, actionable feedback.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "language-linters-clippy-ruff-flake8": {
-    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -86,21 +56,6 @@
         "kind": "docs",
         "title": "Biome Documentation",
         "url": "https://biomejs.dev/guides/getting-started/"
-      }
-    ]
-  },
-  "automation-conventions": {
-    "description": "Within Code Review, Automation & Conventions belongs to the Code Styles area. Learn how Automation & Conventions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -124,96 +79,6 @@
       }
     ]
   },
-  "naming-conventions-consistency": {
-    "description": "Within Code Review, Naming Conventions & Consistency belongs to the Code Styles area. Learn how Naming Conventions & Consistency works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "automated-ci-checks": {
-    "description": "Within Code Review, Automated CI Checks belongs to the Code Styles area. Learn how Automated CI Checks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "tests": {
-    "description": "Within Code Review, Tests belongs to the Automate Here (Smaller Effort for Changes Later On) area. Learn how Tests works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "automated-test-suites": {
-    "description": "Within Code Review, Automated Test Suites belongs to the Tests area. Learn how Automated Test Suites works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "fast-unit-test-suites": {
-    "description": "Within Code Review, Fast Unit Test Suites belongs to the Tests area. Learn how Fast Unit Test Suites works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "integration-contract-tests": {
-    "description": "Within Code Review, Integration & Contract Tests belongs to the Tests area. Learn how Integration & Contract Tests works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
   "e2e-regression-testing": {
     "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
     "resources": [
@@ -234,79 +99,9 @@
       }
     ]
   },
-  "reviewing-test-quality": {
-    "description": "Within Code Review, Reviewing Test Quality belongs to the Tests area. Learn how Reviewing Test Quality works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "edge-cases-boundary-values": {
-    "description": "Within Code Review, Edge Cases & Boundary Values belongs to the Tests area. Learn how Edge Cases & Boundary Values works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "test-determinism-flakiness-prevention": {
-    "description": "Within Code Review, Test Determinism & Flakiness Prevention belongs to the Tests area. Learn how Test Determinism & Flakiness Prevention works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "meaningful-assertions-quality": {
-    "description": "Within Code Review, Meaningful Assertions Quality belongs to the Tests area. Learn how Meaningful Assertions Quality works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
   "documentation": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "description": "",
     "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
       {
         "kind": "docs",
         "title": "Write the Docs — Documentation Guide",
@@ -315,113 +110,18 @@
     ]
   },
   "in-code-documentation": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "description": "",
     "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
       {
         "kind": "docs",
         "title": "Write the Docs — Documentation Guide",
         "url": "https://www.writethedocs.org/guide/"
-      }
-    ]
-  },
-  "self-documenting-code-clarity": {
-    "description": "Within Code Review, Self-Documenting Code & Clarity belongs to the Documentation area. Learn how Self-Documenting Code & Clarity works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "comments-explaining-why-not-what": {
-    "description": "Within Code Review, Comments Explaining 'Why' not 'What' belongs to the Documentation area. Learn how Comments Explaining 'Why' not 'What' works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "docstrings-public-tsdoc": {
-    "description": "Within Code Review, Docstrings & Public TSDoc belongs to the Documentation area. Learn how Docstrings & Public TSDoc works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "context-system-documentation": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "description": "",
     "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
       {
         "kind": "docs",
         "title": "Write the Docs — Documentation Guide",
@@ -429,58 +129,8 @@
       }
     ]
   },
-  "comprehensive-pr-descriptions": {
-    "description": "Within Code Review, Comprehensive PR Descriptions belongs to the Documentation area. Learn how Comprehensive PR Descriptions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "architecture-decision-records-adrs": {
-    "description": "Within Code Review, Architecture Decision Records (ADRs) belongs to the Documentation area. Learn how Architecture Decision Records (ADRs) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
   "openapi-contract-specs": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -496,216 +146,6 @@
         "kind": "article",
         "title": "Google Cloud API Design Guide",
         "url": "https://cloud.google.com/apis/design"
-      }
-    ]
-  },
-  "implementation-semantics": {
-    "description": "Within Code Review, Implementation Semantics belongs to the Focus on These (Higher Effort for Changes Later On) area. Learn how Implementation Semantics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "correctness-security": {
-    "description": "Within Code Review, Correctness & Security belongs to the Implementation Semantics area. Learn how Correctness & Security works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "business-logic-correctness": {
-    "description": "Within Code Review, Business Logic Correctness belongs to the Implementation Semantics area. Learn how Business Logic Correctness works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "error-handling-failure-modes": {
-    "description": "Within Code Review, Error Handling & Failure Modes belongs to the Implementation Semantics area. Learn how Error Handling & Failure Modes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "security-vulnerability-analysis": {
-    "description": "Within Code Review, Security & Vulnerability Analysis belongs to the Implementation Semantics area. Learn how Security & Vulnerability Analysis works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "performance-simplicity": {
-    "description": "Within Code Review, Performance & Simplicity belongs to the Implementation Semantics area. Learn how Performance & Simplicity works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "algorithmic-efficiency-big-o": {
-    "description": "Within Code Review, Algorithmic Efficiency & Big-O belongs to the Implementation Semantics area. Learn how Algorithmic Efficiency & Big-O works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "concurrency-race-conditions": {
-    "description": "Within Code Review, Concurrency & Race Conditions belongs to the Implementation Semantics area. Learn how Concurrency & Race Conditions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "code-simplicity-maintainability": {
-    "description": "Within Code Review, Code Simplicity & Maintainability belongs to the Implementation Semantics area. Learn how Code Simplicity & Maintainability works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "api-semantics": {
-    "description": "Within Code Review, API Semantics belongs to the Focus on These (Higher Effort for Changes Later On) area. Learn how API Semantics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "contract-evolution": {
-    "description": "Within Code Review, Contract Evolution belongs to the API Semantics area. Learn how Contract Evolution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "backward-compatibility-guarantees": {
-    "description": "Within Code Review, Backward Compatibility Guarantees belongs to the API Semantics area. Learn how Backward Compatibility Guarantees works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "non-breaking-schema-changes": {
-    "description": "Within Code Review, Non-Breaking Schema Changes belongs to the API Semantics area. Learn how Non-Breaking Schema Changes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "sensible-defaults-nullability": {
-    "description": "Within Code Review, Sensible Defaults & Nullability belongs to the API Semantics area. Learn how Sensible Defaults & Nullability works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -724,38 +164,8 @@
       }
     ]
   },
-  "consistency-with-existing-endpoints": {
-    "description": "Within Code Review, Consistency with Existing Endpoints belongs to the API Semantics area. Learn how Consistency with Existing Endpoints works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "domain-boundaries-dtos": {
-    "description": "Within Code Review, Domain Boundaries & DTOs belongs to the API Semantics area. Learn how Domain Boundaries & DTOs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
   "error-schemas-idempotency": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -774,173 +184,8 @@
       }
     ]
   },
-  "review-etiquette": {
-    "description": "Within Code Review, Review Etiquette belongs to the Review Etiquette, Culture & Workflow area. Learn how Review Etiquette works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "for-reviewers": {
-    "description": "Within Code Review, For Reviewers belongs to the Review Etiquette area. Learn how For Reviewers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "distinguish-nits-vs-blockers": {
-    "description": "Within Code Review, Distinguish Nits vs Blockers belongs to the Review Etiquette area. Learn how Distinguish Nits vs Blockers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "ask-questions-over-demands": {
-    "description": "Within Code Review, Ask Questions Over Demands belongs to the Review Etiquette area. Learn how Ask Questions Over Demands works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "fast-turnaround-within-24h": {
-    "description": "Within Code Review, Fast Turnaround Within 24h belongs to the Review Etiquette area. Learn how Fast Turnaround Within 24h works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "for-pr-authors": {
-    "description": "Within Code Review, For PR Authors belongs to the Review Etiquette area. Learn how For PR Authors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "keep-prs-small-400-lines": {
-    "description": "Within Code Review, Keep PRs Small (< 400 Lines) belongs to the Review Etiquette area. Learn how Keep PRs Small (< 400 Lines) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "self-review-before-requesting": {
-    "description": "Within Code Review, Self-Review Before Requesting belongs to the Review Etiquette area. Learn how Self-Review Before Requesting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "receptive-to-constructive-feedback": {
-    "description": "Effective code reviews catch correctness, security, and maintainability issues early while spreading architectural knowledge across the team. Keep pull requests small, automate formatting/linting in CI, and give kind, actionable feedback.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "modern-review-tooling": {
-    "description": "Within Code Review, Modern Review Tooling belongs to the Review Etiquette, Culture & Workflow area. Learn how Modern Review Tooling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "review-platforms": {
-    "description": "Within Code Review, Review Platforms belongs to the Modern Review Tooling area. Learn how Review Platforms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
   "github-pull-requests": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -951,16 +196,11 @@
         "kind": "course",
         "title": "Learn Git Branching (Interactive)",
         "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "gitlab-merge-requests": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -971,56 +211,6 @@
         "kind": "course",
         "title": "Learn Git Branching (Interactive)",
         "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "pr-checklists-templates": {
-    "description": "Within Code Review, PR Checklists & Templates belongs to the Modern Review Tooling area. Learn how PR Checklists & Templates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "modern-automation": {
-    "description": "Within Code Review, Modern Automation belongs to the Modern Review Tooling area. Learn how Modern Automation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
-      }
-    ]
-  },
-  "ai-assisted-code-reviews": {
-    "description": "Effective code reviews catch correctness, security, and maintainability issues early while spreading architectural knowledge across the team. Keep pull requests small, automate formatting/linting in CI, and give kind, actionable feedback.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -1041,21 +231,6 @@
         "kind": "course",
         "title": "PortSwigger Web Security Academy (Free Labs)",
         "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "ephemeral-preview-environments": {
-    "description": "Within Code Review, Ephemeral Preview Environments belongs to the Modern Review Tooling area. Learn how Ephemeral Preview Environments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Code Review projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   }

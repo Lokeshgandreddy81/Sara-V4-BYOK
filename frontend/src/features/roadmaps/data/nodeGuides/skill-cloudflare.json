@@ -1,21 +1,6 @@
 {
-  "prerequisites": {
-    "description": "Within Cloudflare, Prerequisites belongs to the Prerequisites & Core Development Skills area. Learn how Prerequisites works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "javascript-fundamentals": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -94,21 +79,6 @@
       }
     ]
   },
-  "core-development-skills": {
-    "description": "Within Cloudflare, Core Development Skills belongs to the Prerequisites area. Learn how Core Development Skills works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "node-js-and-npm": {
     "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
     "resources": [
@@ -145,7 +115,7 @@
     ]
   },
   "understand-serverless-architecture": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -164,83 +134,8 @@
       }
     ]
   },
-  "workers-core-concepts": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "runtime-primitives": {
-    "description": "Within Cloudflare, Runtime Primitives belongs to the Workers Core Concepts area. Learn how Runtime Primitives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "workers-runtime-environment": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "edge-computing-fundamentals": {
-    "description": "Within Cloudflare, Edge Computing Fundamentals belongs to the Workers Core Concepts area. Learn how Edge Computing Fundamentals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "request-response-handling": {
-    "description": "Within Cloudflare, Request/Response Handling belongs to the Workers Core Concepts area. Learn how Request/Response Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "fetch-api-and-runtime-apis": {
-    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -259,38 +154,8 @@
       }
     ]
   },
-  "workers-lifecycle": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "service-bindings": {
-    "description": "Within Cloudflare, Service Bindings belongs to the Workers Core Concepts area. Learn how Service Bindings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "execution-observability": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -310,7 +175,7 @@
     ]
   },
   "caching-strategies": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -324,38 +189,8 @@
       }
     ]
   },
-  "middleware-patterns": {
-    "description": "Within Cloudflare, Middleware Patterns belongs to the Workers Core Concepts area. Learn how Middleware Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "bindings": {
-    "description": "Within Cloudflare, Bindings belongs to the Workers Core Concepts area. Learn how Bindings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "logging-and-monitoring": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -374,156 +209,6 @@
       }
     ]
   },
-  "frameworks-and-tools": {
-    "description": "Within Cloudflare, Frameworks and Tools belongs to the Cloudflare Workers & Tooling area. Learn how Frameworks and Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "api-routers": {
-    "description": "Within Cloudflare, API Routers belongs to the Frameworks and Tools area. Learn how API Routers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "hono": {
-    "description": "Within Cloudflare, Hono belongs to the Frameworks and Tools area. Learn how Hono works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "itty-router": {
-    "description": "Within Cloudflare, Itty Router belongs to the Frameworks and Tools area. Learn how Itty Router works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "frontend-frameworks": {
-    "description": "Within Cloudflare, Frontend Frameworks belongs to the Frameworks and Tools area. Learn how Frontend Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "any-frontend-framework": {
-    "description": "Within Cloudflare, Any Frontend Framework belongs to the Frameworks and Tools area. Learn how Any Frontend Framework works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "building-deploying": {
-    "description": "Within Cloudflare, Building / Deploying belongs to the Frameworks and Tools area. Learn how Building / Deploying works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "wrangler": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "miniflare": {
-    "description": "Within Cloudflare, Miniflare belongs to the Frameworks and Tools area. Learn how Miniflare works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "devtools-integration": {
-    "description": "Within Cloudflare, DevTools Integration belongs to the Frameworks and Tools area. Learn how DevTools Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "ci-cd-pipelines": {
     "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
     "resources": [
@@ -539,83 +224,8 @@
       }
     ]
   },
-  "workers-kv": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "kv-operations": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "key-value-operations": {
-    "description": "Within Cloudflare, Key-value Operations belongs to the Workers KV area. Learn how Key-value Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "metadata-handling": {
-    "description": "Within Cloudflare, Metadata Handling belongs to the Workers KV area. Learn how Metadata Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "bulk-operations": {
-    "description": "Within Cloudflare, Bulk Operations belongs to the Workers KV area. Learn how Bulk Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "caching-patterns": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -626,36 +236,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "storage-solutions": {
-    "description": "Within Cloudflare, Storage Solutions belongs to the Workers KV area. Learn how Storage Solutions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "global-read-replicas": {
-    "description": "Within Cloudflare, Global Read Replicas belongs to the Workers KV area. Learn how Global Read Replicas works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
       }
     ]
   },
@@ -680,7 +260,7 @@
     ]
   },
   "high-throughput-read-caching": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -694,53 +274,8 @@
       }
     ]
   },
-  "r2-storage": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "cloudflare-r2-advantages": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "zero-egress-fees": {
-    "description": "Within Cloudflare, Zero Egress Fees belongs to the R2 Storage area. Learn how Zero Egress Fees works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "s3-compatible-api": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -756,316 +291,6 @@
         "kind": "official",
         "title": "Microsoft Azure Architecture Center",
         "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "presigned-urls": {
-    "description": "Within Cloudflare, Presigned URLs belongs to the R2 Storage area. Learn how Presigned URLs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "object-operations": {
-    "description": "Within Cloudflare, Object Operations belongs to the R2 Storage area. Learn how Object Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "object-storage": {
-    "description": "Within Cloudflare, Object Storage belongs to the R2 Storage area. Learn how Object Storage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "large-file-handling": {
-    "description": "Within Cloudflare, Large File Handling belongs to the R2 Storage area. Learn how Large File Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "asset-management": {
-    "description": "Within Cloudflare, Asset Management belongs to the R2 Storage area. Learn how Asset Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "bucket-operations": {
-    "description": "Within Cloudflare, Bucket Operations belongs to the R2 Storage area. Learn how Bucket Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "bucket-lifecycle": {
-    "description": "Within Cloudflare, Bucket Lifecycle belongs to the R2 Storage area. Learn how Bucket Lifecycle works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "d1": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "serverless-sql-database": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "schema-management": {
-    "description": "Within Cloudflare, Schema Management belongs to the D1 area. Learn how Schema Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "migrations": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "query-optimization": {
-    "description": "Within Cloudflare, Query Optimization belongs to the D1 area. Learn how Query Optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "frameworks-orms": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "drizzle": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "prisma": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "durable-execution": {
-    "description": "Within Cloudflare, Durable Execution belongs to the Durable Execution & Coordination area. Learn how Durable Execution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "queues": {
-    "description": "Within Cloudflare, Queues belongs to the Durable Execution area. Learn how Queues works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "message-processing": {
-    "description": "Within Cloudflare, Message Processing belongs to the Durable Execution area. Learn how Message Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "background-jobs": {
-    "description": "Within Cloudflare, Background Jobs belongs to the Durable Execution area. Learn how Background Jobs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
       }
     ]
   },
@@ -1089,111 +314,6 @@
       }
     ]
   },
-  "dead-letter-queues": {
-    "description": "Within Cloudflare, Dead Letter Queues belongs to the Durable Execution area. Learn how Dead Letter Queues works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "workflow-orchestration": {
-    "description": "Within Cloudflare, Workflow Orchestration belongs to the Durable Execution area. Learn how Workflow Orchestration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "workflows": {
-    "description": "Within Cloudflare, Workflows belongs to the Durable Execution area. Learn how Workflows works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "durable-multi-step-execution": {
-    "description": "Within Cloudflare, Durable Multi-step Execution belongs to the Durable Execution area. Learn how Durable Multi-step Execution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "automatic-retries-sleeps": {
-    "description": "Within Cloudflare, Automatic Retries & Sleeps belongs to the Durable Execution area. Learn how Automatic Retries & Sleeps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "durable-objects": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "consistent-state": {
-    "description": "Within Cloudflare, Consistent State belongs to the Durable Objects area. Learn how Consistent State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "state-management": {
     "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
     "resources": [
@@ -1211,191 +331,6 @@
         "kind": "course",
         "title": "Full Stack Open — React & State Management (Free)",
         "url": "https://fullstackopen.com/en/"
-      }
-    ]
-  },
-  "coordination": {
-    "description": "Within Cloudflare, Coordination belongs to the Durable Objects area. Learn how Coordination works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "transactions-realtime": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "persistence": {
-    "description": "Within Cloudflare, Persistence belongs to the Durable Objects area. Learn how Persistence works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "transactional-operations": {
-    "description": "Within Cloudflare, Transactional Operations belongs to the Durable Objects area. Learn how Transactional Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "websockets-realtime-hibernation": {
-    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      }
-    ]
-  },
-  "workers-ai": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "workers-ai-models": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "text-generation": {
-    "description": "Within Cloudflare, Text Generation belongs to the Workers AI area. Learn how Text Generation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "image-processing": {
-    "description": "Within Cloudflare, Image Processing belongs to the Workers AI area. Learn how Image Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "speech-recognition": {
-    "description": "Within Cloudflare, Speech Recognition belongs to the Workers AI area. Learn how Speech Recognition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "ai-model-integration": {
-    "description": "Within Cloudflare, AI Model Integration belongs to the Workers AI area. Learn how AI Model Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "vectorize": {
-    "description": "Within Cloudflare, Vectorize belongs to the Workers AI area. Learn how Vectorize works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
       }
     ]
   },
@@ -1419,306 +354,6 @@
       }
     ]
   },
-  "similarity-search": {
-    "description": "Within Cloudflare, Similarity Search belongs to the Workers AI area. Learn how Similarity Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "ai-powered-search": {
-    "description": "Within Cloudflare, AI-powered Search belongs to the Workers AI area. Learn how AI-powered Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "media-and-realtime": {
-    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      }
-    ]
-  },
-  "stream": {
-    "description": "Within Cloudflare, Stream belongs to the Media and Realtime area. Learn how Stream works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "video-delivery": {
-    "description": "Within Cloudflare, Video Delivery belongs to the Media and Realtime area. Learn how Video Delivery works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "live-streaming": {
-    "description": "Within Cloudflare, Live streaming belongs to the Media and Realtime area. Learn how Live streaming works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "video-processing": {
-    "description": "Within Cloudflare, Video Processing belongs to the Media and Realtime area. Learn how Video Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "images": {
-    "description": "Within Cloudflare, Images belongs to the Media and Realtime area. Learn how Images works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "image-optimization": {
-    "description": "Within Cloudflare, Image Optimization belongs to the Media and Realtime area. Learn how Image Optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "dynamic-resizing": {
-    "description": "Within Cloudflare, Dynamic Resizing belongs to the Media and Realtime area. Learn how Dynamic Resizing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "connectivity": {
-    "description": "Within Cloudflare, Connectivity belongs to the Media and Realtime area. Learn how Connectivity works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "calls-webrtc": {
-    "description": "Within Cloudflare, Calls (WebRTC) belongs to the Media and Realtime area. Learn how Calls (WebRTC) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "tunnels-cloudflare-tunnel": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "email-workers": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "routing": {
     "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
     "resources": [
@@ -1739,106 +374,6 @@
       }
     ]
   },
-  "processing": {
-    "description": "Within Cloudflare, Processing belongs to the Media and Realtime area. Learn how Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "filtering": {
-    "description": "Within Cloudflare, Filtering belongs to the Media and Realtime area. Learn how Filtering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "platform-services": {
-    "description": "Within Cloudflare, Platform Services belongs to the Media and Realtime area. Learn how Platform Services works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "ai-gateway": {
-    "description": "Within Cloudflare, AI Gateway belongs to the Media and Realtime area. Learn how AI Gateway works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "docs",
-        "title": "MDN — Using Server-Sent Events",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — The WebSocket API",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "browser-rendering": {
     "description": "Web browsers fetch HTML, CSS, and JavaScript, build DOM and CSSOM trees, compute layout geometry, and paint/composite layers onto the screen. Understanding the critical rendering path helps you avoid layout thrashing and ship smooth 60fps UIs.",
     "resources": [
@@ -1854,68 +389,8 @@
       }
     ]
   },
-  "security-performance": {
-    "description": "Within Cloudflare, Security & Performance belongs to the Security, Performance & Integration area. Learn how Security & Performance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "security-architecture": {
-    "description": "Within Cloudflare, Security Architecture belongs to the Security & Performance area. Learn how Security Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "workers-security-model": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "isolates-architecture": {
-    "description": "Within Cloudflare, Isolates Architecture belongs to the Security & Performance area. Learn how Isolates Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "web-security-headers": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1935,7 +410,7 @@
     ]
   },
   "edge-ssl-tls": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -1951,51 +426,6 @@
         "kind": "course",
         "title": "PortSwigger Web Security Academy (Free Labs)",
         "url": "https://portswigger.net/web-security"
-      }
-    ]
-  },
-  "bot-management": {
-    "description": "Within Cloudflare, Bot Management belongs to the Security & Performance area. Learn how Bot Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "performance-optimization": {
-    "description": "Within Cloudflare, Performance & Optimization belongs to the Security & Performance area. Learn how Performance & Optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "cache-api": {
-    "description": "Within Cloudflare, Cache API belongs to the Security & Performance area. Learn how Cache API works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
       }
     ]
   },
@@ -2020,7 +450,7 @@
     ]
   },
   "tiered-caching-purging": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2034,83 +464,8 @@
       }
     ]
   },
-  "integration-workflows": {
-    "description": "Within Cloudflare, Integration & Workflows belongs to the Security, Performance & Integration area. Learn how Integration & Workflows works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "application-integration": {
-    "description": "Within Cloudflare, Application Integration belongs to the Integration & Workflows area. Learn how Application Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "pages-functions": {
-    "description": "Cloudflare's global edge network combines DNS, DDoS protection, WAF, and Zero Trust with serverless edge compute (Workers) and distributed storage (KV, R2, D1, Durable Objects) running milliseconds from end users.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "inter-worker-communication": {
-    "description": "Within Cloudflare, Inter Worker Communication belongs to the Integration & Workflows area. Learn how Inter Worker Communication works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "external-api-integration": {
-    "description": "Within Cloudflare, External API Integration belongs to the Integration & Workflows area. Learn how External API Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "event-driven-patterns": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2121,26 +476,11 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
-  "webhook-handling": {
-    "description": "Within Cloudflare, Webhook Handling belongs to the Integration & Workflows area. Learn how Webhook Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
       }
     ]
   },
   "event-driven-architectures": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2154,73 +494,8 @@
       }
     ]
   },
-  "scheduled-cron-triggers": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "development-tools": {
-    "description": "Within Cloudflare, Development Tools belongs to the Security, Performance & Integration area. Learn how Development Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "cli-local-emulation": {
-    "description": "Within Cloudflare, CLI & Local Emulation belongs to the Development Tools area. Learn how CLI & Local Emulation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
-  "devtools": {
-    "description": "Within Cloudflare, DevTools belongs to the Development Tools area. Learn how DevTools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
-      }
-    ]
-  },
   "observability-testing": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2236,26 +511,11 @@
         "kind": "article",
         "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "testing-frameworks": {
-    "description": "Within Cloudflare, Testing Frameworks belongs to the Development Tools area. Learn how Testing Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
       }
     ]
   },
   "monitoring-tools": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2271,21 +531,6 @@
         "kind": "article",
         "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
-      }
-    ]
-  },
-  "debugging-techniques": {
-    "description": "Within Cloudflare, Debugging Techniques belongs to the Development Tools area. Learn how Debugging Techniques works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Cloudflare projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Cloudflare Developers Documentation",
-        "url": "https://developers.cloudflare.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "Cloudflare Workers Official Docs",
-        "url": "https://developers.cloudflare.com/workers/"
       }
     ]
   }

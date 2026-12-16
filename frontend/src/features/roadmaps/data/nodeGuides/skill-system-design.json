@@ -1,211 +1,6 @@
 {
-  "scalability-trade-offs": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "core-principles": {
-    "description": "Within System Design, Core Principles belongs to the Scalability & Trade-offs area. Learn how Core Principles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "horizontal-vs-vertical-scaling": {
-    "description": "Within System Design, Horizontal vs Vertical Scaling belongs to the Scalability & Trade-offs area. Learn how Horizontal vs Vertical Scaling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "latency-vs-throughput-metrics": {
-    "description": "Within System Design, Latency vs Throughput metrics belongs to the Scalability & Trade-offs area. Learn how Latency vs Throughput metrics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "availability-high-availability-99-999-sla": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "cap-theorem-consistency-availability-partition-tolerance": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "pacelc-theorem": {
-    "description": "Within System Design, PACELC Theorem belongs to the Scalability & Trade-offs area. Learn how PACELC Theorem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "strong-vs-eventual-consistency": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "back-of-the-envelope-capacity-estimation": {
-    "description": "Within System Design, Back-of-the-envelope Capacity Estimation belongs to the Scalability & Trade-offs area. Learn how Back-of-the-envelope Capacity Estimation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
   "traffic-management-cdns": {
-    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -240,7 +35,7 @@
     ]
   },
   "load-balancers-layer-4-vs-layer-7": {
-    "description": "Within System Design, Load Balancers (Layer 4 vs Layer 7) belongs to the Traffic Management & CDNs area. Learn how Load Balancers (Layer 4 vs Layer 7) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -251,21 +46,11 @@
         "kind": "article",
         "title": "Cloudflare — What is a CDN?",
         "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "load-balancing-algorithms-round-robin-least-connections": {
-    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -300,7 +85,7 @@
     ]
   },
   "content-delivery-networks-cdns-edge-compute": {
-    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -315,7 +100,7 @@
     ]
   },
   "api-gateways-rate-limiting": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -334,203 +119,8 @@
       }
     ]
   },
-  "distributed-caching-patterns": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "cache-aside-lazy-loading": {
-    "description": "Within System Design, Cache-Aside (Lazy Loading) belongs to the Distributed Caching Patterns area. Learn how Cache-Aside (Lazy Loading) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "write-through-write-behind-write-back": {
-    "description": "Within System Design, Write-Through & Write-Behind (Write-Back) belongs to the Distributed Caching Patterns area. Learn how Write-Through & Write-Behind (Write-Back) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "refresh-ahead-caching": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "in-memory-caches-redis-memcached": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "eviction-policies-lru-lfu-fifo-ttl": {
-    "description": "Within System Design, Eviction Policies (LRU, LFU, FIFO, TTL) belongs to the Distributed Caching Patterns area. Learn how Eviction Policies (LRU, LFU, FIFO, TTL) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "mitigating-cache-stampede-thundering-herd": {
-    "description": "Within System Design, Mitigating Cache Stampede / Thundering Herd belongs to the Distributed Caching Patterns area. Learn how Mitigating Cache Stampede / Thundering Herd works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "cache-penetration-cache-breakdown-defenses": {
-    "description": "Within System Design, Cache Penetration & Cache Breakdown Defenses belongs to the Distributed Caching Patterns area. Learn how Cache Penetration & Cache Breakdown Defenses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "data-partitioning-consistency": {
-    "description": "Within System Design, Data Partitioning & Consistency belongs to the Databases, Replication & Sharding area. Learn how Data Partitioning & Consistency works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
   "relational-rdbms-vs-nosql-vs-newsql": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "description": "",
     "resources": [
       {
         "kind": "course",
@@ -550,7 +140,7 @@
     ]
   },
   "acid-vs-base-properties": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "description": "",
     "resources": [
       {
         "kind": "course",
@@ -569,48 +159,8 @@
       }
     ]
   },
-  "primary-replica-replication-replication-lag": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "database-sharding-horizontal-partitioning": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
   "consistent-hashing-virtual-nodes": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -630,7 +180,7 @@
     ]
   },
   "distributed-transactions-two-phase-commit-2pc": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "description": "",
     "resources": [
       {
         "kind": "course",
@@ -650,7 +200,7 @@
     ]
   },
   "saga-pattern-for-microservices-transactions": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "description": "",
     "resources": [
       {
         "kind": "course",
@@ -669,38 +219,8 @@
       }
     ]
   },
-  "message-brokers-event-streaming": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
-  "point-to-point-message-queues-rabbitmq-sqs": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
   "log-based-event-streaming-apache-kafka": {
-    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -714,168 +234,8 @@
       }
     ]
   },
-  "pub-sub-architectural-models": {
-    "description": "Within System Design, Pub/Sub Architectural Models belongs to the Message Brokers & Event Streaming area. Learn how Pub/Sub Architectural Models works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "delivery-semantics-at-least-once-exactly-once": {
-    "description": "Within System Design, Delivery Semantics (At-least-once, Exactly-once) belongs to the Message Brokers & Event Streaming area. Learn how Delivery Semantics (At-least-once, Exactly-once) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "dead-letter-queues-dlq-poison-messages": {
-    "description": "Within System Design, Dead Letter Queues (DLQ) & Poison Messages belongs to the Message Brokers & Event Streaming area. Learn how Dead Letter Queues (DLQ) & Poison Messages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "idempotent-consumer-pattern": {
-    "description": "Within System Design, Idempotent Consumer Pattern belongs to the Message Brokers & Event Streaming area. Learn how Idempotent Consumer Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real System Design projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "System Design Primer (Free Open-Source Guide)",
-        "url": "https://github.com/donnemartin/system-design-primer"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "event-sourcing-cqrs-pattern": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "fault-tolerance-distributed-systems": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "circuit-breaker-pattern-hystrix-resilience4j": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
   "rate-limiting-algorithms-token-bucket-leaky-bucket": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -894,28 +254,8 @@
       }
     ]
   },
-  "bulkhead-graceful-degradation": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Martin Fowler — Software Architecture Guide",
-        "url": "https://martinfowler.com/architecture/"
-      },
-      {
-        "kind": "article",
-        "title": "The Twelve-Factor App",
-        "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
   "distributed-tracing-opentelemetry-jaeger": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -935,7 +275,7 @@
     ]
   },
   "metrics-centralized-logging-alerting-prometheus-grafana-elk": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -955,7 +295,7 @@
     ]
   },
   "zero-trust-architecture-mutual-tls-mtls": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "official",

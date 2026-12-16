@@ -42,3 +42,13 @@ Scanned 12 themes × 7 screens with Playwright (mocked API). Fixed:
 - `index.css`: roadmap Free Resources badges and heading re-tinted for dark themes (scoped CSS; the inspector file belongs to the in-flight roadmap work).
 
 Not issues: roadmap stage nodes render in the theme's `--text-strong` (intentional inverted style); inverted primary buttons and chart colours.
+
+## Roadmap node guides (2026-12-16)
+
+Finding: of 13,881 node guides only 821 were written for their topic; 8,860 were fill-in templates and 4,200 shared one paragraph with siblings, with generic links (one SQL tutorial on 850 nodes).
+
+Decision (user): hide filler now, then write real guides for the most-used roadmaps first.
+
+- Step 1 (done): filler descriptions removed; generic links (reused on >4 nodes of a roadmap) removed; guides left with nothing were dropped, so the topic panel shows only real content plus Ask Sara. `nodeGuides.test.ts` now enforces quality instead of coverage: no template phrases, no description shared inside a roadmap, no link on more than 6 nodes of a roadmap, keys must be real nodes.
+- Step 2 (done): real descriptions and live-checked topic links for Frontend, Backend, Full Stack, DevOps, Python, React, SQL and AI Engineer (1,378 nodes written; every node in these 8 roadmaps now has a guide), one writer per roadmap; every link fetched live (HTTP 200) before merge.
+- Remaining roadmaps: links-only or empty until written.

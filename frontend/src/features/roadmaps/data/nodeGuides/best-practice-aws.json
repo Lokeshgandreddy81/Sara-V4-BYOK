@@ -1,21 +1,11 @@
 {
   "iam-account-hygiene-multi-factor-auth": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -45,62 +35,32 @@
     ]
   },
   "lock-away-root-account-with-hardware-mfa": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "enforce-principle-of-least-privilege": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "prefer-iam-roles-over-long-lived-access-keys": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -113,11 +73,6 @@
         "roadmapId": "skill-aws"
       },
       {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library — Operational Excellence",
         "url": "https://aws.amazon.com/builders-library/"
@@ -125,47 +80,22 @@
     ]
   },
   "service-control-policies-scps-with-aws-organizations": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
   "use-aws-iam-identity-center-sso": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -195,22 +125,12 @@
     ]
   },
   "delete-default-vpc-in-all-regions": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -240,22 +160,12 @@
     ]
   },
   "nat-gateways-in-multi-az-configuration": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -276,126 +186,56 @@
         "kind": "official",
         "title": "NIST Cybersecurity Framework",
         "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
       }
     ]
   },
   "vpc-flow-logs-enabled-for-security-forensics": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "aws-waf-shield-for-api-protection": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
   "s3-bucket-security-lifecycle": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
   "enable-s3-block-public-access-account-wide": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
   "server-side-encryption-with-kms-sse-kms": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -425,67 +265,32 @@
     ]
   },
   "s3-versioning-mfa-delete-protection": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "lifecycle-policies-glacier-instant-retrieval-for-cost-saving": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "s3-object-lock-for-worm-compliance": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
@@ -496,11 +301,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
       },
       {
         "kind": "article",
@@ -518,11 +318,6 @@
         "roadmapId": "skill-aws"
       },
       {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library",
         "url": "https://aws.amazon.com/builders-library/"
@@ -530,27 +325,12 @@
     ]
   },
   "enforce-imdsv2-on-all-ec2-instances": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
@@ -575,22 +355,12 @@
     ]
   },
   "rds-multi-az-automated-replication": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -623,11 +393,6 @@
         "roadmapId": "skill-aws"
       },
       {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library",
         "url": "https://aws.amazon.com/builders-library/"
@@ -635,107 +400,52 @@
     ]
   },
   "observability-finops-governance": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "cloudtrail-multi-region-log-delivery": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "amazon-guardduty-continuous-threat-detection": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "aws-security-hub-cis-benchmark-scoring": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
   "aws-budgets-cost-anomaly-detection-alerts": {
-    "description": "AWS production hygiene starts with locking the root account with hardware MFA, enforcing least-privilege IAM roles (never long-lived static keys), encrypting data with KMS, enabling CloudTrail/GuardDuty auditing, and designing for multi-AZ resilience and FinOps cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Operational Excellence",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -746,11 +456,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
       },
       {
         "kind": "article",
@@ -766,11 +471,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
       },
       {
         "kind": "article",

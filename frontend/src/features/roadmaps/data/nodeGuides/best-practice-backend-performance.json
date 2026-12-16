@@ -1,26 +1,11 @@
 {
   "n-1-prevention-query-execution-plans": {
-    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Documentation — Performance Tips",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Latency",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -33,69 +18,29 @@
         "roadmapId": "backend"
       },
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
         "kind": "official",
         "title": "PostgreSQL Documentation — Performance Tips",
         "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "eliminate-n-1-queries-with-eager-loading-dataloader": {
-    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Documentation — Performance Tips",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Latency",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
   "profile-queries-using-explain-analyze-buffers": {
-    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Documentation — Performance Tips",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Latency",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -108,69 +53,29 @@
         "roadmapId": "backend"
       },
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
         "kind": "official",
         "title": "PostgreSQL Documentation — Performance Tips",
         "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "indexing-strategy": {
-    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Documentation — Performance Tips",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Latency",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
   "design-compound-covering-indexes-index-only-scan": {
-    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Documentation — Performance Tips",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Latency",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -191,11 +96,6 @@
         "kind": "course",
         "title": "Mode SQL Tutorial (Basic to Advanced)",
         "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
       }
     ]
   },
@@ -208,19 +108,9 @@
         "roadmapId": "backend"
       },
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
         "kind": "official",
         "title": "PostgreSQL Documentation — Performance Tips",
         "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -233,19 +123,9 @@
         "roadmapId": "backend"
       },
       {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
         "kind": "official",
         "title": "PostgreSQL Documentation — Performance Tips",
         "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -256,46 +136,16 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
   "configure-connection-poolers-hikaricp-pgbouncer": {
-    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "official",
-        "title": "PostgreSQL Documentation — Performance Tips",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring & Latency",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -306,21 +156,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -331,21 +166,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -356,21 +176,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -381,21 +186,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -406,21 +196,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -441,51 +216,26 @@
         "kind": "article",
         "title": "The Twelve-Factor App",
         "url": "https://12factor.net/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Distributed Systems Patterns",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "multi-tier-caching-invalidation-patterns": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
       }
     ]
   },
   "caching-topologies": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
       }
     ]
   },
@@ -506,11 +256,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -531,31 +276,16 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "l1-in-memory-cache-caffeine-lru-l2-redis-cluster": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
       }
     ]
   },
@@ -576,31 +306,16 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "event-driven-invalidation-cdc-pubsub": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
       }
     ]
   },
@@ -621,11 +336,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -646,31 +356,16 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "background-worker-queues-event-driven-design": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
       }
     ]
   },
@@ -691,11 +386,6 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -716,31 +406,16 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "deploy-distributed-task-workers-bullmq-celery-sidekiq": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
       }
     ]
   },
@@ -761,11 +436,6 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -786,11 +456,6 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -831,11 +496,6 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -856,11 +516,6 @@
         "kind": "official",
         "title": "RabbitMQ Tutorials",
         "url": "https://www.rabbitmq.com/tutorials"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -871,21 +526,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -896,21 +536,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -935,7 +560,7 @@
     ]
   },
   "http-2-http-3-multiplexing-with-persistent-connections": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -960,7 +585,7 @@
     ]
   },
   "keep-alive-connection-reuse-across-http-clients": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -991,21 +616,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1016,21 +626,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1046,11 +641,6 @@
         "kind": "official",
         "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
         "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -1061,21 +651,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1086,21 +661,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1111,21 +671,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1161,21 +706,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1211,21 +741,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1236,21 +751,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1261,21 +761,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1286,96 +771,36 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Performance",
-        "url": "https://use-the-index-luke.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
   "apm-tracing-golden-signals-latency-budgets": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
   "distributed-tracing": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
   "distributed-apm-tracing-opentelemetry-datadog": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Backend Roadmap",
         "roadmapId": "backend"
-      },
-      {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
       }
     ]
   },
@@ -1396,11 +821,6 @@
         "kind": "official",
         "title": "Prometheus Official Documentation",
         "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -1421,11 +841,6 @@
         "kind": "official",
         "title": "Prometheus Official Documentation",
         "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -1446,11 +861,6 @@
         "kind": "official",
         "title": "Prometheus Official Documentation",
         "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -1471,11 +881,6 @@
         "kind": "official",
         "title": "Prometheus Official Documentation",
         "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -1516,11 +921,6 @@
         "kind": "official",
         "title": "Prometheus Official Documentation",
         "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Performance & Reliability",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   }

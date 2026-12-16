@@ -1,21 +1,11 @@
 {
   "core-web-vitals-field-telemetry": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
@@ -26,11 +16,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       },
       {
         "kind": "docs",
@@ -45,67 +30,37 @@
     ]
   },
   "largest-contentful-paint-lcp-2-5s": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
   "interaction-to-next-paint-inp-200ms": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
   "cumulative-layout-shift-cls-0-1": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
   "continuous-telemetry": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -130,22 +85,12 @@
     ]
   },
   "real-user-monitoring-rum-via-web-vitals-lib": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
@@ -158,11 +103,6 @@
         "roadmapId": "frontend"
       },
       {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
         "kind": "article",
         "title": "Google SRE Book — Monitoring & Performance",
         "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
@@ -170,7 +110,7 @@
     ]
   },
   "synthetic-monitoring-speedcurve-calibre-alerts": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -220,42 +160,22 @@
     ]
   },
   "image-vector-delivery": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "next-gen-formats-avif-and-webp-with-fallback": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -276,11 +196,6 @@
         "kind": "official",
         "title": "Figma Learn — Design & Prototyping Guides",
         "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -301,71 +216,36 @@
         "kind": "official",
         "title": "Figma Learn — Design & Prototyping Guides",
         "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "font-loading-strategy": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "preload-critical-webfonts-font-display-swap": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "self-host-variable-fonts-in-woff2-format": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -386,91 +266,46 @@
         "kind": "official",
         "title": "Figma Learn — Design & Prototyping Guides",
         "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "bundle-splitting-main-thread-responsiveness": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
   "bundle-strategy": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "route-based-code-splitting-react-lazy-dynamic-import": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "tree-shaking-with-esm-sideeffects-false": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -481,11 +316,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       },
       {
         "kind": "docs",
@@ -509,11 +339,6 @@
       },
       {
         "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
         "title": "MDN — Web Performance Guides",
         "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       },
@@ -525,42 +350,22 @@
     ]
   },
   "avoid-long-tasks-50ms-blocking-main-thread": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
   "yield-to-main-thread-with-scheduler-yield-requestidlecallback": {
-    "description": "Core Web Vitals measure real-user loading (LCP < 2.5s), responsiveness (INP < 200ms), and visual stability (CLS < 0.1). Track field metrics with Real User Monitoring (RUM) rather than relying solely on synthetic lab scores.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — Web Performance Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
       }
     ]
   },
@@ -571,11 +376,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Field Telemetry",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       },
       {
         "kind": "docs",
@@ -590,22 +390,12 @@
     ]
   },
   "css-delivery-layout-shift-elimination": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
       },
       {
         "kind": "article",
@@ -631,31 +421,16 @@
         "kind": "course",
         "title": "web.dev — Learn CSS",
         "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "critical-css-inlining-for-above-the-fold-render": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -676,11 +451,6 @@
         "kind": "course",
         "title": "web.dev — Learn CSS",
         "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -701,11 +471,6 @@
         "kind": "course",
         "title": "web.dev — Learn CSS",
         "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -726,11 +491,6 @@
         "kind": "course",
         "title": "web.dev — Learn CSS",
         "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -776,31 +536,16 @@
         "kind": "course",
         "title": "web.dev — Learn CSS",
         "url": "https://web.dev/learn/css"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "purge-unused-css-with-purgecss-tailwind-jit": {
-    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — CSS Documentation & Guides",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
-      },
-      {
-        "kind": "course",
-        "title": "web.dev — Learn CSS",
-        "url": "https://web.dev/learn/css"
       },
       {
         "kind": "article",
@@ -810,22 +555,12 @@
     ]
   },
   "dom-tree-depth-react-re-render-hygiene": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
       },
       {
         "kind": "course",
@@ -851,31 +586,16 @@
         "kind": "article",
         "title": "React — You Might Not Need an Effect",
         "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "virtual-scrolling-with-tanstack-virtual-react-window": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
       },
       {
         "kind": "course",
@@ -901,11 +621,6 @@
         "kind": "article",
         "title": "React — You Might Not Need an Effect",
         "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -926,11 +641,6 @@
         "kind": "article",
         "title": "React — You Might Not Need an Effect",
         "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -951,11 +661,6 @@
         "kind": "article",
         "title": "React — You Might Not Need an Effect",
         "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -976,31 +681,16 @@
         "kind": "article",
         "title": "React — You Might Not Need an Effect",
         "url": "https://react.dev/learn/you-might-not-need-an-effect"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "atomic-state-management-to-isolate-re-render-scope": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
       },
       {
         "kind": "course",
@@ -1010,22 +700,12 @@
     ]
   },
   "react-compiler-memo-for-component-pure-trees": {
-    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "official",
-        "title": "React Official Documentation (Learn React)",
-        "url": "https://react.dev/learn"
-      },
-      {
-        "kind": "article",
-        "title": "React — You Might Not Need an Effect",
-        "url": "https://react.dev/learn/you-might-not-need-an-effect"
       },
       {
         "kind": "course",
@@ -1035,22 +715,12 @@
     ]
   },
   "edge-delivery-http-caching-protocols": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
       },
       {
         "kind": "article",
@@ -1060,22 +730,12 @@
     ]
   },
   "http-edge-caching": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
       },
       {
         "kind": "article",
@@ -1121,31 +781,16 @@
         "kind": "article",
         "title": "Cloudflare — What is HTTP?",
         "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
   "global-cdn-delivery-with-http-2-or-http-3-quic": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "MDN — An Overview of HTTP",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      },
-      {
-        "kind": "article",
-        "title": "Cloudflare — What is HTTP?",
-        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
       },
       {
         "kind": "article",
@@ -1171,11 +816,6 @@
         "kind": "article",
         "title": "Cloudflare — What is HTTP?",
         "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -1196,11 +836,6 @@
         "kind": "article",
         "title": "Cloudflare — What is HTTP?",
         "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals & Performance",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   },
@@ -1225,22 +860,12 @@
     ]
   },
   "brotli-br-compression-over-gzip-for-static-assets": {
-    "description": "Reducing bytes and render-blocking work directly accelerates First Contentful Paint and LCP. Combine route-based code splitting, tree shaking, modern image formats (AVIF/WebP), font subsetting (`font-display: swap`), Brotli compression, and targeted `preload` hints.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Frontend Roadmap",
         "roadmapId": "frontend"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Fast Load Times & Asset Optimization",
-        "url": "https://web.dev/learn"
-      },
-      {
-        "kind": "docs",
-        "title": "web.dev — Core Web Vitals Optimization",
-        "url": "https://web.dev/explore/learn-core-web-vitals"
       }
     ]
   }

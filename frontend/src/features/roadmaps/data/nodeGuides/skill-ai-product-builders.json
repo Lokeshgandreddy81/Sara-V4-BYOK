@@ -1,137 +1,7 @@
 {
-  "definition-scope": {
-    "description": "Within AI Product Builders, Definition & Scope belongs to the Product Definition & Scope area. Learn how Definition & Scope works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "scope-feasibility": {
-    "description": "Within AI Product Builders, Scope & Feasibility belongs to the Definition & Scope area. Learn how Scope & Feasibility works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "problem-definition": {
-    "description": "Within AI Product Builders, Problem Definition belongs to the Definition & Scope area. Learn how Problem Definition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "app-anatomy": {
-    "description": "Within AI Product Builders, App Anatomy belongs to the Definition & Scope area. Learn how App Anatomy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "feature-scoping": {
-    "description": "Within AI Product Builders, Feature Scoping belongs to the Definition & Scope area. Learn how Feature Scoping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "tech-stack-constraints": {
-    "description": "Within AI Product Builders, Tech Stack & Constraints belongs to the Definition & Scope area. Learn how Tech Stack & Constraints works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
   "1-prototyping": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "description": "",
     "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
       {
         "kind": "article",
         "title": "Laws of UX — Psychology Principles for Designers",
@@ -139,44 +9,9 @@
       }
     ]
   },
-  "validation-speed": {
-    "description": "Within AI Product Builders, Validation & Speed belongs to the Prototyping area. Learn how Validation & Speed works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
   "choose-a-prototype-tool": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "description": "",
     "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
       {
         "kind": "article",
         "title": "Laws of UX — Psychology Principles for Designers",
@@ -185,7 +20,7 @@
     ]
   },
   "feedback-validation": {
-    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -204,223 +39,8 @@
       }
     ]
   },
-  "ai-app-builders-know-your-options": {
-    "description": "Within AI Product Builders, AI App Builders (Know Your Options) belongs to the Prototyping area. Learn how AI App Builders (Know Your Options) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
-  "lovable": {
-    "description": "Within AI Product Builders, Lovable belongs to the Prototyping area. Learn how Lovable works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
-  "v0": {
-    "description": "Within AI Product Builders, v0 belongs to the Prototyping area. Learn how v0 works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
-  "replit": {
-    "description": "Within AI Product Builders, Replit belongs to the Prototyping area. Learn how Replit works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
-  "claude-design": {
-    "description": "Within AI Product Builders, Claude Design belongs to the Prototyping area. Learn how Claude Design works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
-  "bolt": {
-    "description": "Within AI Product Builders, Bolt belongs to the Prototyping area. Learn how Bolt works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
-  "hope": {
-    "description": "Within AI Product Builders, Hope belongs to the Prototyping area. Learn how Hope works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      }
-    ]
-  },
-  "2-generation": {
-    "description": "Within AI Product Builders, 2. Generation belongs to the Product Development Cycle area. Learn how 2. Generation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "ai-assisted-coding-tools": {
-    "description": "Within AI Product Builders, AI-assisted Coding Tools belongs to the Generation area. Learn how AI-assisted Coding Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
   "claude-code": {
-    "description": "AI-assisted and agentic software engineering pairs coding agents with tight repository context (`CLAUDE.md`, clear specs, tool hooks, and automated test verification) so you can iterate rapidly without sacrificing architecture or correctness.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -444,68 +64,8 @@
       }
     ]
   },
-  "cursor": {
-    "description": "Within AI Product Builders, Cursor belongs to the Generation area. Learn how Cursor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "copilot": {
-    "description": "Within AI Product Builders, Copilot belongs to the Generation area. Learn how Copilot works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "codex": {
-    "description": "Within AI Product Builders, Codex belongs to the Generation area. Learn how Codex works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
   "vibe-coding": {
-    "description": "AI-assisted and agentic software engineering pairs coding agents with tight repository context (`CLAUDE.md`, clear specs, tool hooks, and automated test verification) so you can iterate rapidly without sacrificing architecture or correctness.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -526,86 +86,6 @@
         "kind": "official",
         "title": "Model Context Protocol (MCP) Official Docs",
         "url": "https://modelcontextprotocol.io/introduction"
-      }
-    ]
-  },
-  "technical-cli-direct-tools": {
-    "description": "Within AI Product Builders, Technical CLI & Direct Tools belongs to the Generation area. Learn how Technical CLI & Direct Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "gemini-cli": {
-    "description": "Within AI Product Builders, Gemini CLI belongs to the Generation area. Learn how Gemini CLI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "3-refinement": {
-    "description": "Within AI Product Builders, 3. Refinement belongs to the Product Development Cycle area. Learn how 3. Refinement works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "targeted-change-learn-by-need": {
-    "description": "Within AI Product Builders, Targeted Change (Learn by Need) belongs to the Refinement area. Learn how Targeted Change (Learn by Need) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
       }
     ]
   },
@@ -654,26 +134,6 @@
       }
     ]
   },
-  "browsers-devtools": {
-    "description": "Within AI Product Builders, Browsers / DevTools belongs to the Refinement area. Learn how Browsers / DevTools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
   "node-js": {
     "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
     "resources": [
@@ -700,7 +160,7 @@
     ]
   },
   "testing-feedback": {
-    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -719,48 +179,8 @@
       }
     ]
   },
-  "new-feature-structural-change": {
-    "description": "Within AI Product Builders, New Feature / Structural Change belongs to the Refinement area. Learn how New Feature / Structural Change works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "user-testing": {
-    "description": "Within AI Product Builders, User Testing belongs to the Refinement area. Learn how User Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
   "unit-testing": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -780,7 +200,7 @@
     ]
   },
   "integration-testing": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -800,7 +220,7 @@
     ]
   },
   "e2e-testing": {
-    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -819,48 +239,8 @@
       }
     ]
   },
-  "4-collaboration": {
-    "description": "Within AI Product Builders, 4. Collaboration belongs to the Product Development Cycle area. Learn how 4. Collaboration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "change-management-ci": {
-    "description": "Within AI Product Builders, Change Management & CI belongs to the Collaboration area. Learn how Change Management & CI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
   "github": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -880,7 +260,7 @@
     ]
   },
   "gitlab": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -899,313 +279,23 @@
       }
     ]
   },
-  "bit-cloud": {
-    "description": "Within AI Product Builders, Bit Cloud belongs to the Collaboration area. Learn how Bit Cloud works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "azure-devops": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "5-deployment": {
-    "description": "Within AI Product Builders, 5. Deployment belongs to the Deployment & Infrastructure area. Learn how 5. Deployment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "serverless-providers": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
   "cloudflare": {
-    "description": "Within AI Product Builders, Cloudflare belongs to the Deployment area. Learn how Cloudflare works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Cloudflare Roadmap",
         "roadmapId": "skill-cloudflare"
-      },
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "vercel": {
-    "description": "Within AI Product Builders, Vercel belongs to the Deployment area. Learn how Vercel works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "platform-as-a-service-paas": {
-    "description": "Within AI Product Builders, Platform as a Service (PaaS) belongs to the Deployment area. Learn how Platform as a Service (PaaS) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "digitalocean": {
-    "description": "Within AI Product Builders, DigitalOcean belongs to the Deployment area. Learn how DigitalOcean works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "railway": {
-    "description": "Within AI Product Builders, Railway belongs to the Deployment area. Learn how Railway works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "render": {
-    "description": "Within AI Product Builders, Render belongs to the Deployment area. Learn how Render works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
-      }
-    ]
-  },
-  "cloud-providers": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
       }
     ]
   },
   "aws": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated AWS Roadmap",
         "roadmapId": "skill-aws"
-      },
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "azure": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "gcp": {
-    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "connect-to-a-database": {
-    "description": "Within AI Product Builders, Connect to a Database belongs to the Deployment area. Learn how Connect to a Database works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
       }
     ]
   },
@@ -1246,26 +336,6 @@
         "kind": "article",
         "title": "AWS — What is NoSQL?",
         "url": "https://aws.amazon.com/nosql/"
-      }
-    ]
-  },
-  "supabase": {
-    "description": "Within AI Product Builders, Supabase belongs to the Deployment area. Learn how Supabase works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Product Builders projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Anthropic Engineering — Building Effective AI Systems",
-        "url": "https://www.anthropic.com/engineering"
-      },
-      {
-        "kind": "docs",
-        "title": "OpenAI — Prompt Engineering & Evals Guides",
-        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
-      },
-      {
-        "kind": "course",
-        "title": "Hugging Face Learn — Free AI Courses",
-        "url": "https://huggingface.co/learn"
       }
     ]
   }

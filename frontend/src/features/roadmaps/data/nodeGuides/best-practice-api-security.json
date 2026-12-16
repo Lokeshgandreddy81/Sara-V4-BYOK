@@ -6,21 +6,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -31,71 +16,26 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "prevent-bola-idor-with-tenant-ownership-checks": {
-    "description": "Broken Object Level Authorization (BOLA/IDOR) and Broken Function Level Authorization (BFLA) are the top OWASP API vulnerabilities. Always verify that the authenticated caller owns or has explicit permission for every target resource ID and administrative action on the server.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy — Access Control Labs",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "prevent-bfla-with-method-role-matrix-rbac-abac": {
-    "description": "Broken Object Level Authorization (BOLA/IDOR) and Broken Function Level Authorization (BFLA) are the top OWASP API vulnerabilities. Always verify that the authenticated caller owns or has explicit permission for every target resource ID and administrative action on the server.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy — Access Control Labs",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -106,41 +46,16 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "identity-federation": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
       },
       {
         "kind": "article",
@@ -150,22 +65,12 @@
     ]
   },
   "adopt-oauth-2-0-openid-connect-oidc": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
       },
       {
         "kind": "article",
@@ -181,21 +86,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -206,41 +96,16 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "jwt-hygiene-token-lifecycle": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
       },
       {
         "kind": "article",
@@ -256,21 +121,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -281,21 +131,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -306,21 +141,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -331,21 +151,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -356,21 +161,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -381,21 +171,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -406,21 +181,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -431,46 +191,16 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
   "schema-enforcement-mass-assignment-defense": {
-    "description": "Broken Object Level Authorization (BOLA/IDOR) and Broken Function Level Authorization (BFLA) are the top OWASP API vulnerabilities. Always verify that the authenticated caller owns or has explicit permission for every target resource ID and administrative action on the server.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy — Access Control Labs",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -481,21 +211,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -506,46 +221,16 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "prevent-mass-assignment-into-sensitive-db-columns": {
-    "description": "Broken Object Level Authorization (BOLA/IDOR) and Broken Function Level Authorization (BFLA) are the top OWASP API vulnerabilities. Always verify that the authenticated caller owns or has explicit permission for every target resource ID and administrative action on the server.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy — Access Control Labs",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -556,21 +241,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -581,21 +251,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -606,21 +261,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -631,21 +271,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -656,21 +281,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authorization Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -686,16 +296,6 @@
         "kind": "official",
         "title": "OWASP Top 10 Web Application Security Risks",
         "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -706,21 +306,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -796,46 +381,16 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "ssrf-defense-restrict-outbound-urls-loopback-ips": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -846,21 +401,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -871,61 +411,26 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "traffic-throttling-resource-boundaries": {
-    "description": "Unrestricted resource consumption lets buggy clients or attackers exhaust CPU, memory, and database pools. Enforce per-caller rate limits, strict request payload caps, bounded pagination, and server-side timeouts at both edge and application layers.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
   "throttling-policies": {
-    "description": "Unrestricted resource consumption lets buggy clients or attackers exhaust CPU, memory, and database pools. Enforce per-caller rate limits, strict request payload caps, bounded pagination, and server-side timeouts at both edge and application layers.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "article",
-        "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
-        "url": "https://aws.amazon.com/builders-library/"
       }
     ]
   },
@@ -938,19 +443,9 @@
         "roadmapId": "skill-api-design"
       },
       {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
         "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
       }
     ]
   },
@@ -963,19 +458,9 @@
         "roadmapId": "skill-api-design"
       },
       {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
         "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
       }
     ]
   },
@@ -988,19 +473,9 @@
         "roadmapId": "skill-api-design"
       },
       {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
         "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
       }
     ]
   },
@@ -1013,19 +488,9 @@
         "roadmapId": "skill-api-design"
       },
       {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
         "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
       }
     ]
   },
@@ -1038,19 +503,9 @@
         "roadmapId": "skill-api-design"
       },
       {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
         "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
       }
     ]
   },
@@ -1083,94 +538,39 @@
         "roadmapId": "skill-api-design"
       },
       {
-        "kind": "official",
-        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
         "kind": "article",
         "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
         "url": "https://aws.amazon.com/builders-library/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
       }
     ]
   },
   "network-encryption-gateway-architecture": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "edge-encryption": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "enforce-tls-1-3-disable-deprecated-ciphers": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -1200,27 +600,12 @@
     ]
   },
   "strict-cors-configuration-never-use-access-control-allow-origin": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -1236,16 +621,6 @@
         "kind": "official",
         "title": "OWASP Top 10 Web Application Security Risks",
         "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -1270,32 +645,17 @@
     ]
   },
   "mutual-tls-mtls-for-service-to-service-zero-trust": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
   "web-application-firewall-waf-rule-enforcement": {
-    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -1311,11 +671,6 @@
         "kind": "official",
         "title": "NIST Cybersecurity Framework",
         "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -1331,16 +686,6 @@
         "kind": "official",
         "title": "OWASP Top 10 Web Application Security Risks",
         "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
       }
     ]
   },
@@ -1395,7 +740,7 @@
     ]
   },
   "centralized-siem-log-ingestion-with-immutable-audit-trail": {
-    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -1411,11 +756,6 @@
         "kind": "official",
         "title": "NIST Cybersecurity Framework",
         "url": "https://www.nist.gov/cyberframework"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -1426,21 +766,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -1451,21 +776,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -1495,27 +805,12 @@
     ]
   },
   "sast-dast-vulnerability-scanners-in-ci-cd-pipeline": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   },
@@ -1526,21 +821,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated API Design Roadmap",
         "roadmapId": "skill-api-design"
-      },
-      {
-        "kind": "official",
-        "title": "OWASP API Security Top 10",
-        "url": "https://owasp.org/API-Security/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
       }
     ]
   }

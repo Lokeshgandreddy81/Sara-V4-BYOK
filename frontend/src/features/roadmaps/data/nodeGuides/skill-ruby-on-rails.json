@@ -1,66 +1,6 @@
 {
-  "philosophy-principles": {
-    "description": "Within Ruby on Rails, Philosophy & Principles belongs to the Rails Philosophy & MVC area. Learn how Philosophy & Principles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "the-rails-doctrine": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "convention-over-configuration-coc": {
-    "description": "Within Ruby on Rails, Convention over Configuration (CoC) belongs to the Philosophy & Principles area. Learn how Convention over Configuration (CoC) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "don-t-repeat-yourself-dry": {
-    "description": "Within Ruby on Rails, Don't Repeat Yourself (DRY) belongs to the Philosophy & Principles area. Learn how Don't Repeat Yourself (DRY) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "the-majestic-monolith": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -79,53 +19,8 @@
       }
     ]
   },
-  "omakase-software-stack": {
-    "description": "Within Ruby on Rails, Omakase Software Stack belongs to the Philosophy & Principles area. Learn how Omakase Software Stack works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "prerequisites": {
-    "description": "Within Ruby on Rails, Prerequisites belongs to the Philosophy & Principles area. Learn how Prerequisites works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "ruby-language-proficiency": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "http-rest-fundamentals": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -144,73 +39,8 @@
       }
     ]
   },
-  "relational-db-basics-sql": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "mvc-architecture": {
-    "description": "Within Ruby on Rails, MVC Architecture belongs to the Rails Philosophy & MVC area. Learn how MVC Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "three-tier-pattern": {
-    "description": "Within Ruby on Rails, Three-Tier Pattern belongs to the MVC Architecture area. Learn how Three-Tier Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "model-data-business-logic": {
-    "description": "Within Ruby on Rails, Model (Data & Business Logic) belongs to the MVC Architecture area. Learn how Model (Data & Business Logic) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "view-html-json-templates": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -229,289 +59,9 @@
       }
     ]
   },
-  "controller-request-orchestrator": {
-    "description": "Within Ruby on Rails, Controller (Request Orchestrator) belongs to the MVC Architecture area. Learn how Controller (Request Orchestrator) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "request-lifecycle": {
-    "description": "Within Ruby on Rails, Request Lifecycle belongs to the MVC Architecture area. Learn how Request Lifecycle works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "browser-request-rack-handler": {
-    "description": "Within Ruby on Rails, Browser Request -> Rack Handler belongs to the MVC Architecture area. Learn how Browser Request -> Rack Handler works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "router-maps-path-to-controller-action": {
-    "description": "Within Ruby on Rails, Router maps path to Controller action belongs to the MVC Architecture area. Learn how Router maps path to Controller action works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "controller-queries-model": {
-    "description": "Within Ruby on Rails, Controller queries Model belongs to the MVC Architecture area. Learn how Controller queries Model works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "model-interacts-with-database": {
-    "description": "Within Ruby on Rails, Model interacts with Database belongs to the MVC Architecture area. Learn how Model interacts with Database works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "view-renders-response-payload": {
-    "description": "Within Ruby on Rails, View renders response payload belongs to the MVC Architecture area. Learn how View renders response payload works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "application-setup-generators": {
-    "description": "Within Ruby on Rails, Application Setup & Generators belongs to the Rails Philosophy & MVC area. Learn how Application Setup & Generators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-cli": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-new-my-app-d-postgresql": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-server-bin-rails-s": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-console-bin-rails-c": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-runner": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "code-generators": {
-    "description": "Within Ruby on Rails, Code Generators belongs to the Application Setup & Generators area. Learn how Code Generators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "rails-generate-model": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-generate-controller": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-generate-migration": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-generate-scaffold": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "routing-engine": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "description": "",
     "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
       {
         "kind": "docs",
         "title": "Wireshark Official User's Guide",
@@ -520,7 +70,7 @@
     ]
   },
   "restful-resources": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -540,7 +90,7 @@
     ]
   },
   "resources-posts-7-restful-routes": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -559,94 +109,9 @@
       }
     ]
   },
-  "index-show-new-create-edit-update-destroy": {
-    "description": "Within Ruby on Rails, index, show, new, create, edit, update, destroy belongs to the Routing Engine area. Learn how index, show, new, create, edit, update, destroy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "custom-member-collection-routes": {
-    "description": "Within Ruby on Rails, Custom member & collection routes belongs to the Routing Engine area. Learn how Custom member & collection routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "nested-resources-e-g-posts-1-comments": {
-    "description": "Within Ruby on Rails, Nested Resources (e.g. posts/1/comments) belongs to the Routing Engine area. Learn how Nested Resources (e.g. posts/1/comments) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "advanced-routing": {
-    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "description": "",
     "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
       {
         "kind": "docs",
         "title": "Wireshark Official User's Guide",
@@ -654,268 +119,8 @@
       }
     ]
   },
-  "root-to-home-index": {
-    "description": "Within Ruby on Rails, root to: 'home#index' belongs to the Routing Engine area. Learn how root to: 'home#index' works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "namespaces-namespace-admin": {
-    "description": "Within Ruby on Rails, Namespaces (namespace :admin) belongs to the Routing Engine area. Learn how Namespaces (namespace :admin) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "route-scopes-constraints": {
-    "description": "Within Ruby on Rails, Route Scopes & Constraints belongs to the Routing Engine area. Learn how Route Scopes & Constraints works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "path-url-helpers-path-vs-url": {
-    "description": "Within Ruby on Rails, Path & URL Helpers (_path vs _url) belongs to the Routing Engine area. Learn how Path & URL Helpers (_path vs _url) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "actioncontroller": {
-    "description": "Within Ruby on Rails, ActionController belongs to the Routing & Controllers area. Learn how ActionController works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Networking Basics",
-        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
-      },
-      {
-        "kind": "course",
-        "title": "Beej's Guide to Network Concepts (Free Book)",
-        "url": "https://beej.us/guide/bgnet0/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "request-handling-response": {
-    "description": "Within Ruby on Rails, Request Handling & Response belongs to the ActionController area. Learn how Request Handling & Response works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "params-hash": {
-    "description": "Within Ruby on Rails, params hash belongs to the ActionController area. Learn how params hash works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "render-vs-redirect-to": {
-    "description": "Within Ruby on Rails, render vs redirect_to belongs to the ActionController area. Learn how render vs redirect_to works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "flash-messages-notice-alert": {
-    "description": "Within Ruby on Rails, Flash messages (notice & alert) belongs to the ActionController area. Learn how Flash messages (notice & alert) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "head-send-data-send-file": {
-    "description": "Within Ruby on Rails, head, send_data, send_file belongs to the ActionController area. Learn how head, send_data, send_file works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "filters-security": {
-    "description": "Within Ruby on Rails, Filters & Security belongs to the ActionController area. Learn how Filters & Security works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "before-action-around-action-after-action": {
-    "description": "Within Ruby on Rails, before_action, around_action, after_action belongs to the ActionController area. Learn how before_action, around_action, after_action works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "strong-parameters-require-permit": {
-    "description": "Within Ruby on Rails, Strong Parameters (require & permit) belongs to the ActionController area. Learn how Strong Parameters (require & permit) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "session-cookie-storage": {
-    "description": "Within Ruby on Rails, Session & Cookie Storage belongs to the ActionController area. Learn how Session & Cookie Storage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "csrf-protection-protect-from-forgery": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -934,618 +139,8 @@
       }
     ]
   },
-  "activerecord-models-migrations": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "activerecord-basics": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "activerecord-base-inheritance": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "table-to-class-convention-users-user": {
-    "description": "Within Ruby on Rails, Table-to-Class convention (users -> User) belongs to the ActiveRecord Models & Migrations area. Learn how Table-to-Class convention (users -> User) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "crud-create-all-find-find-by-update-destroy": {
-    "description": "Within Ruby on Rails, CRUD: create, all, find, find_by, update, destroy belongs to the ActiveRecord Models & Migrations area. Learn how CRUD: create, all, find, find_by, update, destroy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "attribute-accessors-dirty-tracking": {
-    "description": "Within Ruby on Rails, Attribute accessors & dirty tracking belongs to the ActiveRecord Models & Migrations area. Learn how Attribute accessors & dirty tracking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "database-migrations": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "rails-db-migrate-rails-db-rollback": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "schema-rb-db-migrate-files": {
-    "description": "Within Ruby on Rails, Schema.rb & db/migrate files belongs to the ActiveRecord Models & Migrations area. Learn how Schema.rb & db/migrate files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "adding-columns-indexes-foreign-keys": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "database-seeds-db-seeds-rb": {
-    "description": "Within Ruby on Rails, Database seeds (db/seeds.rb) belongs to the ActiveRecord Models & Migrations area. Learn how Database seeds (db/seeds.rb) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "associations-queries": {
-    "description": "Within Ruby on Rails, Associations & Queries belongs to the ActiveRecord ORM area. Learn how Associations & Queries works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "associations": {
-    "description": "Within Ruby on Rails, Associations belongs to the Associations & Queries area. Learn how Associations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "belongs-to-has-one": {
-    "description": "Within Ruby on Rails, belongs_to & has_one belongs to the Associations & Queries area. Learn how belongs_to & has_one works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "has-many-has-many-through": {
-    "description": "Within Ruby on Rails, has_many & has_many :through belongs to the Associations & Queries area. Learn how has_many & has_many :through works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "has-and-belongs-to-many-habtm": {
-    "description": "Within Ruby on Rails, has_and_belongs_to_many (HABTM) belongs to the Associations & Queries area. Learn how has_and_belongs_to_many (HABTM) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "polymorphic-associations": {
-    "description": "Within Ruby on Rails, Polymorphic Associations belongs to the Associations & Queries area. Learn how Polymorphic Associations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "dependent-destroy-nullify": {
-    "description": "Within Ruby on Rails, dependent: :destroy / :nullify belongs to the Associations & Queries area. Learn how dependent: :destroy / :nullify works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "activerecord-query-interface": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "where-not-or-conditions": {
-    "description": "Within Ruby on Rails, where, not, or conditions belongs to the Associations & Queries area. Learn how where, not, or conditions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "order-limit-offset-pluck-pick": {
-    "description": "Within Ruby on Rails, order, limit, offset, pluck, pick belongs to the Associations & Queries area. Learn how order, limit, offset, pluck, pick works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "named-scopes-scope-published": {
-    "description": "Within Ruby on Rails, Named Scopes (scope :published, -> {}) belongs to the Associations & Queries area. Learn how Named Scopes (scope :published, -> {}) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "eager-loading-includes-preload-eager-load": {
-    "description": "Within Ruby on Rails, Eager Loading (includes / preload / eager_load) belongs to the Associations & Queries area. Learn how Eager Loading (includes / preload / eager_load) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "preventing-n-1-queries-with-bullet": {
-    "description": "Within Ruby on Rails, Preventing N+1 Queries with Bullet belongs to the Associations & Queries area. Learn how Preventing N+1 Queries with Bullet works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "validations-callbacks": {
-    "description": "Within Ruby on Rails, Validations & Callbacks belongs to the ActiveRecord ORM area. Learn how Validations & Callbacks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "validations": {
-    "description": "Within Ruby on Rails, Validations belongs to the Validations & Callbacks area. Learn how Validations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "validates-presence-uniqueness-length": {
-    "description": "Within Ruby on Rails, validates :presence, :uniqueness, :length belongs to the Validations & Callbacks area. Learn how validates :presence, :uniqueness, :length works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "custom-validation-methods-validate-custom": {
-    "description": "Within Ruby on Rails, Custom validation methods (validate :custom) belongs to the Validations & Callbacks area. Learn how Custom validation methods (validate :custom) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "custom-validator-classes-activemodel-validator": {
-    "description": "Within Ruby on Rails, Custom Validator classes (< ActiveModel::Validator) belongs to the Validations & Callbacks area. Learn how Custom Validator classes (< ActiveModel::Validator) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "errors-add-and-error-messages": {
-    "description": "Within Ruby on Rails, errors.add and error messages belongs to the Validations & Callbacks area. Learn how errors.add and error messages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "callbacks-transactions": {
-    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — Database Indexing & Performance",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "before-validation-after-validation": {
-    "description": "Within Ruby on Rails, before_validation, after_validation belongs to the Validations & Callbacks area. Learn how before_validation, after_validation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "before-save-around-save-after-save": {
-    "description": "Within Ruby on Rails, before_save, around_save, after_save belongs to the Validations & Callbacks area. Learn how before_save, around_save, after_save works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "after-commit-after-create-commit": {
-    "description": "Within Ruby on Rails, after_commit & after_create_commit belongs to the Validations & Callbacks area. Learn how after_commit & after_create_commit works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "database-transactions-activerecord-base-transaction": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "optimistic-vs-pessimistic-locking": {
-    "description": "Within Ruby on Rails, Optimistic vs Pessimistic Locking belongs to the Validations & Callbacks area. Learn how Optimistic vs Pessimistic Locking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "actionview-templates": {
-    "description": "Within Ruby on Rails, ActionView & Templates belongs to the Views & Modern Frontend area. Learn how ActionView & Templates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "erb-layouts": {
-    "description": "Within Ruby on Rails, ERB & Layouts belongs to the ActionView & Templates area. Learn how ERB & Layouts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "embedded-ruby-erb-vs": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "layouts-layouts-application-html-erb": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -1565,7 +160,7 @@
     ]
   },
   "partials-item-html-erb-with-render": {
-    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -1581,181 +176,6 @@
         "kind": "video",
         "title": "Harvard CS50W — HTML & CSS Lecture",
         "url": "https://cs50.harvard.edu/web/"
-      }
-    ]
-  },
-  "content-for-and-yield": {
-    "description": "Within Ruby on Rails, content_for and yield belongs to the ActionView & Templates area. Learn how content_for and yield works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "view-helpers-components": {
-    "description": "Within Ruby on Rails, View Helpers & Components belongs to the ActionView & Templates area. Learn how View Helpers & Components works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "form-helpers-form-with-model-model": {
-    "description": "Within Ruby on Rails, Form Helpers (form_with model: @model) belongs to the ActionView & Templates area. Learn how Form Helpers (form_with model: @model) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "link-path-helpers-link-to-button-to": {
-    "description": "Within Ruby on Rails, Link & Path Helpers (link_to, button_to) belongs to the ActionView & Templates area. Learn how Link & Path Helpers (link_to, button_to) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "custom-helper-modules-app-helpers": {
-    "description": "Within Ruby on Rails, Custom Helper Modules (app/helpers) belongs to the ActionView & Templates area. Learn how Custom Helper Modules (app/helpers) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "viewcomponent-reusable-ruby-ui-components": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "asset-pipeline-modern-js": {
-    "description": "Within Ruby on Rails, Asset Pipeline & Modern JS belongs to the Views & Modern Frontend area. Learn how Asset Pipeline & Modern JS works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "SQLBolt — Interactive SQL Lessons",
-        "url": "https://sqlbolt.com/"
-      },
-      {
-        "kind": "course",
-        "title": "Mode SQL Tutorial (Basic to Advanced)",
-        "url": "https://mode.com/sql-tutorial/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "asset-management": {
-    "description": "Within Ruby on Rails, Asset Management belongs to the Asset Pipeline & Modern JS area. Learn how Asset Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "propshaft-modern-rails-asset-pipeline": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "sprockets-legacy-asset-pipeline": {
-    "description": "Within Ruby on Rails, Sprockets (Legacy asset pipeline) belongs to the Asset Pipeline & Modern JS area. Learn how Sprockets (Legacy asset pipeline) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "tailwind-css-for-rails": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
       }
     ]
   },
@@ -1799,203 +219,8 @@
       }
     ]
   },
-  "jsbundling-rails-esbuild-rollup-webpack": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "cssbundling-rails": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "hotwire-turbo-stimulus": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "turbo-suite": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "turbo-drive-fast-page-navigations-via-fetch": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "turbo-frames-decompose-pages-into-scoped-contexts": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "turbo-streams-deliver-live-html-partial-diffs": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "turbo-stream-from-websocket-live-streams": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "stimulus-js": {
-    "description": "Within Ruby on Rails, Stimulus JS belongs to the Hotwire (Turbo & Stimulus) area. Learn how Stimulus JS works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "stimulus-controllers-data-controller": {
-    "description": "Within Ruby on Rails, Stimulus Controllers (data-controller) belongs to the Hotwire (Turbo & Stimulus) area. Learn how Stimulus Controllers (data-controller) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "targets-data-target": {
-    "description": "Within Ruby on Rails, Targets (data-*-target) belongs to the Hotwire (Turbo & Stimulus) area. Learn how Targets (data-*-target) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "actions-data-action-click": {
-    "description": "Within Ruby on Rails, Actions (data-action='click->...') belongs to the Hotwire (Turbo & Stimulus) area. Learn how Actions (data-action='click->...') works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "values-classes-api": {
-    "description": "Within Ruby on Rails, Values & Classes API belongs to the Hotwire (Turbo & Stimulus) area. Learn how Values & Classes API works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "asynchronous-jobs": {
-    "description": "Within Ruby on Rails, Asynchronous Jobs belongs to the Background Jobs & WebSockets area. Learn how Asynchronous Jobs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2006,76 +231,6 @@
         "kind": "docs",
         "title": "MDN — The WebSocket API",
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "activejob": {
-    "description": "Within Ruby on Rails, ActiveJob belongs to the Asynchronous Jobs area. Learn how ActiveJob works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "activejob-abstraction-applicationjob": {
-    "description": "Within Ruby on Rails, ActiveJob abstraction (< ApplicationJob) belongs to the Asynchronous Jobs area. Learn how ActiveJob abstraction (< ApplicationJob) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "perform-later-perform-now": {
-    "description": "Within Ruby on Rails, perform_later & perform_now belongs to the Asynchronous Jobs area. Learn how perform_later & perform_now works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "retry-on-and-discard-on-error-handling": {
-    "description": "Within Ruby on Rails, retry_on and discard_on error handling belongs to the Asynchronous Jobs area. Learn how retry_on and discard_on error handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
       }
     ]
   },
@@ -2099,53 +254,8 @@
       }
     ]
   },
-  "queue-adapters": {
-    "description": "Within Ruby on Rails, Queue Adapters belongs to the Asynchronous Jobs area. Learn how Queue Adapters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "sidekiq-with-redis": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "solid-queue-rails-8-db-backed-queue": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "goodjob-postgres-advisory-lock-queue": {
-    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2156,26 +266,6 @@
         "kind": "course",
         "title": "PostgreSQL Tutorial (Free)",
         "url": "https://www.postgresqltutorial.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing Guide",
-        "url": "https://use-the-index-luke.com/"
-      }
-    ]
-  },
-  "sidekiq-cron-recurring-tasks": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
       }
     ]
   },
@@ -2194,38 +284,8 @@
       }
     ]
   },
-  "actioncable": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "actioncable-channels-subscriptions": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "connection-authentication-applicationcable-connection": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2244,23 +304,8 @@
       }
     ]
   },
-  "actioncable-server-broadcast": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "streaming-from-specific-streams": {
-    "description": "Within Ruby on Rails, Streaming from specific streams belongs to the Real-Time WebSockets area. Learn how Streaming from specific streams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2271,21 +316,11 @@
         "kind": "docs",
         "title": "MDN — The WebSocket API",
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
       }
     ]
   },
   "cable-backends-solid-cable": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -2305,7 +340,7 @@
     ]
   },
   "solid-cable-database-backed-pub-sub": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -2321,21 +356,6 @@
         "kind": "article",
         "title": "AWS Builders' Library — Distributed Systems Patterns",
         "url": "https://aws.amazon.com/builders-library/"
-      }
-    ]
-  },
-  "redis-adapter-for-actioncable": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
       }
     ]
   },
@@ -2359,83 +379,8 @@
       }
     ]
   },
-  "turbo-streams-over-actioncable": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-as-an-api": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "api-only-mode": {
-    "description": "Within Ruby on Rails, API-Only Mode belongs to the Rails as an API area. Learn how API-Only Mode works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rails-new-app-api": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "actioncontroller-api-slim-stack": {
-    "description": "Within Ruby on Rails, ActionController::API slim stack belongs to the Rails as an API area. Learn how ActionController::API slim stack works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "jwt-authentication": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2455,7 +400,7 @@
     ]
   },
   "devise-devise-jwt-rodauth": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2475,7 +420,7 @@
     ]
   },
   "serialization-cors": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2494,38 +439,8 @@
       }
     ]
   },
-  "jbuilder-json-templates": {
-    "description": "Within Ruby on Rails, Jbuilder (JSON templates) belongs to the Rails as an API area. Learn how Jbuilder (JSON templates) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "alba-blueprinter-fast-serializers": {
-    "description": "Within Ruby on Rails, Alba / Blueprinter (Fast serializers) belongs to the Rails as an API area. Learn how Alba / Blueprinter (Fast serializers) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
   "rack-cors-configuration": {
-    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2545,7 +460,7 @@
     ]
   },
   "openapi-swagger-documentation": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2564,23 +479,8 @@
       }
     ]
   },
-  "domain-architecture-storage": {
-    "description": "Within Ruby on Rails, Domain Architecture & Storage belongs to the APIs & Application Architecture area. Learn how Domain Architecture & Storage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "design-patterns": {
-    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "description": "",
     "resources": [
       {
         "kind": "article",
@@ -2599,68 +499,8 @@
       }
     ]
   },
-  "service-objects-poros-interactors": {
-    "description": "Within Ruby on Rails, Service Objects (POROs / Interactors) belongs to the Domain Architecture & Storage area. Learn how Service Objects (POROs / Interactors) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "form-objects-activemodel-model": {
-    "description": "Within Ruby on Rails, Form Objects (ActiveModel::Model) belongs to the Domain Architecture & Storage area. Learn how Form Objects (ActiveModel::Model) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "query-objects": {
-    "description": "Within Ruby on Rails, Query Objects belongs to the Domain Architecture & Storage area. Learn how Query Objects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "policy-objects-pundit-actionpolicy": {
-    "description": "Within Ruby on Rails, Policy Objects (Pundit / ActionPolicy) belongs to the Domain Architecture & Storage area. Learn how Policy Objects (Pundit / ActionPolicy) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "mailers-storage-caching": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2671,21 +511,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "actionmailer-transactional-emails": {
-    "description": "Within Ruby on Rails, ActionMailer (Transactional emails) belongs to the Domain Architecture & Storage area. Learn how ActionMailer (Transactional emails) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
       }
     ]
   },
@@ -2709,23 +534,8 @@
       }
     ]
   },
-  "image-processing-with-libvips": {
-    "description": "Within Ruby on Rails, Image processing with libvips belongs to the Domain Architecture & Storage area. Learn how Image processing with libvips works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "solid-cache-memorystore-redis-cache": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -2736,111 +546,6 @@
         "kind": "docs",
         "title": "MDN — HTTP Caching Guide",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
-      }
-    ]
-  },
-  "testing-rails": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "test-frameworks": {
-    "description": "Within Ruby on Rails, Test Frameworks belongs to the Testing Rails area. Learn how Test Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "rspec-rails-rspec": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "minitest-rails-default": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "factorybot-faker-for-test-factories": {
-    "description": "Within Ruby on Rails, FactoryBot & Faker for test factories belongs to the Testing Rails area. Learn how FactoryBot & Faker for test factories works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "databasecleaner-transactional-fixtures": {
-    "description": "Within Ruby on Rails, DatabaseCleaner / transactional fixtures belongs to the Testing Rails area. Learn how DatabaseCleaner / transactional fixtures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "integration-system-testing": {
-    "description": "Within Ruby on Rails, Integration & System Testing belongs to the Testing Rails area. Learn how Integration & System Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
       }
     ]
   },
@@ -2865,7 +570,7 @@
     ]
   },
   "request-specs-testing-json-apis": {
-    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2885,7 +590,7 @@
     ]
   },
   "webmock-vcr-for-external-http": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2904,68 +609,8 @@
       }
     ]
   },
-  "simplecov-coverage-reporting": {
-    "description": "Within Ruby on Rails, SimpleCov (Coverage reporting) belongs to the Testing Rails area. Learn how SimpleCov (Coverage reporting) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      }
-    ]
-  },
-  "deployment-production": {
-    "description": "Within Ruby on Rails, Deployment & Production belongs to the Testing & Deployment area. Learn how Deployment & Production works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "production-servers": {
-    "description": "Within Ruby on Rails, Production Servers belongs to the Deployment & Production area. Learn how Production Servers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
-  "puma-application-server": {
-    "description": "Within Ruby on Rails, Puma Application Server belongs to the Deployment & Production area. Learn how Puma Application Server works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "falcon-async-http-2-web-server": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -2985,7 +630,7 @@
     ]
   },
   "thruster-http-caching-reverse-proxy": {
-    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "description": "",
     "resources": [
       {
         "kind": "docs",
@@ -3001,21 +646,6 @@
         "kind": "article",
         "title": "web.dev — Introduction to HTTP/2",
         "url": "https://web.dev/articles/performance-http2"
-      }
-    ]
-  },
-  "rails-credentials-env-configuration": {
-    "description": "Ruby prioritizes developer happiness with clean object-oriented syntax, blocks, and expressive DSLs, while Ruby on Rails accelerates full-stack web delivery through Convention over Configuration, ActiveRecord, Hotwire/Turbo, and Sidekiq.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
       }
     ]
   },
@@ -3035,7 +665,7 @@
     ]
   },
   "kamal-docker-based-zero-downtime-deploy": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -3050,7 +680,7 @@
     ]
   },
   "docker-multi-stage-dockerfiles": {
-    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -3064,23 +694,8 @@
       }
     ]
   },
-  "render-heroku-fly-io": {
-    "description": "Within Ruby on Rails, Render / Heroku / Fly.io belongs to the Deployment & Production area. Learn how Render / Heroku / Fly.io works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Ruby on Rails projects.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Ruby on Rails Official Guides",
-        "url": "https://guides.rubyonrails.org/"
-      },
-      {
-        "kind": "official",
-        "title": "Ruby Official Documentation",
-        "url": "https://www.ruby-lang.org/en/documentation/"
-      }
-    ]
-  },
   "postgresql-connection-pooling-pgbouncer": {
-    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "description": "",
     "resources": [
       {
         "kind": "official",
@@ -3091,11 +706,6 @@
         "kind": "course",
         "title": "PostgreSQL Tutorial (Free)",
         "url": "https://www.postgresqltutorial.com/"
-      },
-      {
-        "kind": "article",
-        "title": "Use The Index, Luke — SQL Indexing Guide",
-        "url": "https://use-the-index-luke.com/"
       }
     ]
   }

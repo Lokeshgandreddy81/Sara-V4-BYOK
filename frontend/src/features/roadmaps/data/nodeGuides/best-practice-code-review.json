@@ -1,66 +1,36 @@
 {
   "bite-sized-diffs-pr-context": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "diff-granularity": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "small-prs-under-400-lines-of-code-loc": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "atomic-commits-with-clear-semantic-git-messages": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -76,31 +46,16 @@
         "kind": "course",
         "title": "Learn Git Branching (Interactive)",
         "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "stacked-prs-feature-flags-for-large-features": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -111,16 +66,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -131,16 +76,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -151,56 +86,26 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "self-review-your-own-diff-before-requesting-review": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "automated-quality-pre-commit-gates": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -211,36 +116,16 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "pre-commit-hooks-with-husky-and-lint-staged": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -270,42 +155,22 @@
     ]
   },
   "zero-tolerance-lint-gates-eslint-ruff-clippy": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "ci-pipeline-gates": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -316,76 +181,36 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "automated-sast-scans-secret-detection-gitleaks-semgrep": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "automated-dependency-vulnerability-audits-dependabot-snyk": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "constructive-reviewing-psychological-safety": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -396,16 +221,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -416,16 +231,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -436,16 +241,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -456,16 +251,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -476,16 +261,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -521,16 +296,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -541,16 +306,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -561,16 +316,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -581,16 +326,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -601,16 +336,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -665,7 +390,7 @@
     ]
   },
   "security-observability": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -696,21 +421,11 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "verify-telemetry-structured-logs-metrics-tracing": {
-    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -766,56 +481,26 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "turnaround-sla": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "aim-for-first-pass-review-turnaround-under-24-hours": {
-    "description": "High-leverage code reviews start before the reviewer opens the diff: keep PRs small (<400 LOC) with clear context, automate formatting/linting/tests in CI, review promptly for correctness and maintainability, and distinguish blocking defects from optional nitpicks.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Developer Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Reviewing Pull Requests",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -826,16 +511,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -846,16 +521,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -866,16 +531,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -886,16 +541,6 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
@@ -906,21 +551,11 @@
         "kind": "roadmap",
         "title": "Visit Dedicated Code Review Roadmap",
         "roadmapId": "skill-code-review"
-      },
-      {
-        "kind": "official",
-        "title": "Google Engineering Practices — Code Review Guide",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Request Reviews",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   },
   "linear-git-history-and-concise-squash-commit-summaries": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "description": "",
     "resources": [
       {
         "kind": "roadmap",
@@ -936,11 +571,6 @@
         "kind": "course",
         "title": "Learn Git Branching (Interactive)",
         "url": "https://learngitbranching.js.org/"
-      },
-      {
-        "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
       }
     ]
   }
