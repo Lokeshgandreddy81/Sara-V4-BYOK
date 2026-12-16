@@ -1,466 +1,2701 @@
 {
-  "supply-chain-logistics": {
-    "description": "",
+  "business-understanding-domains": {
+    "description": "Business understanding is the opening phase of an analytics engagement: learning how the organization makes money, which processes generate the data, and who owns each decision. It turns a vague request into a named decision, entity, time window and metric, so the work you deliver is measured by a choice someone actually makes rather than by rows returned.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
+        "kind": "article",
+        "title": "Wikipedia — Business analysis",
+        "url": "https://en.wikipedia.org/wiki/Business_analysis"
       },
       {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
+        "kind": "article",
+        "title": "Wikipedia — Business intelligence",
+        "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+      }
+    ]
+  },
+  "domain-knowledge": {
+    "description": "Domain knowledge is the familiarity that lets you read a number correctly, such as knowing a refund reverses recognized revenue, that a hospital discharge differs from an outpatient visit, or that fiscal weeks shift each year. You build it by reading source-system schemas, watching operators do the work, and checking edge cases with the people who handle exceptions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Domain knowledge",
+        "url": "https://en.wikipedia.org/wiki/Domain_knowledge"
+      }
+    ]
+  },
+  "e-commerce-retail-metrics": {
+    "description": "Retail and e-commerce analysis rests on a small set of linked measures: sessions, conversion rate, average order value, units per transaction, sell-through, return rate and gross margin. Averages hide the story, so segment by channel, SKU and new versus returning customers, and remember that revenue after returns and discounts is the number finance recognizes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Sell-through",
+        "url": "https://en.wikipedia.org/wiki/Sell-through"
       },
       {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "article",
+        "title": "Wikipedia — Stock keeping unit",
+        "url": "https://en.wikipedia.org/wiki/Stock_keeping_unit"
+      }
+    ]
+  },
+  "saas-subscription-economics": {
+    "description": "Subscription businesses are modeled as recurring revenue rather than one-off sales: MRR and ARR, logo versus revenue churn, expansion and contraction, and gross margin after hosting and support. Cohort the metrics by signup month, because blended churn hides newer customers leaving before the acquisition cost is recovered.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Software as a service",
+        "url": "https://en.wikipedia.org/wiki/Software_as_a_service"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Annual recurring revenue",
+        "url": "https://en.wikipedia.org/wiki/Annual_recurring_revenue"
+      }
+    ]
+  },
+  "finance-p-l-statements": {
+    "description": "A profit and loss statement flows from revenue through cost of goods sold to gross margin, then operating expenses to operating income and EBITDA. Analysts need to know which lines are recognized over time, which are cash versus accrual, and whether a figure is gross or net of discounts and returns before reconciling a dashboard to the ledger.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Income statement",
+        "url": "https://en.wikipedia.org/wiki/Income_statement"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Gross margin",
+        "url": "https://en.wikipedia.org/wiki/Gross_margin"
+      }
+    ]
+  },
+  "supply-chain-logistics": {
+    "description": "Supply chain analytics tracks the flow of goods: lead time, fill rate, on-time-in-full delivery, inventory turns and days of supply. Inventory is a trade-off between holding cost and service level, so measure both sides and segment by lane, supplier and SKU class rather than reporting one company-wide average.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Supply chain management",
+        "url": "https://en.wikipedia.org/wiki/Supply_chain_management"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Inventory turnover",
+        "url": "https://en.wikipedia.org/wiki/Inventory_turnover"
+      }
+    ]
+  },
+  "healthcare-operations": {
+    "description": "Healthcare operations analytics covers patient flow and capacity: length of stay, readmission rates, emergency department wait times, bed occupancy and staffed-bed availability. Data usually comes from electronic health records and claims, so definitions of an encounter, an admission and an attributed patient differ by source and must be fixed before comparing facilities.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Health informatics",
+        "url": "https://en.wikipedia.org/wiki/Health_informatics"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Electronic health record",
+        "url": "https://en.wikipedia.org/wiki/Electronic_health_record"
+      }
+    ]
+  },
+  "stakeholder-management": {
+    "description": "Stakeholder management means identifying who funds, uses, reviews and can veto an analytics product, then agreeing scope, cadence and a definition of done with each. Map influence against interest, give executives a decision-focused summary and operators the detail, and write contested metric definitions down so disagreements surface before launch.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Stakeholder management",
+        "url": "https://en.wikipedia.org/wiki/Stakeholder_management"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Project stakeholder",
+        "url": "https://en.wikipedia.org/wiki/Project_stakeholder"
+      }
+    ]
+  },
+  "stakeholder-interviews": {
+    "description": "A useful stakeholder interview asks about the decision rather than the desired chart: what happens today, what triggers the question, what evidence would change your mind, and what workaround exists. Ask for a recent concrete example, avoid leading questions, and close by replaying your understanding of the metric and the error that is tolerable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — User interviews",
+        "url": "https://www.nngroup.com/articles/user-interviews/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Interview",
+        "url": "https://en.wikipedia.org/wiki/Interview"
+      }
+    ]
+  },
+  "translating-questions-to-data-specs": {
+    "description": "Translation converts a business question into a spec: entity, grain, metric formula, filters, time window, comparison baseline and acceptance examples. Writing two worked examples with expected numbers exposes ambiguity that prose hides, and the same spec becomes the test you run before handing the dashboard over.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Requirements analysis",
+        "url": "https://en.wikipedia.org/wiki/Requirements_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Atlassian — Requirements and user stories",
+        "url": "https://www.atlassian.com/agile/product-management/requirements"
+      }
+    ]
+  },
+  "product-requirement-documents-prds": {
+    "description": "A PRD for analytics states the problem, the consumers, the decision supported, metric definitions, refresh cadence, scope and explicit non-goals. For a dashboard or data product it also names the source of truth and the owner, because most rework comes from unclear ownership rather than from missing charts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Product requirements document",
+        "url": "https://en.wikipedia.org/wiki/Product_requirements_document"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business requirements",
+        "url": "https://en.wikipedia.org/wiki/Business_requirements"
+      }
+    ]
+  },
+  "roi-calculation-for-bi-projects": {
+    "description": "BI ROI compares quantified benefit with total cost: analyst and operator hours saved times loaded cost, plus value from faster or better decisions, against licences, engineering, storage and ongoing maintenance. Report payback months and state the adoption assumption, since a dashboard nobody refreshes produces negative return no matter how cheap the build was.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Return on investment",
+        "url": "https://en.wikipedia.org/wiki/Return_on_investment"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Payback period",
+        "url": "https://en.wikipedia.org/wiki/Payback_period"
       }
     ]
   },
   "problem-framing-hypothesis-testing": {
-    "description": "",
+    "description": "Problem framing fixes the decision, the population and the metric before analysis begins, then states a falsifiable hypothesis with a threshold for support. Separating exploratory questions from confirmatory tests prevents the common failure of running many comparisons and reporting the single one that looked significant.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
+        "kind": "article",
+        "title": "Wikipedia — Statistical hypothesis testing",
+        "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Hypothesis",
+        "url": "https://en.wikipedia.org/wiki/Hypothesis"
+      }
+    ]
+  },
+  "analytical-frameworks": {
+    "description": "Frameworks such as SWOT, PEST, Porter's five forces and the marketing 4Ps give a shared checklist for structuring messy business questions. They organize hypotheses and expose missing angles, but each cell still needs a measurable proxy and evidence before it belongs in a recommendation.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — SWOT analysis",
+        "url": "https://en.wikipedia.org/wiki/SWOT_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — PEST analysis",
+        "url": "https://en.wikipedia.org/wiki/PEST_analysis"
+      }
+    ]
+  },
+  "root-cause-analysis-5-whys": {
+    "description": "The 5 Whys repeatedly asks why a symptom occurred until you reach a cause the team can change. It is fast and works well for process failures, but a single chain encourages one-cause thinking, so branch when several causes appear, pair it with a fishbone diagram, and confirm each step with data.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Five whys",
+        "url": "https://en.wikipedia.org/wiki/Five_whys"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Ishikawa diagram",
+        "url": "https://en.wikipedia.org/wiki/Ishikawa_diagram"
+      }
+    ]
+  },
+  "issue-trees-mece-framework": {
+    "description": "An issue tree splits a question into branches that are mutually exclusive and collectively exhaustive, so every part of the problem is covered exactly once. Prune branches with quick data checks, and watch for overlapping branches that double-count the same driver when you add the parts back together.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — MECE principle",
+        "url": "https://en.wikipedia.org/wiki/MECE_principle"
+      },
+      {
+        "kind": "article",
+        "title": "Untools — Minto Pyramid",
+        "url": "https://untools.co/minto-pyramid/"
+      }
+    ]
+  },
+  "hypothesis-driven-exploration": {
+    "description": "Hypothesis-driven exploration starts each analysis with a specific claim and the query result that would refute it, rather than browsing tables until something looks interesting. Keeping a short log of hypotheses, tests and outcomes protects against confirmation bias and makes the final narrative traceable.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Confirmation bias",
+        "url": "https://en.wikipedia.org/wiki/Confirmation_bias"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data dredging",
+        "url": "https://en.wikipedia.org/wiki/Data_dredging"
       }
     ]
   },
   "a-b-testing-evaluation-lift": {
-    "description": "",
+    "description": "Evaluating an experiment means checking randomization and the sample ratio, then comparing treatment lift against a pre-registered metric with a confidence interval, not just a p-value. Guardrail metrics, novelty effects and multiple comparisons decide whether a detectable lift is worth shipping.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
+        "kind": "article",
+        "title": "Wikipedia — A/B testing",
+        "url": "https://en.wikipedia.org/wiki/A/B_testing"
+      },
+      {
+        "kind": "article",
+        "title": "Evan Miller — Sample size calculator",
+        "url": "https://www.evanmiller.org/ab-testing/sample-size.html"
+      }
+    ]
+  },
+  "diagnostic-analytics": {
+    "description": "Diagnostic analytics explains why a metric moved: decompose the change into mix and rate effects, compare against baseline and seasonality, and rule out pipeline or definition changes first. The output is a ranked set of contributors with evidence, not a list of every dimension that happens to differ.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Analytics",
+        "url": "https://en.wikipedia.org/wiki/Analytics"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Anomaly detection",
+        "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
+      }
+    ]
+  },
+  "exploratory-data-analysis-eda": {
+    "description": "EDA profiles a new dataset before modeling: row counts and grain, duplicate keys, null patterns, distributions, outliers and impossible values. Cheap checks such as counting distinct ids against the claimed grain and plotting the metric over time catch most join and timezone errors early.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Exploratory data analysis",
+        "url": "https://en.wikipedia.org/wiki/Exploratory_data_analysis"
+      },
+      {
+        "kind": "docs",
+        "title": "pandas — 10 minutes to pandas",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+      }
+    ]
+  },
+  "cohort-analysis": {
+    "description": "Cohort analysis groups entities by a shared start period, such as signup month, and tracks a metric like retention or spend as the cohort ages. Compare cohorts at equal age, and watch censoring in the newest cohort plus definition drift in what counts as active.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Cohort analysis",
+        "url": "https://en.wikipedia.org/wiki/Cohort_analysis"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Retention rate",
+        "url": "https://en.wikipedia.org/wiki/Retention_rate"
+      }
+    ]
+  },
+  "funnel-drop-off-analysis": {
+    "description": "Funnel analysis measures conversion between ordered steps, such as view, add to cart, checkout and purchase, and attributes the drop to a specific transition. Define one entity and one time window across the steps, deduplicate events that fire repeatedly, and resolve cross-device identity before trusting the percentages.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Purchase funnel",
+        "url": "https://en.wikipedia.org/wiki/Purchase_funnel"
+      }
+    ]
+  },
+  "customer-segmentation-rfm": {
+    "description": "RFM scores customers on recency, frequency and monetary value, usually by quintile, then groups them into segments such as loyal, at-risk and hibernating. Scores drift as behaviour changes, and currency or order-size differences distort monetary ranks, so refresh the boundaries and validate segments against campaign response.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — RFM (market research)",
+        "url": "https://en.wikipedia.org/wiki/RFM_(market_research)"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Market segmentation",
+        "url": "https://en.wikipedia.org/wiki/Market_segmentation"
+      }
+    ]
+  },
+  "dimensional-modeling-principles": {
+    "description": "Dimensional modeling organizes analytical data into business processes measured by fact tables and described by dimension tables. The Kimball four-step sequence, choose the process, declare the grain, identify dimensions, then facts, keeps models understandable and lets BI tools generate simple joins.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dimensional modeling",
+        "url": "https://en.wikipedia.org/wiki/Dimensional_modeling"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Dimensional modeling techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "methodologies": {
+    "description": "Warehouse methodologies differ in build order and normalization: Kimball builds conformed dimensional marts bottom-up, Inmon normalizes an enterprise warehouse first, and Data Vault inserts raw hubs, links and satellites for auditability. Choose by delivery speed, governance needs and how often source systems change.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data modeling",
+        "url": "https://en.wikipedia.org/wiki/Data_modeling"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      }
+    ]
+  },
+  "kimball-vs-inmon-methodologies": {
+    "description": "Kimball delivers business-process marts early and conforms dimensions across them, while Inmon builds a normalized enterprise data warehouse and derives marts from it. Kimball tends to show value sooner and is easier to query; Inmon centralizes integration but adds latency and modeling effort before anything ships.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data modeling",
+        "url": "https://en.wikipedia.org/wiki/Data_modeling"
+      }
+    ]
+  },
+  "normalized-3nf-vs-dimensional": {
+    "description": "Third normal form removes redundancy so every fact lives in one place, which protects write integrity in operational systems. Dimensional models deliberately denormalize into star schemas for read performance and usability, so expect duplicated attributes and design refresh logic that keeps the copies consistent.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Third normal form",
+        "url": "https://en.wikipedia.org/wiki/Third_normal_form"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Database normalization",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization"
+      }
+    ]
+  },
+  "business-process-identification": {
+    "description": "Choosing the business process, such as order fulfillment or subscription billing, rather than the department keeps a dimensional model stable as the org chart changes. The bus matrix lists processes as rows and conformed dimensions as columns, exposing shared dimensions and gaps before you build.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business process modeling",
+        "url": "https://en.wikipedia.org/wiki/Business_process_modeling"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Dimensional modeling techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+      }
+    ]
+  },
+  "declaring-the-grain": {
+    "description": "The grain states exactly what one fact row represents, for example one order line or one account per month. Declaring it first prevents mixed-grain facts, decides which dimensions are valid, and gives you a test: count distinct keys and compare that with the row count.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Fact table techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/fact-table/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      }
+    ]
+  },
+  "schema-topologies": {
+    "description": "Schema topology describes how fact and dimension tables connect: a star joins facts directly to denormalized dimensions, a snowflake normalizes dimensions into hierarchies, and a galaxy shares conformed dimensions across several facts. More normalization means more joins and usually slower, harder-to-use BI models.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Star schema",
+        "url": "https://en.wikipedia.org/wiki/Star_schema"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Snowflake schema",
+        "url": "https://en.wikipedia.org/wiki/Snowflake_schema"
+      }
+    ]
+  },
+  "star-schema": {
+    "description": "A star schema places one fact table at the center with denormalized dimensions radiating out, so most queries need a single join per dimension. BI engines and DAX both optimize for it; the cost is duplicated dimension attributes, accepted in exchange for simpler queries and faster scans.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Star schema",
+        "url": "https://en.wikipedia.org/wiki/Star_schema"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Understand star schema and its importance",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+      }
+    ]
+  },
+  "snowflake-schema": {
+    "description": "A snowflake schema normalizes dimension hierarchies into separate tables, for example product to category to department. It saves storage and enforces consistency, but each extra join costs performance and complicates the model, so most BI tools recommend flattening back to a star for reporting.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Snowflake schema",
+        "url": "https://en.wikipedia.org/wiki/Snowflake_schema"
+      }
+    ]
+  },
+  "galaxy-constellation-schema": {
+    "description": "A galaxy or constellation schema links several fact tables through shared conformed dimensions, letting you compare sales and inventory by the same product and date. Drill-across works only when those dimensions and their keys agree, so version dimensions carefully and test that totals reconcile across facts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact constellation",
+        "url": "https://en.wikipedia.org/wiki/Fact_constellation"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Conformed dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/conformed-dimension/"
       }
     ]
   },
   "data-vault-2-0-hubs-links": {
-    "description": "",
+    "description": "Data Vault 2.0 models business keys as hubs, relationships as links, and time-stamped descriptive attributes as satellites, with insert-only loads that preserve full history. It is audit-friendly and absorbs source change, but queries need a dimensional or wide presentation layer on top to stay usable.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OWASP Top 10 Web Application Security Risks",
-        "url": "https://owasp.org/www-project-top-ten/"
+        "kind": "article",
+        "title": "Wikipedia — Data vault modeling",
+        "url": "https://en.wikipedia.org/wiki/Data_vault_modeling"
       },
       {
-        "kind": "docs",
-        "title": "OWASP Cheat Sheet Series",
-        "url": "https://cheatsheetseries.owasp.org/"
-      },
-      {
-        "kind": "course",
-        "title": "PortSwigger Web Security Academy (Free Labs)",
-        "url": "https://portswigger.net/web-security"
+        "kind": "article",
+        "title": "Wikipedia — Anchor modeling",
+        "url": "https://en.wikipedia.org/wiki/Anchor_modeling"
       }
     ]
   },
-  "rollup-cube-multilevel-aggs": {
-    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+  "facts-dimensions-engineering": {
+    "description": "Fact and dimension engineering decides what is measured and what provides context: numeric measures in facts, descriptive attributes and hierarchies in dimensions. Keys, grain and history handling are the design decisions that determine whether later questions are cheap to answer or impossible.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dimension (data warehouse)",
+        "url": "https://en.wikipedia.org/wiki/Dimension_(data_warehouse)"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      }
+    ]
+  },
+  "dimension-types": {
+    "description": "Dimension design has a small vocabulary: conformed dimensions shared across processes, role-playing views of one table, degenerate keys kept on the fact, junk dimensions for flags, and slowly changing dimensions that preserve history. Picking the right type keeps the model small without losing attributes analysts filter on.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Dimension (data warehouse)",
+        "url": "https://en.wikipedia.org/wiki/Dimension_(data_warehouse)"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Slowly changing dimension",
+        "url": "https://en.wikipedia.org/wiki/Slowly_changing_dimension"
+      }
+    ]
+  },
+  "conformed-dimensions": {
+    "description": "A conformed dimension uses the same keys, attributes and definitions wherever it appears, so customer or date means the same thing in sales, support and finance facts. Conformance is what makes drill-across and cross-process comparison possible, and silent divergence is the usual cause of totals that do not match.",
     "resources": [
       {
         "kind": "official",
-        "title": "Vite Official Guide",
-        "url": "https://vite.dev/guide/"
+        "title": "Kimball Group — Conformed dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/conformed-dimension/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      }
+    ]
+  },
+  "degenerate-dimensions": {
+    "description": "A degenerate dimension is a business key such as order number or invoice line that sits on the fact table with no separate dimension table. It preserves transaction-level grouping without a useless one-column dimension, and it is the handle you use to drill back to the source document.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Degenerate dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/degenerate-dimension/"
+      }
+    ]
+  },
+  "role-playing-dimensions": {
+    "description": "A role-playing dimension is one dimension table referenced several times with different meanings, such as order date, ship date and delivery date. Implement it as separate views or aliases with distinct names so users pick the right role, and be explicit about which date a filter applies to.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Role-playing dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/role-playing-dimension/"
+      }
+    ]
+  },
+  "junk-outrigger-dimensions": {
+    "description": "A junk dimension packs low-cardinality flags and codes, such as order channel, payment type and gift wrap, into one small table so the fact does not carry a dozen foreign keys. An outrigger is a dimension of a dimension; use it sparingly because it adds joins for little analytical gain.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Junk dimension",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/junk-dimension/"
+      }
+    ]
+  },
+  "slowly-changing-dimensions-scd-1-2-3": {
+    "description": "Type 1 overwrites the old value, type 2 adds a new row versioned by valid-from and valid-to dates with a current flag, and type 3 keeps a previous-value column. Type 2 needs surrogate keys and point-in-time joins so historical facts match the attribute values that were true when they occurred.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Slowly changing dimension",
+        "url": "https://en.wikipedia.org/wiki/Slowly_changing_dimension"
       },
       {
         "kind": "docs",
-        "title": "esbuild Documentation",
-        "url": "https://esbuild.github.io/"
+        "title": "dbt Docs — Snapshots",
+        "url": "https://docs.getdbt.com/docs/build/snapshots"
+      }
+    ]
+  },
+  "fact-tables": {
+    "description": "A fact table stores the numeric measures of a business process at its declared grain, plus foreign keys to the dimensions that describe the event. Keep descriptive text and stored ratios out of it; additive quantities let BI tools sum correctly, and ratios should be computed from their stored components.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Fact table techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/fact-table/"
+      }
+    ]
+  },
+  "transactional-fact-tables": {
+    "description": "A transaction fact table records one row per discrete event, such as an order line, a payment or a support ticket, and is usually the largest and most additive table in the model. Late-arriving rows and corrections are normal, so partition by event date and expect to restate recent partitions.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Transaction fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/transaction-fact-table/"
+      }
+    ]
+  },
+  "periodic-snapshot-facts": {
+    "description": "A periodic snapshot fact captures the state of an entity at a regular boundary, such as one row per account per month-end with balance and active flag. Balances are semi-additive, so sum them across customers but never across months; use snapshots for trend and pipeline reporting.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Periodic snapshot fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/"
+      }
+    ]
+  },
+  "accumulating-snapshot-facts": {
+    "description": "An accumulating snapshot keeps one row per process instance and updates it as milestones occur, such as ordered, shipped, delivered and paid, with dates and lag measures for each stage. It makes cycle-time analysis easy, but rows are rewritten, so handle late or out-of-order updates explicitly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Accumulating snapshot fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/accumulating-snapshot-fact-table/"
+      }
+    ]
+  },
+  "factless-fact-tables": {
+    "description": "A factless fact table has only keys and no measures: it records coverage or occurrence, such as which promotions were available in which stores or that a student attended a session. Answer questions by counting rows, and keep the grain precise so coverage counts are not inflated.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kimball Group — Factless fact table",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/factless-fact-table/"
+      }
+    ]
+  },
+  "additive-vs-non-additive-facts": {
+    "description": "Additive measures sum across every dimension, semi-additive measures such as account balances or inventory levels sum across some dimensions but not time, and non-additive measures like ratios or unit prices must be recomputed from components. Mixing them in one aggregate silently produces wrong totals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Fact table",
+        "url": "https://en.wikipedia.org/wiki/Fact_table"
+      },
+      {
+        "kind": "official",
+        "title": "Kimball Group — Fact table techniques",
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/fact-table/"
+      }
+    ]
+  },
+  "core-analytical-sql": {
+    "description": "Analytical SQL combines SELECT, filtering, grouping, joins, subqueries, CTEs and window functions into declarative queries the optimizer rewrites. You describe the result set you want; choosing indexes, filters and grain is how you control whether the query finishes quickly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — SQL",
+        "url": "https://en.wikipedia.org/wiki/SQL"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Queries",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      }
+    ]
+  },
+  "relational-foundations": {
+    "description": "The relational model represents data as relations of rows and attributes, with primary and foreign keys enforcing links and normal form. SQL then operates on sets, and three-valued logic means NULL in comparisons yields UNKNOWN, which trips up NOT IN filters and outer joins.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Relational model",
+        "url": "https://en.wikipedia.org/wiki/Relational_model"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — The SQL Language tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+      }
+    ]
+  },
+  "multi-table-inner-left-full-joins": {
+    "description": "INNER JOIN keeps matches, LEFT JOIN keeps every left row and pads missing right columns with NULL, and FULL JOIN keeps both sides. Before writing one, know the cardinality on each side, because a one-to-many join multiplies rows and inflates any measure summed after it.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table expressions and joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Join (SQL)",
+        "url": "https://en.wikipedia.org/wiki/Join_(SQL)"
+      }
+    ]
+  },
+  "self-joins-anti-joins": {
+    "description": "A self join reuses one table under two aliases to compare rows, such as employee to manager or consecutive order dates. An anti join returns unmatched rows; prefer NOT EXISTS or a LEFT JOIN with IS NULL over NOT IN, which returns nothing if the subquery contains a NULL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Subquery expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Join (SQL)",
+        "url": "https://en.wikipedia.org/wiki/Join_(SQL)"
+      }
+    ]
+  },
+  "group-by-aggregation-filters": {
+    "description": "GROUP BY collapses rows into one per key so aggregates like COUNT, SUM and AVG can run, and WHERE filters rows before grouping while HAVING filters groups after. Remember COUNT(*) counts rows, COUNT(column) skips NULLs, and AVG(column) ignores NULL rows entirely.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — SELECT reference",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Aggregate functions",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      }
+    ]
+  },
+  "subqueries-correlated-subqueries": {
+    "description": "A subquery can return a scalar, a list for IN, or a table for EXISTS and derived joins. Correlated subqueries reference the outer row and may run once per row; rewriting them as a join or window function is usually faster on large fact tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Subquery expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Correlated subquery",
+        "url": "https://en.wikipedia.org/wiki/Correlated_subquery"
+      }
+    ]
+  },
+  "complex-querying": {
+    "description": "Complex questions are solved by chaining simple steps instead of one nested statement: isolate the population, compute per-entity metrics, then join or window over the result. Check intermediate row counts as you go, and name each CTE after the question it answers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Queries",
+        "url": "https://www.postgresql.org/docs/current/queries.html"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL Tutorial",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "common-table-expressions-ctes": {
+    "description": "A common table expression names a subquery with WITH, making multi-step logic readable and letting later steps reference it. PostgreSQL can inline or materialize a CTE depending on the query and the MATERIALIZED hint, so check the plan when a CTE seems slower than an equivalent subquery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — WITH queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — WITH common_table_expression (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql"
+      }
+    ]
+  },
+  "recursive-ctes-hierarchies": {
+    "description": "A recursive CTE has an anchor query plus a recursive member joined with UNION ALL and stops when no rows return. It walks org charts, bill-of-materials or date spines; add a depth column and cycle protection, because a bad join condition loops until the recursion limit errors.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Recursive queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE"
+      }
+    ]
+  },
+  "pivot-unpivot-operations": {
+    "description": "PIVOT rotates a column's distinct values into columns, turning long rows into a wide report, and UNPIVOT does the reverse. Static pivots need a known value list and dynamic pivots use conditional aggregation; most warehouses also let you pivot with CASE or FILTER expressions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Using PIVOT and UNPIVOT",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — PIVOT",
+        "url": "https://docs.snowflake.com/en/sql-reference/constructs/pivot"
+      }
+    ]
+  },
+  "date-timestamp-manipulation": {
+    "description": "Date analytics hinges on timezone, granularity and boundaries: store timestamps in UTC, convert at the reporting layer, and use DATE_TRUNC or DATE_DIFF instead of string math. Never filter a timestamp with BETWEEN '2024-01-01' AND '2024-01-31', because the end date excludes almost all of January 31.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Date/time functions and operators",
+        "url": "https://www.postgresql.org/docs/current/functions-datetime.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Date functions",
+        "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/date_functions"
+      }
+    ]
+  },
+  "window-functions-optimization": {
+    "description": "Window functions compute values across related rows with OVER (PARTITION BY ... ORDER BY ...) without collapsing the result set. They usually require a sort or hash per partition, so partitioning on high-cardinality columns and reusing a named window reduces repeated work.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window function tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window functions reference",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
+    ]
+  },
+  "window-functions": {
+    "description": "The frame clause decides which rows a window sees: ROWS counts physical rows, RANGE groups peers with equal ORDER BY values, and the default with ORDER BY is RANGE UNBOUNDED PRECEDING TO CURRENT ROW. Knowing that default explains surprising running totals and LAST_VALUE results.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window functions reference",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — SELECT — OVER clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql"
+      }
+    ]
+  },
+  "row-number-rank-dense-rank": {
+    "description": "ROW_NUMBER gives every row a unique sequence, RANK leaves gaps after ties, and DENSE_RANK does not. Use ROW_NUMBER in a subquery with rn = 1 to deduplicate records, choosing the ORDER BY tiebreaker carefully so the row kept is deterministic.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — RANK (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — DENSE_RANK (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/dense-rank-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — ROW_NUMBER (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"
+      }
+    ]
+  },
+  "lag-lead-for-month-over-month": {
+    "description": "LAG and LEAD read a column from an earlier or later row in the same partition, which is how month-over-month change and prior values are computed. Missing periods produce gaps rather than zero rows, so generate a date spine first or compare against the LAG of the actual date.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — LAG (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/lag-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — LEAD (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/lead-transact-sql"
+      }
+    ]
+  },
+  "running-totals-sum-over-rows": {
+    "description": "A running total is SUM(value) OVER (PARTITION BY ... ORDER BY date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). Use ROWS rather than the default RANGE frame when several rows share a date, and check the total at the last row against a simple SUM.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Window function calls",
+        "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — SELECT — OVER clause",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql"
+      }
+    ]
+  },
+  "ntile-moving-averages": {
+    "description": "NTILE splits rows into roughly equal buckets for deciles or quartiles, while moving averages use a frame such as ROWS BETWEEN 6 PRECEDING AND CURRENT ROW. Early rows have partial windows, so label or trim them before comparing the series.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — NTILE (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/ntile-transact-sql"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Moving average",
+        "url": "https://en.wikipedia.org/wiki/Moving_average"
+      }
+    ]
+  },
+  "first-value-last-value": {
+    "description": "FIRST_VALUE returns the value from the first row of the frame, useful for an opening balance or first purchase date; LAST_VALUE reads the last row but its default frame stops at the current row. Add ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING to get the true last value.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — FIRST_VALUE (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/first-value-transact-sql"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — LAST_VALUE (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/last-value-transact-sql"
+      }
+    ]
+  },
+  "query-optimization": {
+    "description": "Optimization starts with scanning less: select only needed columns, filter on partition and sort keys, avoid wrapping indexed columns in functions, and aggregate before joining. Read the plan and row estimates, then add indexes or clustering only where scans dominate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Use The Index, Luke — SQL indexing and tuning",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Performance tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html"
       }
     ]
   },
   "explain-execution-plans": {
-    "description": "",
+    "description": "EXPLAIN shows the plan the optimizer chose, and EXPLAIN ANALYZE adds actual rows and timing so you can compare estimates against reality. Look for sequential scans on large tables, nested loops with high loop counts, and row-count misestimates that caused a bad join order.",
     "resources": [
       {
-        "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
+        "kind": "docs",
+        "title": "PostgreSQL — Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
       },
       {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
+        "kind": "docs",
+        "title": "BigQuery — Query plan and execution details",
+        "url": "https://cloud.google.com/bigquery/docs/query-plan-explanation"
+      }
+    ]
+  },
+  "indexes-b-tree-bitmap-gin": {
+    "description": "A B-tree index supports equality, range and ordered lookups, bitmap indexes combine low-cardinality conditions in analytical stores, and GIN handles arrays, JSONB and full-text search. Every index speeds reads but adds write cost and storage, so index the columns you filter and join on.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Index types",
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — GIN indexes",
+        "url": "https://www.postgresql.org/docs/current/gin.html"
+      }
+    ]
+  },
+  "partition-pruning-cluster-keys": {
+    "description": "Partition pruning skips partitions when the filter includes the partition column, and clustering or sort keys skip blocks within a table using min-max metadata. Filter on the raw timestamp or key rather than wrapping it in a function, or the engine must scan everything.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Clustering keys",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-keys"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Clustered tables",
+        "url": "https://cloud.google.com/bigquery/docs/clustered-tables"
+      }
+    ]
+  },
+  "minimizing-cartesian-explosions": {
+    "description": "A Cartesian product joins every row to every row, and an accidental one from a missing join condition or a duplicated key multiplies totals. Check row counts before and after each join, verify join keys are unique on the side expected to be one, and pre-aggregate before joining.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Cartesian product",
+        "url": "https://en.wikipedia.org/wiki/Cartesian_product"
+      },
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Table expressions and joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ]
+  },
+  "query-cost-memory-spills": {
+    "description": "When a sort or hash join does not fit in memory, the warehouse spills to disk and query time grows sharply. Watch bytes scanned, spill metrics and queue time; reducing columns, filtering early or enlarging the warehouse can help, but larger warehouses also raise cost per query.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Resource consumption settings",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Best practices for controlling query costs",
+        "url": "https://cloud.google.com/bigquery/docs/best-practices-costs"
+      }
+    ]
+  },
+  "cloud-data-warehouses": {
+    "description": "Cloud data warehouses such as Snowflake, BigQuery, Redshift and Synapse run on managed, elastically scaled clusters and store data in columnar formats. You rent compute by time or slots, so cost control is mostly about scanning less and switching off idle capacity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Introduction",
+        "url": "https://cloud.google.com/bigquery/docs/introduction"
+      }
+    ]
+  },
+  "modern-warehouses": {
+    "description": "Modern cloud warehouses combine elastic compute, cheap object storage, semi-structured types like JSON and a connector ecosystem for ELT. They also bring new operating questions: per-query cost, workload isolation and how much transformation logic lives in the warehouse versus upstream tools.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Key concepts and architecture",
+        "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data warehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+      }
+    ]
+  },
+  "snowflake": {
+    "description": "Snowflake separates storage from compute: data lands in micro-partitions on object storage and virtual warehouses query them, so warehouses are sized independently of data volume. Features like time travel, zero-copy cloning and multi-cluster warehouses follow from that architecture.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Key concepts and architecture",
+        "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Micro-partitions",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-micro-partitions"
+      }
+    ]
+  },
+  "google-bigquery": {
+    "description": "BigQuery is a serverless warehouse that scales with slots rather than a cluster you size, stores tables as columnar Capacitor files, and bills on bytes scanned unless you buy capacity. Partitioning, clustering and materialized views are the main levers for keeping scans and cost down.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BigQuery — Introduction",
+        "url": "https://cloud.google.com/bigquery/docs/introduction"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Optimize query performance",
+        "url": "https://cloud.google.com/bigquery/docs/best-practices-performance-overview"
+      }
+    ]
+  },
+  "amazon-redshift": {
+    "description": "Redshift is AWS's MPP warehouse with provisioned clusters or serverless compute, storing data on local disks with RA3 nodes backed by S3. Distribution and sort keys decide how rows are sliced and ordered across nodes, and poor keys force data redistribution that dominates query time.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon Redshift — Management Guide",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon Redshift — System architecture",
+        "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html"
       }
     ]
   },
   "azure-synapse-fabric": {
-    "description": "",
+    "description": "Azure offers Synapse Analytics with dedicated SQL pools and serverless SQL, and Microsoft Fabric, whose warehouse is backed by OneLake and Delta tables. Expect tight Power BI integration; choose between Synapse pools and Fabric based on workload and existing Azure investment.",
     "resources": [
       {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        "kind": "docs",
+        "title": "Microsoft Learn — Fabric data warehouse",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing"
       },
       {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Azure Synapse Analytics?",
+        "url": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is"
       }
     ]
   },
-  "clickhouse-for-real-time-bi": {
-    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+  "architecture-mechanics": {
+    "description": "Analytical warehouses run as shared-nothing clusters: a coordinator plans and dispatches work, worker nodes scan their local slices in parallel, and results merge at the top. Data movement between nodes during joins, called shuffle or broadcast, is often the largest cost in a query plan.",
     "resources": [
       {
-        "kind": "official",
-        "title": "MongoDB Official Documentation",
-        "url": "https://www.mongodb.com/docs/"
+        "kind": "article",
+        "title": "Wikipedia — Shared-nothing architecture",
+        "url": "https://en.wikipedia.org/wiki/Shared-nothing_architecture"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon Redshift — System architecture",
+        "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html"
+      }
+    ]
+  },
+  "separation-of-compute-storage": {
+    "description": "Separating compute from storage lets each scale independently: data sits once in object storage while teams spin warehouses or slots up and down for workloads. The trade-off is that scanning remote storage is slower than local disk, so caching and partition pruning matter for latency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Key concepts and architecture",
+        "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Workload management with slots",
+        "url": "https://cloud.google.com/bigquery/docs/slots"
+      }
+    ]
+  },
+  "columnar-storage-compression": {
+    "description": "Columnar warehouses store each column contiguously and compress it with dictionary, run-length or delta encoding suited to its type. Queries that read a few columns skip the rest, and vectorized scans process compressed values directly, which is why SELECT * is expensive.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Column-oriented DBMS",
+        "url": "https://en.wikipedia.org/wiki/Column-oriented_DBMS"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Micro-partitions",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-micro-partitions"
+      }
+    ]
+  },
+  "virtual-warehouses-auto-scaling": {
+    "description": "Virtual warehouses are independent compute clusters you size, suspend and resume, so one team's heavy load does not slow another's. Multi-cluster warehouses add concurrency by starting extra clusters within min and max limits; each running cluster burns credits, so set auto-suspend aggressively.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Snowflake — Virtual warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — Multi-cluster warehouses",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster"
+      }
+    ]
+  },
+  "materialized-views-caching": {
+    "description": "A materialized view stores a precomputed query result and must be refreshed as base data changes, trading freshness and refresh cost for faster reads. Warehouses also keep result caches for identical queries, so repeated dashboard loads avoid rescanning.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "PostgreSQL — Materialized views",
+        "url": "https://www.postgresql.org/docs/current/rules-materializedviews.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Introduction to materialized views",
+        "url": "https://cloud.google.com/bigquery/docs/materialized-views-intro"
+      }
+    ]
+  },
+  "data-lakes-open-formats": {
+    "description": "A data lake stores raw files in object storage such as S3 or Cloud Storage and applies schema when reading, which allows cheap retention of every data type. Without catalogs, partitioning and ownership, it degrades into an ungoverned data swamp that analysts cannot trust.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data lake",
+        "url": "https://en.wikipedia.org/wiki/Data_lake"
       },
       {
         "kind": "article",
-        "title": "AWS — What is NoSQL?",
-        "url": "https://aws.amazon.com/nosql/"
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
       }
     ]
   },
-  "clustering-keys-micro-partitions": {
-    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+  "lakehouse-formats": {
+    "description": "Lakehouse table formats add a metadata and transaction layer over Parquet files, bringing ACID writes, schema evolution and time travel to object storage. Iceberg, Delta Lake and Hudi each solve concurrent writes and snapshots differently while keeping data readable by many engines.",
     "resources": [
       {
-        "kind": "official",
-        "title": "scikit-learn User Guide",
-        "url": "https://scikit-learn.org/stable/user_guide.html"
+        "kind": "article",
+        "title": "Wikipedia — Data lakehouse",
+        "url": "https://en.wikipedia.org/wiki/Data_lakehouse"
       },
       {
-        "kind": "course",
-        "title": "Google Machine Learning Crash Course (Free)",
-        "url": "https://developers.google.com/machine-learning/crash-course"
+        "kind": "docs",
+        "title": "Databricks — What is a data lakehouse?",
+        "url": "https://docs.databricks.com/en/lakehouse/index.html"
+      }
+    ]
+  },
+  "databricks-lakehouse-platform": {
+    "description": "Databricks combines managed Spark compute, Delta Lake storage, Unity Catalog governance and SQL warehouses in one platform. Notebooks do engineering and models while dashboards and SQL endpoints serve analysts; costs follow cluster size and uptime, so job clusters and autoscaling matter.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Databricks — What is a data lakehouse?",
+        "url": "https://docs.databricks.com/en/lakehouse/index.html"
       },
       {
-        "kind": "course",
-        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
-        "url": "https://www.kaggle.com/learn"
+        "kind": "docs",
+        "title": "Databricks — What is Delta Lake?",
+        "url": "https://docs.databricks.com/en/delta/index.html"
       }
     ]
   },
   "apache-iceberg": {
-    "description": "",
+    "description": "Iceberg tracks tables through a metadata tree of snapshots, manifest lists and manifest files that point at Parquet data files. Hidden partitioning and column statistics let engines like Spark, Trino and BigQuery prune files without user-managed folders, and snapshots enable time travel and rollback.",
     "resources": [
       {
         "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "title": "Apache Iceberg — Documentation",
+        "url": "https://iceberg.apache.org/docs/latest/"
       },
       {
         "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "title": "Apache Iceberg — Table specification",
+        "url": "https://iceberg.apache.org/spec/"
+      }
+    ]
+  },
+  "delta-lake": {
+    "description": "Delta Lake keeps a JSON transaction log, the _delta_log directory, beside Parquet files, recording commits for ACID guarantees, schema enforcement and time travel. MERGE and change data feed support upserts and downstream incrementals; readers must honor the log order, not just the data files.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Delta Lake — Documentation",
+        "url": "https://docs.delta.io/latest/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Databricks — What is Delta Lake?",
+        "url": "https://docs.databricks.com/en/delta/index.html"
       }
     ]
   },
   "apache-hudi": {
-    "description": "",
+    "description": "Hudi targets upsert-heavy lakes with two table types: copy-on-write rewrites Parquet files on update for fast reads, and merge-on-read logs deltas and compacts later for faster writes. Timeline metadata and incremental queries pull changed records into downstream jobs.",
     "resources": [
       {
         "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "title": "Apache Hudi — Overview",
+        "url": "https://hudi.apache.org/docs/overview"
       },
       {
         "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "title": "Apache Hudi — Table types",
+        "url": "https://hudi.apache.org/docs/table_types"
+      }
+    ]
+  },
+  "storage-access": {
+    "description": "Open data architectures separate object storage, a table catalog and elastic query engines, each with its own access control. Plan permissions at bucket, catalog and table level, and note that direct file access bypasses row filters and column masks placed on the catalog layer.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Object storage",
+        "url": "https://en.wikipedia.org/wiki/Object_storage"
+      },
+      {
+        "kind": "docs",
+        "title": "Amazon S3 — User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
       }
     ]
   },
   "amazon-s3-google-cloud-storage": {
-    "description": "",
+    "description": "S3 and Cloud Storage expose flat key namespaces where slashes are only a convention, not directories, so listing with prefixes can be slow at scale. Plan partition paths, lifecycle rules for old data, request pricing and signed URLs for controlled access.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Amazon S3 — User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Cloud Storage — Product overview",
+        "url": "https://cloud.google.com/storage/docs/introduction"
+      }
+    ]
+  },
+  "parquet-orc-columnar-formats": {
+    "description": "Parquet and ORC are columnar file formats with footer metadata for row groups or stripes, column statistics and pushed-down filters. Both are splittable and compress well, and Parquet's nested structure made it the default for lakehouse tables, though many small files hurt planning and scan efficiency.",
     "resources": [
       {
         "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        "title": "Apache Parquet — Documentation",
+        "url": "https://parquet.apache.org/docs/"
       },
       {
         "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
+        "title": "Apache ORC — Documentation",
+        "url": "https://orc.apache.org/docs/"
+      }
+    ]
+  },
+  "external-tables-query-federation": {
+    "description": "External tables query files or operational databases in place without loading them, saving storage and ETL time but relying on statistics and partition layout for pruning. Federation across engines is convenient for joining live sources, yet cross-system transfers and per-query latency can be costly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "BigQuery — External data sources",
+        "url": "https://cloud.google.com/bigquery/docs/external-data-sources"
       },
       {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+        "kind": "docs",
+        "title": "Amazon Athena — Querying external tables",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-external-tables.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Snowflake — External tables",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-external-intro"
       }
     ]
   },
   "data-catalog-integration-aws-glue": {
-    "description": "",
+    "description": "AWS Glue crawlers scan S3, JDBC and streaming sources and write tables, schemas and partitions into the Glue Data Catalog, which Athena, Redshift Spectrum and EMR share. Crawlers can misinfer types or create duplicate partitions on schema drift, so review and version table definitions.",
     "resources": [
       {
-        "kind": "official",
-        "title": "AWS Well-Architected Framework",
-        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
-      },
-      {
-        "kind": "official",
-        "title": "Google Cloud Architecture Framework",
-        "url": "https://cloud.google.com/architecture/framework"
-      },
-      {
-        "kind": "official",
-        "title": "Microsoft Azure Architecture Center",
-        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
-      }
-    ]
-  },
-  "change-data-capture-cdc": {
-    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Apache Kafka Documentation",
-        "url": "https://kafka.apache.org/documentation/"
-      },
-      {
-        "kind": "official",
-        "title": "RabbitMQ Tutorials",
-        "url": "https://www.rabbitmq.com/tutorials"
-      }
-    ]
-  },
-  "automated-documentation-lineage-dags": {
-    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
-    "resources": [
-      {
-        "kind": "course",
-        "title": "Google Technical Writing Courses (Free)",
-        "url": "https://developers.google.com/tech-writing"
-      },
-      {
-        "kind": "article",
-        "title": "Diátaxis — Systematic Technical Documentation",
-        "url": "https://diataxis.fr/"
+        "kind": "docs",
+        "title": "AWS Glue — What is AWS Glue?",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
       },
       {
         "kind": "docs",
-        "title": "Write the Docs — Documentation Guide",
-        "url": "https://www.writethedocs.org/guide/"
+        "title": "AWS Glue — Data Catalog and crawlers",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+      }
+    ]
+  },
+  "data-ingestion-elt-architecture": {
+    "description": "Ingestion moves data from applications, databases, events and files into a warehouse or lake before transformation. Architectures compare batch versus CDC versus streaming, managed connectors versus custom code, and where raw data is kept for reprocessing when logic changes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Extract, transform, load",
+        "url": "https://en.wikipedia.org/wiki/Extract,_transform,_load"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Introduction",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      }
+    ]
+  },
+  "automated-ingestion": {
+    "description": "Automated ingestion uses managed connectors that track source schemas, replication logs and schedules without hand-written scripts. Set sync frequency from freshness needs, monitor schema changes and failures, and make loads idempotent so retries after a break do not duplicate rows.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Airbyte — Core concepts",
+        "url": "https://docs.airbyte.com/using-airbyte/core-concepts/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data pipeline",
+        "url": "https://en.wikipedia.org/wiki/Data_pipeline"
+      }
+    ]
+  },
+  "fivetran": {
+    "description": "Fivetran is a managed ELT service with prebuilt connectors that sync source data into warehouses and handle schema drift and incremental replication automatically. Pricing follows monthly active rows, and transformations are minimal by design, so warehouse-side modeling remains your job.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Fivetran — Documentation",
+        "url": "https://fivetran.com/docs/getting-started"
+      }
+    ]
+  },
+  "airbyte": {
+    "description": "Airbyte is an open-source data integration platform where connectors run as Docker images in sources, destinations and connections. It supports full refresh, incremental and change data capture syncs, and self-hosting gives control at the cost of running and upgrading the platform yourself.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Airbyte — Core concepts",
+        "url": "https://docs.airbyte.com/using-airbyte/core-concepts/"
+      },
+      {
+        "kind": "official",
+        "title": "Airbyte on GitHub",
+        "url": "https://github.com/airbytehq/airbyte"
+      }
+    ]
+  },
+  "stitch-data": {
+    "description": "Stitch, now part of Talend, is a cloud ELT service that replicates SaaS and database sources into warehouses using Singer taps. Choose replication per table, full table, key-based incremental or log-based CDC, and watch row limits and schema changes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Stitch — Documentation",
+        "url": "https://www.stitchdata.com/docs/"
+      }
+    ]
+  },
+  "cloud-pub-sub-streaming-ingest": {
+    "description": "Pub/Sub decouples producers and consumers with topics and subscriptions, delivering at least once and optionally preserving per-key order. Streaming ingestion favors BigQuery subscriptions or Dataflow and Spark consumers, and needs dead-letter topics and idempotent deduplication to handle redelivery.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Google Cloud Pub/Sub — Overview",
+        "url": "https://cloud.google.com/pubsub/docs/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Kafka — Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      }
+    ]
+  },
+  "pipeline-concepts": {
+    "description": "Pipelines are directed acyclic graphs of tasks with dependencies, retries and schedules. Reliability comes from idempotent writes, parameterized backfills, freshness checks and alerting on late or missing data rather than only on crashes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data pipeline",
+        "url": "https://en.wikipedia.org/wiki/Data_pipeline"
+      },
+      {
+        "kind": "docs",
+        "title": "Apache Airflow — Core concepts",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html"
+      }
+    ]
+  },
+  "extract-load-transform-elt-paradigm": {
+    "description": "ELT loads raw data into the warehouse first and transforms it there with SQL, letting one compute engine handle joins, aggregation and history. Compared with pre-load ETL it keeps raw data for reprocessing and uses scalable warehouse compute, but needs discipline to stop raw tables becoming query targets.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Extract, transform, load",
+        "url": "https://en.wikipedia.org/wiki/Extract,_transform,_load"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Introduction",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      }
+    ]
+  },
+  "raw-stage-vs-cleansed-vs-analytics-marts": {
+    "description": "Layered models separate concerns: raw tables mirror sources unchanged, staging cleans, casts and renames one source, intermediate models hold joins and business logic, and marts expose one business process per model. Each layer has a clear consumer, so names and tests tell you where to fix a defect.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt — How we structure our dbt projects",
+        "url": "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Models",
+        "url": "https://docs.getdbt.com/docs/build/models"
+      }
+    ]
+  },
+  "full-refresh-vs-incremental-loads": {
+    "description": "A full refresh rebuilds a table every run, which is simple and self-healing but grows slower and costlier with data volume. Incremental loads process only new or changed rows using a unique key and watermark, and must account for late-arriving updates, deletes and backfills.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Incremental models",
+        "url": "https://docs.getdbt.com/docs/build/incremental-models"
+      }
+    ]
+  },
+  "dbt-data-build-tool-modeling": {
+    "description": "dbt lets analysts write SQL models that reference each other with ref(), compiles them into a dependency graph, and runs tests, documentation and snapshots against the warehouse. Version-controlled SQL plus generated lineage made it the standard transformation workflow for cloud warehouses.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Introduction",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      }
+    ]
+  },
+  "dbt-framework": {
+    "description": "A dbt project contains models, sources, seeds, snapshots, tests and macros, wired through YAML files. Materializations choose whether a model becomes a view, table, incremental table or ephemeral CTE, so configuration matters as much as the SQL.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Models",
+        "url": "https://docs.getdbt.com/docs/build/models"
+      },
+      {
+        "kind": "official",
+        "title": "dbt-core on GitHub",
+        "url": "https://github.com/dbt-labs/dbt-core"
+      }
+    ]
+  },
+  "dbt-core-dbt-cloud": {
+    "description": "dbt Core is the open-source command-line engine you run on your own scheduler, while dbt Cloud adds a managed IDE, job scheduler, CI and environment management. Core keeps costs low and fits existing orchestration; Cloud saves setup effort and hosts managed scheduling, CI and environment features.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Install dbt Core",
+        "url": "https://docs.getdbt.com/docs/core/installation-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — dbt Cloud features",
+        "url": "https://docs.getdbt.com/docs/cloud/about-cloud/dbt-cloud-features"
+      }
+    ]
+  },
+  "jinja-sql-macros": {
+    "description": "dbt models are Jinja templates: ref() resolves dependencies, and {% if %}, {% for %} and macros generate reusable SQL fragments. Macros reduce duplication across similar models, but heavy templating can hide what SQL runs, so inspect compiled output under target/ and keep macros documented.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Jinja and macros",
+        "url": "https://docs.getdbt.com/docs/build/jinja-macros"
+      }
+    ]
+  },
+  "modular-sql-models-staging-int-marts": {
+    "description": "Model layering follows three zones: staging models rename and cast one source, intermediate models join and reshape, and marts serve business questions at a declared grain. Following the pattern keeps lineage readable and stops downstream dashboards depending on raw columns.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt — How we structure our dbt projects",
+        "url": "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Models",
+        "url": "https://docs.getdbt.com/docs/build/models"
+      }
+    ]
+  },
+  "incremental-models-materializations": {
+    "description": "Materializations decide how dbt builds an object: view for cheap logic, table for full rebuilds, incremental for appending or merging new rows, ephemeral for inlined CTEs. Incremental models use is_incremental() with a unique_key and on_schema_change to stay correct.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Incremental models",
+        "url": "https://docs.getdbt.com/docs/build/incremental-models"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Materializations",
+        "url": "https://docs.getdbt.com/docs/build/materializations"
+      }
+    ]
+  },
+  "dbt-snapshots-automated-scd-type-2": {
+    "description": "Snapshots implement SCD Type 2 automatically, writing dbt_valid_from, dbt_valid_to and a current flag whenever a tracked column changes. Choose the timestamp strategy for updated_at columns or the check strategy for sources without one, and keep the unique key stable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Snapshots",
+        "url": "https://docs.getdbt.com/docs/build/snapshots"
+      }
+    ]
+  },
+  "testing-governance": {
+    "description": "dbt governance relies on tests, documentation, exposures and model contracts stored beside the SQL. Tests catch bad data before dashboards read it, exposures map models to downstream reports, and groups with access levels restrict who can select production models.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Tests",
+        "url": "https://docs.getdbt.com/docs/build/tests"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      }
+    ]
+  },
+  "schema-tests-not-null-unique-relationships": {
+    "description": "Generic schema tests such as not_null, unique, accepted_values and relationships are declared in YAML and attach to columns or models. They return failing rows as query results, can be set to warn or error severity, and can store failures in a table for triage.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Data tests reference",
+        "url": "https://docs.getdbt.com/reference/resource-properties/data-tests"
+      }
+    ]
+  },
+  "singular-custom-sql-tests": {
+    "description": "A singular test is a standalone SQL file under tests/ that selects rows violating an assertion; dbt passes when it returns zero rows. They suit cross-model business rules like revenue equalling the sum of line items, and run with the same dbt test command as schema tests.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Data tests",
+        "url": "https://docs.getdbt.com/docs/build/data-tests"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — dbt test command",
+        "url": "https://docs.getdbt.com/reference/commands/test"
+      }
+    ]
+  },
+  "dbt-packages-dbt-utils-codegen": {
+    "description": "Packages add reusable macros and tests from git or the dbt hub through packages.yml. dbt_utils supplies surrogate_key, pivot and generic tests, while codegen scaffolds YAML from warehouse metadata; pin versions and review package changes like any dependency.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Packages",
+        "url": "https://docs.getdbt.com/docs/build/packages"
+      },
+      {
+        "kind": "official",
+        "title": "dbt-utils on GitHub",
+        "url": "https://github.com/dbt-labs/dbt-utils"
+      }
+    ]
+  },
+  "orchestration-via-airflow-or-dagster": {
+    "description": "Orchestrators run dbt on schedule with dependency awareness: Airflow triggers dbt commands as DAG tasks using source freshness sensors, while Dagster models dbt assets and their dependencies in one lineage graph. Pick based on whether dbt is your only pipeline or part of a wider estate.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Apache Airflow — Core concepts",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Dagster — Getting started",
+        "url": "https://docs.dagster.io/getting-started"
+      }
+    ]
+  },
+  "enterprise-bi-tools": {
+    "description": "Enterprise BI platforms pair a governed semantic model with drag-and-drop visuals, scheduled refresh and permissioned sharing. Power BI fits Microsoft-centric estates, Tableau favours visual exploration, and Looker pushes modeling into the warehouse; choose by governance needs, data sources and existing licences.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Business intelligence",
+        "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
       }
     ]
   },
   "microsoft-power-bi": {
-    "description": "",
+    "description": "Power BI combines Desktop authoring with the cloud Service for publishing, scheduling refresh and sharing apps. Models import data by default, with DirectQuery sending queries to the source and Direct Lake reading Delta tables in OneLake; pick per table based on volume and freshness.",
     "resources": [
       {
-        "kind": "roadmap",
-        "title": "Visit Dedicated Power BI Roadmap",
-        "roadmapId": "skill-power-bi"
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI Desktop?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-what-is-desktop"
+      }
+    ]
+  },
+  "power-bi-desktop-service": {
+    "description": "Desktop is where you shape data, write measures and design report pages into a .pbix file; the Service hosts workspaces, supports scheduled refresh through gateways and distributes reports as apps. Model size limits, refresh windows and licence tiers decide whether a large model stays in Import mode.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power BI Desktop?",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-what-is-desktop"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Get started with the Power BI service",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started"
+      }
+    ]
+  },
+  "dax-data-analysis-expressions": {
+    "description": "DAX is Power BI's formula language: calculated columns evaluate row by row at refresh, while measures evaluate at query time in filter context. CALCULATE modifies that filter context and underpins time intelligence, and iterators such as SUMX scan rows, so avoid calling measures per row on large tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — DAX overview",
+        "url": "https://learn.microsoft.com/en-us/dax/dax-overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — CALCULATE function (DAX)",
+        "url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax"
+      }
+    ]
+  },
+  "power-query-m-language": {
+    "description": "Power Query's M language shapes data before it reaches the model: each query is a series of applied steps evaluated lazily and typed explicitly. Query folding pushes steps back to the source, so keeping the first steps foldable is the difference between a fast refresh and a huge download.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Power Query M language specification",
+        "url": "https://learn.microsoft.com/en-us/powerquery-m/"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What is Power Query?",
+        "url": "https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query"
       }
     ]
   },
   "row-level-security-rls-in-power-bi": {
-    "description": "",
+    "description": "Row-level security defines roles with a DAX filter such as [Region] = USERPRINCIPALNAME(), so each viewer sees only their slice of the model. RLS applies to viewers of published reports, not to workspace editors, so test with View as role and enforce it on the underlying dataset as well.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Row-level security (RLS) with Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Row-level security in Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      }
+    ]
+  },
+  "power-bi-dataflows-datamarts": {
+    "description": "Dataflows let teams define reusable Power Query transformations in the Service and land them in OneLake for many datasets to consume. Datamarts offer a managed database with a relational engine, stored procedures and automatic dataset generation, useful for departmental marts without a separate warehouse.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Introduction to dataflows",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-introduction-self-service"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Datamarts overview",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/datamarts/datamarts-overview"
+      }
+    ]
+  },
+  "tableau": {
+    "description": "Tableau is a visual analytics tool built on VizQL, which turns drag-and-drop shelves into queries rather than chart wizards. Workbooks connect live to sources or to extracted hyper files, and Tableau Public hosts shared galleries; performance usually depends on extract design and filter order.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get started with Tableau Desktop",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/gettingstarted_overview.htm"
+      }
+    ]
+  },
+  "tableau-desktop-cloud": {
+    "description": "Tableau Desktop authors workbooks saved as .twb or packaged .twbx and publishes them to Tableau Cloud or Server for governed sharing. Projects and permission levels control access, extract refresh schedules keep data current, and workbook downloads can be locked to protect definitions.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get started with Tableau Desktop",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/gettingstarted_overview.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Publish a workbook",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm"
+      }
+    ]
+  },
+  "lod-expressions-fixed-include-exclude": {
+    "description": "Level of Detail expressions compute at a declared granularity: FIXED ignores most filters in the view, INCLUDE adds a dimension, and EXCLUDE removes one. Because FIXED runs before dimension filters, combining it with a filtered view is a common source of totals that do not match.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Create Level of Detail expressions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm"
+      }
+    ]
+  },
+  "calculated-fields-table-calculations": {
+    "description": "Calculated fields run as row-level or aggregate expressions in the data source, while table calculations run on the returned result using the current viz layout, partitioning and direction. That makes table calcs fast but sensitive to filters and layout; prefer row-level formulas when the number must be reusable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Create calculated fields",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_formulas.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Table calculations",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations.htm"
+      }
+    ]
+  },
+  "tableau-prep-builder": {
+    "description": "Tableau Prep builds data-cleaning flows as ordered steps: input, clean, pivot, join or union, aggregate, then output to a file, database or Tableau source. Flows run on Desktop or through Prep Conductor in Tableau Server and Cloud, and step-level profiles surface data issues early.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Get started with Tableau Prep",
+        "url": "https://help.tableau.com/current/prep/en-us/prep_get_started.htm"
+      }
+    ]
+  },
+  "google-looker": {
+    "description": "Looker is a BI platform whose semantic model, LookML, lives in a git repository and generates SQL against the warehouse at query time. Analysts compose Looks and dashboards from Explores rather than writing joins, which keeps metric logic consistent across the organization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — Introduction to Looker",
+        "url": "https://cloud.google.com/looker/docs/intro"
+      }
+    ]
+  },
+  "lookml-modeling-views-explores-models": {
+    "description": "LookML defines views over tables with dimensions and measures, explores that join them, and models that tie projects and connections together. Projects are edited in an IDE with validation and version control, and reusable extends, refinements and searchable fields keep large models maintainable.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — LookML project files",
+        "url": "https://cloud.google.com/looker/docs/lookml-project-files"
+      },
+      {
+        "kind": "docs",
+        "title": "Looker — LookML terms and concepts",
+        "url": "https://cloud.google.com/looker/docs/lookml-terms-and-concepts"
+      }
+    ]
+  },
+  "liquid-templating-looker-filters": {
+    "description": "Liquid templating adds logic to LookML and dashboards: {% parameter %} injects user input, {% date_start %} and {% date_end %} pick date filters, and {% if %} varies SQL or HTML. It powers flexible derived tables and conditional filters, but unescaped values can create SQL errors or injection risks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — Liquid variable reference",
+        "url": "https://cloud.google.com/looker/docs/liquid-variable-reference"
+      }
+    ]
+  },
+  "looker-dashboards-looks": {
+    "description": "A Look is a saved query with a chosen visualization, and a dashboard arranges tiles from Looks and text in a shared layout. Dashboard filters can be mapped to tiles, and schedules, alerts and downloads let consumers act without reopening Looker.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — Build dashboards",
+        "url": "https://cloud.google.com/looker/docs/building-dashboards"
+      }
+    ]
+  },
+  "looker-content-governance": {
+    "description": "Looker governance spans LookML validation, version control and deployment, folder permissions and access levels, plus content validator checks that flag broken fields after model changes. Because definitions live in code, merge request review is the main control against metric drift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — LookML validation",
+        "url": "https://cloud.google.com/looker/docs/lookml-validation"
+      },
+      {
+        "kind": "docs",
+        "title": "Looker — Access control and permission management",
+        "url": "https://cloud.google.com/looker/docs/access-control-and-permission-management"
+      },
+      {
+        "kind": "docs",
+        "title": "Looker — Version control and deploying changes",
+        "url": "https://cloud.google.com/looker/docs/version-control-and-deploying-changes"
+      }
+    ]
+  },
+  "open-source-code-first-bi": {
+    "description": "Code-first BI keeps dashboards and models as versioned files or SQL, while open-source platforms are self-hosted for cost or data-control reasons. Both reduce licence lock-in but shift reliability, upgrades, authentication and backups onto your team.",
     "resources": [
       {
         "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
+        "title": "Metabase on GitHub",
+        "url": "https://github.com/metabase/metabase"
       },
       {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
+        "kind": "official",
+        "title": "Apache Superset on GitHub",
+        "url": "https://github.com/apache/superset"
+      }
+    ]
+  },
+  "metabase": {
+    "description": "Metabase is an open-source BI tool focused on simple setup: questions via a query builder or native SQL, models for curated tables, dashboards, permissions and embedding. It ships as a JAR, Docker image or managed cloud service, and suits operational teams wanting quick self-serve answers.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Metabase — Documentation",
+        "url": "https://www.metabase.com/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Metabase on GitHub",
+        "url": "https://github.com/metabase/metabase"
       }
     ]
   },
   "apache-superset": {
-    "description": "",
+    "description": "Superset is an open-source BI platform with SQL Lab, a chart builder, dashboards and role-based access. It connects through SQLAlchemy drivers, stores metadata in a database and stays thin on semantic modeling, so curated warehouse or dbt tables usually supply the business logic.",
     "resources": [
       {
-        "kind": "official",
-        "title": "NGINX Beginner's Guide & Docs",
-        "url": "https://nginx.org/en/docs/beginners_guide.html"
+        "kind": "docs",
+        "title": "Apache Superset — Introduction",
+        "url": "https://superset.apache.org/docs/intro"
       },
       {
-        "kind": "docs",
-        "title": "Caddy Official Documentation",
-        "url": "https://caddyserver.com/docs/"
+        "kind": "official",
+        "title": "Apache Superset on GitHub",
+        "url": "https://github.com/apache/superset"
       }
     ]
   },
-  "caching-high-concurrency-apis": {
-    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+  "hex-collaborative-notebooks": {
+    "description": "Hex combines SQL, Python and markdown in collaborative notebook projects that can be published as interactive apps with inputs and filters. Its connection layer lets one project combine warehouse queries, Python dataframes and chart cells, with version history and sharing for review.",
     "resources": [
       {
-        "kind": "official",
-        "title": "Redis Official Documentation",
-        "url": "https://redis.io/docs/latest/"
-      },
-      {
         "kind": "docs",
-        "title": "MDN — HTTP Caching Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+        "title": "Hex — Documentation",
+        "url": "https://learn.hex.tech/docs"
       }
     ]
   },
-  "visual-hierarchy-scanning-f-z-patterns": {
-    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+  "evidence-dev-code-based-bi": {
+    "description": "Evidence is a code-based BI framework where markdown pages mix SQL queries with components, and the build compiles them into a static site. Everything lives in git, charts render from build-time warehouse queries, and deployment is static hosting, which suits engineering teams but limits live ad hoc interaction.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Evidence — Documentation",
+        "url": "https://docs.evidence.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Evidence on GitHub",
+        "url": "https://github.com/evidence-dev/evidence"
+      }
+    ]
+  },
+  "semantic-layers-headless-bi": {
+    "description": "A semantic layer is a headless service or code repository that defines entities, joins and metrics once, then exposes them through APIs or SQL to any BI tool. Headless BI separates metric definitions from dashboards, so a change propagates everywhere instead of being edited in each visualization.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Semantic models",
+        "url": "https://docs.getdbt.com/docs/build/semantic-models"
+      },
+      {
+        "kind": "docs",
+        "title": "Cube — Documentation",
+        "url": "https://cube.dev/docs"
+      }
+    ]
+  },
+  "semantic-layer-concepts": {
+    "description": "Semantic modeling names entities such as customers and orders, dimensions for slicing, measures for aggregation and the joins between them. A query interface resolves those names into SQL, handling fan-out and aggregation rules so tools request metrics rather than raw tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Semantic models",
+        "url": "https://docs.getdbt.com/docs/build/semantic-models"
+      },
+      {
+        "kind": "docs",
+        "title": "Cube — Documentation",
+        "url": "https://cube.dev/docs"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Semantic layer",
+        "url": "https://en.wikipedia.org/wiki/Semantic_layer"
+      }
+    ]
+  },
+  "single-source-of-metric-truth": {
+    "description": "A single source of truth for a metric means one governed definition with a named owner, formula, filters and tests, referenced everywhere it appears. Without it, revenue means three things across finance, sales and executive dashboards, and meetings turn into arguments about whose number is right.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Metrics overview",
+        "url": "https://docs.getdbt.com/docs/build/metrics-overview"
+      }
+    ]
+  },
+  "consistent-kpi-calculation-across-tools": {
+    "description": "Keeping KPIs consistent across tools means defining them in one layer and exposing it through APIs, JDBC or SQL to Power BI, Tableau, spreadsheets and notebooks. Caching and pre-aggregation keep responses fast, and any tool that reimplements the formula locally will drift.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cube — Documentation",
+        "url": "https://cube.dev/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "Lightdash — Documentation",
+        "url": "https://docs.lightdash.com/"
+      }
+    ]
+  },
+  "decoupling-metrics-from-dashboards": {
+    "description": "Decoupling means dashboards become thin views over a metric layer stored in code and reviewed like software. A definition change is made once in the repository, tested, and every consumer picks it up, instead of hunting through dozens of workbook formulas.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — About MetricFlow",
+        "url": "https://docs.getdbt.com/docs/build/about-metricflow"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Metrics overview",
+        "url": "https://docs.getdbt.com/docs/build/metrics-overview"
+      }
+    ]
+  },
+  "modern-semantic-tools": {
+    "description": "Modern semantic tools differ by center of gravity: dbt Semantic Layer compiles metrics in the dbt platform, Cube is an open-source API-first server, Looker models in LookML, and Omni and Lightdash put modeling close to exploration or dbt. Compare them on deployment, API access and how metrics are authored.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Lightdash — Documentation",
+        "url": "https://docs.lightdash.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Omni — Documentation",
+        "url": "https://docs.omni.co/"
+      }
+    ]
+  },
+  "dbt-semantic-layer-metricflow": {
+    "description": "MetricFlow defines semantic models and metrics in YAML beside dbt models, then resolves requests such as revenue by region into SQL with correct joins and aggregations. Queries use MetricFlow syntax or the semantic layer APIs, and the layer can export metrics to BI tools and spreadsheets.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "dbt Docs — About MetricFlow",
+        "url": "https://docs.getdbt.com/docs/build/about-metricflow"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Metrics overview",
+        "url": "https://docs.getdbt.com/docs/build/metrics-overview"
+      }
+    ]
+  },
+  "cube-js-headless-bi": {
+    "description": "Cube is an open-source headless BI server: you describe cubes in JavaScript with measures, dimensions and joins, then query them via REST, GraphQL or SQL. Pre-aggregations cache rollups in the warehouse so dashboards avoid rescanning large fact tables.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Cube — Documentation",
+        "url": "https://cube.dev/docs"
+      }
+    ]
+  },
+  "looker-modeler-bi-engine": {
+    "description": "LookML acts as Looker's semantic layer, while BigQuery BI Engine adds an in-memory acceleration layer that answers dashboard queries without rescanning BigQuery. Modeling in Looker keeps joins and metrics versioned, and BI Engine is configured through BigQuery reservations or project settings.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Looker — LookML project files",
+        "url": "https://cloud.google.com/looker/docs/lookml-project-files"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — BI Engine introduction",
+        "url": "https://cloud.google.com/bigquery/docs/bi-engine-intro"
+      }
+    ]
+  },
+  "omni-lightdash": {
+    "description": "Omni is a BI platform whose spreadsheet-like exploration runs on a modeled semantic layer, letting analysts extend joins and measures from the UI. Lightdash is dbt-native: it reads dbt models and metrics directly and exposes them as explores, so the dbt project is the single modeling source.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Omni — Documentation",
+        "url": "https://docs.omni.co/"
+      },
+      {
+        "kind": "docs",
+        "title": "Lightdash — Documentation",
+        "url": "https://docs.lightdash.com/"
+      }
+    ]
+  },
+  "visual-perception-ux-principles": {
+    "description": "Data visualization works through preattentive processing: position, length, color and motion are decoded before conscious thought, while angles and areas are slower and less precise. Designing for perception means choosing visual channels deliberately and giving every screen a clear reading order.",
     "resources": [
       {
         "kind": "article",
-        "title": "Nielsen Norman Group — UX Articles & Research",
-        "url": "https://www.nngroup.com/articles/"
-      },
-      {
-        "kind": "official",
-        "title": "Figma Learn — Design & Prototyping Guides",
-        "url": "https://help.figma.com/hc/en-us"
+        "title": "Wikipedia — Data visualization",
+        "url": "https://en.wikipedia.org/wiki/Data_visualization"
       },
       {
         "kind": "article",
-        "title": "Laws of UX — Psychology Principles for Designers",
-        "url": "https://lawsofux.com/"
+        "title": "Wikipedia — Visual perception",
+        "url": "https://en.wikipedia.org/wiki/Visual_perception"
       }
     ]
   },
-  "accessible-color-palettes-wcag-color-blind": {
-    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+  "design-fundamentals": {
+    "description": "Dashboard design borrows layout and typography rules: align elements to a grid, use whitespace to separate groups, keep to a couple of fonts, and reserve saturated color for what needs attention. Consistent scales and axis formats matter as much as aesthetics when numbers are compared.",
     "resources": [
       {
-        "kind": "course",
-        "title": "web.dev — Learn Accessibility",
-        "url": "https://web.dev/learn/accessibility"
+        "kind": "article",
+        "title": "Wikipedia — Visual design elements and principles",
+        "url": "https://en.wikipedia.org/wiki/Visual_design_elements_and_principles"
+      }
+    ]
+  },
+  "gestalt-principles-of-grouping": {
+    "description": "Gestalt principles explain how the eye groups marks: proximity, similarity, enclosure, continuity and common region. Dashboards use proximity and spacing to signal that related KPIs belong together, and accidental grouping, such as an even gap between unrelated cards, makes readers misread the layout.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Principles of grouping",
+        "url": "https://en.wikipedia.org/wiki/Principles_of_grouping"
       },
       {
-        "kind": "official",
-        "title": "W3C WAI — Accessibility Fundamentals",
-        "url": "https://www.w3.org/WAI/fundamentals/"
+        "kind": "article",
+        "title": "Nielsen Norman Group — Gestalt proximity",
+        "url": "https://www.nngroup.com/articles/gestalt-proximity/"
+      }
+    ]
+  },
+  "5-second-rule-for-kpi-comprehension": {
+    "description": "The five-second rule asks whether a viewer can state the main takeaway within five seconds of seeing a dashboard. Achieve it with a conclusion-style title, one dominant KPI or chart, and everything else visually subordinate; test it by showing the page briefly and asking what the message was.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — Usability testing 101",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/"
       },
       {
-        "kind": "docs",
-        "title": "MDN — Accessibility Guide",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+        "kind": "article",
+        "title": "Wikipedia — Visual hierarchy",
+        "url": "https://en.wikipedia.org/wiki/Visual_hierarchy"
+      }
+    ]
+  },
+  "reducing-cognitive-load-chartjunk": {
+    "description": "Chartjunk is decoration that competes with data: 3D effects, gradients, heavy gridlines, clip-art and redundant labels. Edward Tufte's data-ink ratio suggests maximizing ink that encodes information; in practice, strip borders and legends where direct labels or clear titles can carry the meaning.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Chartjunk",
+        "url": "https://en.wikipedia.org/wiki/Chartjunk"
+      },
+      {
+        "kind": "article",
+        "title": "Edward Tufte — The Work of Edward Tufte",
+        "url": "https://www.edwardtufte.com/tufte/"
+      }
+    ]
+  },
+  "chart-selection-guide": {
+    "description": "Chart selection starts from the question: trend over time wants a line, comparison across categories wants bars, part-to-whole wants stacked or sorted bars, and relationship wants a scatter. Encode magnitude with position or length before angle, area or color, because people judge those less accurately.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Data-to-Viz — Find the chart for your data",
+        "url": "https://www.data-to-viz.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Data Viz Project — Chart catalogue",
+        "url": "https://datavizproject.com/"
+      }
+    ]
+  },
+  "time-series-trends-line-area": {
+    "description": "Line charts plot a continuous measure against time on the horizontal axis, and area charts fill below the line, which suits stacked totals or volume. Limit series to what the eye can distinguish, start value axes at zero when area is used, and label lines directly instead of relying on long legends.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Line chart",
+        "url": "https://en.wikipedia.org/wiki/Line_chart"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Area chart",
+        "url": "https://en.wikipedia.org/wiki/Area_chart"
+      }
+    ]
+  },
+  "part-to-whole-bar-waterfall-vs-donut": {
+    "description": "For part-to-whole, a sorted bar chart usually beats a pie or donut, which only compare well with a few slices. A waterfall chart explains additive change from opening to closing value, and stacked bars show composition across categories but make middle segments hard to compare.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Pie chart",
+        "url": "https://en.wikipedia.org/wiki/Pie_chart"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Waterfall chart",
+        "url": "https://en.wikipedia.org/wiki/Waterfall_chart"
+      }
+    ]
+  },
+  "distribution-histograms-boxplots": {
+    "description": "Histograms bin a continuous variable and reveal shape, skew and gaps, but bin width changes the story, so try several. Boxplots summarize median, quartiles and outliers with less detail; use them to compare many groups and avoid them when readers need to see individual observations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Histogram",
+        "url": "https://en.wikipedia.org/wiki/Histogram"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Box plot",
+        "url": "https://en.wikipedia.org/wiki/Box_plot"
       }
     ]
   },
   "correlation-scatter-plots-heatmaps": {
-    "description": "",
+    "description": "Scatter plots show the relationship between two measures and expose clusters, non-linearity and outliers that a correlation coefficient hides. Heatmaps fit many pairwise correlations or matrix values into one view, but color limits precision, so label values and remember correlation does not establish causation.",
     "resources": [
       {
-        "kind": "course",
-        "title": "Seeing Theory — Visual Probability & Statistics",
-        "url": "https://seeing-theory.brown.edu/"
+        "kind": "article",
+        "title": "Wikipedia — Scatter plot",
+        "url": "https://en.wikipedia.org/wiki/Scatter_plot"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Heatmap",
+        "url": "https://en.wikipedia.org/wiki/Heatmap"
+      }
+    ]
+  },
+  "geospatial-choropleth-maps": {
+    "description": "Choropleth maps color regions by a value, so normalize to rates or per-capita figures rather than counts that just follow population. Choose sensible class breaks, note that large sparse areas draw more attention than dense ones, and prefer equal-area projections or dot maps for event locations.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Choropleth map",
+        "url": "https://en.wikipedia.org/wiki/Choropleth_map"
+      }
+    ]
+  },
+  "executive-storytelling-interactivity": {
+    "description": "Executive storytelling leads with the recommendation and the evidence that supports it, then offers the next decision, not a tour of every chart prepared. Keep one message per screen, push methodology to an appendix, and phrase titles as conclusions so the story survives when the author is not in the room.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Storytelling with Data — Blog",
+        "url": "https://www.storytellingwithdata.com/blog"
+      }
+    ]
+  },
+  "data-storytelling": {
+    "description": "Data storytelling structures an analysis as context, tension and resolution: the audience, what changed or is at stake, and the action that follows. Annotations, a narrative title and a deliberate sequence of views carry the argument; charts are supporting evidence rather than the story itself.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data storytelling",
+        "url": "https://en.wikipedia.org/wiki/Data_storytelling"
+      }
+    ]
+  },
+  "executive-summary-first-what-why-next": {
+    "description": "An executive summary front-loads the answer: what happened, why it happened, and what to do next, ideally in one sentence with the supporting number. Follow the pyramid principle by grouping evidence beneath the conclusion, so readers who stop after the first line still get the decision.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Executive summary",
+        "url": "https://en.wikipedia.org/wiki/Executive_summary"
+      },
+      {
+        "kind": "article",
+        "title": "Untools — Minto Pyramid",
+        "url": "https://untools.co/minto-pyramid/"
+      }
+    ]
+  },
+  "contextual-benchmarking-targets": {
+    "description": "A number means little without context, so pair each KPI with a target, prior period, rolling average or peer benchmark. Show variance to plan and direction of change, and state which baseline is used, because switching comparison periods mid-conversation is a common way to make results look better.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Benchmarking",
+        "url": "https://en.wikipedia.org/wiki/Benchmarking"
+      }
+    ]
+  },
+  "annotating-anomalies-inflection-points": {
+    "description": "Annotate anomalies with the date, what happened and the expected effect, so future readers do not re-investigate the same spike. Store annotations in a table keyed by metric and date and join them into the dashboard, since notes added to a visualization often disappear on the next refresh.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Change point detection",
+        "url": "https://en.wikipedia.org/wiki/Change_point_detection"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Anomaly detection",
+        "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
+      }
+    ]
+  },
+  "action-oriented-insights-over-raw-metrics": {
+    "description": "An action-oriented insight names the observation, its magnitude, the recommended action, an owner and the expected impact. Rank insights by value at stake, and separate confirmed findings from hypotheses needing more analysis, so readers know what they can act on today.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Decision support system",
+        "url": "https://en.wikipedia.org/wiki/Decision_support_system"
+      }
+    ]
+  },
+  "interactive-experience": {
+    "description": "Interactivity lets users answer follow-up questions through filters, drill paths and tooltips, but it serves exploration; broadcast reports should still work as static exports. Budget performance, keep a meaningful default state so the dashboard tells a story before any click, and show active filters clearly.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Interactive data visualization",
+        "url": "https://en.wikipedia.org/wiki/Interactive_data_visualization"
+      }
+    ]
+  },
+  "drill-down-drill-through-hierarchies": {
+    "description": "Drill-down moves through a hierarchy within one visual, such as year to quarter to month, while drill-through passes the selected context to a separate detail page. Define drill paths in the data model, enable drill-through on the detail page, and limit which fields can be passed so pages stay fast.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Use drillthrough in Power BI reports",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      },
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Actions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/actions.htm"
+      }
+    ]
+  },
+  "cross-filtering-dynamic-highlighting": {
+    "description": "Cross-filtering lets a selection in one visual filter or highlight the others, turning a dashboard into a linked exploration. Set filter direction deliberately, especially across pages and visuals with different grains, and prefer highlight over filter when users need to keep overall context.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Tableau Help — Filter actions",
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/actions_filter.htm"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Slicers in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers"
+      }
+    ]
+  },
+  "dynamic-parameters-scenario-modeling": {
+    "description": "Parameters let viewers change what a report shows without editing it: Power BI field parameters swap measures or dimensions in a visual, and what-if parameters generate a numeric series used in scenario measures. Each extra parameter combination multiplies queries, so test refresh and interaction cost.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Dynamic field parameters",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — What-if parameters",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if"
+      }
+    ]
+  },
+  "automated-anomaly-alerts-push-reports": {
+    "description": "Alerts and subscriptions push a metric to email or a collaboration tool when a threshold is crossed or a schedule fires. Tune thresholds from historical variation and route each alert to an owner, because noisy alerts get muted and a muted alert is the same as no alert.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Set data alerts in the Power BI service",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts"
+      },
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Subscribe to reports in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-report-subscribe"
+      }
+    ]
+  },
+  "mobile-responsive-layouts": {
+    "description": "Mobile report layouts reflow a Power BI report into a portrait phone view where you choose and arrange visuals rather than shrinking the desktop canvas. Put the headline KPI and one trend first, keep touch targets large, and hide dense tables that are unusable on small screens.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Microsoft Learn — Create phone report layouts in Power BI Desktop",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-create-phone-report"
+      }
+    ]
+  },
+  "kpi-frameworks-metrics-trees": {
+    "description": "KPI frameworks and metric trees connect everyday measures to strategy: a handful of top-level outcomes decomposed into drivers that teams can influence. The pattern keeps dashboards from listing dozens of unranked numbers and shows which lever moves which result.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — OKR",
+        "url": "https://en.wikipedia.org/wiki/OKR"
+      }
+    ]
+  },
+  "kpi-frameworks": {
+    "description": "A KPI framework defines what to measure and how: SMART criteria for each indicator, the Balanced Scorecard's financial, customer, internal process and learning perspectives, and leading or lagging classifications. It forces explicit targets and owners so indicators guide decisions instead of decorating reports.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Key performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Key_performance_indicator"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Balanced scorecard",
+        "url": "https://en.wikipedia.org/wiki/Balanced_scorecard"
+      }
+    ]
+  },
+  "north-star-metric-selection": {
+    "description": "A North Star metric captures the core value customers get from the product, such as nights booked or weekly active teams, and predicts long-term revenue. Pair it with guardrail metrics so growth in the headline number does not come at the cost of churn, quality or margin.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Amplitude — What is a North Star Metric?",
+        "url": "https://amplitude.com/blog/north-star-metric"
+      }
+    ]
+  },
+  "okr-alignment-objectives-key-results": {
+    "description": "OKRs pair a qualitative objective with a few measurable key results, reviewed on a regular cadence and often set quarterly. Stretch targets around seventy percent attainment are typical, and OKRs align teams only when they are not tied directly to individual performance reviews.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — OKR",
+        "url": "https://en.wikipedia.org/wiki/OKR"
+      },
+      {
+        "kind": "article",
+        "title": "What Matters — OKRs",
+        "url": "https://www.whatmatters.com/"
+      }
+    ]
+  },
+  "leading-vs-lagging-indicators": {
+    "description": "Lagging indicators confirm results after the fact, such as revenue, churn or incidents, while leading indicators predict them and can still be changed, such as pipeline coverage, activation or backlog age. Dashboards need both: leading measures for steering, lagging measures for proving outcomes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Economic indicator",
+        "url": "https://en.wikipedia.org/wiki/Economic_indicator"
+      }
+    ]
+  },
+  "metric-decomposition-trees": {
+    "description": "Metric decomposition breaks an outcome into multiplicative or additive components, such as revenue equals visitors times conversion times average order value, so changes can be attributed to a driver. Check that components are independent enough to avoid double counting, and align each branch with a team that can act on it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — MECE principle",
+        "url": "https://en.wikipedia.org/wiki/MECE_principle"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      }
+    ]
+  },
+  "core-business-metrics": {
+    "description": "Core business metrics are the standard set every function tracks, such as revenue, margin, retention, acquisition cost and customer satisfaction. Define each once with an owner and formula, and distinguish health metrics from diagnostic ones so the top of the dashboard stays small.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Contribution margin",
+        "url": "https://en.wikipedia.org/wiki/Contribution_margin"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+      }
+    ]
+  },
+  "revenue-metrics-arr-mrr-gmv-arpu": {
+    "description": "Revenue metrics need precise scope: ARR and MRR annualize recurring subscription fees and exclude one-time charges, GMV measures transaction value on marketplaces where revenue is only the take rate, and ARPU divides revenue by the chosen user base. State which user population and period each uses.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Annual recurring revenue",
+        "url": "https://en.wikipedia.org/wiki/Annual_recurring_revenue"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Gross merchandise value",
+        "url": "https://en.wikipedia.org/wiki/Gross_merchandise_value"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Average revenue per user",
+        "url": "https://en.wikipedia.org/wiki/Average_revenue_per_user"
+      }
+    ]
+  },
+  "growth-acquisition-cac-payback-roi": {
+    "description": "Acquisition metrics compare what it costs to win a customer with what that customer returns: CAC as sales and marketing spend divided by new customers, payback months as CAC over monthly gross margin per customer, and lifetime value to CAC ratio. Blended CAC hides channel differences, so split paid and organic.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Customer acquisition cost",
+        "url": "https://en.wikipedia.org/wiki/Customer_acquisition_cost"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Payback period",
+        "url": "https://en.wikipedia.org/wiki/Payback_period"
+      }
+    ]
+  },
+  "engagement-retention-dau-mau-churn-nrr": {
+    "description": "Engagement and retention metrics describe how often customers return and how much value they keep: DAU over MAU as a stickiness ratio, logo versus revenue churn, and net revenue retention including expansion and contraction. Fix the active definition and churn window before comparing cohorts.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Churn rate",
+        "url": "https://en.wikipedia.org/wiki/Churn_rate"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Retention rate",
+        "url": "https://en.wikipedia.org/wiki/Retention_rate"
+      }
+    ]
+  },
+  "operational-efficiency-fulfillment-sla-csat": {
+    "description": "Operational metrics measure whether service is delivered reliably and cheaply: on-time fulfillment against promise, SLA attainment, first response and resolution times, cost per order and CSAT. Report distributions and percentiles as well as averages, because a few severe delays hide behind a healthy mean.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Service-level agreement",
+        "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Customer satisfaction",
+        "url": "https://en.wikipedia.org/wiki/Customer_satisfaction"
+      }
+    ]
+  },
+  "data-governance-quality-management": {
+    "description": "Data governance sets who may define, change, access and trust data: ownership, definitions, catalogs, quality thresholds and security policy. Quality management turns those definitions into measurable checks on freshness, completeness and validity, with an incident process when a check fails.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data governance",
+        "url": "https://en.wikipedia.org/wiki/Data_governance"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data quality",
+        "url": "https://en.wikipedia.org/wiki/Data_quality"
+      }
+    ]
+  },
+  "governance-catalogs": {
+    "description": "Catalogs make data discoverable by indexing datasets, schemas, owners, lineage and usage, so analysts find the right table before creating a duplicate. Their value depends on adoption: automatic metadata harvesting and tie-ins to query tools keep entries current and trusted.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data catalog",
+        "url": "https://en.wikipedia.org/wiki/Data_catalog"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data lineage",
+        "url": "https://en.wikipedia.org/wiki/Data_lineage"
+      }
+    ]
+  },
+  "centralized-data-dictionaries": {
+    "description": "A data dictionary defines each field: business meaning, data type, allowed values, source, owner, PII flag and known caveats. Storing it with the models, such as dbt schema YAML or a catalog glossary, keeps it versioned and visible where analysts write queries.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Wikipedia — Data dictionary",
+        "url": "https://en.wikipedia.org/wiki/Data_dictionary"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt Docs — Documentation",
+        "url": "https://docs.getdbt.com/docs/build/documentation"
+      }
+    ]
+  },
+  "enterprise-data-catalogs-atlan-alation": {
+    "description": "Atlan and Alation are enterprise data catalog and governance platforms that add lineage, business glossaries, ownership and collaboration on top of connectors to warehouses and BI tools. They need a metadata strategy and ongoing stewardship to stay accurate, so treat rollout as a process change, not just a purchase.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Atlan — Documentation",
+        "url": "https://docs.atlan.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "Alation — Documentation",
+        "url": "https://docs.alation.com/"
       }
     ]
   },
   "automated-data-observability-monte-carlo": {
-    "description": "",
+    "description": "Data observability platforms such as Monte Carlo monitor freshness, volume, schema and distribution metrics across pipelines and flag anomalies using historical baselines. Their value comes from routing incidents to the right owner with lineage context and reducing time spent on silent data downtime.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
-      },
-      {
         "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "title": "Monte Carlo — What is data observability?",
+        "url": "https://www.montecarlodata.com/blog-what-is-data-observability/"
       }
     ]
   },
   "data-quality-sla-monitoring": {
-    "description": "",
+    "description": "A data quality SLA states freshness, completeness and accuracy targets for a dataset, such as ready by 7 a.m. with under one percent nulls in key fields. Monitor with automated checks, publish status where consumers see it, and review breaches to fix the pipeline or adjust an unrealistic promise.",
     "resources": [
       {
-        "kind": "official",
-        "title": "OpenTelemetry Documentation",
-        "url": "https://opentelemetry.io/docs/"
-      },
-      {
-        "kind": "official",
-        "title": "Prometheus Official Documentation",
-        "url": "https://prometheus.io/docs/introduction/overview/"
+        "kind": "article",
+        "title": "Wikipedia — Data quality",
+        "url": "https://en.wikipedia.org/wiki/Data_quality"
       },
       {
         "kind": "article",
-        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
-        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        "title": "Wikipedia — Service-level agreement",
+        "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
       }
     ]
   },
-  "role-based-access-control-rbac": {
-    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+  "security-operations": {
+    "description": "Data security and operations cover least-privilege access, single sign-on and provisioning, audit logging, secrets management and environment separation. Practically, define who can see raw versus masked data, review warehouse grants regularly, and alert on unusual export or query volume.",
     "resources": [
       {
-        "kind": "docs",
-        "title": "OAuth 2.0 Simplified (Free Guide)",
-        "url": "https://www.oauth.com/"
-      },
-      {
-        "kind": "docs",
-        "title": "OWASP Authentication Cheat Sheet",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        "kind": "article",
+        "title": "Wikipedia — Data security",
+        "url": "https://en.wikipedia.org/wiki/Data_security"
       },
       {
         "kind": "article",
-        "title": "JWT.io — Introduction to JSON Web Tokens",
-        "url": "https://jwt.io/introduction"
+        "title": "Wikipedia — Access control",
+        "url": "https://en.wikipedia.org/wiki/Access_control"
       }
     ]
   },
   "row-level-security-rls-implementation": {
-    "description": "",
+    "description": "Implementing row-level security means attaching a predicate to tables or semantic models that compares a row's tenant, region or owner key with the querying user's identity. Dynamic mapping tables let roles scale beyond a few groups, and policies add query overhead, so test performance at real data volumes.",
     "resources": [
       {
-        "kind": "official",
-        "title": "PostgreSQL Official Documentation",
-        "url": "https://www.postgresql.org/docs/current/"
-      },
-      {
-        "kind": "course",
-        "title": "PostgreSQL Tutorial (Free)",
-        "url": "https://www.postgresqltutorial.com/"
-      }
-    ]
-  },
-  "version-control-with-git-for-bi-models": {
-    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
-    "resources": [
-      {
-        "kind": "official",
-        "title": "Pro Git Book (Free Official Book)",
-        "url": "https://git-scm.com/book/en/v2"
-      },
-      {
-        "kind": "course",
-        "title": "Learn Git Branching (Interactive)",
-        "url": "https://learngitbranching.js.org/"
+        "kind": "docs",
+        "title": "Snowflake — Row access policies",
+        "url": "https://docs.snowflake.com/en/user-guide/security-row-intro"
       },
       {
         "kind": "docs",
-        "title": "GitHub Docs — Pull Requests & Collaboration",
-        "url": "https://docs.github.com/en/pull-requests"
+        "title": "PostgreSQL — Row security policies",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+      },
+      {
+        "kind": "docs",
+        "title": "BigQuery — Row-level security",
+        "url": "https://cloud.google.com/bigquery/docs/row-level-security-intro"
       }
     ]
   },
-  "ci-cd-deployment-pipelines-for-bi-artifacts": {
-    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+  "pii-masking-compliance-gdpr-ccpa-hipaa": {
+    "description": "PII handling starts with classifying fields and applying masking, hashing or tokenization where full values are unnecessary. Regimes such as GDPR, CCPA and HIPAA add purpose limitation, retention limits, consent and deletion requests, which are hard to honor in append-only or immutable storage unless you plan for them.",
     "resources": [
       {
-        "kind": "official",
-        "title": "GitHub Actions Documentation",
-        "url": "https://docs.github.com/en/actions"
+        "kind": "article",
+        "title": "Wikipedia — Personal data",
+        "url": "https://en.wikipedia.org/wiki/Personal_data"
       },
       {
         "kind": "article",
-        "title": "Martin Fowler — Continuous Integration & Delivery",
-        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        "title": "GDPR.eu — General Data Protection Regulation",
+        "url": "https://gdpr-info.eu/"
+      },
+      {
+        "kind": "article",
+        "title": "Wikipedia — Health Insurance Portability and Accountability Act",
+        "url": "https://en.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act"
       }
     ]
   }

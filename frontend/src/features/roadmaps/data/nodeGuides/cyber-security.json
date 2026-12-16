@@ -8,9 +8,9 @@
         "url": "https://attack.mitre.org/"
       },
       {
-        "kind": "article",
-        "title": "Cloudflare Learning Center — Network Security",
-        "url": "https://www.cloudflare.com/learning/"
+        "kind": "docs",
+        "title": "Suricata Documentation — Intrusion Detection and Prevention",
+        "url": "https://docs.suricata.io/en/latest/"
       }
     ]
   },
