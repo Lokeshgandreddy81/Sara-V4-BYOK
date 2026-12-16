@@ -146,7 +146,7 @@ export function SubagentLifecycleDock({
                 items[items.length - 1]?.focus();
               }
             }}
-            className="absolute bottom-full left-0 z-30 mb-2 grid max-h-[min(270px,70vh)] w-max min-w-[240px] max-w-[min(360px,calc(100vw-56px))] grid-cols-[auto_auto_minmax(0,1fr)_auto] content-start gap-x-2 overflow-y-auto rounded-[10px] border-0 bg-white p-1.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10),0_1px_3px_rgba(0,0,0,0.06)] animate-in fade-in slide-in-from-bottom-1 duration-150 motion-reduce:animate-none"
+            className="absolute bottom-full left-0 z-30 mb-2 grid max-h-[min(270px,70vh)] w-max min-w-[240px] max-w-[min(360px,calc(100vw-56px))] grid-cols-[auto_auto_minmax(0,1fr)_auto] content-start gap-x-2 overflow-y-auto rounded-[10px] border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] p-1.5 shadow-[0_6px_20px_rgba(0,0,0,0.14),0_1px_3px_rgba(0,0,0,0.08)] animate-in fade-in slide-in-from-bottom-1 duration-150 motion-reduce:animate-none"
           >
             {cancelError && (
               <p

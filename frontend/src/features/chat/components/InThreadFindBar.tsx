@@ -33,9 +33,9 @@ export const InThreadFindBar: React.FC<InThreadFindBarProps> = ({
       role="search"
       aria-label="Find in conversation"
       data-testid="in-thread-find-bar"
-      className="absolute right-4 top-24 z-30 flex items-center gap-1 rounded-[10px] border-0 bg-white px-2.5 py-1.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] max-sm:left-3 max-sm:right-3"
+      className="absolute right-4 top-24 z-30 flex items-center gap-1 rounded-[10px] border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,0.14)] max-sm:left-3 max-sm:right-3"
     >
-      <Search size={14} className="shrink-0 text-neutral-400" aria-hidden="true" />
+      <Search size={14} className="shrink-0 text-[var(--text-muted,#808080)]" aria-hidden="true" />
       <input
         ref={inputRef}
         data-testid="in-thread-find-input"
@@ -58,12 +58,12 @@ export const InThreadFindBar: React.FC<InThreadFindBarProps> = ({
         }}
         placeholder="Find in chat…"
         aria-label="Find in conversation"
-        className="w-44 min-w-0 bg-transparent px-1 text-[13px] text-neutral-900 placeholder:text-neutral-400 outline-none border-0 max-sm:w-auto max-sm:flex-1"
+        className="w-44 min-w-0 bg-transparent px-1 text-[13px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] outline-none border-0 max-sm:w-auto max-sm:flex-1"
       />
       {hasQuery && (
         <span
           data-testid="in-thread-find-count"
-          className="shrink-0 px-1 text-[11px] font-mono tabular-nums text-neutral-500"
+          className="shrink-0 px-1 text-[11px] font-mono tabular-nums text-[var(--text-muted,#808080)]"
           aria-live="polite"
           title={
             totalOccurrences > 0
@@ -81,7 +81,7 @@ export const InThreadFindBar: React.FC<InThreadFindBarProps> = ({
         aria-label="Previous match"
         title="Previous match (Shift+Enter)"
         data-testid="in-thread-find-prev"
-        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 disabled:pointer-events-none disabled:opacity-35 cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] disabled:pointer-events-none disabled:opacity-35 cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
       >
         <ChevronUp size={15} aria-hidden="true" />
       </button>
@@ -92,7 +92,7 @@ export const InThreadFindBar: React.FC<InThreadFindBarProps> = ({
         aria-label="Next match"
         title="Next match (Enter)"
         data-testid="in-thread-find-next"
-        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 disabled:pointer-events-none disabled:opacity-35 cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] disabled:pointer-events-none disabled:opacity-35 cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
       >
         <ChevronDown size={15} aria-hidden="true" />
       </button>
@@ -102,7 +102,7 @@ export const InThreadFindBar: React.FC<InThreadFindBarProps> = ({
         aria-label="Close find"
         title="Close (Escape)"
         data-testid="in-thread-find-close"
-        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
       >
         <X size={15} aria-hidden="true" />
       </button>

@@ -3112,14 +3112,14 @@ select:focus-visible,
   position: fixed !important;
   inset: 0 !important;
   z-index: 160 !important;
-  width: 100vw !important;
+  width: auto !important;
   max-width: none !important;
   min-width: 0 !important;
-  height: 100dvh !important;
+  height: auto !important;
   border-left: 0 !important;
   animation: none !important;
   transform: none !important;
-  background: var(--background, #fff);
+  background: var(--surface-base, #ffffff) !important;
 }
 
 .chat-diagram-preview-fullscreen .chat-diagram-preview-viewport {
@@ -3222,6 +3222,48 @@ select:focus-visible,
 
 .chat-diagram-preview [data-preview-related="true"] {
   filter: drop-shadow(0 0 4px rgb(0 71 255 / 35%));
+}
+
+.chat-visual-column svg .cluster rect,
+.chat-diagram-preview svg .cluster rect {
+  fill: var(--surface-raised, rgba(248, 250, 252, 0.5)) !important;
+  fill-opacity: 0.55 !important;
+  stroke: var(--border-weak, #cbd5e1) !important;
+}
+
+.chat-visual-column svg .cluster text,
+.chat-visual-column svg .cluster tspan,
+.chat-visual-column svg .cluster .nodeLabel,
+.chat-diagram-preview svg .cluster text,
+.chat-diagram-preview svg .cluster tspan,
+.chat-diagram-preview svg .cluster .nodeLabel {
+  fill: var(--text-weak, #475569) !important;
+  color: var(--text-weak, #475569) !important;
+}
+
+.chat-visual-column svg .edgeLabel rect,
+.chat-visual-column svg .edgeLabel .labelBkg,
+.chat-visual-column svg rect.labelBkg,
+.chat-diagram-preview svg .edgeLabel rect,
+.chat-diagram-preview svg .edgeLabel .labelBkg,
+.chat-diagram-preview svg rect.labelBkg {
+  fill: var(--surface-base, #ffffff) !important;
+  fill-opacity: 1 !important;
+  stroke: var(--border-weak, #e2e8f0) !important;
+}
+
+.chat-visual-column svg .edgeLabel text,
+.chat-visual-column svg .edgeLabel tspan,
+.chat-visual-column svg .edgeLabel span,
+.chat-visual-column svg .messageText,
+.chat-visual-column svg .labelText,
+.chat-diagram-preview svg .edgeLabel text,
+.chat-diagram-preview svg .edgeLabel tspan,
+.chat-diagram-preview svg .edgeLabel span,
+.chat-diagram-preview svg .messageText,
+.chat-diagram-preview svg .labelText {
+  fill: var(--text-strong, #0f172a) !important;
+  color: var(--text-strong, #0f172a) !important;
 }
 
 .chat-diagram-preview [data-preview-node="true"]:focus-visible,
@@ -3524,7 +3566,7 @@ select:focus-visible,
 }
 
 [data-color-scheme="dark"] .sara-home-wordmark-img {
-  filter: invert(24%);
+  filter: invert(88%);
 }
 
 [data-color-scheme="dark"] .sara-home-wordmark-backing {
@@ -3803,7 +3845,7 @@ select:focus-visible,
 }
 
 [data-color-theme="tokyo-night"] .sara-home-wordmark-img {
-  filter: invert(24%) sepia(22%) saturate(950%) hue-rotate(194deg) brightness(96%) contrast(94%);
+  filter: invert(82%) sepia(18%) saturate(750%) hue-rotate(194deg) brightness(98%) contrast(94%);
 }
 
 [data-color-theme="tokyo-night"] .sara-home-wordmark-backing {
@@ -3859,7 +3901,7 @@ select:focus-visible,
 }
 
 [data-color-theme="solarized-dark"] .sara-home-wordmark-img {
-  filter: invert(26%) sepia(38%) saturate(850%) hue-rotate(155deg) brightness(92%) contrast(94%);
+  filter: invert(82%) sepia(26%) saturate(650%) hue-rotate(155deg) brightness(96%) contrast(94%);
 }
 
 [data-color-theme="solarized-dark"] .sara-home-wordmark-backing {
@@ -3915,7 +3957,7 @@ select:focus-visible,
 }
 
 [data-color-theme="monokai-dimmed"] .sara-home-wordmark-img {
-  filter: invert(26%);
+  filter: invert(86%);
 }
 
 [data-color-theme="monokai-dimmed"] .sara-home-wordmark-backing {
@@ -3965,7 +4007,7 @@ select:focus-visible,
 }
 
 [data-color-theme="monokai"] .sara-home-wordmark-img {
-  filter: invert(26%) sepia(10%) saturate(420%) hue-rotate(25deg) brightness(94%) contrast(94%);
+  filter: invert(86%) sepia(10%) saturate(380%) hue-rotate(25deg) brightness(96%) contrast(94%);
 }
 
 [data-color-theme="monokai"] .sara-home-wordmark-backing {
@@ -4123,7 +4165,7 @@ select:focus-visible,
 }
 
 [data-color-theme="kimbie-dark"] .sara-home-wordmark-img {
-  filter: invert(28%) sepia(24%) saturate(650%) hue-rotate(355deg) brightness(92%) contrast(94%);
+  filter: invert(84%) sepia(20%) saturate(550%) hue-rotate(355deg) brightness(96%) contrast(94%);
 }
 
 [data-color-theme="kimbie-dark"] .sara-home-wordmark-backing {

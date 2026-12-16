@@ -5061,7 +5061,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     </p>
                   </div>
                 ) : (
-                  <div className="mb-2 text-center animate-landing-hero">
+                  <div className="mb-5 text-center animate-landing-hero">
                     <h1
                       aria-label="SARA"
                       className="m-0 flex w-full justify-center leading-none"
@@ -5753,7 +5753,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     </div>
                     <aside
                       aria-label="Diagram preview panel"
-                      className={`chat-diagram-preview absolute inset-0 z-30 flex min-h-0 min-w-0 flex-col bg-white border-l border-neutral-200/80 xl:relative xl:inset-auto xl:z-10 xl:h-full xl:min-w-0 xl:max-w-[min(68%,884px)] xl:shrink-0 ${
+                      className={`chat-diagram-preview absolute inset-0 z-30 flex min-h-0 min-w-0 flex-col bg-[var(--surface-base,#ffffff)] border-l border-[var(--border-weak,rgba(0,0,0,0.08))] xl:relative xl:inset-auto xl:z-10 xl:h-full xl:min-w-0 xl:max-w-[min(68%,884px)] xl:shrink-0 ${
                         diagramPreviewFullscreen
                           ? "chat-diagram-preview-fullscreen"
                           : "animate-in slide-in-from-right-2 duration-200"
@@ -5761,10 +5761,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     >
                       <header className="flex min-h-16 shrink-0 items-center gap-4 px-5 sm:px-6">
                         <div className="min-w-0 flex-1">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted,#808080)]">
                             Preview
                           </p>
-                          <h2 className="mt-0.5 truncate font-serif text-[16px] font-normal tracking-tight text-neutral-900">
+                          <h2 className="mt-0.5 truncate font-serif text-[16px] font-normal tracking-tight text-[var(--text-strong,#161616)]">
                             {diagramPreview.title}
                           </h2>
                         </div>
@@ -5778,12 +5778,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                               );
                             }}
                             aria-label="Zoom out"
-                            className="grid size-8 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            className="grid size-8 place-items-center rounded-full text-[var(--text-muted,#808080)] transition hover:bg-[var(--surface-inset,#f5f5f5)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
                           >
                             <ZoomOut size={16} />
                           </button>
                           <span
-                            className="w-10 text-center text-[11px] tabular-nums text-neutral-500"
+                            className="w-10 text-center text-[11px] tabular-nums text-[var(--text-muted,#808080)]"
                             aria-live="polite"
                           >
                             {Math.round(diagramPreviewZoom * 100)}%
@@ -5797,7 +5797,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                               );
                             }}
                             aria-label="Zoom in"
-                            className="grid size-8 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            className="grid size-8 place-items-center rounded-full text-[var(--text-muted,#808080)] transition hover:bg-[var(--surface-inset,#f5f5f5)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
                           >
                             <ZoomIn size={16} />
                           </button>
@@ -5806,7 +5806,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             onClick={fitPreviewToView}
                             aria-label="Fit diagram to preview"
                             title="Fit diagram"
-                            className="grid size-8 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            className="grid size-8 place-items-center rounded-full text-[var(--text-muted,#808080)] transition hover:bg-[var(--surface-inset,#f5f5f5)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
                           >
                             <RotateCcw size={15} />
                           </button>
@@ -5818,7 +5818,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                                 ? "Exit fullscreen preview"
                                 : "Expand preview fullscreen"
                             }
-                            className="grid size-8 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            className="grid size-8 place-items-center rounded-full text-[var(--text-muted,#808080)] transition hover:bg-[var(--surface-inset,#f5f5f5)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
                           >
                             {diagramPreviewFullscreen ? (
                               <Minimize2 size={15} />
@@ -5831,7 +5831,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           type="button"
                           onClick={closeDiagramPreview}
                           aria-label="Close diagram preview"
-                          className="grid size-9 shrink-0 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                          className="grid size-9 shrink-0 place-items-center rounded-full text-[var(--text-muted,#808080)] transition hover:bg-[var(--surface-inset,#f5f5f5)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
                         >
                           <X size={17} />
                         </button>

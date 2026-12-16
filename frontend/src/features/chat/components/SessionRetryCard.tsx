@@ -34,7 +34,7 @@ export const SessionRetryCard: React.FC<SessionRetryCardProps> = ({ retry, onCan
     <div
       role="status"
       aria-live="polite"
-      className="mt-2 flex items-start justify-between gap-3 rounded-[10px] bg-white px-3.5 py-2.5 text-[13px] text-[var(--text-strong,#161616)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_1px_2px_-1px_rgba(0,0,0,0.08)]"
+      className="mt-2 flex items-start justify-between gap-3 rounded-[10px] border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5 text-[13px] text-[var(--text-strong,#161616)] shadow-[0_1px_2px_-1px_rgba(0,0,0,0.08)]"
     >
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
         <AlertTriangle
