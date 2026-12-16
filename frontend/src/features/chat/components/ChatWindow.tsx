@@ -1979,7 +1979,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [inspectedSubagents]
   );
   const getAgentPreviewWidthBounds = useCallback(() => {
-    const width = previewSplitRef.current?.getBoundingClientRect().width ?? window.innerWidth;
+    const width =
+      previewSplitRef.current?.getBoundingClientRect().width ??
+      chatPreviewMainRef.current?.closest("main")?.getBoundingClientRect().width ??
+      window.innerWidth;
     return calculateAgentPreviewWidthBounds(width);
   }, []);
   const handleAgentPreviewResizeStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
@@ -1987,7 +1990,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     const handle = event.currentTarget;
     const pointerId = event.pointerId;
     handle.setPointerCapture(pointerId);
-    const bounds = previewSplitRef.current?.getBoundingClientRect();
+    const bounds = (previewSplitRef.current ?? handle.closest("main"))?.getBoundingClientRect();
     if (!bounds) return;
     const resize = (moveEvent: PointerEvent) => {
       const { min, max } = calculateAgentPreviewWidthBounds(bounds.width);

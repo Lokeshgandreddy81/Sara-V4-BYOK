@@ -2997,7 +2997,7 @@ select:focus-visible,
   }
 
   .has-agent-preview > .chat-main-header {
-    width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 52%)));
+    width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 70%)));
   }
 
   .agent-preview-resizer {
@@ -3005,7 +3005,7 @@ select:focus-visible,
   }
 
   .has-agent-preview > .chat-empty-main {
-    width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 52%)));
+    width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 70%)));
     flex: 1 1 0%;
     min-height: 0;
     justify-content: flex-end;
@@ -3017,7 +3017,7 @@ select:focus-visible,
   }
 
   .chat-preview-split.has-agent-preview .chat-preview-main {
-    width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 52%)));
+    width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 70%)));
     flex: 0 0 auto;
   }
 
@@ -3034,7 +3034,7 @@ select:focus-visible,
     position: absolute;
     inset: 0 0 0 auto;
     z-index: 35;
-    width: var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 52%));
+    width: var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 70%));
     min-width: min(20rem, 40%);
   }
 
