@@ -1445,7 +1445,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                     data-navigation-highlight={isNavigationHighlight ? "true" : undefined}
                     data-find-match={isFindMatch ? "true" : undefined}
                     data-find-active={isActiveFind ? "true" : undefined}
-                    className={`scroll-mt-16 group/assistant flex items-start w-full max-w-full ${!message.isStreaming && !isActiveFind && !isNavigationHighlight && openRefineMissId !== message.id && openMoreMenuId !== message.id ? "[content-visibility:auto] [contain-intrinsic-size:auto_180px]" : ""} ${highlightClass}`}
+                    className={`scroll-mt-16 group/assistant flex items-start w-full max-w-full ${!message.isStreaming && message.id !== lastAssistantMessageId && !message.content.includes("|") && !message.content.includes("```") && !isActiveFind && !isNavigationHighlight && openRefineMissId !== message.id && openMoreMenuId !== message.id ? "[content-visibility:auto] [contain-intrinsic-size:auto_180px]" : ""} ${highlightClass}`}
                   >
                     <div className="min-w-0 flex-1">
                       {((isThinkingOnThisResponse &&
