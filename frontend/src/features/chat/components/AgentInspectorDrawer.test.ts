@@ -787,3 +787,34 @@ test("the focus variant drops its own back button and splits the work from its c
   assert.match(panel, /aria-label="Close Auth review"/);
   assert.doesNotMatch(panel, /agent-focus-main|Agent context/);
 });
+
+test("an agent that is still due never says it returned nothing, and a paused one keeps its clock", () => {
+  const startedAt = Date.now() - 65_000;
+  const render = (status: ChatSwarmState["agents"][number]["status"]) => {
+    const agent = {
+      id: "writer",
+      name: "Schema migration",
+      role: "Implementer",
+      objective: "Write the sessions migration",
+      status,
+      startedAt,
+    };
+    const swarm: ChatSwarmState = {
+      swarmId: "swarm-due",
+      goal: "Ship",
+      phase: "deliberating",
+      agents: [agent],
+      messages: [],
+      toolEvents: [],
+    };
+    return renderToStaticMarkup(
+      createElement(AgentInspectorDrawer, { swarm, agent, onClose: () => {}, embedded: true })
+    );
+  };
+
+  for (const status of ["queued", "running", "waiting_approval"] as const) {
+    assert.doesNotMatch(render(status), /No answer was returned/, status);
+  }
+  assert.match(render("completed"), /No answer was returned/);
+  assert.match(render("waiting_approval"), /data-testid="agent-thinking-timer"[^>]*>1m 05s</);
+});

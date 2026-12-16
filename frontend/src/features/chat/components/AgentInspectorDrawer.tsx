@@ -293,7 +293,7 @@ export function AgentInspectorDrawer({
       : (swarm.agents.find((item) => item.id === agentRef || item.name === agentRef)?.name ??
         agentRef);
   const elapsedMs =
-    agent.status === "running"
+    agent.status === "running" || agent.status === "waiting_approval"
       ? typeof agent.startedAt === "number"
         ? Math.max(0, now - agent.startedAt)
         : null
@@ -400,7 +400,8 @@ export function AgentInspectorDrawer({
   }, [agent.id, embedded, isMobileModal, onClose, onSelectAgent, swarm.agents]);
 
   useEffect(() => {
-    if (agent.status !== "running" || typeof agent.startedAt !== "number") return;
+    const ticking = agent.status === "running" || agent.status === "waiting_approval";
+    if (!ticking || typeof agent.startedAt !== "number") return;
     const elapsedAtMount = Math.max(0, Date.now() - agent.startedAt);
     const monotonicStart = performance.now();
     setNow(agent.startedAt + elapsedAtMount);
@@ -581,7 +582,8 @@ export function AgentInspectorDrawer({
               showSpeechPlayback={false}
             />
           </div>
-        ) : agent.status === "running" ? null : (
+        ) : isLiveSubagentStatus(agent.status) ? null : (
+          // Only a finished agent can have "returned" nothing; a queued or paused one is still due.
           <p className="text-sm text-neutral-500">No answer was returned.</p>
         )}
       </section>
@@ -1026,7 +1028,7 @@ export function AgentInspectorDrawer({
             <aside
               aria-label="Agent context"
               data-testid="agent-focus-context"
-              className="min-w-0 space-y-4 lg:border-l lg:border-[var(--border-weak,rgba(0,0,0,0.08))] lg:pl-8"
+              className="min-w-0 space-y-4 empty:hidden lg:border-l lg:border-[var(--border-weak,rgba(0,0,0,0.08))] lg:pl-8"
             >
               {lineageSection}
               {notesSection}

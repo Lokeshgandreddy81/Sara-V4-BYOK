@@ -31,7 +31,7 @@ export function AgentFocusHeader({
   return (
     <div
       data-testid="agent-focus-header"
-      className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-2 sm:px-3"
+      className="flex min-h-11 shrink-0 items-center gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-2 sm:px-3"
     >
       <button
         type="button"
@@ -71,17 +71,27 @@ export function AgentFocusHeader({
               data-agent-status={agent.status}
               title={agent.currentAction ? `${agent.name} · ${agent.currentAction}` : agent.name}
               onClick={() => onSelectAgent(agent.id)}
-              className={`inline-flex h-7 max-w-[12rem] shrink-0 items-center gap-1.5 rounded-full border-0 px-2.5 text-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] cursor-pointer ${
+              // The pill is drawn on the inner span: phones give every button a 46px touch target,
+              // which would otherwise stretch the pill into an oval taller than the bar.
+              className={`group/tab inline-flex max-w-[12rem] shrink-0 items-center rounded-full border-0 bg-transparent p-0 text-[12px] focus-visible:outline-none cursor-pointer ${
                 selected
-                  ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
-                  : "bg-transparent font-[440] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                  ? "font-medium text-[var(--text-strong,#161616)]"
+                  : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
               }`}
             >
               <span
-                aria-hidden="true"
-                className={`h-1.5 w-1.5 shrink-0 rounded-full ${subagentStatusDotClass(agent.status)}`}
-              />
-              <span className="min-w-0 truncate">{agent.name}</span>
+                className={`inline-flex h-7 min-w-0 items-center gap-1.5 rounded-full px-2.5 transition-colors group-focus-visible/tab:ring-2 group-focus-visible/tab:ring-[var(--theme-focus-ring,#7698fd)] ${
+                  selected
+                    ? "bg-[var(--surface-inset,#f2f2f2)]"
+                    : "group-hover/tab:bg-[var(--surface-raised,#fafafa)]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${subagentStatusDotClass(agent.status)}`}
+                />
+                <span className="min-w-0 truncate">{agent.name}</span>
+              </span>
             </button>
           );
         })}
