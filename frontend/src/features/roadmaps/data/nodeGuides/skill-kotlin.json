@@ -1,0 +1,2542 @@
+{
+  "introduction-to-kotlin": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "collection-specific-operations": {
+    "description": "Within Kotlin, Collection-specific Operations belongs to the Introduction to Kotlin area. Learn how Collection-specific Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "language-basics": {
+    "description": "Within Kotlin, Language Basics belongs to the Introduction to Kotlin area. Learn how Language Basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "setting-up-the-environment": {
+    "description": "Within Kotlin, Setting up the Environment belongs to the Introduction to Kotlin area. Learn how Setting up the Environment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "type-checks-casts": {
+    "description": "Within Kotlin, Type Checks & Casts belongs to the Introduction to Kotlin area. Learn how Type Checks & Casts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "type-inference": {
+    "description": "Within Kotlin, Type Inference belongs to the Introduction to Kotlin area. Learn how Type Inference works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Within Kotlin, Related Roadmaps belongs to the Introduction to Kotlin area. Learn how Related Roadmaps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "history-of-kotlin": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "why-use-kotlin": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "java-interoperability": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "basic-types": {
+    "description": "Within Kotlin, Basic Types belongs to the Introduction to Kotlin area. Learn how Basic Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "code-organization": {
+    "description": "Within Kotlin, Code Organization belongs to the Phase 1 — Introduction to Kotlin area. Learn how Code Organization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "val-vs-var": {
+    "description": "Within Kotlin, val vs var belongs to the Code Organization area. Learn how val vs var works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "integers": {
+    "description": "Within Kotlin, Integers belongs to the Code Organization area. Learn how Integers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "floats": {
+    "description": "Within Kotlin, Floats belongs to the Code Organization area. Learn how Floats works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "unsigned-integers": {
+    "description": "Within Kotlin, Unsigned Integers belongs to the Code Organization area. Learn how Unsigned Integers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "characters": {
+    "description": "Within Kotlin, Characters belongs to the Code Organization area. Learn how Characters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "strings": {
+    "description": "Within Kotlin, Strings belongs to the Code Organization area. Learn how Strings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "booleans": {
+    "description": "Within Kotlin, Booleans belongs to the Code Organization area. Learn how Booleans works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "arrays": {
+    "description": "Within Kotlin, Arrays belongs to the Code Organization area. Learn how Arrays works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "main-function": {
+    "description": "Within Kotlin, main Function belongs to the Phase 1 — Introduction to Kotlin area. Learn how main Function works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "variables": {
+    "description": "Within Kotlin, Variables belongs to the Phase 1 — Introduction to Kotlin area. Learn how Variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "data-types": {
+    "description": "Within Kotlin, Data types belongs to the Variables area. Learn how Data types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "lists": {
+    "description": "Within Kotlin, Lists belongs to the Variables area. Learn how Lists works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "sets": {
+    "description": "Within Kotlin, Sets belongs to the Variables area. Learn how Sets works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "maps": {
+    "description": "Within Kotlin, Maps belongs to the Variables area. Learn how Maps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "comments": {
+    "description": "Within Kotlin, Comments belongs to the Data types area. Learn how Comments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "print-println": {
+    "description": "Within Kotlin, print & println belongs to the Comments area. Learn how print & println works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "string-templates": {
+    "description": "Within Kotlin, String Templates belongs to the Comments area. Learn how String Templates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "collections": {
+    "description": "Within Kotlin, Collections belongs to the Comments area. Learn how Collections works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "read-only-vs-mutable": {
+    "description": "Within Kotlin, read-only vs mutable belongs to the Comments area. Learn how read-only vs mutable works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "iterators": {
+    "description": "Within Kotlin, Iterators belongs to the Comments area. Learn how Iterators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "label-loops": {
+    "description": "Within Kotlin, Label Loops belongs to the Collections area. Learn how Label Loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "ranges": {
+    "description": "Within Kotlin, Ranges belongs to the Phase 1 — Introduction to Kotlin area. Learn how Ranges works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "break-continue": {
+    "description": "Within Kotlin, break & continue belongs to the Ranges area. Learn how break & continue works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "progressions": {
+    "description": "Within Kotlin, Progressions belongs to the Phase 1 — Introduction to Kotlin area. Learn how Progressions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "if": {
+    "description": "Within Kotlin, if belongs to the Progressions area. Learn how if works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "when": {
+    "description": "Within Kotlin, when belongs to the Progressions area. Learn how when works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "for": {
+    "description": "Within Kotlin, for belongs to the Progressions area. Learn how for works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "while": {
+    "description": "Within Kotlin, while belongs to the Progressions area. Learn how while works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "printing-data": {
+    "description": "Within Kotlin, Printing data belongs to the Phase 1 — Introduction to Kotlin area. Learn how Printing data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Within Kotlin, Control Flow belongs to the Printing data area. Learn how Control Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "sequences": {
+    "description": "Within Kotlin, Sequences belongs to the Phase 1 — Introduction to Kotlin area. Learn how Sequences works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "conditional-expressions": {
+    "description": "Within Kotlin, Conditional Expressions belongs to the Phase 1 — Introduction to Kotlin area. Learn how Conditional Expressions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "parameters": {
+    "description": "Within Kotlin, parameters belongs to the Conditional Expressions area. Learn how parameters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "throwing-exceptions": {
+    "description": "Within Kotlin, Throwing Exceptions belongs to the Conditional Expressions area. Learn how Throwing Exceptions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "loops": {
+    "description": "Within Kotlin, Loops belongs to the Conditional Expressions area. Learn how Loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "exceptions": {
+    "description": "Within Kotlin, Exceptions belongs to the Loops area. Learn how Exceptions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "functions": {
+    "description": "Within Kotlin, Functions belongs to the Phase 2 — Functions area. Learn how Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "return": {
+    "description": "Within Kotlin, return belongs to the Functions area. Learn how return works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "varargs": {
+    "description": "Within Kotlin, varargs belongs to the Functions area. Learn how varargs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "standard-functions": {
+    "description": "Within Kotlin, Standard functions belongs to the Functions area. Learn how Standard functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "catching-exceptions": {
+    "description": "Within Kotlin, Catching Exceptions belongs to the Functions area. Learn how Catching Exceptions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "higher-order-functions": {
+    "description": "Within Kotlin, Higher-order Functions﻿ belongs to the Standard functions area. Learn how Higher-order Functions﻿ works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "lambda-functions": {
+    "description": "Within Kotlin, Lambda Functions belongs to the Standard functions area. Learn how Lambda Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "local-functions": {
+    "description": "Within Kotlin, Local Functions belongs to the Phase 2 — Functions area. Learn how Local Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "transformations": {
+    "description": "Within Kotlin, Transformations belongs to the Local Functions area. Learn how Transformations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "anonymous-functions": {
+    "description": "Within Kotlin, Anonymous Functions belongs to the Local Functions area. Learn how Anonymous Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "member-functions": {
+    "description": "Within Kotlin, Member Functions belongs to the Phase 2 — Functions area. Learn how Member Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "filtering": {
+    "description": "Within Kotlin, Filtering belongs to the Member Functions area. Learn how Filtering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "tail-recursive-functions": {
+    "description": "Within Kotlin, Tail-recursive Functions belongs to the Phase 2 — Functions area. Learn how Tail-recursive Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "plus-minus-operators": {
+    "description": "Within Kotlin, plus & minus Operators belongs to the Tail-recursive Functions area. Learn how plus & minus Operators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "function-types": {
+    "description": "Within Kotlin, Function Types belongs to the Phase 2 — Functions area. Learn how Function Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "grouping": {
+    "description": "Within Kotlin, Grouping belongs to the Function Types area. Learn how Grouping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "classes-objects": {
+    "description": "Within Kotlin, Classes & Objects belongs to the Function Types area. Learn how Classes & Objects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "extension-functions": {
+    "description": "Within Kotlin, Extension Functions belongs to the Phase 2 — Functions area. Learn how Extension Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "retrieving-collection-parts": {
+    "description": "Within Kotlin, Retrieving Collection Parts belongs to the Extension Functions area. Learn how Retrieving Collection Parts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "collection-operations": {
+    "description": "Within Kotlin, Collection Operations belongs to the Extension Functions area. Learn how Collection Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "retrieving-single-elements": {
+    "description": "Within Kotlin, Retrieving single elements belongs to the Collection Operations area. Learn how Retrieving single elements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "ordering": {
+    "description": "Within Kotlin, Ordering belongs to the Collection Operations area. Learn how Ordering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "aggregate-operations": {
+    "description": "Within Kotlin, Aggregate Operations belongs to the Collection Operations area. Learn how Aggregate Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "defining-classess": {
+    "description": "Within Kotlin, Defining Classess belongs to the Phase 2 — Functions area. Learn how Defining Classess works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "properties": {
+    "description": "Within Kotlin, Properties belongs to the Defining Classess area. Learn how Properties works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "constructors": {
+    "description": "Within Kotlin, Constructors belongs to the Defining Classess area. Learn how Constructors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "what-is-null-safety": {
+    "description": "Within Kotlin, What is Null Safety? belongs to the Defining Classess area. Learn how What is Null Safety? works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "nested-inner-classes": {
+    "description": "Within Kotlin, Nested & Inner Classes belongs to the Defining Classess area. Learn how Nested & Inner Classes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "nullable-vs-non-nullable": {
+    "description": "Within Kotlin, Nullable vs Non-nullable belongs to the Defining Classess area. Learn how Nullable vs Non-nullable works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "object-declarations": {
+    "description": "Within Kotlin, Object Declarations belongs to the Defining Classess area. Learn how Object Declarations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "methods": {
+    "description": "Within Kotlin, Methods belongs to the Defining Classess area. Learn how Methods works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "creating-instances": {
+    "description": "Within Kotlin, Creating Instances belongs to the Phase 2 — Functions area. Learn how Creating Instances works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "nullability-check-operators": {
+    "description": "Within Kotlin, Nullability Check Operators belongs to the Creating Instances area. Learn how Nullability Check Operators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "class-members": {
+    "description": "Within Kotlin, Class Members belongs to the Phase 2 — Functions area. Learn how Class Members works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "safe-casts": {
+    "description": "Within Kotlin, Safe Casts belongs to the Class Members area. Learn how Safe Casts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "visibility-modifiers": {
+    "description": "Within Kotlin, Visibility Modifiers belongs to the Phase 2 — Functions area. Learn how Visibility Modifiers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "more-on-classes-objects": {
+    "description": "Within Kotlin, More on Classes & Objects belongs to the Visibility Modifiers area. Learn how More on Classes & Objects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "abstract-class": {
+    "description": "Within Kotlin, Abstract Class belongs to the Visibility Modifiers area. Learn how Abstract Class works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "interfaces": {
+    "description": "Within Kotlin, Interfaces belongs to the Visibility Modifiers area. Learn how Interfaces works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "null-safety": {
+    "description": "Within Kotlin, Null Safety belongs to the Phase 3 — Null Safety area. Learn how Null Safety works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "async-programming": {
+    "description": "Within Kotlin, Async Programming belongs to the Null Safety area. Learn how Async Programming works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "property-delegates": {
+    "description": "Within Kotlin, Property Delegates belongs to the Phase 3 — Null Safety area. Learn how Property Delegates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "data-classes": {
+    "description": "Within Kotlin, Data Classes belongs to the Property Delegates area. Learn how Data Classes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "sealed-class": {
+    "description": "Within Kotlin, Sealed Class belongs to the Property Delegates area. Learn how Sealed Class works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "coroutines": {
+    "description": "Within Kotlin, Coroutines belongs to the Async Programming area. Learn how Coroutines works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "enum-class": {
+    "description": "Within Kotlin, Enum Class belongs to the Async Programming area. Learn how Enum Class works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "inline-class": {
+    "description": "Within Kotlin, Inline Class belongs to the Async Programming area. Learn how Inline Class works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "class-generics": {
+    "description": "Within Kotlin, Class Generics belongs to the Async Programming area. Learn how Class Generics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "type-aliases": {
+    "description": "Within Kotlin, Type Aliases belongs to the Async Programming area. Learn how Type Aliases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "coroutines-behavior": {
+    "description": "Within Kotlin, Coroutines Behavior belongs to the Phase 3 — Null Safety area. Learn how Coroutines Behavior works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "test-library": {
+    "description": "Within Kotlin, Test Library belongs to the Coroutines Behavior area. Learn how Test Library works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "asynchronous-flow": {
+    "description": "Within Kotlin, Asynchronous Flow belongs to the Phase 3 — Null Safety area. Learn how Asynchronous Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "packages-ecosystem": {
+    "description": "Within Kotlin, Packages & Ecosystem belongs to the Phase 3 — Null Safety area. Learn how Packages & Ecosystem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "serialization": {
+    "description": "Within Kotlin, Serialization belongs to the Packages & Ecosystem area. Learn how Serialization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "understanding-packages": {
+    "description": "Within Kotlin, Understanding Packages belongs to the Packages & Ecosystem area. Learn how Understanding Packages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "default-imports": {
+    "description": "Within Kotlin, Default Imports belongs to the Packages & Ecosystem area. Learn how Default Imports works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "importing-packages": {
+    "description": "Within Kotlin, Importing Packages belongs to the Packages & Ecosystem area. Learn how Importing Packages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "coroutines-best-practices": {
+    "description": "Within Kotlin, Coroutines Best practices belongs to the Phase 3 — Null Safety area. Learn how Coroutines Best practices works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kdoc": {
+    "description": "Within Kotlin, KDoc belongs to the Coroutines Best practices area. Learn how KDoc works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-libraries": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "i-o-library": {
+    "description": "Within Kotlin, I/O Library belongs to the Kotlin Libraries area. Learn how I/O Library works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "date-time": {
+    "description": "Within Kotlin, Date & Time belongs to the Kotlin Libraries area. Learn how Date & Time works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "documentation": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "opt-in-requirements": {
+    "description": "Within Kotlin, Opt-in Requirements belongs to the Kotlin Libraries area. Learn how Opt-in Requirements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "dokka": {
+    "description": "Within Kotlin, Dokka belongs to the Kotlin Libraries area. Learn how Dokka works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "teamcity": {
+    "description": "Within Kotlin, TeamCity belongs to the Kotlin Libraries area. Learn how TeamCity works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "standard-library": {
+    "description": "Within Kotlin, Standard Library belongs to the Phase 3 — Null Safety area. Learn how Standard Library works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "jvm-metadata": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "gradle-pluggins": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "gradle": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "build-tools": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "maven": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "build-tool-api": {
+    "description": "Within Kotlin, Build Tool API belongs to the Build Tools area. Learn how Build Tool API works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "creating-files": {
+    "description": "Within Kotlin, Creating Files belongs to the Build Tools area. Learn how Creating Files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "writing-reading-files": {
+    "description": "Within Kotlin, Writing & Reading Files belongs to the Build Tools area. Learn how Writing & Reading Files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "ci-cd-tools": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "ides": {
+    "description": "Within Kotlin, IDEs belongs to the CI/CD Tools area. Learn how IDEs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "i-o": {
+    "description": "Within Kotlin, I/O belongs to the Phase 3 — Null Safety area. Learn how I/O works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "buffered-streams": {
+    "description": "Within Kotlin, Buffered Streams belongs to the I/O area. Learn how Buffered Streams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-platforms": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "intellij-idea": {
+    "description": "Within Kotlin, IntelliJ IDEA belongs to the I/O area. Learn how IntelliJ IDEA works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "android-studio": {
+    "description": "Within Kotlin, Android Studio belongs to the I/O area. Learn how Android Studio works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotline-notebook": {
+    "description": "Within Kotlin, Kotline Notebook belongs to the I/O area. Learn how Kotline Notebook works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "compose-multiplatform": {
+    "description": "Within Kotlin, Compose Multiplatform belongs to the Kotlin Platforms area. Learn how Compose Multiplatform works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-multiplatform": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "c-interoperability": {
+    "description": "Within Kotlin, C Interoperability belongs to the Kotlin Platforms area. Learn how C Interoperability works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "swift-objective-c-interop": {
+    "description": "Swift is Apple's type-safe, high-performance language for iOS, macOS, and visionOS apps, combining protocol-oriented design, value semantics, and structured concurrency (`async`/`await` and actors).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "java-from-kotlin": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "kotlin-from-java": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "kotlin-java": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "spring-boot": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Spring Boot Roadmap",
+        "roadmapId": "skill-spring-boot"
+      },
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "kotlin-native": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-wasm": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "android-jetpack": {
+    "description": "Within Kotlin, Android Jetpack belongs to the Kotlin/WASM area. Learn how Android Jetpack works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-javascript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "android-development": {
+    "description": "Within Kotlin, Android Development belongs to the Kotlin/JavaScript area. Learn how Android Development works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "ktor": {
+    "description": "Within Kotlin, Ktor belongs to the Kotlin/JavaScript area. Learn how Ktor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "spring": {
+    "description": "Within Kotlin, Spring belongs to the Kotlin/JavaScript area. Learn how Spring works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-applications": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "android-sdk": {
+    "description": "Developer Relations bridges engineering teams and external developer communities through high-signal docs, sample apps, community programs, talks, and structured product feedback—driving measurable developer activation and friction reduction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "DevRel Collective — Community Resources",
+        "url": "https://devrelcollective.fun/"
+      },
+      {
+        "kind": "article",
+        "title": "Mary Thengvall — Developer Relations Guides",
+        "url": "https://www.marythengvall.com/blog"
+      }
+    ]
+  },
+  "quarkus": {
+    "description": "Within Kotlin, Quarkus belongs to the Kotlin Applications area. Learn how Quarkus works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "vert-x": {
+    "description": "Within Kotlin, Vert.x belongs to the Kotlin Applications area. Learn how Vert.x works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-scripting": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "server-side-apps": {
+    "description": "Within Kotlin, Server-side Apps belongs to the Phase 4 — IDEs area. Learn how Server-side Apps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-notebooks": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kotlin-dataframe": {
+    "description": "Kotlin is a concise, null-safe JVM and multiplatform language and the primary language for Android. Coroutines, Flow, sealed classes, and extension functions keep asynchronous code clean and expressive.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free Google Course)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "kandy": {
+    "description": "Within Kotlin, Kandy belongs to the Server-side Apps area. Learn how Kandy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "popular-frameworks": {
+    "description": "Within Kotlin, Popular Frameworks belongs to the Server-side Apps area. Learn how Popular Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "koog": {
+    "description": "Within Kotlin, Koog belongs to the Server-side Apps area. Learn how Koog works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "ai-development": {
+    "description": "Within Kotlin, AI Development belongs to the Phase 4 — IDEs area. Learn how AI Development works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "android": {
+    "description": "Within Kotlin, Android belongs to the AI Development area. Learn how Android works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "java": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Java Roadmap",
+        "roadmapId": "skill-java"
+      },
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "visit-the-following-roadmaps-to-keep-learning": {
+    "description": "Within Kotlin, Visit the following roadmaps to keep learning belongs to the AI Development area. Learn how Visit the following roadmaps to keep learning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  },
+  "full-stack": {
+    "description": "Within Kotlin, Full Stack belongs to the AI Development area. Learn how Full Stack works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Kotlin projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html"
+      },
+      {
+        "kind": "course",
+        "title": "Android Basics with Compose (Free)",
+        "url": "https://developer.android.com/courses/android-basics-compose/course"
+      }
+    ]
+  }
+}

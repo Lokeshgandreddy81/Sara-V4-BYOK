@@ -1,0 +1,1447 @@
+{
+  "components": {
+    "description": "Within Vue, Components belongs to the Core Vue Architecture area. Learn how Components works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "single-file-components-sfc": {
+    "description": "Within Vue, Single File Components (SFC) belongs to the Components area. Learn how Single File Components (SFC) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "create-vue": {
+    "description": "Vue is a progressive JavaScript framework centered around reactive state, Single-File Components, and the Composition API. Paired with Nuxt for full-stack SSR and routing, it delivers a concise, high-ergonomics developer experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "component-registration": {
+    "description": "Within Vue, Component Registration belongs to the Components area. Learn how Component Registration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "props-events": {
+    "description": "Within Vue, Props & Events belongs to the Components area. Learn how Props & Events works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-model-binding": {
+    "description": "Within Vue, v-model Binding belongs to the Components area. Learn how v-model Binding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "attribute-inheritance": {
+    "description": "Within Vue, Attribute Inheritance belongs to the Components area. Learn how Attribute Inheritance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "templates": {
+    "description": "Within Vue, Templates belongs to the Core Vue Architecture area. Learn how Templates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "template-syntax": {
+    "description": "Within Vue, Template Syntax belongs to the Templates area. Learn how Template Syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "interpolation": {
+    "description": "Within Vue, Interpolation belongs to the Templates area. Learn how Interpolation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-once": {
+    "description": "Within Vue, v-once belongs to the Templates area. Learn how v-once works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-pre": {
+    "description": "Within Vue, v-pre belongs to the Templates area. Learn how v-pre works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-cloak": {
+    "description": "Within Vue, v-cloak belongs to the Templates area. Learn how v-cloak works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "optimizing-renders": {
+    "description": "Within Vue, Optimizing Renders belongs to the Templates area. Learn how Optimizing Renders works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "directives": {
+    "description": "Within Vue, Directives belongs to the Core Vue Architecture area. Learn how Directives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "built-in-directives": {
+    "description": "Within Vue, Built-in Directives belongs to the Directives area. Learn how Built-in Directives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-if-v-else-v-else-if": {
+    "description": "Within Vue, v-if / v-else / v-else-if belongs to the Directives area. Learn how v-if / v-else / v-else-if works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-show": {
+    "description": "Within Vue, v-show belongs to the Directives area. Learn how v-show works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-for-lists": {
+    "description": "Within Vue, v-for (Lists) belongs to the Directives area. Learn how v-for (Lists) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-bind": {
+    "description": "Within Vue, v-bind belongs to the Directives area. Learn how v-bind works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-on": {
+    "description": "Within Vue, v-on (@) belongs to the Directives area. Learn how v-on (@) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-model": {
+    "description": "Within Vue, v-model belongs to the Directives area. Learn how v-model works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-slot": {
+    "description": "Within Vue, v-slot (#) belongs to the Directives area. Learn how v-slot (#) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "v-html-v-text": {
+    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn HTML",
+        "url": "https://web.dev/learn/html"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — HTML & CSS Lecture",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "api-styles": {
+    "description": "Within Vue, API Styles belongs to the Core Vue Architecture area. Learn how API Styles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "composition-api-script-setup": {
+    "description": "Within Vue, Composition API (<script setup>) belongs to the API Styles area. Learn how Composition API (<script setup>) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "options-api": {
+    "description": "Within Vue, Options API belongs to the API Styles area. Learn how Options API works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "app-configurations": {
+    "description": "Within Vue, App Configurations belongs to the Core Vue Architecture area. Learn how App Configurations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "error-warn-handler": {
+    "description": "Within Vue, Error / Warn Handler belongs to the App Configurations area. Learn how Error / Warn Handler works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "global-properties": {
+    "description": "Within Vue, Global Properties belongs to the App Configurations area. Learn how Global Properties works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "performance-tracing": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "lifecycle-hooks": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "onmounted-onunmounted": {
+    "description": "Within Vue, onMounted / onUnmounted belongs to the Lifecycle Hooks area. Learn how onMounted / onUnmounted works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "onupdated": {
+    "description": "Within Vue, onUpdated belongs to the Lifecycle Hooks area. Learn how onUpdated works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "onerrorcaptured": {
+    "description": "Within Vue, onErrorCaptured belongs to the Lifecycle Hooks area. Learn how onErrorCaptured works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "event-handling": {
+    "description": "Within Vue, Event Handling belongs to the Interactivity & Reactivity area. Learn how Event Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "binding-events": {
+    "description": "Within Vue, Binding Events belongs to the Event Handling area. Learn how Binding Events works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "inline-method-handlers": {
+    "description": "Within Vue, Inline / Method Handlers belongs to the Event Handling area. Learn how Inline / Method Handlers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "event-modifiers-prevent-stop": {
+    "description": "Within Vue, Event Modifiers (.prevent, .stop) belongs to the Event Handling area. Learn how Event Modifiers (.prevent, .stop) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "key-mouse-modifiers": {
+    "description": "Within Vue, Key & Mouse Modifiers belongs to the Event Handling area. Learn how Key & Mouse Modifiers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "forms-handling": {
+    "description": "Within Vue, Forms Handling belongs to the Interactivity & Reactivity area. Learn how Forms Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "input-bindings": {
+    "description": "Within Vue, Input Bindings belongs to the Forms Handling area. Learn how Input Bindings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "modifiers-lazy-number-trim": {
+    "description": "Within Vue, Modifiers (.lazy, .number, .trim) belongs to the Forms Handling area. Learn how Modifiers (.lazy, .number, .trim) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "computed-properties": {
+    "description": "Within Vue, Computed Properties belongs to the Interactivity & Reactivity area. Learn how Computed Properties works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "computed-vs-methods": {
+    "description": "Within Vue, computed() vs methods belongs to the Computed Properties area. Learn how computed() vs methods works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "watch-watcheffect": {
+    "description": "Within Vue, watch() & watchEffect() belongs to the Computed Properties area. Learn how watch() & watchEffect() works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "provide-inject": {
+    "description": "Within Vue, Provide / Inject belongs to the Computed Properties area. Learn how Provide / Inject works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "custom-directives": {
+    "description": "Within Vue, Custom Directives belongs to the Computed Properties area. Learn how Custom Directives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "slots-scoped-slots": {
+    "description": "Within Vue, Slots & Scoped Slots belongs to the Computed Properties area. Learn how Slots & Scoped Slots works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "vueuse-utility-collection": {
+    "description": "Within Vue, VueUse Utility Collection belongs to the Computed Properties area. Learn how VueUse Utility Collection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "routing": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "vue-router-official": {
+    "description": "Vue is a progressive JavaScript framework centered around reactive state, Single-File Components, and the Composition API. Paired with Nuxt for full-stack SSR and routing, it delivers a concise, high-ergonomics developer experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "nested-routes": {
+    "description": "Within Vue, Nested Routes belongs to the Routing area. Learn how Nested Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "navigation-guards": {
+    "description": "Within Vue, Navigation Guards belongs to the Routing area. Learn how Navigation Guards works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "route-meta-fields": {
+    "description": "Within Vue, Route Meta Fields belongs to the Routing area. Learn how Route Meta Fields works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "state-management": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "pinia-official-recommendation": {
+    "description": "Within Vue, Pinia (Official Recommendation) belongs to the State Management area. Learn how Pinia (Official Recommendation) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "state-getters-actions": {
+    "description": "Within Vue, State, Getters, Actions belongs to the State Management area. Learn how State, Getters, Actions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "plugins-persistence": {
+    "description": "Within Vue, Plugins & Persistence belongs to the State Management area. Learn how Plugins & Persistence works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "forms-ecosystem": {
+    "description": "Within Vue, Forms Ecosystem belongs to the Routing, State & Fullstack area. Learn how Forms Ecosystem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "veevalidate": {
+    "description": "Within Vue, VeeValidate belongs to the Forms Ecosystem area. Learn how VeeValidate works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "formkit": {
+    "description": "Within Vue, FormKit belongs to the Forms Ecosystem area. Learn how FormKit works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "vuelidate": {
+    "description": "Within Vue, Vuelidate belongs to the Forms Ecosystem area. Learn how Vuelidate works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "ssr-ssg-frameworks": {
+    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "nuxt-js-fullstack-ssr": {
+    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "vitepress-ssg-docs": {
+    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "quasar-cross-platform": {
+    "description": "Within Vue, Quasar (Cross-platform) belongs to the SSR & SSG Frameworks area. Learn how Quasar (Cross-platform) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "api-data-fetching": {
+    "description": "Within Vue, API & Data Fetching belongs to the Routing, State & Fullstack area. Learn how API & Data Fetching works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "tanstack-query-vue-query": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "axios": {
+    "description": "Within Vue, Axios belongs to the API & Data Fetching area. Learn how Axios works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "native-fetch": {
+    "description": "Within Vue, Native Fetch belongs to the API & Data Fetching area. Learn how Native Fetch works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "apollo-client-graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "testing-styling": {
+    "description": "Within Vue, Testing & Styling belongs to the Routing, State & Fullstack area. Learn how Testing & Styling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Within Vue, Testing belongs to the Testing & Styling area. Learn how Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "vitest": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "vue-testing-library": {
+    "description": "Vue is a progressive JavaScript framework centered around reactive state, Single-File Components, and the Composition API. Paired with Nuxt for full-stack SSR and routing, it delivers a concise, high-ergonomics developer experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "playwright-cypress-e2e": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "ui-libraries": {
+    "description": "Within Vue, UI Libraries belongs to the Testing & Styling area. Learn how UI Libraries works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "tailwind-css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "vuetify": {
+    "description": "Within Vue, Vuetify belongs to the Testing & Styling area. Learn how Vuetify works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "element-plus": {
+    "description": "Within Vue, Element Plus belongs to the Testing & Styling area. Learn how Element Plus works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "mobile-apps": {
+    "description": "Within Vue, Mobile Apps belongs to the Routing, State & Fullstack area. Learn how Mobile Apps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "capacitor": {
+    "description": "Within Vue, Capacitor belongs to the Mobile Apps area. Learn how Capacitor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vue projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "nativescript-vue": {
+    "description": "Vue is a progressive JavaScript framework centered around reactive state, Single-File Components, and the Composition API. Paired with Nuxt for full-stack SSR and routing, it delivers a concise, high-ergonomics developer experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  }
+}

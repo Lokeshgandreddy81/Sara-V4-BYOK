@@ -1,0 +1,3287 @@
+{
+  "dart-basics-syntax": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "language-primitives": {
+    "description": "Within Flutter, Language Primitives belongs to the Dart Basics & Syntax area. Learn how Language Primitives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "variables-built-in-types-int-double-string-bool": {
+    "description": "Within Flutter, Variables & Built-in Types (int, double, String, bool) belongs to the Dart Basics & Syntax area. Learn how Variables & Built-in Types (int, double, String, bool) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "collections-list-set-map": {
+    "description": "Within Flutter, Collections (List, Set, Map) belongs to the Dart Basics & Syntax area. Learn how Collections (List, Set, Map) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "operators-control-flow-if-switch-loops": {
+    "description": "Within Flutter, Operators & Control Flow (if, switch, loops) belongs to the Dart Basics & Syntax area. Learn how Operators & Control Flow (if, switch, loops) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "functions-named-parameters-arrow-syntax": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "null-safety-types": {
+    "description": "Within Flutter, Null Safety & Types belongs to the Dart Basics & Syntax area. Learn how Null Safety & Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "sound-null-safety": {
+    "description": "Within Flutter, Sound Null Safety (?, !) belongs to the Dart Basics & Syntax area. Learn how Sound Null Safety (?, !) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "late-variables-late-keyword": {
+    "description": "Within Flutter, Late Variables (late keyword) belongs to the Dart Basics & Syntax area. Learn how Late Variables (late keyword) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "null-aware-operators": {
+    "description": "Within Flutter, Null-aware Operators (?., ??, ??=) belongs to the Dart Basics & Syntax area. Learn how Null-aware Operators (?., ??, ??=) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "type-inference-generics": {
+    "description": "Within Flutter, Type Inference & Generics belongs to the Dart Basics & Syntax area. Learn how Type Inference & Generics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "object-oriented-dart-mixins": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "oop-concepts": {
+    "description": "Within Flutter, OOP Concepts belongs to the Object-Oriented Dart & Mixins area. Learn how OOP Concepts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "classes-constructors-named-factory-const": {
+    "description": "Within Flutter, Classes & Constructors (Named, Factory, const) belongs to the Object-Oriented Dart & Mixins area. Learn how Classes & Constructors (Named, Factory, const) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "inheritance-abstract-classes": {
+    "description": "Within Flutter, Inheritance & Abstract Classes belongs to the Object-Oriented Dart & Mixins area. Learn how Inheritance & Abstract Classes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "interfaces-implements": {
+    "description": "Within Flutter, Interfaces & implements belongs to the Object-Oriented Dart & Mixins area. Learn how Interfaces & implements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "getters-setters-encapsulation": {
+    "description": "Within Flutter, Getters, Setters & Encapsulation belongs to the Object-Oriented Dart & Mixins area. Learn how Getters, Setters & Encapsulation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "advanced-features": {
+    "description": "Within Flutter, Advanced Features belongs to the Object-Oriented Dart & Mixins area. Learn how Advanced Features works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "mixins-with-keyword": {
+    "description": "Within Flutter, Mixins (with keyword) belongs to the Object-Oriented Dart & Mixins area. Learn how Mixins (with keyword) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "extension-methods-extension-on": {
+    "description": "Within Flutter, Extension Methods (extension on) belongs to the Object-Oriented Dart & Mixins area. Learn how Extension Methods (extension on) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "enhanced-enums-with-members": {
+    "description": "Within Flutter, Enhanced Enums with members belongs to the Object-Oriented Dart & Mixins area. Learn how Enhanced Enums with members works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "records-pattern-matching-dart-3": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "asynchronous-dart": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "futures-async": {
+    "description": "Within Flutter, Futures & Async belongs to the Asynchronous Dart area. Learn how Futures & Async works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "futures-api-event-loop": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "async-await-primitives": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "error-handling-with-try-catch-finally": {
+    "description": "Within Flutter, Error handling with try / catch / finally belongs to the Asynchronous Dart area. Learn how Error handling with try / catch / finally works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "completer-future-wait": {
+    "description": "Within Flutter, Completer & Future.wait belongs to the Asynchronous Dart area. Learn how Completer & Future.wait works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "streams-reactive-data": {
+    "description": "Within Flutter, Streams & Reactive Data belongs to the Asynchronous Dart area. Learn how Streams & Reactive Data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "single-vs-broadcast-streams": {
+    "description": "Within Flutter, Single vs Broadcast Streams belongs to the Asynchronous Dart area. Learn how Single vs Broadcast Streams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "streamcontroller-streamsink": {
+    "description": "Within Flutter, StreamController & StreamSink belongs to the Asynchronous Dart area. Learn how StreamController & StreamSink works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "generators-async-yield": {
+    "description": "Within Flutter, Generators (async* & yield) belongs to the Asynchronous Dart area. Learn how Generators (async* & yield) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "stream-transformers-rxdart": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "flutter-architecture-setup": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "environment-tooling": {
+    "description": "Within Flutter, Environment & Tooling belongs to the Flutter Architecture & Setup area. Learn how Environment & Tooling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "flutter-sdk-installation-flutter-doctor": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "vs-code-android-studio-tooling": {
+    "description": "Within Flutter, VS Code & Android Studio Tooling belongs to the Flutter Architecture & Setup area. Learn how VS Code & Android Studio Tooling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "hot-reload-vs-hot-restart": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "flutter-devtools-overview": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "under-the-hood": {
+    "description": "Within Flutter, Under the Hood belongs to the Flutter Architecture & Setup area. Learn how Under the Hood works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "flutter-engine-c-skia-impeller": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "dart-vm-aot-jit-compilation": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "platform-channels-methodchannel-basics": {
+    "description": "Within Flutter, Platform Channels (MethodChannel) basics belongs to the Flutter Architecture & Setup area. Learn how Platform Channels (MethodChannel) basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "rendering-pipeline-build-layout-paint": {
+    "description": "Within Flutter, Rendering Pipeline (Build -> Layout -> Paint) belongs to the Flutter Architecture & Setup area. Learn how Rendering Pipeline (Build -> Layout -> Paint) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "the-widget-tree-lifecycle": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "widget-fundamentals": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "stateless-vs-stateful-widgets": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "widget-lifecycle-initstate-didupdatewidget-dispose": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "everything-is-a-widget-philosophy": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "setstate-local-rebuilds": {
+    "description": "Within Flutter, setState & Local Rebuilds belongs to the The Widget Tree & Lifecycle area. Learn how setState & Local Rebuilds works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "element-render-tree": {
+    "description": "Within Flutter, Element & Render Tree belongs to the The Widget Tree & Lifecycle area. Learn how Element & Render Tree works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "widget-tree-vs-element-tree-vs-renderobject-tree": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "buildcontext-its-role-in-the-tree": {
+    "description": "Within Flutter, BuildContext & Its Role in the Tree belongs to the The Widget Tree & Lifecycle area. Learn how BuildContext & Its Role in the Tree works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "valuekey-objectkey": {
+    "description": "Within Flutter, ValueKey & ObjectKey belongs to the The Widget Tree & Lifecycle area. Learn how ValueKey & ObjectKey works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "uniquekey-globalkey": {
+    "description": "Within Flutter, UniqueKey & GlobalKey belongs to the The Widget Tree & Lifecycle area. Learn how UniqueKey & GlobalKey works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "inheritedwidget-context": {
+    "description": "Within Flutter, InheritedWidget & Context belongs to the Flutter Core & Widget Tree area. Learn how InheritedWidget & Context works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "data-propagation": {
+    "description": "Within Flutter, Data Propagation belongs to the InheritedWidget & Context area. Learn how Data Propagation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "inheritedwidget-fundamentals": {
+    "description": "Within Flutter, InheritedWidget Fundamentals belongs to the InheritedWidget & Context area. Learn how InheritedWidget Fundamentals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "dependoninheritedwidgetofexacttype": {
+    "description": "Within Flutter, dependOnInheritedWidgetOfExactType belongs to the InheritedWidget & Context area. Learn how dependOnInheritedWidgetOfExactType works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "propagating-data-down-the-widget-tree": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "avoiding-unnecessary-subtree-rebuilds": {
+    "description": "Within Flutter, Avoiding Unnecessary Subtree Rebuilds belongs to the InheritedWidget & Context area. Learn how Avoiding Unnecessary Subtree Rebuilds works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "context-lookup": {
+    "description": "Within Flutter, Context Lookup belongs to the InheritedWidget & Context area. Learn how Context Lookup works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "theme-of-context-material-colors": {
+    "description": "Within Flutter, Theme.of(context) & Material Colors belongs to the InheritedWidget & Context area. Learn how Theme.of(context) & Material Colors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "mediaquery-of-context-screen-metrics": {
+    "description": "Within Flutter, MediaQuery.of(context) & Screen Metrics belongs to the InheritedWidget & Context area. Learn how MediaQuery.of(context) & Screen Metrics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "navigator-of-context-overlay": {
+    "description": "Within Flutter, Navigator.of(context) & Overlay belongs to the InheritedWidget & Context area. Learn how Navigator.of(context) & Overlay works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "scaffoldmessenger-of-context": {
+    "description": "Within Flutter, ScaffoldMessenger.of(context) belongs to the InheritedWidget & Context area. Learn how ScaffoldMessenger.of(context) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "fundamental-layouts": {
+    "description": "Within Flutter, Fundamental Layouts belongs to the Layouts & UI Design area. Learn how Fundamental Layouts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "structural-layouts": {
+    "description": "Within Flutter, Structural Layouts belongs to the Fundamental Layouts area. Learn how Structural Layouts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "row-column-flex": {
+    "description": "Within Flutter, Row, Column & Flex belongs to the Fundamental Layouts area. Learn how Row, Column & Flex works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "stack-positioned": {
+    "description": "Within Flutter, Stack & Positioned belongs to the Fundamental Layouts area. Learn how Stack & Positioned works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "container-sizedbox-constrainedbox": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "padding-center-align": {
+    "description": "Within Flutter, Padding, Center & Align belongs to the Fundamental Layouts area. Learn how Padding, Center & Align works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "expanded-vs-flexible": {
+    "description": "Within Flutter, Expanded vs Flexible belongs to the Fundamental Layouts area. Learn how Expanded vs Flexible works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "scrolling-lists": {
+    "description": "Within Flutter, Scrolling & Lists belongs to the Fundamental Layouts area. Learn how Scrolling & Lists works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "listview-listview-builder": {
+    "description": "Within Flutter, ListView & ListView.builder belongs to the Fundamental Layouts area. Learn how ListView & ListView.builder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "gridview-gridview-builder": {
+    "description": "Within Flutter, GridView & GridView.builder belongs to the Fundamental Layouts area. Learn how GridView & GridView.builder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "singlechildscrollview": {
+    "description": "Within Flutter, SingleChildScrollView belongs to the Fundamental Layouts area. Learn how SingleChildScrollView works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "customscrollview-slivers-sliverappbar-sliverlist": {
+    "description": "Within Flutter, CustomScrollView & Slivers (SliverAppBar, SliverList) belongs to the Fundamental Layouts area. Learn how CustomScrollView & Slivers (SliverAppBar, SliverList) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "design-systems-theming": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "design-systems": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Design System Roadmap",
+        "roadmapId": "skill-design-system"
+      },
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "material-design-3-themedata-colorscheme": {
+    "description": "Within Flutter, Material Design 3 (ThemeData, ColorScheme) belongs to the Design Systems & Theming area. Learn how Material Design 3 (ThemeData, ColorScheme) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "cupertino-widgets-ios-design-language": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "custom-themeextensions-for-design-tokens": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "dark-light-mode-dynamic-theming": {
+    "description": "Within Flutter, Dark & Light Mode Dynamic Theming belongs to the Design Systems & Theming area. Learn how Dark & Light Mode Dynamic Theming works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "responsive-adaptive-ui": {
+    "description": "Within Flutter, Responsive & Adaptive UI belongs to the Design Systems & Theming area. Learn how Responsive & Adaptive UI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "mediaquery-layoutbuilder": {
+    "description": "Within Flutter, MediaQuery & LayoutBuilder belongs to the Design Systems & Theming area. Learn how MediaQuery & LayoutBuilder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "responsive-breakpoints-mobile-tablet-desktop": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "flutter-screenutil-scaled-units": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "adaptive-widgets-switch-adaptive-slider-adaptive": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "gestures-animations": {
+    "description": "Within Flutter, Gestures & Animations belongs to the Layouts & UI Design area. Learn how Gestures & Animations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "touch-interaction": {
+    "description": "Within Flutter, Touch & Interaction belongs to the Gestures & Animations area. Learn how Touch & Interaction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "gesturedetector-taps-drags-scales": {
+    "description": "Within Flutter, GestureDetector (taps, drags, scales) belongs to the Gestures & Animations area. Learn how GestureDetector (taps, drags, scales) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "inkwell-material-ripple-effects": {
+    "description": "Within Flutter, InkWell & Material Ripple Effects belongs to the Gestures & Animations area. Learn how InkWell & Material Ripple Effects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "dismissible-swipe-to-dismiss": {
+    "description": "Within Flutter, Dismissible (swipe-to-dismiss) belongs to the Gestures & Animations area. Learn how Dismissible (swipe-to-dismiss) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "interactiveviewer-pan-pinch-zoom": {
+    "description": "Within Flutter, InteractiveViewer (pan & pinch zoom) belongs to the Gestures & Animations area. Learn how InteractiveViewer (pan & pinch zoom) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "animations": {
+    "description": "Within Flutter, Animations belongs to the Gestures & Animations area. Learn how Animations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "implicit-animations-animatedcontainer-animatedopacity": {
+    "description": "Within Flutter, Implicit Animations (AnimatedContainer, AnimatedOpacity) belongs to the Gestures & Animations area. Learn how Implicit Animations (AnimatedContainer, AnimatedOpacity) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "explicit-animations-animationcontroller-curvedanimation": {
+    "description": "Within Flutter, Explicit Animations (AnimationController, CurvedAnimation) belongs to the Gestures & Animations area. Learn how Explicit Animations (AnimationController, CurvedAnimation) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "hero-animations-for-screen-transitions": {
+    "description": "Within Flutter, Hero Animations for Screen Transitions belongs to the Gestures & Animations area. Learn how Hero Animations for Screen Transitions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "lottie-rive-vector-animations": {
+    "description": "Within Flutter, Lottie & Rive Vector Animations belongs to the Gestures & Animations area. Learn how Lottie & Rive Vector Animations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "state-management-paradigms": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "architecture-flow": {
+    "description": "Within Flutter, Architecture & Flow belongs to the State Management Paradigms area. Learn how Architecture & Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "ephemeral-vs-app-state": {
+    "description": "Within Flutter, Ephemeral vs App State belongs to the State Management Paradigms area. Learn how Ephemeral vs App State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "when-to-use-setstate-vs-architecture": {
+    "description": "Within Flutter, When to use setState vs Architecture belongs to the State Management Paradigms area. Learn how When to use setState vs Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "unidirectional-data-flow": {
+    "description": "Within Flutter, Unidirectional Data Flow belongs to the State Management Paradigms area. Learn how Unidirectional Data Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "separation-of-ui-from-business-logic": {
+    "description": "Within Flutter, Separation of UI from Business Logic belongs to the State Management Paradigms area. Learn how Separation of UI from Business Logic works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "reactive-primitives": {
+    "description": "Within Flutter, Reactive Primitives belongs to the State Management Paradigms area. Learn how Reactive Primitives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "valuenotifier-valuelistenablebuilder": {
+    "description": "Within Flutter, ValueNotifier & ValueListenableBuilder belongs to the State Management Paradigms area. Learn how ValueNotifier & ValueListenableBuilder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "changenotifier": {
+    "description": "Within Flutter, ChangeNotifier belongs to the State Management Paradigms area. Learn how ChangeNotifier works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "streambuilder-reactive-streams": {
+    "description": "Within Flutter, StreamBuilder & Reactive Streams belongs to the State Management Paradigms area. Learn how StreamBuilder & Reactive Streams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "popular-state-management-solutions": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "industry-standard-solutions": {
+    "description": "Within Flutter, Industry Standard Solutions belongs to the Popular State Management Solutions area. Learn how Industry Standard Solutions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "riverpod-compile-safe-testable-provider-evolution": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "bloc-cubit-stream-based-event-architecture": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "provider-recommended-inheritedwidget-wrapper": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "alternative-solutions": {
+    "description": "Within Flutter, Alternative Solutions belongs to the Popular State Management Solutions area. Learn how Alternative Solutions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "getx-high-productivity-reactive-state": {
+    "description": "Within Flutter, GetX (High-productivity reactive state) belongs to the Popular State Management Solutions area. Learn how GetX (High-productivity reactive state) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "mobx-observable-state-code-generation": {
+    "description": "Within Flutter, MobX (Observable state & code generation) belongs to the Popular State Management Solutions area. Learn how MobX (Observable state & code generation) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "signals-for-dart-fine-grained-reactivity": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "routing-navigation": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "declarative-routing": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "gorouter-declarative-url-driven-routing": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "navigator-2-0-router-routeinformationparser": {
+    "description": "Within Flutter, Navigator 2.0 (Router & RouteInformationParser) belongs to the Routing & Navigation area. Learn how Navigator 2.0 (Router & RouteInformationParser) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "deep-linking-universal-links-ios-android": {
+    "description": "Within Flutter, Deep Linking & Universal Links (iOS & Android) belongs to the Routing & Navigation area. Learn how Deep Linking & Universal Links (iOS & Android) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "statefulshellroute-bottom-navigation-persistence": {
+    "description": "Within Flutter, StatefulShellRoute (Bottom navigation persistence) belongs to the Routing & Navigation area. Learn how StatefulShellRoute (Bottom navigation persistence) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "imperative-navigation-guards": {
+    "description": "Within Flutter, Imperative & Navigation Guards belongs to the Routing & Navigation area. Learn how Imperative & Navigation Guards works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "navigator-1-0-push-pop-pushnamed": {
+    "description": "Within Flutter, Navigator 1.0 (push, pop, pushNamed) belongs to the Routing & Navigation area. Learn how Navigator 1.0 (push, pop, pushNamed) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "route-guards-authentication-redirection": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "passing-typed-arguments-result-returns": {
+    "description": "Within Flutter, Passing typed arguments & result returns belongs to the Routing & Navigation area. Learn how Passing typed arguments & result returns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "autoroute-code-generation-alternative": {
+    "description": "Within Flutter, AutoRoute (Code-generation alternative) belongs to the Routing & Navigation area. Learn how AutoRoute (Code-generation alternative) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "networking-api-integration": {
+    "description": "Within Flutter, Networking & API Integration belongs to the Routing, Navigation & Networking area. Learn how Networking & API Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "http-clients": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "dio-client-interceptors-caching-retry-policies": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "http-package-official-lightweight-client": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "graphql-flutter-client": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "websockets-for-real-time-bidirectional-streams": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "serialization-modeling": {
+    "description": "Within Flutter, Serialization & Modeling belongs to the Networking & API Integration area. Learn how Serialization & Modeling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "json-serializable-build-runner": {
+    "description": "Within Flutter, json_serializable & build_runner belongs to the Networking & API Integration area. Learn how json_serializable & build_runner works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "freezed-immutable-models-copywith-union-types": {
+    "description": "Within Flutter, Freezed (Immutable models, copyWith & union types) belongs to the Networking & API Integration area. Learn how Freezed (Immutable models, copyWith & union types) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "retrofit-for-dart-api-clients": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "error-handling-http-status-code-interceptors": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "key-value-document-storage": {
+    "description": "Within Flutter, Key-Value & Document Storage belongs to the Local Persistence & Database area. Learn how Key-Value & Document Storage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "preferences-security": {
+    "description": "Within Flutter, Preferences & Security belongs to the Key-Value & Document Storage area. Learn how Preferences & Security works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "sharedpreferences-flags-user-preferences": {
+    "description": "Within Flutter, SharedPreferences (Flags & user preferences) belongs to the Key-Value & Document Storage area. Learn how SharedPreferences (Flags & user preferences) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "flutter-secure-storage-keychain-keystore-encryption": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "storing-auth-jwts-tokens-securely": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "fast-nosql-caching": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "hive-isar-fast-pure-dart-nosql-database": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "offline-response-caching-policies": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "hydrated-bloc-persistent-riverpod-storage": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "relational-object-databases": {
+    "description": "Within Flutter, Relational & Object Databases belongs to the Local Persistence & Database area. Learn how Relational & Object Databases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "sql-databases": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "drift-type-safe-reactive-sqlite-with-dart-queries": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "sqflite-direct-sqlite-bindings": {
+    "description": "Within Flutter, sqflite (Direct SQLite bindings) belongs to the Relational & Object Databases area. Learn how sqflite (Direct SQLite bindings) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "database-migrations-schema-versioning": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "object-cloud-databases": {
+    "description": "Within Flutter, Object & Cloud Databases belongs to the Relational & Object Databases area. Learn how Object & Cloud Databases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "objectbox-high-performance-embedded-object-db": {
+    "description": "Within Flutter, ObjectBox (High-performance embedded object DB) belongs to the Relational & Object Databases area. Learn how ObjectBox (High-performance embedded object DB) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "realm-flutter-mongodb-realm-sdk": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "firebase-cloud-firestore-real-time-sync": {
+    "description": "Within Flutter, Firebase Cloud Firestore (Real-time sync) belongs to the Relational & Object Databases area. Learn how Firebase Cloud Firestore (Real-time sync) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "testing-code-quality": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "testing-pyramid": {
+    "description": "Within Flutter, Testing Pyramid belongs to the Testing & Code Quality area. Learn how Testing Pyramid works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "unit-tests-flutter-test-mocktail-mockito": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "widget-tests-testwidgets-finder-pumpwidget": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "integration-tests-integration-test-on-real-device": {
+    "description": "Within Flutter, Integration Tests (integration_test on real device) belongs to the Testing & Code Quality area. Learn how Integration Tests (integration_test on real device) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "golden-ui-tests-visual-regression-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "linter-code-standards": {
+    "description": "Within Flutter, Linter & Code Standards belongs to the Testing & Code Quality area. Learn how Linter & Code Standards works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "dart-analyze-dart-format": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "very-good-analysis-custom-lint-rules": {
+    "description": "Within Flutter, Very Good Analysis / Custom Lint rules belongs to the Testing & Code Quality area. Learn how Very Good Analysis / Custom Lint rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "analysis-options-yaml-configuration": {
+    "description": "Within Flutter, analysis_options.yaml configuration belongs to the Testing & Code Quality area. Learn how analysis_options.yaml configuration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "pre-commit-git-hooks-for-code-quality": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "performance-profiling": {
+    "description": "Within Flutter, Performance & Profiling belongs to the Testing, Performance & Publishing area. Learn how Performance & Profiling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "profiling-rendering": {
+    "description": "Within Flutter, Profiling & Rendering belongs to the Performance & Profiling area. Learn how Profiling & Rendering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "flutter-devtools-cpu-profiler-memory-inspector": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "identifying-jank-60-120-fps-dropped-frames": {
+    "description": "Within Flutter, Identifying Jank & 60/120 FPS Dropped Frames belongs to the Performance & Profiling area. Learn how Identifying Jank & 60/120 FPS Dropped Frames works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "using-const-constructors-to-minimize-rebuilds": {
+    "description": "Within Flutter, Using const constructors to minimize rebuilds belongs to the Performance & Profiling area. Learn how Using const constructors to minimize rebuilds works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "repaintboundary-custompainter-optimization": {
+    "description": "Within Flutter, RepaintBoundary & CustomPainter optimization belongs to the Performance & Profiling area. Learn how RepaintBoundary & CustomPainter optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "app-size-memory": {
+    "description": "Within Flutter, App Size & Memory belongs to the Performance & Profiling area. Learn how App Size & Memory works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "image-caching-rasterization-svg-rendering": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "app-size-analysis-analyze-size": {
+    "description": "Within Flutter, App Size Analysis (--analyze-size) belongs to the Performance & Profiling area. Learn how App Size Analysis (--analyze-size) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "code-obfuscation-symbol-stripping": {
+    "description": "Within Flutter, Code Obfuscation & Symbol Stripping belongs to the Performance & Profiling area. Learn how Code Obfuscation & Symbol Stripping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "proguard-r8-optimization-for-android": {
+    "description": "Within Flutter, ProGuard / R8 optimization for Android belongs to the Performance & Profiling area. Learn how ProGuard / R8 optimization for Android works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "deployment-publishing": {
+    "description": "Within Flutter, Deployment & Publishing belongs to the Testing, Performance & Publishing area. Learn how Deployment & Publishing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "ci-cd-automation": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "fastlane-automated-build-certificates-signing": {
+    "description": "Within Flutter, Fastlane (Automated build, certificates & signing) belongs to the Deployment & Publishing area. Learn how Fastlane (Automated build, certificates & signing) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "github-actions-ci-cd-for-flutter": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "shorebird-codepush-ota-updates-for-flutter": {
+    "description": "Flutter renders high-frame-rate cross-platform UIs from a single Dart codebase using a reactive widget tree and its own Impeller/Skia rendering engine. Clean state management (Riverpod/Bloc) and widget composition keep screens responsive across iOS, Android, and web.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Tour (Official Docs)",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "store-distribution": {
+    "description": "Within Flutter, Store Distribution belongs to the Deployment & Publishing area. Learn how Store Distribution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "google-play-console-aab-bundles-internal-track-rollout": {
+    "description": "Within Flutter, Google Play Console (AAB bundles, internal track, rollout) belongs to the Deployment & Publishing area. Learn how Google Play Console (AAB bundles, internal track, rollout) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "apple-app-store-connect-certificates-provisioning-testflight": {
+    "description": "Within Flutter, Apple App Store Connect (Certificates, Provisioning, TestFlight) belongs to the Deployment & Publishing area. Learn how Apple App Store Connect (Certificates, Provisioning, TestFlight) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "web-deployment-wasm-canvaskit": {
+    "description": "Within Flutter, Web deployment (Wasm & CanvasKit) belongs to the Deployment & Publishing area. Learn how Web deployment (Wasm & CanvasKit) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Flutter projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Flutter Official Documentation",
+        "url": "https://docs.flutter.dev/"
+      },
+      {
+        "kind": "official",
+        "title": "Dart Language Documentation",
+        "url": "https://dart.dev/language"
+      }
+    ]
+  },
+  "desktop-packaging-macos-windows-linux": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  }
+}

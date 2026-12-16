@@ -1,0 +1,1982 @@
+{
+  "introduction": {
+    "description": "In DevSecOps Engineer work, Introduction is a key part of Learn the Foundations. Study how Introduction fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "devsecops-vs-devops": {
+    "description": "In DevSecOps Engineer work, DevSecOps vs DevOps is a key part of Introduction. Study how DevSecOps vs DevOps fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "learn-a-programming-language": {
+    "description": "In DevSecOps Engineer work, Learn a Programming Language is a key part of Learn the Foundations. Study how Learn a Programming Language fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "In DevSecOps Engineer work, Ruby is a key part of Learn a Programming Language. Study how Ruby fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Rust Roadmap",
+        "roadmapId": "skill-rust"
+      },
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Go Roadmap",
+        "roadmapId": "skill-go"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "javascript-node-js": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "scripting-knowledge": {
+    "description": "In DevSecOps Engineer work, Scripting Knowledge is a key part of Learn the Foundations. Study how Scripting Knowledge fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "bash": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Shell / Bash Roadmap",
+        "roadmapId": "skill-shell"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "powershell": {
+    "description": "In DevSecOps Engineer work, PowerShell is a key part of Scripting Knowledge. Study how PowerShell fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "editors": {
+    "description": "In DevSecOps Engineer work, Editors is a key part of Scripting Knowledge. Study how Editors fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "vim-nano-emacs": {
+    "description": "In DevSecOps Engineer work, Vim / Nano / Emacs is a key part of Scripting Knowledge. Study how Vim / Nano / Emacs fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "cia-triad": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "authorization": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "owasp-top-10": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "encryption": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "symmetric": {
+    "description": "In DevSecOps Engineer work, Symmetric is a key part of Encryption. Study how Symmetric fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      }
+    ]
+  },
+  "asymmetric": {
+    "description": "In DevSecOps Engineer work, Asymmetric is a key part of Encryption. Study how Asymmetric fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      }
+    ]
+  },
+  "networking-basics": {
+    "description": "In DevSecOps Engineer work, Networking Basics is a key part of Managing Threats & Risks. Study how Networking Basics fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "firewalls": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "vlans": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "acls": {
+    "description": "In DevSecOps Engineer work, ACLs is a key part of Networking Basics. Study how ACLs fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "network-segmentation": {
+    "description": "In DevSecOps Engineer work, Network Segmentation is a key part of Networking Basics. Study how Network Segmentation fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "dns": {
+    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "kind": "article",
+        "title": "MDN — What is a Domain Name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "article",
+        "title": "How DNS Works (Visual Walkthrough)",
+        "url": "https://howdns.works/"
+      }
+    ]
+  },
+  "http": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "tls": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "secure-coding": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "sql-injection-prevention": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "xss-prevention": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "input-validation-patterns": {
+    "description": "In DevSecOps Engineer work, Input Validation Patterns is a key part of Secure Coding. Study how Input Validation Patterns fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      }
+    ]
+  },
+  "monitoring": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "devsecops-tools": {
+    "description": "In DevSecOps Engineer work, DevSecOps Tools is a key part of Monitoring. Study how DevSecOps Tools fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "burp-suite": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "nmap-basics": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "wireshark-basics": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "siem": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "alert-types": {
+    "description": "In DevSecOps Engineer work, Alert Types is a key part of Monitoring. Study how Alert Types fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "log-analysis": {
+    "description": "In DevSecOps Engineer work, Log Analysis is a key part of Monitoring. Study how Log Analysis fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "identity-basics": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "iam": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "least-privilege": {
+    "description": "In DevSecOps Engineer work, Least Privilege is a key part of Identity Basics. Study how Least Privilege fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "role-based-access": {
+    "description": "In DevSecOps Engineer work, Role Based Access is a key part of Identity Basics. Study how Role Based Access fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "threat-modeling": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "stride": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "pasta": {
+    "description": "In DevSecOps Engineer work, PASTA is a key part of Threat Modeling. Study how PASTA fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "threat-modeling-workflows": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "attack-surface-mapping": {
+    "description": "In DevSecOps Engineer work, Attack Surface Mapping is a key part of Threat Modeling. Study how Attack Surface Mapping fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "cloud-security": {
+    "description": "In DevSecOps Engineer work, Cloud Security is a key part of Managing Threats & Risks. Study how Cloud Security fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "cspm": {
+    "description": "In DevSecOps Engineer work, CSPM is a key part of Cloud Security. Study how CSPM fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "key-management-service": {
+    "description": "In DevSecOps Engineer work, Key Management Service is a key part of Cloud Security. Study how Key Management Service fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "container-security": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Docker Roadmap",
+        "roadmapId": "skill-docker"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "kubernetes": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Kubernetes Roadmap",
+        "roadmapId": "skill-kubernetes"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "image-scanning": {
+    "description": "In DevSecOps Engineer work, Image Scanning is a key part of Container Security. Study how Image Scanning fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "automating-security": {
+    "description": "In DevSecOps Engineer work, Automating Security is a key part of Container Security. Study how Automating Security fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "soar-concepts": {
+    "description": "In DevSecOps Engineer work, SOAR Concepts is a key part of Container Security. Study how SOAR Concepts fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "automated-patching": {
+    "description": "In DevSecOps Engineer work, Automated Patching is a key part of Container Security. Study how Automated Patching fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "vulnerability-scanning-tools": {
+    "description": "In DevSecOps Engineer work, Vulnerability Scanning Tools is a key part of Container Security. Study how Vulnerability Scanning Tools fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "nessus": {
+    "description": "In DevSecOps Engineer work, Nessus is a key part of Container Security. Study how Nessus fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "nmap": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "openvas": {
+    "description": "In DevSecOps Engineer work, OpenVAS is a key part of Container Security. Study how OpenVAS fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "qualys": {
+    "description": "In DevSecOps Engineer work, Qualys is a key part of Container Security. Study how Qualys fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "incident-response": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "defense-in-depth-concepts": {
+    "description": "In DevSecOps Engineer work, Defense in Depth Concepts is a key part of Incident Response. Study how Defense in Depth Concepts fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "zero-trust-concepts": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "secure-api-design": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "multi-region-security-planning": {
+    "description": "In DevSecOps Engineer work, Multi Region Security Planning is a key part of Incident Response. Study how Multi Region Security Planning fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "large-scale-identity-strategy": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "ids": {
+    "description": "Intrusion Detection Systems (IDS) monitor network traffic or host activity for suspicious signatures and anomalies, while Intrusion Prevention Systems (IPS) sit inline to block malicious flows automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK — Detection Strategies",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Network Security",
+        "url": "https://www.cloudflare.com/learning/"
+      }
+    ]
+  },
+  "ips": {
+    "description": "Intrusion Detection Systems (IDS) monitor network traffic or host activity for suspicious signatures and anomalies, while Intrusion Prevention Systems (IPS) sit inline to block malicious flows automatically.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK — Detection Strategies",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Network Security",
+        "url": "https://www.cloudflare.com/learning/"
+      }
+    ]
+  },
+  "ddos-miligation-strategy": {
+    "description": "In DevSecOps Engineer work, DDoS Miligation Strategy is a key part of Incident Response. Study how DDoS Miligation Strategy fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "secure-network-zoning": {
+    "description": "In DevSecOps Engineer work, Secure Network Zoning is a key part of Incident Response. Study how Secure Network Zoning fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "supply-chain-security": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "sboms": {
+    "description": "In DevSecOps Engineer work, SBOMS is a key part of Incident Response. Study how SBOMS fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "build-pipeline-hardening": {
+    "description": "In DevSecOps Engineer work, Build Pipeline Hardening is a key part of Incident Response. Study how Build Pipeline Hardening fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "dependency-risk-management": {
+    "description": "In DevSecOps Engineer work, Dependency Risk Management is a key part of Incident Response. Study how Dependency Risk Management fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "ir-lifecycle": {
+    "description": "In DevSecOps Engineer work, IR Lifecycle is a key part of Incident Response. Study how IR Lifecycle fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "forensics": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "containment": {
+    "description": "In DevSecOps Engineer work, Containment is a key part of Incident Response. Study how Containment fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "root-cause-analysis": {
+    "description": "In DevSecOps Engineer work, Root Cause Analysis is a key part of Incident Response. Study how Root Cause Analysis fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "enterprise-operations": {
+    "description": "In DevSecOps Engineer work, Enterprise Operations is a key part of Secure Architecture. Study how Enterprise Operations fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "advanced-crypto": {
+    "description": "In DevSecOps Engineer work, Advanced Crypto. is a key part of Enterprise Operations. Study how Advanced Crypto. fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "sha-256": {
+    "description": "In DevSecOps Engineer work, SHA 256 is a key part of Enterprise Operations. Study how SHA 256 fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "bcrypt": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "cryptographic-hashing": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "pki-design-and-failover": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "certificate-lifecycle": {
+    "description": "In DevSecOps Engineer work, Certificate Lifecycle is a key part of Enterprise Operations. Study how Certificate Lifecycle fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "soar-automation": {
+    "description": "In DevSecOps Engineer work, SOAR Automation is a key part of Enterprise Operations. Study how SOAR Automation fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "endpoint-detection": {
+    "description": "In DevSecOps Engineer work, Endpoint Detection is a key part of Enterprise Operations. Study how Endpoint Detection fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "response-strategy": {
+    "description": "In DevSecOps Engineer work, Response Strategy is a key part of Enterprise Operations. Study how Response Strategy fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "governance": {
+    "description": "Governance is a core competency for a DevSecOps Engineer, directly supporting embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery. Start by learning the mental model behind Governance, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "audit-compliance-mapping": {
+    "description": "In DevSecOps Engineer work, Audit & Compliance Mapping is a key part of Governance. Study how Audit & Compliance Mapping fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "risk-quantification": {
+    "description": "In DevSecOps Engineer work, Risk Quantification is a key part of Governance. Study how Risk Quantification fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "cybersecurity-frameworks": {
+    "description": "In DevSecOps Engineer work, Cybersecurity Frameworks is a key part of Governance. Study how Cybersecurity Frameworks fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "soc-2": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "iso-27001": {
+    "description": "In DevSecOps Engineer work, ISO 27001 is a key part of Governance. Study how ISO 27001 fits into embedding automated security controls, threat checks, and least-privilege guardrails into every stage of delivery, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP DevSecOps Guideline",
+        "url": "https://owasp.org/www-project-devsecops-guideline/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      }
+    ]
+  },
+  "nist": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4462 @@
+{
+  "introduction-setup": {
+    "description": "Within Python, Introduction & Setup belongs to the Python Fundamentals area. Learn how Introduction & Setup works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "editors-ides": {
+    "description": "Within Python, Editors & IDEs belongs to the Introduction & Setup area. Learn how Editors & IDEs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "vs-code": {
+    "description": "Within Python, VS Code belongs to the Introduction & Setup area. Learn how VS Code works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pycharm": {
+    "description": "Within Python, PyCharm belongs to the Introduction & Setup area. Learn how PyCharm works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "neovim-vim": {
+    "description": "Within Python, Neovim / Vim belongs to the Introduction & Setup area. Learn how Neovim / Vim works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "python-runtimes": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "cpython-standard": {
+    "description": "Within Python, CPython (Standard) belongs to the Introduction & Setup area. Learn how CPython (Standard) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pypy-jit-accelerated": {
+    "description": "Within Python, PyPy (JIT Accelerated) belongs to the Introduction & Setup area. Learn how PyPy (JIT Accelerated) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "interactive-repl-ipython": {
+    "description": "Within Python, Interactive REPL / IPython belongs to the Introduction & Setup area. Learn how Interactive REPL / IPython works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "variables-data-types": {
+    "description": "Within Python, Variables & Data Types belongs to the Python Fundamentals area. Learn how Variables & Data Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "primitive-types": {
+    "description": "Within Python, Primitive Types belongs to the Variables & Data Types area. Learn how Primitive Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "integers-int": {
+    "description": "Within Python, integers (int) belongs to the Variables & Data Types area. Learn how integers (int) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "floating-point-float": {
+    "description": "Within Python, floating point (float) belongs to the Variables & Data Types area. Learn how floating point (float) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "booleans-bool-true-false": {
+    "description": "Within Python, booleans (bool: True, False) belongs to the Variables & Data Types area. Learn how booleans (bool: True, False) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "strings-str-unicode": {
+    "description": "Within Python, strings (str, Unicode) belongs to the Variables & Data Types area. Learn how strings (str, Unicode) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "nonetype-none": {
+    "description": "Within Python, NoneType (None) belongs to the Variables & Data Types area. Learn how NoneType (None) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "variables-identity": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "dynamic-typing-re-binding": {
+    "description": "Within Python, Dynamic Typing & Re-binding belongs to the Variables & Data Types area. Learn how Dynamic Typing & Re-binding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "type-casting-int-float-str": {
+    "description": "Within Python, Type Casting (int(), float(), str()) belongs to the Variables & Data Types area. Learn how Type Casting (int(), float(), str()) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "mutable-vs-immutable-objects": {
+    "description": "Within Python, Mutable vs Immutable Objects belongs to the Variables & Data Types area. Learn how Mutable vs Immutable Objects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "identity-is-vs-equality": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Within Python, Control Flow belongs to the Python Fundamentals area. Learn how Control Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "conditionals": {
+    "description": "Within Python, Conditionals belongs to the Control Flow area. Learn how Conditionals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "if-elif-else-branches": {
+    "description": "Within Python, if, elif, else branches belongs to the Control Flow area. Learn how if, elif, else branches works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "ternary-conditional-expressions": {
+    "description": "Within Python, Ternary conditional expressions belongs to the Control Flow area. Learn how Ternary conditional expressions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "truthy-falsy-evaluation": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "loops-matching": {
+    "description": "Within Python, Loops & Matching belongs to the Control Flow area. Learn how Loops & Matching works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "for-in-loops": {
+    "description": "Within Python, for ... in loops belongs to the Control Flow area. Learn how for ... in loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "while-loops": {
+    "description": "Within Python, while loops belongs to the Control Flow area. Learn how while loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "break-continue-and-else-in-loops": {
+    "description": "Within Python, break, continue, and else in loops belongs to the Control Flow area. Learn how break, continue, and else in loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "structural-pattern-matching-match-case": {
+    "description": "Within Python, Structural Pattern Matching (match-case) belongs to the Control Flow area. Learn how Structural Pattern Matching (match-case) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "functions-scope": {
+    "description": "Within Python, Functions & Scope belongs to the Python Fundamentals area. Learn how Functions & Scope works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "function-basics": {
+    "description": "Within Python, Function Basics belongs to the Functions & Scope area. Learn how Function Basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "def-keyword-return-statements": {
+    "description": "Within Python, def keyword & return statements belongs to the Functions & Scope area. Learn how def keyword & return statements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "positional-keyword-arguments": {
+    "description": "Within Python, Positional & Keyword Arguments belongs to the Functions & Scope area. Learn how Positional & Keyword Arguments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "arbitrary-arguments-args-kwargs": {
+    "description": "Within Python, Arbitrary Arguments (*args, **kwargs) belongs to the Functions & Scope area. Learn how Arbitrary Arguments (*args, **kwargs) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "default-parameter-gotchas-mutable-defaults": {
+    "description": "Within Python, Default parameter gotchas (mutable defaults) belongs to the Functions & Scope area. Learn how Default parameter gotchas (mutable defaults) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "scope-closures": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "legb-scope-local-enclosing-global-built-in": {
+    "description": "Within Python, LEGB Scope (Local, Enclosing, Global, Built-in) belongs to the Functions & Scope area. Learn how LEGB Scope (Local, Enclosing, Global, Built-in) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "global-nonlocal-keywords": {
+    "description": "Within Python, global & nonlocal keywords belongs to the Functions & Scope area. Learn how global & nonlocal keywords works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "lambda-functions": {
+    "description": "Within Python, Lambda functions belongs to the Functions & Scope area. Learn how Lambda functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "docstrings-pep-257": {
+    "description": "Within Python, Docstrings & PEP 257 belongs to the Functions & Scope area. Learn how Docstrings & PEP 257 works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "exception-handling": {
+    "description": "Within Python, Exception Handling belongs to the Python Fundamentals area. Learn how Exception Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "handling-errors": {
+    "description": "Within Python, Handling Errors belongs to the Exception Handling area. Learn how Handling Errors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "try-except-else-finally-blocks": {
+    "description": "Within Python, try, except, else, finally blocks belongs to the Exception Handling area. Learn how try, except, else, finally blocks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "catching-specific-exceptions": {
+    "description": "Within Python, Catching specific exceptions belongs to the Exception Handling area. Learn how Catching specific exceptions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "raise-statement": {
+    "description": "Within Python, raise statement belongs to the Exception Handling area. Learn how raise statement works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "built-in-exception-hierarchy-baseexception": {
+    "description": "Within Python, Built-in Exception Hierarchy (BaseException) belongs to the Exception Handling area. Learn how Built-in Exception Hierarchy (BaseException) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "advanced-exception-patterns": {
+    "description": "Within Python, Advanced Exception Patterns belongs to the Exception Handling area. Learn how Advanced Exception Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "custom-exception-classes": {
+    "description": "Within Python, Custom Exception Classes belongs to the Exception Handling area. Learn how Custom Exception Classes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "exception-chaining-raise-from": {
+    "description": "Within Python, Exception Chaining (raise ... from) belongs to the Exception Handling area. Learn how Exception Chaining (raise ... from) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "warnings-module": {
+    "description": "Within Python, warnings module belongs to the Exception Handling area. Learn how warnings module works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "built-in-collections": {
+    "description": "Within Python, Built-in Collections belongs to the Data Structures & Algorithms area. Learn how Built-in Collections works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "sequence-types": {
+    "description": "Within Python, Sequence Types belongs to the Built-in Collections area. Learn how Sequence Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "lists-dynamic-arrays-indexing-slicing": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "tuples-immutable-sequences-unpacking": {
+    "description": "Within Python, Tuples (Immutable sequences, unpacking) belongs to the Built-in Collections area. Learn how Tuples (Immutable sequences, unpacking) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "strings-as-immutable-sequences": {
+    "description": "Within Python, Strings as immutable sequences belongs to the Built-in Collections area. Learn how Strings as immutable sequences works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "range-generator-objects": {
+    "description": "Within Python, range() generator objects belongs to the Built-in Collections area. Learn how range() generator objects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "mapping-set-types": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "dictionaries-key-value-hash-maps-dict-methods": {
+    "description": "Within Python, Dictionaries (Key-value hash maps, dict methods) belongs to the Built-in Collections area. Learn how Dictionaries (Key-value hash maps, dict methods) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "sets-frozensets-hash-sets-set-operations": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "time-complexity-of-python-built-ins": {
+    "description": "Asymptotic complexity (Big-O, Big-Theta, Big-Omega) quantifies how an algorithm's runtime and memory scale as input size grows—letting you compare solutions objectively before writing a single line of code.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "comprehensions-iterators": {
+    "description": "Within Python, Comprehensions & Iterators belongs to the Data Structures & Algorithms area. Learn how Comprehensions & Iterators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "comprehensions": {
+    "description": "Within Python, Comprehensions belongs to the Comprehensions & Iterators area. Learn how Comprehensions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "list-comprehensions": {
+    "description": "Within Python, List Comprehensions belongs to the Comprehensions & Iterators area. Learn how List Comprehensions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "dictionary-comprehensions": {
+    "description": "Within Python, Dictionary Comprehensions belongs to the Comprehensions & Iterators area. Learn how Dictionary Comprehensions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "set-comprehensions": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "nested-comprehensions": {
+    "description": "Within Python, Nested Comprehensions belongs to the Comprehensions & Iterators area. Learn how Nested Comprehensions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "generators-iteration": {
+    "description": "Within Python, Generators & Iteration belongs to the Comprehensions & Iterators area. Learn how Generators & Iteration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "iterators-iterables-iter-next": {
+    "description": "Within Python, Iterators & Iterables (__iter__, __next__) belongs to the Comprehensions & Iterators area. Learn how Iterators & Iterables (__iter__, __next__) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "generator-functions-yield-keyword": {
+    "description": "Within Python, Generator Functions (yield keyword) belongs to the Comprehensions & Iterators area. Learn how Generator Functions (yield keyword) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "generator-expressions-lazy-evaluation": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "itertools-module-chain-cycle-islice": {
+    "description": "Within Python, itertools module (chain, cycle, islice) belongs to the Comprehensions & Iterators area. Learn how itertools module (chain, cycle, islice) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "collections-module-specialized-structures": {
+    "description": "Within Python, Collections Module & Specialized Structures belongs to the Data Structures & Algorithms area. Learn how Collections Module & Specialized Structures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "collections-module": {
+    "description": "Within Python, collections Module belongs to the Collections Module & Specialized Structures area. Learn how collections Module works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "collections-defaultdict": {
+    "description": "Within Python, collections.defaultdict belongs to the Collections Module & Specialized Structures area. Learn how collections.defaultdict works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "collections-counter": {
+    "description": "Within Python, collections.Counter belongs to the Collections Module & Specialized Structures area. Learn how collections.Counter works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "collections-deque-double-ended-queue": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "collections-ordereddict": {
+    "description": "Within Python, collections.OrderedDict belongs to the Collections Module & Specialized Structures area. Learn how collections.OrderedDict works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "specialized-structures": {
+    "description": "Within Python, Specialized Structures belongs to the Collections Module & Specialized Structures area. Learn how Specialized Structures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "collections-namedtuple": {
+    "description": "Within Python, collections.namedtuple belongs to the Collections Module & Specialized Structures area. Learn how collections.namedtuple works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "dataclasses-module-python-3-7": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "heapq-priority-queue-algorithm": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "bisect-array-bisection-binary-search": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "classes-inheritance": {
+    "description": "Within Python, Classes & Inheritance belongs to the Object-Oriented & Advanced Python area. Learn how Classes & Inheritance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "oop-foundations": {
+    "description": "Within Python, OOP Foundations belongs to the Classes & Inheritance area. Learn how OOP Foundations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "class-syntax-init-constructor": {
+    "description": "Within Python, class syntax & __init__ constructor belongs to the Classes & Inheritance area. Learn how class syntax & __init__ constructor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "instance-vs-class-attributes": {
+    "description": "Within Python, Instance vs Class Attributes belongs to the Classes & Inheritance area. Learn how Instance vs Class Attributes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "classmethod-staticmethod": {
+    "description": "Within Python, @classmethod & @staticmethod belongs to the Classes & Inheritance area. Learn how @classmethod & @staticmethod works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "private-protected-conventions-vs-name-mangling": {
+    "description": "Within Python, Private & protected conventions (_ vs __ name mangling) belongs to the Classes & Inheritance area. Learn how Private & protected conventions (_ vs __ name mangling) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "inheritance-abstraction": {
+    "description": "Within Python, Inheritance & Abstraction belongs to the Classes & Inheritance area. Learn how Inheritance & Abstraction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "single-multiple-inheritance": {
+    "description": "Within Python, Single & Multiple Inheritance belongs to the Classes & Inheritance area. Learn how Single & Multiple Inheritance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "super-mro-method-resolution-order": {
+    "description": "Within Python, super() & MRO (Method Resolution Order) belongs to the Classes & Inheritance area. Learn how super() & MRO (Method Resolution Order) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "duck-typing-polymorphism": {
+    "description": "Within Python, Duck Typing & Polymorphism belongs to the Classes & Inheritance area. Learn how Duck Typing & Polymorphism works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "abc-module-abstract-base-classes": {
+    "description": "Within Python, abc module (Abstract Base Classes) belongs to the Classes & Inheritance area. Learn how abc module (Abstract Base Classes) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "dunder-methods-data-model": {
+    "description": "Within Python, Dunder Methods & Data Model belongs to the Object-Oriented & Advanced Python area. Learn how Dunder Methods & Data Model works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "magic-dunder-methods": {
+    "description": "Within Python, Magic / Dunder Methods belongs to the Dunder Methods & Data Model area. Learn how Magic / Dunder Methods works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "str-vs-repr-representation": {
+    "description": "Within Python, __str__ vs __repr__ (Representation) belongs to the Dunder Methods & Data Model area. Learn how __str__ vs __repr__ (Representation) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "eq-hash-lt-comparisons": {
+    "description": "Within Python, __eq__, __hash__, __lt__ (Comparisons) belongs to the Dunder Methods & Data Model area. Learn how __eq__, __hash__, __lt__ (Comparisons) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "len-getitem-setitem-sequences": {
+    "description": "Within Python, __len__, __getitem__, __setitem__ (Sequences) belongs to the Dunder Methods & Data Model area. Learn how __len__, __getitem__, __setitem__ (Sequences) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "call-callable-class-instances": {
+    "description": "Within Python, __call__ (Callable class instances) belongs to the Dunder Methods & Data Model area. Learn how __call__ (Callable class instances) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "descriptors-attribute-access": {
+    "description": "Within Python, Descriptors & Attribute Access belongs to the Dunder Methods & Data Model area. Learn how Descriptors & Attribute Access works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "properties-property-setter-deleter": {
+    "description": "Within Python, Properties (@property, @setter, @deleter) belongs to the Dunder Methods & Data Model area. Learn how Properties (@property, @setter, @deleter) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "descriptor-protocol-get-set-delete": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "getattr-vs-getattribute": {
+    "description": "Within Python, __getattr__ vs __getattribute__ belongs to the Dunder Methods & Data Model area. Learn how __getattr__ vs __getattribute__ works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "slots-memory-attribute-optimization": {
+    "description": "Within Python, __slots__ (Memory & attribute optimization) belongs to the Dunder Methods & Data Model area. Learn how __slots__ (Memory & attribute optimization) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "decorators-context-managers": {
+    "description": "Within Python, Decorators & Context Managers belongs to the Object-Oriented & Advanced Python area. Learn how Decorators & Context Managers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "decorators": {
+    "description": "Within Python, Decorators belongs to the Decorators & Context Managers area. Learn how Decorators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "function-decorators-syntax-decorator": {
+    "description": "Within Python, Function Decorators syntax (@decorator) belongs to the Decorators & Context Managers area. Learn how Function Decorators syntax (@decorator) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "decorators-with-arguments-closure-factories": {
+    "description": "Within Python, Decorators with arguments (closure factories) belongs to the Decorators & Context Managers area. Learn how Decorators with arguments (closure factories) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "functools-wraps-metadata-preservation": {
+    "description": "Within Python, functools.wraps (Metadata preservation) belongs to the Decorators & Context Managers area. Learn how functools.wraps (Metadata preservation) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "class-based-decorators": {
+    "description": "Within Python, Class-based Decorators belongs to the Decorators & Context Managers area. Learn how Class-based Decorators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "context-managers": {
+    "description": "Within Python, Context Managers belongs to the Decorators & Context Managers area. Learn how Context Managers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "with-statement-context-protocol": {
+    "description": "Within Python, with statement & context protocol belongs to the Decorators & Context Managers area. Learn how with statement & context protocol works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "enter-and-exit-methods": {
+    "description": "Within Python, __enter__ and __exit__ methods belongs to the Decorators & Context Managers area. Learn how __enter__ and __exit__ methods works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "contextlib-contextmanager-generator-utility": {
+    "description": "Within Python, contextlib.contextmanager generator utility belongs to the Decorators & Context Managers area. Learn how contextlib.contextmanager generator utility works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "contextlib-exitstack": {
+    "description": "Within Python, contextlib.ExitStack belongs to the Decorators & Context Managers area. Learn how contextlib.ExitStack works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "metaclasses-type-hinting": {
+    "description": "Within Python, Metaclasses & Type Hinting belongs to the Object-Oriented & Advanced Python area. Learn how Metaclasses & Type Hinting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "metaprogramming": {
+    "description": "Within Python, Metaprogramming belongs to the Metaclasses & Type Hinting area. Learn how Metaprogramming works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "type-as-a-class-factory": {
+    "description": "Within Python, type as a class factory belongs to the Metaclasses & Type Hinting area. Learn how type as a class factory works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "custom-metaclasses-new-init": {
+    "description": "Within Python, Custom Metaclasses (__new__, __init__) belongs to the Metaclasses & Type Hinting area. Learn how Custom Metaclasses (__new__, __init__) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "init-subclass-hook-python-3-6": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "inspect-module-runtime-introspection": {
+    "description": "Within Python, inspect module (Runtime introspection) belongs to the Metaclasses & Type Hinting area. Learn how inspect module (Runtime introspection) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "type-hinting": {
+    "description": "Within Python, Type Hinting belongs to the Metaclasses & Type Hinting area. Learn how Type Hinting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "type-annotations-pep-484": {
+    "description": "Within Python, Type Annotations (PEP 484) belongs to the Metaclasses & Type Hinting area. Learn how Type Annotations (PEP 484) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "typing-module-union-optional-any-callable": {
+    "description": "Within Python, typing module (Union, Optional, Any, Callable) belongs to the Metaclasses & Type Hinting area. Learn how typing module (Union, Optional, Any, Callable) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "generics-typevar-generic-t": {
+    "description": "Within Python, Generics (TypeVar, Generic[T]) belongs to the Metaclasses & Type Hinting area. Learn how Generics (TypeVar, Generic[T]) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pydantic-for-schema-validation": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "filesystem-system-utilities": {
+    "description": "Within Python, Filesystem & System Utilities belongs to the Standard Library & Utilities area. Learn how Filesystem & System Utilities works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "filesystem-os": {
+    "description": "Within Python, Filesystem & OS belongs to the Filesystem & System Utilities area. Learn how Filesystem & OS works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pathlib-path-modern-object-oriented-paths": {
+    "description": "Within Python, pathlib.Path (Modern object-oriented paths) belongs to the Filesystem & System Utilities area. Learn how pathlib.Path (Modern object-oriented paths) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "os-os-path-modules": {
+    "description": "Within Python, os & os.path modules belongs to the Filesystem & System Utilities area. Learn how os & os.path modules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "shutil-copying-moving-archiving-files": {
+    "description": "Within Python, shutil (Copying, moving, archiving files) belongs to the Filesystem & System Utilities area. Learn how shutil (Copying, moving, archiving files) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "sys-argv-exit-path-platform": {
+    "description": "Within Python, sys (argv, exit, path, platform) belongs to the Filesystem & System Utilities area. Learn how sys (argv, exit, path, platform) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "cli-subprocesses": {
+    "description": "Within Python, CLI & Subprocesses belongs to the Filesystem & System Utilities area. Learn how CLI & Subprocesses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "argparse-standard-cli-argument-parser": {
+    "description": "Within Python, argparse (Standard CLI argument parser) belongs to the Filesystem & System Utilities area. Learn how argparse (Standard CLI argument parser) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "click-typer-ergonomic-cli-frameworks": {
+    "description": "Within Python, click / typer (Ergonomic CLI frameworks) belongs to the Filesystem & System Utilities area. Learn how click / typer (Ergonomic CLI frameworks) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "subprocess-spawning-processes-run-popen": {
+    "description": "Within Python, subprocess (Spawning processes, run, Popen) belongs to the Filesystem & System Utilities area. Learn how subprocess (Spawning processes, run, Popen) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "tempfile-glob-modules": {
+    "description": "Within Python, tempfile & glob modules belongs to the Filesystem & System Utilities area. Learn how tempfile & glob modules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "data-serialization-text-processing": {
+    "description": "Within Python, Data Serialization & Text Processing belongs to the Standard Library & Utilities area. Learn how Data Serialization & Text Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "serialization-configs": {
+    "description": "Within Python, Serialization & Configs belongs to the Data Serialization & Text Processing area. Learn how Serialization & Configs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "json-module-loads-dumps-load-dump": {
+    "description": "Within Python, json module (loads, dumps, load, dump) belongs to the Data Serialization & Text Processing area. Learn how json module (loads, dumps, load, dump) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "csv-module-reader-writer-dictreader": {
+    "description": "Within Python, csv module (reader, writer, DictReader) belongs to the Data Serialization & Text Processing area. Learn how csv module (reader, writer, DictReader) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pickle-python-object-serialization": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "tomllib-pyyaml-config-formats": {
+    "description": "Within Python, tomllib & PyYAML (Config formats) belongs to the Data Serialization & Text Processing area. Learn how tomllib & PyYAML (Config formats) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "regex-text-tools": {
+    "description": "Within Python, Regex & Text Tools belongs to the Data Serialization & Text Processing area. Learn how Regex & Text Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "re-module-regular-expressions-pattern-matching": {
+    "description": "Within Python, re module (Regular expressions, pattern matching) belongs to the Data Serialization & Text Processing area. Learn how re module (Regular expressions, pattern matching) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "formatted-string-literals-f-strings": {
+    "description": "Within Python, Formatted String Literals (f-strings) belongs to the Data Serialization & Text Processing area. Learn how Formatted String Literals (f-strings) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "string-module-template-strings": {
+    "description": "Within Python, string module & template strings belongs to the Data Serialization & Text Processing area. Learn how string module & template strings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "unicodedata-encodings-utf-8": {
+    "description": "Within Python, unicodedata & encodings (UTF-8) belongs to the Data Serialization & Text Processing area. Learn how unicodedata & encodings (UTF-8) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "date-time-functional-tools": {
+    "description": "Within Python, Date, Time & Functional Tools belongs to the Standard Library & Utilities area. Learn how Date, Time & Functional Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "date-time-handling": {
+    "description": "Within Python, Date & Time Handling belongs to the Date, Time & Functional Tools area. Learn how Date & Time Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "datetime-module-date-time-datetime": {
+    "description": "Within Python, datetime module (date, time, datetime) belongs to the Date, Time & Functional Tools area. Learn how datetime module (date, time, datetime) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "zoneinfo-iana-time-zone-support": {
+    "description": "Within Python, zoneinfo (IANA Time zone support) belongs to the Date, Time & Functional Tools area. Learn how zoneinfo (IANA Time zone support) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "timedelta-arithmetic-strftime-strptime": {
+    "description": "Within Python, timedelta arithmetic & strftime/strptime belongs to the Date, Time & Functional Tools area. Learn how timedelta arithmetic & strftime/strptime works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "calendar-time-modules": {
+    "description": "Within Python, calendar & time modules belongs to the Date, Time & Functional Tools area. Learn how calendar & time modules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "functional-math-tools": {
+    "description": "Within Python, Functional & Math Tools belongs to the Date, Time & Functional Tools area. Learn how Functional & Math Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "functools-partial-lru-cache": {
+    "description": "Within Python, functools.partial & lru_cache belongs to the Date, Time & Functional Tools area. Learn how functools.partial & lru_cache works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "functools-reduce-cmp-to-key": {
+    "description": "Within Python, functools.reduce & cmp_to_key belongs to the Date, Time & Functional Tools area. Learn how functools.reduce & cmp_to_key works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "itertools-product-permutations-combinations": {
+    "description": "Within Python, itertools (product, permutations, combinations) belongs to the Date, Time & Functional Tools area. Learn how itertools (product, permutations, combinations) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "math-cmath-statistics-modules": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "virtual-environments-dependency-managers": {
+    "description": "Within Python, Virtual Environments & Dependency Managers belongs to the Virtual Environments & Packaging area. Learn how Virtual Environments & Dependency Managers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "virtual-environments": {
+    "description": "Within Python, Virtual Environments belongs to the Virtual Environments & Dependency Managers area. Learn how Virtual Environments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "venv-standard-library-virtualenv": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "virtualenv": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "conda-miniconda-environments": {
+    "description": "Within Python, conda / miniconda environments belongs to the Virtual Environments & Dependency Managers area. Learn how conda / miniconda environments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "package-dependency-managers": {
+    "description": "Within Python, Package & Dependency Managers belongs to the Virtual Environments & Dependency Managers area. Learn how Package & Dependency Managers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "uv-ultra-fast-rust-package-manager": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "poetry-dependency-packaging-manager": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pip-pip-tools-requirements-txt": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pipx-isolated-cli-application-runner": {
+    "description": "Within Python, pipx (Isolated CLI application runner) belongs to the Virtual Environments & Dependency Managers area. Learn how pipx (Isolated CLI application runner) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "packaging-builds-pypi-distribution": {
+    "description": "Within Python, Packaging, Builds & PyPI Distribution belongs to the Virtual Environments & Packaging area. Learn how Packaging, Builds & PyPI Distribution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "package-configuration": {
+    "description": "Within Python, Package Configuration belongs to the Packaging, Builds & PyPI Distribution area. Learn how Package Configuration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pyproject-toml-pep-517-518-621-standard": {
+    "description": "Within Python, pyproject.toml (PEP 517/518/621 standard) belongs to the Packaging, Builds & PyPI Distribution area. Learn how pyproject.toml (PEP 517/518/621 standard) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "setup-py-setup-cfg-legacy-setup-tools": {
+    "description": "Within Python, setup.py & setup.cfg (Legacy setup tools) belongs to the Packaging, Builds & PyPI Distribution area. Learn how setup.py & setup.cfg (Legacy setup tools) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "build-backends-hatchling-flit-setuptools": {
+    "description": "Within Python, Build backends: hatchling, flit, setuptools belongs to the Packaging, Builds & PyPI Distribution area. Learn how Build backends: hatchling, flit, setuptools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "distribution-pypi": {
+    "description": "Within Python, Distribution & PyPI belongs to the Packaging, Builds & PyPI Distribution area. Learn how Distribution & PyPI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "building-wheels-whl-source-distributions-tar-gz": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "twine-uv-publish-publishing-to-pypi": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "testpypi-staging-workflow": {
+    "description": "Within Python, TestPyPI staging workflow belongs to the Packaging, Builds & PyPI Distribution area. Learn how TestPyPI staging workflow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "semantic-versioning-semver": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "concurrency-models-the-gil": {
+    "description": "Within Python, Concurrency Models & The GIL belongs to the Concurrency & Asynchronous Programming area. Learn how Concurrency Models & The GIL works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "python-runtime-gil": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "global-interpreter-lock-gil-mechanics": {
+    "description": "Within Python, Global Interpreter Lock (GIL) mechanics belongs to the Concurrency Models & The GIL area. Learn how Global Interpreter Lock (GIL) mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "cpu-bound-vs-i-o-bound-bottlenecks": {
+    "description": "Within Python, CPU-bound vs I/O-bound bottlenecks belongs to the Concurrency Models & The GIL area. Learn how CPU-bound vs I/O-bound bottlenecks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "free-threaded-python-pep-703-python-3-13": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "multithreading": {
+    "description": "Within Python, Multithreading belongs to the Concurrency Models & The GIL area. Learn how Multithreading works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "threading-module": {
+    "description": "Within Python, threading module belongs to the Concurrency Models & The GIL area. Learn how threading module works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "concurrent-futures-threadpoolexecutor": {
+    "description": "Within Python, concurrent.futures.ThreadPoolExecutor belongs to the Concurrency Models & The GIL area. Learn how concurrent.futures.ThreadPoolExecutor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "thread-safety-synchronization-lock-rlock-semaphore": {
+    "description": "Within Python, Thread Safety & Synchronization (Lock, RLock, Semaphore) belongs to the Concurrency Models & The GIL area. Learn how Thread Safety & Synchronization (Lock, RLock, Semaphore) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "race-conditions-deadlocks": {
+    "description": "Within Python, Race Conditions & Deadlocks belongs to the Concurrency Models & The GIL area. Learn how Race Conditions & Deadlocks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "multiprocessing-asynchronous-i-o": {
+    "description": "Within Python, Multiprocessing & Asynchronous I/O belongs to the Concurrency & Asynchronous Programming area. Learn how Multiprocessing & Asynchronous I/O works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "multiprocessing": {
+    "description": "Within Python, Multiprocessing belongs to the Multiprocessing & Asynchronous I/O area. Learn how Multiprocessing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "multiprocessing-module": {
+    "description": "Within Python, multiprocessing module belongs to the Multiprocessing & Asynchronous I/O area. Learn how multiprocessing module works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "concurrent-futures-processpoolexecutor": {
+    "description": "Within Python, concurrent.futures.ProcessPoolExecutor belongs to the Multiprocessing & Asynchronous I/O area. Learn how concurrent.futures.ProcessPoolExecutor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "ipc-queues-pipes": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "shared-memory-multiprocessing-shared-memory": {
+    "description": "Within Python, Shared memory (multiprocessing.shared_memory) belongs to the Multiprocessing & Asynchronous I/O area. Learn how Shared memory (multiprocessing.shared_memory) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "asyncio-async-i-o": {
+    "description": "Within Python, asyncio (Async I/O) belongs to the Multiprocessing & Asynchronous I/O area. Learn how asyncio (Async I/O) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "asyncio-event-loop-architecture": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "async-def-await-syntax": {
+    "description": "Within Python, async def & await syntax belongs to the Multiprocessing & Asynchronous I/O area. Learn how async def & await syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "asyncio-gather-taskgroup-python-3-11": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "httpx-aiohttp-asynchronous-http-clients": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "testing-frameworks": {
+    "description": "Within Python, Testing Frameworks belongs to the Testing & Code Quality area. Learn how Testing Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "test-frameworks": {
+    "description": "Within Python, Test Frameworks belongs to the Testing Frameworks area. Learn how Test Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pytest-de-facto-standard-test-runner": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "pytest-fixtures-autouse-fixtures": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "parametrized-tests-pytest-mark-parametrize": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "unittest-built-in-framework": {
+    "description": "Within Python, unittest (Built-in framework) belongs to the Testing Frameworks area. Learn how unittest (Built-in framework) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "mocking-test-strategies": {
+    "description": "Within Python, Mocking & Test Strategies belongs to the Testing Frameworks area. Learn how Mocking & Test Strategies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "mocking-monkeypatching-pytest-mock-unittest-mock": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "coverage-py-pytest-cov-code-coverage-reports": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "hypothesis-property-based-testing": {
+    "description": "Within Python, Hypothesis (Property-based testing) belongs to the Testing Frameworks area. Learn how Hypothesis (Property-based testing) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "integration-end-to-end-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "code-quality-linting-formatting": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "linters-formatters": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "ruff-blazing-fast-linter-code-formatter": {
+    "description": "Within Python, ruff (Blazing fast linter & code formatter) belongs to the Code Quality, Linting & Formatting area. Learn how ruff (Blazing fast linter & code formatter) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "black-the-uncompromising-python-code-formatter": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "flake8-pylint": {
+    "description": "Within Python, flake8 & pylint belongs to the Code Quality, Linting & Formatting area. Learn how flake8 & pylint works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "isort-import-sorting": {
+    "description": "Within Python, isort (Import sorting) belongs to the Code Quality, Linting & Formatting area. Learn how isort (Import sorting) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "static-analysis-ci-cd": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "mypy-static-type-checker": {
+    "description": "Within Python, mypy (Static type checker) belongs to the Code Quality, Linting & Formatting area. Learn how mypy (Static type checker) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Python projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50P — Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "pre-commit-hooks-configuration": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "github-actions-ci-pipeline-for-python": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "security-scanning-with-bandit-pip-audit": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  }
+}

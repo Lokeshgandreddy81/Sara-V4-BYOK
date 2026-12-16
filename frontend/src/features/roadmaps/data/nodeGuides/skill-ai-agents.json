@@ -1,0 +1,2727 @@
+{
+  "pre-requisites": {
+    "description": "Within AI Agents, Pre-requisites belongs to the Prerequisites & LLM Fundamentals area. Learn how Pre-requisites works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "engineering-primitives": {
+    "description": "Within AI Agents, Engineering Primitives belongs to the Pre-requisites area. Learn how Engineering Primitives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "basic-backend-development": {
+    "description": "Within AI Agents, Basic Backend Development belongs to the Pre-requisites area. Learn how Basic Backend Development works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "git-and-terminal-usage": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "rest-api-knowledge": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "model-families-and-licenses": {
+    "description": "Within AI Agents, Model Families and Licenses belongs to the Pre-requisites area. Learn how Model Families and Licenses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "open-weight-models": {
+    "description": "Within AI Agents, Open Weight Models belongs to the Pre-requisites area. Learn how Open Weight Models works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "closed-weight-models": {
+    "description": "Within AI Agents, Closed Weight Models belongs to the Pre-requisites area. Learn how Closed Weight Models works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "llm-fundamentals": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "understand-the-basics": {
+    "description": "Within AI Agents, Understand the Basics belongs to the LLM Fundamentals area. Learn how Understand the Basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "streamed-vs-unstreamed-responses": {
+    "description": "Within AI Agents, Streamed vs Unstreamed Responses belongs to the LLM Fundamentals area. Learn how Streamed vs Unstreamed Responses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "reasoning-vs-standard-models": {
+    "description": "Within AI Agents, Reasoning vs Standard Models belongs to the LLM Fundamentals area. Learn how Reasoning vs Standard Models works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "fine-tuning-vs-prompt-engineering": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "embeddings-and-vector-search": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "understand-the-basics-of-rag": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "pricing-of-common-models": {
+    "description": "Within AI Agents, Pricing of Common Models belongs to the LLM Fundamentals area. Learn how Pricing of Common Models works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "model-mechanics-generation-controls": {
+    "description": "Within AI Agents, Model Mechanics & Generation Controls belongs to the LLM Fundamentals area. Learn how Model Mechanics & Generation Controls works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "tokenization": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "context-windows": {
+    "description": "Within AI Agents, Context Windows belongs to the LLM Fundamentals area. Learn how Context Windows works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "temperature": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "top-p": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "frequency-penalty": {
+    "description": "Within AI Agents, Frequency Penalty belongs to the LLM Fundamentals area. Learn how Frequency Penalty works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "presence-penalty": {
+    "description": "Within AI Agents, Presence Penalty belongs to the LLM Fundamentals area. Learn how Presence Penalty works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "stopping-criteria": {
+    "description": "Within AI Agents, Stopping Criteria belongs to the LLM Fundamentals area. Learn how Stopping Criteria works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "max-length": {
+    "description": "Within AI Agents, Max Length belongs to the LLM Fundamentals area. Learn how Max Length works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "ai-agents-101": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "example-usecases": {
+    "description": "Within AI Agents, Example Usecases belongs to the AI Agents 101 area. Learn how Example Usecases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "personal-assistant": {
+    "description": "Within AI Agents, Personal assistant belongs to the AI Agents 101 area. Learn how Personal assistant works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "code-generation": {
+    "description": "Within AI Agents, Code generation belongs to the AI Agents 101 area. Learn how Code generation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "data-analysis": {
+    "description": "Within AI Agents, Data analysis belongs to the AI Agents 101 area. Learn how Data analysis works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "web-scraping-crawling": {
+    "description": "Within AI Agents, Web Scraping / Crawling belongs to the AI Agents 101 area. Learn how Web Scraping / Crawling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "npc-game-ai": {
+    "description": "Game development combines real-time rendering pipelines, deterministic simulation loops, physics, AI pathfinding, and low-latency multiplayer networking. Managing frame budgets, memory allocation, and authoritative server reconciliation keeps gameplay responsive and fair.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Game Programming Patterns (Free Online Book)",
+        "url": "https://gameprogrammingpatterns.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Pathfinding & Game Algorithms",
+        "url": "https://www.redblobgames.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Gabriel Gambetta — Fast-Paced Multiplayer Architecture",
+        "url": "https://www.gabrielgambetta.com/client-server-game-architecture.html"
+      }
+    ]
+  },
+  "agent-loop": {
+    "description": "Within AI Agents, Agent Loop belongs to the AI Agents 101 area. Learn how Agent Loop works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "perception-user-input": {
+    "description": "Within AI Agents, Perception / User Input belongs to the AI Agents 101 area. Learn how Perception / User Input works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "reason-and-plan": {
+    "description": "Within AI Agents, Reason and Plan belongs to the AI Agents 101 area. Learn how Reason and Plan works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "acting-tool-invocation": {
+    "description": "Within AI Agents, Acting / Tool Invocation belongs to the AI Agents 101 area. Learn how Acting / Tool Invocation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "observation-reflection": {
+    "description": "Within AI Agents, Observation & Reflection belongs to the AI Agents 101 area. Learn how Observation & Reflection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Prompt Engineering Roadmap",
+        "roadmapId": "skill-prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "writing-good-prompts": {
+    "description": "Within AI Agents, Writing Good Prompts belongs to the Prompt Engineering area. Learn how Writing Good Prompts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "be-specific-in-what-you-want": {
+    "description": "Within AI Agents, Be specific in what you want belongs to the Prompt Engineering area. Learn how Be specific in what you want works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "provide-additional-context": {
+    "description": "Within AI Agents, Provide additional context belongs to the Prompt Engineering area. Learn how Provide additional context works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "use-relevant-technical-terms": {
+    "description": "Within AI Agents, Use relevant technical terms belongs to the Prompt Engineering area. Learn how Use relevant technical terms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "use-examples-in-your-prompt": {
+    "description": "Within AI Agents, Use Examples in your Prompt belongs to the Prompt Engineering area. Learn how Use Examples in your Prompt works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "specify-length-format-etc": {
+    "description": "Within AI Agents, Specify Length, format etc belongs to the Prompt Engineering area. Learn how Specify Length, format etc works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "iterate-and-test-your-prompts": {
+    "description": "Within AI Agents, Iterate and Test your Prompts belongs to the Prompt Engineering area. Learn how Iterate and Test your Prompts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "prompting-techniques": {
+    "description": "Within AI Agents, Prompting Techniques belongs to the Prompt Engineering area. Learn how Prompting Techniques works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Prompt Engineering Roadmap",
+        "roadmapId": "skill-prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "chain-of-thought-cot": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "tree-of-thought": {
+    "description": "Within AI Agents, Tree-of-Thought belongs to the Prompt Engineering area. Learn how Tree-of-Thought works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "tools-actions": {
+    "description": "Within AI Agents, Tools / Actions belongs to the Tools, Actions & MCP area. Learn how Tools / Actions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "tool-definition": {
+    "description": "Within AI Agents, Tool Definition belongs to the Tools / Actions area. Learn how Tool Definition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "name-and-description": {
+    "description": "Within AI Agents, Name and Description belongs to the Tools / Actions area. Learn how Name and Description works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "input-output-schema": {
+    "description": "Within AI Agents, Input / Output Schema belongs to the Tools / Actions area. Learn how Input / Output Schema works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "Within AI Agents, Error Handling belongs to the Tools / Actions area. Learn how Error Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "usage-examples": {
+    "description": "Within AI Agents, Usage Examples belongs to the Tools / Actions area. Learn how Usage Examples works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "examples-of-tools": {
+    "description": "Within AI Agents, Examples of Tools belongs to the Tools / Actions area. Learn how Examples of Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "web-search": {
+    "description": "Within AI Agents, Web Search belongs to the Tools / Actions area. Learn how Web Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "code-execution-repl": {
+    "description": "Within AI Agents, Code Execution / REPL belongs to the Tools / Actions area. Learn how Code Execution / REPL works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "database-queries": {
+    "description": "Within AI Agents, Database Queries belongs to the Tools / Actions area. Learn how Database Queries works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "api-requests": {
+    "description": "Within AI Agents, API Requests belongs to the Tools / Actions area. Learn how API Requests works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "email-slack-sms": {
+    "description": "Within AI Agents, Email / Slack / SMS belongs to the Tools / Actions area. Learn how Email / Slack / SMS works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "file-system-access": {
+    "description": "Within AI Agents, File System Access belongs to the Tools / Actions area. Learn how File System Access works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "model-context-protocol-mcp": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "core-components": {
+    "description": "Within AI Agents, Core Components belongs to the Model Context Protocol (MCP) area. Learn how Core Components works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "mcp-hosts": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "mcp-client": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "mcp-servers": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "deployment-modes": {
+    "description": "Within AI Agents, Deployment Modes belongs to the Model Context Protocol (MCP) area. Learn how Deployment Modes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "local-desktop": {
+    "description": "Within AI Agents, Local Desktop belongs to the Model Context Protocol (MCP) area. Learn how Local Desktop works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "remote-cloud": {
+    "description": "Within AI Agents, Remote / Cloud belongs to the Model Context Protocol (MCP) area. Learn how Remote / Cloud works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "agent-memory": {
+    "description": "Agent Memory is an essential building block of AI Agents. Build solid intuition for how Agent Memory works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "memory-types": {
+    "description": "Within AI Agents, Memory Types belongs to the Agent Memory area. Learn how Memory Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "short-term-memory": {
+    "description": "Within AI Agents, Short Term Memory belongs to the Agent Memory area. Learn how Short Term Memory works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "long-term-memory": {
+    "description": "Within AI Agents, Long Term Memory belongs to the Agent Memory area. Learn how Long Term Memory works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "episodic-vs-semantic-memory": {
+    "description": "Within AI Agents, Episodic vs Semantic Memory belongs to the Agent Memory area. Learn how Episodic vs Semantic Memory works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "maintaining-memory": {
+    "description": "Within AI Agents, Maintaining Memory belongs to the Agent Memory area. Learn how Maintaining Memory works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "within-prompt": {
+    "description": "Within AI Agents, Within Prompt belongs to the Agent Memory area. Learn how Within Prompt works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "rag-and-vector-databases": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "user-profile-storage": {
+    "description": "Within AI Agents, User Profile Storage belongs to the Agent Memory area. Learn how User Profile Storage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "summarization-compression": {
+    "description": "Within AI Agents, Summarization / Compression belongs to the Agent Memory area. Learn how Summarization / Compression works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "forgetting-aging-strategies": {
+    "description": "Within AI Agents, Forgetting / Aging Strategies belongs to the Agent Memory area. Learn how Forgetting / Aging Strategies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "common-architectures": {
+    "description": "Within AI Agents, Common Architectures belongs to the Agent Architectures area. Learn how Common Architectures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "single-agent-patterns": {
+    "description": "Within AI Agents, Single Agent Patterns belongs to the Common Architectures area. Learn how Single Agent Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "react-reason-act": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "rag-agent": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "planner-executor": {
+    "description": "Within AI Agents, Planner Executor belongs to the Common Architectures area. Learn how Planner Executor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "dag-agents": {
+    "description": "Within AI Agents, DAG Agents belongs to the Common Architectures area. Learn how DAG Agents works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "multi-agent-reflection": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "multi-agents": {
+    "description": "Within AI Agents, Multi-Agents belongs to the Common Architectures area. Learn how Multi-Agents works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "self-critique-agents": {
+    "description": "Within AI Agents, Self-critique Agents belongs to the Common Architectures area. Learn how Self-critique Agents works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "building-agents": {
+    "description": "Building Agents is an essential building block of AI Agents. Build solid intuition for how Building Agents works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "manual-from-scratch": {
+    "description": "Within AI Agents, Manual (from scratch) belongs to the Building Agents area. Learn how Manual (from scratch) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "direct-llm-api-calls": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "implementing-the-agent-loop": {
+    "description": "Within AI Agents, Implementing the agent loop belongs to the Building Agents area. Learn how Implementing the agent loop works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "parsing-model-output": {
+    "description": "Within AI Agents, Parsing model output belongs to the Building Agents area. Learn how Parsing model output works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "error-rate-limit-handling": {
+    "description": "Within AI Agents, Error & Rate-limit handling belongs to the Building Agents area. Learn how Error & Rate-limit handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "llm-native-function-calling": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "openai-functions-calling": {
+    "description": "Within AI Agents, OpenAI Functions Calling belongs to the Building Agents area. Learn how OpenAI Functions Calling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "openai-assistant-api": {
+    "description": "Within AI Agents, OpenAI Assistant API belongs to the Building Agents area. Learn how OpenAI Assistant API works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "anthropic-tool-use": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "gemini-function-calling": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "building-using-frameworks": {
+    "description": "Within AI Agents, Building Using Frameworks belongs to the Building Agents area. Learn how Building Using Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "langchain": {
+    "description": "Within AI Agents, LangChain belongs to the Building Agents area. Learn how LangChain works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "langgraph": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "llamaindex": {
+    "description": "Within AI Agents, LlamaIndex belongs to the Building Agents area. Learn how LlamaIndex works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "crewai": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "autogen": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "haystack": {
+    "description": "Within AI Agents, Haystack belongs to the Building Agents area. Learn how Haystack works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "smol-depot": {
+    "description": "Within AI Agents, Smol Depot belongs to the Building Agents area. Learn how Smol Depot works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "agno": {
+    "description": "Within AI Agents, Agno belongs to the Building Agents area. Learn how Agno works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "evaluation-and-testing": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "metrics-to-track": {
+    "description": "Within AI Agents, Metrics to Track belongs to the Evaluation and Testing area. Learn how Metrics to Track works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "unit-testing-for-individual-tools": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "integration-testing-for-flows": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "human-in-the-loop-evaluation": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "deepeval": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "ragas": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "observability-tools": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "structured-logging-tracing": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "langsmith": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "langfuse": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "helicone": {
+    "description": "Within AI Agents, Helicone belongs to the Evaluation and Testing area. Learn how Helicone works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "openllmetry": {
+    "description": "Within AI Agents, openllmetry belongs to the Evaluation and Testing area. Learn how openllmetry works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "security-ethics": {
+    "description": "Within AI Agents, Security & Ethics belongs to the Evaluation, Observability & Security area. Learn how Security & Ethics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "defensive-guardrails": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "prompt-injection-jailbreaks": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "tool-sandboxing-permissioning": {
+    "description": "Within AI Agents, Tool sandboxing / Permissioning belongs to the Security & Ethics area. Learn how Tool sandboxing / Permissioning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "data-privacy-pii-redaction": {
+    "description": "Within AI Agents, Data Privacy + PII Redaction belongs to the Security & Ethics area. Learn how Data Privacy + PII Redaction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "ethics-safety": {
+    "description": "Within AI Agents, Ethics & Safety belongs to the Security & Ethics area. Learn how Ethics & Safety works in practice, when to apply it, and the edge cases or trade-offs to watch for in real AI Agents projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "bias-toxicity-guardrails": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "safety-red-team-testing": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  }
+}

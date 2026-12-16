@@ -1,0 +1,3052 @@
+{
+  "programming-paradigms": {
+    "description": "Within Design and Architecture, Programming Paradigms belongs to the Programming Paradigms & Fundamentals area. Learn how Programming Paradigms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "object-oriented-programming-oop": {
+    "description": "Within Design and Architecture, Object-Oriented Programming (OOP) belongs to the Programming Paradigms area. Learn how Object-Oriented Programming (OOP) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "encapsulation-data-hiding": {
+    "description": "Within Design and Architecture, Encapsulation & Data Hiding belongs to the Programming Paradigms area. Learn how Encapsulation & Data Hiding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "inheritance-vs-composition": {
+    "description": "Within Design and Architecture, Inheritance vs Composition belongs to the Programming Paradigms area. Learn how Inheritance vs Composition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "polymorphism-subtyping-parametric": {
+    "description": "Within Design and Architecture, Polymorphism (Subtyping & Parametric) belongs to the Programming Paradigms area. Learn how Polymorphism (Subtyping & Parametric) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "abstraction-interface-contracts": {
+    "description": "Within Design and Architecture, Abstraction & Interface Contracts belongs to the Programming Paradigms area. Learn how Abstraction & Interface Contracts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "functional-procedural-paradigms": {
+    "description": "Within Design and Architecture, Functional & Procedural Paradigms belongs to the Programming Paradigms area. Learn how Functional & Procedural Paradigms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "pure-functions-immutability": {
+    "description": "Within Design and Architecture, Pure Functions & Immutability belongs to the Programming Paradigms area. Learn how Pure Functions & Immutability works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "first-class-higher-order-functions": {
+    "description": "Within Design and Architecture, First-Class & Higher-Order Functions belongs to the Programming Paradigms area. Learn how First-Class & Higher-Order Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "declarative-vs-imperative-flow": {
+    "description": "Within Design and Architecture, Declarative vs Imperative Flow belongs to the Programming Paradigms area. Learn how Declarative vs Imperative Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "procedural-structured-programming": {
+    "description": "Within Design and Architecture, Procedural & Structured Programming belongs to the Programming Paradigms area. Learn how Procedural & Structured Programming works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "core-design-principles": {
+    "description": "Within Design and Architecture, Core Design Principles belongs to the Programming Paradigms & Fundamentals area. Learn how Core Design Principles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "solid-principles": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "single-responsibility-principle-srp": {
+    "description": "Within Design and Architecture, Single Responsibility Principle (SRP) belongs to the Core Design Principles area. Learn how Single Responsibility Principle (SRP) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "open-closed-principle-ocp": {
+    "description": "Within Design and Architecture, Open/Closed Principle (OCP) belongs to the Core Design Principles area. Learn how Open/Closed Principle (OCP) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "liskov-substitution-principle-lsp": {
+    "description": "Within Design and Architecture, Liskov Substitution Principle (LSP) belongs to the Core Design Principles area. Learn how Liskov Substitution Principle (LSP) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "interface-segregation-principle-isp": {
+    "description": "Within Design and Architecture, Interface Segregation Principle (ISP) belongs to the Core Design Principles area. Learn how Interface Segregation Principle (ISP) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "dependency-inversion-principle-dip": {
+    "description": "Within Design and Architecture, Dependency Inversion Principle (DIP) belongs to the Core Design Principles area. Learn how Dependency Inversion Principle (DIP) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "pragmatic-software-principles": {
+    "description": "Within Design and Architecture, Pragmatic Software Principles belongs to the Core Design Principles area. Learn how Pragmatic Software Principles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "dry-don-t-repeat-yourself": {
+    "description": "Within Design and Architecture, DRY (Don't Repeat Yourself) belongs to the Core Design Principles area. Learn how DRY (Don't Repeat Yourself) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "kiss-keep-it-simple-stupid": {
+    "description": "Within Design and Architecture, KISS (Keep It Simple, Stupid) belongs to the Core Design Principles area. Learn how KISS (Keep It Simple, Stupid) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "yagni-you-aren-t-gonna-need-it": {
+    "description": "Within Design and Architecture, YAGNI (You Aren't Gonna Need It) belongs to the Core Design Principles area. Learn how YAGNI (You Aren't Gonna Need It) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "law-of-demeter-principle-of-least-knowledge": {
+    "description": "Within Design and Architecture, Law of Demeter (Principle of Least Knowledge) belongs to the Core Design Principles area. Learn how Law of Demeter (Principle of Least Knowledge) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "separation-of-concerns-soc": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "factory-patterns": {
+    "description": "Within Design and Architecture, Factory Patterns belongs to the Creational Design Patterns area. Learn how Factory Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "factory-method-mechanics": {
+    "description": "Within Design and Architecture, Factory Method Mechanics belongs to the Factory Patterns area. Learn how Factory Method Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "simple-factory-idiom": {
+    "description": "Within Design and Architecture, Simple Factory Idiom belongs to the Factory Patterns area. Learn how Simple Factory Idiom works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "factory-method-pattern": {
+    "description": "Within Design and Architecture, Factory Method Pattern belongs to the Factory Patterns area. Learn how Factory Method Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "polymorphic-instantiation": {
+    "description": "Within Design and Architecture, Polymorphic Instantiation belongs to the Factory Patterns area. Learn how Polymorphic Instantiation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "parameter-driven-creators": {
+    "description": "Within Design and Architecture, Parameter-Driven Creators belongs to the Factory Patterns area. Learn how Parameter-Driven Creators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "abstract-factory-mechanics": {
+    "description": "Within Design and Architecture, Abstract Factory Mechanics belongs to the Factory Patterns area. Learn how Abstract Factory Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "abstract-factory-pattern": {
+    "description": "Within Design and Architecture, Abstract Factory Pattern belongs to the Factory Patterns area. Learn how Abstract Factory Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "families-of-related-objects": {
+    "description": "Within Design and Architecture, Families of Related Objects belongs to the Factory Patterns area. Learn how Families of Related Objects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "cross-platform-ui-toolkits-example": {
+    "description": "Within Design and Architecture, Cross-Platform UI Toolkits Example belongs to the Factory Patterns area. Learn how Cross-Platform UI Toolkits Example works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "decoupling-concrete-implementations": {
+    "description": "Within Design and Architecture, Decoupling Concrete Implementations belongs to the Factory Patterns area. Learn how Decoupling Concrete Implementations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "instance-construction-cloning": {
+    "description": "Within Design and Architecture, Instance Construction & Cloning belongs to the Creational Design Patterns area. Learn how Instance Construction & Cloning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "singleton-global-state": {
+    "description": "Within Design and Architecture, Singleton & Global State belongs to the Instance Construction & Cloning area. Learn how Singleton & Global State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "singleton-pattern": {
+    "description": "Within Design and Architecture, Singleton Pattern belongs to the Instance Construction & Cloning area. Learn how Singleton Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "thread-safety-double-checked-locking": {
+    "description": "Within Design and Architecture, Thread Safety & Double-Checked Locking belongs to the Instance Construction & Cloning area. Learn how Thread Safety & Double-Checked Locking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "bill-pugh-singleton-enum-singleton": {
+    "description": "Within Design and Architecture, Bill Pugh Singleton & Enum Singleton belongs to the Instance Construction & Cloning area. Learn how Bill Pugh Singleton & Enum Singleton works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "inversion-of-control-ioc-singletons": {
+    "description": "Within Design and Architecture, Inversion of Control (IoC) Singletons belongs to the Instance Construction & Cloning area. Learn how Inversion of Control (IoC) Singletons works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "builder-prototype": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "builder-pattern": {
+    "description": "Within Design and Architecture, Builder Pattern belongs to the Instance Construction & Cloning area. Learn how Builder Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "fluent-interface-method-chaining": {
+    "description": "Within Design and Architecture, Fluent Interface / Method Chaining belongs to the Instance Construction & Cloning area. Learn how Fluent Interface / Method Chaining works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "director-vs-step-builder": {
+    "description": "Within Design and Architecture, Director vs Step Builder belongs to the Instance Construction & Cloning area. Learn how Director vs Step Builder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "prototype-pattern-shallow-vs-deep-copy": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "adapters-proxies": {
+    "description": "Within Design and Architecture, Adapters & Proxies belongs to the Structural Design Patterns area. Learn how Adapters & Proxies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "adapter-mechanics": {
+    "description": "Within Design and Architecture, Adapter Mechanics belongs to the Adapters & Proxies area. Learn how Adapter Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "adapter-pattern-class-vs-object-adapter": {
+    "description": "Within Design and Architecture, Adapter Pattern (Class vs Object Adapter) belongs to the Adapters & Proxies area. Learn how Adapter Pattern (Class vs Object Adapter) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "legacy-api-wrappers-third-party-integration": {
+    "description": "Within Design and Architecture, Legacy API Wrappers & Third-Party Integration belongs to the Adapters & Proxies area. Learn how Legacy API Wrappers & Third-Party Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "two-way-adapters": {
+    "description": "Within Design and Architecture, Two-Way Adapters belongs to the Adapters & Proxies area. Learn how Two-Way Adapters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "proxy-patterns": {
+    "description": "Within Design and Architecture, Proxy Patterns belongs to the Adapters & Proxies area. Learn how Proxy Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "proxy-pattern": {
+    "description": "Within Design and Architecture, Proxy Pattern belongs to the Adapters & Proxies area. Learn how Proxy Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "virtual-proxy-lazy-loading": {
+    "description": "Within Design and Architecture, Virtual Proxy (Lazy Loading) belongs to the Adapters & Proxies area. Learn how Virtual Proxy (Lazy Loading) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "protection-auth-proxy": {
+    "description": "Within Design and Architecture, Protection / Auth Proxy belongs to the Adapters & Proxies area. Learn how Protection / Auth Proxy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "remote-proxy-caching-proxy": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "composition-interfaces": {
+    "description": "Within Design and Architecture, Composition & Interfaces belongs to the Structural Design Patterns area. Learn how Composition & Interfaces works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "decorator-wrapping": {
+    "description": "Within Design and Architecture, Decorator & Wrapping belongs to the Composition & Interfaces area. Learn how Decorator & Wrapping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "decorator-pattern-dynamic-behavior": {
+    "description": "Within Design and Architecture, Decorator Pattern (Dynamic Behavior) belongs to the Composition & Interfaces area. Learn how Decorator Pattern (Dynamic Behavior) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "composable-middleware-streams": {
+    "description": "Within Design and Architecture, Composable Middleware & Streams belongs to the Composition & Interfaces area. Learn how Composable Middleware & Streams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "decorator-vs-subclassing-explosion": {
+    "description": "Within Design and Architecture, Decorator vs Subclassing Explosion belongs to the Composition & Interfaces area. Learn how Decorator vs Subclassing Explosion works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "system-abstraction-composition": {
+    "description": "Within Design and Architecture, System Abstraction & Composition belongs to the Composition & Interfaces area. Learn how System Abstraction & Composition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "facade-pattern-simplified-subsystems": {
+    "description": "Within Design and Architecture, Facade Pattern (Simplified Subsystems) belongs to the Composition & Interfaces area. Learn how Facade Pattern (Simplified Subsystems) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "composite-pattern-tree-hierarchies": {
+    "description": "Within Design and Architecture, Composite Pattern (Tree Hierarchies) belongs to the Composition & Interfaces area. Learn how Composite Pattern (Tree Hierarchies) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "bridge-pattern-decouple-abstraction-implementation": {
+    "description": "Within Design and Architecture, Bridge Pattern (Decouple Abstraction & Implementation) belongs to the Composition & Interfaces area. Learn how Bridge Pattern (Decouple Abstraction & Implementation) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "flyweight-pattern-memory-optimization": {
+    "description": "Within Design and Architecture, Flyweight Pattern (Memory Optimization) belongs to the Composition & Interfaces area. Learn how Flyweight Pattern (Memory Optimization) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "strategy-observer": {
+    "description": "Within Design and Architecture, Strategy & Observer belongs to the Behavioral Design Patterns area. Learn how Strategy & Observer works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "strategy-mechanics": {
+    "description": "Within Design and Architecture, Strategy Mechanics belongs to the Strategy & Observer area. Learn how Strategy Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "strategy-pattern": {
+    "description": "Within Design and Architecture, Strategy Pattern belongs to the Strategy & Observer area. Learn how Strategy Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "interchangeable-algorithms-at-runtime": {
+    "description": "Within Design and Architecture, Interchangeable Algorithms at Runtime belongs to the Strategy & Observer area. Learn how Interchangeable Algorithms at Runtime works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "dependency-injection-of-strategies": {
+    "description": "Within Design and Architecture, Dependency Injection of Strategies belongs to the Strategy & Observer area. Learn how Dependency Injection of Strategies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "payment-compression-routing-handlers": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "observer-pub-sub": {
+    "description": "Within Design and Architecture, Observer & Pub-Sub belongs to the Strategy & Observer area. Learn how Observer & Pub-Sub works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "observer-pattern": {
+    "description": "Within Design and Architecture, Observer Pattern belongs to the Strategy & Observer area. Learn how Observer Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "subject-observer-registration": {
+    "description": "Within Design and Architecture, Subject & Observer Registration belongs to the Strategy & Observer area. Learn how Subject & Observer Registration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "push-vs-pull-notification-models": {
+    "description": "Within Design and Architecture, Push vs Pull Notification Models belongs to the Strategy & Observer area. Learn how Push vs Pull Notification Models works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "pub-sub-event-buses-event-emitters": {
+    "description": "Within Design and Architecture, Pub-Sub Event Buses & Event Emitters belongs to the Strategy & Observer area. Learn how Pub-Sub Event Buses & Event Emitters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "command-state-template-method": {
+    "description": "Within Design and Architecture, Command, State & Template Method belongs to the Behavioral Design Patterns area. Learn how Command, State & Template Method works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "command-action-queue": {
+    "description": "Within Design and Architecture, Command & Action Queue belongs to the Command, State & Template Method area. Learn how Command & Action Queue works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "command-pattern": {
+    "description": "Within Design and Architecture, Command Pattern belongs to the Command, State & Template Method area. Learn how Command Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "encapsulated-requests-actions": {
+    "description": "Within Design and Architecture, Encapsulated Requests & Actions belongs to the Command, State & Template Method area. Learn how Encapsulated Requests & Actions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "undo-redo-operation-stacks": {
+    "description": "Within Design and Architecture, Undo / Redo Operation Stacks belongs to the Command, State & Template Method area. Learn how Undo / Redo Operation Stacks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "task-queues-transactional-commands": {
+    "description": "Within Design and Architecture, Task Queues & Transactional Commands belongs to the Command, State & Template Method area. Learn how Task Queues & Transactional Commands works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "state-template-behaviors": {
+    "description": "Within Design and Architecture, State & Template Behaviors belongs to the Command, State & Template Method area. Learn how State & Template Behaviors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "state-pattern-finite-state-machines": {
+    "description": "Within Design and Architecture, State Pattern (Finite State Machines) belongs to the Command, State & Template Method area. Learn how State Pattern (Finite State Machines) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "state-transitions-without-conditionals": {
+    "description": "Within Design and Architecture, State Transitions without Conditionals belongs to the Command, State & Template Method area. Learn how State Transitions without Conditionals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "template-method-pattern-hook-methods": {
+    "description": "Within Design and Architecture, Template Method Pattern (Hook Methods) belongs to the Command, State & Template Method area. Learn how Template Method Pattern (Hook Methods) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "inversion-of-control-hollywood-principle": {
+    "description": "Within Design and Architecture, Inversion of Control (Hollywood Principle) belongs to the Command, State & Template Method area. Learn how Inversion of Control (Hollywood Principle) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "coordination-responsibility": {
+    "description": "Within Design and Architecture, Coordination & Responsibility belongs to the Behavioral Design Patterns area. Learn how Coordination & Responsibility works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "pipelines-mediation": {
+    "description": "Within Design and Architecture, Pipelines & Mediation belongs to the Coordination & Responsibility area. Learn how Pipelines & Mediation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "chain-of-responsibility-pattern": {
+    "description": "Within Design and Architecture, Chain of Responsibility Pattern belongs to the Coordination & Responsibility area. Learn how Chain of Responsibility Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "request-processing-pipeline-middleware": {
+    "description": "Within Design and Architecture, Request Processing Pipeline / Middleware belongs to the Coordination & Responsibility area. Learn how Request Processing Pipeline / Middleware works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "short-circuiting-vs-propagating": {
+    "description": "Within Design and Architecture, Short-circuiting vs Propagating belongs to the Coordination & Responsibility area. Learn how Short-circuiting vs Propagating works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "mediator-pattern-decentralized-decoupling": {
+    "description": "Within Design and Architecture, Mediator Pattern (Decentralized Decoupling) belongs to the Coordination & Responsibility area. Learn how Mediator Pattern (Decentralized Decoupling) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "traversal-domain-patterns": {
+    "description": "Within Design and Architecture, Traversal & Domain Patterns belongs to the Coordination & Responsibility area. Learn how Traversal & Domain Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "iterator-pattern-traversals-generators": {
+    "description": "Within Design and Architecture, Iterator Pattern (Traversals & Generators) belongs to the Coordination & Responsibility area. Learn how Iterator Pattern (Traversals & Generators) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "visitor-pattern-double-dispatch": {
+    "description": "Within Design and Architecture, Visitor Pattern (Double Dispatch) belongs to the Coordination & Responsibility area. Learn how Visitor Pattern (Double Dispatch) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "memento-pattern-state-snapshots": {
+    "description": "Within Design and Architecture, Memento Pattern (State Snapshots) belongs to the Coordination & Responsibility area. Learn how Memento Pattern (State Snapshots) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "interpreter-pattern-domain-specific-grammar": {
+    "description": "Within Design and Architecture, Interpreter Pattern (Domain Specific Grammar) belongs to the Coordination & Responsibility area. Learn how Interpreter Pattern (Domain Specific Grammar) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "monolithic-layered-architecture": {
+    "description": "Within Design and Architecture, Monolithic & Layered Architecture belongs to the Architectural Patterns & Styles area. Learn how Monolithic & Layered Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "monolith-architectures": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "monolithic-architecture-single-deployable": {
+    "description": "Within Design and Architecture, Monolithic Architecture (Single Deployable) belongs to the Monolithic & Layered Architecture area. Learn how Monolithic Architecture (Single Deployable) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "modular-monolith-bounded-modules": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "shared-database-in-process-communication": {
+    "description": "Within Design and Architecture, Shared Database & In-Process Communication belongs to the Monolithic & Layered Architecture area. Learn how Shared Database & In-Process Communication works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "monolith-first-strategy": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "layered-tiered-structures": {
+    "description": "Within Design and Architecture, Layered / Tiered Structures belongs to the Monolithic & Layered Architecture area. Learn how Layered / Tiered Structures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "layered-n-tier-architecture": {
+    "description": "Within Design and Architecture, Layered / N-Tier Architecture belongs to the Monolithic & Layered Architecture area. Learn how Layered / N-Tier Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "presentation-api-layer": {
+    "description": "Within Design and Architecture, Presentation / API Layer belongs to the Monolithic & Layered Architecture area. Learn how Presentation / API Layer works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "business-logic-domain-layer": {
+    "description": "Within Design and Architecture, Business Logic / Domain Layer belongs to the Monolithic & Layered Architecture area. Learn how Business Logic / Domain Layer works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "data-access-persistence-layer": {
+    "description": "Within Design and Architecture, Data Access / Persistence Layer belongs to the Monolithic & Layered Architecture area. Learn how Data Access / Persistence Layer works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "domain-centric-architectures": {
+    "description": "Within Design and Architecture, Domain-Centric Architectures belongs to the Architectural Patterns & Styles area. Learn how Domain-Centric Architectures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "clean-architecture": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "clean-architecture-uncle-bob": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "the-dependency-rule-inward-direction": {
+    "description": "Within Design and Architecture, The Dependency Rule (Inward Direction) belongs to the Domain-Centric Architectures area. Learn how The Dependency Rule (Inward Direction) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "entities-use-cases-interactors": {
+    "description": "Within Design and Architecture, Entities & Use Cases (Interactors) belongs to the Domain-Centric Architectures area. Learn how Entities & Use Cases (Interactors) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "interface-adapters-framework-isolation": {
+    "description": "Within Design and Architecture, Interface Adapters & Framework Isolation belongs to the Domain-Centric Architectures area. Learn how Interface Adapters & Framework Isolation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "hexagonal-onion-styles": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "hexagonal-architecture-ports-adapters": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "primary-inbound-ports-driver-adapters": {
+    "description": "Within Design and Architecture, Primary / Inbound Ports & Driver Adapters belongs to the Domain-Centric Architectures area. Learn how Primary / Inbound Ports & Driver Adapters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "secondary-outbound-ports-driven-adapters": {
+    "description": "Within Design and Architecture, Secondary / Outbound Ports & Driven Adapters belongs to the Domain-Centric Architectures area. Learn how Secondary / Outbound Ports & Driven Adapters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "onion-architecture-domain-driven-design-ddd": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "distributed-event-driven-architecture": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "microservices-architecture": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "database-per-service-loose-coupling": {
+    "description": "Within Design and Architecture, Database per Service & Loose Coupling belongs to the Distributed & Event-Driven Architecture area. Learn how Database per Service & Loose Coupling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "api-gateway-pattern-bff-backend-for-frontend": {
+    "description": "Within Design and Architecture, API Gateway Pattern & BFF (Backend-For-Frontend) belongs to the Distributed & Event-Driven Architecture area. Learn how API Gateway Pattern & BFF (Backend-For-Frontend) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "service-discovery-mesh": {
+    "description": "Within Design and Architecture, Service Discovery & Mesh belongs to the Distributed & Event-Driven Architecture area. Learn how Service Discovery & Mesh works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "event-driven-cqrs": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "event-driven-architecture-eda": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "cqrs-command-query-responsibility-segregation": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "event-sourcing-append-only-event-stream": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "saga-pattern-choreography-vs-orchestration": {
+    "description": "Within Design and Architecture, Saga Pattern (Choreography vs Orchestration) belongs to the Distributed & Event-Driven Architecture area. Learn how Saga Pattern (Choreography vs Orchestration) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "quality-attributes-ilities": {
+    "description": "Within Design and Architecture, Quality Attributes (-ilities) belongs to the System Quality Attributes & Governance area. Learn how Quality Attributes (-ilities) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "scalability-resilience": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "scalability-horizontal-vs-vertical": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "reliability-availability-sla-slo-sli": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "fault-tolerance-resiliency-patterns": {
+    "description": "Within Design and Architecture, Fault Tolerance & Resiliency Patterns belongs to the Quality Attributes (-ilities) area. Learn how Fault Tolerance & Resiliency Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "circuit-breaker-retry-rate-limiting": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "maintainability-security": {
+    "description": "Within Design and Architecture, Maintainability & Security belongs to the Quality Attributes (-ilities) area. Learn how Maintainability & Security works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "maintainability-high-cohesion-low-coupling": {
+    "description": "Within Design and Architecture, Maintainability & High Cohesion / Low Coupling belongs to the Quality Attributes (-ilities) area. Learn how Maintainability & High Cohesion / Low Coupling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "testability-test-pyramid": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "security-defense-in-depth-zero-trust": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "performance-latency-optimization": {
+    "description": "Within Design and Architecture, Performance & Latency Optimization belongs to the Quality Attributes (-ilities) area. Learn how Performance & Latency Optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "architecture-governance-evolution": {
+    "description": "Within Design and Architecture, Architecture Governance & Evolution belongs to the System Quality Attributes & Governance area. Learn how Architecture Governance & Evolution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "documentation-governance": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "architecture-decision-records-adrs": {
+    "description": "Within Design and Architecture, Architecture Decision Records (ADRs) belongs to the Architecture Governance & Evolution area. Learn how Architecture Decision Records (ADRs) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "c4-model-context-container-component-code": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "technical-debt-management-refactoring": {
+    "description": "Within Design and Architecture, Technical Debt Management & Refactoring belongs to the Architecture Governance & Evolution area. Learn how Technical Debt Management & Refactoring works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "fitness-functions-evolutionary-architecture": {
+    "description": "Within Design and Architecture, Fitness Functions (Evolutionary Architecture) belongs to the Architecture Governance & Evolution area. Learn how Fitness Functions (Evolutionary Architecture) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "system-evolution-migration": {
+    "description": "Within Design and Architecture, System Evolution & Migration belongs to the Architecture Governance & Evolution area. Learn how System Evolution & Migration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "strangler-fig-pattern-legacy-migration": {
+    "description": "Within Design and Architecture, Strangler Fig Pattern (Legacy Migration) belongs to the Architecture Governance & Evolution area. Learn how Strangler Fig Pattern (Legacy Migration) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "anti-corruption-layer-acl": {
+    "description": "Within Design and Architecture, Anti-Corruption Layer (ACL) belongs to the Architecture Governance & Evolution area. Learn how Anti-Corruption Layer (ACL) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Design and Architecture projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "canary-blue-green-deployment-strategies": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "observability-distributed-tracing-opentelemetry": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  }
+}

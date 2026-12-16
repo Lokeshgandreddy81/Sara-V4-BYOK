@@ -1,0 +1,1752 @@
+{
+  "introduction": {
+    "description": "Introduction is an essential building block of Terraform. Build solid intuition for how Introduction works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "what-is-terraform": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "usecases-and-benefits": {
+    "description": "Within Terraform, Usecases and Benefits belongs to the Introduction area. Learn how Usecases and Benefits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "installing-terraform": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "cac-vs-iac": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "project-initialization": {
+    "description": "Project Initialization is an essential building block of Terraform. Build solid intuition for how Project Initialization works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "providers": {
+    "description": "Providers is an essential building block of Terraform. Build solid intuition for how Providers works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "terraform-registry": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "configuring-providers": {
+    "description": "Within Terraform, Configuring Providers belongs to the Providers area. Learn how Configuring Providers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "versions": {
+    "description": "Within Terraform, Versions belongs to the Providers area. Learn how Versions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "hashicorp-config-language-hcl": {
+    "description": "Hashicorp Config. Language (HCL) is an essential building block of Terraform. Build solid intuition for how Hashicorp Config. Language (HCL) works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "what-is-infrastructure-as-code": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "what-is-hcl": {
+    "description": "Within Terraform, What is HCL? belongs to the Hashicorp Config. Language (HCL) area. Learn how What is HCL? works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "basic-syntax": {
+    "description": "Within Terraform, Basic Syntax belongs to the Hashicorp Config. Language (HCL) area. Learn how Basic Syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "resources": {
+    "description": "Within Terraform, Resources belongs to the Core Concepts area. Learn how Resources works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "resource-behavior": {
+    "description": "Within Terraform, Resource Behavior belongs to the Resources area. Learn how Resource Behavior works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "resource-lifecycle": {
+    "description": "Within Terraform, Resource Lifecycle belongs to the Resources area. Learn how Resource Lifecycle works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "resource-meta-arguments": {
+    "description": "Within Terraform, Resource Meta Arguments belongs to the Resources area. Learn how Resource Meta Arguments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "meta-arguments": {
+    "description": "Within Terraform, Meta Arguments belongs to the Resources area. Learn how Meta Arguments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "depends-on": {
+    "description": "Within Terraform, depends_on belongs to the Resources area. Learn how depends_on works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "count": {
+    "description": "Within Terraform, count belongs to the Resources area. Learn how count works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "for-each": {
+    "description": "Within Terraform, for_each belongs to the Resources area. Learn how for_each works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "provider": {
+    "description": "Within Terraform, provider belongs to the Resources area. Learn how provider works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "lifecycle": {
+    "description": "Within Terraform, lifecycle belongs to the Resources area. Learn how lifecycle works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "variables": {
+    "description": "Within Terraform, Variables belongs to the Core Concepts area. Learn how Variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "input-variables": {
+    "description": "Within Terraform, Input Variables belongs to the Variables area. Learn how Input Variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "type-constraints": {
+    "description": "Within Terraform, Type Constraints belongs to the Variables area. Learn how Type Constraints works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "environment-variables": {
+    "description": "Within Terraform, Environment Variables belongs to the Variables area. Learn how Environment Variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "variable-definition-file": {
+    "description": "Within Terraform, Variable Definition File belongs to the Variables area. Learn how Variable Definition File works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "validation-rules": {
+    "description": "Within Terraform, Validation Rules belongs to the Variables area. Learn how Validation Rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "local-values": {
+    "description": "Within Terraform, Local Values belongs to the Variables area. Learn how Local Values works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "outputs": {
+    "description": "Within Terraform, Outputs belongs to the Core Concepts area. Learn how Outputs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "output-syntax": {
+    "description": "Within Terraform, Output Syntax belongs to the Outputs area. Learn how Output Syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "sensitive-outputs": {
+    "description": "Within Terraform, Sensitive Outputs belongs to the Outputs area. Learn how Sensitive Outputs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "preconditions": {
+    "description": "Within Terraform, Preconditions belongs to the Outputs area. Learn how Preconditions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "format-validate": {
+    "description": "Within Terraform, Format & Validate belongs to the Core Concepts area. Learn how Format & Validate works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "terraform-fmt": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "terraform-validate": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "tflint": {
+    "description": "Within Terraform, TFLint belongs to the Format & Validate area. Learn how TFLint works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "Within Terraform, Deployment belongs to the Deployment & State area. Learn how Deployment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "terraform-plan": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "terraform-apply": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "inspect-modify-state": {
+    "description": "Within Terraform, Inspect / Modify State belongs to the Deployment & State area. Learn how Inspect / Modify State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "graph": {
+    "description": "Within Terraform, graph belongs to the Inspect / Modify State area. Learn how graph works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "list": {
+    "description": "Within Terraform, list belongs to the Inspect / Modify State area. Learn how list works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "output": {
+    "description": "Within Terraform, output belongs to the Inspect / Modify State area. Learn how output works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "clean-up": {
+    "description": "Within Terraform, Clean Up belongs to the Deployment & State area. Learn how Clean Up works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "terraform-destroy": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "state": {
+    "description": "Within Terraform, State belongs to the Deployment & State area. Learn how State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "remote-state": {
+    "description": "Within Terraform, Remote State belongs to the State area. Learn how Remote State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "state-locking": {
+    "description": "Within Terraform, State Locking belongs to the State area. Learn how State Locking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "import-existing-resources": {
+    "description": "Within Terraform, Import Existing Resources belongs to the State area. Learn how Import Existing Resources works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "splitting-state-files": {
+    "description": "Within Terraform, Splitting State Files belongs to the State area. Learn how Splitting State Files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "versioning": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "sensitive-data": {
+    "description": "Within Terraform, Sensitive Data belongs to the State area. Learn how Sensitive Data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "best-practices-for-state": {
+    "description": "Within Terraform, Best Practices for State belongs to the Deployment & State area. Learn how Best Practices for State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "basic-advanced-commands": {
+    "description": "Within Terraform, Basic / Advanced Commands belongs to the Best Practices for State area. Learn how Basic / Advanced Commands works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "replace-option-in-apply": {
+    "description": "Within Terraform, -replace option in apply belongs to the Best Practices for State area. Learn how -replace option in apply works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "show": {
+    "description": "Within Terraform, show belongs to the Best Practices for State area. Learn how show works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "rm": {
+    "description": "Within Terraform, rm belongs to the Best Practices for State area. Learn how rm works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "mv": {
+    "description": "Within Terraform, mv belongs to the Best Practices for State area. Learn how mv works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "state-pull-push": {
+    "description": "Within Terraform, state pull / push belongs to the Best Practices for State area. Learn how state pull / push works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "state-replace-provider": {
+    "description": "Within Terraform, state replace-provider belongs to the Best Practices for State area. Learn how state replace-provider works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "state-force-unlock": {
+    "description": "Within Terraform, state force-unlock belongs to the Best Practices for State area. Learn how state force-unlock works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "modules": {
+    "description": "Within Terraform, Modules belongs to the Advanced area. Learn how Modules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "root-vs-child-modules": {
+    "description": "Within Terraform, Root vs Child Modules belongs to the Modules area. Learn how Root vs Child Modules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "published-modules-usage": {
+    "description": "Within Terraform, Published Modules Usage belongs to the Modules area. Learn how Published Modules Usage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "creating-local-modules": {
+    "description": "Within Terraform, Creating Local Modules belongs to the Modules area. Learn how Creating Local Modules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "inputs-outputs": {
+    "description": "Within Terraform, Inputs / Outputs belongs to the Modules area. Learn how Inputs / Outputs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "modules-best-practices": {
+    "description": "Within Terraform, Modules Best Practices belongs to the Modules area. Learn how Modules Best Practices works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "provisioners": {
+    "description": "Within Terraform, Provisioners belongs to the Advanced area. Learn how Provisioners works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "when-to-use": {
+    "description": "Within Terraform, When to Use? belongs to the Provisioners area. Learn how When to Use? works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "creation-destroy-time": {
+    "description": "Within Terraform, Creation / Destroy Time belongs to the Provisioners area. Learn how Creation / Destroy Time works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "file-provisioner": {
+    "description": "Within Terraform, file provisioner belongs to the Provisioners area. Learn how file provisioner works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "local-exec-provisioner": {
+    "description": "Within Terraform, local-exec provisioner belongs to the Provisioners area. Learn how local-exec provisioner works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "remote-exec-provisioner": {
+    "description": "Within Terraform, remote-exec provisioner belongs to the Provisioners area. Learn how remote-exec provisioner works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "custom-provisioners": {
+    "description": "Within Terraform, Custom Provisioners belongs to the Provisioners area. Learn how Custom Provisioners works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "data-sources": {
+    "description": "Within Terraform, Data Sources belongs to the Advanced area. Learn how Data Sources works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "template-files": {
+    "description": "Within Terraform, Template Files belongs to the Advanced area. Learn how Template Files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "workspaces": {
+    "description": "Within Terraform, Workspaces belongs to the Advanced area. Learn how Workspaces works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "ci-cd-integration": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "github-actions": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "circle-ci": {
+    "description": "Within Terraform, Circle CI belongs to the CI / CD Integration area. Learn how Circle CI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "gitlab-ci": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "jenkins": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Within Terraform, Testing belongs to the CI/CD & Testing area. Learn how Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "unit-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "contract-testing": {
+    "description": "Within Terraform, Contract Testing belongs to the Testing area. Learn how Contract Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "integration-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "end-to-end-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "testing-modules": {
+    "description": "Within Terraform, Testing Modules belongs to the Testing area. Learn how Testing Modules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "scaling-terraform": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "splitting-large-state": {
+    "description": "Within Terraform, Splitting Large State belongs to the Scaling Terraform area. Learn how Splitting Large State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "parallelism": {
+    "description": "Within Terraform, Parallelism belongs to the Scaling Terraform area. Learn how Parallelism works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "deployment-workflow": {
+    "description": "Within Terraform, Deployment Workflow belongs to the Scaling Terraform area. Learn how Deployment Workflow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "terragrunt": {
+    "description": "Within Terraform, Terragrunt belongs to the Scaling Terraform area. Learn how Terragrunt works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "infracost": {
+    "description": "Within Terraform, Infracost belongs to the Scaling Terraform area. Learn how Infracost works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "secret-management": {
+    "description": "Within Terraform, Secret Management belongs to the Scaling Terraform area. Learn how Secret Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "compliance-sentinel": {
+    "description": "Within Terraform, Compliance / Sentinel belongs to the Scaling Terraform area. Learn how Compliance / Sentinel works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "trivy": {
+    "description": "Within Terraform, Trivy belongs to the Scaling Terraform area. Learn how Trivy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "kics": {
+    "description": "Within Terraform, KICS belongs to the Scaling Terraform area. Learn how KICS works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "security": {
+    "description": "Within Terraform, Security belongs to the Scaling & Security area. Learn how Security works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "terrascan": {
+    "description": "Within Terraform, Terrascan belongs to the Security area. Learn how Terrascan works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "checkov": {
+    "description": "Within Terraform, Checkov belongs to the Security area. Learn how Checkov works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "hcp": {
+    "description": "Within Terraform, HCP belongs to the Scaling & Security area. Learn how HCP works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "what-and-when-to-use-hcp": {
+    "description": "Within Terraform, What and when to use HCP? belongs to the HCP area. Learn how What and when to use HCP? works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "enterprise-features": {
+    "description": "Within Terraform, Enterprise Features belongs to the HCP area. Learn how Enterprise Features works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "vcs-integration": {
+    "description": "Within Terraform, VCS Integration belongs to the HCP area. Learn how VCS Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  },
+  "run-tasks": {
+    "description": "Within Terraform, Run Tasks belongs to the HCP area. Learn how Run Tasks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Terraform projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2527 @@
+{
+  "understand-the-basics": {
+    "description": "In Software Architect work, Understand the Basics is a key part of Foundations & Basics. Study how Understand the Basics fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "what-is-software-architecture": {
+    "description": "In Software Architect work, What is Software Architecture is a key part of Understand the Basics. Study how What is Software Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "what-is-a-software-architect": {
+    "description": "In Software Architect work, What is a Software Architect is a key part of Understand the Basics. Study how What is a Software Architect fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "levels-of-architecture": {
+    "description": "In Software Architect work, Levels of Architecture is a key part of Understand the Basics. Study how Levels of Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "application-architecture": {
+    "description": "In Software Architect work, Application Architecture is a key part of Understand the Basics. Study how Application Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "solution-architecture": {
+    "description": "In Software Architect work, Solution Architecture is a key part of Understand the Basics. Study how Solution Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "enterprise-architecture": {
+    "description": "In Software Architect work, Enterprise Architecture is a key part of Understand the Basics. Study how Enterprise Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "software-architecture": {
+    "description": "In Software Architect work, Software Architecture is a key part of Understand the Basics. Study how Software Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "describes-how-an-application-is-built-including-its-components-how-they-interact-with-each-other-environment-in-which-they-operate-and-so-on": {
+    "description": "In Software Architect work, Describes how an application is built including its components, how they interact with each other, environment in which they operate and so on. is a key part of Understand the Basics. Study how Describes how an application is built including its components, how they interact with each other, environment in which they operate and so on. fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "software-architect": {
+    "description": "In Software Architect work, Software Architect is a key part of Understand the Basics. Study how Software Architect fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "a-software-expert-who-makes-high-level-software-design-choices-including-technical-standards-tools-design-principles-platforms-to-be-used-etc": {
+    "description": "In Software Architect work, A software expert who makes high level software design choices, including technical standards, tools, design principles, platforms to be used, etc. is a key part of Understand the Basics. Study how A software expert who makes high level software design choices, including technical standards, tools, design principles, platforms to be used, etc. fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "responsibilities": {
+    "description": "In Software Architect work, Responsibilities is a key part of Responsibilities & Skills. Study how Responsibilities fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "tech-decisions": {
+    "description": "In Software Architect work, Tech Decisions is a key part of Responsibilities. Study how Tech Decisions fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "design-architecture-decisions": {
+    "description": "In Software Architect work, Design & Architecture Decisions is a key part of Responsibilities. Study how Design & Architecture Decisions fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "requirements-elicitation": {
+    "description": "In Software Architect work, Requirements Elicitation is a key part of Responsibilities. Study how Requirements Elicitation fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "resp-documentation": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "enforcing-standards": {
+    "description": "In Software Architect work, Enforcing Standards is a key part of Responsibilities. Study how Enforcing Standards fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "collaborate-with-others": {
+    "description": "In Software Architect work, Collaborate with Others is a key part of Responsibilities. Study how Collaborate with Others fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "consult-coach-developers": {
+    "description": "In Software Architect work, Consult & Coach Developers is a key part of Responsibilities. Study how Consult & Coach Developers fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "important-skills-to-learn": {
+    "description": "In Software Architect work, Important Skills to Learn is a key part of Responsibilities. Study how Important Skills to Learn fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "design-architecture": {
+    "description": "In Software Architect work, Design & Architecture is a key part of Responsibilities. Study how Design & Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "decision-making": {
+    "description": "In Software Architect work, Decision Making is a key part of Responsibilities. Study how Decision Making fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "simplifying-things": {
+    "description": "In Software Architect work, Simplifying Things is a key part of Responsibilities. Study how Simplifying Things fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "how-to-code": {
+    "description": "In Software Architect work, How to Code is a key part of Responsibilities. Study how How to Code fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "skills-documentation": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "communication": {
+    "description": "In Software Architect work, Communication is a key part of Responsibilities. Study how Communication fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "estimate-and-evaluate": {
+    "description": "In Software Architect work, Estimate and Evaluate is a key part of Responsibilities. Study how Estimate and Evaluate fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "balance": {
+    "description": "In Software Architect work, Balance is a key part of Responsibilities. Study how Balance fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "consult-coach": {
+    "description": "In Software Architect work, Consult & Coach is a key part of Responsibilities. Study how Consult & Coach fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "marketing-skills": {
+    "description": "In Software Architect work, Marketing Skills is a key part of Responsibilities. Study how Marketing Skills fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "technical-skills": {
+    "description": "In Software Architect work, Technical Skills is a key part of Technical Skills & Tools. Study how Technical Skills fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "programming-languages": {
+    "description": "In Software Architect work, Programming Languages is a key part of Technical Skills. Study how Programming Languages fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "java-kotlin-scala-swift": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "In Software Architect work, Ruby is a key part of Technical Skills. Study how Ruby fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Go Roadmap",
+        "roadmapId": "skill-go"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "javascript-typescript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "net-framework-based": {
+    "description": "In Software Architect work, .NET Framework Based is a key part of Technical Skills. Study how .NET Framework Based fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "tools": {
+    "description": "In Software Architect work, Tools is a key part of Technical Skills. Study how Tools fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "github": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "slack": {
+    "description": "In Software Architect work, Slack is a key part of Technical Skills. Study how Slack fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "trello": {
+    "description": "In Software Architect work, Trello is a key part of Technical Skills. Study how Trello fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "atlassian-tools": {
+    "description": "In Software Architect work, Atlassian Tools is a key part of Technical Skills. Study how Atlassian Tools fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "patterns-design-principles": {
+    "description": "In Software Architect work, Patterns & Design Principles is a key part of Patterns & Architecture. Study how Patterns & Design Principles fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "mvc-mvp-mvvm": {
+    "description": "In Software Architect work, MVC, MVP, MVVM is a key part of Patterns & Design Principles. Study how MVC, MVP, MVVM fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "cqrs-eventual-consistency": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "oop": {
+    "description": "In Software Architect work, OOP is a key part of Patterns & Design Principles. Study how OOP fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "actors": {
+    "description": "In Software Architect work, Actors is a key part of Patterns & Design Principles. Study how Actors fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "acid-cap-theorem": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "solid": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "tdd": {
+    "description": "In Software Architect work, TDD is a key part of Patterns & Design Principles. Study how TDD fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "ddd": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "architecture": {
+    "description": "In Software Architect work, Architecture is a key part of Patterns & Architecture. Study how Architecture fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "microservices": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "serverless": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "client-server": {
+    "description": "In Software Architect work, Client / Server is a key part of Architecture. Study how Client / Server fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "layered": {
+    "description": "In Software Architect work, Layered is a key part of Architecture. Study how Layered fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "distributed-systems": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "service-oriented": {
+    "description": "In Software Architect work, Service Oriented is a key part of Architecture. Study how Service Oriented fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "security": {
+    "description": "Security is a core competency for a Software Architect, directly supporting evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution. Start by learning the mental model behind Security, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "hashing-algorithms": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "pki": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "owasp": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "auth-strategies": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "working-with-data": {
+    "description": "In Software Architect work, Working with Data is a key part of Data & APIs. Study how Working with Data fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "analytics": {
+    "description": "In Software Architect work, Analytics is a key part of Working with Data. Study how Analytics fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "apache-spark": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "hadoop": {
+    "description": "In Software Architect work, Hadoop is a key part of Working with Data. Study how Hadoop fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "datawarehouse-principles": {
+    "description": "In Software Architect work, Datawarehouse Principles is a key part of Working with Data. Study how Datawarehouse Principles fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "hadoop-spark-mapreduce": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "etl-datawarehouses": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "sql-databases": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "nosql-databases": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "apis-integrations": {
+    "description": "In Software Architect work, APIs & Integrations is a key part of Data & APIs. Study how APIs & Integrations fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "esb-soap": {
+    "description": "In Software Architect work, ESB, SOAP is a key part of APIs & Integrations. Study how ESB, SOAP fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "rest": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated GraphQL Roadmap",
+        "roadmapId": "skill-graphql"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "bpm-bpel": {
+    "description": "In Software Architect work, BPM, BPEL is a key part of APIs & Integrations. Study how BPM, BPEL fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "messaging-queues": {
+    "description": "In Software Architect work, Messaging Queues is a key part of APIs & Integrations. Study how Messaging Queues fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "web-mobile": {
+    "description": "In Software Architect work, Web, Mobile is a key part of Web & Mobile Platforms. Study how Web, Mobile fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "reactive-programming": {
+    "description": "In Software Architect work, Reactive Programming is a key part of Web, Mobile. Study how Reactive Programming fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "functional-programming": {
+    "description": "In Software Architect work, Functional Programming is a key part of Web, Mobile. Study how Functional Programming fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "react-vue-angular": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "spa-ssr-ssg": {
+    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "microfrontends": {
+    "description": "In Software Architect work, Microfrontends is a key part of Web, Mobile. Study how Microfrontends fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "w3c-and-whatwg": {
+    "description": "In Software Architect work, W3C and WHATWG is a key part of Web, Mobile. Study how W3C and WHATWG fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "frameworks": {
+    "description": "In Software Architect work, Frameworks is a key part of Frameworks & Methodologies. Study how Frameworks fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "babok": {
+    "description": "In Software Architect work, BABOK is a key part of Frameworks. Study how BABOK fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "iaf": {
+    "description": "In Software Architect work, IAF is a key part of Frameworks. Study how IAF fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "uml": {
+    "description": "In Software Architect work, UML is a key part of Frameworks. Study how UML fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "togaf": {
+    "description": "In Software Architect work, TOGAF is a key part of Frameworks. Study how TOGAF fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "management": {
+    "description": "In Software Architect work, Management is a key part of Frameworks & Methodologies. Study how Management fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "certifications": {
+    "description": "In Software Architect work, Certifications is a key part of Management. Study how Certifications fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "pmi": {
+    "description": "In Software Architect work, PMI is a key part of Management. Study how PMI fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "itil": {
+    "description": "In Software Architect work, ITIL is a key part of Management. Study how ITIL fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "rup": {
+    "description": "In Software Architect work, RUP is a key part of Management. Study how RUP fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "prince2": {
+    "description": "In Software Architect work, Prince2 is a key part of Management. Study how Prince2 fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "agile-model": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "less": {
+    "description": "In Software Architect work, LeSS is a key part of Management. Study how LeSS fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "safe": {
+    "description": "In Software Architect work, SaFE is a key part of Management. Study how SaFE fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "xp": {
+    "description": "In Software Architect work, XP is a key part of Management. Study how XP fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "kanban": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "scrum": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "networks": {
+    "description": "In Software Architect work, Networks is a key part of Networks & Operations. Study how Networks fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "osi": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "tcp-ip-model": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "http-https": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "proxies": {
+    "description": "In Software Architect work, Proxies is a key part of Networks. Study how Proxies fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "firewalls": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "operations-knowledge": {
+    "description": "In Software Architect work, Operations Knowledge is a key part of Networks & Operations. Study how Operations Knowledge fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "infrastructure-as-code": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "cloud-providers": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "serverless-concepts": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "linux-unix": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Linux Roadmap",
+        "roadmapId": "skill-linux"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "service-mesh": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "containers": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "cloud-design-patterns": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "visit-devops-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated DevOps Roadmap",
+        "roadmapId": "devops"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "enterprise-software": {
+    "description": "Enterprise Software is a core competency for a Software Architect, directly supporting evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution. Start by learning the mental model behind Enterprise Software, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "ms-dynamics": {
+    "description": "In Software Architect work, MS Dynamics is a key part of Enterprise Software. Study how MS Dynamics fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "sap-erp-hana-business-objects": {
+    "description": "In Software Architect work, SAP ERP, HANA, Business Objects is a key part of Enterprise Software. Study how SAP ERP, HANA, Business Objects fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "emc-dms": {
+    "description": "In Software Architect work, EMC DMS is a key part of Enterprise Software. Study how EMC DMS fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "ibm-bpm": {
+    "description": "In Software Architect work, IBM BPM is a key part of Enterprise Software. Study how IBM BPM fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "salesforce": {
+    "description": "In Software Architect work, Salesforce is a key part of Enterprise Software. Study how Salesforce fits into evaluating system trade-offs, domain boundaries, reliability patterns, and long-term technical evolution, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Architecture & Design Patterns",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Real-World Architecture",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  }
+}

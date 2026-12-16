@@ -255,10 +255,12 @@ interface SpeechPlaybackControlProps {
   content: string;
   isStreaming: boolean;
   runtimeOverride?: SpeechRuntime | null;
+  /** Icon-only button for the response action row. */
+  compact?: boolean;
 }
 
 export const SpeechPlaybackControl: React.FC<SpeechPlaybackControlProps> = React.memo(
-  function SpeechPlaybackControl({ content, isStreaming, runtimeOverride }) {
+  function SpeechPlaybackControl({ content, isStreaming, runtimeOverride, compact = false }) {
     const statusId = useId();
     const speakableText = useMemo(
       () => (isStreaming ? "" : extractSpeakableAssistantProse(content)),
@@ -318,6 +320,42 @@ export const SpeechPlaybackControl: React.FC<SpeechPlaybackControlProps> = React
       : playbackState.isPlaying
         ? "Stop reading"
         : "Read aloud";
+
+    if (compact) {
+      if (!isSupported) return null;
+      return (
+        <span className="inline-flex items-center gap-1.5" data-testid="speech-playback-control">
+          <button
+            type="button"
+            aria-pressed={playbackState.isPlaying}
+            aria-label={label}
+            title={label}
+            aria-describedby={playbackState.errorMessage ? statusId : undefined}
+            onClick={() => controllerRef.current?.toggle()}
+            className={`inline-flex h-6 w-6 items-center justify-center rounded-md border-0 transition-colors motion-reduce:transition-none hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+              playbackState.isPlaying
+                ? "text-[var(--text-strong,#161616)]"
+                : "text-[var(--text-muted,#808080)]"
+            }`}
+          >
+            {playbackState.isPlaying ? (
+              <Square size={11} strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <Volume2 size={14} strokeWidth={1.75} aria-hidden="true" />
+            )}
+          </button>
+          {playbackState.errorMessage ? (
+            <span id={statusId} role="status" aria-live="polite" className="text-[11px]">
+              {playbackState.errorMessage}
+            </span>
+          ) : (
+            <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+              {playbackState.statusMessage}
+            </span>
+          )}
+        </span>
+      );
+    }
 
     return (
       <div className="mt-3 flex flex-wrap items-center gap-2" data-testid="speech-playback-control">

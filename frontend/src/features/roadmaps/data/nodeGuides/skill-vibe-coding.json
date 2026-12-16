@@ -1,0 +1,1082 @@
+{
+  "what-is-vibe-coding": {
+    "description": "AI-assisted and agentic software engineering pairs coding agents with tight repository context (`CLAUDE.md`, clear specs, tool hooks, and automated test verification) so you can iterate rapidly without sacrificing architecture or correctness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic — Claude Code & Prompting Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "the-vibe-coder-mindset": {
+    "description": "Within Vibe Coding, The vibe coder mindset belongs to the Mindset & Tooling area. Learn how The vibe coder mindset works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "ai-assisted-coding-tools": {
+    "description": "Within Vibe Coding, AI Assisted Coding Tools belongs to the The vibe coder mindset area. Learn how AI Assisted Coding Tools works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "claude-code": {
+    "description": "AI-assisted and agentic software engineering pairs coding agents with tight repository context (`CLAUDE.md`, clear specs, tool hooks, and automated test verification) so you can iterate rapidly without sacrificing architecture or correctness.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Claude Code Roadmap",
+        "roadmapId": "skill-claude-code"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic — Claude Code & Prompting Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "Within Vibe Coding, Cursor belongs to the The vibe coder mindset area. Learn how Cursor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "devin": {
+    "description": "Within Vibe Coding, Devin belongs to the The vibe coder mindset area. Learn how Devin works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "Within Vibe Coding, Gemini belongs to the The vibe coder mindset area. Learn how Gemini works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "copilot": {
+    "description": "Within Vibe Coding, Copilot belongs to the The vibe coder mindset area. Learn how Copilot works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "codex": {
+    "description": "Within Vibe Coding, Codex belongs to the The vibe coder mindset area. Learn how Codex works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "frontend-focused": {
+    "description": "Within Vibe Coding, Frontend-Focused belongs to the The vibe coder mindset area. Learn how Frontend-Focused works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "v0": {
+    "description": "Within Vibe Coding, v0 belongs to the The vibe coder mindset area. Learn how v0 works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "lovable": {
+    "description": "Within Vibe Coding, Lovable belongs to the The vibe coder mindset area. Learn how Lovable works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "plan-before-you-code": {
+    "description": "Within Vibe Coding, Plan before you Code belongs to the Mindset & Tooling area. Learn how Plan before you Code works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "ai-tools-can-help-with-planning": {
+    "description": "Within Vibe Coding, AI Tools can Help with Planning belongs to the Plan before you Code area. Learn how AI Tools can Help with Planning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "plan-what-you-need-to-develop-mvp-different-phases": {
+    "description": "Within Vibe Coding, Plan what you need to develop (MVP, Different Phases) belongs to the Plan before you Code area. Learn how Plan what you need to develop (MVP, Different Phases) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "work-step-by-step-rather-than-trying-to-build-everything-at-once": {
+    "description": "Within Vibe Coding, Work step by step rather than trying to build everything at once belongs to the Plan before you Code area. Learn how Work step by step rather than trying to build everything at once works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "illustrate-ai-with-examples-mockups-code-samples-images": {
+    "description": "Within Vibe Coding, Illustrate AI with examples (mockups, code samples, images) belongs to the Plan before you Code area. Learn how Illustrate AI with examples (mockups, code samples, images) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "tech-stack-and-coding": {
+    "description": "Within Vibe Coding, Tech Stack and Coding belongs to the Mindset & Tooling area. Learn how Tech Stack and Coding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "establishing-standards-early": {
+    "description": "Within Vibe Coding, Establishing Standards Early belongs to the Tech Stack and Coding area. Learn how Establishing Standards Early works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "pick-a-popular-tech-stack-rather-than-new-niche-ones": {
+    "description": "Within Vibe Coding, Pick a popular tech stack rather than new/niche ones belongs to the Tech Stack and Coding area. Learn how Pick a popular tech stack rather than new/niche ones works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "if-you-have-style-coding-preferences-document-them-for-ai": {
+    "description": "Within Vibe Coding, If you have style/coding preferences, document them for AI belongs to the Tech Stack and Coding area. Learn how If you have style/coding preferences, document them for AI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "ask-ai-to-keep-the-code-modular-and-aim-for-smaller-files": {
+    "description": "Within Vibe Coding, Ask AI to keep the code modular and aim for smaller files belongs to the Tech Stack and Coding area. Learn how Ask AI to keep the code modular and aim for smaller files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "refactoring-sessions": {
+    "description": "Within Vibe Coding, Refactoring Sessions belongs to the Tech Stack and Coding area. Learn how Refactoring Sessions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "regularly-ask-ai-to-review-and-refactor-the-codebase": {
+    "description": "Within Vibe Coding, Regularly ask AI to review and refactor the codebase belongs to the Tech Stack and Coding area. Learn how Regularly ask AI to review and refactor the codebase works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "prompting-best-practices": {
+    "description": "Within Vibe Coding, Prompting Best Practices belongs to the Prompting & Context Engineering area. Learn how Prompting Best Practices works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "be-specific-about-what-you-want-rather-than-high-level-instructions": {
+    "description": "Within Vibe Coding, Be specific about what you want, rather than high-level instructions belongs to the Prompting Best Practices area. Learn how Be specific about what you want, rather than high-level instructions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "ask-for-one-task-at-a-time-rather-than-five-different-items": {
+    "description": "Within Vibe Coding, Ask for one task at a time rather than five different items belongs to the Prompting Best Practices area. Learn how Ask for one task at a time rather than five different items works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "tell-ai-what-not-to-do-based-on-previous-mistakes": {
+    "description": "Within Vibe Coding, Tell AI what NOT to do based on previous mistakes belongs to the Prompting Best Practices area. Learn how Tell AI what NOT to do based on previous mistakes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "give-ai-mockups-reference-files-and-materials": {
+    "description": "Within Vibe Coding, Give AI mockups, reference files and materials belongs to the Prompting Best Practices area. Learn how Give AI mockups, reference files and materials works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "use-act-as-framing-when-helpful-e-g-ux-researcher": {
+    "description": "Within Vibe Coding, Use \"act as\" framing when helpful (e.g. UX researcher) belongs to the Prompting Best Practices area. Learn how Use \"act as\" framing when helpful (e.g. UX researcher) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "use-skills-and-custom-instructions-created-by-others": {
+    "description": "Within Vibe Coding, Use skills and custom instructions created by others belongs to the Prompting Best Practices area. Learn how Use skills and custom instructions created by others works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "explicitly-tell-ai-to-think-or-brainstorm-before-complex-problems": {
+    "description": "Within Vibe Coding, Explicitly tell AI to 'think' or 'brainstorm' before complex problems belongs to the Prompting Best Practices area. Learn how Explicitly tell AI to 'think' or 'brainstorm' before complex problems works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "context-retention": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "regularly-update-your-context-document-e-g-claude-md": {
+    "description": "AI-assisted and agentic software engineering pairs coding agents with tight repository context (`CLAUDE.md`, clear specs, tool hooks, and automated test verification) so you can iterate rapidly without sacrificing architecture or correctness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic — Claude Code & Prompting Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "keep-context-document-up-to-date": {
+    "description": "Within Vibe Coding, Keep Context Document Up to Date belongs to the Prompting Best Practices area. Learn how Keep Context Document Up to Date works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "context": {
+    "description": "Within Vibe Coding, Context belongs to the Prompting & Context Engineering area. Learn how Context works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "clear-context-regularly": {
+    "description": "Within Vibe Coding, Clear Context Regularly belongs to the Context area. Learn how Clear Context Regularly works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "if-ai-fails-after-3-prompts-stop-and-start-a-fresh-chat": {
+    "description": "Within Vibe Coding, If AI fails after 3 prompts, stop and start a fresh chat belongs to the Context area. Learn how If AI fails after 3 prompts, stop and start a fresh chat works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "leverage-long-context-windows-when-available-and-necessary": {
+    "description": "Within Vibe Coding, Leverage long context windows when available and necessary belongs to the Context area. Learn how Leverage long context windows when available and necessary works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "for-unrelated-tasks-proactively-clean-and-start-new-sessions": {
+    "description": "Within Vibe Coding, For unrelated tasks, proactively clean and start new sessions belongs to the Context area. Learn how For unrelated tasks, proactively clean and start new sessions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "ask-ai-to-use-subagents-if-possible": {
+    "description": "AI-assisted and agentic software engineering pairs coding agents with tight repository context (`CLAUDE.md`, clear specs, tool hooks, and automated test verification) so you can iterate rapidly without sacrificing architecture or correctness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic — Claude Code & Prompting Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  },
+  "debugging": {
+    "description": "Within Vibe Coding, Debugging belongs to the Debugging, Version Control & Security area. Learn how Debugging works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "let-ai-debug-but-understand-the-root-cause": {
+    "description": "Within Vibe Coding, Let AI Debug, But Understand the Root Cause belongs to the Debugging area. Learn how Let AI Debug, But Understand the Root Cause works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "if-errors-persist-ask-ai-to-create-a-list-of-possible-causes": {
+    "description": "Within Vibe Coding, If errors persist, ask AI to create a list of possible causes belongs to the Debugging area. Learn how If errors persist, ask AI to create a list of possible causes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "prompt-error-messages-directly-and-let-ai-diagnose": {
+    "description": "Within Vibe Coding, Prompt error messages directly and let AI diagnose belongs to the Debugging area. Learn how Prompt error messages directly and let AI diagnose works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "tell-ai-to-add-temporary-logs-to-locate-the-bug-faster": {
+    "description": "Within Vibe Coding, Tell AI to add temporary logs to locate the bug faster belongs to the Debugging area. Learn how Tell AI to add temporary logs to locate the bug faster works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "install-and-ask-ai-to-use-mcp-e-g-playwright-for-browser": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "master-version-control": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "commit-often-with-clear-messages": {
+    "description": "Within Vibe Coding, Commit Often, With Clear Messages belongs to the Master Version Control area. Learn how Commit Often, With Clear Messages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "start-each-new-feature-with-a-clean-git-slate": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "use-git-commit-regularly-after-every-successful-ai-task": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "if-you-need-to-revert-use-git-rather-than-ai-native-revert": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "ask-ai-to-handle-your-git-and-github-cli-tasks": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Within Vibe Coding, Testing belongs to the Debugging, Version Control & Security area. Learn how Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "force-ai-to-test-by-default": {
+    "description": "Within Vibe Coding, Force AI To Test by Default belongs to the Testing area. Learn how Force AI To Test by Default works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "consider-test-driven-development-tdd-with-ai": {
+    "description": "Within Vibe Coding, Consider Test-Driven Development (TDD) with AI belongs to the Testing area. Learn how Consider Test-Driven Development (TDD) with AI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "ask-ai-to-write-tests-e2e-tests-help-build-stable-products": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "when-finding-a-bug-ask-ai-to-write-a-breaking-test-first": {
+    "description": "Within Vibe Coding, When finding a bug, ask AI to write a breaking test first belongs to the Testing area. Learn how When finding a bug, ask AI to write a breaking test first works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "once-tests-pass-refactor-regularly-with-confidence": {
+    "description": "Within Vibe Coding, Once tests pass, refactor regularly with confidence belongs to the Testing area. Learn how Once tests pass, refactor regularly with confidence works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "security-best-practices": {
+    "description": "Within Vibe Coding, Security Best Practices belongs to the Debugging, Version Control & Security area. Learn how Security Best Practices works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "never-hardcode-your-secrets": {
+    "description": "Within Vibe Coding, Never Hardcode Your Secrets belongs to the Security Best Practices area. Learn how Never Hardcode Your Secrets works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "never-hardcode-secrets-or-credentials-use-env-variables": {
+    "description": "Within Vibe Coding, Never hardcode secrets or credentials; use env variables belongs to the Security Best Practices area. Learn how Never hardcode secrets or credentials; use env variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "explicitly-ask-ai-to-perform-a-security-audit-of-the-application": {
+    "description": "Within Vibe Coding, Explicitly ask AI to perform a security audit of the application belongs to the Security Best Practices area. Learn how Explicitly ask AI to perform a security audit of the application works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Vibe Coding projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & Agent Guides",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    ]
+  },
+  "implement-spec-driven-development-sdd": {
+    "description": "AI-assisted and agentic software engineering pairs coding agents with tight repository context (`CLAUDE.md`, clear specs, tool hooks, and automated test verification) so you can iterate rapidly without sacrificing architecture or correctness.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Anthropic — Claude Code & Prompting Docs",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2172 @@
+{
+  "what-is-leetcode": {
+    "description": "Within LeetCode, What is LeetCode belongs to the Phase 1 — What is LeetCode area. Learn how What is LeetCode works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "interview-preparation-tips": {
+    "description": "Within LeetCode, Interview Preparation Tips belongs to the What is LeetCode area. Learn how Interview Preparation Tips works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Within LeetCode, Related Roadmaps belongs to the What is LeetCode area. Learn how Related Roadmaps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "java": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Java Roadmap",
+        "roadmapId": "skill-java"
+      },
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "Within LeetCode, Ruby belongs to the What is LeetCode area. Learn how Ruby works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "c": {
+    "description": "Within LeetCode, C belongs to the What is LeetCode area. Learn how C works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "c-plus-plus": {
+    "description": "Within LeetCode, C++ belongs to the What is LeetCode area. Learn how C++ works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated C++ Roadmap",
+        "roadmapId": "skill-cpp"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Go Roadmap",
+        "roadmapId": "skill-go"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Rust Roadmap",
+        "roadmapId": "skill-rust"
+      },
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "two-sum": {
+    "description": "Within LeetCode, Two Sum belongs to the What is LeetCode area. Learn how Two Sum works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "what-are-coding-patterns": {
+    "description": "Within LeetCode, What are coding patterns? belongs to the Phase 1 — What is LeetCode area. Learn how What are coding patterns? works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "valid-anagram": {
+    "description": "Within LeetCode, Valid Anagram belongs to the What are coding patterns? area. Learn how Valid Anagram works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "pick-a-language": {
+    "description": "Within LeetCode, Pick a language belongs to the Phase 1 — What is LeetCode area. Learn how Pick a language works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "valid-palindrome": {
+    "description": "Within LeetCode, Valid Palindrome belongs to the Pick a language area. Learn how Valid Palindrome works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "contains-duplicate": {
+    "description": "Within LeetCode, Contains Duplicate belongs to the Pick a language area. Learn how Contains Duplicate works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "arrays-hashing": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "3sum": {
+    "description": "Within LeetCode, 3Sum belongs to the Arrays & Hashing area. Learn how 3Sum works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "container-with-most-water": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "trapping-rain-water": {
+    "description": "Within LeetCode, Trapping Rain Water belongs to the Arrays & Hashing area. Learn how Trapping Rain Water works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "group-anagrams": {
+    "description": "Within LeetCode, Group Anagrams belongs to the Arrays & Hashing area. Learn how Group Anagrams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "top-k-frequent-elements": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "more-exercises": {
+    "description": "Within LeetCode, More Exercises belongs to the Arrays & Hashing area. Learn how More Exercises works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "two-pointers": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "two-sum-ii": {
+    "description": "Within LeetCode, Two Sum II belongs to the Two Pointers area. Learn how Two Sum II works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "binary-search": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "valid-parentheses": {
+    "description": "Within LeetCode, Valid Parentheses belongs to the Two Pointers area. Learn how Valid Parentheses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "min-stack": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "daily-temperatures": {
+    "description": "Within LeetCode, Daily Temperatures belongs to the Two Pointers area. Learn how Daily Temperatures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "stacks": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "search-in-rotated-array": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "minimum-in-rotated-array": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "koko-eating-bananas": {
+    "description": "Within LeetCode, Koko Eating Bananas belongs to the Stacks area. Learn how Koko Eating Bananas works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "generate-parentheses": {
+    "description": "Within LeetCode, Generate Parentheses belongs to the Stacks area. Learn how Generate Parentheses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "largest-rectangle-in-hist": {
+    "description": "Within LeetCode, Largest Rectangle in Hist. belongs to the Stacks area. Learn how Largest Rectangle in Hist. works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "median-of-two-arrays": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "reverse-linked-list": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "best-time-to-buy-and-sell": {
+    "description": "Within LeetCode, Best Time to Buy and Sell belongs to the Binary Search area. Learn how Best Time to Buy and Sell works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "substring-without-repetition": {
+    "description": "Within LeetCode, Substring Without Repetition belongs to the Binary Search area. Learn how Substring Without Repetition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "minimum-window-substring": {
+    "description": "Within LeetCode, Minimum Window Substring belongs to the Binary Search area. Learn how Minimum Window Substring works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "sliding-window": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "merge-two-sorted-lists": {
+    "description": "Within LeetCode, Merge Two Sorted Lists belongs to the Sliding Window area. Learn how Merge Two Sorted Lists works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "linked-list-cycle": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "reorder-list": {
+    "description": "Within LeetCode, Reorder List belongs to the Sliding Window area. Learn how Reorder List works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "character-replacement": {
+    "description": "Within LeetCode, Character Replacement belongs to the Sliding Window area. Learn how Character Replacement works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "sliding-window-maximum": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "linked-list": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "merge-k-sorted-lists": {
+    "description": "Within LeetCode, Merge K Sorted Lists belongs to the Linked List area. Learn how Merge K Sorted Lists works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "kth-largest-element-in-an-array": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "binary-tree-level-order": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "maximum-depth-of-binary-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "lowest-common-ancestor": {
+    "description": "Within LeetCode, Lowest Common Ancestor belongs to the Linked List area. Learn how Lowest Common Ancestor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "k-closest-points-to-origin": {
+    "description": "Within LeetCode, K Closest Points to Origin belongs to the Trees area. Learn how K Closest Points to Origin works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "task-scheduler": {
+    "description": "Within LeetCode, Task Scheduler belongs to the Trees area. Learn how Task Scheduler works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "find-median-from-data-stream": {
+    "description": "Within LeetCode, Find Median from Data Stream belongs to the Trees area. Learn how Find Median from Data Stream works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "binary-tree-maximum-path-sum": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "serialize-and-deserialize": {
+    "description": "Within LeetCode, Serialize and Deserialize belongs to the Trees area. Learn how Serialize and Deserialize works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "heap-priority-queue": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "implement-trie": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "subsets": {
+    "description": "Within LeetCode, Subsets belongs to the Heap / Priority Queue area. Learn how Subsets works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "combination-sum": {
+    "description": "Within LeetCode, Combination Sum belongs to the Heap / Priority Queue area. Learn how Combination Sum works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "permutations": {
+    "description": "Within LeetCode, Permutations belongs to the Heap / Priority Queue area. Learn how Permutations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "backtracking": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "design-add-and-search-words": {
+    "description": "Within LeetCode, Design Add and Search Words belongs to the Backtracking area. Learn how Design Add and Search Words works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "word-search-ii": {
+    "description": "Within LeetCode, Word Search II belongs to the Backtracking area. Learn how Word Search II works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "longest-common-prefix": {
+    "description": "Within LeetCode, Longest Common Prefix belongs to the Backtracking area. Learn how Longest Common Prefix works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "word-search": {
+    "description": "Within LeetCode, Word Search belongs to the Backtracking area. Learn how Word Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "n-queens": {
+    "description": "Within LeetCode, N-Queens belongs to the Backtracking area. Learn how N-Queens works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "tries": {
+    "description": "Within LeetCode, Tries belongs to the Backtracking area. Learn how Tries works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "replace-words": {
+    "description": "Within LeetCode, Replace Words belongs to the Tries area. Learn how Replace Words works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "network-delay-time": {
+    "description": "Within LeetCode, Network Delay Time belongs to the Tries area. Learn how Network Delay Time works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "number-of-islands": {
+    "description": "Within LeetCode, Number of Islands belongs to the Tries area. Learn how Number of Islands works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "clone-graph": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "pacific-atlantic-water-flow": {
+    "description": "Within LeetCode, Pacific Atlantic Water Flow belongs to the Tries area. Learn how Pacific Atlantic Water Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "graphs": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "min-cost-to-connect-all-points": {
+    "description": "Within LeetCode, Min Cost to Connect All Points belongs to the Graphs area. Learn how Min Cost to Connect All Points works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "cheapest-flights-within-k-stops": {
+    "description": "Within LeetCode, Cheapest Flights Within K Stops belongs to the Graphs area. Learn how Cheapest Flights Within K Stops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "swim-in-rising-water": {
+    "description": "Within LeetCode, Swim in Rising Water belongs to the Graphs area. Learn how Swim in Rising Water works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "course-schedule": {
+    "description": "Within LeetCode, Course Schedule belongs to the Graphs area. Learn how Course Schedule works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "word-ladder": {
+    "description": "Within LeetCode, Word Ladder belongs to the Graphs area. Learn how Word Ladder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "advanced-graphs": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "reconstruct-itinerary": {
+    "description": "Within LeetCode, Reconstruct Itinerary belongs to the Advanced Graphs area. Learn how Reconstruct Itinerary works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "unique-paths": {
+    "description": "Within LeetCode, Unique Paths belongs to the Advanced Graphs area. Learn how Unique Paths works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "1-d-dynamic-programming": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "climbing-stairs": {
+    "description": "Within LeetCode, Climbing Stairs belongs to the Advanced Graphs area. Learn how Climbing Stairs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "house-robber": {
+    "description": "Within LeetCode, House Robber belongs to the Advanced Graphs area. Learn how House Robber works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "coin-change": {
+    "description": "Within LeetCode, Coin Change belongs to the Advanced Graphs area. Learn how Coin Change works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "longest-common-subsequence": {
+    "description": "Within LeetCode, Longest Common Subsequence belongs to the 1-D Dynamic Programming area. Learn how Longest Common Subsequence works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "edit-distance": {
+    "description": "Within LeetCode, Edit Distance belongs to the 1-D Dynamic Programming area. Learn how Edit Distance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "burst-balloons": {
+    "description": "Within LeetCode, Burst Balloons belongs to the 1-D Dynamic Programming area. Learn how Burst Balloons works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "2-d-dynamic-programming": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "longest-increasing-subsequ": {
+    "description": "Within LeetCode, Longest Increasing Subsequ. belongs to the 1-D Dynamic Programming area. Learn how Longest Increasing Subsequ. works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "word-break": {
+    "description": "Within LeetCode, Word Break belongs to the 1-D Dynamic Programming area. Learn how Word Break works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "regular-expression-matching": {
+    "description": "Within LeetCode, Regular Expression Matching belongs to the 2-D Dynamic Programming area. Learn how Regular Expression Matching works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "merge-intervals": {
+    "description": "Within LeetCode, Merge Intervals belongs to the 2-D Dynamic Programming area. Learn how Merge Intervals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "jump-game": {
+    "description": "Within LeetCode, Jump Game belongs to the 2-D Dynamic Programming area. Learn how Jump Game works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "jump-game-ii": {
+    "description": "Within LeetCode, Jump Game II belongs to the 2-D Dynamic Programming area. Learn how Jump Game II works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "gas-station": {
+    "description": "Within LeetCode, Gas Station belongs to the 2-D Dynamic Programming area. Learn how Gas Station works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "greedy": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "insert-interval": {
+    "description": "Within LeetCode, Insert Interval belongs to the Greedy area. Learn how Insert Interval works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "non-overlapping-intervals": {
+    "description": "Within LeetCode, Non-overlapping Intervals belongs to the Greedy area. Learn how Non-overlapping Intervals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "meeting-rooms": {
+    "description": "Within LeetCode, Meeting Rooms belongs to the Greedy area. Learn how Meeting Rooms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "partition-labels": {
+    "description": "Within LeetCode, Partition Labels belongs to the Greedy area. Learn how Partition Labels works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "intervals": {
+    "description": "Within LeetCode, Intervals belongs to the Greedy area. Learn how Intervals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "min-interval-to-include-query": {
+    "description": "Within LeetCode, Min. Interval to Include Query belongs to the Intervals area. Learn how Min. Interval to Include Query works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "rotate-image": {
+    "description": "Within LeetCode, Rotate Image belongs to the Intervals area. Learn how Rotate Image works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "single-number": {
+    "description": "Within LeetCode, Single Number belongs to the Intervals area. Learn how Single Number works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "number-of-1-bits": {
+    "description": "Within LeetCode, Number of 1 Bits belongs to the Intervals area. Learn how Number of 1 Bits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "counting-bits": {
+    "description": "Within LeetCode, Counting Bits belongs to the Intervals area. Learn how Counting Bits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "bit-manipulation": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "spiral-matrix": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "set-matrix-zeroes": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "happy-number": {
+    "description": "Within LeetCode, Happy Number belongs to the Bit Manipulation area. Learn how Happy Number works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "reverse-bits": {
+    "description": "Within LeetCode, Reverse Bits belongs to the Bit Manipulation area. Learn how Reverse Bits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "sum-of-two-integers": {
+    "description": "Within LeetCode, Sum of Two Integers belongs to the Bit Manipulation area. Learn how Sum of Two Integers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "math-geometry": {
+    "description": "Within LeetCode, Math & Geometry belongs to the Bit Manipulation area. Learn how Math & Geometry works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "pow-x-n": {
+    "description": "Within LeetCode, Pow(x, n) belongs to the Math & Geometry area. Learn how Pow(x, n) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "continue-learning-with-following-relevant-tracks": {
+    "description": "Within LeetCode, Continue Learning with following relevant tracks belongs to the Math & Geometry area. Learn how Continue Learning with following relevant tracks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "dsa": {
+    "description": "Within LeetCode, DSA belongs to the Continue Learning with following relevant tracks area. Learn how DSA works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated DSA Roadmap",
+        "roadmapId": "skill-dsa"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "computer-science": {
+    "description": "Within LeetCode, Computer Science belongs to the Continue Learning with following relevant tracks area. Learn how Computer Science works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "backend": {
+    "description": "Within LeetCode, Backend belongs to the Continue Learning with following relevant tracks area. Learn how Backend works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "frontend": {
+    "description": "Within LeetCode, Frontend belongs to the Continue Learning with following relevant tracks area. Learn how Frontend works in practice, when to apply it, and the edge cases or trade-offs to watch for in real LeetCode projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Competitive Programming Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Algorithm Visualizations",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  }
+}

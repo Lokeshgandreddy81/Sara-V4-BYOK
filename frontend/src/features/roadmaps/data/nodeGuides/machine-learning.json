@@ -1,0 +1,3177 @@
+{
+  "introduction": {
+    "description": "Introduction is a core competency for a Machine Learning Engineer, directly supporting formulating ML problems, engineering leakage-free features, training strong models, and validating generalization. Start by learning the mental model behind Introduction, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "what-is-an-ml-engineer": {
+    "description": "In Machine Learning Engineer work, What is an ML Engineer? is a key part of Introduction. Study how What is an ML Engineer? fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "ml-engineer-vs-ai-engineer": {
+    "description": "In Machine Learning Engineer work, ML Engineer vs AI Engineer is a key part of Introduction. Study how ML Engineer vs AI Engineer fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "skills-and-responsibilities": {
+    "description": "In Machine Learning Engineer work, Skills and Responsibilities is a key part of Introduction. Study how Skills and Responsibilities fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "linear-algebra": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "calculus": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "derivatives-partial-derivatives": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "chain-rule-of-derivation": {
+    "description": "In Machine Learning Engineer work, Chain rule of derivation is a key part of Linear Algebra. Study how Chain rule of derivation fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "gradient-jacobian-hessian": {
+    "description": "In Machine Learning Engineer work, Gradient, Jacobian, Hessian is a key part of Linear Algebra. Study how Gradient, Jacobian, Hessian fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "discrete-mathematics": {
+    "description": "In Machine Learning Engineer work, Discrete Mathematics is a key part of Linear Algebra. Study how Discrete Mathematics fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "matrix-matrix-operations": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "scalars-vectors-tensors": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "singular-value-decomposition": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "determinants-inverse-of-matrix": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "eigenvalues-diagonalization": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "statistics": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "basic-concepts": {
+    "description": "In Machine Learning Engineer work, Basic concepts is a key part of Statistics. Study how Basic concepts fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "descriptive-statistics": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "graphs-charts": {
+    "description": "In Machine Learning Engineer work, Graphs & Charts is a key part of Statistics. Study how Graphs & Charts fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "inferential-statistics": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "probability": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "basics-of-probability": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "bayes-theorem": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "random-variances-pdfs": {
+    "description": "In Machine Learning Engineer work, Random Variances, PDFs is a key part of Statistics. Study how Random Variances, PDFs fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "types-of-distribution": {
+    "description": "In Machine Learning Engineer work, Types of Distribution is a key part of Statistics. Study how Types of Distribution fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "basic-syntax": {
+    "description": "In Machine Learning Engineer work, Basic Syntax is a key part of Python. Study how Basic Syntax fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "variables-and-data-types": {
+    "description": "In Machine Learning Engineer work, Variables and Data Types is a key part of Python. Study how Variables and Data Types fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "data-structures": {
+    "description": "In Machine Learning Engineer work, Data Structures is a key part of Python. Study how Data Structures fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated DSA Roadmap",
+        "roadmapId": "skill-dsa"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      }
+    ]
+  },
+  "loops": {
+    "description": "In Machine Learning Engineer work, Loops is a key part of Python. Study how Loops fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "conditionals": {
+    "description": "In Machine Learning Engineer work, Conditionals is a key part of Python. Study how Conditionals fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "exceptions": {
+    "description": "In Machine Learning Engineer work, Exceptions is a key part of Python. Study how Exceptions fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "functions-builtin-functions": {
+    "description": "In Machine Learning Engineer work, Functions, Builtin Functions is a key part of Python. Study how Functions, Builtin Functions fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "object-oriented-programming": {
+    "description": "In Machine Learning Engineer work, Object Oriented Programming is a key part of Programming Fundamentals. Study how Object Oriented Programming fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "essential-libraries": {
+    "description": "In Machine Learning Engineer work, Essential libraries is a key part of Object Oriented Programming. Study how Essential libraries fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "numpy": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "pandas": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "matplotlib": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "seaborn": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "data-sources": {
+    "description": "In Machine Learning Engineer work, Data Sources is a key part of Data Collection. Study how Data Sources fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "databases-sql-no-sql": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "internet": {
+    "description": "The internet is a global network of interconnected computers communicating via standardized packet-switching protocols (TCP/IP). Understanding how packets route across ISPs, routers, DNS resolvers, and origin servers gives you a reliable mental model for debugging latency, outages, and security.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning — What is the Internet?",
+        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50 — Web Programming Lectures (Harvard)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "apis": {
+    "description": "In Machine Learning Engineer work, APIs is a key part of Data Sources. Study how APIs fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "mobile-apps": {
+    "description": "In Machine Learning Engineer work, Mobile Apps is a key part of Data Sources. Study how Mobile Apps fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "iot": {
+    "description": "In Machine Learning Engineer work, IoT is a key part of Data Sources. Study how IoT fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "data-formats": {
+    "description": "In Machine Learning Engineer work, Data Formats is a key part of Data Cleaning. Study how Data Formats fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "csv": {
+    "description": "In Machine Learning Engineer work, CSV is a key part of Data Formats. Study how CSV fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "excel": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "json": {
+    "description": "In Machine Learning Engineer work, JSON is a key part of Data Formats. Study how JSON fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "parquet": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "other-data-formats": {
+    "description": "In Machine Learning Engineer work, Other Data Formats is a key part of Data Formats. Study how Other Data Formats fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "preprocessing-techniques": {
+    "description": "In Machine Learning Engineer work, Preprocessing Techniques is a key part of Data Formats. Study how Preprocessing Techniques fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "sub-data-cleaning": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "feature-engineering": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "feature-scaling-normalization": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "sub-prep-dim-reduction": {
+    "description": "In Machine Learning Engineer work, Dimensionality Reduction is a key part of Data Formats. Study how Dimensionality Reduction fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "feature-selection": {
+    "description": "In Machine Learning Engineer work, Feature Selection is a key part of Data Formats. Study how Feature Selection fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "what-is-machine-learning": {
+    "description": "In Machine Learning Engineer work, What is Machine Learning? is a key part of Machine Learning. Study how What is Machine Learning? fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "types-of-machine-learning": {
+    "description": "In Machine Learning Engineer work, Types of Machine Learning is a key part of Machine Learning. Study how Types of Machine Learning fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "type-supervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "type-unsupervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "semi-supervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "type-reinforcement-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "self-supervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "scikit-learn-workflow": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "data-loading": {
+    "description": "In Machine Learning Engineer work, Data Loading is a key part of Types of Machine Learning. Study how Data Loading fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "train-test-data": {
+    "description": "In Machine Learning Engineer work, Train - Test Data is a key part of Types of Machine Learning. Study how Train - Test Data fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "data-preparation": {
+    "description": "In Machine Learning Engineer work, Data Preparation is a key part of Types of Machine Learning. Study how Data Preparation fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "model-selection": {
+    "description": "In Machine Learning Engineer work, Model Selection is a key part of Types of Machine Learning. Study how Model Selection fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "tuning": {
+    "description": "In Machine Learning Engineer work, Tuning is a key part of Types of Machine Learning. Study how Tuning fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "prediction": {
+    "description": "In Machine Learning Engineer work, Prediction is a key part of Types of Machine Learning. Study how Prediction fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "what-is-supervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "classification": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "k-nearest-neighbors-knn": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "logistic-regression": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "support-vector-machines": {
+    "description": "In Machine Learning Engineer work, Support Vector Machines is a key part of Classification. Study how Support Vector Machines fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "decision-trees-random-forest": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "gradient-boosting-machines": {
+    "description": "In Machine Learning Engineer work, Gradient Boosting Machines is a key part of Classification. Study how Gradient Boosting Machines fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "regression": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "linear-regression": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "polynomial-regression": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "ridge": {
+    "description": "In Machine Learning Engineer work, Ridge is a key part of Classification. Study how Ridge fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "lasso": {
+    "description": "In Machine Learning Engineer work, Lasso is a key part of Classification. Study how Lasso fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "elasticnet-regularization": {
+    "description": "In Machine Learning Engineer work, ElasticNet Regularization is a key part of Classification. Study how ElasticNet Regularization fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "what-is-unsupervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "clustering": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "unsup-dim-reduction": {
+    "description": "In Machine Learning Engineer work, Dimensionality Reduction is a key part of Clustering. Study how Dimensionality Reduction fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "principal-component-analysis": {
+    "description": "In Machine Learning Engineer work, Principal Component Analysis is a key part of Clustering. Study how Principal Component Analysis fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "dim-reduction-autoencoders": {
+    "description": "In Machine Learning Engineer work, Autoencoders is a key part of Clustering. Study how Autoencoders fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "exclusive": {
+    "description": "In Machine Learning Engineer work, Exclusive is a key part of Clustering. Study how Exclusive fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "overlapping": {
+    "description": "In Machine Learning Engineer work, Overlapping is a key part of Clustering. Study how Overlapping fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "hierarchical": {
+    "description": "In Machine Learning Engineer work, Hierarchical is a key part of Clustering. Study how Hierarchical fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "probabilistic": {
+    "description": "In Machine Learning Engineer work, Probabilistic is a key part of Clustering. Study how Probabilistic fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "what-is-reinforcement-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "deep-q-networks": {
+    "description": "In Machine Learning Engineer work, Deep-Q Networks is a key part of What is Reinforcement Learning?. Study how Deep-Q Networks fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "policy-gradient": {
+    "description": "In Machine Learning Engineer work, Policy Gradient is a key part of What is Reinforcement Learning?. Study how Policy Gradient fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "actor-critic-methods": {
+    "description": "In Machine Learning Engineer work, Actor-Critic Methods is a key part of What is Reinforcement Learning?. Study how Actor-Critic Methods fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "q-learning": {
+    "description": "In Machine Learning Engineer work, Q-Learning is a key part of What is Reinforcement Learning?. Study how Q-Learning fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "what-is-model-evaluation": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "why-is-it-important": {
+    "description": "In Machine Learning Engineer work, Why is it important? is a key part of Model Evaluation. Study how Why is it important? fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "validation-techniques": {
+    "description": "In Machine Learning Engineer work, Validation Techniques is a key part of Why is it important?. Study how Validation Techniques fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "k-fold-cross-validation": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "loocv": {
+    "description": "In Machine Learning Engineer work, LOOCV is a key part of Why is it important?. Study how LOOCV fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "metrics-to-evaluate": {
+    "description": "In Machine Learning Engineer work, Metrics to Evaluate is a key part of Why is it important?. Study how Metrics to Evaluate fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "accuracy": {
+    "description": "In Machine Learning Engineer work, Accuracy is a key part of Why is it important?. Study how Accuracy fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "precision": {
+    "description": "In Machine Learning Engineer work, Precision is a key part of Why is it important?. Study how Precision fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "recall": {
+    "description": "In Machine Learning Engineer work, Recall is a key part of Why is it important?. Study how Recall fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "f1-score": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "roc-auc": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "log-loss": {
+    "description": "In Machine Learning Engineer work, Log Loss is a key part of Why is it important?. Study how Log Loss fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "confusion-matrix": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "neural-network-nn-basics": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "perceptron-multi-layer-perceptrons": {
+    "description": "In Machine Learning Engineer work, Perceptron, Multi-layer Perceptrons is a key part of Neural Network (NN) Basics. Study how Perceptron, Multi-layer Perceptrons fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "forward-propagation": {
+    "description": "In Machine Learning Engineer work, Forward propagation is a key part of Neural Network (NN) Basics. Study how Forward propagation fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "back-propagation": {
+    "description": "In Machine Learning Engineer work, Back Propagation is a key part of Neural Network (NN) Basics. Study how Back Propagation fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "activation-functions": {
+    "description": "In Machine Learning Engineer work, Activation Functions is a key part of Neural Network (NN) Basics. Study how Activation Functions fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "loss-functions": {
+    "description": "In Machine Learning Engineer work, Loss Functions is a key part of Neural Network (NN) Basics. Study how Loss Functions fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "deep-learning-libraries": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "tensorflow": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "keras": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "pytorch": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "dl-scikit-learn": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "deep-learning-architectures": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "recurrent-neural-networks": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "rnn": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "gru": {
+    "description": "In Machine Learning Engineer work, GRU is a key part of Deep Learning Architectures. Study how GRU fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "lstm": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "attention-mechanisms": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "self-attention": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "transformers": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "multi-head-attention": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "generative-autoencoders": {
+    "description": "In Machine Learning Engineer work, Autoencoders is a key part of Deep Learning Architectures. Study how Autoencoders fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "generative-adversarial-networks": {
+    "description": "In Machine Learning Engineer work, Generative Adversarial Networks is a key part of Deep Learning Architectures. Study how Generative Adversarial Networks fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "convolutional-neural-network": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "convolution": {
+    "description": "In Machine Learning Engineer work, Convolution is a key part of Deep Learning Architectures. Study how Convolution fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "padding": {
+    "description": "In Machine Learning Engineer work, Padding is a key part of Deep Learning Architectures. Study how Padding fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "pooling": {
+    "description": "In Machine Learning Engineer work, Pooling is a key part of Deep Learning Architectures. Study how Pooling fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "strides": {
+    "description": "In Machine Learning Engineer work, Strides is a key part of Deep Learning Architectures. Study how Strides fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "applications-of-cnns": {
+    "description": "In Machine Learning Engineer work, Applications of CNNs is a key part of Deep Learning Architectures. Study how Applications of CNNs fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "image-video-recognition": {
+    "description": "In Machine Learning Engineer work, Image & Video Recognition is a key part of Deep Learning Architectures. Study how Image & Video Recognition fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "image-classification": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "image-segmentation": {
+    "description": "In Machine Learning Engineer work, Image Segmentation is a key part of Deep Learning Architectures. Study how Image Segmentation fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "recommendation-systems": {
+    "description": "In Machine Learning Engineer work, Recommendation Systems is a key part of Deep Learning Architectures. Study how Recommendation Systems fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "explainable-ai": {
+    "description": "In Machine Learning Engineer work, Explainable AI is a key part of Advanced Concepts in ML. Study how Explainable AI fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      }
+    ]
+  },
+  "natural-language-processing": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "tokenization": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "lemmatization": {
+    "description": "In Machine Learning Engineer work, Lemmatization is a key part of Natural Language Processing. Study how Lemmatization fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "stemming": {
+    "description": "In Machine Learning Engineer work, Stemming is a key part of Natural Language Processing. Study how Stemming fits into formulating ML problems, engineering leakage-free features, training strong models, and validating generalization, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      }
+    ]
+  },
+  "embeddings": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "attention-models": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  }
+}

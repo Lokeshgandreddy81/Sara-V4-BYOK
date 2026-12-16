@@ -1,0 +1,1662 @@
+{
+  "product-management-foundations": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "core-concepts": {
+    "description": "In Product Manager work, Core Concepts is a key part of Product Management Foundations. Study how Core Concepts fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "product-vs-project-vs-program": {
+    "description": "In Product Manager work, Product vs Project vs Program is a key part of Product Management Foundations. Study how Product vs Project vs Program fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "the-product-triad-product-tech-design": {
+    "description": "In Product Manager work, The Product Triad (Product, Tech, Design) is a key part of Product Management Foundations. Study how The Product Triad (Product, Tech, Design) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "product-lifecycle-stages-0-to-1-vs-growth": {
+    "description": "In Product Manager work, Product Lifecycle Stages (0-to-1 vs Growth) is a key part of Product Management Foundations. Study how Product Lifecycle Stages (0-to-1 vs Growth) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "product-thinking-problem-solving": {
+    "description": "In Product Manager work, Product Thinking & Problem Solving is a key part of Product Management Foundations. Study how Product Thinking & Problem Solving fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "business-acumen-commercial-awareness": {
+    "description": "In Product Manager work, Business Acumen & Commercial Awareness is a key part of Product Management Foundations. Study how Business Acumen & Commercial Awareness fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "technical-fluency-for-pms": {
+    "description": "In Product Manager work, Technical Fluency for PMs is a key part of Product Management Foundations. Study how Technical Fluency for PMs fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "user-research-insights": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "qualitative-research": {
+    "description": "In Product Manager work, Qualitative Research is a key part of User Research & Insights. Study how Qualitative Research fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "customer-interview-techniques": {
+    "description": "In Product Manager work, Customer Interview Techniques is a key part of User Research & Insights. Study how Customer Interview Techniques fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "survey-design-quantitative-feedback": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "user-personas-empathy-maps": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "jobs-to-be-done-jtbd-framework": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "customer-journey-mapping": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "continuous-discovery-habits": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "market-competitive-strategy": {
+    "description": "In Product Manager work, Market & Competitive Strategy is a key part of Product Discovery & User Research. Study how Market & Competitive Strategy fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "tam-sam-som-sizing": {
+    "description": "In Product Manager work, TAM, SAM, SOM Sizing is a key part of Market & Competitive Strategy. Study how TAM, SAM, SOM Sizing fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      }
+    ]
+  },
+  "competitive-benchmarking-matrix": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "swot-five-forces-analysis": {
+    "description": "In Product Manager work, SWOT & Five Forces Analysis is a key part of Market & Competitive Strategy. Study how SWOT & Five Forces Analysis fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      }
+    ]
+  },
+  "blue-ocean-strategy": {
+    "description": "In Product Manager work, Blue Ocean Strategy is a key part of Market & Competitive Strategy. Study how Blue Ocean Strategy fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      }
+    ]
+  },
+  "value-proposition-design": {
+    "description": "In Product Manager work, Value Proposition Design is a key part of Market & Competitive Strategy. Study how Value Proposition Design fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      }
+    ]
+  },
+  "business-model-canvas": {
+    "description": "In Product Manager work, Business Model Canvas is a key part of Market & Competitive Strategy. Study how Business Model Canvas fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      }
+    ]
+  },
+  "product-strategy-vision": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "north-star-metric-definition": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "input-vs-output-metrics": {
+    "description": "In Product Manager work, Input vs Output Metrics is a key part of Product Strategy & Vision. Study how Input vs Output Metrics fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "strategic-pillars-bet-formulation": {
+    "description": "In Product Manager work, Strategic Pillars & Bet Formulation is a key part of Product Strategy & Vision. Study how Strategic Pillars & Bet Formulation fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "okrs-goal-setting": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "product-vision-statement": {
+    "description": "In Product Manager work, Product Vision Statement is a key part of Product Strategy & Vision. Study how Product Vision Statement fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "aligning-strategy-with-business-goals": {
+    "description": "In Product Manager work, Aligning Strategy with Business Goals is a key part of Product Strategy & Vision. Study how Aligning Strategy with Business Goals fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "prioritization-frameworks": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "rice-scoring-reach-impact-confidence-effort": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "moscow-method-must-should-could-won-t": {
+    "description": "In Product Manager work, MoSCoW Method (Must, Should, Could, Won't) is a key part of Prioritization Frameworks. Study how MoSCoW Method (Must, Should, Could, Won't) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "value-vs-complexity-matrix": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "kano-model-delighters-vs-basics": {
+    "description": "In Product Manager work, Kano Model (Delighters vs Basics) is a key part of Prioritization Frameworks. Study how Kano Model (Delighters vs Basics) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "opportunity-solution-trees": {
+    "description": "In Product Manager work, Opportunity Solution Trees is a key part of Prioritization Frameworks. Study how Opportunity Solution Trees fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "cost-of-delay-wsjf": {
+    "description": "In Product Manager work, Cost of Delay (WSJF) is a key part of Prioritization Frameworks. Study how Cost of Delay (WSJF) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "roadmap-planning-specs": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "outcome-based-vs-feature-roadmaps": {
+    "description": "In Product Manager work, Outcome-based vs Feature Roadmaps is a key part of Roadmap Planning & Specs. Study how Outcome-based vs Feature Roadmaps fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "theme-based-roadmap-formatting-now-next-later": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "communicating-the-roadmap-to-stakeholders": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "writing-effective-prds-product-requirement-docs": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "user-story-mapping-epics": {
+    "description": "In Product Manager work, User Story Mapping & Epics is a key part of Roadmap Planning & Specs. Study how User Story Mapping & Epics fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "acceptance-criteria-gherkin-bdd": {
+    "description": "In Product Manager work, Acceptance Criteria (Gherkin/BDD) is a key part of Roadmap Planning & Specs. Study how Acceptance Criteria (Gherkin/BDD) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "agile-execution-backlog-management": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "scrum-vs-kanban-vs-shape-up": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "sprint-planning-backlog-grooming": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "sprint-demos-retrospectives": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "technical-debt-allocation-20-rule": {
+    "description": "In Product Manager work, Technical Debt Allocation (20% rule) is a key part of Agile Execution & Backlog Management. Study how Technical Debt Allocation (20% rule) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "managing-blockers-dependencies": {
+    "description": "In Product Manager work, Managing Blockers & Dependencies is a key part of Agile Execution & Backlog Management. Study how Managing Blockers & Dependencies fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "definition-of-ready-vs-done": {
+    "description": "In Product Manager work, Definition of Ready vs Done is a key part of Agile Execution & Backlog Management. Study how Definition of Ready vs Done fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "metrics-kpi-frameworks": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "pirate-metrics-aarrr-acquisition-to-referral": {
+    "description": "In Product Manager work, Pirate Metrics (AARRR: Acquisition to Referral) is a key part of Metrics & KPI Frameworks. Study how Pirate Metrics (AARRR: Acquisition to Referral) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "customer-lifetime-value-ltv-cac": {
+    "description": "In Product Manager work, Customer Lifetime Value (LTV) & CAC is a key part of Metrics & KPI Frameworks. Study how Customer Lifetime Value (LTV) & CAC fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "churn-rate-retention-cohorts": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "feature-adoption-engagement-depth": {
+    "description": "In Product Manager work, Feature Adoption & Engagement Depth is a key part of Metrics & KPI Frameworks. Study how Feature Adoption & Engagement Depth fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "nps-csat-ces-customer-scoring": {
+    "description": "In Product Manager work, NPS, CSAT & CES Customer Scoring is a key part of Metrics & KPI Frameworks. Study how NPS, CSAT & CES Customer Scoring fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "active-users-dau-wau-mau-ratios": {
+    "description": "In Product Manager work, Active Users (DAU, WAU, MAU ratios) is a key part of Metrics & KPI Frameworks. Study how Active Users (DAU, WAU, MAU ratios) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "experimentation-a-b-testing": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "formulating-falsifiable-hypotheses": {
+    "description": "In Product Manager work, Formulating Falsifiable Hypotheses is a key part of Experimentation & A/B Testing. Study how Formulating Falsifiable Hypotheses fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "statistical-significance-sample-sizes": {
+    "description": "In Product Manager work, Statistical Significance & Sample Sizes is a key part of Experimentation & A/B Testing. Study how Statistical Significance & Sample Sizes fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "multivariate-vs-split-testing": {
+    "description": "In Product Manager work, Multivariate vs Split Testing is a key part of Experimentation & A/B Testing. Study how Multivariate vs Split Testing fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "analytics-platforms-amplitude-mixpanel-ga4": {
+    "description": "Product analytics platforms capture structured user events, funnels, retention cohorts, and feature-flag experiments so teams make product and AI engineering decisions backed by real usage data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — Instrumentation & Telemetry Docs",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse — Product & LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      }
+    ]
+  },
+  "event-tracking-plan-taxonomy": {
+    "description": "Product analytics platforms capture structured user events, funnels, retention cohorts, and feature-flag experiments so teams make product and AI engineering decisions backed by real usage data.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry — Instrumentation & Telemetry Docs",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse — Product & LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      }
+    ]
+  },
+  "feature-flagging-phased-rollouts": {
+    "description": "In Product Manager work, Feature Flagging & Phased Rollouts is a key part of Experimentation & A/B Testing. Study how Feature Flagging & Phased Rollouts fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "go-to-market-gtm-launch": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "positioning-messaging-frameworks": {
+    "description": "In Product Manager work, Positioning & Messaging Frameworks is a key part of Go-To-Market (GTM) & Launch. Study how Positioning & Messaging Frameworks fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "pricing-packaging-models-freemium-tiered": {
+    "description": "In Product Manager work, Pricing & Packaging Models (Freemium, Tiered) is a key part of Go-To-Market (GTM) & Launch. Study how Pricing & Packaging Models (Freemium, Tiered) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "internal-enablement-sales-cs-marketing": {
+    "description": "In Product Manager work, Internal Enablement (Sales, CS, Marketing) is a key part of Go-To-Market (GTM) & Launch. Study how Internal Enablement (Sales, CS, Marketing) fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "alpha-beta-pilot-programs": {
+    "description": "Forward Deployed Engineers embed directly with customers to turn messy operational problems into production software quickly—combining full-stack/AI engineering with rapid scoping, pragmatic integration, and feeding field patterns back into the core product.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Operating Reliable Systems",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "launch-checklist-post-launch-reviews": {
+    "description": "In Product Manager work, Launch Checklist & Post-Launch Reviews is a key part of Go-To-Market (GTM) & Launch. Study how Launch Checklist & Post-Launch Reviews fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Product Management Best Practices",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "feedback-loops-rapid-iteration": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "stakeholder-alignment-influence": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "influence-without-authority": {
+    "description": "In Product Manager work, Influence Without Authority is a key part of Stakeholder Alignment & Influence. Study how Influence Without Authority fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "managing-up-to-executives": {
+    "description": "In Product Manager work, Managing Up to Executives is a key part of Stakeholder Alignment & Influence. Study how Managing Up to Executives fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  },
+  "conflict-resolution-consensus-building": {
+    "description": "Effective product and engineering leadership relies on structured customer discovery, constructive conflict resolution across stakeholders, and clear delegation that builds team ownership.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Will Larson — Engineering Leadership Guides",
+        "url": "https://lethain.com/"
+      }
+    ]
+  },
+  "ai-in-product-management-ai-prds-synthetic-personas": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "evaluating-ai-llm-feature-feasibility": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "ethical-responsible-product-design": {
+    "description": "In Product Manager work, Ethical & Responsible Product Design is a key part of Stakeholder Alignment & Influence. Study how Ethical & Responsible Product Design fits into identifying high-leverage customer problems, aligning cross-functional teams, and driving measurable product outcomes, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "ProductPlan — Product Management Guides",
+        "url": "https://www.productplan.com/learn/"
+      }
+    ]
+  }
+}

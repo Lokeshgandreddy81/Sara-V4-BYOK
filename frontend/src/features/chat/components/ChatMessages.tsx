@@ -42,6 +42,7 @@ import { isComparisonWorkspaceStage, type LiveChatProgress } from "./thinkingPro
 import { AgentSwarmPanel } from "./AgentSwarmPanel";
 import { AssistantResponse } from "./AssistantResponse";
 import { SessionRetryCard } from "./SessionRetryCard";
+import { SpeechPlaybackControl } from "./SpeechPlaybackControl";
 import { deriveTurnPhase, viewTurnPhase, type TurnRetryState } from "../state/turnPhase";
 import {
   applyManualScrollFollow,
@@ -386,6 +387,7 @@ const MemoizedAssistantMessageBody = React.memo(
         }
         onAnnotateCodeLines={onAnnotateCodeLines ? handleAnnotateCodeLines : undefined}
         interactiveUiStateScope={interactiveUiStateScope}
+        showSpeechPlayback={false}
       />
     );
   },
@@ -1588,93 +1590,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                       {renderMessageSupplement?.(message)}
 
                       {hasCompletedResponse &&
-                        !isError &&
-                        (() => {
-                          const turnDiffs = extractTurnDiffs(message);
-                          if (turnDiffs.length === 0) return null;
-                          const isDiffOpen = Boolean(expandedDiffTurnIds[message.id]);
-                          const showAll = Boolean(showAllDiffTurnIds[message.id]);
-                          const visibleDiffs = showAll
-                            ? turnDiffs
-                            : turnDiffs.slice(0, TURN_DIFF_ROW_LIMIT);
-                          return (
-                            <div className="mt-3 border-0 bg-transparent text-xs text-neutral-700">
-                              <div className="flex items-center justify-between gap-2 py-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setExpandedDiffTurnIds((prev) => ({
-                                      ...prev,
-                                      [message.id]: !isDiffOpen,
-                                    }))
-                                  }
-                                  aria-expanded={isDiffOpen}
-                                  className="flex min-w-0 flex-1 items-center gap-2 text-left border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 rounded-md"
-                                >
-                                  <span className="font-medium text-neutral-900 tabular-nums">
-                                    {turnDiffs.length}{" "}
-                                    {turnDiffs.length === 1 ? "output" : "outputs"}
-                                  </span>
-                                  <span className="text-[11px] text-neutral-500">
-                                    Code, diagrams &amp; files
-                                  </span>
-                                  <ChevronDown
-                                    size={13}
-                                    className={`ml-auto shrink-0 text-neutral-400 transition-transform ${
-                                      isDiffOpen ? "rotate-180" : ""
-                                    }`}
-                                  />
-                                </button>
-                                {onOpenReviewPane && (
-                                  <button
-                                    type="button"
-                                    onClick={() => onOpenReviewPane(message.id)}
-                                    className="shrink-0 rounded-full border-0 bg-neutral-100/80 px-2.5 py-0.5 text-[11px] font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                                  >
-                                    Review
-                                  </button>
-                                )}
-                              </div>
-                              {isDiffOpen && (
-                                <div className="pt-1.5 space-y-1">
-                                  {visibleDiffs.map((diff) => (
-                                    <button
-                                      key={diff.id}
-                                      type="button"
-                                      onClick={() => onOpenReviewPane?.(message.id)}
-                                      className="w-full flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-left text-[11px] text-neutral-700 hover:bg-neutral-100/80 border-0 bg-transparent"
-                                    >
-                                      <span className="truncate font-medium text-neutral-800">
-                                        {diff.title}
-                                      </span>
-                                      <span className="shrink-0 font-mono text-[10px] text-emerald-700 tabular-nums">
-                                        +{diff.linesAdded}
-                                      </span>
-                                    </button>
-                                  ))}
-                                  {turnDiffs.length > TURN_DIFF_ROW_LIMIT && (
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        setShowAllDiffTurnIds((prev) => ({
-                                          ...prev,
-                                          [message.id]: !showAll,
-                                        }))
-                                      }
-                                      className="px-2 pt-1 text-[11px] font-medium text-neutral-600 hover:text-neutral-950 border-0 bg-transparent"
-                                    >
-                                      {showAll
-                                        ? "Show fewer"
-                                        : `Show all ${turnDiffs.length} outputs`}
-                                    </button>
-                                  )}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })()}
-
-                      {hasCompletedResponse &&
                         !isThinkingOnThisResponse &&
                         !isError &&
                         !isStopped &&
@@ -1689,391 +1604,502 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         )}
 
                       <div
-                        data-slot="text-part-copy-wrapper"
-                        className={`mt-2 -ml-1 flex min-h-5 flex-wrap items-center gap-1.5 text-[12px] font-[440] tracking-[0.05px] text-[var(--text-muted,#808080)] ${
-                          hasCompletedResponse
-                            ? keepFooterVisible
-                              ? "opacity-100"
-                              : "sm:opacity-0 sm:group-hover/assistant:opacity-100 sm:group-focus-within/assistant:opacity-100 transition-opacity duration-150"
-                            : "invisible"
+                        className={`mt-2 -ml-1 flex min-h-5 flex-wrap items-center gap-x-1 gap-y-1.5 sm:gap-x-3 ${
+                          hasCompletedResponse ? "" : "invisible"
                         }`}
                         aria-hidden={!hasCompletedResponse}
                       >
-                        {!viewTurnPhase(
-                          deriveTurnPhase({
-                            isStreaming: Boolean(message.isStreaming),
-                            isThinking: Boolean(message.isThinking),
-                            hasVisibleText: Boolean(message.content.trim()),
-                            retry: message.id === lastAssistantMessageId ? retryState : null,
-                            generationStatus: message.generationStatus,
-                          })
-                        ).hideCopy && (
-                          <button
-                            type="button"
-                            onClick={() => handleCopy(message.id, message.content)}
-                            title={
-                              copiedId === message.id
-                                ? "Copied!"
-                                : copyFailedId === message.id
-                                  ? "Copy failed"
-                                  : "Copy response"
-                            }
-                            aria-label={
-                              copiedId === message.id
-                                ? "Copied response"
-                                : copyFailedId === message.id
-                                  ? "Copy failed"
-                                  : "Copy response"
-                            }
-                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                          >
-                            {copiedId === message.id ? (
-                              <Check size={13} className="text-neutral-900" strokeWidth={2} />
-                            ) : copyFailedId === message.id ? (
-                              <CircleAlert
-                                size={13}
-                                className="text-neutral-900"
-                                strokeWidth={1.75}
-                              />
-                            ) : (
-                              <Copy size={13} strokeWidth={1.75} />
-                            )}
-                          </button>
-                        )}
-                        {message.retryPayload ? (
-                          <button
-                            type="button"
-                            onClick={() => onRetryMessage?.(message.id, message.retryPayload!)}
-                            disabled={isThinking}
-                            title="Retry response"
-                            aria-label="Retry response"
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-40"
-                          >
-                            <RotateCcw size={14} strokeWidth={1.75} />
-                            <span className="text-xs">Retry</span>
-                          </button>
-                        ) : null}
-                        {(() => {
-                          const versionMeta = getMessageVersionMeta(message);
-                          if (
-                            !versionMeta.hasMultiple ||
-                            Boolean(message.isStreaming) ||
-                            !onSelectResponseVersion
-                          ) {
-                            return null;
-                          }
-                          return (
-                            <div
-                              className="inline-flex items-center gap-0.5 rounded-full border border-neutral-200 bg-neutral-50/80 px-1 py-0.5 text-[11px] font-medium text-neutral-600 tabular-nums"
-                              role="group"
-                              aria-label="Response versions"
+                        <div
+                          data-slot="text-part-copy-wrapper"
+                          className={`flex min-h-5 flex-wrap items-center gap-1.5 text-[12px] font-[440] tracking-[0.05px] text-[var(--text-muted,#808080)] ${
+                            hasCompletedResponse && !keepFooterVisible
+                              ? "sm:opacity-0 sm:group-hover/assistant:opacity-100 sm:group-focus-within/assistant:opacity-100 transition-opacity duration-150"
+                              : ""
+                          }`}
+                        >
+                          {!viewTurnPhase(
+                            deriveTurnPhase({
+                              isStreaming: Boolean(message.isStreaming),
+                              isThinking: Boolean(message.isThinking),
+                              hasVisibleText: Boolean(message.content.trim()),
+                              retry: message.id === lastAssistantMessageId ? retryState : null,
+                              generationStatus: message.generationStatus,
+                            })
+                          ).hideCopy && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(message.id, message.content)}
+                              title={
+                                copiedId === message.id
+                                  ? "Copied!"
+                                  : copyFailedId === message.id
+                                    ? "Copy failed"
+                                    : "Copy response"
+                              }
+                              aria-label={
+                                copiedId === message.id
+                                  ? "Copied response"
+                                  : copyFailedId === message.id
+                                    ? "Copy failed"
+                                    : "Copy response"
+                              }
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                             >
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onSelectResponseVersion(message.id, versionMeta.currentIndex - 1)
-                                }
-                                disabled={!versionMeta.canPrev}
-                                aria-label="Previous response version"
-                                title="Previous version"
-                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-35"
-                              >
-                                <ChevronLeft size={12} strokeWidth={2} />
-                              </button>
-                              <span className="px-1 select-none">
-                                {versionMeta.currentIndex + 1}/{versionMeta.total}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onSelectResponseVersion(message.id, versionMeta.currentIndex + 1)
-                                }
-                                disabled={!versionMeta.canNext}
-                                aria-label="Next response version"
-                                title="Next version"
-                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-35"
-                              >
-                                <ChevronRight size={12} strokeWidth={2} />
-                              </button>
-                            </div>
-                          );
-                        })()}
-                        {(() => {
-                          if (!hasCompletedResponse || isError || !onRefinePromptFromMiss) {
-                            return null;
-                          }
-                          const originatingPrompt = findOriginatingUserPrompt(
-                            messages,
-                            messageIndex
-                          );
-                          if (!originatingPrompt) return null;
-                          const isRefineMenuOpen = openRefineMissId === message.id;
-                          return (
-                            <div className="relative" data-assistant-refine-miss-menu>
-                              <button
-                                type="button"
-                                data-testid="chat-refine-from-miss-trigger"
-                                disabled={isThinking}
-                                onClick={() => {
-                                  setOpenMoreMenuId(null);
-                                  setOpenRefineMissId((prev) =>
-                                    prev === message.id ? null : message.id
-                                  );
-                                }}
-                                aria-haspopup="menu"
-                                aria-expanded={isRefineMenuOpen}
-                                aria-label="Refine prompt"
-                                title="Refine prompt"
-                                className={`inline-flex h-7 items-center gap-1 rounded-[4px] px-2 text-[11px] font-medium transition-colors border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                                  isRefineMenuOpen
-                                    ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
-                                    : "text-[var(--text-muted,#808080)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                                }`}
-                              >
-                                <span>Refine prompt</span>
-                              </button>
-                              {isRefineMenuOpen && (
-                                <div
-                                  role="menu"
-                                  data-testid="chat-refine-from-miss-menu"
-                                  aria-label="Why did this miss?"
-                                  className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[4px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
-                                >
-                                  <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.04em] text-neutral-400">
-                                    What missed?
-                                  </div>
-                                  {REFINE_MISS_OPTIONS.map((option) => (
-                                    <button
-                                      key={option.reason}
-                                      type="button"
-                                      role="menuitem"
-                                      data-testid={`chat-refine-miss-reason-${option.reason}`}
-                                      onClick={() => {
-                                        setOpenRefineMissId(null);
-                                        onRefinePromptFromMiss(
-                                          originatingPrompt,
-                                          { reason: option.reason },
-                                          message.id
-                                        );
-                                      }}
-                                      className="w-full flex items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                                    >
-                                      <span>{option.label}</span>
-                                    </button>
-                                  ))}
-                                </div>
+                              {copiedId === message.id ? (
+                                <Check size={13} className="text-neutral-900" strokeWidth={2} />
+                              ) : copyFailedId === message.id ? (
+                                <CircleAlert
+                                  size={13}
+                                  className="text-neutral-900"
+                                  strokeWidth={1.75}
+                                />
+                              ) : (
+                                <Copy size={13} strokeWidth={1.75} />
                               )}
-                            </div>
-                          );
-                        })()}
+                            </button>
+                          )}
+                          {hasCompletedResponse && !isError && (
+                            <SpeechPlaybackControl
+                              content={message.content}
+                              isStreaming={Boolean(message.isStreaming)}
+                              compact
+                            />
+                          )}
+                          {message.retryPayload ? (
+                            <button
+                              type="button"
+                              onClick={() => onRetryMessage?.(message.id, message.retryPayload!)}
+                              disabled={isThinking}
+                              title="Retry response"
+                              aria-label="Retry response"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                              <RotateCcw size={14} strokeWidth={1.75} />
+                              <span className="text-xs">Retry</span>
+                            </button>
+                          ) : null}
+                          {(() => {
+                            const versionMeta = getMessageVersionMeta(message);
+                            if (
+                              !versionMeta.hasMultiple ||
+                              Boolean(message.isStreaming) ||
+                              !onSelectResponseVersion
+                            ) {
+                              return null;
+                            }
+                            return (
+                              <div
+                                className="inline-flex items-center gap-0.5 rounded-full border border-neutral-200 bg-neutral-50/80 px-1 py-0.5 text-[11px] font-medium text-neutral-600 tabular-nums"
+                                role="group"
+                                aria-label="Response versions"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onSelectResponseVersion(
+                                      message.id,
+                                      versionMeta.currentIndex - 1
+                                    )
+                                  }
+                                  disabled={!versionMeta.canPrev}
+                                  aria-label="Previous response version"
+                                  title="Previous version"
+                                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-35"
+                                >
+                                  <ChevronLeft size={12} strokeWidth={2} />
+                                </button>
+                                <span className="px-1 select-none">
+                                  {versionMeta.currentIndex + 1}/{versionMeta.total}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onSelectResponseVersion(
+                                      message.id,
+                                      versionMeta.currentIndex + 1
+                                    )
+                                  }
+                                  disabled={!versionMeta.canNext}
+                                  aria-label="Next response version"
+                                  title="Next version"
+                                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-35"
+                                >
+                                  <ChevronRight size={12} strokeWidth={2} />
+                                </button>
+                              </div>
+                            );
+                          })()}
+                          {(() => {
+                            if (!hasCompletedResponse || isError || !onRefinePromptFromMiss) {
+                              return null;
+                            }
+                            const originatingPrompt = findOriginatingUserPrompt(
+                              messages,
+                              messageIndex
+                            );
+                            if (!originatingPrompt) return null;
+                            const isRefineMenuOpen = openRefineMissId === message.id;
+                            return (
+                              <div className="relative" data-assistant-refine-miss-menu>
+                                <button
+                                  type="button"
+                                  data-testid="chat-refine-from-miss-trigger"
+                                  disabled={isThinking}
+                                  onClick={() => {
+                                    setOpenMoreMenuId(null);
+                                    setOpenRefineMissId((prev) =>
+                                      prev === message.id ? null : message.id
+                                    );
+                                  }}
+                                  aria-haspopup="menu"
+                                  aria-expanded={isRefineMenuOpen}
+                                  aria-label="Refine prompt"
+                                  title="Refine prompt"
+                                  className={`inline-flex h-7 items-center gap-1 rounded-[4px] px-2 text-[11px] font-medium transition-colors border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                                    isRefineMenuOpen
+                                      ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                                      : "text-[var(--text-muted,#808080)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                                  }`}
+                                >
+                                  <span>Refine prompt</span>
+                                </button>
+                                {isRefineMenuOpen && (
+                                  <div
+                                    role="menu"
+                                    data-testid="chat-refine-from-miss-menu"
+                                    aria-label="Why did this miss?"
+                                    className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[4px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
+                                  >
+                                    <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.04em] text-neutral-400">
+                                      What missed?
+                                    </div>
+                                    {REFINE_MISS_OPTIONS.map((option) => (
+                                      <button
+                                        key={option.reason}
+                                        type="button"
+                                        role="menuitem"
+                                        data-testid={`chat-refine-miss-reason-${option.reason}`}
+                                        onClick={() => {
+                                          setOpenRefineMissId(null);
+                                          onRefinePromptFromMiss(
+                                            originatingPrompt,
+                                            { reason: option.reason },
+                                            message.id
+                                          );
+                                        }}
+                                        className="w-full flex items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                      >
+                                        <span>{option.label}</span>
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })()}
+                          {hasCompletedResponse &&
+                            !isError &&
+                            ((message.canSaveArtifact !== false && Boolean(onSaveArtifact)) ||
+                              Boolean(onForkFromMessage) ||
+                              Boolean(onMessageFeedback)) && (
+                              <div className="relative" data-assistant-more-menu>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOpenMoreMenuId((prev) =>
+                                      prev === message.id ? null : message.id
+                                    )
+                                  }
+                                  aria-haspopup="menu"
+                                  aria-expanded={openMoreMenuId === message.id}
+                                  aria-label="More response actions"
+                                  title="More actions"
+                                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                                    openMoreMenuId === message.id || message.feedback
+                                      ? "bg-neutral-100 text-neutral-900"
+                                      : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                                  }`}
+                                >
+                                  <MoreHorizontal size={15} strokeWidth={1.75} />
+                                </button>
+                                {openMoreMenuId === message.id && (
+                                  <div
+                                    role="menu"
+                                    aria-label="Response actions"
+                                    className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
+                                  >
+                                    {message.canSaveArtifact !== false && onSaveArtifact && (
+                                      <button
+                                        type="button"
+                                        role="menuitem"
+                                        disabled={
+                                          savingArtifactId === message.id ||
+                                          savedArtifactIds.has(message.id)
+                                        }
+                                        onClick={async () => {
+                                          setOpenMoreMenuId(null);
+                                          setSavingArtifactId(message.id);
+                                          setArtifactSaveErrorId(null);
+                                          try {
+                                            const saved = await onSaveArtifact(message);
+                                            if (saved !== false) {
+                                              setSavedArtifactIds((current) =>
+                                                new Set(current).add(message.id)
+                                              );
+                                            }
+                                          } catch {
+                                            setArtifactSaveErrorId(message.id);
+                                          } finally {
+                                            setSavingArtifactId(null);
+                                          }
+                                        }}
+                                        className="w-full flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                      >
+                                        <span className="flex items-center gap-2">
+                                          {savedArtifactIds.has(message.id) ? (
+                                            <Check
+                                              size={13}
+                                              className="text-[var(--text-strong,#161616)]"
+                                            />
+                                          ) : (
+                                            <BookmarkPlus size={13} />
+                                          )}
+                                          <span>
+                                            {savingArtifactId === message.id
+                                              ? "Saving…"
+                                              : savedArtifactIds.has(message.id)
+                                                ? "Saved to Artifacts"
+                                                : "Save to Artifacts"}
+                                          </span>
+                                        </span>
+                                      </button>
+                                    )}
+                                    {onForkFromMessage && (
+                                      <button
+                                        type="button"
+                                        role="menuitem"
+                                        disabled={isThinking || Boolean(forkingMessageId)}
+                                        onClick={() => {
+                                          setOpenMoreMenuId(null);
+                                          onForkFromMessage(message.id);
+                                        }}
+                                        className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                      >
+                                        <GitBranch size={13} strokeWidth={1.75} />
+                                        <span>
+                                          {forkingMessageId === message.id
+                                            ? "Branching…"
+                                            : "Branch from here"}
+                                        </span>
+                                      </button>
+                                    )}
+                                    {onMessageFeedback && (
+                                      <>
+                                        {((message.canSaveArtifact !== false &&
+                                          Boolean(onSaveArtifact)) ||
+                                          Boolean(onForkFromMessage)) && (
+                                          <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
+                                        )}
+                                        <button
+                                          type="button"
+                                          role="menuitemradio"
+                                          aria-checked={message.feedback === "up"}
+                                          onClick={() => {
+                                            onMessageFeedback(
+                                              message.id,
+                                              message.feedback === "up" ? null : "up"
+                                            );
+                                            setOpenMoreMenuId(null);
+                                          }}
+                                          className="w-full flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                        >
+                                          <span className="flex items-center gap-2">
+                                            <ThumbsUp size={13} strokeWidth={1.75} />
+                                            <span>Helpful</span>
+                                          </span>
+                                          {message.feedback === "up" && (
+                                            <Check
+                                              size={12}
+                                              className="text-[var(--text-strong,#161616)]"
+                                            />
+                                          )}
+                                        </button>
+                                        <button
+                                          type="button"
+                                          role="menuitemradio"
+                                          aria-checked={message.feedback === "down"}
+                                          onClick={() => {
+                                            onMessageFeedback(
+                                              message.id,
+                                              message.feedback === "down" ? null : "down"
+                                            );
+                                            setOpenMoreMenuId(null);
+                                          }}
+                                          className="w-full flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                        >
+                                          <span className="flex items-center gap-2">
+                                            <ThumbsDown size={13} strokeWidth={1.75} />
+                                            <span>Not helpful</span>
+                                          </span>
+                                          {message.feedback === "down" && (
+                                            <Check
+                                              size={12}
+                                              className="text-[var(--text-strong,#161616)]"
+                                            />
+                                          )}
+                                        </button>
+                                      </>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          {forkingMessageId === message.id && (
+                            <span className="inline-flex items-center gap-1 px-1.5 text-xs text-neutral-500">
+                              <Loader2 size={12} className="animate-spin" aria-hidden="true" />
+                              <span>Branching…</span>
+                            </span>
+                          )}
+                          {message.id === lastAssistantMessageId && retryState && (
+                            <SessionRetryCard retry={retryState} onCancel={onStopRetry} />
+                          )}
+                          {copyFailedId === message.id && (
+                            <span
+                              role="status"
+                              className="text-[11px] text-neutral-900 font-medium"
+                            >
+                              Copy failed
+                            </span>
+                          )}
+                          {message.sources && message.sources.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (onOpenSourcesPane) {
+                                  onOpenSourcesPane(message);
+                                  return;
+                                }
+                                setExpandedSourcesId((prev) =>
+                                  prev === message.id ? null : message.id
+                                );
+                              }}
+                              aria-expanded={
+                                onOpenSourcesPane ? undefined : expandedSourcesId === message.id
+                              }
+                              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 tabular-nums"
+                            >
+                              <span>Sources ({message.sources.length})</span>
+                            </button>
+                          )}
+                          <div className="hidden sm:inline-flex items-center gap-1 text-[12px] font-[440] text-[var(--text-muted,#808080)] tabular-nums select-none">
+                            {showFooterModelName && <span>{modelDisplayName}</span>}
+                            {showFooterModelName && thinkingDuration && (
+                              <span aria-hidden="true">·</span>
+                            )}
+                            {thinkingDuration && <span>{thinkingDuration}</span>}
+                            {typeof message.tokensPerSecond === "number" &&
+                              message.tokensPerSecond > 0 && (
+                                <>
+                                  {(showFooterModelName || thinkingDuration) && (
+                                    <span aria-hidden="true">·</span>
+                                  )}
+                                  <span>{message.tokensPerSecond} tok/s</span>
+                                </>
+                              )}
+                          </div>
+                        </div>
                         {hasCompletedResponse &&
                           !isError &&
-                          ((message.canSaveArtifact !== false && Boolean(onSaveArtifact)) ||
-                            Boolean(onForkFromMessage) ||
-                            Boolean(onMessageFeedback)) && (
-                            <div className="relative" data-assistant-more-menu>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setOpenMoreMenuId((prev) =>
-                                    prev === message.id ? null : message.id
-                                  )
-                                }
-                                aria-haspopup="menu"
-                                aria-expanded={openMoreMenuId === message.id}
-                                aria-label="More response actions"
-                                title="More actions"
-                                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                                  openMoreMenuId === message.id || message.feedback
-                                    ? "bg-neutral-100 text-neutral-900"
-                                    : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                                }`}
+                          (() => {
+                            const turnDiffs = extractTurnDiffs(message);
+                            if (turnDiffs.length === 0) return null;
+                            const isDiffOpen = Boolean(expandedDiffTurnIds[message.id]);
+                            return (
+                              <div
+                                data-slot="turn-outputs"
+                                className="ml-auto flex items-center gap-1.5 text-[12px]"
                               >
-                                <MoreHorizontal size={15} strokeWidth={1.75} />
-                              </button>
-                              {openMoreMenuId === message.id && (
-                                <div
-                                  role="menu"
-                                  aria-label="Response actions"
-                                  className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedDiffTurnIds((prev) => ({
+                                      ...prev,
+                                      [message.id]: !isDiffOpen,
+                                    }))
+                                  }
+                                  aria-expanded={isDiffOpen}
+                                  title="Code, diagrams & files in this answer"
+                                  className="inline-flex h-7 items-center gap-1 rounded-full border-0 bg-transparent px-2 text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                                 >
-                                  {message.canSaveArtifact !== false && onSaveArtifact && (
-                                    <button
-                                      type="button"
-                                      role="menuitem"
-                                      disabled={
-                                        savingArtifactId === message.id ||
-                                        savedArtifactIds.has(message.id)
-                                      }
-                                      onClick={async () => {
-                                        setOpenMoreMenuId(null);
-                                        setSavingArtifactId(message.id);
-                                        setArtifactSaveErrorId(null);
-                                        try {
-                                          const saved = await onSaveArtifact(message);
-                                          if (saved !== false) {
-                                            setSavedArtifactIds((current) =>
-                                              new Set(current).add(message.id)
-                                            );
-                                          }
-                                        } catch {
-                                          setArtifactSaveErrorId(message.id);
-                                        } finally {
-                                          setSavingArtifactId(null);
-                                        }
-                                      }}
-                                      className="w-full flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                                    >
-                                      <span className="flex items-center gap-2">
-                                        {savedArtifactIds.has(message.id) ? (
-                                          <Check
-                                            size={13}
-                                            className="text-[var(--text-strong,#161616)]"
-                                          />
-                                        ) : (
-                                          <BookmarkPlus size={13} />
-                                        )}
-                                        <span>
-                                          {savingArtifactId === message.id
-                                            ? "Saving…"
-                                            : savedArtifactIds.has(message.id)
-                                              ? "Saved to Artifacts"
-                                              : "Save to Artifacts"}
-                                        </span>
-                                      </span>
-                                    </button>
-                                  )}
-                                  {onForkFromMessage && (
-                                    <button
-                                      type="button"
-                                      role="menuitem"
-                                      disabled={isThinking || Boolean(forkingMessageId)}
-                                      onClick={() => {
-                                        setOpenMoreMenuId(null);
-                                        onForkFromMessage(message.id);
-                                      }}
-                                      className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                                    >
-                                      <GitBranch size={13} strokeWidth={1.75} />
-                                      <span>
-                                        {forkingMessageId === message.id
-                                          ? "Branching…"
-                                          : "Branch from here"}
-                                      </span>
-                                    </button>
-                                  )}
-                                  {onMessageFeedback && (
-                                    <>
-                                      {((message.canSaveArtifact !== false &&
-                                        Boolean(onSaveArtifact)) ||
-                                        Boolean(onForkFromMessage)) && (
-                                        <div className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
-                                      )}
-                                      <button
-                                        type="button"
-                                        role="menuitemradio"
-                                        aria-checked={message.feedback === "up"}
-                                        onClick={() => {
-                                          onMessageFeedback(
-                                            message.id,
-                                            message.feedback === "up" ? null : "up"
-                                          );
-                                          setOpenMoreMenuId(null);
-                                        }}
-                                        className="w-full flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                                      >
-                                        <span className="flex items-center gap-2">
-                                          <ThumbsUp size={13} strokeWidth={1.75} />
-                                          <span>Helpful</span>
-                                        </span>
-                                        {message.feedback === "up" && (
-                                          <Check
-                                            size={12}
-                                            className="text-[var(--text-strong,#161616)]"
-                                          />
-                                        )}
-                                      </button>
-                                      <button
-                                        type="button"
-                                        role="menuitemradio"
-                                        aria-checked={message.feedback === "down"}
-                                        onClick={() => {
-                                          onMessageFeedback(
-                                            message.id,
-                                            message.feedback === "down" ? null : "down"
-                                          );
-                                          setOpenMoreMenuId(null);
-                                        }}
-                                        className="w-full flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                                      >
-                                        <span className="flex items-center gap-2">
-                                          <ThumbsDown size={13} strokeWidth={1.75} />
-                                          <span>Not helpful</span>
-                                        </span>
-                                        {message.feedback === "down" && (
-                                          <Check
-                                            size={12}
-                                            className="text-[var(--text-strong,#161616)]"
-                                          />
-                                        )}
-                                      </button>
-                                    </>
-                                  )}
-                                </div>
+                                  <span className="font-medium tabular-nums">
+                                    {turnDiffs.length}{" "}
+                                    {turnDiffs.length === 1 ? "output" : "outputs"}
+                                  </span>
+                                  <ChevronDown
+                                    size={12}
+                                    className={`shrink-0 transition-transform ${
+                                      isDiffOpen ? "rotate-180" : ""
+                                    }`}
+                                    aria-hidden="true"
+                                  />
+                                </button>
+                                {onOpenReviewPane && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onOpenReviewPane(message.id)}
+                                    className="hidden sm:inline-flex h-7 items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                                  >
+                                    Review
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })()}
+                      </div>
+                      {hasCompletedResponse &&
+                        !isError &&
+                        expandedDiffTurnIds[message.id] &&
+                        (() => {
+                          const turnDiffs = extractTurnDiffs(message);
+                          if (turnDiffs.length === 0) return null;
+                          const showAll = Boolean(showAllDiffTurnIds[message.id]);
+                          const visibleDiffs = showAll
+                            ? turnDiffs
+                            : turnDiffs.slice(0, TURN_DIFF_ROW_LIMIT);
+                          return (
+                            <div className="mt-1.5 space-y-0.5 text-xs">
+                              {visibleDiffs.map((diff) => (
+                                <button
+                                  key={diff.id}
+                                  type="button"
+                                  onClick={() => onOpenReviewPane?.(message.id)}
+                                  className="w-full flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-left text-[11px] text-neutral-700 hover:bg-neutral-100/80 border-0 bg-transparent"
+                                >
+                                  <span className="truncate font-medium text-neutral-800">
+                                    {diff.title}
+                                  </span>
+                                  <span className="shrink-0 font-mono text-[10px] text-emerald-700 tabular-nums">
+                                    +{diff.linesAdded}
+                                  </span>
+                                </button>
+                              ))}
+                              {turnDiffs.length > TURN_DIFF_ROW_LIMIT && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setShowAllDiffTurnIds((prev) => ({
+                                      ...prev,
+                                      [message.id]: !showAll,
+                                    }))
+                                  }
+                                  className="px-2 pt-1 text-[11px] font-medium text-neutral-600 hover:text-neutral-950 border-0 bg-transparent"
+                                >
+                                  {showAll ? "Show fewer" : `Show all ${turnDiffs.length} outputs`}
+                                </button>
                               )}
                             </div>
-                          )}
-                        {forkingMessageId === message.id && (
-                          <span className="inline-flex items-center gap-1 px-1.5 text-xs text-neutral-500">
-                            <Loader2 size={12} className="animate-spin" aria-hidden="true" />
-                            <span>Branching…</span>
-                          </span>
-                        )}
-                        {message.id === lastAssistantMessageId && retryState && (
-                          <SessionRetryCard retry={retryState} onCancel={onStopRetry} />
-                        )}
-                        {copyFailedId === message.id && (
-                          <span role="status" className="text-[11px] text-neutral-900 font-medium">
-                            Copy failed
-                          </span>
-                        )}
-                        {message.sources && message.sources.length > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (onOpenSourcesPane) {
-                                onOpenSourcesPane(message);
-                                return;
-                              }
-                              setExpandedSourcesId((prev) =>
-                                prev === message.id ? null : message.id
-                              );
-                            }}
-                            aria-expanded={
-                              onOpenSourcesPane ? undefined : expandedSourcesId === message.id
-                            }
-                            className="inline-flex h-7 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 tabular-nums"
-                          >
-                            <span>Sources ({message.sources.length})</span>
-                          </button>
-                        )}
-                        <div className="hidden sm:inline-flex items-center gap-1 text-[12px] font-[440] text-[var(--text-muted,#808080)] tabular-nums select-none">
-                          {showFooterModelName && <span>{modelDisplayName}</span>}
-                          {showFooterModelName && thinkingDuration && (
-                            <span aria-hidden="true">·</span>
-                          )}
-                          {thinkingDuration && <span>{thinkingDuration}</span>}
-                          {typeof message.tokensPerSecond === "number" &&
-                            message.tokensPerSecond > 0 && (
-                              <>
-                                {(showFooterModelName || thinkingDuration) && (
-                                  <span aria-hidden="true">·</span>
-                                )}
-                                <span>{message.tokensPerSecond} tok/s</span>
-                              </>
-                            )}
-                        </div>
-                      </div>
+                          );
+                        })()}
                       {isStopped && (
                         <div className="mt-2">
                           <TimelineSeparator

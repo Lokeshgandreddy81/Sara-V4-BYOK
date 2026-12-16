@@ -1,14 +1,18 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { RoadmapsScreen } from "./RoadmapsScreen";
 import { RoadmapPageErrorBoundary } from "./ErrorBoundary";
 
 export const RoadmapPageContent: React.FC = () => {
   const navigate = useNavigate();
+  const { search } = useLocation();
 
   React.useEffect(() => {
-    navigate("/chat?view=roadmaps", { replace: true });
-  }, [navigate]);
+    // Keep deep-link params (?roadmap=frontend&topic=react) through the redirect.
+    const params = new URLSearchParams(search);
+    params.set("view", "roadmaps");
+    navigate(`/chat?${params.toString()}`, { replace: true });
+  }, [navigate, search]);
 
   return <RoadmapsScreen isEmbedded={true} />;
 };

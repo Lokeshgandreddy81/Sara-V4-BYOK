@@ -1,0 +1,2427 @@
+{
+  "introduction": {
+    "description": "Within Power BI, Introduction belongs to the Phase 1 — Introduction area. Learn how Introduction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "installing-power-bi": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "files": {
+    "description": "Within Power BI, Files belongs to the Introduction area. Learn how Files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "databases": {
+    "description": "Within Power BI, Databases belongs to the Introduction area. Learn how Databases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Within Power BI, Related Roadmaps belongs to the Introduction area. Learn how Related Roadmaps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "licensing-tiers": {
+    "description": "Within Power BI, Licensing Tiers belongs to the Introduction area. Learn how Licensing Tiers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "power-bi-ecosystem": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "connecting-to-data": {
+    "description": "Within Power BI, Connecting to Data belongs to the Introduction area. Learn how Connecting to Data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "desktop": {
+    "description": "Within Power BI, Desktop belongs to the Introduction area. Learn how Desktop works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "service": {
+    "description": "Within Power BI, Service belongs to the Introduction area. Learn how Service works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "mobile": {
+    "description": "Within Power BI, Mobile belongs to the Introduction area. Learn how Mobile works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "data-source-types": {
+    "description": "Within Power BI, Data Source Types belongs to the Phase 1 — Introduction area. Learn how Data Source Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "clouds": {
+    "description": "Within Power BI, Clouds belongs to the Data Source Types area. Learn how Clouds works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "apis": {
+    "description": "Within Power BI, APIs belongs to the Data Source Types area. Learn how APIs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "import-mode": {
+    "description": "Within Power BI, Import Mode belongs to the Data Source Types area. Learn how Import Mode works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "directquery": {
+    "description": "Within Power BI, DirectQuery belongs to the Data Source Types area. Learn how DirectQuery works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "direct-lake": {
+    "description": "Within Power BI, Direct Lake belongs to the Data Source Types area. Learn how Direct Lake works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "connection-modes": {
+    "description": "Within Power BI, Connection Modes belongs to the Data Source Types area. Learn how Connection Modes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-cleaning": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "data-types-casting": {
+    "description": "Within Power BI, Data Types & Casting belongs to the Connection Modes area. Learn how Data Types & Casting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "removing-duplicates": {
+    "description": "Within Power BI, Removing Duplicates belongs to the Connection Modes area. Learn how Removing Duplicates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dual-storage-mode": {
+    "description": "Within Power BI, Dual Storage Mode belongs to the Connection Modes area. Learn how Dual Storage Mode works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-transformation": {
+    "description": "Within Power BI, Data Transformation belongs to the Connection Modes area. Learn how Data Transformation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "power-query": {
+    "description": "Within Power BI, Power Query belongs to the Phase 1 — Introduction area. Learn how Power Query works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "handling-errors": {
+    "description": "Within Power BI, Handling Errors belongs to the Power Query area. Learn how Handling Errors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "column-value-transforms": {
+    "description": "Within Power BI, Column & Value Transforms. belongs to the Power Query area. Learn how Column & Value Transforms. works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "changing-text": {
+    "description": "Within Power BI, Changing Text belongs to the Power Query area. Learn how Changing Text works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "changing-numbers": {
+    "description": "Within Power BI, Changing Numbers belongs to the Power Query area. Learn how Changing Numbers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "changing-dates": {
+    "description": "Within Power BI, Changing Dates belongs to the Power Query area. Learn how Changing Dates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "applied-steps": {
+    "description": "Within Power BI, Applied Steps belongs to the Power Query area. Learn how Applied Steps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-profiling": {
+    "description": "Within Power BI, Data Profiling belongs to the Power Query area. Learn how Data Profiling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "advanced-editor": {
+    "description": "Within Power BI, Advanced Editor belongs to the Power Query area. Learn how Advanced Editor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "m-language-basics": {
+    "description": "Within Power BI, M Language Basics belongs to the Power Query area. Learn how M Language Basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "conditional-columns": {
+    "description": "Within Power BI, Conditional Columns belongs to the M Language Basics area. Learn how Conditional Columns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "custom-columns": {
+    "description": "Within Power BI, Custom Columns belongs to the M Language Basics area. Learn how Custom Columns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "splitting-columns": {
+    "description": "Within Power BI, Splitting Columns belongs to the M Language Basics area. Learn how Splitting Columns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-modeling": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "facts-dimensions": {
+    "description": "Within Power BI, Facts & Dimensions belongs to the M Language Basics area. Learn how Facts & Dimensions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "schema-design": {
+    "description": "Within Power BI, Schema Design belongs to the Phase 1 — Introduction area. Learn how Schema Design works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "table-operations": {
+    "description": "Within Power BI, Table Operations belongs to the Schema Design area. Learn how Table Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "joins": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "appending-tables": {
+    "description": "Within Power BI, Appending Tables belongs to the Schema Design area. Learn how Appending Tables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "pivot-transpose": {
+    "description": "Within Power BI, Pivot & Transpose belongs to the Schema Design area. Learn how Pivot & Transpose works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "query-performance": {
+    "description": "Within Power BI, Query Performance belongs to the Schema Design area. Learn how Query Performance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "star-vs-snowflake-schema": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "granularity": {
+    "description": "Within Power BI, Granularity belongs to the Schema Design area. Learn how Granularity works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "relationships-and-cardinality": {
+    "description": "Within Power BI, Relationships and Cardinality belongs to the Schema Design area. Learn how Relationships and Cardinality works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "cross-filter-direction": {
+    "description": "Within Power BI, Cross Filter Direction belongs to the Schema Design area. Learn how Cross Filter Direction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "relationships": {
+    "description": "Within Power BI, Relationships belongs to the Schema Design area. Learn how Relationships works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "parameters-functions": {
+    "description": "Within Power BI, Parameters & Functions belongs to the Relationships area. Learn how Parameters & Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "query-folding": {
+    "description": "Within Power BI, Query Folding belongs to the Relationships area. Learn how Query Folding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "incremental-refresh": {
+    "description": "Within Power BI, Incremental Refresh belongs to the Relationships area. Learn how Incremental Refresh works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "calculated-tables-columns": {
+    "description": "Within Power BI, Calculated Tables & Columns belongs to the Relationships area. Learn how Calculated Tables & Columns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "hierarchies": {
+    "description": "Within Power BI, Hierarchies belongs to the Relationships area. Learn how Hierarchies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "aggregations": {
+    "description": "Within Power BI, Aggregations belongs to the Relationships area. Learn how Aggregations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "model-objects": {
+    "description": "Within Power BI, Model Objects belongs to the Relationships area. Learn how Model Objects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "performance-analyzer": {
+    "description": "Within Power BI, Performance Analyzer belongs to the Model Objects area. Learn how Performance Analyzer works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dax-vs-m-language": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dax": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "function-families": {
+    "description": "Within Power BI, Function Families belongs to the Model Objects area. Learn how Function Families works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "model-optimization": {
+    "description": "Within Power BI, Model Optimization belongs to the Model Objects area. Learn how Model Optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dax-syntax": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "columns-vs-measures": {
+    "description": "Within Power BI, Columns vs Measures belongs to the Model Optimization area. Learn how Columns vs Measures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "aggregation-functions": {
+    "description": "Within Power BI, Aggregation Functions belongs to the Model Optimization area. Learn how Aggregation Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "logical-functions": {
+    "description": "Within Power BI, Logical Functions belongs to the Model Optimization area. Learn how Logical Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "fundamentals": {
+    "description": "Within Power BI, Fundamentals belongs to the Phase 2 — Relationships area. Learn how Fundamentals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "variables-in-dax": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "row-vs-filter-context": {
+    "description": "Within Power BI, Row vs Filter Context belongs to the Fundamentals area. Learn how Row vs Filter Context works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "calculate-function": {
+    "description": "Within Power BI, CALCULATE Function belongs to the Fundamentals area. Learn how CALCULATE Function works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "window-functions": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "iterator-functions": {
+    "description": "Within Power BI, Iterator Functions belongs to the Fundamentals area. Learn how Iterator Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "time-intelligence": {
+    "description": "Within Power BI, Time Intelligence belongs to the Fundamentals area. Learn how Time Intelligence works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "context-filtering": {
+    "description": "Within Power BI, Context & Filtering belongs to the Fundamentals area. Learn how Context & Filtering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "context-transition": {
+    "description": "Within Power BI, Context Transition belongs to the Context & Filtering area. Learn how Context Transition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "table-manipulation": {
+    "description": "Within Power BI, Table Manipulation belongs to the Context & Filtering area. Learn how Table Manipulation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "quick-measures": {
+    "description": "Within Power BI, Quick Measures belongs to the Context & Filtering area. Learn how Quick Measures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "advanced-dax": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "bar-column-charts": {
+    "description": "Within Power BI, Bar & Column Charts belongs to the Advanced DAX area. Learn how Bar & Column Charts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "line-area-charts": {
+    "description": "Within Power BI, Line & Area Charts belongs to the Advanced DAX area. Learn how Line & Area Charts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "pie-donut-charts": {
+    "description": "Within Power BI, Pie & Donut Charts belongs to the Advanced DAX area. Learn how Pie & Donut Charts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "scatter-bubble-charts": {
+    "description": "Within Power BI, Scatter & Bubble Charts belongs to the Advanced DAX area. Learn how Scatter & Bubble Charts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "field-parameters": {
+    "description": "Within Power BI, Field Parameters belongs to the Advanced DAX area. Learn how Field Parameters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "visual-calculations": {
+    "description": "Within Power BI, Visual Calculations belongs to the Advanced DAX area. Learn how Visual Calculations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "calculation-groups": {
+    "description": "Within Power BI, Calculation Groups belongs to the Advanced DAX area. Learn how Calculation Groups works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-visualization": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dax-performance": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "visualization-basics": {
+    "description": "Within Power BI, Visualization Basics belongs to the Phase 3 — Visualization Basics area. Learn how Visualization Basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "combination-charts": {
+    "description": "Within Power BI, Combination Charts belongs to the Visualization Basics area. Learn how Combination Charts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "gauges-cards-kpis": {
+    "description": "Within Power BI, Gauges, Cards, & KPIs belongs to the Visualization Basics area. Learn how Gauges, Cards, & KPIs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "matrix-table-visuals": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "maps": {
+    "description": "Within Power BI, Maps belongs to the Visualization Basics area. Learn how Maps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "custom-visuals": {
+    "description": "Within Power BI, Custom Visuals belongs to the Visualization Basics area. Learn how Custom Visuals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "formatting-themes": {
+    "description": "Within Power BI, Formatting & Themes belongs to the Visualization Basics area. Learn how Formatting & Themes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "design-principles": {
+    "description": "Within Power BI, Design Principles belongs to the Visualization Basics area. Learn how Design Principles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "drill-through-drill-down": {
+    "description": "Within Power BI, Drill-through & Drill-down belongs to the Visualization Basics area. Learn how Drill-through & Drill-down works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "formatting-filtering": {
+    "description": "Within Power BI, Formatting & filtering belongs to the Visualization Basics area. Learn how Formatting & filtering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "conditional-formatting": {
+    "description": "Within Power BI, Conditional Formatting belongs to the Formatting & filtering area. Learn how Conditional Formatting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "sorting-data": {
+    "description": "Within Power BI, Sorting Data belongs to the Formatting & filtering area. Learn how Sorting Data works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "slicers-and-filters": {
+    "description": "Within Power BI, Slicers and Filters belongs to the Formatting & filtering area. Learn how Slicers and Filters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "bookmarks": {
+    "description": "Within Power BI, Bookmarks belongs to the Formatting & filtering area. Learn how Bookmarks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "buttons-navigation": {
+    "description": "Within Power BI, Buttons & Navigation belongs to the Formatting & filtering area. Learn how Buttons & Navigation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "explore-feature": {
+    "description": "Within Power BI, Explore Feature belongs to the Formatting & filtering area. Learn how Explore Feature works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "custom-tooltips": {
+    "description": "Within Power BI, Custom Tooltips belongs to the Formatting & filtering area. Learn how Custom Tooltips works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "interactivity": {
+    "description": "Within Power BI, Interactivity belongs to the Formatting & filtering area. Learn how Interactivity works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "decomposition-tree": {
+    "description": "Within Power BI, Decomposition Tree belongs to the Interactivity area. Learn how Decomposition Tree works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "key-influencers": {
+    "description": "Within Power BI, Key Influencers belongs to the Interactivity area. Learn how Key Influencers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "cross-filtering": {
+    "description": "Within Power BI, Cross-filtering belongs to the Interactivity area. Learn how Cross-filtering works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "advanced-visuals": {
+    "description": "Within Power BI, Advanced Visuals belongs to the Phase 3 — Visualization Basics area. Learn how Advanced Visuals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "small-multiples": {
+    "description": "Within Power BI, Small Multiples belongs to the Advanced Visuals area. Learn how Small Multiples works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "q-a-visual": {
+    "description": "Within Power BI, Q&A Visual belongs to the Advanced Visuals area. Learn how Q&A Visual works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "power-bi-service": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "workspaces": {
+    "description": "Within Power BI, Workspaces belongs to the Advanced Visuals area. Learn how Workspaces works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dashboards-vs-reports": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "publishing-sharing": {
+    "description": "Within Power BI, Publishing & Sharing belongs to the Phase 3 — Visualization Basics area. Learn how Publishing & Sharing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "on-premises-data-gateway": {
+    "description": "Within Power BI, On-premises Data Gateway belongs to the Publishing & Sharing area. Learn how On-premises Data Gateway works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "refresh-change-detection": {
+    "description": "Within Power BI, Refresh & Change Detection belongs to the Publishing & Sharing area. Learn how Refresh & Change Detection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "subscriptions-and-alerts": {
+    "description": "Within Power BI, Subscriptions and Alerts belongs to the Publishing & Sharing area. Learn how Subscriptions and Alerts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "paginated-reports-rdl": {
+    "description": "Within Power BI, Paginated Reports (RDL) belongs to the Publishing & Sharing area. Learn how Paginated Reports (RDL) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "publishing-reports": {
+    "description": "Within Power BI, Publishing Reports belongs to the Publishing & Sharing area. Learn how Publishing Reports works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "sharing-permissions": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "apps": {
+    "description": "Within Power BI, Apps belongs to the Publishing & Sharing area. Learn how Apps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-infrastructure": {
+    "description": "Within Power BI, Data & Infrastructure belongs to the Publishing & Sharing area. Learn how Data & Infrastructure works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "row-level-security": {
+    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "course",
+        "title": "PostgreSQL Tutorial (Free)",
+        "url": "https://www.postgresqltutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "security-governance": {
+    "description": "Within Power BI, Security & Governance belongs to the Data & Infrastructure area. Learn how Security & Governance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "collaboration": {
+    "description": "Within Power BI, Collaboration belongs to the Phase 4 — Collaboration area. Learn how Collaboration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "object-level-security": {
+    "description": "Within Power BI, Object-Level Security belongs to the Collaboration area. Learn how Object-Level Security works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "workspace-roles": {
+    "description": "Within Power BI, Workspace Roles belongs to the Collaboration area. Learn how Workspace Roles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "access-control": {
+    "description": "Within Power BI, Access Control belongs to the Phase 4 — Collaboration area. Learn how Access Control works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "sensitivity-labels": {
+    "description": "Within Power BI, Sensitivity Labels belongs to the Access Control area. Learn how Sensitivity Labels works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-loss-prevention": {
+    "description": "Within Power BI, Data Loss Prevention belongs to the Access Control area. Learn how Data Loss Prevention works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "tenant-settings": {
+    "description": "Within Power BI, Tenant Settings belongs to the Access Control area. Learn how Tenant Settings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "audit-logs": {
+    "description": "Within Power BI, Audit Logs belongs to the Access Control area. Learn how Audit Logs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "certified-datasets": {
+    "description": "Within Power BI, Certified Datasets belongs to the Access Control area. Learn how Certified Datasets works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "power-bi-embedded": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "governance": {
+    "description": "Within Power BI, Governance belongs to the Access Control area. Learn how Governance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "power-automate": {
+    "description": "Within Power BI, Power Automate belongs to the Governance area. Learn how Power Automate works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "deployment-pipelines": {
+    "description": "Within Power BI, Deployment Pipelines belongs to the Governance area. Learn how Deployment Pipelines works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "automation-integration": {
+    "description": "Within Power BI, Automation & Integration belongs to the Governance area. Learn how Automation & Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "rest-api": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "power-bi-with-excel": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "workflow-lifecycle": {
+    "description": "Within Power BI, Workflow & Lifecycle belongs to the Phase 4 — Collaboration area. Learn how Workflow & Lifecycle works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "python-r": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "microsoft-fabric": {
+    "description": "Within Power BI, Microsoft Fabric belongs to the Workflow & Lifecycle area. Learn how Microsoft Fabric works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "integrations": {
+    "description": "Within Power BI, Integrations belongs to the Workflow & Lifecycle area. Learn how Integrations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "visit-the-following-roadmaps-to-keep-learning": {
+    "description": "Within Power BI, Visit the following roadmaps to keep learning belongs to the Integrations area. Learn how Visit the following roadmaps to keep learning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-analyst": {
+    "description": "Within Power BI, Data Analyst belongs to the Integrations area. Learn how Data Analyst works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "bi-analyst": {
+    "description": "Within Power BI, BI Analyst belongs to the Integrations area. Learn how BI Analyst works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "python-for-data-analysis": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "r": {
+    "description": "Within Power BI, R belongs to the Integrations area. Learn how R works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Power BI projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2377 @@
+{
+  "introduction": {
+    "description": "Introduction is a core competency for a Forward Deployed Engineer, directly supporting embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly. Start by learning the mental model behind Introduction, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "from-x-to-fde": {
+    "description": "Forward Deployed Engineers embed directly with customers to turn messy operational problems into production software quickly—combining full-stack/AI engineering with rapid scoping, pragmatic integration, and feeding field patterns back into the core product.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Operating Reliable Systems",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "roles-responsabilities": {
+    "description": "In Forward Deployed Engineer work, Roles & Responsabilities is a key part of Introduction. Study how Roles & Responsabilities fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "fde-tiers": {
+    "description": "Forward Deployed Engineers embed directly with customers to turn messy operational problems into production software quickly—combining full-stack/AI engineering with rapid scoping, pragmatic integration, and feeding field patterns back into the core product.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Operating Reliable Systems",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "learn-a-language": {
+    "description": "In Forward Deployed Engineer work, Learn a Language is a key part of Computer Science Basics. Study how Learn a Language fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "javascript-typescript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "java-scala": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Go Roadmap",
+        "roadmapId": "skill-go"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Rust Roadmap",
+        "roadmapId": "skill-rust"
+      },
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "c": {
+    "description": "In Forward Deployed Engineer work, C++ is a key part of Learn a Language. Study how C++ fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "dsa-system-design": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "dsa-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "system-design-roadmap": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "git-github": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "git-github-roadmap": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "linux-skills": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "linux-roadmap": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "shell-bash-roadmap": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "frontend-skills": {
+    "description": "In Forward Deployed Engineer work, Frontend Skills is a key part of Full Stack Development. Study how Frontend Skills fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated CSS Roadmap",
+        "roadmapId": "skill-css"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "html": {
+    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated HTML Roadmap",
+        "roadmapId": "skill-html"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn HTML",
+        "url": "https://web.dev/learn/html"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — HTML & CSS Lecture",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "react": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated React Roadmap",
+        "roadmapId": "skill-react"
+      },
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "frontend-project-ideas": {
+    "description": "In Forward Deployed Engineer work, Frontend Project Ideas is a key part of Frontend Skills. Study how Frontend Project Ideas fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "frontend-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "backend-skills": {
+    "description": "In Forward Deployed Engineer work, Backend Skills is a key part of Full Stack Development. Study how Backend Skills fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Node.js Roadmap",
+        "roadmapId": "skill-nodejs"
+      },
+      {
+        "kind": "official",
+        "title": "Node.js Official Learn Guides",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "docs",
+        "title": "Fastify Official Documentation",
+        "url": "https://fastify.dev/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Express.js Guide",
+        "url": "https://expressjs.com/en/guide/routing.html"
+      }
+    ]
+  },
+  "postgresql": {
+    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated PostgreSQL Roadmap",
+        "roadmapId": "postgresql"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "course",
+        "title": "PostgreSQL Tutorial (Free)",
+        "url": "https://www.postgresqltutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "nosql-dbs": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated GraphQL Roadmap",
+        "roadmapId": "skill-graphql"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apis-design": {
+    "description": "In Forward Deployed Engineer work, APIs Design is a key part of Backend Skills. Study how APIs Design fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "backend-project-ideas": {
+    "description": "In Forward Deployed Engineer work, Backend Project Ideas is a key part of Backend Skills. Study how Backend Project Ideas fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "backend-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "data-engineering-skills": {
+    "description": "In Forward Deployed Engineer work, Data Engineering Skills is a key part of Data Engineering. Study how Data Engineering Skills fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "data-modeling": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-pipelines": {
+    "description": "In Forward Deployed Engineer work, Data Pipelines is a key part of Data Engineering Skills. Study how Data Pipelines fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "data-warehouses": {
+    "description": "In Forward Deployed Engineer work, Data Warehouses is a key part of Data Engineering Skills. Study how Data Warehouses fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "spark": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "airflow": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "data-engineer-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "ai-engineering-skills": {
+    "description": "In Forward Deployed Engineer work, AI Engineering Skills is a key part of AI Engineering. Study how AI Engineering Skills fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "llm-fundamentals": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Prompt Engineering Roadmap",
+        "roadmapId": "skill-prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "context-engineering": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "rags": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "vector-dbs": {
+    "description": "In Forward Deployed Engineer work, Vector DBs is a key part of AI Engineering Skills. Study how Vector DBs fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "choosing-model-providers": {
+    "description": "In Forward Deployed Engineer work, Choosing Model Providers is a key part of AI Engineering Skills. Study how Choosing Model Providers fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "prompt-management": {
+    "description": "In Forward Deployed Engineer work, Prompt Management is a key part of AI Engineering Skills. Study how Prompt Management fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "ai-engineer-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "ai-agents": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated AI Agents Roadmap",
+        "roadmapId": "skill-ai-agents"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "ai-agents-roadmap": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated AI Agents Roadmap",
+        "roadmapId": "skill-ai-agents"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "agent-architectures": {
+    "description": "In Forward Deployed Engineer work, Agent Architectures is a key part of AI Agents. Study how Agent Architectures fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "tools-functions": {
+    "description": "In Forward Deployed Engineer work, Tools & Functions is a key part of AI Agents. Study how Tools & Functions fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "memory-state": {
+    "description": "In Forward Deployed Engineer work, Memory & State is a key part of AI Agents. Study how Memory & State fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "mcp": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "multi-agents": {
+    "description": "In Forward Deployed Engineer work, Multi-Agents is a key part of AI Agents. Study how Multi-Agents fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "vibe-coding": {
+    "description": "In Forward Deployed Engineer work, Vibe Coding is a key part of AI Engineering. Study how Vibe Coding fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Vibe Coding Roadmap",
+        "roadmapId": "skill-vibe-coding"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "ai-assisted-coding-tools": {
+    "description": "In Forward Deployed Engineer work, AI-Assisted Coding Tools is a key part of Vibe Coding. Study how AI-Assisted Coding Tools fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "claude-code": {
+    "description": "In Forward Deployed Engineer work, Claude Code is a key part of Vibe Coding. Study how Claude Code fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Claude Code Roadmap",
+        "roadmapId": "skill-claude-code"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "In Forward Deployed Engineer work, Gemini is a key part of Vibe Coding. Study how Gemini fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "openclaw": {
+    "description": "In Forward Deployed Engineer work, OpenClaw is a key part of Vibe Coding. Study how OpenClaw fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "codex": {
+    "description": "In Forward Deployed Engineer work, Codex is a key part of Vibe Coding. Study how Codex fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "In Forward Deployed Engineer work, Cursor is a key part of Vibe Coding. Study how Cursor fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "opencode": {
+    "description": "In Forward Deployed Engineer work, OpenCode is a key part of Vibe Coding. Study how OpenCode fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "vibe-coding-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "integration-engineering": {
+    "description": "In Forward Deployed Engineer work, Integration Engineering is a key part of AI Engineering. Study how Integration Engineering fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "working-with-legacy-systems": {
+    "description": "In Forward Deployed Engineer work, Working with Legacy Systems is a key part of Integration Engineering. Study how Working with Legacy Systems fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "cloud-platforms": {
+    "description": "In Forward Deployed Engineer work, Cloud Platforms is a key part of DevOps & Cloud Skills. Study how Cloud Platforms fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "aws": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated AWS Roadmap",
+        "roadmapId": "skill-aws"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "terraform": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Terraform Roadmap",
+        "roadmapId": "skill-terraform"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "gcp": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "azure": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "containers": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Docker Roadmap",
+        "roadmapId": "skill-docker"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "kubernetes": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Kubernetes Roadmap",
+        "roadmapId": "skill-kubernetes"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "devops-skills": {
+    "description": "In Forward Deployed Engineer work, DevOps Skills is a key part of DevOps & Cloud Skills. Study how DevOps Skills fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "devops-roadmap": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated DevOps Roadmap",
+        "roadmapId": "devops"
+      },
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "observability": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "inference-optimization": {
+    "description": "In Forward Deployed Engineer work, Inference Optimization is a key part of Observability. Study how Inference Optimization fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "inference-engineering": {
+    "description": "In Forward Deployed Engineer work, Inference Engineering is a key part of Observability. Study how Inference Engineering fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Inference Engineering Roadmap",
+        "roadmapId": "inference-engineering"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "building-eval-pipelines": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "debugging-agent-logic": {
+    "description": "In Forward Deployed Engineer work, Debugging Agent Logic is a key part of Observability. Study how Debugging Agent Logic fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "security": {
+    "description": "In Forward Deployed Engineer work, Security is a key part of Production AI Systems. Study how Security fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "devsecops": {
+    "description": "In Forward Deployed Engineer work, DevSecOps is a key part of Security. Study how DevSecOps fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "api-security": {
+    "description": "In Forward Deployed Engineer work, API Security is a key part of Security. Study how API Security fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "ai-governance": {
+    "description": "In Forward Deployed Engineer work, AI Governance is a key part of Security. Study how AI Governance fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "data-privacy-compliance": {
+    "description": "In Forward Deployed Engineer work, Data Privacy & Compliance is a key part of Security. Study how Data Privacy & Compliance fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "mlops": {
+    "description": "MLOps brings software engineering discipline to machine learning—versioning datasets and models, tracking experiments, automating training/evaluation pipelines, serving models reliably, and monitoring data and concept drift in production.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated MLOps Roadmap",
+        "roadmapId": "mlops"
+      },
+      {
+        "kind": "course",
+        "title": "Made With ML — MLOps Production Course (Free)",
+        "url": "https://madewithml.com/"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+      }
+    ]
+  },
+  "mlops-roadmap": {
+    "description": "MLOps brings software engineering discipline to machine learning—versioning datasets and models, tracking experiments, automating training/evaluation pipelines, serving models reliably, and monitoring data and concept drift in production.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Made With ML — MLOps Production Course (Free)",
+        "url": "https://madewithml.com/"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+      }
+    ]
+  },
+  "discovery-scoping": {
+    "description": "Effective product and engineering leadership relies on structured customer discovery, constructive conflict resolution across stakeholders, and clear delegation that builds team ownership.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Will Larson — Engineering Leadership Guides",
+        "url": "https://lethain.com/"
+      }
+    ]
+  },
+  "requirements-gathering": {
+    "description": "In Forward Deployed Engineer work, Requirements Gathering is a key part of Discovery & Scoping. Study how Requirements Gathering fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Will Larson — Engineering Leadership Guides",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "scoping-sequencing": {
+    "description": "In Forward Deployed Engineer work, Scoping & Sequencing is a key part of Discovery & Scoping. Study how Scoping & Sequencing fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Will Larson — Engineering Leadership Guides",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "scope-speed-quality": {
+    "description": "In Forward Deployed Engineer work, Scope, Speed, Quality is a key part of Discovery & Scoping. Study how Scope, Speed, Quality fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Will Larson — Engineering Leadership Guides",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "business-acumen": {
+    "description": "In Forward Deployed Engineer work, Business Acumen is a key part of Customer Delivery & Field Skills. Study how Business Acumen fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "enterprise-workflow": {
+    "description": "In Forward Deployed Engineer work, Enterprise Workflow is a key part of Business Acumen. Study how Enterprise Workflow fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "roi-ai-impact": {
+    "description": "In Forward Deployed Engineer work, ROI & AI Impact is a key part of Business Acumen. Study how ROI & AI Impact fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "stakeholder-management": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "product-feedback-loop": {
+    "description": "Engineering management multiplies team impact through clear technical direction, predictable delivery, hiring, and individual coaching. Balancing psychological safety with high engineering standards and sustainable pace builds durable teams.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Will Larson — Irrational Exuberance (Engineering Leadership)",
+        "url": "https://lethain.com/"
+      },
+      {
+        "kind": "article",
+        "title": "DORA — DevOps Research & Engineering Metrics",
+        "url": "https://dora.dev/guides/"
+      },
+      {
+        "kind": "article",
+        "title": "Google re:Work — Guide to Effective Teams",
+        "url": "https://rework.withgoogle.com/"
+      }
+    ]
+  },
+  "time-to-value": {
+    "description": "In Forward Deployed Engineer work, Time-to-Value is a key part of Business Acumen. Study how Time-to-Value fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "communication": {
+    "description": "In Forward Deployed Engineer work, Communication is a key part of Customer Delivery & Field Skills. Study how Communication fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "technical-writing": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "executive-reporting": {
+    "description": "In Forward Deployed Engineer work, Executive Reporting is a key part of Communication. Study how Executive Reporting fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Field Systems",
+        "url": "https://blog.palantir.com/"
+      }
+    ]
+  },
+  "field-engineering-vocabulary": {
+    "description": "Forward Deployed Engineers embed directly with customers to turn messy operational problems into production software quickly—combining full-stack/AI engineering with rapid scoping, pragmatic integration, and feeding field patterns back into the core product.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Operating Reliable Systems",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ]
+  },
+  "key-terms": {
+    "description": "In Forward Deployed Engineer work, Key Terms is a key part of Field Engineering Vocabulary. Study how Key Terms fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "delta": {
+    "description": "In Forward Deployed Engineer work, Delta is a key part of Field Engineering Vocabulary. Study how Delta fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "last-mile-integration": {
+    "description": "In Forward Deployed Engineer work, Last-Mile Integration is a key part of Field Engineering Vocabulary. Study how Last-Mile Integration fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "day-2-operations": {
+    "description": "In Forward Deployed Engineer work, Day 2 Operations is a key part of Field Engineering Vocabulary. Study how Day 2 Operations fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "productized-consulting": {
+    "description": "In Forward Deployed Engineer work, Productized Consulting is a key part of Field Engineering Vocabulary. Study how Productized Consulting fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "embedded-engineering": {
+    "description": "In Forward Deployed Engineer work, Embedded Engineering is a key part of Field Engineering Vocabulary. Study how Embedded Engineering fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  },
+  "uat": {
+    "description": "In Forward Deployed Engineer work, UAT is a key part of Field Engineering Vocabulary. Study how UAT fits into embedding with customers to scope messy operational workflows and ship production-grade software integrations rapidly, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Palantir Blog — Engineering & Forward Deployed Engineering",
+        "url": "https://blog.palantir.com/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App — Production Readiness",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Systems Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic Engineering — Applied AI Systems",
+        "url": "https://www.anthropic.com/engineering"
+      }
+    ]
+  }
+}

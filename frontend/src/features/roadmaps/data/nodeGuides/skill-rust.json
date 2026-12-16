@@ -1,0 +1,3107 @@
+{
+  "introduction-toolchain": {
+    "description": "Within Rust, Introduction & Toolchain belongs to the Rust Basics & Syntax area. Learn how Introduction & Toolchain works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "toolchain-setup": {
+    "description": "Within Rust, Toolchain Setup belongs to the Introduction & Toolchain area. Learn how Toolchain Setup works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rustup-toolchain-installer": {
+    "description": "Within Rust, rustup (Toolchain Installer) belongs to the Introduction & Toolchain area. Learn how rustup (Toolchain Installer) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rustc-the-rust-compiler": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "cargo-build-system-package-manager": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "rust-analyzer-language-server-for-ides": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rust-philosophy": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "memory-safety-without-gc": {
+    "description": "Within Rust, Memory Safety without GC belongs to the Introduction & Toolchain area. Learn how Memory Safety without GC works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "zero-cost-abstractions": {
+    "description": "Within Rust, Zero-Cost Abstractions belongs to the Introduction & Toolchain area. Learn how Zero-Cost Abstractions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "fearless-concurrency": {
+    "description": "Within Rust, Fearless Concurrency belongs to the Introduction & Toolchain area. Learn how Fearless Concurrency works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rich-type-system-modern-tooling": {
+    "description": "Within Rust, Rich Type System & Modern Tooling belongs to the Introduction & Toolchain area. Learn how Rich Type System & Modern Tooling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "variables-mutability": {
+    "description": "Within Rust, Variables & Mutability belongs to the Rust Basics & Syntax area. Learn how Variables & Mutability works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "bindings-mutability": {
+    "description": "Within Rust, Bindings & Mutability belongs to the Variables & Mutability area. Learn how Bindings & Mutability works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "immutable-by-default-let-x-5": {
+    "description": "Within Rust, Immutable by default (let x = 5;) belongs to the Variables & Mutability area. Learn how Immutable by default (let x = 5;) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "mutable-variables-let-mut-x-5": {
+    "description": "Within Rust, Mutable variables (let mut x = 5;) belongs to the Variables & Mutability area. Learn how Mutable variables (let mut x = 5;) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "constants-const-max-points-u32-100-000": {
+    "description": "Within Rust, Constants (const MAX_POINTS: u32 = 100_000;) belongs to the Variables & Mutability area. Learn how Constants (const MAX_POINTS: u32 = 100_000;) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "variable-shadowing-let-x-x-1": {
+    "description": "Within Rust, Variable Shadowing (let x = x + 1;) belongs to the Variables & Mutability area. Learn how Variable Shadowing (let x = x + 1;) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "primitive-data-types": {
+    "description": "Within Rust, Primitive Data Types belongs to the Variables & Mutability area. Learn how Primitive Data Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "scalar-types-i8-i128-u8-u128-isize-usize": {
+    "description": "Within Rust, Scalar Types (i8..i128, u8..u128, isize, usize) belongs to the Variables & Mutability area. Learn how Scalar Types (i8..i128, u8..u128, isize, usize) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "floating-point-f32-f64": {
+    "description": "Within Rust, Floating-point (f32, f64) belongs to the Variables & Mutability area. Learn how Floating-point (f32, f64) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "boolean-bool-true-false": {
+    "description": "Within Rust, Boolean (bool: true / false) belongs to the Variables & Mutability area. Learn how Boolean (bool: true / false) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "character-char-4-bytes-unicode": {
+    "description": "Within Rust, Character (char - 4 bytes Unicode) belongs to the Variables & Mutability area. Learn how Character (char - 4 bytes Unicode) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "compound-types-tuples-fixed-arrays-t-n": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "functions-control-flow": {
+    "description": "Within Rust, Functions & Control Flow belongs to the Rust Basics & Syntax area. Learn how Functions & Control Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "functions-closures": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "function-signatures-fn-name-x-i32-i32": {
+    "description": "Within Rust, Function Signatures (fn name(x: i32) -> i32) belongs to the Functions & Control Flow area. Learn how Function Signatures (fn name(x: i32) -> i32) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "expressions-vs-statements-implicit-returns": {
+    "description": "Within Rust, Expressions vs Statements (Implicit returns) belongs to the Functions & Control Flow area. Learn how Expressions vs Statements (Implicit returns) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "closures-x-x-1-with-move-semantics": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "control-flow": {
+    "description": "Within Rust, Control Flow belongs to the Functions & Control Flow area. Learn how Control Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "if-else-as-expressions-let-num-if-c-1-else-2": {
+    "description": "Within Rust, if / else as expressions (let num = if c { 1 } else { 2 };) belongs to the Functions & Control Flow area. Learn how if / else as expressions (let num = if c { 1 } else { 2 };) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "loop-with-break-value-returning": {
+    "description": "Within Rust, loop with break value returning belongs to the Functions & Control Flow area. Learn how loop with break value returning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "while-conditional-loop": {
+    "description": "Within Rust, while conditional loop belongs to the Functions & Control Flow area. Learn how while conditional loop works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "for-in-collection-iterator": {
+    "description": "Within Rust, for ... in collection iterator belongs to the Functions & Control Flow area. Learn how for ... in collection iterator works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "ownership-rules": {
+    "description": "Within Rust, Ownership Rules belongs to the Ownership, Borrowing & Lifetimes area. Learn how Ownership Rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "the-3-ownership-rules": {
+    "description": "Within Rust, The 3 Ownership Rules belongs to the Ownership Rules area. Learn how The 3 Ownership Rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rule-1-each-value-has-an-owner": {
+    "description": "Within Rust, Rule 1: Each value has an owner belongs to the Ownership Rules area. Learn how Rule 1: Each value has an owner works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rule-2-there-can-only-be-one-owner-at-a-time": {
+    "description": "Within Rust, Rule 2: There can only be one owner at a time belongs to the Ownership Rules area. Learn how Rule 2: There can only be one owner at a time works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rule-3-when-owner-goes-out-of-scope-value-is-dropped": {
+    "description": "Within Rust, Rule 3: When owner goes out of scope, value is dropped belongs to the Ownership Rules area. Learn how Rule 3: When owner goes out of scope, value is dropped works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "memory-semantics": {
+    "description": "Within Rust, Memory Semantics belongs to the Ownership Rules area. Learn how Memory Semantics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "stack-vs-heap-allocation": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "move-semantics-ownership-transfer": {
+    "description": "Within Rust, Move Semantics (Ownership transfer) belongs to the Ownership Rules area. Learn how Move Semantics (Ownership transfer) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "copy-trait-deep-copy-for-primitives": {
+    "description": "Within Rust, Copy Trait (Deep copy for primitives) belongs to the Ownership Rules area. Learn how Copy Trait (Deep copy for primitives) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "clone-trait-explicit-deep-clone": {
+    "description": "Within Rust, Clone Trait (Explicit deep clone) belongs to the Ownership Rules area. Learn how Clone Trait (Explicit deep clone) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "drop-trait-raii-resource-cleanup": {
+    "description": "Within Rust, Drop Trait & RAII Resource Cleanup belongs to the Ownership Rules area. Learn how Drop Trait & RAII Resource Cleanup works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "borrowing-references": {
+    "description": "Within Rust, Borrowing & References belongs to the Ownership, Borrowing & Lifetimes area. Learn how Borrowing & References works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "the-borrow-checker": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "immutable-references-t": {
+    "description": "Within Rust, Immutable References (&T) belongs to the Borrowing & References area. Learn how Immutable References (&T) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "mutable-references-mut-t": {
+    "description": "Within Rust, Mutable References (&mut T) belongs to the Borrowing & References area. Learn how Mutable References (&mut T) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "aliasing-xor-mutability-rule": {
+    "description": "Within Rust, Aliasing XOR Mutability rule belongs to the Borrowing & References area. Learn how Aliasing XOR Mutability rule works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "dangling-reference-prevention": {
+    "description": "Within Rust, Dangling reference prevention belongs to the Borrowing & References area. Learn how Dangling reference prevention works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "slice-types": {
+    "description": "Within Rust, Slice Types belongs to the Borrowing & References area. Learn how Slice Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "string-slices-str-vs-string": {
+    "description": "Within Rust, String Slices (&str vs String) belongs to the Borrowing & References area. Learn how String Slices (&str vs String) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "array-vector-slices-t": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "fat-pointers-pointer-length": {
+    "description": "Within Rust, Fat Pointers (pointer + length) belongs to the Borrowing & References area. Learn how Fat Pointers (pointer + length) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "zero-copy-slice-manipulation": {
+    "description": "Within Rust, Zero-copy slice manipulation belongs to the Borrowing & References area. Learn how Zero-copy slice manipulation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "lifetimes": {
+    "description": "Within Rust, Lifetimes belongs to the Ownership, Borrowing & Lifetimes area. Learn how Lifetimes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "lifetime-annotations": {
+    "description": "Within Rust, Lifetime Annotations belongs to the Lifetimes area. Learn how Lifetime Annotations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "lifetime-syntax-a-b": {
+    "description": "Within Rust, Lifetime Syntax ('a, 'b) belongs to the Lifetimes area. Learn how Lifetime Syntax ('a, 'b) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "lifetimes-in-function-signatures-fn-foo-a-x-a-str": {
+    "description": "Within Rust, Lifetimes in Function Signatures (fn foo<'a>(x: &'a str)) belongs to the Lifetimes area. Learn how Lifetimes in Function Signatures (fn foo<'a>(x: &'a str)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "lifetimes-in-struct-definitions-struct-ref-a": {
+    "description": "Within Rust, Lifetimes in Struct Definitions (struct Ref<'a>) belongs to the Lifetimes area. Learn how Lifetimes in Struct Definitions (struct Ref<'a>) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "advanced-lifetime-concepts": {
+    "description": "Within Rust, Advanced Lifetime Concepts belongs to the Lifetimes area. Learn how Advanced Lifetime Concepts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "the-3-lifetime-elision-rules": {
+    "description": "Within Rust, The 3 Lifetime Elision Rules belongs to the Lifetimes area. Learn how The 3 Lifetime Elision Rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "the-static-lifetime-static": {
+    "description": "Within Rust, The Static Lifetime ('static) belongs to the Lifetimes area. Learn how The Static Lifetime ('static) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "anonymous-lifetimes": {
+    "description": "Within Rust, Anonymous Lifetimes ('_) belongs to the Lifetimes area. Learn how Anonymous Lifetimes ('_) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "subtyping-variance": {
+    "description": "Within Rust, Subtyping & Variance belongs to the Lifetimes area. Learn how Subtyping & Variance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "structs-implementation": {
+    "description": "Within Rust, Structs & Implementation belongs to the Structs, Enums & Pattern Matching area. Learn how Structs & Implementation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "struct-types": {
+    "description": "Within Rust, Struct Types belongs to the Structs & Implementation area. Learn how Struct Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "named-field-structs": {
+    "description": "Within Rust, Named-field structs belongs to the Structs & Implementation area. Learn how Named-field structs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "tuple-structs-struct-color-i32-i32-i32": {
+    "description": "Within Rust, Tuple structs (struct Color(i32, i32, i32);) belongs to the Structs & Implementation area. Learn how Tuple structs (struct Color(i32, i32, i32);) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "unit-like-structs-struct-marker": {
+    "description": "Within Rust, Unit-like structs (struct Marker;) belongs to the Structs & Implementation area. Learn how Unit-like structs (struct Marker;) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "struct-update-syntax-base": {
+    "description": "Within Rust, Struct update syntax (..base) belongs to the Structs & Implementation area. Learn how Struct update syntax (..base) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "methods-associated-functions": {
+    "description": "Within Rust, Methods & Associated Functions belongs to the Structs & Implementation area. Learn how Methods & Associated Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "impl-blocks": {
+    "description": "Within Rust, impl blocks belongs to the Structs & Implementation area. Learn how impl blocks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "methods-self-mut-self-self": {
+    "description": "Within Rust, Methods (&self, &mut self, self) belongs to the Structs & Implementation area. Learn how Methods (&self, &mut self, self) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "associated-functions-self-new-constructor": {
+    "description": "Within Rust, Associated Functions (Self::new() constructor) belongs to the Structs & Implementation area. Learn how Associated Functions (Self::new() constructor) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "multiple-impl-blocks": {
+    "description": "Within Rust, Multiple impl blocks belongs to the Structs & Implementation area. Learn how Multiple impl blocks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "enums-null-safety": {
+    "description": "Within Rust, Enums & Null Safety belongs to the Structs, Enums & Pattern Matching area. Learn how Enums & Null Safety works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "algebraic-data-types": {
+    "description": "Within Rust, Algebraic Data Types belongs to the Enums & Null Safety area. Learn how Algebraic Data Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "enums-with-data-tagged-unions": {
+    "description": "Within Rust, Enums with Data (Tagged Unions) belongs to the Enums & Null Safety area. Learn how Enums with Data (Tagged Unions) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "state-machines-modeled-with-enums": {
+    "description": "Within Rust, State machines modeled with Enums belongs to the Enums & Null Safety area. Learn how State machines modeled with Enums works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "option-t-some-v-vs-none": {
+    "description": "Within Rust, Option<T> (Some(v) vs None) belongs to the Enums & Null Safety area. Learn how Option<T> (Some(v) vs None) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "no-null-pointer-exceptions-in-safe-rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "option-result-types": {
+    "description": "Within Rust, Option & Result Types belongs to the Enums & Null Safety area. Learn how Option & Result Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "result-t-e-ok-v-vs-err-e": {
+    "description": "Within Rust, Result<T, E> (Ok(v) vs Err(e)) belongs to the Enums & Null Safety area. Learn how Result<T, E> (Ok(v) vs Err(e)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "option-result-combinators-map-and-then-unwrap-or": {
+    "description": "Within Rust, Option / Result Combinators (map, and_then, unwrap_or) belongs to the Enums & Null Safety area. Learn how Option / Result Combinators (map, and_then, unwrap_or) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "is-some-is-none-is-ok-is-err-checks": {
+    "description": "Within Rust, is_some, is_none, is_ok, is_err checks belongs to the Enums & Null Safety area. Learn how is_some, is_none, is_ok, is_err checks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "pattern-matching": {
+    "description": "Within Rust, Pattern Matching belongs to the Structs, Enums & Pattern Matching area. Learn how Pattern Matching works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "exhaustive-matching": {
+    "description": "Within Rust, Exhaustive Matching belongs to the Pattern Matching area. Learn how Exhaustive Matching works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "match-keyword-with-exhaustiveness-check": {
+    "description": "Within Rust, match keyword with exhaustiveness check belongs to the Pattern Matching area. Learn how match keyword with exhaustiveness check works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "matching-literals-ranges-multiple-patterns-1-2": {
+    "description": "Within Rust, Matching literals, ranges & multiple patterns (1 | 2) belongs to the Pattern Matching area. Learn how Matching literals, ranges & multiple patterns (1 | 2) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "match-guards-if-condition": {
+    "description": "Within Rust, Match Guards (if condition) belongs to the Pattern Matching area. Learn how Match Guards (if condition) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "the-catch-all-pattern": {
+    "description": "Within Rust, The catch-all pattern (_) belongs to the Pattern Matching area. Learn how The catch-all pattern (_) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "pattern-destructuring": {
+    "description": "Within Rust, Pattern Destructuring belongs to the Pattern Matching area. Learn how Pattern Destructuring works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "if-let-expressions": {
+    "description": "Within Rust, if let expressions belongs to the Pattern Matching area. Learn how if let expressions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "while-let-loops": {
+    "description": "Within Rust, while let loops belongs to the Pattern Matching area. Learn how while let loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "let-else-statements-early-return": {
+    "description": "Within Rust, let else statements (early return) belongs to the Pattern Matching area. Learn how let else statements (early return) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "destructuring-structs-tuples-and-enums": {
+    "description": "Within Rust, Destructuring Structs, Tuples, and Enums belongs to the Pattern Matching area. Learn how Destructuring Structs, Tuples, and Enums works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "recoverable-vs-unrecoverable": {
+    "description": "Within Rust, Recoverable vs Unrecoverable belongs to the Error Handling area. Learn how Recoverable vs Unrecoverable works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "unrecoverable-errors": {
+    "description": "Within Rust, Unrecoverable Errors belongs to the Recoverable vs Unrecoverable area. Learn how Unrecoverable Errors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "panic-macro": {
+    "description": "Within Rust, panic! macro belongs to the Recoverable vs Unrecoverable area. Learn how panic! macro works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "stack-unwinding-vs-aborting-panic-abort": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "assert-assert-eq-debug-assert": {
+    "description": "Within Rust, assert!, assert_eq!, debug_assert! belongs to the Recoverable vs Unrecoverable area. Learn how assert!, assert_eq!, debug_assert! works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "unreachable-and-todo-markers": {
+    "description": "Within Rust, unreachable! and todo! markers belongs to the Recoverable vs Unrecoverable area. Learn how unreachable! and todo! markers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "recoverable-errors": {
+    "description": "Within Rust, Recoverable Errors belongs to the Recoverable vs Unrecoverable area. Learn how Recoverable Errors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "result-t-e-handling": {
+    "description": "Within Rust, Result<T, E> handling belongs to the Recoverable vs Unrecoverable area. Learn how Result<T, E> handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "the-operator-for-error-propagation": {
+    "description": "Within Rust, The ? Operator for error propagation belongs to the Recoverable vs Unrecoverable area. Learn how The ? Operator for error propagation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "custom-error-enums-impl-std-error-error": {
+    "description": "Within Rust, Custom Error Enums (impl std::error::Error) belongs to the Recoverable vs Unrecoverable area. Learn how Custom Error Enums (impl std::error::Error) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "from-trait-conversions-for-errors": {
+    "description": "Within Rust, From trait conversions for errors belongs to the Recoverable vs Unrecoverable area. Learn how From trait conversions for errors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "modern-error-libraries": {
+    "description": "Within Rust, Modern Error Libraries belongs to the Error Handling area. Learn how Modern Error Libraries works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "library-errors-thiserror": {
+    "description": "Within Rust, Library Errors: thiserror belongs to the Modern Error Libraries area. Learn how Library Errors: thiserror works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "thiserror-crate-library-error-derivation": {
+    "description": "Within Rust, thiserror crate (Library Error Derivation) belongs to the Modern Error Libraries area. Learn how thiserror crate (Library Error Derivation) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "derive-error-macro": {
+    "description": "Within Rust, #[derive(Error)] macro belongs to the Modern Error Libraries area. Learn how #[derive(Error)] macro works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "error-field-formatting": {
+    "description": "Within Rust, #[error(\"... {field}\")] formatting belongs to the Modern Error Libraries area. Learn how #[error(\"... {field}\")] formatting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "from-source-error-wrapping": {
+    "description": "Within Rust, #[from] source error wrapping belongs to the Modern Error Libraries area. Learn how #[from] source error wrapping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "application-errors-anyhow": {
+    "description": "Within Rust, Application Errors: anyhow belongs to the Modern Error Libraries area. Learn how Application Errors: anyhow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "anyhow-crate-application-error-handling": {
+    "description": "Within Rust, anyhow crate (Application Error Handling) belongs to the Modern Error Libraries area. Learn how anyhow crate (Application Error Handling) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "anyhow-result-t": {
+    "description": "Within Rust, anyhow::Result<T> belongs to the Modern Error Libraries area. Learn how anyhow::Result<T> works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "bail-and-ensure-macros": {
+    "description": "Within Rust, bail! and ensure! macros belongs to the Modern Error Libraries area. Learn how bail! and ensure! macros works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "context-failed-to-read-file-chaining": {
+    "description": "Within Rust, .context(\"Failed to read file\") chaining belongs to the Modern Error Libraries area. Learn how .context(\"Failed to read file\") chaining works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "generics-trait-bounds": {
+    "description": "Within Rust, Generics & Trait Bounds belongs to the Generics, Traits & Advanced Types area. Learn how Generics & Trait Bounds works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "generics": {
+    "description": "Within Rust, Generics belongs to the Generics & Trait Bounds area. Learn how Generics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "generic-functions-structs-and-enums": {
+    "description": "Within Rust, Generic Functions, Structs, and Enums belongs to the Generics & Trait Bounds area. Learn how Generic Functions, Structs, and Enums works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "monomorphization-zero-runtime-overhead": {
+    "description": "Within Rust, Monomorphization (Zero Runtime Overhead) belongs to the Generics & Trait Bounds area. Learn how Monomorphization (Zero Runtime Overhead) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "const-generics-t-n": {
+    "description": "Within Rust, Const Generics ([T; N]) belongs to the Generics & Trait Bounds area. Learn how Const Generics ([T; N]) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "trait-bounds": {
+    "description": "Within Rust, Trait Bounds belongs to the Generics & Trait Bounds area. Learn how Trait Bounds works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "trait-bounds-t-display-clone": {
+    "description": "Within Rust, Trait Bounds (T: Display + Clone) belongs to the Generics & Trait Bounds area. Learn how Trait Bounds (T: Display + Clone) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "where-clauses-for-complex-bounds": {
+    "description": "Within Rust, where Clauses for complex bounds belongs to the Generics & Trait Bounds area. Learn how where Clauses for complex bounds works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "impl-trait-syntax-parameters-return-types": {
+    "description": "Within Rust, impl Trait syntax (parameters & return types) belongs to the Generics & Trait Bounds area. Learn how impl Trait syntax (parameters & return types) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "traits-derive-macros": {
+    "description": "Within Rust, Traits & Derive Macros belongs to the Generics, Traits & Advanced Types area. Learn how Traits & Derive Macros works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "core-traits": {
+    "description": "Within Rust, Core Traits belongs to the Traits & Derive Macros area. Learn how Core Traits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "trait-definitions-default-methods": {
+    "description": "Within Rust, trait definitions & default methods belongs to the Traits & Derive Macros area. Learn how trait definitions & default methods works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "standard-traits-debug-display-clone-copy-default": {
+    "description": "Within Rust, Standard Traits: Debug, Display, Clone, Copy, Default belongs to the Traits & Derive Macros area. Learn how Standard Traits: Debug, Display, Clone, Copy, Default works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "comparison-traits-partialeq-eq-partialord-ord": {
+    "description": "Within Rust, Comparison Traits: PartialEq, Eq, PartialOrd, Ord belongs to the Traits & Derive Macros area. Learn how Comparison Traits: PartialEq, Eq, PartialOrd, Ord works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "marker-traits-send-and-sync": {
+    "description": "Within Rust, Marker Traits: Send and Sync belongs to the Traits & Derive Macros area. Learn how Marker Traits: Send and Sync works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "derive-operator-overloading": {
+    "description": "Within Rust, Derive & Operator Overloading belongs to the Traits & Derive Macros area. Learn how Derive & Operator Overloading works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "derive-attribute-macro": {
+    "description": "Within Rust, #[derive(...)] attribute macro belongs to the Traits & Derive Macros area. Learn how #[derive(...)] attribute macro works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "serde-serialize-deserialize": {
+    "description": "Within Rust, serde (Serialize & Deserialize) belongs to the Traits & Derive Macros area. Learn how serde (Serialize & Deserialize) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "operator-overloading-via-std-ops": {
+    "description": "Within Rust, Operator Overloading via std::ops belongs to the Traits & Derive Macros area. Learn how Operator Overloading via std::ops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "drop-trait-implementation": {
+    "description": "Within Rust, Drop Trait implementation belongs to the Traits & Derive Macros area. Learn how Drop Trait implementation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "dynamic-dispatch-advanced-types": {
+    "description": "Within Rust, Dynamic Dispatch & Advanced Types belongs to the Generics, Traits & Advanced Types area. Learn how Dynamic Dispatch & Advanced Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "static-vs-dynamic-dispatch": {
+    "description": "Within Rust, Static vs Dynamic Dispatch belongs to the Dynamic Dispatch & Advanced Types area. Learn how Static vs Dynamic Dispatch works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "static-dispatch-t-trait-inlined-at-compile-time": {
+    "description": "Within Rust, Static Dispatch (T: Trait - inlined at compile time) belongs to the Dynamic Dispatch & Advanced Types area. Learn how Static Dispatch (T: Trait - inlined at compile time) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "dynamic-dispatch-dyn-trait-objects": {
+    "description": "Within Rust, Dynamic Dispatch (dyn Trait objects) belongs to the Dynamic Dispatch & Advanced Types area. Learn how Dynamic Dispatch (dyn Trait objects) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "trait-object-safety-rules": {
+    "description": "Within Rust, Trait object safety rules belongs to the Dynamic Dispatch & Advanced Types area. Learn how Trait object safety rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "box-dyn-trait-and-vtables": {
+    "description": "Within Rust, Box<dyn Trait> and vtables belongs to the Dynamic Dispatch & Advanced Types area. Learn how Box<dyn Trait> and vtables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "advanced-types-macros": {
+    "description": "Within Rust, Advanced Types & Macros belongs to the Dynamic Dispatch & Advanced Types area. Learn how Advanced Types & Macros works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "associated-types-type-item": {
+    "description": "Within Rust, Associated Types (type Item;) belongs to the Dynamic Dispatch & Advanced Types area. Learn how Associated Types (type Item;) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "newtype-pattern-type-aliases": {
+    "description": "Within Rust, Newtype Pattern & Type Aliases belongs to the Dynamic Dispatch & Advanced Types area. Learn how Newtype Pattern & Type Aliases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "deref-and-derefmut-coercion": {
+    "description": "Within Rust, Deref and DerefMut Coercion belongs to the Dynamic Dispatch & Advanced Types area. Learn how Deref and DerefMut Coercion works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "declarative-macro-rules-procedural-macros": {
+    "description": "Within Rust, Declarative (macro_rules!) & Procedural Macros belongs to the Dynamic Dispatch & Advanced Types area. Learn how Declarative (macro_rules!) & Procedural Macros works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "threads-channels": {
+    "description": "Within Rust, Threads & Channels belongs to the Fearless Concurrency area. Learn how Threads & Channels works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "std-thread-spawn": {
+    "description": "Within Rust, std::thread::spawn belongs to the Fearless Concurrency area. Learn how std::thread::spawn works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "scoped-threads-std-thread-scope": {
+    "description": "Within Rust, Scoped Threads (std::thread::scope) belongs to the Fearless Concurrency area. Learn how Scoped Threads (std::thread::scope) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "message-passing-std-sync-mpsc-channels": {
+    "description": "Within Rust, Message Passing: std::sync::mpsc channels belongs to the Fearless Concurrency area. Learn how Message Passing: std::sync::mpsc channels works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "crossbeam-channel-high-performance": {
+    "description": "Within Rust, crossbeam channel (High performance) belongs to the Fearless Concurrency area. Learn how crossbeam channel (High performance) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "shared-state-concurrency": {
+    "description": "Within Rust, Shared State Concurrency belongs to the Fearless Concurrency area. Learn how Shared State Concurrency works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "arc-t-atomic-reference-counting": {
+    "description": "Within Rust, Arc<T> (Atomic Reference Counting) belongs to the Fearless Concurrency area. Learn how Arc<T> (Atomic Reference Counting) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "mutex-t-mutual-exclusion": {
+    "description": "Within Rust, Mutex<T> (Mutual Exclusion) belongs to the Fearless Concurrency area. Learn how Mutex<T> (Mutual Exclusion) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rwlock-t-read-write-lock": {
+    "description": "Within Rust, RwLock<T> (Read-Write Lock) belongs to the Fearless Concurrency area. Learn how RwLock<T> (Read-Write Lock) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "atomics-std-sync-atomic": {
+    "description": "Within Rust, Atomics (std::sync::atomic) belongs to the Fearless Concurrency area. Learn how Atomics (std::sync::atomic) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "async-rust-tokio": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "async-foundations": {
+    "description": "Within Rust, Async Foundations belongs to the Async Rust & Tokio area. Learn how Async Foundations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "async-fn-and-await-syntax": {
+    "description": "Within Rust, async fn and .await syntax belongs to the Async Rust & Tokio area. Learn how async fn and .await syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "future-trait-poll-based-model": {
+    "description": "Within Rust, Future Trait & Poll-based Model belongs to the Async Rust & Tokio area. Learn how Future Trait & Poll-based Model works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "pin-and-unpin-types": {
+    "description": "Within Rust, Pin and Unpin types belongs to the Async Rust & Tokio area. Learn how Pin and Unpin types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "streams-async-iterator": {
+    "description": "Within Rust, Streams (Async Iterator) belongs to the Async Rust & Tokio area. Learn how Streams (Async Iterator) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "tokio-ecosystem": {
+    "description": "Within Rust, Tokio Ecosystem belongs to the Async Rust & Tokio area. Learn how Tokio Ecosystem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "tokio-runtime-tokio-main": {
+    "description": "Within Rust, Tokio Runtime (#[tokio::main]) belongs to the Async Rust & Tokio area. Learn how Tokio Runtime (#[tokio::main]) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "tokio-spawn-lightweight-tasks": {
+    "description": "Within Rust, tokio::spawn lightweight tasks belongs to the Async Rust & Tokio area. Learn how tokio::spawn lightweight tasks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "tokio-select-macro": {
+    "description": "Within Rust, tokio::select! macro belongs to the Async Rust & Tokio area. Learn how tokio::select! macro works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "async-i-o-tcp-sockets-timers": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "cargo-crates": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "cargo-package-manager": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "cargo-toml-and-cargo-lock": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "crates-io-dependency-management": {
+    "description": "Within Rust, Crates.io dependency management belongs to the Cargo & Crates area. Learn how Crates.io dependency management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "cargo-workspaces-monorepo-support": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "feature-flags-default-features-optional": {
+    "description": "Within Rust, Feature flags (default-features & optional) belongs to the Cargo & Crates area. Learn how Feature flags (default-features & optional) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "testing-code-quality": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "cargo-test-unit-integration-doc-tests": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "cargo-clippy-strict-linter": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rustfmt-code-formatting-standard": {
+    "description": "Within Rust, rustfmt (Code formatting standard) belongs to the Cargo & Crates area. Learn how rustfmt (Code formatting standard) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "criterion-benchmarking": {
+    "description": "Within Rust, Criterion (Benchmarking) belongs to the Cargo & Crates area. Learn how Criterion (Benchmarking) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "web-systems-ecosystem": {
+    "description": "Within Rust, Web & Systems Ecosystem belongs to the Cargo & Rust Ecosystem area. Learn how Web & Systems Ecosystem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "web-backend": {
+    "description": "Within Rust, Web & Backend belongs to the Web & Systems Ecosystem area. Learn how Web & Backend works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "axum-ergonomic-web-framework": {
+    "description": "Within Rust, Axum (Ergonomic web framework) belongs to the Web & Systems Ecosystem area. Learn how Axum (Ergonomic web framework) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "actix-web-high-performance-web-framework": {
+    "description": "Within Rust, Actix-Web (High performance web framework) belongs to the Web & Systems Ecosystem area. Learn how Actix-Web (High performance web framework) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "sqlx-compile-time-checked-sql-queries": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "diesel-compile-time-orm": {
+    "description": "Within Rust, Diesel (Compile-time ORM) belongs to the Web & Systems Ecosystem area. Learn how Diesel (Compile-time ORM) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "cli-utilities": {
+    "description": "Within Rust, CLI & Utilities belongs to the Web & Systems Ecosystem area. Learn how CLI & Utilities works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "rayon-data-parallelism": {
+    "description": "Within Rust, Rayon (Data-parallelism) belongs to the Web & Systems Ecosystem area. Learn how Rayon (Data-parallelism) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "clap-command-line-argument-parser": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "tracing-structured-logging": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "wasm-bindgen-webassembly": {
+    "description": "Within Rust, Wasm-bindgen / WebAssembly belongs to the Web & Systems Ecosystem area. Learn how Wasm-bindgen / WebAssembly works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "unsafe-rust-ffi": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "unsafe-rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "raw-pointers-const-t-mut-t": {
+    "description": "Within Rust, Raw Pointers (*const T, *mut T) belongs to the Unsafe Rust & FFI area. Learn how Raw Pointers (*const T, *mut T) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "unsafe-blocks-and-functions": {
+    "description": "Within Rust, unsafe blocks and functions belongs to the Unsafe Rust & FFI area. Learn how unsafe blocks and functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "calling-unsafe-methods-dereferencing": {
+    "description": "Within Rust, Calling unsafe methods & Dereferencing belongs to the Unsafe Rust & FFI area. Learn how Calling unsafe methods & Dereferencing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "miri-undefined-behavior-detection": {
+    "description": "Within Rust, Miri (Undefined behavior detection) belongs to the Unsafe Rust & FFI area. Learn how Miri (Undefined behavior detection) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "c-interop-bindings": {
+    "description": "Within Rust, C Interop & Bindings belongs to the Unsafe Rust & FFI area. Learn how C Interop & Bindings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "ffi-foreign-function-interface": {
+    "description": "Within Rust, FFI (Foreign Function Interface) belongs to the Unsafe Rust & FFI area. Learn how FFI (Foreign Function Interface) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "extern-c-abi": {
+    "description": "Within Rust, extern \"C\" ABI belongs to the Unsafe Rust & FFI area. Learn how extern \"C\" ABI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "bindgen-automatic-c-bindings": {
+    "description": "Within Rust, bindgen (Automatic C bindings) belongs to the Unsafe Rust & FFI area. Learn how bindgen (Automatic C bindings) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Rust projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "pyo3-rust-extensions-for-python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  }
+}

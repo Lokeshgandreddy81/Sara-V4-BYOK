@@ -2205,6 +2205,36 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     getSelectableChatModel,
   });
 
+  const handleShareActiveSession = () => {
+    if (!activeConversation) return;
+    if (sharedConversationIds[activeConversation.id]) {
+      setSharedConversationIds((prev) => ({
+        ...prev,
+        [activeConversation.id]: false,
+      }));
+      pushToast("Session link unshared", "info");
+      return;
+    }
+    const shareUrl = `${window.location.origin}/chat?conversation=${encodeURIComponent(
+      activeConversation.id
+    )}`;
+    void (async () => {
+      try {
+        if (!navigator.clipboard?.writeText) {
+          throw new Error("Clipboard unavailable");
+        }
+        await navigator.clipboard.writeText(shareUrl);
+        setSharedConversationIds((prev) => ({
+          ...prev,
+          [activeConversation.id]: true,
+        }));
+        pushToast("Share link copied to clipboard", "success");
+      } catch {
+        pushToast("Could not copy share link", "error");
+      }
+    })();
+  };
+
   const conversationTurnDiffs = useMemo(
     () => collectConversationTurnDiffs(currentMessages),
     [currentMessages]
@@ -4900,7 +4930,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       className="flex items-center gap-1.5 min-w-0 rounded-[6px] border-0 bg-transparent px-1.5 py-1 text-left transition-colors hover:bg-[var(--surface-raised,#fafafa)] cursor-pointer"
                     >
                       <span
-                        className="truncate text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] max-w-[200px] sm:max-w-[340px] md:max-w-[460px]"
+                        className="truncate text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] max-w-[56vw] sm:max-w-[340px] md:max-w-[460px]"
                         title={isTemporaryChat ? "Temporary chat" : activeConversation?.title || ""}
                       >
                         {isTemporaryChat ? "Temporary chat" : activeConversation?.title}
@@ -5002,6 +5032,46 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         />
                         <span>{activeConversation.isPinned ? "Unpin session" : "Pin session"}</span>
                       </button>
+                      {currentMessages.length > 0 && (
+                        <>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsTitleMenuOpen(false);
+                              handleShareActiveSession();
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
+                          >
+                            <Share2
+                              size={13}
+                              strokeWidth={1.75}
+                              className="text-[var(--text-muted,#808080)]"
+                            />
+                            <span>
+                              {sharedConversationIds[activeConversation.id]
+                                ? "Unshare session"
+                                : "Copy share link"}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsTitleMenuOpen(false);
+                              handleExportActiveChat("markdown");
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
+                          >
+                            <Download
+                              size={13}
+                              strokeWidth={1.75}
+                              className="text-[var(--text-muted,#808080)]"
+                            />
+                            <span>Export as Markdown</span>
+                          </button>
+                        </>
+                      )}
                       <div
                         className="my-0.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
                         role="separator"
@@ -5089,36 +5159,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       ? "Link copied (click to unshare)"
                       : "Share session link"
                   }
-                  onClick={() => {
-                    const isShared = Boolean(sharedConversationIds[activeConversation.id]);
-                    if (isShared) {
-                      setSharedConversationIds((prev) => ({
-                        ...prev,
-                        [activeConversation.id]: false,
-                      }));
-                      pushToast("Session link unshared", "info");
-                      return;
-                    }
-                    const shareUrl = `${window.location.origin}/chat?conversation=${encodeURIComponent(
-                      activeConversation.id
-                    )}`;
-                    void (async () => {
-                      try {
-                        if (!navigator.clipboard?.writeText) {
-                          throw new Error("Clipboard unavailable");
-                        }
-                        await navigator.clipboard.writeText(shareUrl);
-                        setSharedConversationIds((prev) => ({
-                          ...prev,
-                          [activeConversation.id]: true,
-                        }));
-                        pushToast("Share link copied to clipboard", "success");
-                      } catch {
-                        pushToast("Could not copy share link", "error");
-                      }
-                    })();
-                  }}
-                  className={`inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 text-[12px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                  onClick={handleShareActiveSession}
+                  className={`hidden sm:inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 text-[12px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
                     sharedConversationIds[activeConversation.id]
                       ? "bg-emerald-50 text-emerald-700"
                       : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
@@ -5145,7 +5187,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 <Keyboard size={15} strokeWidth={1.75} />
               </button>
               {currentMessages.length > 0 && (
-                <div ref={headerExportMenuRef} className="relative">
+                <div ref={headerExportMenuRef} className="relative hidden sm:block">
                   <button
                     type="button"
                     data-testid="chat-export-trigger"
@@ -5897,9 +5939,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             data-testid="chat-session-telemetry"
                             className="chat-composer-column mt-1.5 flex w-full items-center justify-between px-1 font-mono text-[10.5px] text-[var(--text-muted,#808080)] select-none"
                           >
-                            <span className="truncate">
-                              {getModelMeta(selectedModel)?.name ?? selectedModel}
-                              {" · "}
+                            <span className="truncate tabular-nums">
+                              {/* The composer shows the full model name from lg up; only
+                                  repeat it here where the composer abbreviates it. */}
+                              <span className="lg:hidden">
+                                {getModelMeta(selectedModel)?.name ?? selectedModel}
+                                {" · "}
+                              </span>
                               {
                                 formatContextMeterSummary({
                                   usedTokens: contextUsage.usedTokens,

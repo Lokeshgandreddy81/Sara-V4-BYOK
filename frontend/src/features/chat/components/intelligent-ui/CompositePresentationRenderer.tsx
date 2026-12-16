@@ -35,6 +35,8 @@ import type {
   PresentationQuestionnaireBlock,
 } from "@charan-interiors/contracts";
 import { ChartVisualRenderer } from "./ChartVisualRenderer";
+import { InlineMarkdown } from "../inlineMarkdown";
+import { parsePresentationBody } from "./presentationBodyMarkdown";
 import { AssumptionTestBlockView } from "./AssumptionTestBlockView";
 import { DecisionGuideBlockView } from "./DecisionGuideBlockView";
 import { DependencyExplorerBlockView } from "./DependencyExplorerBlockView";
@@ -160,14 +162,11 @@ const PresentationFrame: React.FC<{
   children: React.ReactNode;
 }> = ({ title, subtitle, children }) => (
   <article
-    className="my-5 overflow-hidden rounded-2xl border-0 bg-transparent shadow-none"
+    className="my-5 overflow-hidden rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-transparent shadow-none"
     aria-label={title}
   >
-    <header className="border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-5 py-5 sm:px-7 sm:py-6">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted,#737373)]">
-        Learning presentation
-      </p>
-      <h2 className="mt-2 font-serif text-[24px] leading-tight tracking-[-0.025em] text-[var(--text-strong,#161616)] sm:text-[30px]">
+    <header className="border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4 py-4 sm:px-6 sm:py-5">
+      <h2 className="font-serif text-[24px] leading-tight tracking-[-0.025em] text-[var(--text-strong,#161616)] sm:text-[30px]">
         {title}
       </h2>
       {subtitle && (
@@ -176,7 +175,7 @@ const PresentationFrame: React.FC<{
         </p>
       )}
     </header>
-    <div className="space-y-4 px-4 py-4 sm:space-y-5 sm:px-6 sm:py-6">{children}</div>
+    <div className="space-y-6 px-4 py-5 sm:px-6">{children}</div>
   </article>
 );
 
@@ -198,6 +197,44 @@ const CompositePresentationFallback: React.FC<CompositePresentationRendererProps
   </PresentationFrame>
 );
 
+/** Renders a block's prose body with Markdown paragraphs, lists and inline marks. */
+const PresentationBody: React.FC<{ body: string; className?: string }> = ({ body, className }) => (
+  <div className={`flex flex-col gap-2 ${className ?? ""}`}>
+    {parsePresentationBody(body).map((segment, index) => {
+      if (segment.kind === "heading") {
+        return (
+          <p key={index} className="font-semibold text-neutral-900">
+            <InlineMarkdown text={segment.text} />
+          </p>
+        );
+      }
+      if (segment.kind === "list") {
+        const List = segment.ordered ? "ol" : "ul";
+        return (
+          <List key={index} className="!my-0">
+            {segment.items.map((item, itemIndex) => (
+              <li key={itemIndex}>
+                <InlineMarkdown text={item} />
+              </li>
+            ))}
+          </List>
+        );
+      }
+      return (
+        <p key={index} className="!my-0">
+          <InlineMarkdown text={segment.text} />
+        </p>
+      );
+    })}
+  </div>
+);
+
+const CALLOUT_TONE_CLASSES: Record<"insight" | "example" | "caution", string> = {
+  insight: "border-[#3b5cf6] bg-[rgba(59,92,246,0.06)]",
+  example: "border-[var(--text-muted,#a3a3a3)] bg-[rgba(127,127,127,0.06)]",
+  caution: "border-[#d97706] bg-[rgba(217,119,6,0.08)]",
+};
+
 const PresentationBlockView: React.FC<{
   block: CompositePresentationBlock;
   blockId: string;
@@ -207,23 +244,27 @@ const PresentationBlockView: React.FC<{
   switch (block.kind) {
     case "text":
       return (
-        <section className="px-1 py-1" data-presentation-block="text">
+        <section data-presentation-block="text">
           {block.title && (
             <h3 className="mb-1.5 text-[15px] font-semibold tracking-[-0.01em] text-neutral-900">
               {block.title}
             </h3>
           )}
-          <p className="whitespace-pre-wrap text-[14px] leading-6 text-neutral-700">{block.body}</p>
+          <PresentationBody body={block.body} className="text-[14px] leading-6 text-neutral-700" />
         </section>
       );
     case "callout":
       return (
         <aside
-          className="rounded-xl border-0 bg-transparent px-4 py-3.5 text-neutral-800"
+          className={`sara-composite-callout rounded-r-lg border-l-[3px] px-4 py-3 text-neutral-800 ${CALLOUT_TONE_CLASSES[block.tone]}`}
           data-presentation-block="callout"
+          data-tone={block.tone}
         >
           {block.title && <h3 className="text-[13px] font-semibold">{block.title}</h3>}
-          <p className={`text-[13px] leading-5 ${block.title ? "mt-1" : ""}`}>{block.body}</p>
+          <PresentationBody
+            body={block.body}
+            className={`text-[13px] leading-5 ${block.title ? "mt-1" : ""}`}
+          />
         </aside>
       );
     case "steps":
@@ -266,16 +307,13 @@ const PresentationBlockView: React.FC<{
               {block.title}
             </h3>
           )}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {block.items.map((item, index) => (
-              <section
-                key={`${item.title}-${index}`}
-                className="rounded-xl border-0 bg-transparent p-4"
-              >
+              <section key={`${item.title}-${index}`} className="min-w-0">
                 <h4 className="font-serif text-[17px] leading-5 text-neutral-950">{item.title}</h4>
                 <p className="mt-2 text-[13px] leading-5 text-neutral-600">{item.summary}</p>
                 {item.points && item.points.length > 0 && (
-                  <ul className="mt-3 space-y-1.5 border-t-0 pt-3">
+                  <ul className="mt-2.5 space-y-1.5">
                     {item.points.map((point, pointIndex) => (
                       <li
                         key={`${point}-${pointIndex}`}

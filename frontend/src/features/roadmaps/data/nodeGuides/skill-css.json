@@ -1,0 +1,3052 @@
+{
+  "introduction": {
+    "description": "Within CSS, Introduction belongs to the Foundations & Basics area. Learn how Introduction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "frontend-development": {
+    "description": "Within CSS, Frontend Development belongs to the Introduction area. Learn how Frontend Development works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "html": {
+    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated HTML Roadmap",
+        "roadmapId": "skill-html"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn HTML",
+        "url": "https://web.dev/learn/html"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — HTML & CSS Lecture",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "css-basics": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "ways-to-include-css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "external-css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "internal-css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "inline-css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "cascading-order": {
+    "description": "Within CSS, Cascading order belongs to the CSS Basics area. Learn how Cascading order works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "syntax-basics": {
+    "description": "Within CSS, Syntax Basics belongs to the CSS Basics area. Learn how Syntax Basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "rules": {
+    "description": "Within CSS, Rules belongs to the CSS Basics area. Learn how Rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "properties-values": {
+    "description": "Within CSS, Properties & Values belongs to the CSS Basics area. Learn how Properties & Values works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "selector-declaration": {
+    "description": "Within CSS, Selector & Declaration belongs to the CSS Basics area. Learn how Selector & Declaration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "comments": {
+    "description": "Within CSS, Comments belongs to the CSS Basics area. Learn how Comments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "simple-attribute-selectors": {
+    "description": "Within CSS, Simple & Attribute Selectors belongs to the Selectors & Specificity area. Learn how Simple & Attribute Selectors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "attribute-selectors": {
+    "description": "Within CSS, Attribute Selectors belongs to the Simple & Attribute Selectors area. Learn how Attribute Selectors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "simple-selectors": {
+    "description": "Within CSS, Simple Selectors belongs to the Simple & Attribute Selectors area. Learn how Simple Selectors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "element": {
+    "description": "Within CSS, element belongs to the Simple & Attribute Selectors area. Learn how element works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "class": {
+    "description": "Within CSS, class belongs to the Simple & Attribute Selectors area. Learn how class works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "id": {
+    "description": "Within CSS, id belongs to the Simple & Attribute Selectors area. Learn how id works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "universal": {
+    "description": "Within CSS, universal belongs to the Simple & Attribute Selectors area. Learn how universal works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "grouping": {
+    "description": "Within CSS, grouping belongs to the Simple & Attribute Selectors area. Learn how grouping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "combinator-selectors": {
+    "description": "Within CSS, Combinator Selectors belongs to the Selectors & Specificity area. Learn how Combinator Selectors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "combinator-types": {
+    "description": "Within CSS, Combinator Types belongs to the Combinator Selectors area. Learn how Combinator Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "descendant-space": {
+    "description": "Within CSS, descendant (space) belongs to the Combinator Selectors area. Learn how descendant (space) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "child": {
+    "description": "Within CSS, child (>) belongs to the Combinator Selectors area. Learn how child (>) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "next-sibling": {
+    "description": "Within CSS, Next Sibling (+) belongs to the Combinator Selectors area. Learn how Next Sibling (+) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "subsequent-sibling": {
+    "description": "Within CSS, Subsequent Sibling (~) belongs to the Combinator Selectors area. Learn how Subsequent Sibling (~) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "specificity-rules": {
+    "description": "Within CSS, Specificity Rules belongs to the Combinator Selectors area. Learn how Specificity Rules works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "css-specificity-hierarchy": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "inline-id-class-element": {
+    "description": "Within CSS, Inline > ID > Class > Element belongs to the Combinator Selectors area. Learn how Inline > ID > Class > Element works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "important-rule-usage": {
+    "description": "Within CSS, !important rule usage belongs to the Combinator Selectors area. Learn how !important rule usage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "text-styling": {
+    "description": "Within CSS, Text Styling belongs to the Typography & Text Styling area. Learn how Text Styling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      }
+    ]
+  },
+  "fonts": {
+    "description": "Within CSS, Fonts belongs to the Text Styling area. Learn how Fonts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "font-families": {
+    "description": "Within CSS, Font families belongs to the Text Styling area. Learn how Font families works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "font-size": {
+    "description": "Within CSS, Font Size belongs to the Text Styling area. Learn how Font Size works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "font-weight": {
+    "description": "Within CSS, Font Weight belongs to the Text Styling area. Learn how Font Weight works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "font-style": {
+    "description": "Within CSS, Font Style belongs to the Text Styling area. Learn how Font Style works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "font-shorthand": {
+    "description": "Within CSS, Font Shorthand belongs to the Text Styling area. Learn how Font Shorthand works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "font-variant": {
+    "description": "Within CSS, Font Variant belongs to the Text Styling area. Learn how Font Variant works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "google-fonts": {
+    "description": "Within CSS, Google Fonts belongs to the Text Styling area. Learn how Google Fonts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "text-properties": {
+    "description": "Within CSS, Text Properties belongs to the Text Styling area. Learn how Text Properties works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "color": {
+    "description": "Within CSS, Color belongs to the Text Styling area. Learn how Color works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "text-alignment": {
+    "description": "Within CSS, Text Alignment belongs to the Text Styling area. Learn how Text Alignment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "text-decoration": {
+    "description": "Within CSS, Text Decoration belongs to the Text Styling area. Learn how Text Decoration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "text-transform": {
+    "description": "Within CSS, Text Transform belongs to the Text Styling area. Learn how Text Transform works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "text-spacing": {
+    "description": "Within CSS, Text Spacing belongs to the Text Styling area. Learn how Text Spacing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "line-height": {
+    "description": "Within CSS, Line Height belongs to the Text Styling area. Learn how Line Height works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "text-shadows": {
+    "description": "Within CSS, Text Shadows belongs to the Text Styling area. Learn how Text Shadows works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "direction": {
+    "description": "Within CSS, Direction belongs to the Text Styling area. Learn how Direction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "colors-background": {
+    "description": "Within CSS, Colors & Background belongs to the Colors & Backgrounds area. Learn how Colors & Background works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "background": {
+    "description": "Within CSS, Background belongs to the Colors & Background area. Learn how Background works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "background-color": {
+    "description": "Within CSS, Background Color belongs to the Colors & Background area. Learn how Background Color works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "background-image": {
+    "description": "Within CSS, Background Image belongs to the Colors & Background area. Learn how Background Image works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "background-gradient": {
+    "description": "Within CSS, Background Gradient belongs to the Colors & Background area. Learn how Background Gradient works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "background-position": {
+    "description": "Within CSS, Background Position belongs to the Colors & Background area. Learn how Background Position works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "background-attachment": {
+    "description": "Within CSS, Background Attachment belongs to the Colors & Background area. Learn how Background Attachment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "colors": {
+    "description": "Within CSS, Colors belongs to the Colors & Background area. Learn how Colors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "hex-rrggbb": {
+    "description": "Within CSS, hex (#rrggbb) belongs to the Colors & Background area. Learn how hex (#rrggbb) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "rgb": {
+    "description": "Within CSS, rgb belongs to the Colors & Background area. Learn how rgb works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "hsl": {
+    "description": "Within CSS, hsl belongs to the Colors & Background area. Learn how hsl works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "rgba-hsla": {
+    "description": "Within CSS, rgba, hsla belongs to the Colors & Background area. Learn how rgba, hsla works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "named-colors": {
+    "description": "Within CSS, Named Colors belongs to the Colors & Background area. Learn how Named Colors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "opacity": {
+    "description": "Within CSS, Opacity belongs to the Colors & Background area. Learn how Opacity works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "box-model": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "box-dimensions-spacing": {
+    "description": "Within CSS, Box Dimensions & Spacing belongs to the Box Model area. Learn how Box Dimensions & Spacing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "width-height": {
+    "description": "Within CSS, Width / Height belongs to the Box Model area. Learn how Width / Height works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "padding": {
+    "description": "Within CSS, Padding belongs to the Box Model area. Learn how Padding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "border": {
+    "description": "Within CSS, Border belongs to the Box Model area. Learn how Border works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "margin": {
+    "description": "Within CSS, Margin belongs to the Box Model area. Learn how Margin works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "box-sizing-border-box": {
+    "description": "Within CSS, Box Sizing (border-box) belongs to the Box Model area. Learn how Box Sizing (border-box) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "outline": {
+    "description": "Within CSS, Outline belongs to the Box Model area. Learn how Outline works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "box-shadows": {
+    "description": "Within CSS, Box Shadows belongs to the Box Model area. Learn how Box Shadows works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "css-units": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "absolute-vs-relative": {
+    "description": "Within CSS, Absolute vs Relative belongs to the Box Model area. Learn how Absolute vs Relative works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "relative-units-rem-em": {
+    "description": "Within CSS, Relative units (rem, em, %) belongs to the Box Model area. Learn how Relative units (rem, em, %) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "viewport-units-vw-vh": {
+    "description": "Within CSS, Viewport units (vw, vh) belongs to the Box Model area. Learn how Viewport units (vw, vh) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "units-with-functions-calc-clamp": {
+    "description": "Within CSS, Units with functions (calc, clamp) belongs to the Box Model area. Learn how Units with functions (calc, clamp) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "display": {
+    "description": "Within CSS, Display belongs to the Display & Positioning area. Learn how Display works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "display-values": {
+    "description": "Within CSS, Display Values belongs to the Display area. Learn how Display Values works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "inline": {
+    "description": "Within CSS, inline belongs to the Display area. Learn how inline works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "block": {
+    "description": "Within CSS, block belongs to the Display area. Learn how block works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "inline-block": {
+    "description": "Within CSS, inline-block belongs to the Display area. Learn how inline-block works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "none": {
+    "description": "Within CSS, none belongs to the Display area. Learn how none works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "visibility": {
+    "description": "Within CSS, visibility belongs to the Display area. Learn how visibility works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "content-presentation": {
+    "description": "Within CSS, Content Presentation belongs to the Display area. Learn how Content Presentation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "lists": {
+    "description": "Within CSS, Lists belongs to the Display area. Learn how Lists works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "tables": {
+    "description": "Within CSS, Tables belongs to the Display area. Learn how Tables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "images-and-filters": {
+    "description": "Within CSS, Images and Filters belongs to the Display area. Learn how Images and Filters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "position": {
+    "description": "Within CSS, Position belongs to the Display & Positioning area. Learn how Position works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "positioning-modes": {
+    "description": "Within CSS, Positioning Modes belongs to the Position area. Learn how Positioning Modes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "static": {
+    "description": "Within CSS, Static belongs to the Position area. Learn how Static works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "relative": {
+    "description": "Within CSS, Relative belongs to the Position area. Learn how Relative works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "absolute": {
+    "description": "Within CSS, Absolute belongs to the Position area. Learn how Absolute works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "fixed": {
+    "description": "Within CSS, Fixed belongs to the Position area. Learn how Fixed works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "sticky": {
+    "description": "Within CSS, Sticky belongs to the Position area. Learn how Sticky works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "stacking-layers": {
+    "description": "Within CSS, Stacking & Layers belongs to the Position area. Learn how Stacking & Layers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "z-index-stacking-context": {
+    "description": "Within CSS, Z-Index / Stacking Context belongs to the Position area. Learn how Z-Index / Stacking Context works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "stacking-context-order": {
+    "description": "Within CSS, Stacking Context Order belongs to the Position area. Learn how Stacking Context Order works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "overflow-hidden-scroll-auto": {
+    "description": "Within CSS, Overflow (hidden, scroll, auto) belongs to the Position area. Learn how Overflow (hidden, scroll, auto) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "pseudo-classes-elements": {
+    "description": "Pseudo Classes & Elements is an essential building block of CSS. Build solid intuition for how Pseudo Classes & Elements works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "pseudo-classes": {
+    "description": "Within CSS, Pseudo Classes belongs to the Pseudo Classes & Elements area. Learn how Pseudo Classes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "user-actions-hover-focus-active": {
+    "description": "Within CSS, User actions (:hover, :focus, :active) belongs to the Pseudo Classes & Elements area. Learn how User actions (:hover, :focus, :active) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "structural-first-child-last-child-nth-child": {
+    "description": "Within CSS, Structural (:first-child, :last-child, :nth-child) belongs to the Pseudo Classes & Elements area. Learn how Structural (:first-child, :last-child, :nth-child) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "state-pseudo-classes-disabled-checked": {
+    "description": "Within CSS, State pseudo classes (:disabled, :checked) belongs to the Pseudo Classes & Elements area. Learn how State pseudo classes (:disabled, :checked) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "functional-not-is-where": {
+    "description": "Within CSS, Functional (:not, :is, :where) belongs to the Pseudo Classes & Elements area. Learn how Functional (:not, :is, :where) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "pseudo-elements": {
+    "description": "Within CSS, Pseudo Elements belongs to the Pseudo Classes & Elements area. Learn how Pseudo Elements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "before": {
+    "description": "Within CSS, ::before belongs to the Pseudo Classes & Elements area. Learn how ::before works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "after": {
+    "description": "Within CSS, ::after belongs to the Pseudo Classes & Elements area. Learn how ::after works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "placeholder": {
+    "description": "Within CSS, ::placeholder belongs to the Pseudo Classes & Elements area. Learn how ::placeholder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "first-letter-first-line": {
+    "description": "Within CSS, ::first-letter & ::first-line belongs to the Pseudo Classes & Elements area. Learn how ::first-letter & ::first-line works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "selection": {
+    "description": "Within CSS, ::selection belongs to the Pseudo Classes & Elements area. Learn how ::selection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "layouts": {
+    "description": "Within CSS, Layouts belongs to the Layout Techniques area. Learn how Layouts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "core-legacy-layouts": {
+    "description": "Within CSS, Core & Legacy Layouts belongs to the Layouts area. Learn how Core & Legacy Layouts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "flow-layout": {
+    "description": "Within CSS, Flow Layout belongs to the Layouts area. Learn how Flow Layout works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "floating-elements": {
+    "description": "Within CSS, Floating Elements belongs to the Layouts area. Learn how Floating Elements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "multicolumn-layout": {
+    "description": "Within CSS, Multicolumn layout belongs to the Layouts area. Learn how Multicolumn layout works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "modern-layout-systems": {
+    "description": "Within CSS, Modern Layout Systems belongs to the Layouts area. Learn how Modern Layout Systems works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "flexbox": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "grid": {
+    "description": "Within CSS, Grid belongs to the Layouts area. Learn how Grid works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "gap-alignment-properties": {
+    "description": "Within CSS, Gap & Alignment Properties belongs to the Layouts area. Learn how Gap & Alignment Properties works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "transitions-animations": {
+    "description": "Within CSS, Transitions & Animations belongs to the Animations & Motion area. Learn how Transitions & Animations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "smooth-transitions": {
+    "description": "Within CSS, Smooth Transitions belongs to the Transitions & Animations area. Learn how Smooth Transitions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "transitions": {
+    "description": "Within CSS, Transitions belongs to the Transitions & Animations area. Learn how Transitions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "transition-timing-duration": {
+    "description": "Within CSS, Transition timing & duration belongs to the Transitions & Animations area. Learn how Transition timing & duration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "transition-delay": {
+    "description": "Within CSS, Transition delay belongs to the Transitions & Animations area. Learn how Transition delay works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "animations": {
+    "description": "Within CSS, Animations belongs to the Transitions & Animations area. Learn how Animations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "transforms-2d-3d": {
+    "description": "Within CSS, Transforms (2D & 3D) belongs to the Transitions & Animations area. Learn how Transforms (2D & 3D) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "keyframe-animations": {
+    "description": "Within CSS, Keyframe Animations belongs to the Transitions & Animations area. Learn how Keyframe Animations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "prefers-reduced-motion": {
+    "description": "Within CSS, prefers-reduced-motion belongs to the Transitions & Animations area. Learn how prefers-reduced-motion works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "reponsiveness": {
+    "description": "Within CSS, Reponsiveness belongs to the Responsive Design & Modern CSS area. Learn how Reponsiveness works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "responsive-techniques": {
+    "description": "Within CSS, Responsive Techniques belongs to the Reponsiveness area. Learn how Responsive Techniques works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "media-queries": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "container-queries": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "responsive-typography": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "modern-css-features": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "css-variables": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "css-functions": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "color-mixing-relative-colors": {
+    "description": "Within CSS, Color mixing & relative colors belongs to the Reponsiveness area. Learn how Color mixing & relative colors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "best-practices": {
+    "description": "Within CSS, Best Practices belongs to the Best Practices & Architecture area. Learn how Best Practices works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "standards-quality": {
+    "description": "Within CSS, Standards & Quality belongs to the Best Practices area. Learn how Standards & Quality works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "performance": {
+    "description": "Within CSS, Performance belongs to the Best Practices area. Learn how Performance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "specificity-management": {
+    "description": "Within CSS, Specificity management belongs to the Best Practices area. Learn how Specificity management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "methodologies": {
+    "description": "Within CSS, Methodologies belongs to the Best Practices area. Learn how Methodologies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "bem": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "sass": {
+    "description": "Within CSS, Sass belongs to the Best Practices area. Learn how Sass works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "postcss": {
+    "description": "Within CSS, PostCSS belongs to the Best Practices area. Learn how PostCSS works in practice, when to apply it, and the edge cases or trade-offs to watch for in real CSS projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "css-modules": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "css-in-js": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  }
+}

@@ -247,23 +247,8 @@ test("message rail previews and targets every user message and assistant reply",
   if (await closeSidebar.isVisible().catch(() => false)) {
     await closeSidebar.click();
   }
-  await expect(railItems).toHaveCount(prompts.length);
-  const mobileRailBounds = await rail.boundingBox();
-  const mobileDashBounds = await railItems
-    .first()
-    .getByTestId("message-navigation-dash")
-    .boundingBox();
-  const mobileMainBounds = await page.locator(".chat-preview-main").boundingBox();
-  const mobileFirstMessageBounds = await userMessageRoots.first().boundingBox();
-  expect(mobileRailBounds).not.toBeNull();
-  expect(mobileDashBounds).not.toBeNull();
-  expect(mobileMainBounds).not.toBeNull();
-  expect(mobileFirstMessageBounds).not.toBeNull();
-  expect(mobileRailBounds!.x).toBeGreaterThanOrEqual(mobileMainBounds!.x - 1);
-  expect(mobileDashBounds!.x + mobileDashBounds!.width).toBeLessThanOrEqual(
-    mobileFirstMessageBounds!.x + 4
-  );
-  await expect(railItems).toHaveCount(prompts.length);
+  // Phones have no gutter for the rail: it is hidden so it never overlaps message text.
+  await expect(rail).toBeHidden();
 });
 
 test("an unmounted ChatWindow keeps its stream and auto-dispatches its queued follow-up", async ({

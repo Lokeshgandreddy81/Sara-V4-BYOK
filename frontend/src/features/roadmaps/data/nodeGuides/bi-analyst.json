@@ -1,0 +1,4147 @@
+{
+  "business-understanding-domains": {
+    "description": "In BI Analyst work, Business Understanding & Domains is a key part of Business Acumen & Problem Framing. Study how Business Understanding & Domains fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "domain-knowledge": {
+    "description": "In BI Analyst work, Domain Knowledge is a key part of Business Understanding & Domains. Study how Domain Knowledge fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "e-commerce-retail-metrics": {
+    "description": "In BI Analyst work, E-Commerce & Retail Metrics is a key part of Business Understanding & Domains. Study how E-Commerce & Retail Metrics fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "saas-subscription-economics": {
+    "description": "In BI Analyst work, SaaS & Subscription Economics is a key part of Business Understanding & Domains. Study how SaaS & Subscription Economics fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "finance-p-l-statements": {
+    "description": "In BI Analyst work, Finance & P&L Statements is a key part of Business Understanding & Domains. Study how Finance & P&L Statements fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "supply-chain-logistics": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "healthcare-operations": {
+    "description": "In BI Analyst work, Healthcare & Operations is a key part of Business Understanding & Domains. Study how Healthcare & Operations fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "stakeholder-management": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "stakeholder-interviews": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "translating-questions-to-data-specs": {
+    "description": "In BI Analyst work, Translating Questions to Data Specs is a key part of Business Understanding & Domains. Study how Translating Questions to Data Specs fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "product-requirement-documents-prds": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "roi-calculation-for-bi-projects": {
+    "description": "In BI Analyst work, ROI Calculation for BI Projects is a key part of Business Understanding & Domains. Study how ROI Calculation for BI Projects fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "problem-framing-hypothesis-testing": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "analytical-frameworks": {
+    "description": "In BI Analyst work, Analytical Frameworks is a key part of Problem Framing & Hypothesis Testing. Study how Analytical Frameworks fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "root-cause-analysis-5-whys": {
+    "description": "In BI Analyst work, Root Cause Analysis (5 Whys) is a key part of Problem Framing & Hypothesis Testing. Study how Root Cause Analysis (5 Whys) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "issue-trees-mece-framework": {
+    "description": "In BI Analyst work, Issue Trees & MECE Framework is a key part of Problem Framing & Hypothesis Testing. Study how Issue Trees & MECE Framework fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "hypothesis-driven-exploration": {
+    "description": "In BI Analyst work, Hypothesis-Driven Exploration is a key part of Problem Framing & Hypothesis Testing. Study how Hypothesis-Driven Exploration fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "a-b-testing-evaluation-lift": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "diagnostic-analytics": {
+    "description": "In BI Analyst work, Diagnostic Analytics is a key part of Problem Framing & Hypothesis Testing. Study how Diagnostic Analytics fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "exploratory-data-analysis-eda": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "cohort-analysis": {
+    "description": "In BI Analyst work, Cohort Analysis is a key part of Problem Framing & Hypothesis Testing. Study how Cohort Analysis fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "funnel-drop-off-analysis": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "customer-segmentation-rfm": {
+    "description": "In BI Analyst work, Customer Segmentation (RFM) is a key part of Problem Framing & Hypothesis Testing. Study how Customer Segmentation (RFM) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dimensional-modeling-principles": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "methodologies": {
+    "description": "In BI Analyst work, Methodologies is a key part of Dimensional Modeling Principles. Study how Methodologies fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "kimball-vs-inmon-methodologies": {
+    "description": "In BI Analyst work, Kimball vs Inmon Methodologies is a key part of Dimensional Modeling Principles. Study how Kimball vs Inmon Methodologies fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "normalized-3nf-vs-dimensional": {
+    "description": "In BI Analyst work, Normalized (3NF) vs Dimensional is a key part of Dimensional Modeling Principles. Study how Normalized (3NF) vs Dimensional fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "business-process-identification": {
+    "description": "In BI Analyst work, Business Process Identification is a key part of Dimensional Modeling Principles. Study how Business Process Identification fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "declaring-the-grain": {
+    "description": "In BI Analyst work, Declaring the Grain is a key part of Dimensional Modeling Principles. Study how Declaring the Grain fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "schema-topologies": {
+    "description": "In BI Analyst work, Schema Topologies is a key part of Dimensional Modeling Principles. Study how Schema Topologies fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "star-schema": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "snowflake-schema": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "galaxy-constellation-schema": {
+    "description": "In BI Analyst work, Galaxy / Constellation Schema is a key part of Dimensional Modeling Principles. Study how Galaxy / Constellation Schema fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-vault-2-0-hubs-links": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "facts-dimensions-engineering": {
+    "description": "In BI Analyst work, Facts & Dimensions Engineering is a key part of Data Modeling & Architecture. Study how Facts & Dimensions Engineering fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dimension-types": {
+    "description": "In BI Analyst work, Dimension Types is a key part of Facts & Dimensions Engineering. Study how Dimension Types fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "conformed-dimensions": {
+    "description": "In BI Analyst work, Conformed Dimensions is a key part of Facts & Dimensions Engineering. Study how Conformed Dimensions fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "degenerate-dimensions": {
+    "description": "In BI Analyst work, Degenerate Dimensions is a key part of Facts & Dimensions Engineering. Study how Degenerate Dimensions fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "role-playing-dimensions": {
+    "description": "In BI Analyst work, Role-Playing Dimensions is a key part of Facts & Dimensions Engineering. Study how Role-Playing Dimensions fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "junk-outrigger-dimensions": {
+    "description": "In BI Analyst work, Junk & Outrigger Dimensions is a key part of Facts & Dimensions Engineering. Study how Junk & Outrigger Dimensions fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "slowly-changing-dimensions-scd-1-2-3": {
+    "description": "In BI Analyst work, Slowly Changing Dimensions (SCD 1, 2, 3) is a key part of Facts & Dimensions Engineering. Study how Slowly Changing Dimensions (SCD 1, 2, 3) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "fact-tables": {
+    "description": "In BI Analyst work, Fact Tables is a key part of Facts & Dimensions Engineering. Study how Fact Tables fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "transactional-fact-tables": {
+    "description": "In BI Analyst work, Transactional Fact Tables is a key part of Facts & Dimensions Engineering. Study how Transactional Fact Tables fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "periodic-snapshot-facts": {
+    "description": "In BI Analyst work, Periodic Snapshot Facts is a key part of Facts & Dimensions Engineering. Study how Periodic Snapshot Facts fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "accumulating-snapshot-facts": {
+    "description": "In BI Analyst work, Accumulating Snapshot Facts is a key part of Facts & Dimensions Engineering. Study how Accumulating Snapshot Facts fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "factless-fact-tables": {
+    "description": "In BI Analyst work, Factless Fact Tables is a key part of Facts & Dimensions Engineering. Study how Factless Fact Tables fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "additive-vs-non-additive-facts": {
+    "description": "In BI Analyst work, Additive vs Non-Additive Facts is a key part of Facts & Dimensions Engineering. Study how Additive vs Non-Additive Facts fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "core-analytical-sql": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "relational-foundations": {
+    "description": "In BI Analyst work, Relational Foundations is a key part of Core & Analytical SQL. Study how Relational Foundations fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "multi-table-inner-left-full-joins": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "self-joins-anti-joins": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "group-by-aggregation-filters": {
+    "description": "In BI Analyst work, GROUP BY & Aggregation Filters is a key part of Core & Analytical SQL. Study how GROUP BY & Aggregation Filters fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "subqueries-correlated-subqueries": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "complex-querying": {
+    "description": "In BI Analyst work, Complex Querying is a key part of Core & Analytical SQL. Study how Complex Querying fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "common-table-expressions-ctes": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "recursive-ctes-hierarchies": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "pivot-unpivot-operations": {
+    "description": "In BI Analyst work, PIVOT & UNPIVOT Operations is a key part of Core & Analytical SQL. Study how PIVOT & UNPIVOT Operations fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "rollup-cube-multilevel-aggs": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "date-timestamp-manipulation": {
+    "description": "In BI Analyst work, Date & Timestamp Manipulation is a key part of Core & Analytical SQL. Study how Date & Timestamp Manipulation fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "window-functions-optimization": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "window-functions": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "row-number-rank-dense-rank": {
+    "description": "In BI Analyst work, ROW_NUMBER(), RANK(), DENSE_RANK() is a key part of Window Functions & Optimization. Study how ROW_NUMBER(), RANK(), DENSE_RANK() fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "lag-lead-for-month-over-month": {
+    "description": "In BI Analyst work, LAG() & LEAD() for Month-over-Month is a key part of Window Functions & Optimization. Study how LAG() & LEAD() for Month-over-Month fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "running-totals-sum-over-rows": {
+    "description": "In BI Analyst work, Running Totals (SUM OVER ROWS) is a key part of Window Functions & Optimization. Study how Running Totals (SUM OVER ROWS) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "ntile-moving-averages": {
+    "description": "In BI Analyst work, NTILE() & Moving Averages is a key part of Window Functions & Optimization. Study how NTILE() & Moving Averages fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "first-value-last-value": {
+    "description": "In BI Analyst work, FIRST_VALUE() & LAST_VALUE() is a key part of Window Functions & Optimization. Study how FIRST_VALUE() & LAST_VALUE() fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "query-optimization": {
+    "description": "In BI Analyst work, Query Optimization is a key part of Window Functions & Optimization. Study how Query Optimization fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "explain-execution-plans": {
+    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "course",
+        "title": "PostgreSQL Tutorial (Free)",
+        "url": "https://www.postgresqltutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "indexes-b-tree-bitmap-gin": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "partition-pruning-cluster-keys": {
+    "description": "In BI Analyst work, Partition Pruning & Cluster Keys is a key part of Window Functions & Optimization. Study how Partition Pruning & Cluster Keys fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "minimizing-cartesian-explosions": {
+    "description": "In BI Analyst work, Minimizing Cartesian Explosions is a key part of Window Functions & Optimization. Study how Minimizing Cartesian Explosions fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "query-cost-memory-spills": {
+    "description": "In BI Analyst work, Query Cost & Memory Spills is a key part of Window Functions & Optimization. Study how Query Cost & Memory Spills fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "cloud-data-warehouses": {
+    "description": "In BI Analyst work, Cloud Data Warehouses is a key part of Cloud Data Warehouses & Lakehouses. Study how Cloud Data Warehouses fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "modern-warehouses": {
+    "description": "In BI Analyst work, Modern Warehouses is a key part of Cloud Data Warehouses. Study how Modern Warehouses fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "snowflake": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "google-bigquery": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "amazon-redshift": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "azure-synapse-fabric": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "clickhouse-for-real-time-bi": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "architecture-mechanics": {
+    "description": "In BI Analyst work, Architecture & Mechanics is a key part of Cloud Data Warehouses. Study how Architecture & Mechanics fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "separation-of-compute-storage": {
+    "description": "In BI Analyst work, Separation of Compute & Storage is a key part of Cloud Data Warehouses. Study how Separation of Compute & Storage fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "columnar-storage-compression": {
+    "description": "In BI Analyst work, Columnar Storage & Compression is a key part of Cloud Data Warehouses. Study how Columnar Storage & Compression fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "virtual-warehouses-auto-scaling": {
+    "description": "In BI Analyst work, Virtual Warehouses & Auto-scaling is a key part of Cloud Data Warehouses. Study how Virtual Warehouses & Auto-scaling fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "clustering-keys-micro-partitions": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "materialized-views-caching": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "data-lakes-open-formats": {
+    "description": "In BI Analyst work, Data Lakes & Open Formats is a key part of Cloud Data Warehouses & Lakehouses. Study how Data Lakes & Open Formats fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "lakehouse-formats": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "databricks-lakehouse-platform": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "apache-iceberg": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "delta-lake": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "apache-hudi": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "storage-access": {
+    "description": "In BI Analyst work, Storage & Access is a key part of Data Lakes & Open Formats. Study how Storage & Access fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "amazon-s3-google-cloud-storage": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "parquet-orc-columnar-formats": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "external-tables-query-federation": {
+    "description": "In BI Analyst work, External Tables & Query Federation is a key part of Data Lakes & Open Formats. Study how External Tables & Query Federation fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "data-catalog-integration-aws-glue": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "data-ingestion-elt-architecture": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "automated-ingestion": {
+    "description": "In BI Analyst work, Automated Ingestion is a key part of Data Ingestion & ELT Architecture. Study how Automated Ingestion fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "fivetran": {
+    "description": "In BI Analyst work, Fivetran is a key part of Data Ingestion & ELT Architecture. Study how Fivetran fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "airbyte": {
+    "description": "In BI Analyst work, Airbyte is a key part of Data Ingestion & ELT Architecture. Study how Airbyte fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "stitch-data": {
+    "description": "In BI Analyst work, Stitch Data is a key part of Data Ingestion & ELT Architecture. Study how Stitch Data fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "cloud-pub-sub-streaming-ingest": {
+    "description": "In BI Analyst work, Cloud Pub/Sub & Streaming Ingest is a key part of Data Ingestion & ELT Architecture. Study how Cloud Pub/Sub & Streaming Ingest fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "pipeline-concepts": {
+    "description": "In BI Analyst work, Pipeline Concepts is a key part of Data Ingestion & ELT Architecture. Study how Pipeline Concepts fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "extract-load-transform-elt-paradigm": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "raw-stage-vs-cleansed-vs-analytics-marts": {
+    "description": "In BI Analyst work, Raw Stage vs Cleansed vs Analytics Marts is a key part of Data Ingestion & ELT Architecture. Study how Raw Stage vs Cleansed vs Analytics Marts fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "change-data-capture-cdc": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "full-refresh-vs-incremental-loads": {
+    "description": "In BI Analyst work, Full Refresh vs Incremental Loads is a key part of Data Ingestion & ELT Architecture. Study how Full Refresh vs Incremental Loads fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dbt-data-build-tool-modeling": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "dbt-framework": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "dbt-core-dbt-cloud": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "jinja-sql-macros": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "modular-sql-models-staging-int-marts": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "incremental-models-materializations": {
+    "description": "In BI Analyst work, Incremental Models & Materializations is a key part of dbt (Data Build Tool) & Modeling. Study how Incremental Models & Materializations fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dbt-snapshots-automated-scd-type-2": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "testing-governance": {
+    "description": "In BI Analyst work, Testing & Governance is a key part of dbt (Data Build Tool) & Modeling. Study how Testing & Governance fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "schema-tests-not-null-unique-relationships": {
+    "description": "In BI Analyst work, Schema Tests (not_null, unique, relationships) is a key part of dbt (Data Build Tool) & Modeling. Study how Schema Tests (not_null, unique, relationships) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "singular-custom-sql-tests": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "automated-documentation-lineage-dags": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "dbt-packages-dbt-utils-codegen": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "orchestration-via-airflow-or-dagster": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "enterprise-bi-tools": {
+    "description": "In BI Analyst work, Enterprise BI Tools is a key part of BI Platforms & Semantic Layers. Study how Enterprise BI Tools fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "microsoft-power-bi": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Power BI Roadmap",
+        "roadmapId": "skill-power-bi"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "power-bi-desktop-service": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dax-data-analysis-expressions": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "power-query-m-language": {
+    "description": "In BI Analyst work, Power Query (M Language) is a key part of Enterprise BI Tools. Study how Power Query (M Language) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "row-level-security-rls-in-power-bi": {
+    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "course",
+        "title": "PostgreSQL Tutorial (Free)",
+        "url": "https://www.postgresqltutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "power-bi-dataflows-datamarts": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "tableau": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "tableau-desktop-cloud": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "lod-expressions-fixed-include-exclude": {
+    "description": "In BI Analyst work, LOD Expressions (FIXED, INCLUDE, EXCLUDE) is a key part of Enterprise BI Tools. Study how LOD Expressions (FIXED, INCLUDE, EXCLUDE) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "calculated-fields-table-calculations": {
+    "description": "In BI Analyst work, Calculated Fields & Table Calculations is a key part of Enterprise BI Tools. Study how Calculated Fields & Table Calculations fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "tableau-prep-builder": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "google-looker": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "lookml-modeling-views-explores-models": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "liquid-templating-looker-filters": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "looker-dashboards-looks": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "looker-content-governance": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "open-source-code-first-bi": {
+    "description": "In BI Analyst work, Open-Source & Code-First BI is a key part of Enterprise BI Tools. Study how Open-Source & Code-First BI fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "metabase": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "apache-superset": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "hex-collaborative-notebooks": {
+    "description": "In BI Analyst work, Hex (Collaborative Notebooks) is a key part of Enterprise BI Tools. Study how Hex (Collaborative Notebooks) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "evidence-dev-code-based-bi": {
+    "description": "In BI Analyst work, Evidence.dev (Code-based BI) is a key part of Enterprise BI Tools. Study how Evidence.dev (Code-based BI) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "semantic-layers-headless-bi": {
+    "description": "In BI Analyst work, Semantic Layers & Headless BI is a key part of BI Platforms & Semantic Layers. Study how Semantic Layers & Headless BI fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "semantic-layer-concepts": {
+    "description": "In BI Analyst work, Semantic Layer Concepts is a key part of Semantic Layers & Headless BI. Study how Semantic Layer Concepts fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "single-source-of-metric-truth": {
+    "description": "In BI Analyst work, Single Source of Metric Truth is a key part of Semantic Layers & Headless BI. Study how Single Source of Metric Truth fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "consistent-kpi-calculation-across-tools": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "decoupling-metrics-from-dashboards": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "caching-high-concurrency-apis": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "modern-semantic-tools": {
+    "description": "In BI Analyst work, Modern Semantic Tools is a key part of Semantic Layers & Headless BI. Study how Modern Semantic Tools fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "dbt-semantic-layer-metricflow": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "cube-js-headless-bi": {
+    "description": "In BI Analyst work, Cube.js Headless BI is a key part of Semantic Layers & Headless BI. Study how Cube.js Headless BI fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "looker-modeler-bi-engine": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "omni-lightdash": {
+    "description": "In BI Analyst work, Omni / Lightdash is a key part of Semantic Layers & Headless BI. Study how Omni / Lightdash fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "visual-perception-ux-principles": {
+    "description": "In BI Analyst work, Visual Perception & UX Principles is a key part of Dashboard UX, Visual Design & Storytelling. Study how Visual Perception & UX Principles fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "design-fundamentals": {
+    "description": "In BI Analyst work, Design Fundamentals is a key part of Visual Perception & UX Principles. Study how Design Fundamentals fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "gestalt-principles-of-grouping": {
+    "description": "In BI Analyst work, Gestalt Principles of Grouping is a key part of Visual Perception & UX Principles. Study how Gestalt Principles of Grouping fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "visual-hierarchy-scanning-f-z-patterns": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "5-second-rule-for-kpi-comprehension": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "accessible-color-palettes-wcag-color-blind": {
+    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "reducing-cognitive-load-chartjunk": {
+    "description": "In BI Analyst work, Reducing Cognitive Load & ChartJunk is a key part of Visual Perception & UX Principles. Study how Reducing Cognitive Load & ChartJunk fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "chart-selection-guide": {
+    "description": "In BI Analyst work, Chart Selection Guide is a key part of Visual Perception & UX Principles. Study how Chart Selection Guide fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "time-series-trends-line-area": {
+    "description": "In BI Analyst work, Time-Series Trends (Line & Area) is a key part of Visual Perception & UX Principles. Study how Time-Series Trends (Line & Area) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "part-to-whole-bar-waterfall-vs-donut": {
+    "description": "In BI Analyst work, Part-to-Whole (Bar, Waterfall vs Donut) is a key part of Visual Perception & UX Principles. Study how Part-to-Whole (Bar, Waterfall vs Donut) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "distribution-histograms-boxplots": {
+    "description": "In BI Analyst work, Distribution (Histograms, Boxplots) is a key part of Visual Perception & UX Principles. Study how Distribution (Histograms, Boxplots) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "correlation-scatter-plots-heatmaps": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "geospatial-choropleth-maps": {
+    "description": "In BI Analyst work, Geospatial & Choropleth Maps is a key part of Visual Perception & UX Principles. Study how Geospatial & Choropleth Maps fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "executive-storytelling-interactivity": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-storytelling": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "executive-summary-first-what-why-next": {
+    "description": "In BI Analyst work, Executive Summary First (What, Why, Next) is a key part of Executive Storytelling & Interactivity. Study how Executive Summary First (What, Why, Next) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "contextual-benchmarking-targets": {
+    "description": "In BI Analyst work, Contextual Benchmarking & Targets is a key part of Executive Storytelling & Interactivity. Study how Contextual Benchmarking & Targets fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "annotating-anomalies-inflection-points": {
+    "description": "In BI Analyst work, Annotating Anomalies & Inflection Points is a key part of Executive Storytelling & Interactivity. Study how Annotating Anomalies & Inflection Points fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "action-oriented-insights-over-raw-metrics": {
+    "description": "In BI Analyst work, Action-Oriented Insights over Raw Metrics is a key part of Executive Storytelling & Interactivity. Study how Action-Oriented Insights over Raw Metrics fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "interactive-experience": {
+    "description": "In BI Analyst work, Interactive Experience is a key part of Executive Storytelling & Interactivity. Study how Interactive Experience fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "drill-down-drill-through-hierarchies": {
+    "description": "In BI Analyst work, Drill-Down & Drill-Through Hierarchies is a key part of Executive Storytelling & Interactivity. Study how Drill-Down & Drill-Through Hierarchies fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "cross-filtering-dynamic-highlighting": {
+    "description": "In BI Analyst work, Cross-Filtering & Dynamic Highlighting is a key part of Executive Storytelling & Interactivity. Study how Cross-Filtering & Dynamic Highlighting fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "dynamic-parameters-scenario-modeling": {
+    "description": "In BI Analyst work, Dynamic Parameters & Scenario Modeling is a key part of Executive Storytelling & Interactivity. Study how Dynamic Parameters & Scenario Modeling fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "automated-anomaly-alerts-push-reports": {
+    "description": "In BI Analyst work, Automated Anomaly Alerts & Push Reports is a key part of Executive Storytelling & Interactivity. Study how Automated Anomaly Alerts & Push Reports fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "mobile-responsive-layouts": {
+    "description": "In BI Analyst work, Mobile Responsive Layouts is a key part of Executive Storytelling & Interactivity. Study how Mobile Responsive Layouts fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "kpi-frameworks-metrics-trees": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "kpi-frameworks": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "north-star-metric-selection": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "okr-alignment-objectives-key-results": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "leading-vs-lagging-indicators": {
+    "description": "In BI Analyst work, Leading vs Lagging Indicators is a key part of KPI Frameworks & Metrics Trees. Study how Leading vs Lagging Indicators fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "metric-decomposition-trees": {
+    "description": "In BI Analyst work, Metric Decomposition Trees is a key part of KPI Frameworks & Metrics Trees. Study how Metric Decomposition Trees fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "core-business-metrics": {
+    "description": "In BI Analyst work, Core Business Metrics is a key part of KPI Frameworks & Metrics Trees. Study how Core Business Metrics fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "revenue-metrics-arr-mrr-gmv-arpu": {
+    "description": "In BI Analyst work, Revenue Metrics (ARR, MRR, GMV, ARPU) is a key part of KPI Frameworks & Metrics Trees. Study how Revenue Metrics (ARR, MRR, GMV, ARPU) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "growth-acquisition-cac-payback-roi": {
+    "description": "In BI Analyst work, Growth & Acquisition (CAC, Payback, ROI) is a key part of KPI Frameworks & Metrics Trees. Study how Growth & Acquisition (CAC, Payback, ROI) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "engagement-retention-dau-mau-churn-nrr": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "operational-efficiency-fulfillment-sla-csat": {
+    "description": "In BI Analyst work, Operational Efficiency (Fulfillment SLA, CSAT) is a key part of KPI Frameworks & Metrics Trees. Study how Operational Efficiency (Fulfillment SLA, CSAT) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "data-governance-quality-management": {
+    "description": "In BI Analyst work, Data Governance & Quality Management is a key part of Metrics Definition & Data Governance. Study how Data Governance & Quality Management fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "governance-catalogs": {
+    "description": "In BI Analyst work, Governance & Catalogs is a key part of Data Governance & Quality Management. Study how Governance & Catalogs fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "centralized-data-dictionaries": {
+    "description": "In BI Analyst work, Centralized Data Dictionaries is a key part of Data Governance & Quality Management. Study how Centralized Data Dictionaries fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "enterprise-data-catalogs-atlan-alation": {
+    "description": "In BI Analyst work, Enterprise Data Catalogs (Atlan, Alation) is a key part of Data Governance & Quality Management. Study how Enterprise Data Catalogs (Atlan, Alation) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "automated-data-observability-monte-carlo": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "data-quality-sla-monitoring": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "security-operations": {
+    "description": "In BI Analyst work, Security & Operations is a key part of Data Governance & Quality Management. Study how Security & Operations fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "role-based-access-control-rbac": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "row-level-security-rls-implementation": {
+    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "course",
+        "title": "PostgreSQL Tutorial (Free)",
+        "url": "https://www.postgresqltutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "pii-masking-compliance-gdpr-ccpa-hipaa": {
+    "description": "In BI Analyst work, PII Masking & Compliance (GDPR, CCPA, HIPAA) is a key part of Data Governance & Quality Management. Study how PII Masking & Compliance (GDPR, CCPA, HIPAA) fits into modeling trustworthy business metrics, self-service semantic layers, and decision-ready executive dashboards, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI & Data Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering Guides",
+        "url": "https://docs.getdbt.com/guides"
+      }
+    ]
+  },
+  "version-control-with-git-for-bi-models": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "ci-cd-deployment-pipelines-for-bi-artifacts": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,687 @@
+{
+  "r-environment-basic-types": {
+    "description": "Within R Programming, R Environment & Basic Types belongs to the R Syntax & Data Structures area. Learn how R Environment & Basic Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "core-syntax": {
+    "description": "Within R Programming, Core Syntax belongs to the R Environment & Basic Types area. Learn how Core Syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "rstudio-posit-ide-setup": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "variables-assignment-and": {
+    "description": "Within R Programming, Variables & Assignment (<- and =) belongs to the R Environment & Basic Types area. Learn how Variables & Assignment (<- and =) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "atomic-data-types-numeric-character-logical-factor": {
+    "description": "Within R Programming, Atomic Data Types (numeric, character, logical, factor) belongs to the R Environment & Basic Types area. Learn how Atomic Data Types (numeric, character, logical, factor) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "atomic-vectors-vectorized-operations": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "matrices-arrays-2d-and-multi-dimensional": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "lists-heterogeneous-collections": {
+    "description": "Within R Programming, Lists & Heterogeneous Collections belongs to the R Environment & Basic Types area. Learn how Lists & Heterogeneous Collections works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "data-frames-tibbles": {
+    "description": "Within R Programming, Data Frames & Tibbles belongs to the R Environment & Basic Types area. Learn how Data Frames & Tibbles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "functions-flow-control": {
+    "description": "Within R Programming, Functions & Flow Control belongs to the Control Flow & Functional Programming area. Learn how Functions & Flow Control works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "conditionals-if-else-ifelse-switch": {
+    "description": "Within R Programming, Conditionals (if, else, ifelse, switch) belongs to the Functions & Flow Control area. Learn how Conditionals (if, else, ifelse, switch) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "loops-for-while-repeat-break-next": {
+    "description": "Within R Programming, Loops (for, while, repeat, break, next) belongs to the Functions & Flow Control area. Learn how Loops (for, while, repeat, break, next) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "writing-custom-functions-return-values": {
+    "description": "Within R Programming, Writing Custom Functions & Return Values belongs to the Functions & Flow Control area. Learn how Writing Custom Functions & Return Values works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "the-apply-family-apply-lapply-sapply-vapply": {
+    "description": "Within R Programming, The Apply Family (apply, lapply, sapply, vapply) belongs to the Functions & Flow Control area. Learn how The Apply Family (apply, lapply, sapply, vapply) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "functional-programming-with-purrr-map-pmap-keep": {
+    "description": "Within R Programming, Functional Programming with purrr (map, pmap, keep) belongs to the Functions & Flow Control area. Learn how Functional Programming with purrr (map, pmap, keep) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "scoping-rules-environments": {
+    "description": "Within R Programming, Scoping Rules & Environments belongs to the Functions & Flow Control area. Learn how Scoping Rules & Environments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "data-wrangling-with-dplyr-tidyr": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "core-dplyr": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "the-pipe-operator-and": {
+    "description": "Within R Programming, The Pipe Operator (|> and %>%) belongs to the Data Wrangling with dplyr & tidyr area. Learn how The Pipe Operator (|> and %>%) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "dplyr-select-filter-arrange": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "dplyr-mutate-summarize-group-by": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "tidyr-pivot-longer-pivot-wider": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "handling-missing-values-na-complete-cases-na-omit": {
+    "description": "Within R Programming, Handling Missing Values (NA, complete.cases, na.omit) belongs to the Data Wrangling with dplyr & tidyr area. Learn how Handling Missing Values (NA, complete.cases, na.omit) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "joining-data-frames-inner-join-left-join-full-join": {
+    "description": "Within R Programming, Joining Data Frames (inner_join, left_join, full_join) belongs to the Data Wrangling with dplyr & tidyr area. Learn how Joining Data Frames (inner_join, left_join, full_join) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "data-import-with-readr-readxl-and-data-table": {
+    "description": "Within R Programming, Data Import with readr, readxl, and data.table belongs to the Data Wrangling with dplyr & tidyr area. Learn how Data Import with readr, readxl, and data.table works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "grammar-of-graphics-plotting": {
+    "description": "Within R Programming, Grammar of Graphics & Plotting belongs to the Data Visualization with ggplot2 area. Learn how Grammar of Graphics & Plotting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "ggplot2-core": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "aesthetic-mapping-aes-x-y-color-size": {
+    "description": "Within R Programming, Aesthetic Mapping (aes(x, y, color, size)) belongs to the Grammar of Graphics & Plotting area. Learn how Aesthetic Mapping (aes(x, y, color, size)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "geometric-objects-geom-point-geom-line-geom-col": {
+    "description": "Within R Programming, Geometric Objects (geom_point, geom_line, geom_col) belongs to the Grammar of Graphics & Plotting area. Learn how Geometric Objects (geom_point, geom_line, geom_col) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "distributions-geom-histogram-geom-density-geom-boxplot": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "faceting-facet-wrap-facet-grid": {
+    "description": "Within R Programming, Faceting (facet_wrap, facet_grid) belongs to the Grammar of Graphics & Plotting area. Learn how Faceting (facet_wrap, facet_grid) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "coordinate-systems-scales-scale-color-viridis-coord-flip": {
+    "description": "Within R Programming, Coordinate Systems & Scales (scale_color_viridis, coord_flip) belongs to the Grammar of Graphics & Plotting area. Learn how Coordinate Systems & Scales (scale_color_viridis, coord_flip) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "themes-publication-ready-styling-theme-minimal-cowplot": {
+    "description": "Within R Programming, Themes & Publication Ready Styling (theme_minimal, cowplot) belongs to the Grammar of Graphics & Plotting area. Learn how Themes & Publication Ready Styling (theme_minimal, cowplot) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "interactive-visualizations-with-plotly-in-r": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "statistical-analysis-modeling": {
+    "description": "Within R Programming, Statistical Analysis & Modeling belongs to the Statistical Modeling & Reporting area. Learn how Statistical Analysis & Modeling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "statistical-inference": {
+    "description": "Within R Programming, Statistical Inference belongs to the Statistical Analysis & Modeling area. Learn how Statistical Inference works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "summary-statistics-probability-distributions-rnorm-dnorm": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "hypothesis-testing-t-test-wilcox-test-chisq-test-cor-test": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "linear-regression-lm-summary-predict": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "logistic-regression-glm-glm-with-binomial-family": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "reproducible-research-with-quarto-r-markdown": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "building-interactive-web-apps-with-shiny": {
+    "description": "R is a statistical computing language prized for exploratory analysis, reproducible research, and publication-quality graphics—centered around the tidyverse (`dplyr`, `tidyr`, `ggplot2`) and Quarto/RMarkdown.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  },
+  "package-development-devtools-in-r": {
+    "description": "Within R Programming, Package Development & devtools in R belongs to the Statistical Analysis & Modeling area. Learn how Package Development & devtools in R works in practice, when to apply it, and the edge cases or trade-offs to watch for in real R Programming projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "R for Data Science (Free Online Book)",
+        "url": "https://r4ds.hadley.nz/"
+      },
+      {
+        "kind": "official",
+        "title": "The R Project — Official Manuals",
+        "url": "https://cran.r-project.org/manuals.html"
+      }
+    ]
+  }
+}

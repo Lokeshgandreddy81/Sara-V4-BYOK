@@ -1,0 +1,4087 @@
+{
+  "pick-a-language": {
+    "description": "In DevOps Engineer work, Pick a Language is a key part of Programming Language. Study how Pick a Language fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "basic-syntax-data-structures": {
+    "description": "In DevOps Engineer work, Basic Syntax & Data Structures is a key part of Pick a Language. Study how Basic Syntax & Data Structures fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "oop-functional-concepts": {
+    "description": "In DevOps Engineer work, OOP & Functional Concepts is a key part of Pick a Language. Study how OOP & Functional Concepts fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "cli-tools-scripting": {
+    "description": "In DevOps Engineer work, CLI Tools & Scripting is a key part of Pick a Language. Study how CLI Tools & Scripting fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "libraries-requests-click-boto3": {
+    "description": "In DevOps Engineer work, Libraries: Requests, Click, Boto3 is a key part of Pick a Language. Study how Libraries: Requests, Click, Boto3 fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "In DevOps Engineer work, Ruby is a key part of Pick a Language. Study how Ruby fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Rust Roadmap",
+        "roadmapId": "skill-rust"
+      },
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Go Roadmap",
+        "roadmapId": "skill-go"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "syntax-types-interfaces": {
+    "description": "In DevOps Engineer work, Syntax, Types & Interfaces is a key part of Pick a Language. Study how Syntax, Types & Interfaces fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "concurrency-goroutines-channels": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "standard-library-net-http-os": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "building-cli-utilities-operators": {
+    "description": "In DevOps Engineer work, Building CLI Utilities & Operators is a key part of Pick a Language. Study how Building CLI Utilities & Operators fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "node-js": {
+    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Node.js Roadmap",
+        "roadmapId": "skill-nodejs"
+      },
+      {
+        "kind": "official",
+        "title": "Node.js Official Learn Guides",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "docs",
+        "title": "Fastify Official Documentation",
+        "url": "https://fastify.dev/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Express.js Guide",
+        "url": "https://expressjs.com/en/guide/routing.html"
+      }
+    ]
+  },
+  "c-c": {
+    "description": "In DevOps Engineer work, C / C++ is a key part of Pick a Language. Study how C / C++ fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated C++ Roadmap",
+        "roadmapId": "skill-cpp"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "understand-os-concepts": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "process-management": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "threads-and-concurrency": {
+    "description": "In DevOps Engineer work, Threads and Concurrency is a key part of Understand OS Concepts. Study how Threads and Concurrency fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "sockets-ipc": {
+    "description": "In DevOps Engineer work, Sockets & IPC is a key part of Understand OS Concepts. Study how Sockets & IPC fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "posix-standards": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "memory-storage-management": {
+    "description": "In DevOps Engineer work, Memory & Storage Management is a key part of Understand OS Concepts. Study how Memory & Storage Management fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "file-systems-permissions": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "i-o-management": {
+    "description": "In DevOps Engineer work, I/O Management is a key part of Understand OS Concepts. Study how I/O Management fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "virtualization-fundamentals": {
+    "description": "In DevOps Engineer work, Virtualization Fundamentals is a key part of Understand OS Concepts. Study how Virtualization Fundamentals fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "managing-servers-linux": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Linux Roadmap",
+        "roadmapId": "skill-linux"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "linux-distributions": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "ubuntu": {
+    "description": "In DevOps Engineer work, Ubuntu is a key part of Managing Servers & Linux. Study how Ubuntu fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "debian": {
+    "description": "In DevOps Engineer work, Debian is a key part of Managing Servers & Linux. Study how Debian fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "alpine-linux": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "rhel-rocky-linux": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "unix-freebsd-openbsd": {
+    "description": "In DevOps Engineer work, Unix: FreeBSD & OpenBSD is a key part of Managing Servers & Linux. Study how Unix: FreeBSD & OpenBSD fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "windows-server-powershell": {
+    "description": "In DevOps Engineer work, Windows Server & PowerShell is a key part of Managing Servers & Linux. Study how Windows Server & PowerShell fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "bash-terminal-mastery": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Shell / Bash Roadmap",
+        "roadmapId": "skill-shell"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "shell-scripting-fundamentals": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "text-tools-sed-awk-grep-cut": {
+    "description": "In DevOps Engineer work, Text Tools: sed, awk, grep, cut is a key part of Managing Servers & Linux. Study how Text Tools: sed, awk, grep, cut fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "cli-tools-curl-jq-find-xargs-tmux": {
+    "description": "In DevOps Engineer work, CLI Tools: curl, jq, find, xargs, tmux is a key part of Managing Servers & Linux. Study how CLI Tools: curl, jq, find, xargs, tmux fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "compiling-from-source-gcc-make": {
+    "description": "In DevOps Engineer work, Compiling from Source: gcc, make is a key part of Managing Servers & Linux. Study how Compiling from Source: gcc, make fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "system-performance-diagnostics": {
+    "description": "In DevOps Engineer work, System Performance & Diagnostics is a key part of Managing Servers & Linux. Study how System Performance & Diagnostics fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "top-htop-vmstat-iostat": {
+    "description": "In DevOps Engineer work, top, htop, vmstat, iostat is a key part of Managing Servers & Linux. Study how top, htop, vmstat, iostat fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "netstat-ss-lsof-strace-free-df": {
+    "description": "In DevOps Engineer work, netstat, ss, lsof, strace, free, df is a key part of Managing Servers & Linux. Study how netstat, ss, lsof, strace, free, df fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "networking-security-protocols": {
+    "description": "In DevOps Engineer work, Networking & Security Protocols is a key part of Networking, Security & Web Servers. Study how Networking & Security Protocols fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "core-protocols": {
+    "description": "In DevOps Engineer work, Core Protocols is a key part of Networking & Security Protocols. Study how Core Protocols fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "osi-tcp-ip-4-layer-models": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "dns-domain-resolution": {
+    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "kind": "article",
+        "title": "MDN — What is a Domain Name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "article",
+        "title": "How DNS Works (Visual Walkthrough)",
+        "url": "https://howdns.works/"
+      }
+    ]
+  },
+  "http-https-http-2-http-3": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "websockets": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "ssl-tls-certificates": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "security-access-control": {
+    "description": "In DevOps Engineer work, Security & Access Control is a key part of Networking & Security Protocols. Study how Security & Access Control fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "ssh-key-pairs-bastion-hosts": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "firewalls-iptables-ufw-nftables": {
+    "description": "Cybersecurity engineering spans prevention, detection, offensive testing, and incident response. Grounding operations in threat modeling, least-privilege IAM, MITRE ATT&CK detections, and NIST SP 800-61 playbooks turns reactive firefighting into resilient defense.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MITRE ATT&CK Knowledge Base",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "kind": "official",
+        "title": "NIST Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "ip-addressing-subnets-cidr-nat": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "reverse-proxy-forward-proxy": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "web-proxy-servers": {
+    "description": "In DevOps Engineer work, Web & Proxy Servers is a key part of Networking, Security & Web Servers. Study how Web & Proxy Servers fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "nginx": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "apache": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "caddy": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "haproxy": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "traefik": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "envoy": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "version-control-systems": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "git-essentials": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "branching-strategies-trunk-based-gitflow": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "rebasing-merging-cherry-picking": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "commit-hygiene-semantic-commits": {
+    "description": "In DevOps Engineer work, Commit Hygiene & Semantic Commits is a key part of Version Control Systems. Study how Commit Hygiene & Semantic Commits fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "signed-commits-gpg": {
+    "description": "In DevOps Engineer work, Signed Commits (GPG) is a key part of Version Control Systems. Study how Signed Commits (GPG) fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "vcs-hosting-platforms": {
+    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — Publishing Your Website & Hosting Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is a CDN?",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      }
+    ]
+  },
+  "github": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "bitbucket": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "containers": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Docker Roadmap",
+        "roadmapId": "skill-docker"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "dockerfile-best-practices": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "multi-stage-builds": {
+    "description": "In DevOps Engineer work, Multi-Stage Builds is a key part of Containers. Study how Multi-Stage Builds fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "docker-compose": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "docker-networking-volumes": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "distroless-minimal-images": {
+    "description": "In DevOps Engineer work, Distroless & Minimal Images is a key part of Containers. Study how Distroless & Minimal Images fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "container-runtimes": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "containerd": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "podman": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "cri-o": {
+    "description": "In DevOps Engineer work, CRI-O is a key part of Containers. Study how CRI-O fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "lxc-lxd": {
+    "description": "In DevOps Engineer work, LXC / LXD is a key part of Containers. Study how LXC / LXD fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "configuration-management": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "ansible": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "playbooks-tasks": {
+    "description": "In DevOps Engineer work, Playbooks & Tasks is a key part of Configuration Management. Study how Playbooks & Tasks fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "roles-collections": {
+    "description": "In DevOps Engineer work, Roles & Collections is a key part of Configuration Management. Study how Roles & Collections fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "inventory-management": {
+    "description": "In DevOps Engineer work, Inventory Management is a key part of Configuration Management. Study how Inventory Management fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "ansible-vault-for-secrets": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "idempotency-best-practices": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "puppet": {
+    "description": "In DevOps Engineer work, Puppet is a key part of Configuration Management. Study how Puppet fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "chef": {
+    "description": "In DevOps Engineer work, Chef is a key part of Configuration Management. Study how Chef fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "saltstack": {
+    "description": "In DevOps Engineer work, SaltStack is a key part of Configuration Management. Study how SaltStack fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "infrastructure-as-code-iac": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "terraform": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Terraform Roadmap",
+        "roadmapId": "skill-terraform"
+      },
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "state-management-remote-backends": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "modules-reusability": {
+    "description": "In DevOps Engineer work, Modules & Reusability is a key part of Infrastructure as Code (IaC). Study how Modules & Reusability fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "workspaces-environments": {
+    "description": "In DevOps Engineer work, Workspaces & Environments is a key part of Infrastructure as Code (IaC). Study how Workspaces & Environments fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "providers-resources": {
+    "description": "In DevOps Engineer work, Providers & Resources is a key part of Infrastructure as Code (IaC). Study how Providers & Resources fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "opentofu": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "pulumi": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "cloud-native-iac": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "aws-cloudformation-aws-cdk": {
+    "description": "Infrastructure as Code (IaC) defines networks, compute, databases, and IAM policies in version-controlled declarative files rather than manual clicks. Remote state locking, reusable modules, and CI plan/apply reviews prevent drift and outages.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Terraform Official Tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      },
+      {
+        "kind": "docs",
+        "title": "Ansible Official Documentation",
+        "url": "https://docs.ansible.com/"
+      }
+    ]
+  },
+  "azure-bicep-arm-templates": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "google-cloud-deployment-manager": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "continuous-integration-delivery": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "ci-cd-platforms": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "github-actions": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "gitlab-ci": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "jenkins": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "circleci": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "argo-workflows": {
+    "description": "In DevOps Engineer work, Argo Workflows is a key part of Continuous Integration & Delivery. Study how Argo Workflows fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "pipeline-capabilities-artifacts": {
+    "description": "In DevOps Engineer work, Pipeline Capabilities & Artifacts is a key part of Continuous Integration & Delivery. Study how Pipeline Capabilities & Artifacts fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "automated-testing-linting": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "ephemeral-runners-caching": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "artifact-repositories-nexus-artifactory": {
+    "description": "In DevOps Engineer work, Artifact Repositories: Nexus, Artifactory is a key part of Continuous Integration & Delivery. Study how Artifact Repositories: Nexus, Artifactory fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "container-registries-ghcr-ecr-gar-docker-hub": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "container-orchestration": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "kubernetes-architecture-workloads": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Kubernetes Roadmap",
+        "roadmapId": "skill-kubernetes"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "pods-deployments-replicasets": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "services-ingress-controllers": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "configmaps-secrets": {
+    "description": "In DevOps Engineer work, ConfigMaps & Secrets is a key part of Container Orchestration. Study how ConfigMaps & Secrets fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "persistentvolumes-pvcs": {
+    "description": "In DevOps Engineer work, PersistentVolumes & PVCs is a key part of Container Orchestration. Study how PersistentVolumes & PVCs fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "namespaces-rbac-serviceaccounts": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "horizontal-pod-autoscaling-hpa": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "helm-charts-packaging": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "chart-templates-values": {
+    "description": "In DevOps Engineer work, Chart Templates & Values is a key part of Container Orchestration. Study how Chart Templates & Values fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "helm-repositories-dependencies": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "kustomize": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "managed-k8s-aws-eks-google-gke-azure-aks": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "local-clusters-k3s-kind-minikube": {
+    "description": "In DevOps Engineer work, Local Clusters: k3s, Kind, Minikube is a key part of Container Orchestration. Study how Local Clusters: k3s, Kind, Minikube fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "hashicorp-nomad": {
+    "description": "In DevOps Engineer work, HashiCorp Nomad is a key part of Container Orchestration. Study how HashiCorp Nomad fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "gitops-delivery-strategies": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "gitops-engines": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "argocd": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "flux-cd": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "progressive-delivery": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "blue-green-deployments": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "canary-deployments": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "flagger-argo-rollouts": {
+    "description": "In DevOps Engineer work, Flagger & Argo Rollouts is a key part of GitOps & Delivery Strategies. Study how Flagger & Argo Rollouts fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "feature-flags-rollbacks": {
+    "description": "In DevOps Engineer work, Feature Flags & Rollbacks is a key part of GitOps & Delivery Strategies. Study how Feature Flags & Rollbacks fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "service-mesh": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "service-mesh-engines": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "istio": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "linkerd": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "data-plane-architecture": {
+    "description": "In DevOps Engineer work, Data Plane & Architecture is a key part of Service Mesh. Study how Data Plane & Architecture fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "envoy-proxy": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "consul-connect": {
+    "description": "In DevOps Engineer work, Consul Connect is a key part of Service Mesh. Study how Consul Connect fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "capabilities-mtls-traffic-routing-circuit-breaking": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "cloud-providers": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "amazon-web-services-aws": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated AWS Roadmap",
+        "roadmapId": "skill-aws"
+      },
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "iam-roles-policies-least-privilege": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "compute-ec2-lambda-ecs-eks": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "storage-s3-ebs-efs": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "networking-vpc-subnets-route-53-alb": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "database-rds-aurora-dynamodb": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "google-cloud-platform-gcp": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "microsoft-azure": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "cloud-architecture-reliability": {
+    "description": "In DevOps Engineer work, Cloud Architecture & Reliability is a key part of Cloud Providers. Study how Cloud Architecture & Reliability fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "high-availability-multi-az": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "disaster-recovery-rpo-rto": {
+    "description": "In DevOps Engineer work, Disaster Recovery: RPO & RTO is a key part of Cloud Providers. Study how Disaster Recovery: RPO & RTO fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "cloud-cost-optimization-finops": {
+    "description": "In DevOps Engineer work, Cloud Cost Optimization (FinOps) is a key part of Cloud Providers. Study how Cloud Cost Optimization (FinOps) fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "serverless-patterns": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "alternative-cloud-digitalocean-hetzner-linode": {
+    "description": "In DevOps Engineer work, Alternative Cloud: DigitalOcean, Hetzner, Linode is a key part of Cloud Providers. Study how Alternative Cloud: DigitalOcean, Hetzner, Linode fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "observability-monitoring": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "prometheus": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "promql-metric-types": {
+    "description": "In DevOps Engineer work, PromQL & Metric Types is a key part of Observability & Monitoring. Study how PromQL & Metric Types fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "alertmanager-routing": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "exporters-node-exporter-kube-state-metrics": {
+    "description": "In DevOps Engineer work, Exporters: Node Exporter, kube-state-metrics is a key part of Observability & Monitoring. Study how Exporters: Node Exporter, kube-state-metrics fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "grafana-dashboards": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "datadog": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "zabbix-nagios": {
+    "description": "In DevOps Engineer work, Zabbix / Nagios is a key part of Observability & Monitoring. Study how Zabbix / Nagios fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "distributed-tracing-apm": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "opentelemetry": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "jaeger": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "zipkin": {
+    "description": "In DevOps Engineer work, Zipkin is a key part of Observability & Monitoring. Study how Zipkin fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "elastic-stack-elk-efk": {
+    "description": "In DevOps Engineer work, Elastic Stack (ELK / EFK) is a key part of Observability & Monitoring. Study how Elastic Stack (ELK / EFK) fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "elasticsearch-opensearch": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Elasticsearch Roadmap",
+        "roadmapId": "skill-elasticsearch"
+      },
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "logstash-fluent-bit-fluentd": {
+    "description": "In DevOps Engineer work, Logstash / Fluent Bit / Fluentd is a key part of Observability & Monitoring. Study how Logstash / Fluent Bit / Fluentd fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "kibana": {
+    "description": "In DevOps Engineer work, Kibana is a key part of Observability & Monitoring. Study how Kibana fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "grafana-loki": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "vector": {
+    "description": "In DevOps Engineer work, Vector is a key part of Observability & Monitoring. Study how Vector fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "cloud-native-logs-cloudwatch-google-cloud-logging": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "devsecops-secrets-management": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "secrets-management": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "hashicorp-vault": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "cloud-secret-managers-aws-azure-gcp": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "sops-secrets-operations": {
+    "description": "In DevOps Engineer work, SOPS (Secrets OPerationS) is a key part of DevSecOps & Secrets Management. Study how SOPS (Secrets OPerationS) fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "sealed-secrets-external-secrets-operator": {
+    "description": "In DevOps Engineer work, Sealed Secrets & External Secrets Operator is a key part of DevSecOps & Secrets Management. Study how Sealed Secrets & External Secrets Operator fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "security-scanning-policy": {
+    "description": "In DevOps Engineer work, Security Scanning & Policy is a key part of DevSecOps & Secrets Management. Study how Security Scanning & Policy fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "container-security-trivy-grype": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "static-code-sast-sonarqube-semgrep": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "dependency-sca-snyk-owasp-dependency-check": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "policy-as-code-open-policy-agent-opa-kyverno": {
+    "description": "In DevOps Engineer work, Policy as Code: Open Policy Agent (OPA) & Kyverno is a key part of DevSecOps & Secrets Management. Study how Policy as Code: Open Policy Agent (OPA) & Kyverno fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      }
+    ]
+  },
+  "chaos-engineering-reliability": {
+    "description": "In DevOps Engineer work, Chaos Engineering & Reliability is a key part of Security, Secrets & Chaos Engineering. Study how Chaos Engineering & Reliability fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "chaos-mesh": {
+    "description": "In DevOps Engineer work, Chaos Mesh is a key part of Chaos Engineering & Reliability. Study how Chaos Mesh fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "litmuschaos": {
+    "description": "In DevOps Engineer work, LitmusChaos is a key part of Chaos Engineering & Reliability. Study how LitmusChaos fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "gremlin": {
+    "description": "In DevOps Engineer work, Gremlin is a key part of Chaos Engineering & Reliability. Study how Gremlin fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "fault-injection-testing-gamedays": {
+    "description": "In DevOps Engineer work, Fault Injection Testing & GameDays is a key part of Chaos Engineering & Reliability. Study how Fault Injection Testing & GameDays fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "chaos-monkey": {
+    "description": "In DevOps Engineer work, Chaos Monkey is a key part of Chaos Engineering & Reliability. Study how Chaos Monkey fits into automating reproducible infrastructure, safe delivery pipelines, and observable production operations, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Production Engineering (Free)",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "kind": "docs",
+        "title": "CNCF Cloud Native Learning Resources",
+        "url": "https://www.cncf.io/learn/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2567 @@
+{
+  "terminal-basics-shell-types": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "shell-flavors-environments": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "terminal-emulator-vs-shell": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "bourne-shell-sh-standard": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "bourne-again-shell-bash": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "z-shell-zsh-modern-shells": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "configuration-profiles": {
+    "description": "Within Shell / Bash, Configuration & Profiles belongs to the Terminal Basics & Shell Types area. Learn how Configuration & Profiles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "startup-files-bashrc-bash-profile": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "login-vs-non-login-shells": {
+    "description": "Within Shell / Bash, Login vs Non-Login Shells belongs to the Terminal Basics & Shell Types area. Learn how Login vs Non-Login Shells works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "interactive-vs-non-interactive-shells": {
+    "description": "Within Shell / Bash, Interactive vs Non-Interactive Shells belongs to the Terminal Basics & Shell Types area. Learn how Interactive vs Non-Interactive Shells works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "prompt-customization-ps1-starship": {
+    "description": "Within Shell / Bash, Prompt Customization (PS1, starship) belongs to the Terminal Basics & Shell Types area. Learn how Prompt Customization (PS1, starship) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "navigation-file-operations": {
+    "description": "Within Shell / Bash, Navigation & File Operations belongs to the Shell Fundamentals & Terminal Essentials area. Learn how Navigation & File Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "directory-navigation": {
+    "description": "Within Shell / Bash, Directory Navigation belongs to the Navigation & File Operations area. Learn how Directory Navigation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "pwd-cd-pushd-popd": {
+    "description": "Within Shell / Bash, pwd, cd & pushd / popd belongs to the Navigation & File Operations area. Learn how pwd, cd & pushd / popd works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "ls-la-hidden-files-detailed-listing": {
+    "description": "Within Shell / Bash, ls -la (Hidden files & detailed listing) belongs to the Navigation & File Operations area. Learn how ls -la (Hidden files & detailed listing) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "absolute-vs-relative-paths": {
+    "description": "Within Shell / Bash, Absolute vs Relative Paths belongs to the Navigation & File Operations area. Learn how Absolute vs Relative Paths works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "wildcards-globbing-a-z": {
+    "description": "Within Shell / Bash, Wildcards & Globbing (*, ?, [a-z]) belongs to the Navigation & File Operations area. Learn how Wildcards & Globbing (*, ?, [a-z]) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "file-operations-permissions": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "mkdir-p-touch": {
+    "description": "Within Shell / Bash, mkdir -p & touch belongs to the Navigation & File Operations area. Learn how mkdir -p & touch works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "cp-r-mv-rm-rf": {
+    "description": "Within Shell / Bash, cp -r, mv & rm -rf belongs to the Navigation & File Operations area. Learn how cp -r, mv & rm -rf works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "chmod-octal-symbolic-permissions": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "chown-chgrp-ownership": {
+    "description": "Within Shell / Bash, chown & chgrp ownership belongs to the Navigation & File Operations area. Learn how chown & chgrp ownership works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "standard-streams-redirection": {
+    "description": "Within Shell / Bash, Standard Streams & Redirection belongs to the Streams, Redirection & Pipes area. Learn how Standard Streams & Redirection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "i-o-redirection": {
+    "description": "Within Shell / Bash, I/O Redirection belongs to the Standard Streams & Redirection area. Learn how I/O Redirection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "file-descriptors-stdin-0-stdout-1-stderr-2": {
+    "description": "Within Shell / Bash, File Descriptors: stdin (0), stdout (1), stderr (2) belongs to the Standard Streams & Redirection area. Learn how File Descriptors: stdin (0), stdout (1), stderr (2) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "output-redirection-overwrite-append": {
+    "description": "Within Shell / Bash, Output Redirection (> overwrite, >> append) belongs to the Standard Streams & Redirection area. Learn how Output Redirection (> overwrite, >> append) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "input-redirection-file": {
+    "description": "Within Shell / Bash, Input Redirection (< file) belongs to the Standard Streams & Redirection area. Learn how Input Redirection (< file) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "redirecting-stderr-2-file-2-1": {
+    "description": "Within Shell / Bash, Redirecting stderr (2> file, 2>&1) belongs to the Standard Streams & Redirection area. Learn how Redirecting stderr (2> file, 2>&1) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "advanced-redirection": {
+    "description": "Within Shell / Bash, Advanced Redirection belongs to the Standard Streams & Redirection area. Learn how Advanced Redirection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "discarding-output-to-dev-null": {
+    "description": "Within Shell / Bash, Discarding Output to /dev/null belongs to the Standard Streams & Redirection area. Learn how Discarding Output to /dev/null works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "redirecting-stdout-and-stderr-file": {
+    "description": "Within Shell / Bash, Redirecting stdout and stderr (&> file) belongs to the Standard Streams & Redirection area. Learn how Redirecting stdout and stderr (&> file) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "custom-file-descriptors-exec-3-file": {
+    "description": "Within Shell / Bash, Custom File Descriptors (exec 3< file) belongs to the Standard Streams & Redirection area. Learn how Custom File Descriptors (exec 3< file) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "subshells-redirection-grouping": {
+    "description": "Within Shell / Bash, Subshells & Redirection grouping belongs to the Standard Streams & Redirection area. Learn how Subshells & Redirection grouping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "pipes-splitting-here-documents": {
+    "description": "Within Shell / Bash, Pipes, Splitting & Here-Documents belongs to the Streams, Redirection & Pipes area. Learn how Pipes, Splitting & Here-Documents works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "pipes-tee": {
+    "description": "Within Shell / Bash, Pipes & tee belongs to the Pipes, Splitting & Here-Documents area. Learn how Pipes & tee works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "pipe-operator": {
+    "description": "Within Shell / Bash, Pipe Operator (|) belongs to the Pipes, Splitting & Here-Documents area. Learn how Pipe Operator (|) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "pipeline-flow-buffer-mechanics": {
+    "description": "Within Shell / Bash, Pipeline Flow & Buffer Mechanics belongs to the Pipes, Splitting & Here-Documents area. Learn how Pipeline Flow & Buffer Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "exit-code-in-pipelines-pipestatus": {
+    "description": "Within Shell / Bash, Exit Code in Pipelines (${PIPESTATUS[@]}) belongs to the Pipes, Splitting & Here-Documents area. Learn how Exit Code in Pipelines (${PIPESTATUS[@]}) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "tee-command-duplicate-stream-to-file-stdout": {
+    "description": "Within Shell / Bash, tee Command (Duplicate stream to file & stdout) belongs to the Pipes, Splitting & Here-Documents area. Learn how tee Command (Duplicate stream to file & stdout) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "heredocs-process-substitution": {
+    "description": "Within Shell / Bash, Heredocs & Process Substitution belongs to the Pipes, Splitting & Here-Documents area. Learn how Heredocs & Process Substitution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "here-documents-eof-eof": {
+    "description": "Within Shell / Bash, Here-Documents (<<EOF ... EOF) belongs to the Pipes, Splitting & Here-Documents area. Learn how Here-Documents (<<EOF ... EOF) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "here-strings-data": {
+    "description": "Within Shell / Bash, Here-Strings (<<< \"data\") belongs to the Pipes, Splitting & Here-Documents area. Learn how Here-Strings (<<< \"data\") works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "process-substitution-cmd-and-cmd": {
+    "description": "Within Shell / Bash, Process Substitution (<(cmd) and >(cmd)) belongs to the Pipes, Splitting & Here-Documents area. Learn how Process Substitution (<(cmd) and >(cmd)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "named-pipes-mkfifo": {
+    "description": "Within Shell / Bash, Named Pipes (mkfifo) belongs to the Pipes, Splitting & Here-Documents area. Learn how Named Pipes (mkfifo) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "search-extraction-utilities": {
+    "description": "Within Shell / Bash, Search & Extraction Utilities belongs to the Text Processing Utilities area. Learn how Search & Extraction Utilities works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "grep-pattern-search": {
+    "description": "Within Shell / Bash, grep & Pattern Search belongs to the Search & Extraction Utilities area. Learn how grep & Pattern Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "grep-egrep-fgrep": {
+    "description": "Within Shell / Bash, grep, egrep & fgrep belongs to the Search & Extraction Utilities area. Learn how grep, egrep & fgrep works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "grep-flags-i-v-r-n-e": {
+    "description": "Within Shell / Bash, grep Flags: -i, -v, -r, -n, -E belongs to the Search & Extraction Utilities area. Learn how grep Flags: -i, -v, -r, -n, -E works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "context-flags-a-b-c": {
+    "description": "Within Shell / Bash, Context Flags: -A, -B, -C belongs to the Search & Extraction Utilities area. Learn how Context Flags: -A, -B, -C works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "regular-expressions-in-grep": {
+    "description": "Within Shell / Bash, Regular Expressions in grep belongs to the Search & Extraction Utilities area. Learn how Regular Expressions in grep works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "extraction-inspection": {
+    "description": "Within Shell / Bash, Extraction & Inspection belongs to the Search & Extraction Utilities area. Learn how Extraction & Inspection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "cut-d-delimiter-f-fields": {
+    "description": "Within Shell / Bash, cut (-d delimiter, -f fields) belongs to the Search & Extraction Utilities area. Learn how cut (-d delimiter, -f fields) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "tr-translate-delete-characters": {
+    "description": "Within Shell / Bash, tr (Translate & delete characters) belongs to the Search & Extraction Utilities area. Learn how tr (Translate & delete characters) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "head-tail-n-f-for-live-follow": {
+    "description": "Within Shell / Bash, head & tail (-n, -f for live follow) belongs to the Search & Extraction Utilities area. Learn how head & tail (-n, -f for live follow) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "wc-word-line-and-byte-count": {
+    "description": "Within Shell / Bash, wc (Word, line, and byte count) belongs to the Search & Extraction Utilities area. Learn how wc (Word, line, and byte count) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "stream-editing-with-sed-awk": {
+    "description": "Within Shell / Bash, Stream Editing with sed & awk belongs to the Text Processing Utilities area. Learn how Stream Editing with sed & awk works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "sed-stream-editor": {
+    "description": "Within Shell / Bash, sed Stream Editor belongs to the Stream Editing with sed & awk area. Learn how sed Stream Editor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "sed-substitution-s-pattern-replacement-g": {
+    "description": "Within Shell / Bash, sed Substitution (s/pattern/replacement/g) belongs to the Stream Editing with sed & awk area. Learn how sed Substitution (s/pattern/replacement/g) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "in-place-file-editing-sed-i": {
+    "description": "Within Shell / Bash, In-place File Editing (sed -i) belongs to the Stream Editing with sed & awk area. Learn how In-place File Editing (sed -i) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "address-ranges-line-deletion-pattern-d": {
+    "description": "Within Shell / Bash, Address Ranges & Line Deletion (/pattern/d) belongs to the Stream Editing with sed & awk area. Learn how Address Ranges & Line Deletion (/pattern/d) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "hold-space-pattern-space": {
+    "description": "Within Shell / Bash, Hold Space & Pattern Space belongs to the Stream Editing with sed & awk area. Learn how Hold Space & Pattern Space works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "awk-pattern-scanning-processing": {
+    "description": "Within Shell / Bash, awk Pattern Scanning & Processing belongs to the Stream Editing with sed & awk area. Learn how awk Pattern Scanning & Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "awk-fundamentals-1-2-0": {
+    "description": "Within Shell / Bash, awk Fundamentals ($1, $2, $0) belongs to the Stream Editing with sed & awk area. Learn how awk Fundamentals ($1, $2, $0) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "built-in-variables-nr-nf-fs-ofs": {
+    "description": "Within Shell / Bash, Built-in Variables: NR, NF, FS, OFS belongs to the Stream Editing with sed & awk area. Learn how Built-in Variables: NR, NF, FS, OFS works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "begin-and-end-action-blocks": {
+    "description": "Within Shell / Bash, BEGIN and END Action Blocks belongs to the Stream Editing with sed & awk area. Learn how BEGIN and END Action Blocks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "conditional-formatting-arithmetic-in-awk": {
+    "description": "Within Shell / Bash, Conditional Formatting & Arithmetic in awk belongs to the Stream Editing with sed & awk area. Learn how Conditional Formatting & Arithmetic in awk works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "sorting-uniqueness-batching": {
+    "description": "Within Shell / Bash, Sorting, Uniqueness & Batching belongs to the Text Processing Utilities area. Learn how Sorting, Uniqueness & Batching works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "sorting-de-duplication": {
+    "description": "Within Shell / Bash, Sorting & De-duplication belongs to the Sorting, Uniqueness & Batching area. Learn how Sorting & De-duplication works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "sort-n-numeric-r-reverse-k-column": {
+    "description": "Within Shell / Bash, sort (-n numeric, -r reverse, -k column) belongs to the Sorting, Uniqueness & Batching area. Learn how sort (-n numeric, -r reverse, -k column) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "uniq-c-count-d-duplicates-only": {
+    "description": "Within Shell / Bash, uniq (-c count, -d duplicates only) belongs to the Sorting, Uniqueness & Batching area. Learn how uniq (-c count, -d duplicates only) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "sort-uniq-idiom": {
+    "description": "Within Shell / Bash, sort | uniq Idiom belongs to the Sorting, Uniqueness & Batching area. Learn how sort | uniq Idiom works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "comm-diff-file-comparison": {
+    "description": "Within Shell / Bash, comm & diff file comparison belongs to the Sorting, Uniqueness & Batching area. Learn how comm & diff file comparison works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "xargs-batch-processing": {
+    "description": "Within Shell / Bash, xargs & Batch Processing belongs to the Sorting, Uniqueness & Batching area. Learn how xargs & Batch Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "xargs-command-construction": {
+    "description": "Within Shell / Bash, xargs Command Construction belongs to the Sorting, Uniqueness & Batching area. Learn how xargs Command Construction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "xargs-i-placeholder-replacement": {
+    "description": "Within Shell / Bash, xargs -I {} Placeholder replacement belongs to the Sorting, Uniqueness & Batching area. Learn how xargs -I {} Placeholder replacement works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "xargs-p-parallel-execution": {
+    "description": "Within Shell / Bash, xargs -P Parallel execution belongs to the Sorting, Uniqueness & Batching area. Learn how xargs -P Parallel execution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "find-exec-vs-find-print0-xargs-0": {
+    "description": "Within Shell / Bash, find -exec vs find -print0 | xargs -0 belongs to the Sorting, Uniqueness & Batching area. Learn how find -exec vs find -print0 | xargs -0 works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "script-anatomy-shebang": {
+    "description": "Within Shell / Bash, Script Anatomy & Shebang belongs to the Bash Scripting Fundamentals area. Learn how Script Anatomy & Shebang works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "script-initialization": {
+    "description": "Within Shell / Bash, Script Initialization belongs to the Script Anatomy & Shebang area. Learn how Script Initialization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "usr-bin-env-bash-portable-shebang": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "chmod-x-script-sh-executable-bit": {
+    "description": "Within Shell / Bash, chmod +x script.sh (Executable bit) belongs to the Script Anatomy & Shebang area. Learn how chmod +x script.sh (Executable bit) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "execution-script-sh-vs-source-script-sh": {
+    "description": "Within Shell / Bash, Execution: ./script.sh vs source script.sh belongs to the Script Anatomy & Shebang area. Learn how Execution: ./script.sh vs source script.sh works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "single-line-multi-line-comments": {
+    "description": "Within Shell / Bash, Single-line & Multi-line Comments belongs to the Script Anatomy & Shebang area. Learn how Single-line & Multi-line Comments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "variables-expansions": {
+    "description": "Within Shell / Bash, Variables & Expansions belongs to the Script Anatomy & Shebang area. Learn how Variables & Expansions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "variables-var-value-no-spaces": {
+    "description": "Within Shell / Bash, Variables: var=\"value\" (No spaces!) belongs to the Script Anatomy & Shebang area. Learn how Variables: var=\"value\" (No spaces!) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "quoting-var-double-vs-var-single": {
+    "description": "Within Shell / Bash, Quoting: \"$var\" (double) vs '$var' (single) belongs to the Script Anatomy & Shebang area. Learn how Quoting: \"$var\" (double) vs '$var' (single) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "command-substitution-cmd": {
+    "description": "Within Shell / Bash, Command Substitution $(cmd) belongs to the Script Anatomy & Shebang area. Learn how Command Substitution $(cmd) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "arithmetic-expansion-2-2": {
+    "description": "Within Shell / Bash, Arithmetic Expansion $((2 + 2)) belongs to the Script Anatomy & Shebang area. Learn how Arithmetic Expansion $((2 + 2)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "arguments-exit-codes-testing": {
+    "description": "Within Shell / Bash, Arguments, Exit Codes & Testing belongs to the Bash Scripting Fundamentals area. Learn how Arguments, Exit Codes & Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "arguments-status-codes": {
+    "description": "Within Shell / Bash, Arguments & Status Codes belongs to the Arguments, Exit Codes & Testing area. Learn how Arguments & Status Codes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "positional-parameters-0-1-2": {
+    "description": "Within Shell / Bash, Positional Parameters: $0, $1, $2 belongs to the Arguments, Exit Codes & Testing area. Learn how Positional Parameters: $0, $1, $2 works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "argument-count-pid": {
+    "description": "Within Shell / Bash, $# (Argument count) & $$ (PID) belongs to the Arguments, Exit Codes & Testing area. Learn how $# (Argument count) & $$ (PID) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "preserves-spaces-vs": {
+    "description": "Within Shell / Bash, \"$@\" (Preserves spaces) vs \"$*\" belongs to the Arguments, Exit Codes & Testing area. Learn how \"$@\" (Preserves spaces) vs \"$*\" works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "exit-codes-exit-0-vs-exit-1": {
+    "description": "Within Shell / Bash, Exit Codes: exit 0 vs exit 1, $? belongs to the Arguments, Exit Codes & Testing area. Learn how Exit Codes: exit 0 vs exit 1, $? works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "conditionals-test-operators": {
+    "description": "Within Shell / Bash, Conditionals & Test Operators belongs to the Arguments, Exit Codes & Testing area. Learn how Conditionals & Test Operators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "test-command-test-and": {
+    "description": "Within Shell / Bash, Test Command: test and [ ] belongs to the Arguments, Exit Codes & Testing area. Learn how Test Command: test and [ ] works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "modern-bash-test": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "string-tests-z-empty-n-non-empty": {
+    "description": "Within Shell / Bash, String Tests (-z empty, -n non-empty, ==) belongs to the Arguments, Exit Codes & Testing area. Learn how String Tests (-z empty, -n non-empty, ==) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "numeric-eq-ne-lt-gt-file-f-d-s": {
+    "description": "Within Shell / Bash, Numeric (-eq, -ne, -lt, -gt) & File (-f, -d, -s) belongs to the Arguments, Exit Codes & Testing area. Learn how Numeric (-eq, -ne, -lt, -gt) & File (-f, -d, -s) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "conditional-branching": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "if-else-statements": {
+    "description": "Within Shell / Bash, if-else Statements belongs to the Conditional Branching area. Learn how if-else Statements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "if-then-elif-else-fi": {
+    "description": "Within Shell / Bash, if ... then ... elif ... else ... fi belongs to the Conditional Branching area. Learn how if ... then ... elif ... else ... fi works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "logical-and-or-inside": {
+    "description": "Within Shell / Bash, Logical AND (&&) & OR (||) inside [[ ]] belongs to the Conditional Branching area. Learn how Logical AND (&&) & OR (||) inside [[ ]] works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "short-circuit-evaluation-cmd1-cmd2": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "nested-conditions": {
+    "description": "Within Shell / Bash, Nested Conditions belongs to the Conditional Branching area. Learn how Nested Conditions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "case-getopts": {
+    "description": "Within Shell / Bash, case & getopts belongs to the Conditional Branching area. Learn how case & getopts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "case-in-esac": {
+    "description": "Within Shell / Bash, case ... in ... esac belongs to the Conditional Branching area. Learn how case ... in ... esac works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "pattern-matching-in-case-val1-val2": {
+    "description": "Within Shell / Bash, Pattern Matching in case (val1 | val2) belongs to the Conditional Branching area. Learn how Pattern Matching in case (val1 | val2) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "wildcard-default-case": {
+    "description": "Within Shell / Bash, Wildcard Default Case (*)) belongs to the Conditional Branching area. Learn how Wildcard Default Case (*)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "getopts-for-command-line-flag-parsing": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "loops-iteration": {
+    "description": "Within Shell / Bash, Loops & Iteration belongs to the Control Flow & Iteration area. Learn how Loops & Iteration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "for-loops": {
+    "description": "Within Shell / Bash, for Loops belongs to the Loops & Iteration area. Learn how for Loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "for-item-in-list": {
+    "description": "Within Shell / Bash, for item in \"${list[@]}\" belongs to the Loops & Iteration area. Learn how for item in \"${list[@]}\" works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "for-f-in-txt-glob-loops": {
+    "description": "Within Shell / Bash, for f in *.txt (Glob loops) belongs to the Loops & Iteration area. Learn how for f in *.txt (Glob loops) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "range-brace-expansion-1-10": {
+    "description": "Within Shell / Bash, Range Brace Expansion {1..10} belongs to the Loops & Iteration area. Learn how Range Brace Expansion {1..10} works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "c-style-for-i-0-i-10-i": {
+    "description": "Within Shell / Bash, C-Style for ((i=0; i<10; i++)) belongs to the Loops & Iteration area. Learn how C-Style for ((i=0; i<10; i++)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "while-until-stream-reading": {
+    "description": "Within Shell / Bash, while, until & Stream Reading belongs to the Loops & Iteration area. Learn how while, until & Stream Reading works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "while-condition-do-done": {
+    "description": "Within Shell / Bash, while [[ condition ]]; do ... done belongs to the Loops & Iteration area. Learn how while [[ condition ]]; do ... done works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "reading-file-line-by-line-while-ifs-read-r": {
+    "description": "Within Shell / Bash, Reading File Line-by-Line (while IFS= read -r) belongs to the Loops & Iteration area. Learn how Reading File Line-by-Line (while IFS= read -r) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "until-loops-loop-until-condition-true": {
+    "description": "Within Shell / Bash, until Loops (Loop until condition true) belongs to the Loops & Iteration area. Learn how until Loops (Loop until condition true) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "break-continue-flow-control": {
+    "description": "Within Shell / Bash, break & continue flow control belongs to the Loops & Iteration area. Learn how break & continue flow control works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "function-definitions-scoping": {
+    "description": "Within Shell / Bash, Function Definitions & Scoping belongs to the Functions & Script Architecture area. Learn how Function Definitions & Scoping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "function-mechanics": {
+    "description": "Within Shell / Bash, Function Mechanics belongs to the Function Definitions & Scoping area. Learn how Function Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "my-func-definition": {
+    "description": "Within Shell / Bash, my_func() { ... } Definition belongs to the Function Definitions & Scoping area. Learn how my_func() { ... } Definition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "passing-arguments-to-functions-1-2": {
+    "description": "Within Shell / Bash, Passing Arguments to Functions ($1, $2) belongs to the Function Definitions & Scoping area. Learn how Passing Arguments to Functions ($1, $2) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "function-return-codes-return-0-255": {
+    "description": "Within Shell / Bash, Function Return Codes (return 0..255) belongs to the Function Definitions & Scoping area. Learn how Function Return Codes (return 0..255) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "returning-strings-via-stdout-echo": {
+    "description": "Within Shell / Bash, Returning Strings via stdout echo belongs to the Function Definitions & Scoping area. Learn how Returning Strings via stdout echo works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "local-scope-parameter-expansion": {
+    "description": "Within Shell / Bash, Local Scope & Parameter Expansion belongs to the Function Definitions & Scoping area. Learn how Local Scope & Parameter Expansion works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "local-keyword-prevent-global-contamination": {
+    "description": "Within Shell / Bash, local keyword (Prevent global contamination) belongs to the Function Definitions & Scoping area. Learn how local keyword (Prevent global contamination) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "readonly-variables-constants": {
+    "description": "Within Shell / Bash, readonly Variables & Constants belongs to the Function Definitions & Scoping area. Learn how readonly Variables & Constants works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "variable-default-fallback-var-default": {
+    "description": "Within Shell / Bash, Variable Default Fallback: ${VAR:-default} belongs to the Function Definitions & Scoping area. Learn how Variable Default Fallback: ${VAR:-default} works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "string-manipulation-var-prefix-var-suffix": {
+    "description": "Within Shell / Bash, String Manipulation: ${var#prefix}, ${var%suffix} belongs to the Function Definitions & Scoping area. Learn how String Manipulation: ${var#prefix}, ${var%suffix} works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "strict-mode-resilient-error-handling": {
+    "description": "Within Shell / Bash, Strict Mode & Resilient Error Handling belongs to the Functions & Script Architecture area. Learn how Strict Mode & Resilient Error Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "unofficial-bash-strict-mode": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "strict-mode-set-euo-pipefail": {
+    "description": "Within Shell / Bash, Strict Mode: set -euo pipefail belongs to the Strict Mode & Resilient Error Handling area. Learn how Strict Mode: set -euo pipefail works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "set-e-exit-immediately-on-error": {
+    "description": "Within Shell / Bash, set -e (Exit immediately on error) belongs to the Strict Mode & Resilient Error Handling area. Learn how set -e (Exit immediately on error) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "set-u-treat-unset-variables-as-error": {
+    "description": "Within Shell / Bash, set -u (Treat unset variables as error) belongs to the Strict Mode & Resilient Error Handling area. Learn how set -u (Treat unset variables as error) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "set-o-pipefail-fail-on-pipe-errors": {
+    "description": "Within Shell / Bash, set -o pipefail (Fail on pipe errors) belongs to the Strict Mode & Resilient Error Handling area. Learn how set -o pipefail (Fail on pipe errors) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "traps-cleanup-debugging": {
+    "description": "Within Shell / Bash, Traps, Cleanup & Debugging belongs to the Strict Mode & Resilient Error Handling area. Learn how Traps, Cleanup & Debugging works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "trap-cleanup-exit-err-int": {
+    "description": "Within Shell / Bash, trap 'cleanup' EXIT ERR INT belongs to the Strict Mode & Resilient Error Handling area. Learn how trap 'cleanup' EXIT ERR INT works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "graceful-temp-file-removal-on-exit": {
+    "description": "Within Shell / Bash, Graceful Temp File Removal on Exit belongs to the Strict Mode & Resilient Error Handling area. Learn how Graceful Temp File Removal on Exit works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "debugging-with-bash-x-set-x": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "modular-script-sourcing-source-lib-sh": {
+    "description": "Within Shell / Bash, Modular Script Sourcing (source ./lib.sh) belongs to the Strict Mode & Resilient Error Handling area. Learn how Modular Script Sourcing (source ./lib.sh) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "environment-variables-process-control": {
+    "description": "Within Shell / Bash, Environment Variables & Process Control belongs to the Environment, Job Control & Automation area. Learn how Environment Variables & Process Control works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "environment-configuration": {
+    "description": "Within Shell / Bash, Environment Configuration belongs to the Environment Variables & Process Control area. Learn how Environment Configuration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "export-var-value": {
+    "description": "Within Shell / Bash, export VAR=\"value\" belongs to the Environment Variables & Process Control area. Learn how export VAR=\"value\" works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "env-printenv-inspecting-variables": {
+    "description": "Within Shell / Bash, env, printenv & inspecting variables belongs to the Environment Variables & Process Control area. Learn how env, printenv & inspecting variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "manipulating-path-path-home-bin-path": {
+    "description": "Within Shell / Bash, Manipulating PATH (PATH=\"$HOME/bin:$PATH\") belongs to the Environment Variables & Process Control area. Learn how Manipulating PATH (PATH=\"$HOME/bin:$PATH\") works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "subprocess-inheritance-of-environment": {
+    "description": "Within Shell / Bash, Subprocess Inheritance of Environment belongs to the Environment Variables & Process Control area. Learn how Subprocess Inheritance of Environment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "job-process-management": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "background-operator": {
+    "description": "Within Shell / Bash, Background Operator (&) belongs to the Environment Variables & Process Control area. Learn how Background Operator (&) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "nohup-immunity-to-hangups": {
+    "description": "Within Shell / Bash, nohup (Immunity to hangups) belongs to the Environment Variables & Process Control area. Learn how nohup (Immunity to hangups) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "job-inspection-jobs-fg-bg": {
+    "description": "Within Shell / Bash, Job Inspection: jobs, fg, bg belongs to the Environment Variables & Process Control area. Learn how Job Inspection: jobs, fg, bg works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "disown-detach-job-from-shell-session": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "signals-scheduled-automation": {
+    "description": "Within Shell / Bash, Signals & Scheduled Automation belongs to the Environment, Job Control & Automation area. Learn how Signals & Scheduled Automation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "signals-process-termination": {
+    "description": "Within Shell / Bash, Signals & Process Termination belongs to the Signals & Scheduled Automation area. Learn how Signals & Process Termination works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "posix-signals-sigterm-15-sigkill-9": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "sighup-1-sigint-2-ctrl-c": {
+    "description": "Within Shell / Bash, SIGHUP (1), SIGINT (2) - Ctrl+C belongs to the Signals & Scheduled Automation area. Learn how SIGHUP (1), SIGINT (2) - Ctrl+C works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "kill-kill-9-pkill-killall": {
+    "description": "Within Shell / Bash, kill, kill -9, pkill, killall belongs to the Signals & Scheduled Automation area. Learn how kill, kill -9, pkill, killall works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "checking-process-status-ps-aux-top-htop": {
+    "description": "Within Shell / Bash, Checking Process Status (ps aux, top, htop) belongs to the Signals & Scheduled Automation area. Learn how Checking Process Status (ps aux, top, htop) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "scheduled-automation": {
+    "description": "Within Shell / Bash, Scheduled Automation belongs to the Signals & Scheduled Automation area. Learn how Scheduled Automation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "cron-crontab-e": {
+    "description": "Within Shell / Bash, cron & crontab -e belongs to the Signals & Scheduled Automation area. Learn how cron & crontab -e works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "cron-syntax-schedule": {
+    "description": "Within Shell / Bash, Cron Syntax (* * * * * schedule) belongs to the Signals & Scheduled Automation area. Learn how Cron Syntax (* * * * * schedule) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "at-command-one-time-scheduled-tasks": {
+    "description": "Within Shell / Bash, at Command (One-time scheduled tasks) belongs to the Signals & Scheduled Automation area. Learn how at Command (One-time scheduled tasks) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Shell / Bash projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "Linux Journey — Command Line & Shell",
+        "url": "https://linuxjourney.com/"
+      }
+    ]
+  },
+  "systemd-timers-services-modern-cron": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  }
+}

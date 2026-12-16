@@ -346,3 +346,37 @@ test("zoomScale defaults to 100, persists across reload, and ignores invalid val
   initializeColorTheme(storage);
   assert.equal(getColorThemeSnapshot().zoomScale, "100");
 });
+
+function relativeLuminance(hex: string): number {
+  const channels = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
+  const [r, g, b] = channels.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
+
+function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+  return (hi! + 0.05) / (lo! + 0.05);
+}
+
+test("every theme keeps secondary and muted text readable (WCAG AA 4.5:1)", () => {
+  for (const theme of COLOR_THEMES) {
+    const t = theme.tokens;
+    for (const surface of ["--theme-bg-canvas", "--surface-base"] as const) {
+      assert.ok(
+        contrastRatio(t["--text-muted"], t[surface]) >= 4.5,
+        `${theme.id}: --text-muted on ${surface}`
+      );
+    }
+    for (const surface of [
+      "--theme-bg-canvas",
+      "--surface-base",
+      "--surface-raised",
+      "--surface-inset",
+    ] as const) {
+      assert.ok(
+        contrastRatio(t["--text-weak"], t[surface]) >= 4.5,
+        `${theme.id}: --text-weak on ${surface}`
+      );
+    }
+  }
+});

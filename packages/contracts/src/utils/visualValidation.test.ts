@@ -1303,3 +1303,30 @@ test("classifyVisualFence and validateVisualResponse handle svg fences", () => {
   assert.equal(validation.status, "valid");
   assert.ok(validation.validVisualTypes.includes("svg"));
 });
+
+test("normalizeVisualFences splits a visual fence opener glued to the end of prose", () => {
+  const json =
+    '{ "type": "composite", "title": "Audit", "blocks": [ { "kind": "text", "body": "Uses `TranscriptEvents`" } ] }';
+  const input = `The full report is ready.\`\`\`sara-ui:composite\n${json}\n\`\`\`\n\n### Executive Summary\n\nDone.`;
+  const blocks = extractFencedBlocks(normalizeVisualFences(input));
+  assert.equal(blocks.length, 1);
+  assert.equal(blocks[0]?.language, "sara-ui:composite");
+  assert.equal(blocks[0]?.body.trim(), json);
+  assert.match(normalizeVisualFences(input), /^The full report is ready\.\n/);
+  assert.match(normalizeVisualFences(input), /\n### Executive Summary\n/);
+});
+
+test("normalizeVisualFences closes visual JSON whose closing fence is glued to the last brace", () => {
+  const input =
+    'Intro.\n```sara-ui:composite\n{ "type": "composite", "blocks": [] }```Trailing note.\n\n## Next';
+  const normalized = normalizeVisualFences(input);
+  const blocks = extractFencedBlocks(normalized);
+  assert.equal(blocks.length, 1);
+  assert.equal(blocks[0]?.body.trim(), '{ "type": "composite", "blocks": [] }');
+  assert.match(normalized, /\n```\n\nTrailing note\.\n\n## Next$/);
+});
+
+test("normalizeVisualFences leaves inline prose mentions of fence languages alone", () => {
+  const input = "Wrap diagrams in a ```mermaid``` fence please.";
+  assert.equal(normalizeVisualFences(input), input);
+});

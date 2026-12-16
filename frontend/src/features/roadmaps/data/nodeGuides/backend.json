@@ -1,0 +1,3277 @@
+{
+  "introduction": {
+    "description": "Introduction is a core competency for a Backend Developer, directly supporting designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services. Start by learning the mental model behind Introduction, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "how-does-the-internet-work": {
+    "description": "The internet is a global network of interconnected computers communicating via standardized packet-switching protocols (TCP/IP). Understanding how packets route across ISPs, routers, DNS resolvers, and origin servers gives you a reliable mental model for debugging latency, outages, and security.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning — What is the Internet?",
+        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50 — Web Programming Lectures (Harvard)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "what-is-http": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "what-is-domain-name": {
+    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "kind": "article",
+        "title": "MDN — What is a Domain Name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "article",
+        "title": "How DNS Works (Visual Walkthrough)",
+        "url": "https://howdns.works/"
+      }
+    ]
+  },
+  "what-is-hosting": {
+    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — Publishing Your Website & Hosting Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is a CDN?",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      }
+    ]
+  },
+  "dns-and-how-it-works": {
+    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "kind": "article",
+        "title": "MDN — What is a Domain Name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "article",
+        "title": "How DNS Works (Visual Walkthrough)",
+        "url": "https://howdns.works/"
+      }
+    ]
+  },
+  "browsers-and-how-they-work": {
+    "description": "Web browsers fetch HTML, CSS, and JavaScript, build DOM and CSSOM trees, compute layout geometry, and paint/composite layers onto the screen. Understanding the critical rendering path helps you avoid layout thrashing and ship smooth 60fps UIs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev — How Browsers Work",
+        "url": "https://web.dev/articles/howbrowserswork"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Populating the Page: How Browsers Work",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
+      }
+    ]
+  },
+  "frontend-basics": {
+    "description": "Frontend Basics is a core competency for a Backend Developer, directly supporting designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services. Start by learning the mental model behind Frontend Basics, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "pick-a-backend-language": {
+    "description": "Pick a Backend Language is a core competency for a Backend Developer, directly supporting designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services. Start by learning the mental model behind Pick a Backend Language, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "java": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Java Roadmap",
+        "roadmapId": "skill-java"
+      },
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Go Roadmap",
+        "roadmapId": "skill-go"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "ruby": {
+    "description": "In Backend Developer work, Ruby is a key part of Pick a Backend Language. Study how Ruby fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "c": {
+    "description": "In Backend Developer work, C# is a key part of Pick a Backend Language. Study how C# fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Rust Roadmap",
+        "roadmapId": "skill-rust"
+      },
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "php": {
+    "description": "In Backend Developer work, PHP is a key part of Pick a Backend Language. Study how PHP fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "version-control-systems": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "repo-hosting-services": {
+    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — Publishing Your Website & Hosting Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is a CDN?",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      }
+    ]
+  },
+  "github": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "relational-databases": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "postgresql": {
+    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated PostgreSQL Roadmap",
+        "roadmapId": "postgresql"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "course",
+        "title": "PostgreSQL Tutorial (Free)",
+        "url": "https://www.postgresqltutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "mysql": {
+    "description": "In Backend Developer work, MySQL is a key part of Relational Databases. Study how MySQL fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "mariadb": {
+    "description": "In Backend Developer work, MariaDB is a key part of Relational Databases. Study how MariaDB fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "sqlite": {
+    "description": "In Backend Developer work, SQLite is a key part of Relational Databases. Study how SQLite fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "ms-sql": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "oracle": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "api-styles": {
+    "description": "In Backend Developer work, API Styles is a key part of Relational Databases. Study how API Styles fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "rest": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "json-apis": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "soap": {
+    "description": "In Backend Developer work, SOAP is a key part of Relational Databases. Study how SOAP fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated GraphQL Roadmap",
+        "roadmapId": "skill-graphql"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "learn-about-apis": {
+    "description": "Learn about APIs is a core competency for a Backend Developer, directly supporting designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services. Start by learning the mental model behind Learn about APIs, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated API Design Roadmap",
+        "roadmapId": "skill-api-design"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "open-api-specs": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "jwt": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "oauth": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "basic-authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "token-authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "cookie-based-auth": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "openid": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "saml": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "redis": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Redis Roadmap",
+        "roadmapId": "skill-redis"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "memcached": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "http-caching": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "learn-about-web-servers": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "nginx": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "apache": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "caddy": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "ms-iis": {
+    "description": "In Backend Developer work, MS IIS is a key part of Learn about Web Servers. Study how MS IIS fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "web-security": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "https": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "owasp-risks": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "cors": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "ssl-tls": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "csp": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "server-security": {
+    "description": "In Backend Developer work, Server Security is a key part of Web Security. Study how Server Security fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "hashing-algorithms": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "md5": {
+    "description": "In Backend Developer work, MD5 is a key part of Web Security. Study how MD5 fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "sha": {
+    "description": "In Backend Developer work, SHA is a key part of Web Security. Study how SHA fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "scrypt": {
+    "description": "In Backend Developer work, scrypt is a key part of Web Security. Study how scrypt fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "bcrypt": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "learn-the-basics": {
+    "description": "In Backend Developer work, Learn the Basics is a key part of AI in Development. Study how Learn the Basics fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "how-llms-work": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "ai-vs-traditional-coding": {
+    "description": "In Backend Developer work, AI vs Traditional Coding is a key part of Learn the Basics. Study how AI vs Traditional Coding fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "embeddings": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "vectors": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "rags": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "ai-assisted-coding": {
+    "description": "In Backend Developer work, AI Assisted Coding is a key part of AI in Development. Study how AI Assisted Coding fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "claude-code": {
+    "description": "In Backend Developer work, Claude Code is a key part of AI Assisted Coding. Study how Claude Code fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Claude Code Roadmap",
+        "roadmapId": "skill-claude-code"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "In Backend Developer work, Cursor is a key part of AI Assisted Coding. Study how Cursor fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "copilot": {
+    "description": "In Backend Developer work, Copilot is a key part of AI Assisted Coding. Study how Copilot fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "antigravity": {
+    "description": "In Backend Developer work, Antigravity is a key part of AI Assisted Coding. Study how Antigravity fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "applications": {
+    "description": "In Backend Developer work, Applications is a key part of AI in Development. Study how Applications fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "code-reviews": {
+    "description": "In Backend Developer work, Code Reviews is a key part of Applications. Study how Code Reviews fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Code Review Roadmap",
+        "roadmapId": "skill-code-review"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "refactoring": {
+    "description": "In Backend Developer work, Refactoring is a key part of Applications. Study how Refactoring fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "documentation-generation": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "prompting-techniques": {
+    "description": "In Backend Developer work, Prompting Techniques is a key part of AI in Development. Study how Prompting Techniques fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Prompt Engineering Roadmap",
+        "roadmapId": "skill-prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Prompt Engineering Roadmap",
+        "roadmapId": "skill-prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "ai-agents-roadmap": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated AI Agents Roadmap",
+        "roadmapId": "skill-ai-agents"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "integration-patterns": {
+    "description": "In Backend Developer work, Integration Patterns is a key part of AI in Development. Study how Integration Patterns fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "streaming": {
+    "description": "In Backend Developer work, Streaming is a key part of Integration Patterns. Study how Streaming fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "structured-outputs": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "function-calling": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "ai-providers": {
+    "description": "In Backend Developer work, AI Providers is a key part of Integration Patterns. Study how AI Providers fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "In Backend Developer work, Gemini is a key part of Integration Patterns. Study how Gemini fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "openai": {
+    "description": "In Backend Developer work, OpenAI is a key part of Integration Patterns. Study how OpenAI fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "anthropic": {
+    "description": "In Backend Developer work, Anthropic is a key part of Integration Patterns. Study how Anthropic fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "testing": {
+    "description": "In Backend Developer work, Testing is a key part of Advanced Backend. Study how Testing fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "integration-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "unit-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "functional-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "more-about-databases": {
+    "description": "In Backend Developer work, More about Databases is a key part of Advanced Backend. Study how More about Databases fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "transactions": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "orms": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "acid": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "normalization": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "failure-modes": {
+    "description": "In Backend Developer work, Failure Modes is a key part of More about Databases. Study how Failure Modes fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "profiling-performance": {
+    "description": "In Backend Developer work, Profiling Performance is a key part of More about Databases. Study how Profiling Performance fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "message-brokers": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "kafka": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "rabbitmq": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "containerization": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "docker": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Docker Roadmap",
+        "roadmapId": "skill-docker"
+      },
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "lxc": {
+    "description": "In Backend Developer work, LXC is a key part of Containerization. Study how LXC fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "container-orchestration": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "kubernetes": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Kubernetes Roadmap",
+        "roadmapId": "skill-kubernetes"
+      },
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "architectural-patterns": {
+    "description": "In Backend Developer work, Architectural Patterns is a key part of Advanced Backend. Study how Architectural Patterns fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "monolith": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "microservices": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "soa": {
+    "description": "In Backend Developer work, SOA is a key part of Architectural Patterns. Study how SOA fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "serverless": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "service-mesh": {
+    "description": "Kubernetes orchestrates containerized workloads with declarative desired-state reconciliation, self-healing, rolling updates, and autoscaling. Mastering Pods, Deployments, Services, Ingress, RBAC, and GitOps is core to cloud-native operations.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Kubernetes Official Concepts & Tutorials",
+        "url": "https://kubernetes.io/docs/concepts/"
+      },
+      {
+        "kind": "docs",
+        "title": "Helm Official Documentation",
+        "url": "https://helm.sh/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Argo CD Documentation",
+        "url": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    ]
+  },
+  "twelve-factor-apps": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "search-engines": {
+    "description": "In Backend Developer work, Search Engines is a key part of Advanced Backend. Study how Search Engines fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "elasticsearch": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Elasticsearch Roadmap",
+        "roadmapId": "skill-elasticsearch"
+      },
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "solr": {
+    "description": "In Backend Developer work, Solr is a key part of Search Engines. Study how Solr fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "real-time-data": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "server-sent-events": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "websockets": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "long-short-polling": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "scaling-databases": {
+    "description": "In Backend Developer work, Scaling Databases is a key part of Advanced Backend. Study how Scaling Databases fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "database-indexes": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "data-replication": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "sharding-strategies": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "cap-theorem": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "nosql-databases": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "realtime": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "firebase": {
+    "description": "In Backend Developer work, Firebase is a key part of NoSQL Databases. Study how Firebase fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "rethinkdb": {
+    "description": "In Backend Developer work, RethinkDB is a key part of NoSQL Databases. Study how RethinkDB fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "document-dbs": {
+    "description": "In Backend Developer work, Document DBs is a key part of NoSQL Databases. Study how Document DBs fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "mongodb": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated MongoDB Roadmap",
+        "roadmapId": "skill-mongodb"
+      },
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "couchdb": {
+    "description": "In Backend Developer work, CouchDB is a key part of NoSQL Databases. Study how CouchDB fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "key-value": {
+    "description": "In Backend Developer work, Key-Value is a key part of NoSQL Databases. Study how Key-Value fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "dynamodb": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "column-dbs": {
+    "description": "In Backend Developer work, Column DBs is a key part of NoSQL Databases. Study how Column DBs fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "clickhouse": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "cassandra": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "scylladb": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "graph-dbs": {
+    "description": "In Backend Developer work, Graph DBs is a key part of NoSQL Databases. Study how Graph DBs fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "neo4j": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "aws-neptune": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "dgraph": {
+    "description": "In Backend Developer work, DGraph is a key part of NoSQL Databases. Study how DGraph fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "time-series": {
+    "description": "In Backend Developer work, Time Series is a key part of NoSQL Databases. Study how Time Series fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "influx-db": {
+    "description": "In Backend Developer work, Influx DB is a key part of NoSQL Databases. Study how Influx DB fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  },
+  "timescaledb": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "building-for-scale": {
+    "description": "In Backend Developer work, Building For Scale is a key part of Advanced Backend. Study how Building For Scale fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated System Design Roadmap",
+        "roadmapId": "skill-system-design"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "mitigation-strategies": {
+    "description": "In Backend Developer work, Mitigation Strategies is a key part of Building For Scale. Study how Mitigation Strategies fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "graceful-degradation": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "throttling": {
+    "description": "In Backend Developer work, Throttling is a key part of Building For Scale. Study how Throttling fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "backpressure": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "loadshifting": {
+    "description": "In Backend Developer work, Loadshifting is a key part of Building For Scale. Study how Loadshifting fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "circuit-breaker": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "observability": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "instrumentation": {
+    "description": "In Backend Developer work, Instrumentation is a key part of Building For Scale. Study how Instrumentation fits into designing reliable server-side APIs, data persistence, concurrency controls, and fault-tolerant services, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Server-Side Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "kind": "article",
+        "title": "System Design Primer (Free Open-Source Guide)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      }
+    ]
+  },
+  "monitoring": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "telemetry": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  }
+}

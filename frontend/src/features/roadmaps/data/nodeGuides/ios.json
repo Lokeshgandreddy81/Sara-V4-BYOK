@@ -1,0 +1,3722 @@
+{
+  "pick-a-language": {
+    "description": "In iOS Developer work, Pick a Language is a key part of Pick a Language & Architecture. Study how Pick a Language fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "ios-architecture": {
+    "description": "In iOS Developer work, iOS Architecture is a key part of Pick a Language. Study how iOS Architecture fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "cocoa-touch": {
+    "description": "In iOS Developer work, Cocoa Touch is a key part of Pick a Language. Study how Cocoa Touch fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-services": {
+    "description": "In iOS Developer work, Core Services is a key part of Pick a Language. Study how Core Services fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-os": {
+    "description": "In iOS Developer work, Core OS is a key part of Pick a Language. Study how Core OS fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "media": {
+    "description": "In iOS Developer work, Media is a key part of Pick a Language. Study how Media fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "media-frameworks": {
+    "description": "In iOS Developer work, Media Frameworks is a key part of Pick a Language. Study how Media Frameworks fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-graphics": {
+    "description": "In iOS Developer work, Core Graphics is a key part of Pick a Language. Study how Core Graphics fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "arch-core-animation": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "avfoundation": {
+    "description": "In iOS Developer work, AVFoundation is a key part of Pick a Language. Study how AVFoundation fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-image": {
+    "description": "In iOS Developer work, Core Image is a key part of Pick a Language. Study how Core Image fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-audio": {
+    "description": "In iOS Developer work, Core Audio is a key part of Pick a Language. Study how Core Audio fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "metal": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swift-recommended": {
+    "description": "Swift is Apple's type-safe, high-performance language for iOS, macOS, and visionOS apps, combining protocol-oriented design, value semantics, and structured concurrency (`async`/`await` and actors).",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Swift & SwiftUI Roadmap",
+        "roadmapId": "skill-swift"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "history-and-why-swift": {
+    "description": "Swift is Apple's type-safe, high-performance language for iOS, macOS, and visionOS apps, combining protocol-oriented design, value semantics, and structured concurrency (`async`/`await` and actors).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "benefits-over-objective-c": {
+    "description": "In iOS Developer work, Benefits over Objective-C is a key part of Pick a Language. Study how Benefits over Objective-C fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swift-basics": {
+    "description": "Swift is Apple's type-safe, high-performance language for iOS, macOS, and visionOS apps, combining protocol-oriented design, value semantics, and structured concurrency (`async`/`await` and actors).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "objective-c": {
+    "description": "In iOS Developer work, Objective-C is a key part of Pick a Language. Study how Objective-C fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "objective-c-basics": {
+    "description": "In iOS Developer work, Objective-C Basics is a key part of Pick a Language. Study how Objective-C Basics fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "interoperability-with-swift": {
+    "description": "Swift is Apple's type-safe, high-performance language for iOS, macOS, and visionOS apps, combining protocol-oriented design, value semantics, and structured concurrency (`async`/`await` and actors).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-programming-concepts": {
+    "description": "In iOS Developer work, Core Programming Concepts is a key part of Core Concepts & Version Control. Study how Core Programming Concepts fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "programming-fundamentals": {
+    "description": "In iOS Developer work, Programming Fundamentals is a key part of Core Programming Concepts. Study how Programming Fundamentals fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "oop": {
+    "description": "In iOS Developer work, OOP is a key part of Core Programming Concepts. Study how OOP fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "functional-programming": {
+    "description": "In iOS Developer work, Functional Programming is a key part of Core Programming Concepts. Study how Functional Programming fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "memory-management": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "viewcontroller-lifecycle": {
+    "description": "In iOS Developer work, ViewController Lifecycle is a key part of Core Programming Concepts. Study how ViewController Lifecycle fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "In iOS Developer work, Error Handling is a key part of Core Programming Concepts. Study how Error Handling fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "concurrency-gcd-async-await": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "source-control": {
+    "description": "In iOS Developer work, Source Control is a key part of Version Control. Study how Source Control fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "github": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "xcode": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "setting-up": {
+    "description": "In iOS Developer work, Setting Up is a key part of Xcode. Study how Setting Up fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "installing": {
+    "description": "In iOS Developer work, Installing is a key part of Xcode. Study how Installing fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "preferences": {
+    "description": "In iOS Developer work, Preferences is a key part of Xcode. Study how Preferences fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "new-project": {
+    "description": "In iOS Developer work, New Project is a key part of Xcode. Study how New Project fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "navigating": {
+    "description": "In iOS Developer work, Navigating is a key part of Xcode. Study how Navigating fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "interface-overview": {
+    "description": "In iOS Developer work, Interface overview is a key part of Xcode. Study how Interface overview fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "toolbar": {
+    "description": "In iOS Developer work, Toolbar is a key part of Xcode. Study how Toolbar fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "navigators": {
+    "description": "In iOS Developer work, Navigators is a key part of Xcode. Study how Navigators fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "editors": {
+    "description": "In iOS Developer work, Editors is a key part of Xcode. Study how Editors fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "project-files": {
+    "description": "In iOS Developer work, Project Files is a key part of Xcode. Study how Project Files fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "groups": {
+    "description": "In iOS Developer work, Groups is a key part of Xcode. Study how Groups fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "debugger": {
+    "description": "In iOS Developer work, Debugger is a key part of Xcode. Study how Debugger fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "breakpoints": {
+    "description": "In iOS Developer work, Breakpoints is a key part of Xcode. Study how Breakpoints fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "debug-navigator": {
+    "description": "In iOS Developer work, Debug Navigator is a key part of Xcode. Study how Debug Navigator fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "stepping": {
+    "description": "In iOS Developer work, Stepping is a key part of Xcode. Study how Stepping fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "grp-interface-builder": {
+    "description": "In iOS Developer work, Interface Builder is a key part of Xcode. Study how Interface Builder fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "sub-ib": {
+    "description": "In iOS Developer work, Interface Builder is a key part of Xcode. Study how Interface Builder fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "iboutlets": {
+    "description": "In iOS Developer work, IBOutlets is a key part of Xcode. Study how IBOutlets fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "ibactions": {
+    "description": "In iOS Developer work, IBActions is a key part of Xcode. Study how IBActions fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "auto-layout": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-basics": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-components": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-views": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-view-controllers": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-user-interactions": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "building-simple-uis": {
+    "description": "In iOS Developer work, Building Simple UIs is a key part of UIKit. Study how Building Simple UIs fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "basic-interfaces": {
+    "description": "In iOS Developer work, Basic Interfaces is a key part of UIKit. Study how Basic Interfaces fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "storyboards": {
+    "description": "In iOS Developer work, Storyboards is a key part of UIKit. Study how Storyboards fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "xibs": {
+    "description": "In iOS Developer work, Xibs is a key part of UIKit. Study how Xibs fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-navigation": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-view-transitions": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "advanced-uikit": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "views-view-controllers": {
+    "description": "In iOS Developer work, Views, View Controllers is a key part of UIKit. Study how Views, View Controllers fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "navigation-controllers-segues": {
+    "description": "In iOS Developer work, Navigation Controllers, Segues is a key part of UIKit. Study how Navigation Controllers, Segues fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "uikit-nav-stacks": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swiftui": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Swift & SwiftUI Roadmap",
+        "roadmapId": "skill-swift"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "swiftui-basics": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "declarative-syntax": {
+    "description": "In iOS Developer work, Declarative Syntax is a key part of SwiftUI. Study how Declarative Syntax fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swiftui-components": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "state-management": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "data-binding": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "simple-ui-building": {
+    "description": "In iOS Developer work, Simple UI Building is a key part of SwiftUI. Study how Simple UI Building fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "building-interfaces": {
+    "description": "In iOS Developer work, Building Interfaces is a key part of SwiftUI. Study how Building Interfaces fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "views-and-modifiers": {
+    "description": "In iOS Developer work, Views and Modifiers is a key part of SwiftUI. Study how Views and Modifiers fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swiftui-navigation": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "swiftui-view-transitions": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "interfaces-and-navigation": {
+    "description": "In iOS Developer work, Interfaces and Navigation is a key part of SwiftUI. Study how Interfaces and Navigation fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swiftui-nav-stacks": {
+    "description": "SwiftUI is Apple's declarative UI framework for iOS, macOS, and visionOS. Views are lightweight value types derived from `@State`, `@Binding`, and `@Observable` models, updating layouts and transitions automatically when state changes.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      },
+      {
+        "kind": "course",
+        "title": "100 Days of SwiftUI (Free)",
+        "url": "https://www.hackingwithswift.com/100/swiftui"
+      }
+    ]
+  },
+  "navigation-view": {
+    "description": "In iOS Developer work, Navigation View is a key part of SwiftUI. Study how Navigation View fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "navigationlink": {
+    "description": "In iOS Developer work, NavigationLink is a key part of SwiftUI. Study how NavigationLink fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "pushing-presenting": {
+    "description": "In iOS Developer work, Pushing Presenting is a key part of SwiftUI. Study how Pushing Presenting fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "modals-and-navigation": {
+    "description": "In iOS Developer work, Modals and Navigation is a key part of SwiftUI. Study how Modals and Navigation fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "presenting-dismissing-views": {
+    "description": "In iOS Developer work, Presenting / Dismissing views is a key part of SwiftUI. Study how Presenting / Dismissing views fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — SwiftUI & iOS",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "ui-design": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "design-guidelines": {
+    "description": "In iOS Developer work, Design Guidelines is a key part of UI Design. Study how Design Guidelines fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "hig": {
+    "description": "In iOS Developer work, HIG is a key part of UI Design. Study how HIG fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "sub-ui-design": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-animation": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "motion-effects": {
+    "description": "In iOS Developer work, Motion & Effects is a key part of Core Animation. Study how Motion & Effects fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "basics-creating-animations": {
+    "description": "In iOS Developer work, Basics / Creating Animations is a key part of Core Animation. Study how Basics / Creating Animations fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "lottie": {
+    "description": "In iOS Developer work, Lottie is a key part of Core Animation. Study how Lottie fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "architectural-patterns": {
+    "description": "In iOS Developer work, Architectural Patterns is a key part of Architecture & Reactive Programming. Study how Architectural Patterns fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "design-architecture": {
+    "description": "In iOS Developer work, Design Architecture is a key part of Architectural Patterns. Study how Design Architecture fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "mvc": {
+    "description": "In iOS Developer work, MVC is a key part of Architectural Patterns. Study how MVC fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "mvp": {
+    "description": "In iOS Developer work, MVP is a key part of Architectural Patterns. Study how MVP fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "mvvm": {
+    "description": "In iOS Developer work, MVVM is a key part of Architectural Patterns. Study how MVVM fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "mvvm-c": {
+    "description": "In iOS Developer work, MVVM-C is a key part of Architectural Patterns. Study how MVVM-C fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "tca": {
+    "description": "In iOS Developer work, TCA is a key part of Architectural Patterns. Study how TCA fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "viper": {
+    "description": "In iOS Developer work, VIPER is a key part of Architectural Patterns. Study how VIPER fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "patterns-and-techniques": {
+    "description": "In iOS Developer work, Patterns and Techniques is a key part of Architecture & Reactive Programming. Study how Patterns and Techniques fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "delegate-pattern": {
+    "description": "In iOS Developer work, Delegate Pattern is a key part of Patterns and Techniques. Study how Delegate Pattern fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "implementing-delegates": {
+    "description": "In iOS Developer work, Implementing Delegates is a key part of Patterns and Techniques. Study how Implementing Delegates fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "callbacks": {
+    "description": "In iOS Developer work, Callbacks is a key part of Patterns and Techniques. Study how Callbacks fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "closures": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "understanding-and-using-closures": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "capturing-values-memory-mgmt": {
+    "description": "In iOS Developer work, Capturing Values & Memory Mgmt. is a key part of Patterns and Techniques. Study how Capturing Values & Memory Mgmt. fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "callback-hell": {
+    "description": "In iOS Developer work, Callback Hell is a key part of Patterns and Techniques. Study how Callback Hell fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "reactive-programming": {
+    "description": "In iOS Developer work, Reactive Programming is a key part of Architecture & Reactive Programming. Study how Reactive Programming fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "combine": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "publishers-subscribers": {
+    "description": "In iOS Developer work, Publishers / Subscribers is a key part of Reactive Programming. Study how Publishers / Subscribers fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "operators-pipelines": {
+    "description": "In iOS Developer work, Operators & Pipelines is a key part of Reactive Programming. Study how Operators & Pipelines fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "combine-and-mvvm": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "rxswift": {
+    "description": "In iOS Developer work, RxSwift is a key part of Reactive Programming. Study how RxSwift fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "observables-observers": {
+    "description": "In iOS Developer work, Observables & observers is a key part of Reactive Programming. Study how Observables & observers fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "subjects": {
+    "description": "In iOS Developer work, Subjects is a key part of Reactive Programming. Study how Subjects fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "operators": {
+    "description": "In iOS Developer work, Operators is a key part of Reactive Programming. Study how Operators fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "schedulers": {
+    "description": "In iOS Developer work, Schedulers is a key part of Reactive Programming. Study how Schedulers fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "rxswift-with-mvvm": {
+    "description": "In iOS Developer work, RxSwift with MVVM is a key part of Reactive Programming. Study how RxSwift with MVVM fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "data-persistence": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "storage-options": {
+    "description": "In iOS Developer work, Storage Options is a key part of Data Persistence. Study how Storage Options fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-data": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "user-defaults": {
+    "description": "In iOS Developer work, User Defaults is a key part of Data Persistence. Study how User Defaults fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "keychain": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "file-system": {
+    "description": "In iOS Developer work, File System is a key part of Data Persistence. Study how File System fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "sqlite": {
+    "description": "In iOS Developer work, SQLite is a key part of Data Persistence. Study how SQLite fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "grp-serialization": {
+    "description": "In iOS Developer work, Serialization is a key part of Data Persistence. Study how Serialization fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "sub-json-xml": {
+    "description": "In iOS Developer work, JSON / XML is a key part of Data Persistence. Study how JSON / XML fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "parsing": {
+    "description": "In iOS Developer work, Parsing is a key part of Data Persistence. Study how Parsing fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "serializing": {
+    "description": "In iOS Developer work, Serializing is a key part of Data Persistence. Study how Serializing fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "networking": {
+    "description": "In iOS Developer work, Networking is a key part of Networking & Concurrency. Study how Networking fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "protocols-formats": {
+    "description": "In iOS Developer work, Protocols & Formats is a key part of Networking. Study how Protocols & Formats fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "http-https": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "rest": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated GraphQL Roadmap",
+        "roadmapId": "skill-graphql"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "networking-clients": {
+    "description": "In iOS Developer work, Networking Clients is a key part of Networking. Study how Networking Clients fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "urlsession": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "alamofire": {
+    "description": "In iOS Developer work, Alamofire is a key part of Networking. Study how Alamofire fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "concurrency-and-multithreading": {
+    "description": "In iOS Developer work, Concurrency and Multithreading is a key part of Networking & Concurrency. Study how Concurrency and Multithreading fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "modern-concurrency": {
+    "description": "In iOS Developer work, Modern Concurrency is a key part of Concurrency and Multithreading. Study how Modern Concurrency fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "async-await": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "concurrency": {
+    "description": "In iOS Developer work, Concurrency is a key part of Concurrency and Multithreading. Study how Concurrency fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "grand-central-dispatch": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "gcd": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "operation-queues": {
+    "description": "In iOS Developer work, Operation Queues is a key part of Concurrency and Multithreading. Study how Operation Queues fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "dependency-manager": {
+    "description": "In iOS Developer work, Dependency Manager is a key part of Dependencies, Libraries & System Frameworks. Study how Dependency Manager fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "package-managers": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "swift-package-manager": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "cocoapods": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "carthage": {
+    "description": "In iOS Developer work, Carthage is a key part of Dependency Manager. Study how Carthage fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "frameworks-library": {
+    "description": "In iOS Developer work, Frameworks & Library is a key part of Dependencies, Libraries & System Frameworks. Study how Frameworks & Library fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "library-types": {
+    "description": "In iOS Developer work, Library Types is a key part of Frameworks & Library. Study how Library Types fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "xcframework": {
+    "description": "In iOS Developer work, XCFramework is a key part of Frameworks & Library. Study how XCFramework fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "static-library": {
+    "description": "In iOS Developer work, Static Library is a key part of Frameworks & Library. Study how Static Library fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "dynamic-library": {
+    "description": "In iOS Developer work, Dynamic Library is a key part of Frameworks & Library. Study how Dynamic Library fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "common-services": {
+    "description": "In iOS Developer work, Common Services is a key part of Frameworks & Library. Study how Common Services fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "sub-frameworks": {
+    "description": "In iOS Developer work, Frameworks is a key part of Frameworks & Library. Study how Frameworks fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "arkit": {
+    "description": "In iOS Developer work, ARKit is a key part of Frameworks & Library. Study how ARKit fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "healthkit": {
+    "description": "In iOS Developer work, HealthKit is a key part of Frameworks & Library. Study how HealthKit fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "gamekit": {
+    "description": "In iOS Developer work, GameKit is a key part of Frameworks & Library. Study how GameKit fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "mapkit": {
+    "description": "In iOS Developer work, MapKit is a key part of Frameworks & Library. Study how MapKit fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "core-ml": {
+    "description": "In iOS Developer work, Core ML is a key part of Frameworks & Library. Study how Core ML fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "accessibility-tools": {
+    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "dynamic-type": {
+    "description": "In iOS Developer work, Dynamic Type is a key part of Accessibility. Study how Dynamic Type fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "voice-over": {
+    "description": "In iOS Developer work, Voice Over is a key part of Accessibility. Study how Voice Over fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "accessibility-inspector": {
+    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "code-quality-tools": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "linting-formatting": {
+    "description": "In iOS Developer work, Linting & Formatting is a key part of Code Quality Tools. Study how Linting & Formatting fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swiftlint": {
+    "description": "In iOS Developer work, SwiftLint is a key part of Code Quality Tools. Study how SwiftLint fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "swiftformat": {
+    "description": "In iOS Developer work, SwiftFormat is a key part of Code Quality Tools. Study how SwiftFormat fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "tailor": {
+    "description": "In iOS Developer work, Tailor is a key part of Code Quality Tools. Study how Tailor fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "debugging-techniques": {
+    "description": "In iOS Developer work, Debugging Techniques is a key part of Code Quality, Debugging & Testing. Study how Debugging Techniques fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "diagnostics-performance": {
+    "description": "In iOS Developer work, Diagnostics & Performance is a key part of Debugging Techniques. Study how Diagnostics & Performance fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "xcode-debugger": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "profiling-instruments": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "testing": {
+    "description": "In iOS Developer work, Testing is a key part of Code Quality, Debugging & Testing. Study how Testing fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "automated-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "unit-ui-testing": {
+    "description": "In iOS Developer work, Unit & UI Testing is a key part of Testing. Study how Unit & UI Testing fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "xctest": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "xcuitest": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "test-plan-coverage": {
+    "description": "In iOS Developer work, Test Plan & Coverage is a key part of Testing. Study how Test Plan & Coverage fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "ci-cd": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "automation-pipelines": {
+    "description": "In iOS Developer work, Automation & Pipelines is a key part of CI / CD. Study how Automation & Pipelines fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "fastlane": {
+    "description": "In iOS Developer work, FastLane is a key part of CI / CD. Study how FastLane fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "github-actions": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "jenkins": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "circleci": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "azure-devops": {
+    "description": "Cloud platforms provide on-demand compute, object storage, managed databases, virtual networking, and fine-grained IAM. Well-architected cloud systems enforce least-privilege access, multi-AZ availability, automated backups, and cost visibility.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "kind": "official",
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      },
+      {
+        "kind": "official",
+        "title": "Microsoft Azure Architecture Center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+      }
+    ]
+  },
+  "app-store-distribution": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "app-distribution": {
+    "description": "In iOS Developer work, App Distribution is a key part of App Store Distribution. Study how App Distribution fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "testflight": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "sub-app-store-dist": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "app-store-optimization-aso": {
+    "description": "Native iOS engineering combines Swift structured concurrency (`async`/`await` and actors), UIKit/SwiftUI view lifecycles, `URLSession` + `Codable`, SwiftData/Core Data/Keychain persistence, and Xcode Instruments profiling for smooth, memory-safe apps.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Frameworks",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "continuous-learning": {
+    "description": "In iOS Developer work, Continuous Learning is a key part of CI/CD, App Distribution & Continuous Learning. Study how Continuous Learning fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      },
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "wwdc-ecosystem": {
+    "description": "In iOS Developer work, WWDC & Ecosystem is a key part of Continuous Learning. Study how WWDC & Ecosystem fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "keeping-updated-with-wwdc": {
+    "description": "In iOS Developer work, Keeping Updated with WWDC is a key part of Continuous Learning. Study how Keeping Updated with WWDC fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "latest-swift-version": {
+    "description": "Swift is Apple's type-safe, high-performance language for iOS, macOS, and visionOS apps, combining protocol-oriented design, value semantics, and structured concurrency (`async`/`await` and actors).",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Swift Programming Language (Official Book)",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  },
+  "latest-ios-sdk": {
+    "description": "Developer Relations bridges engineering teams and external developer communities through high-signal docs, sample apps, community programs, talks, and structured product feedback—driving measurable developer activation and friction reduction.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "DevRel Collective — Community Resources",
+        "url": "https://devrelcollective.fun/"
+      },
+      {
+        "kind": "article",
+        "title": "Mary Thengvall — Developer Relations Guides",
+        "url": "https://www.marythengvall.com/blog"
+      }
+    ]
+  },
+  "new-feature-announcements": {
+    "description": "In iOS Developer work, New Feature Announcements is a key part of Continuous Learning. Study how New Feature Announcements fits into crafting native Apple apps with type-safe Swift, responsive SwiftUI/UIKit interfaces, and disciplined memory management, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apple Developer Documentation — iOS & Swift",
+        "url": "https://developer.apple.com/documentation/"
+      },
+      {
+        "kind": "course",
+        "title": "Apple — Develop in Swift Tutorials",
+        "url": "https://developer.apple.com/tutorials/develop-in-swift"
+      }
+    ]
+  }
+}

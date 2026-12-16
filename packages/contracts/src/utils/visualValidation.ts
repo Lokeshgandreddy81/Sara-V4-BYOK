@@ -199,6 +199,12 @@ const VISUAL_JSON_LANG_RE =
 const VISUAL_BLOCK_KIND_RE =
   /^(?:diagram|chart|steps|plan|comparison|questionnaire|decision_guide|project_health|assumption_test|intelligence_activity|dependency_explorer|risk_scenario|constraint_tracker|stakeholder_impact|plan_consistency|decision_brief)$/i;
 
+// A visual fence opener glued to the end of prose, e.g. "Done.```sara-ui:composite".
+// Only visual/Mermaid languages: a generic ```js mid-sentence is far more likely
+// to be an inline mention than a real block.
+const GLUED_VISUAL_FENCE_OPEN_RE =
+  /^([^`~\n]*[^\s`~])[ \t]*(`{3,}|~{3,})[ \t]*((?:sara-ui(?::[\w-]+)?|a2ui|openui|ripple|mermaid(?:[:_-][\w-]+)?)(?![\w:-]))(.*)$/i;
+
 function longestBacktickRun(value: string): number {
   let max = 0;
   for (const match of value.matchAll(/`+/g)) {
@@ -253,6 +259,8 @@ function insertMermaidHeaderLine(bodyLines: string[], headerLine: string): void 
  * - diagram/sara-ui:diagram/sara-ui:flowchart/json:diagram/json:flowchart containing Mermaid syntax
  * - untagged fences containing valid Mermaid syntax
  * - CommonMark closing fence rule (closing fence >= opener ticks/tildes, matching marker character, nothing else on line)
+ * - visual fence openers glued to the end of a prose line (`ready.```sara-ui:composite`) are split onto their own line
+ * - visual JSON closing fences glued to the end of the JSON (`} ] }````) close the block; trailing prose moves to the next line
  */
 export function normalizeVisualFences(content: string): string {
   const text = content.replace(/\r\n?/g, "\n");
@@ -267,6 +275,18 @@ export function normalizeVisualFences(content: string): string {
     if (/^ {4}/.test(line)) {
       output.push(line);
       i += 1;
+      continue;
+    }
+
+    // 0. Visual fence opener glued to prose: split so the fence starts its own line.
+    const gluedOpen = GLUED_VISUAL_FENCE_OPEN_RE.exec(line);
+    const gluedRest = gluedOpen?.[4]?.trim() ?? "";
+    const isInlineMention =
+      Boolean(gluedOpen) && gluedRest.includes(gluedOpen?.[2] ?? "```") && !/^[{[]/.test(gluedRest);
+    if (gluedOpen && !isInlineMention) {
+      output.push(gluedOpen[1] ?? "");
+      output.push("");
+      lines[i] = `${gluedOpen[2] ?? "```"}${gluedOpen[3] ?? ""}${gluedOpen[4] ?? ""}`;
       continue;
     }
 
@@ -342,6 +362,9 @@ export function normalizeVisualFences(content: string): string {
       const closeChar = markerChar === "`" ? "`" : "~";
       const closeRe = new RegExp(`^ {0,3}${closeChar}{${marker.length},}\\s*$`);
       const inlineCloseRe = new RegExp(`^(.*\\S)\\s*${closeChar}{${marker.length},}\\s*$`);
+      const jsonGluedCloseRe = new RegExp(
+        `^(.*[}\\]])[ \\t]*${closeChar}{${marker.length}}(?!${closeChar})[ \\t]*(.*)$`
+      );
 
       const isMermaidWrapper = MERMAID_WRAPPER_LANG_RE.test(rawLang);
       const isMermaidHeader = MERMAID_HEADER_LANG_RE.test(rawLang);
@@ -362,6 +385,21 @@ export function normalizeVisualFences(content: string): string {
             closeLine = cur;
             i += 1;
             break;
+          }
+          // Visual JSON whose closing fence is glued to the final brace: `} ] }```[ trailing prose]`
+          if (isVisualJson && cur.includes(marker)) {
+            const glued = jsonGluedCloseRe.exec(cur);
+            if (glued?.[1]) {
+              bodyLines.push(glued[1]);
+              closed = true;
+              closeLine = marker;
+              const trailing = (glued[2] ?? "").trim();
+              if (trailing) {
+                lines.splice(i + 1, 0, "", trailing);
+              }
+              i += 1;
+              break;
+            }
           }
           // Only allow inline closing marker on Mermaid lines (never inside JSON strings or untagged text)
           if ((isMermaidWrapper || isMermaidHeader) && inlineCloseRe.test(cur)) {

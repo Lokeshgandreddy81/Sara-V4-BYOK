@@ -4,6 +4,7 @@ import type { ChatMessage } from "./chatTypes";
 import {
   buildScrubberTurns,
   getScrubberDashTier,
+  MIN_SCRUBBER_TURNS,
   resolveActiveScrubberTurnId,
   type ScrubberDashTier,
   type TurnLayoutRect,
@@ -140,7 +141,7 @@ export const ConversationScrubber: React.FC<ConversationScrubberProps> = ({
     setPopoverTop(clampedTop);
   }, []);
 
-  if (turns.length === 0) return null;
+  if (turns.length < MIN_SCRUBBER_TURNS) return null;
 
   const hoveredTurn = hoveredIndex !== null ? turns[hoveredIndex] : null;
 
@@ -168,7 +169,7 @@ export const ConversationScrubber: React.FC<ConversationScrubberProps> = ({
       aria-label="Conversation turns"
       data-testid="message-navigation-rail"
       onMouseLeave={() => setHoveredTurnId(null)}
-      className="group/rail pointer-events-auto absolute left-1.5 top-[calc(50%-2.75rem)] z-30 -translate-y-1/2 sm:left-2.5"
+      className="group/rail pointer-events-auto absolute left-1.5 max-sm:hidden top-[calc(50%-2.75rem)] z-30 -translate-y-1/2 sm:left-2.5"
     >
       <div
         ref={trackRef}

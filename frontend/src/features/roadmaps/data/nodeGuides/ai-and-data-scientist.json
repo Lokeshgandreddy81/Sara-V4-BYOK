@@ -1,0 +1,2707 @@
+{
+  "mathematics": {
+    "description": "In AI & Data Scientist work, Mathematics is a key part of Mathematical Foundations & Statistics. Study how Mathematics fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "linear-algebra": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "vectors-matrices-transformations": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "matrix-multiplication-inversion": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "eigenvalues-and-eigenvectors": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "singular-value-decomposition-svd": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "calculus-optimization": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "differential-integral-calculus": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "partial-derivatives-chain-rule": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "gradients-jacobians-hessians": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "optimization-gradient-descent": {
+    "description": "In AI & Data Scientist work, Optimization & Gradient Descent is a key part of Mathematics. Study how Optimization & Gradient Descent fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "statistics": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "descriptive-probability": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "descriptive-statistics-mean-variance-iqr": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "probability-axioms-bayes-theorem": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "central-limit-theorem-clt": {
+    "description": "In AI & Data Scientist work, Central Limit Theorem (CLT) is a key part of Statistics. Study how Central Limit Theorem (CLT) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "probability-distributions-normal-binomial-poisson": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "inference-experimentation": {
+    "description": "In AI & Data Scientist work, Inference & Experimentation is a key part of Statistics. Study how Inference & Experimentation fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "hypothesis-testing-p-values-alpha-levels": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "confidence-intervals-type-i-ii-errors": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "a-b-testing-sample-sizing": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "increasing-test-sensitivity-cuped": {
+    "description": "In AI & Data Scientist work, Increasing Test Sensitivity (CUPED) is a key part of Statistics. Study how Increasing Test Sensitivity (CUPED) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "ratio-metrics-deltas-bootstrapping": {
+    "description": "In AI & Data Scientist work, Ratio Metrics, Deltas & Bootstrapping is a key part of Statistics. Study how Ratio Metrics, Deltas & Bootstrapping fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "econometrics": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "econometrics-timeseries": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "pre-requisites-of-econometrics": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "ordinary-least-squares-ols-assumptions": {
+    "description": "In AI & Data Scientist work, Ordinary Least Squares (OLS) & Assumptions is a key part of Econometrics. Study how Ordinary Least Squares (OLS) & Assumptions fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "time-series-analysis-stationarity-arima": {
+    "description": "In AI & Data Scientist work, Time Series Analysis (Stationarity, ARIMA) is a key part of Econometrics. Study how Time Series Analysis (Stationarity, ARIMA) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "fitting-probability-distributions": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "coding": {
+    "description": "In AI & Data Scientist work, Coding is a key part of Programming, Data Structures & SQL. Study how Coding fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "python-language-mastery": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "learn-python-syntax-functions-types": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "object-oriented-programming-oop": {
+    "description": "In AI & Data Scientist work, Object-Oriented Programming (OOP) is a key part of Coding. Study how Object-Oriented Programming (OOP) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "virtual-environments-venv-conda-poetry": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "data-structures-algorithms": {
+    "description": "In AI & Data Scientist work, Data Structures & Algorithms is a key part of Coding. Study how Data Structures & Algorithms fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated DSA Roadmap",
+        "roadmapId": "skill-dsa"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "arrays-hash-maps-linked-lists-trees": {
+    "description": "In AI & Data Scientist work, Arrays, Hash Maps, Linked Lists, Trees is a key part of Coding. Study how Arrays, Hash Maps, Linked Lists, Trees fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "sorting-searching-graph-traversal": {
+    "description": "In AI & Data Scientist work, Sorting, Searching & Graph Traversal is a key part of Coding. Study how Sorting, Searching & Graph Traversal fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "time-space-complexity-big-o": {
+    "description": "In AI & Data Scientist work, Time & Space Complexity (Big-O) is a key part of Coding. Study how Time & Space Complexity (Big-O) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "sql-database-querying": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated SQL Roadmap",
+        "roadmapId": "skill-sql"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "select-filtering-grouping-sorting": {
+    "description": "In AI & Data Scientist work, SELECT, Filtering, Grouping & Sorting is a key part of Coding. Study how SELECT, Filtering, Grouping & Sorting fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "joins-inner-left-cross-self": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "window-functions-row-number-rank-lead-lag": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "subqueries-ctes-aggregations": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "git-branching-commits-prs": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "exploratory-data-analysis": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "visualization-feature-engineering": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "matplotlib-seaborn-statistical-charts": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "interactive-plotly-dashboards": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "categorical-encoding-one-hot-target-ordinal": {
+    "description": "In AI & Data Scientist work, Categorical Encoding (One-Hot, Target, Ordinal) is a key part of Exploratory Data Analysis. Study how Categorical Encoding (One-Hot, Target, Ordinal) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "feature-scaling-standardscaler-minmaxscaler": {
+    "description": "In AI & Data Scientist work, Feature Scaling (StandardScaler, MinMaxScaler) is a key part of Exploratory Data Analysis. Study how Feature Scaling (StandardScaler, MinMaxScaler) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "feature-extraction-correlation-analysis": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "data-wrangling-cleaning": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "numpy-multidimensional-arrays-vectorization": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "pandas-dataframes-filtering-slicing-merging": {
+    "description": "Modern data engineering and analytics rely on vectorized tabular processing, columnar formats (Parquet/Iceberg), declarative SQL transformations (dbt), and reliable workflow orchestration (Airflow/Dagster) to turn raw events into trusted analytical datasets.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — Data Engineering Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      }
+    ]
+  },
+  "handling-missing-values-outlier-detection": {
+    "description": "In AI & Data Scientist work, Handling Missing Values & Outlier Detection is a key part of Exploratory Data Analysis. Study how Handling Missing Values & Outlier Detection fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "data-imputation-type-casting": {
+    "description": "In AI & Data Scientist work, Data Imputation & Type Casting is a key part of Exploratory Data Analysis. Study how Data Imputation & Type Casting fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pandas Official Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "kind": "official",
+        "title": "dbt Developer Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "machine-learning": {
+    "description": "In AI & Data Scientist work, Machine Learning is a key part of Classical Machine Learning & Validation. Study how Machine Learning fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "unsupervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "k-means-hierarchical-clustering": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "dbscan-density-based-clustering": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "principal-component-analysis-pca": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "t-sne-umap-dimensionality-reduction": {
+    "description": "In AI & Data Scientist work, t-SNE & UMAP Dimensionality Reduction is a key part of Machine Learning. Study how t-SNE & UMAP Dimensionality Reduction fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "model-evaluation-tuning": {
+    "description": "AI evaluations and safety guardrails measure accuracy, faithfulness, latency, and robustness against prompt injection before and after every model or prompt change—combining deterministic assertions, LLM-as-judge rubrics, and human review.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Working with Evals Guide",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "kind": "official",
+        "title": "Langfuse Open-Source LLM Observability Docs",
+        "url": "https://langfuse.com/docs"
+      },
+      {
+        "kind": "docs",
+        "title": "RAGAS Evaluation Framework Docs",
+        "url": "https://docs.ragas.io/"
+      }
+    ]
+  },
+  "train-val-test-splits-k-fold-cross-validation": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "precision-recall-f1-score-roc-auc": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "bias-variance-tradeoff-regularization-l1-l2": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "hyperparameter-optimization-optuna-gridsearch": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "supervised-learning": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "linear-polynomial-regression": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "logistic-regression-for-binary-multi-class": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "decision-trees-random-forests": {
+    "description": "In AI & Data Scientist work, Decision Trees & Random Forests is a key part of Machine Learning. Study how Decision Trees & Random Forests fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "gradient-boosting-xgboost-lightgbm-catboost": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "support-vector-machines-svm-knn": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "deep-learning": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "neural-network-architecture": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "perceptrons-multi-layer-perceptrons-mlp": {
+    "description": "In AI & Data Scientist work, Perceptrons & Multi-Layer Perceptrons (MLP) is a key part of Deep Learning. Study how Perceptrons & Multi-Layer Perceptrons (MLP) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "activation-functions-relu-gelu-sigmoid-softmax": {
+    "description": "In AI & Data Scientist work, Activation Functions (ReLU, GELU, Sigmoid, Softmax) is a key part of Deep Learning. Study how Activation Functions (ReLU, GELU, Sigmoid, Softmax) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "backpropagation-gradient-optimization": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "optimizers-sgd-adam-adamw-schedulers": {
+    "description": "In AI & Data Scientist work, Optimizers (SGD, Adam, AdamW, Schedulers) is a key part of Deep Learning. Study how Optimizers (SGD, Adam, AdamW, Schedulers) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "loss-functions-cross-entropy-mse-triplet": {
+    "description": "In AI & Data Scientist work, Loss Functions (Cross-Entropy, MSE, Triplet) is a key part of Deep Learning. Study how Loss Functions (Cross-Entropy, MSE, Triplet) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "frameworks-hardware": {
+    "description": "In AI & Data Scientist work, Frameworks & Hardware is a key part of Deep Learning. Study how Frameworks & Hardware fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "pytorch-tensors-autograd-dataloader": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "building-custom-nn-module-architectures": {
+    "description": "In AI & Data Scientist work, Building Custom nn.Module Architectures is a key part of Deep Learning. Study how Building Custom nn.Module Architectures fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "tensorflow-keras-alternative": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "gpu-hardware-acceleration-cuda": {
+    "description": "LLM inference engineering optimizes latency (TTFT, inter-token latency), throughput (tokens/sec), and GPU memory across prefill and decode phases. Key levers include PagedAttention KV-cache management, continuous batching, FP8/INT4 quantization, speculative decoding, and tensor parallelism.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "vLLM Official Documentation",
+        "url": "https://docs.vllm.ai/en/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "SGLang Official Documentation",
+        "url": "https://docs.sglang.ai/"
+      },
+      {
+        "kind": "article",
+        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
+      }
+    ]
+  },
+  "computer-vision-cv": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "convolutional-layers-pooling-kernels": {
+    "description": "In AI & Data Scientist work, Convolutional Layers, Pooling & Kernels is a key part of Deep Learning. Study how Convolutional Layers, Pooling & Kernels fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "transfer-learning-resnet-efficientnet-convnext": {
+    "description": "In AI & Data Scientist work, Transfer Learning (ResNet, EfficientNet, ConvNeXt) is a key part of Deep Learning. Study how Transfer Learning (ResNet, EfficientNet, ConvNeXt) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "object-detection-yolo-faster-r-cnn": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "natural-language-processing-nlp": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "tokenization-word-embeddings": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "rnns-lstms-sequence-modeling": {
+    "description": "In AI & Data Scientist work, RNNs, LSTMs & Sequence Modeling is a key part of Deep Learning. Study how RNNs, LSTMs & Sequence Modeling fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "transformer-architecture-self-attention": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "pretrained-language-models-bert-roberta": {
+    "description": "In AI & Data Scientist work, Pretrained Language Models (BERT, RoBERTa) is a key part of Deep Learning. Study how Pretrained Language Models (BERT, RoBERTa) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "ai-engineering": {
+    "description": "In AI & Data Scientist work, AI Engineering is a key part of Modern Generative AI, RAG & LLMs. Study how AI Engineering fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "agentic-workflows": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "ai-agent-architectures-react-loops": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "tool-calling-function-calling-apis": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "langchain-langgraph-llamaindex": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "model-context-protocol-mcp-tools": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "model-adaptation-fine-tuning": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "parameter-efficient-fine-tuning-lora-qlora": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "direct-preference-optimization-dpo-rlhf": {
+    "description": "Deep learning trains multi-layer neural networks via backpropagation and gradient-based optimizers to learn representations from text, vision, and audio. Mastering autograd, loss functions, regularization, and parameter-efficient fine-tuning (LoRA/QLoRA) is essential for adapting models.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PyTorch Official Tutorials",
+        "url": "https://pytorch.org/tutorials/"
+      },
+      {
+        "kind": "video",
+        "title": "fast.ai — Practical Deep Learning for Coders (Video Course)",
+        "url": "https://course.fast.ai/"
+      },
+      {
+        "kind": "course",
+        "title": "Stanford CS231n Deep Learning Notes",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "model-quantization-local-inference-vllm-ollama": {
+    "description": "LLM inference engineering optimizes latency (TTFT, inter-token latency), throughput (tokens/sec), and GPU memory across prefill and decode phases. Key levers include PagedAttention KV-cache management, continuous batching, FP8/INT4 quantization, speculative decoding, and tensor parallelism.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "vLLM Official Documentation",
+        "url": "https://docs.vllm.ai/en/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "SGLang Official Documentation",
+        "url": "https://docs.sglang.ai/"
+      },
+      {
+        "kind": "article",
+        "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+        "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
+      }
+    ]
+  },
+  "foundation-models-prompting": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "large-language-models-gpt-4-claude-3-7-gemini-2-5": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "prompt-engineering-system-prompt-design": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "structured-json-outputs-schema-enforcement": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "retrieval-augmented-generation-rag": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "chunking-embeddings-semantic-search": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "vector-databases-chroma-pinecone-qdrant": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "hybrid-search-cross-encoder-reranking": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "advanced-rag-graphrag-multi-hop": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "mlops": {
+    "description": "MLOps brings software engineering discipline to machine learning—versioning datasets and models, tracking experiments, automating training/evaluation pipelines, serving models reliably, and monitoring data and concept drift in production.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated MLOps Roadmap",
+        "roadmapId": "mlops"
+      },
+      {
+        "kind": "course",
+        "title": "Made With ML — MLOps Production Course (Free)",
+        "url": "https://madewithml.com/"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+      }
+    ]
+  },
+  "serving-experiment-tracking": {
+    "description": "MLOps brings software engineering discipline to machine learning—versioning datasets and models, tracking experiments, automating training/evaluation pipelines, serving models reliably, and monitoring data and concept drift in production.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Made With ML — MLOps Production Course (Free)",
+        "url": "https://madewithml.com/"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+      }
+    ]
+  },
+  "model-serving-with-fastapi-uvicorn": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "docker-containerization-for-ml-services": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  },
+  "experiment-tracking-with-mlflow-w-b": {
+    "description": "MLOps brings software engineering discipline to machine learning—versioning datasets and models, tracking experiments, automating training/evaluation pipelines, serving models reliably, and monitoring data and concept drift in production.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Made With ML — MLOps Production Course (Free)",
+        "url": "https://madewithml.com/"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+      }
+    ]
+  },
+  "model-registries-semantic-versioning": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "pipelines-observability": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "ci-cd-automation-github-actions": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "data-drift-concept-drift-monitoring": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "model-performance-latency-telemetry": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "vibe-coding": {
+    "description": "In AI & Data Scientist work, Vibe Coding is a key part of MLOps, Model Deployment & Delivery. Study how Vibe Coding fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Vibe Coding Roadmap",
+        "roadmapId": "skill-vibe-coding"
+      },
+      {
+        "kind": "course",
+        "title": "Made With ML — MLOps Production Course (Free)",
+        "url": "https://madewithml.com/"
+      },
+      {
+        "kind": "course",
+        "title": "DataTalks.Club — MLOps Zoomcamp (Free)",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      }
+    ]
+  },
+  "ai-assisted-development": {
+    "description": "In AI & Data Scientist work, AI-Assisted Development is a key part of Vibe Coding. Study how AI-Assisted Development fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "ai-coding-assistants-cursor-claude-code-copilot": {
+    "description": "In AI & Data Scientist work, AI Coding Assistants (Cursor, Claude Code, Copilot) is a key part of Vibe Coding. Study how AI Coding Assistants (Cursor, Claude Code, Copilot) fits into combining statistical rigor, machine learning modeling, and modern AI systems to solve real-world problems, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Data Science & ML Tracks",
+        "url": "https://www.kaggle.com/learn"
+      },
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Linear Algebra & Neural Networks (Video)",
+        "url": "https://www.3blue1brown.com/"
+      }
+    ]
+  },
+  "rapid-prototyping-uis-streamlit-gradio": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "automated-code-generation-unit-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  }
+}

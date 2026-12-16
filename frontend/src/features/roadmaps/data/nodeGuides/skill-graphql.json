@@ -1,0 +1,2652 @@
+{
+  "rest-vs-graphql": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "why-graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "single-http-endpoint-post-graphql": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "elimination-of-over-fetching": {
+    "description": "Within GraphQL, Elimination of Over-fetching belongs to the REST vs GraphQL area. Learn how Elimination of Over-fetching works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "elimination-of-under-fetching-waterfall-requests": {
+    "description": "Within GraphQL, Elimination of Under-fetching (Waterfall requests) belongs to the REST vs GraphQL area. Learn how Elimination of Under-fetching (Waterfall requests) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "client-specified-data-shapes": {
+    "description": "Within GraphQL, Client-Specified Data Shapes belongs to the REST vs GraphQL area. Learn how Client-Specified Data Shapes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "architectural-concepts": {
+    "description": "Within GraphQL, Architectural Concepts belongs to the REST vs GraphQL area. Learn how Architectural Concepts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "strong-contract-self-documenting-api": {
+    "description": "Within GraphQL, Strong Contract & Self-Documenting API belongs to the REST vs GraphQL area. Learn how Strong Contract & Self-Documenting API works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "graphql-specification-vs-libraries": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "network-transport-http-websockets-sse": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "json-formatted-responses-data-errors": {
+    "description": "Within GraphQL, JSON-formatted Responses (data & errors) belongs to the REST vs GraphQL area. Learn how JSON-formatted Responses (data & errors) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "schema-definition-language-sdl": {
+    "description": "Within GraphQL, Schema Definition Language (SDL) belongs to the GraphQL Foundations area. Learn how Schema Definition Language (SDL) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "sdl-syntax": {
+    "description": "Within GraphQL, SDL Syntax belongs to the Schema Definition Language (SDL) area. Learn how SDL Syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "type-query-mutation-subscription-root-types": {
+    "description": "Within GraphQL, type, query, mutation & subscription Root Types belongs to the Schema Definition Language (SDL) area. Learn how type, query, mutation & subscription Root Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "schema-first-development-pattern": {
+    "description": "Within GraphQL, Schema-First Development Pattern belongs to the Schema Definition Language (SDL) area. Learn how Schema-First Development Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "code-first-typegraphql-pothos-nexus": {
+    "description": "Within GraphQL, Code-First (TypeGraphQL, Pothos, Nexus) belongs to the Schema Definition Language (SDL) area. Learn how Code-First (TypeGraphQL, Pothos, Nexus) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "schema-comments-docstrings-markdown": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "exploration-tooling": {
+    "description": "Within GraphQL, Exploration & Tooling belongs to the Schema Definition Language (SDL) area. Learn how Exploration & Tooling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "graphql-playground-graphiql-explorer": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo-studio-sandbox": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "introspection-query-mechanics-schema-type": {
+    "description": "Within GraphQL, Introspection Query Mechanics (__schema, __type) belongs to the Schema Definition Language (SDL) area. Learn how Introspection Query Mechanics (__schema, __type) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "queries-mutations": {
+    "description": "Within GraphQL, Queries & Mutations belongs to the Core Operations area. Learn how Queries & Mutations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "read-operations-queries": {
+    "description": "Within GraphQL, Read Operations (Queries) belongs to the Queries & Mutations area. Learn how Read Operations (Queries) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "query-operation-syntax-operation-names": {
+    "description": "Within GraphQL, Query Operation Syntax & Operation Names belongs to the Queries & Mutations area. Learn how Query Operation Syntax & Operation Names works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "field-selection-nested-sub-fields": {
+    "description": "Within GraphQL, Field Selection & Nested Sub-fields belongs to the Queries & Mutations area. Learn how Field Selection & Nested Sub-fields works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "field-aliases-alias-originalfield": {
+    "description": "Within GraphQL, Field Aliases (alias: originalField) belongs to the Queries & Mutations area. Learn how Field Aliases (alias: originalField) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "field-arguments-limit-offset-filter": {
+    "description": "Within GraphQL, Field Arguments (limit, offset, filter) belongs to the Queries & Mutations area. Learn how Field Arguments (limit, offset, filter) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "write-operations-mutations": {
+    "description": "Within GraphQL, Write Operations (Mutations) belongs to the Queries & Mutations area. Learn how Write Operations (Mutations) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "mutation-operation-syntax": {
+    "description": "Within GraphQL, Mutation Operation Syntax belongs to the Queries & Mutations area. Learn how Mutation Operation Syntax works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "atomic-sequential-execution-guarantee": {
+    "description": "Within GraphQL, Atomic & Sequential Execution Guarantee belongs to the Queries & Mutations area. Learn how Atomic & Sequential Execution Guarantee works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "returning-modified-entity-from-mutation": {
+    "description": "Within GraphQL, Returning Modified Entity from Mutation belongs to the Queries & Mutations area. Learn how Returning Modified Entity from Mutation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "handling-business-logic-validation-errors": {
+    "description": "Within GraphQL, Handling Business Logic Validation Errors belongs to the Queries & Mutations area. Learn how Handling Business Logic Validation Errors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "fragments-variables-directives": {
+    "description": "Within GraphQL, Fragments, Variables & Directives belongs to the Core Operations area. Learn how Fragments, Variables & Directives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "fragments": {
+    "description": "Within GraphQL, Fragments belongs to the Fragments, Variables & Directives area. Learn how Fragments works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "reusable-named-fragments-fragment-userfields-on-user": {
+    "description": "Within GraphQL, Reusable Named Fragments (fragment UserFields on User) belongs to the Fragments, Variables & Directives area. Learn how Reusable Named Fragments (fragment UserFields on User) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "inline-fragments-on-concretetype-for-unions-interfaces": {
+    "description": "Within GraphQL, Inline Fragments (on ConcreteType for Unions/Interfaces) belongs to the Fragments, Variables & Directives area. Learn how Inline Fragments (on ConcreteType for Unions/Interfaces) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "fragment-colocation-on-components": {
+    "description": "Within GraphQL, Fragment Colocation on Components belongs to the Fragments, Variables & Directives area. Learn how Fragment Colocation on Components works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "variables-directives": {
+    "description": "Within GraphQL, Variables & Directives belongs to the Fragments, Variables & Directives area. Learn how Variables & Directives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "parameterized-queries-id-id-limit-int-10": {
+    "description": "Within GraphQL, Parameterized Queries ($id: ID!, $limit: Int = 10) belongs to the Fragments, Variables & Directives area. Learn how Parameterized Queries ($id: ID!, $limit: Int = 10) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "dynamic-variables-json-payload": {
+    "description": "Within GraphQL, Dynamic Variables JSON Payload belongs to the Fragments, Variables & Directives area. Learn how Dynamic Variables JSON Payload works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "include-if-boolean-directive": {
+    "description": "Within GraphQL, @include(if: Boolean) Directive belongs to the Fragments, Variables & Directives area. Learn how @include(if: Boolean) Directive works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "skip-if-boolean-directive": {
+    "description": "Within GraphQL, @skip(if: Boolean) Directive belongs to the Fragments, Variables & Directives area. Learn how @skip(if: Boolean) Directive works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "deprecated-reason-string-schema-directive": {
+    "description": "Within GraphQL, @deprecated(reason: String) Schema Directive belongs to the Fragments, Variables & Directives area. Learn how @deprecated(reason: String) Schema Directive works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "subscriptions-real-time": {
+    "description": "Within GraphQL, Subscriptions & Real-Time belongs to the Core Operations area. Learn how Subscriptions & Real-Time works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "real-time-subscriptions": {
+    "description": "Within GraphQL, Real-Time Subscriptions belongs to the Subscriptions & Real-Time area. Learn how Real-Time Subscriptions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "subscription-root-type-definition": {
+    "description": "Within GraphQL, Subscription Root Type Definition belongs to the Subscriptions & Real-Time area. Learn how Subscription Root Type Definition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "event-driven-architecture-with-pubsub": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "websockets-graphql-ws-protocol": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "server-sent-events-graphql-sse-protocol": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "scalability-infrastructure": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "connection-lifecycle-keep-alives": {
+    "description": "Within GraphQL, Connection Lifecycle & Keep-Alives belongs to the Subscriptions & Real-Time area. Learn how Connection Lifecycle & Keep-Alives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "connection-authentication-auth-tokens": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "redis-pubsub-for-horizontal-scalability": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "type-system-scalars": {
+    "description": "Within GraphQL, Type System & Scalars belongs to the Schema & Type System area. Learn how Type System & Scalars works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "scalars-modifiers": {
+    "description": "Within GraphQL, Scalars & Modifiers belongs to the Type System & Scalars area. Learn how Scalars & Modifiers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "default-scalars-int-float-string-boolean-id": {
+    "description": "Within GraphQL, Default Scalars: Int, Float, String, Boolean, ID belongs to the Type System & Scalars area. Learn how Default Scalars: Int, Float, String, Boolean, ID works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "non-null-modifier": {
+    "description": "Within GraphQL, Non-Null Modifier (!) belongs to the Type System & Scalars area. Learn how Non-Null Modifier (!) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "list-modifier-t-combinations-string": {
+    "description": "Within GraphQL, List Modifier ([T]) & Combinations ([String!]!) belongs to the Type System & Scalars area. Learn how List Modifier ([T]) & Combinations ([String!]!) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "custom-scalars-datetime-json-emailaddress": {
+    "description": "Within GraphQL, Custom Scalars (DateTime, JSON, EmailAddress) belongs to the Type System & Scalars area. Learn how Custom Scalars (DateTime, JSON, EmailAddress) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "graphql-scalars-utility-library": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "complex-types": {
+    "description": "Within GraphQL, Complex Types belongs to the Type System & Scalars area. Learn how Complex Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "object-types-field-definitions": {
+    "description": "Within GraphQL, Object Types & Field Definitions belongs to the Type System & Scalars area. Learn how Object Types & Field Definitions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "enums-enum-role-admin-user-guest": {
+    "description": "Within GraphQL, Enums (enum Role { ADMIN USER GUEST }) belongs to the Type System & Scalars area. Learn how Enums (enum Role { ADMIN USER GUEST }) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "input-object-types-input-createuserinput": {
+    "description": "Within GraphQL, Input Object Types (input CreateUserInput) belongs to the Type System & Scalars area. Learn how Input Object Types (input CreateUserInput) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "input-vs-object-type-distinct-separation": {
+    "description": "Within GraphQL, Input vs Object Type Distinct Separation belongs to the Type System & Scalars area. Learn how Input vs Object Type Distinct Separation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "abstract-types-interfaces-unions": {
+    "description": "Within GraphQL, Abstract Types: Interfaces & Unions belongs to the Schema & Type System area. Learn how Abstract Types: Interfaces & Unions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "interfaces": {
+    "description": "Within GraphQL, Interfaces belongs to the Abstract Types: Interfaces & Unions area. Learn how Interfaces works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "interface-contracts-interface-node-id-id": {
+    "description": "Within GraphQL, Interface Contracts (interface Node { id: ID! }) belongs to the Abstract Types: Interfaces & Unions area. Learn how Interface Contracts (interface Node { id: ID! }) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "multiple-interface-implementation": {
+    "description": "Within GraphQL, Multiple Interface Implementation belongs to the Abstract Types: Interfaces & Unions area. Learn how Multiple Interface Implementation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "resolvetype-type-resolution-resolver": {
+    "description": "Within GraphQL, __resolveType Type Resolution Resolver belongs to the Abstract Types: Interfaces & Unions area. Learn how __resolveType Type Resolution Resolver works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "inline-fragments-for-field-access-on-user": {
+    "description": "Within GraphQL, Inline Fragments for Field Access (... on User) belongs to the Abstract Types: Interfaces & Unions area. Learn how Inline Fragments for Field Access (... on User) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "unions-result-types": {
+    "description": "Within GraphQL, Unions & Result Types belongs to the Abstract Types: Interfaces & Unions area. Learn how Unions & Result Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "union-types-union-searchresult-user-post": {
+    "description": "Within GraphQL, Union Types (union SearchResult = User | Post) belongs to the Abstract Types: Interfaces & Unions area. Learn how Union Types (union SearchResult = User | Post) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "heterogeneous-results-without-common-fields": {
+    "description": "Within GraphQL, Heterogeneous Results without Common Fields belongs to the Abstract Types: Interfaces & Unions area. Learn how Heterogeneous Results without Common Fields works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "error-handling-as-union-pattern-result-error": {
+    "description": "Within GraphQL, Error Handling as Union Pattern (Result | Error) belongs to the Abstract Types: Interfaces & Unions area. Learn how Error Handling as Union Pattern (Result | Error) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "exhaustive-type-matching-in-clients": {
+    "description": "Within GraphQL, Exhaustive Type Matching in Clients belongs to the Abstract Types: Interfaces & Unions area. Learn how Exhaustive Type Matching in Clients works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "resolver-tree-execution": {
+    "description": "Within GraphQL, Resolver Tree & Execution belongs to the Server Implementation & Resolvers area. Learn how Resolver Tree & Execution works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "resolver-fundamentals": {
+    "description": "Within GraphQL, Resolver Fundamentals belongs to the Resolver Tree & Execution area. Learn how Resolver Fundamentals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "resolver-signature-parent-args-context-info": {
+    "description": "Within GraphQL, Resolver Signature (parent, args, context, info) belongs to the Resolver Tree & Execution area. Learn how Resolver Signature (parent, args, context, info) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "resolver-execution-pipeline-ast-traversal": {
+    "description": "Within GraphQL, Resolver Execution Pipeline & AST Traversal belongs to the Resolver Tree & Execution area. Learn how Resolver Execution Pipeline & AST Traversal works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "default-resolvers-property-mapping": {
+    "description": "Within GraphQL, Default Resolvers & Property Mapping belongs to the Resolver Tree & Execution area. Learn how Default Resolvers & Property Mapping works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "context-initialization-auth-user-session-db": {
+    "description": "Within GraphQL, Context Initialization (Auth, User Session, DB) belongs to the Resolver Tree & Execution area. Learn how Context Initialization (Auth, User Session, DB) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "server-frameworks": {
+    "description": "Within GraphQL, Server Frameworks belongs to the Resolver Tree & Execution area. Learn how Server Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo-server": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "graphql-yoga-the-guild-envelop": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "mercurius-fastify-graphql": {
+    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js Official Learn Guides",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "docs",
+        "title": "Fastify Official Documentation",
+        "url": "https://fastify.dev/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Express.js Guide",
+        "url": "https://expressjs.com/en/guide/routing.html"
+      }
+    ]
+  },
+  "nestjs-graphql-integration": {
+    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Node.js Official Learn Guides",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "docs",
+        "title": "Fastify Official Documentation",
+        "url": "https://fastify.dev/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Express.js Guide",
+        "url": "https://expressjs.com/en/guide/routing.html"
+      }
+    ]
+  },
+  "the-n-1-problem-dataloader": {
+    "description": "Within GraphQL, The N+1 Problem & DataLoader belongs to the Server Implementation & Resolvers area. Learn how The N+1 Problem & DataLoader works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "dataloader-deep-dive": {
+    "description": "Within GraphQL, DataLoader Deep Dive belongs to the The N+1 Problem & DataLoader area. Learn how DataLoader Deep Dive works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "understanding-the-n-1-query-problem": {
+    "description": "Within GraphQL, Understanding the N+1 Query Problem belongs to the The N+1 Problem & DataLoader area. Learn how Understanding the N+1 Query Problem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "dataloader-utility-by-lee-byron": {
+    "description": "Within GraphQL, DataLoader Utility by Lee Byron belongs to the The N+1 Problem & DataLoader area. Learn how DataLoader Utility by Lee Byron works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "batching-with-tick-execution-queue": {
+    "description": "Within GraphQL, Batching with Tick Execution Queue belongs to the The N+1 Problem & DataLoader area. Learn how Batching with Tick Execution Queue works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "per-request-caching-lifecycle-memory-leaks-prevention": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "practical-database-optimization": {
+    "description": "Within GraphQL, Practical Database Optimization belongs to the The N+1 Problem & DataLoader area. Learn how Practical Database Optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "prime-clear-dataloader-cache": {
+    "description": "Within GraphQL, Prime & Clear DataLoader Cache belongs to the The N+1 Problem & DataLoader area. Learn how Prime & Clear DataLoader Cache works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "dataloader-with-sql-in-queries": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "dataloader-for-nosql-microservice-fan-out": {
+    "description": "NoSQL and specialized datastores trade relational joins for targeted access patterns—document, wide-column, key-value, graph, full-text search, and time-series engines. Choose them based on query shapes, write throughput, and consistency needs.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "MongoDB Official Documentation",
+        "url": "https://www.mongodb.com/docs/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS — What is NoSQL?",
+        "url": "https://aws.amazon.com/nosql/"
+      }
+    ]
+  },
+  "context-scoped-dataloader-factory-pattern": {
+    "description": "Within GraphQL, Context-scoped DataLoader Factory Pattern belongs to the The N+1 Problem & DataLoader area. Learn how Context-scoped DataLoader Factory Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "federation-microservices": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "apollo-federation": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo-federation-v2": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "subgraphs-supergraph-router": {
+    "description": "Within GraphQL, Subgraphs & Supergraph Router belongs to the Federation & Microservices area. Learn how Subgraphs & Supergraph Router works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "key-entity-directive-representation": {
+    "description": "Within GraphQL, @key Entity Directive & Representation belongs to the Federation & Microservices area. Learn how @key Entity Directive & Representation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "shareable-override-directives": {
+    "description": "Within GraphQL, @shareable & @override Directives belongs to the Federation & Microservices area. Learn how @shareable & @override Directives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "gateway-architecture": {
+    "description": "Within GraphQL, Gateway Architecture belongs to the Federation & Microservices area. Learn how Gateway Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "schema-stitching-legacy-flexible-alternative": {
+    "description": "Within GraphQL, Schema Stitching (Legacy / Flexible Alternative) belongs to the Federation & Microservices area. Learn how Schema Stitching (Legacy / Flexible Alternative) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "rover-cli-apollo-router-rust-engine": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "contract-schemas-field-visibility": {
+    "description": "Within GraphQL, Contract Schemas & Field Visibility belongs to the Federation & Microservices area. Learn how Contract Schemas & Field Visibility works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo-client-state-management": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "apollo-client": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo-client-setup-httplink": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "usequery-usemutation-usesubscription-hooks": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "fetch-policies-cache-first-network-only-no-cache": {
+    "description": "Within GraphQL, Fetch Policies (cache-first, network-only, no-cache) belongs to the Apollo Client & State Management area. Learn how Fetch Policies (cache-first, network-only, no-cache) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "pagination-helpers-offsetlimitpagination-relaystylepagination": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "normalized-caching": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "normalized-inmemorycache-typename-id": {
+    "description": "Within GraphQL, Normalized InMemoryCache (__typename:id) belongs to the Apollo Client & State Management area. Learn how Normalized InMemoryCache (__typename:id) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "type-policies-custom-field-read-merge-functions": {
+    "description": "Within GraphQL, Type Policies & Custom Field Read/Merge Functions belongs to the Apollo Client & State Management area. Learn how Type Policies & Custom Field Read/Merge Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "cache-direct-updates-cache-modify-cache-writequery": {
+    "description": "Within GraphQL, Cache Direct Updates (cache.modify, cache.writeQuery) belongs to the Apollo Client & State Management area. Learn how Cache Direct Updates (cache.modify, cache.writeQuery) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "reactive-variables-makevar-for-local-state": {
+    "description": "Within GraphQL, Reactive Variables (makeVar) for Local State belongs to the Apollo Client & State Management area. Learn how Reactive Variables (makeVar) for Local State works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "alternative-clients-codegen": {
+    "description": "Within GraphQL, Alternative Clients & Codegen belongs to the Client Ecosystem area. Learn how Alternative Clients & Codegen works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "client-alternatives": {
+    "description": "Within GraphQL, Client Alternatives belongs to the Alternative Clients & Codegen area. Learn how Client Alternatives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "urql-lightweight-extensible-client": {
+    "description": "Within GraphQL, urql (Lightweight & Extensible Client) belongs to the Alternative Clients & Codegen area. Learn how urql (Lightweight & Extensible Client) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "urql-exchanges-pipeline": {
+    "description": "Within GraphQL, urql Exchanges Pipeline belongs to the Alternative Clients & Codegen area. Learn how urql Exchanges Pipeline works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "relay-facebook-s-compiler-driven-client": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "relay-cursor-connections-specification": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "type-safe-code-generation": {
+    "description": "Within GraphQL, Type-Safe Code Generation belongs to the Alternative Clients & Codegen area. Learn how Type-Safe Code Generation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "graphql-code-generator-graphql-codegen-cli": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "typescript-types-generation-from-schema": {
+    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook (Official Docs)",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      },
+      {
+        "kind": "course",
+        "title": "Total TypeScript — Beginners Tutorial (Free)",
+        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
+      }
+    ]
+  },
+  "typed-document-nodes-typed-react-hooks": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "fragment-masking-unmasking-fragment-data": {
+    "description": "Within GraphQL, Fragment Masking (Unmasking fragment data) belongs to the Alternative Clients & Codegen area. Learn how Fragment Masking (Unmasking fragment data) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "query-protection-rate-limiting": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "denial-of-service-prevention": {
+    "description": "Within GraphQL, Denial of Service Prevention belongs to the Query Protection & Rate Limiting area. Learn how Denial of Service Prevention works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "query-depth-limiting-graphql-depth-limit": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "query-complexity-cost-analysis": {
+    "description": "Within GraphQL, Query Complexity & Cost Analysis belongs to the Query Protection & Rate Limiting area. Learn how Query Complexity & Cost Analysis works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "disabling-introspection-in-production": {
+    "description": "Within GraphQL, Disabling Introspection in Production belongs to the Query Protection & Rate Limiting area. Learn how Disabling Introspection in Production works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "schema-field-suggestion-disabling": {
+    "description": "Within GraphQL, Schema Field Suggestion Disabling belongs to the Query Protection & Rate Limiting area. Learn how Schema Field Suggestion Disabling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "production-hardening": {
+    "description": "Within GraphQL, Production Hardening belongs to the Query Protection & Rate Limiting area. Learn how Production Hardening works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "persisted-queries-query-allowlisting": {
+    "description": "Within GraphQL, Persisted Queries & Query Allowlisting belongs to the Query Protection & Rate Limiting area. Learn how Persisted Queries & Query Allowlisting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "automatic-persisted-queries-apq-with-redis": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "field-level-rate-limiting": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "request-payload-size-limits": {
+    "description": "Within GraphQL, Request Payload Size Limits belongs to the Query Protection & Rate Limiting area. Learn how Request Payload Size Limits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "auth-observability": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "authentication-authorization": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "authentication-in-context-jwt-session": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "field-level-authorization-graphql-shield-envelop": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "role-based-attribute-based-access-control-rbac-abac": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "directives-for-authorization-auth": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "monitoring-auditing": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "error-masking-sanitization-in-production": {
+    "description": "Within GraphQL, Error Masking & Sanitization in Production belongs to the Auth & Observability area. Learn how Error Masking & Sanitization in Production works in practice, when to apply it, and the edge cases or trade-offs to watch for in real GraphQL projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo-studio-field-level-metrics": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "opentelemetry-tracing-for-resolvers": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "structured-logging-query-fingerprinting": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2217 @@
+{
+  "installing-laravel": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "php-roadmap": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "laravel-herd": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "yor-first-app": {
+    "description": "Within Laravel, Yor First App belongs to the Installing Laravel area. Learn how Yor First App works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "what-is-laravel": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "related-roadmaps": {
+    "description": "Within Laravel, Related Roadmaps belongs to the Installing Laravel area. Learn how Related Roadmaps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "why-web-frameworks": {
+    "description": "Within Laravel, Why Web Frameworks? belongs to the Installing Laravel area. Learn how Why Web Frameworks? works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "laravel-for-full-stack": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "laravel-for-frontend": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "inertia": {
+    "description": "Within Laravel, Inertia belongs to the Installing Laravel area. Learn how Inertia works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "livewire": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "find-the-detailed-version-of-this-roadmap-along-with-other-similar-roadmaps": {
+    "description": "Product management aligns customer pain points, business strategy, and engineering execution to ship measurable outcomes. Strong PMs frame crisp problem statements, prioritize with evidence, define clear success metrics, and iterate tightly from user feedback.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "SVPG — Silicon Valley Product Group Articles",
+        "url": "https://www.svpg.com/articles/"
+      },
+      {
+        "kind": "article",
+        "title": "Lenny's Newsletter — Product Guides",
+        "url": "https://www.lennysnewsletter.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Intercom on Product Management",
+        "url": "https://www.intercom.com/blog/product-management/"
+      }
+    ]
+  },
+  "create-a-new-project": {
+    "description": "Within Laravel, Create a new project belongs to the Phase 1 — Installing Laravel area. Learn how Create a new project works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "project-structure": {
+    "description": "Within Laravel, Project Structure belongs to the Create a new project area. Learn how Project Structure works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "app": {
+    "description": "Within Laravel, App belongs to the Create a new project area. Learn how App works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "bootstrap": {
+    "description": "Within Laravel, Bootstrap belongs to the Create a new project area. Learn how Bootstrap works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "config": {
+    "description": "Within Laravel, Config belongs to the Create a new project area. Learn how Config works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "database": {
+    "description": "Within Laravel, Database belongs to the Create a new project area. Learn how Database works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "breeze": {
+    "description": "Within Laravel, Breeze belongs to the Create a new project area. Learn how Breeze works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "jetstream": {
+    "description": "Within Laravel, Jetstream belongs to the Create a new project area. Learn how Jetstream works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "starter-kits": {
+    "description": "Within Laravel, Starter Kits belongs to the Create a new project area. Learn how Starter Kits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "request-response-flow": {
+    "description": "Within Laravel, Request–Response Flow belongs to the Phase 1 — Installing Laravel area. Learn how Request–Response Flow works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "public": {
+    "description": "Within Laravel, Public belongs to the Request–Response Flow area. Learn how Public works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "resources": {
+    "description": "Within Laravel, Resources belongs to the Request–Response Flow area. Learn how Resources works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "routes": {
+    "description": "Within Laravel, Routes belongs to the Request–Response Flow area. Learn how Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "storage": {
+    "description": "Within Laravel, Storage belongs to the Request–Response Flow area. Learn how Storage works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "routing-controllers": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "tests": {
+    "description": "Within Laravel, Tests belongs to the Routing & Controllers area. Learn how Tests works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "vendor": {
+    "description": "Within Laravel, Vendor belongs to the Routing & Controllers area. Learn how Vendor works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "route-model-binding": {
+    "description": "Within Laravel, Route model binding belongs to the Routing & Controllers area. Learn how Route model binding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "rate-limiting": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "basic-routes": {
+    "description": "Within Laravel, Basic Routes belongs to the Routing & Controllers area. Learn how Basic Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "cors": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "view-routes": {
+    "description": "Within Laravel, View Routes belongs to the Phase 1 — Installing Laravel area. Learn how View Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "redirect-routes": {
+    "description": "Within Laravel, Redirect Routes belongs to the Phase 1 — Installing Laravel area. Learn how Redirect Routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "advanced-routing": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "route-parameters": {
+    "description": "Within Laravel, Route parameters belongs to the Phase 1 — Installing Laravel area. Learn how Route parameters works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "named-routes": {
+    "description": "Within Laravel, Named routes belongs to the Phase 2 — Named routes area. Learn how Named routes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "views-blade": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "basic-controllers": {
+    "description": "Within Laravel, Basic controllers belongs to the Phase 2 — Named routes area. Learn how Basic controllers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "route-groups": {
+    "description": "Within Laravel, Route groups belongs to the Phase 2 — Named routes area. Learn how Route groups works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "resource-controllers": {
+    "description": "Within Laravel, Resource controllers belongs to the Phase 2 — Named routes area. Learn how Resource controllers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "global-vs-route": {
+    "description": "Within Laravel, Global vs Route belongs to the Resource controllers area. Learn how Global vs Route works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "crud-operations": {
+    "description": "Within Laravel, CRUD Operations belongs to the Resource controllers area. Learn how CRUD Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "single-action-controllers": {
+    "description": "Within Laravel, Single-action controllers belongs to the Phase 2 — Named routes area. Learn how Single-action controllers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "relationships": {
+    "description": "Within Laravel, Relationships belongs to the Single-action controllers area. Learn how Relationships works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Within Laravel, Dependency injection belongs to the Phase 2 — Named routes area. Learn how Dependency injection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "casts-accessors": {
+    "description": "Within Laravel, Casts, Accessors belongs to the Dependency injection area. Learn how Casts, Accessors works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "middleware": {
+    "description": "Within Laravel, Middleware belongs to the Dependency injection area. Learn how Middleware works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "blade-templating": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "query-scopes": {
+    "description": "Within Laravel, Query scopes belongs to the Blade Templating area. Learn how Query scopes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "if-else": {
+    "description": "Within Laravel, if, else belongs to the Blade Templating area. Learn how if, else works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "loops": {
+    "description": "Within Laravel, loops belongs to the Blade Templating area. Learn how loops works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "databases-eloquent": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "configuration": {
+    "description": "Within Laravel, Configuration belongs to the Databases & Eloquent area. Learn how Configuration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      }
+    ]
+  },
+  "eloquent-orm": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "blade-livewire": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "query-builder": {
+    "description": "Within Laravel, Query Builder belongs to the Phase 3 — Query Builder area. Learn how Query Builder works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "files": {
+    "description": "Within Laravel, Files belongs to the Query Builder area. Learn how Files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "views": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "migrations-seeders": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "json": {
+    "description": "Within Laravel, JSON belongs to the Migrations, seeders area. Learn how JSON works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "redirects": {
+    "description": "Within Laravel, Redirects belongs to the Migrations, seeders area. Learn how Redirects works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "requests-responses": {
+    "description": "Within Laravel, Requests & Responses belongs to the Phase 3 — Query Builder area. Learn how Requests & Responses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "streamed-responses": {
+    "description": "Within Laravel, Streamed Responses belongs to the Requests & Responses area. Learn how Streamed Responses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "retrieving-data-files": {
+    "description": "Within Laravel, Retrieving data & files belongs to the Requests & Responses area. Learn how Retrieving data & files works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "pagination": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "gates": {
+    "description": "Within Laravel, Gates belongs to the Pagination area. Learn how Gates works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "policies": {
+    "description": "Within Laravel, Policies belongs to the Pagination area. Learn how Policies works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "creating-responses": {
+    "description": "Within Laravel, Creating Responses belongs to the Retrieving data & files area. Learn how Creating Responses works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "forms": {
+    "description": "Within Laravel, Forms belongs to the Creating Responses area. Learn how Forms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "manual-validation": {
+    "description": "Within Laravel, Manual validation belongs to the Creating Responses area. Learn how Manual validation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "authorization": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "logging-debugging": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "error-messages": {
+    "description": "Within Laravel, Error messages belongs to the Authorization area. Learn how Error messages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "with-starter-kits": {
+    "description": "Within Laravel, With Starter Kits belongs to the Authorization area. Learn how With Starter Kits works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "validation": {
+    "description": "Within Laravel, Validation belongs to the Authorization area. Learn how Validation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "manual-authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "sanctum": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "passport": {
+    "description": "Within Laravel, Passport belongs to the Authorization area. Learn how Passport works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "authentication": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "encryption-hashing": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "error-handling": {
+    "description": "Within Laravel, Error Handling belongs to the Encryption & Hashing area. Learn how Error Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "handling-exceptions": {
+    "description": "Within Laravel, Handling Exceptions belongs to the Encryption & Hashing area. Learn how Handling Exceptions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "logging-basics": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "pest": {
+    "description": "Within Laravel, Pest belongs to the Logging Basics area. Learn how Pest works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "telescope": {
+    "description": "Within Laravel, Telescope belongs to the Logging Basics area. Learn how Telescope works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "debugbar": {
+    "description": "Within Laravel, Debugbar belongs to the Logging Basics area. Learn how Debugbar works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "message-customization": {
+    "description": "Within Laravel, Message Customization belongs to the Logging Basics area. Learn how Message Customization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "http-exceptions": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "phpunit": {
+    "description": "Within Laravel, PHPUnit belongs to the Logging Basics area. Learn how PHPUnit works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "log-stacks-messages": {
+    "description": "Within Laravel, Log Stacks & Messages belongs to the Phase 4 — Log Stacks & Messages area. Learn how Log Stacks & Messages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "testing": {
+    "description": "Within Laravel, Testing belongs to the Log Stacks & Messages area. Learn how Testing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "advanced-features": {
+    "description": "Within Laravel, Advanced Features belongs to the Log Stacks & Messages area. Learn how Advanced Features works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "debugging-basics": {
+    "description": "Within Laravel, Debugging basics belongs to the Log Stacks & Messages area. Learn how Debugging basics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "unit-feature-tests": {
+    "description": "Within Laravel, Unit & Feature tests belongs to the Phase 4 — Log Stacks & Messages area. Learn how Unit & Feature tests works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "clis": {
+    "description": "Within Laravel, CLIs belongs to the Unit & Feature tests area. Learn how CLIs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "artisan": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "sail": {
+    "description": "Within Laravel, Sail belongs to the Unit & Feature tests area. Learn how Sail works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "queues-jobs": {
+    "description": "Within Laravel, Queues & Jobs belongs to the Phase 4 — Log Stacks & Messages area. Learn how Queues & Jobs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "code-style": {
+    "description": "Within Laravel, Code Style belongs to the Queues & Jobs area. Learn how Code Style works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "pint": {
+    "description": "Within Laravel, Pint belongs to the Queues & Jobs area. Learn how Pint works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "performance": {
+    "description": "Within Laravel, Performance belongs to the Queues & Jobs area. Learn how Performance works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "optimization": {
+    "description": "Within Laravel, Optimization belongs to the Queues & Jobs area. Learn how Optimization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "health-route": {
+    "description": "Within Laravel, Health Route belongs to the Queues & Jobs area. Learn how Health Route works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "events-listeners": {
+    "description": "Within Laravel, Events & Listeners belongs to the Phase 4 — Log Stacks & Messages area. Learn how Events & Listeners works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "octane": {
+    "description": "Within Laravel, Octane belongs to the Events & Listeners area. Learn how Octane works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "deployment-options": {
+    "description": "Within Laravel, Deployment Options belongs to the Events & Listeners area. Learn how Deployment Options works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "notifications": {
+    "description": "Within Laravel, Notifications belongs to the Phase 4 — Log Stacks & Messages area. Learn how Notifications works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "monitoring": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "laravel-cloud": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "task-schedulling": {
+    "description": "Within Laravel, Task Schedulling belongs to the Phase 4 — Log Stacks & Messages area. Learn how Task Schedulling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "pulse": {
+    "description": "Within Laravel, Pulse belongs to the Task Schedulling area. Learn how Pulse works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "laravel-forge": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "localization": {
+    "description": "Technical writing turns complex systems into clear, accurate, task-oriented documentation that unblocks developers quickly. Structuring docs around tutorials, how-to guides, reference, and explanation (Diátaxis) via docs-as-code keeps them fresh.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "docs",
+        "title": "Write the Docs — Documentation Guide",
+        "url": "https://www.writethedocs.org/guide/"
+      }
+    ]
+  },
+  "tools-and-packages": {
+    "description": "Within Laravel, Tools and Packages belongs to the Localization area. Learn how Tools and Packages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Google Technical Writing Courses (Free)",
+        "url": "https://developers.google.com/tech-writing"
+      },
+      {
+        "kind": "article",
+        "title": "Diátaxis — Systematic Technical Documentation",
+        "url": "https://diataxis.fr/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "package-management": {
+    "description": "Within Laravel, Package Management belongs to the Phase 4 — Log Stacks & Messages area. Learn how Package Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "Within Laravel, Deployment belongs to the Package Management area. Learn how Deployment works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "php": {
+    "description": "Modern PHP (8.x) powers a huge share of the web through strict typing, Composer dependency management, Laravel's expressive MVC/Eloquent ecosystem, and WordPress's extensible hook, theme, and block-editor architecture.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      },
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "WordPress Developer Resources",
+        "url": "https://developer.wordpress.org/"
+      }
+    ]
+  },
+  "visit-the-following-roadmaps-to-keep-learning": {
+    "description": "Within Laravel, Visit the following roadmaps to keep learning belongs to the Deployment area. Learn how Visit the following roadmaps to keep learning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "backend": {
+    "description": "Within Laravel, Backend belongs to the Deployment area. Learn how Backend works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  },
+  "full-stack": {
+    "description": "Within Laravel, Full Stack belongs to the Deployment area. Learn how Full Stack works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Laravel projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Laravel Official Documentation",
+        "url": "https://laravel.com/docs"
+      },
+      {
+        "kind": "official",
+        "title": "PHP Official Manual",
+        "url": "https://www.php.net/manual/en/"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,18 +8,33 @@ import {
   ChevronRight,
   Circle,
   ExternalLink,
+  Heart,
   Minus,
   X,
 } from "lucide-react";
+import {
+  getCachedRoleNodeGuides,
+  loadRoleNodeGuides,
+  resolveNodeGuide,
+  type RoadmapFreeResource,
+  type RoadmapNodeGuide,
+  type RoadmapResourceKind,
+  type RoleNodeGuideMap,
+} from "../data/nodeGuides";
 import { getRoadmapCatalogEntry } from "../data/roadmapCatalog";
 import type { RoadmapTopicDescriptor, RoadmapTopicStatus } from "../services/roadmapProgressStore";
+import { useRoadmapId } from "./RoadmapIdContext";
 import { RoadmapTopicTutorPanel } from "./RoadmapTopicTutorPanel";
 
 export interface RoadmapTopicInspectorProps {
   topic: RoadmapTopicDescriptor;
   roadmapTitle: string;
+  roadmapId?: string;
+  nodeGuide?: RoadmapNodeGuide | null;
   status: RoadmapTopicStatus;
+  /** @deprecated Notes input removed from inspector; kept optional for caller compatibility. */
   note?: string;
+  /** @deprecated Proof-of-work input removed from inspector; kept optional for caller compatibility. */
   proofUrl?: string;
   topicIndex?: number;
   totalTopics?: number;
@@ -29,7 +44,9 @@ export interface RoadmapTopicInspectorProps {
   onSelectNext?: () => void;
   onChangeStatus: (status: RoadmapTopicStatus) => void;
   availableStatuses?: readonly RoadmapTopicStatus[];
+  /** @deprecated Notes input removed from inspector; kept optional for caller compatibility. */
   onChangeNote?: (note: string) => void;
+  /** @deprecated Proof-of-work input removed from inspector; kept optional for caller compatibility. */
   onChangeProofUrl?: (proofUrl: string) => void;
   onOpenLinkedRoadmap?: (roadmapId: string) => void;
   onOpenChapter?: (row: number) => void;
@@ -59,6 +76,33 @@ const IMPACT_LABELS: Record<NonNullable<RoadmapTopicDescriptor["impact"]>, strin
   high: "High impact",
   audit: "Audit check",
   recommended: "Recommended",
+};
+
+const RESOURCE_BADGE_STYLES: Record<RoadmapResourceKind, { label: string; className: string }> = {
+  roadmap: {
+    label: "Roadmap",
+    className: "bg-neutral-900 text-white",
+  },
+  official: {
+    label: "Official",
+    className: "bg-emerald-100 text-emerald-900",
+  },
+  docs: {
+    label: "Docs",
+    className: "bg-sky-100 text-sky-900",
+  },
+  article: {
+    label: "Article",
+    className: "bg-amber-200/90 text-amber-950",
+  },
+  video: {
+    label: "Video",
+    className: "bg-purple-200/90 text-purple-950",
+  },
+  course: {
+    label: "Course",
+    className: "bg-indigo-100 text-indigo-900",
+  },
 };
 
 function statusDisplayLabel(status: RoadmapTopicStatus): string {
@@ -91,9 +135,9 @@ function StatusGlyph({ status }: { status: RoadmapTopicStatus }) {
 export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
   topic,
   roadmapTitle,
+  roadmapId: explicitRoadmapId,
+  nodeGuide: explicitNodeGuide,
   status,
-  note = "",
-  proofUrl = "",
   topicIndex,
   totalTopics,
   hasPrevious = false,
@@ -102,8 +146,6 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
   onSelectNext,
   onChangeStatus,
   availableStatuses,
-  onChangeNote,
-  onChangeProofUrl,
   onOpenLinkedRoadmap,
   onOpenChapter,
   onClose,
@@ -117,6 +159,33 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const [isMobileModal, setIsMobileModal] = useState(false);
+
+  const activeRoadmapId = useRoadmapId(explicitRoadmapId);
+  const [roleGuides, setRoleGuides] = useState<RoleNodeGuideMap | null>(() =>
+    getCachedRoleNodeGuides(activeRoadmapId)
+  );
+
+  useEffect(() => {
+    if (explicitNodeGuide !== undefined) return;
+    let cancelled = false;
+    const cached = getCachedRoleNodeGuides(activeRoadmapId);
+    setRoleGuides(cached);
+    if (!activeRoadmapId || cached) return;
+
+    void loadRoleNodeGuides(activeRoadmapId).then((loaded) => {
+      if (!cancelled) {
+        setRoleGuides(loaded);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeRoadmapId, explicitNodeGuide]);
+
+  const resolvedGuide = useMemo<RoadmapNodeGuide | null>(() => {
+    if (explicitNodeGuide !== undefined) return explicitNodeGuide;
+    return resolveNodeGuide(roleGuides, topic.id, topic.title);
+  }, [explicitNodeGuide, roleGuides, topic.id, topic.title]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 1279px)");
@@ -225,6 +294,42 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
   const visibleStatusOptions = availableStatuses?.length
     ? STATUS_OPTIONS.filter((opt) => availableStatuses.includes(opt.id))
     : STATUS_OPTIONS;
+
+  const overviewText = resolvedGuide?.description || topic.summary || null;
+
+  const freeResources = useMemo<RoadmapFreeResource[]>(() => {
+    const items: RoadmapFreeResource[] = [];
+    const seen = new Set<string>();
+
+    const pushUnique = (item: RoadmapFreeResource) => {
+      const key = item.roadmapId ? `roadmap:${item.roadmapId}` : `url:${item.url ?? item.title}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      items.push(item);
+    };
+
+    if (topic.linkedRoadmapId && onOpenLinkedRoadmap) {
+      pushUnique({
+        kind: "roadmap",
+        title: `Visit Dedicated ${linkedCatalogEntry?.title ?? topic.title} Roadmap`,
+        roadmapId: topic.linkedRoadmapId,
+      });
+    }
+
+    for (const resource of resolvedGuide?.resources ?? []) {
+      if (resource.roadmapId && !onOpenLinkedRoadmap) continue;
+      if (!resource.roadmapId && !resource.url) continue;
+      pushUnique(resource);
+    }
+
+    return items;
+  }, [
+    linkedCatalogEntry?.title,
+    onOpenLinkedRoadmap,
+    resolvedGuide,
+    topic.linkedRoadmapId,
+    topic.title,
+  ]);
 
   return (
     <aside
@@ -394,51 +499,17 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
           </div>
         </section>
 
-        {/* Linked dedicated roadmap row (OpenCode task-tool-surface pattern) */}
-        {topic.linkedRoadmapId && onOpenLinkedRoadmap && (
-          <section aria-label="Dedicated roadmap">
-            <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              Deep dive
-            </h3>
-            <button
-              type="button"
-              data-component="task-tool-card"
-              onClick={() => onOpenLinkedRoadmap(topic.linkedRoadmapId!)}
-              className="group flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-none border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
-            >
-              <div
-                data-component="task-tool-surface"
-                className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 transition-colors group-hover:bg-[var(--surface-raised,#eaeaea)]"
-              >
-                <span className="truncate text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]">
-                  {linkedCatalogEntry?.title ?? topic.title}
-                </span>
-                <span className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]">
-                  Open dedicated roadmap
-                </span>
-              </div>
-              <div
-                data-component="task-tool-action"
-                className="-translate-x-1 flex w-0 shrink-0 items-center justify-center overflow-hidden text-[var(--text-muted,#808080)] opacity-0 transition-[width,margin,opacity,transform] duration-150 group-hover:ml-0.5 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:ml-0.5 group-focus-visible:w-4 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:ml-0.5 [@media(hover:none)]:w-4 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
-              >
-                <ChevronRight size={13} aria-hidden="true" />
-              </div>
-            </button>
-          </section>
-        )}
-
-        {/* Overview / Context notes */}
-        {(topic.summary ||
+        {/* Node overview / topic info */}
+        {(overviewText ||
           topic.noteAfter ||
           (topic.projectIdea && topic.kind !== "checkpoint")) && (
-          <section aria-label="Context" className="space-y-2.5">
-            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              Overview
-            </h3>
-            {topic.summary && (
-              <p className="rounded-[8px] border border-neutral-100 bg-neutral-50/80 px-3.5 py-2.5 text-[13px] leading-6 text-neutral-700">
-                {topic.summary}
-              </p>
+          <section
+            aria-label="Topic overview"
+            data-testid="roadmap-topic-overview"
+            className="space-y-2.5"
+          >
+            {overviewText && (
+              <p className="text-[13.5px] leading-6 text-neutral-700">{overviewText}</p>
             )}
             {topic.noteAfter && (
               <p className="rounded-[8px] border border-neutral-100 bg-neutral-50/80 px-3.5 py-2.5 text-[13px] leading-6 text-neutral-600">
@@ -455,6 +526,89 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
                 </p>
               </div>
             )}
+          </section>
+        )}
+
+        {/* Ask Sara inline micro-tutor & mastery check */}
+        <RoadmapTopicTutorPanel
+          roadmapTitle={roadmapTitle}
+          topic={topic}
+          status={status}
+          onMarkCompleted={() => onChangeStatus("completed")}
+        />
+
+        {/* Free Resources card */}
+        {freeResources.length > 0 && (
+          <section
+            aria-label="Free Resources"
+            data-testid="roadmap-free-resources"
+            className="rounded-xl border border-neutral-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+          >
+            <div className="mb-3 flex items-center gap-2">
+              <Heart
+                size={14}
+                className="shrink-0 fill-emerald-600 text-emerald-600"
+                aria-hidden="true"
+              />
+              <h3 className="text-[13px] font-semibold tracking-tight text-emerald-700">
+                Free Resources
+              </h3>
+            </div>
+            <ul className="space-y-2.5">
+              {freeResources.map((resource) => {
+                const badge = RESOURCE_BADGE_STYLES[resource.kind];
+                if (resource.roadmapId && onOpenLinkedRoadmap) {
+                  return (
+                    <li key={`roadmap:${resource.roadmapId}`}>
+                      <button
+                        type="button"
+                        onClick={() => onOpenLinkedRoadmap(resource.roadmapId!)}
+                        className="group flex w-full cursor-pointer items-center gap-2.5 rounded-md text-left text-[13px] leading-5 text-neutral-900 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                      >
+                        <span
+                          className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[10.5px] font-semibold leading-4 ${badge.className}`}
+                        >
+                          {badge.label}
+                        </span>
+                        <span className="min-w-0 flex-1 underline decoration-neutral-300 underline-offset-2 group-hover:decoration-neutral-900">
+                          {resource.title}
+                        </span>
+                        <ChevronRight
+                          size={13}
+                          className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={`url:${resource.url ?? resource.title}`}>
+                    <a
+                      href={resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-2.5 rounded-md text-[13px] leading-5 text-neutral-900 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                    >
+                      <span
+                        className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[10.5px] font-semibold leading-4 ${badge.className}`}
+                      >
+                        {badge.label}
+                      </span>
+                      <span className="min-w-0 flex-1 underline decoration-neutral-300 underline-offset-2 group-hover:decoration-neutral-900">
+                        {resource.title}
+                      </span>
+                      <ExternalLink
+                        size={12}
+                        className="shrink-0 text-neutral-400 opacity-70 transition-opacity group-hover:opacity-100 group-hover:text-neutral-900"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         )}
 
@@ -509,82 +663,6 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
                 </li>
               ))}
             </ul>
-          </section>
-        )}
-
-        {/* Ask Sara inline micro-tutor & mastery check */}
-        <RoadmapTopicTutorPanel
-          roadmapTitle={roadmapTitle}
-          topic={topic}
-          status={status}
-          note={note}
-          onMarkCompleted={() => onChangeStatus("completed")}
-          onAppendNote={
-            onChangeNote
-              ? (addition) => {
-                  const next = note.trim() ? `${note.trim()}\n\n${addition}` : addition;
-                  onChangeNote(next);
-                }
-              : undefined
-          }
-        />
-
-        {/* Proof-of-work deliverable link for checkpoints */}
-        {onChangeProofUrl &&
-          (topic.kind === "checkpoint" || topic.projectIdea || proofUrl.trim().length > 0) &&
-          (() => {
-            const trimmedProof = proofUrl.trim();
-            const hasSafeHttpUrl = /^https?:\/\/\S+$/i.test(trimmedProof);
-            return (
-              <section aria-label="Proof of work">
-                <label
-                  htmlFor="roadmap-topic-proof-input"
-                  className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500"
-                >
-                  Proof of work
-                </label>
-                <div className="flex items-center gap-1.5 rounded-[8px] border border-neutral-200/90 bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 transition-colors focus-within:border-neutral-400 focus-within:bg-white">
-                  <input
-                    id="roadmap-topic-proof-input"
-                    type="url"
-                    value={proofUrl}
-                    onChange={(event) => onChangeProofUrl(event.target.value)}
-                    placeholder="Repo, PR, or live demo URL (https://…)"
-                    className="min-w-0 flex-1 bg-transparent text-[13px] leading-5 text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
-                  />
-                  {hasSafeHttpUrl && (
-                    <a
-                      href={trimmedProof}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Open proof link"
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[var(--surface-inset,#f2f2f2)] text-neutral-700 transition-colors hover:bg-[var(--surface-raised,#eaeaea)] hover:text-neutral-950"
-                    >
-                      <ExternalLink size={13} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </section>
-            );
-          })()}
-
-        {/* Personal study note */}
-        {onChangeNote && (
-          <section aria-label="Study note" className="border-t border-neutral-100 pt-4">
-            <label
-              htmlFor="roadmap-topic-note-input"
-              className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500"
-            >
-              Your notes
-            </label>
-            <textarea
-              id="roadmap-topic-note-input"
-              rows={2}
-              value={note}
-              onChange={(event) => onChangeNote(event.target.value)}
-              placeholder="Jot down key takeaways or questions…"
-              className="w-full resize-y rounded-[8px] border border-neutral-200/90 bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[13px] leading-5 text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-400 focus:bg-white focus:outline-none"
-            />
           </section>
         )}
       </div>

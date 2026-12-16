@@ -6,7 +6,9 @@ import { ProjectsPageErrorBoundary } from "./ErrorBoundary";
 export const ProjectsPageContent: React.FC = () => {
   const navigate = useNavigate();
   return (
-    <div className="w-full h-dvh">
+    // Same themed surface the screen gets inside the chat workspace, so the
+    // standalone /projects route follows the selected color theme too.
+    <div data-chat-surface="opencode" className="w-full h-dvh bg-[var(--surface-base,#ffffff)]">
       <ProjectsScreen
         onOpenProviders={() => navigate("/chat?view=customize&category=Providers")}
         onOpenProjects={() => navigate("/projects")}

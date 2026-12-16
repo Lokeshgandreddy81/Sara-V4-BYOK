@@ -27,11 +27,9 @@ export const RoadmapNodeProgressMark: React.FC<{
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center border-[1.5px] ${
-          variant === "dark" ? "border-white" : "border-neutral-900"
-        }`}
+        className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center border-[1.5px] border-current"
       >
-        <span className={`h-1.5 w-1.5 ${variant === "dark" ? "bg-white" : "bg-neutral-900"}`} />
+        <span className="h-1.5 w-1.5 bg-current" />
       </span>
     );
   }
@@ -55,27 +53,17 @@ export const RoadmapNodeProgressMark: React.FC<{
     return (
       <span
         aria-hidden="true"
-        className="h-2 w-2 shrink-0 border border-dashed border-neutral-400 bg-transparent"
+        className="h-2 w-2 shrink-0 border border-dashed border-current bg-transparent opacity-60"
       />
     );
   }
 
   if (importance === "personal") {
-    return (
-      <span
-        aria-hidden="true"
-        className={`h-2 w-2 shrink-0 ${variant === "dark" ? "bg-white" : "bg-neutral-900"}`}
-      />
-    );
+    return <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-current" />;
   }
 
   return (
-    <span
-      aria-hidden="true"
-      className={`h-2 w-2 shrink-0 border bg-transparent ${
-        variant === "dark" ? "border-white" : "border-neutral-900"
-      }`}
-    />
+    <span aria-hidden="true" className="h-2 w-2 shrink-0 border border-current bg-transparent" />
   );
 };
 

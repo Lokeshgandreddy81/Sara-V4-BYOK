@@ -1,0 +1,3822 @@
+{
+  "variables-types": {
+    "description": "Within Go, Variables & Types belongs to the Go Syntax & Core Basics area. Learn how Variables & Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "declarations-primitives": {
+    "description": "Within Go, Declarations & Primitives belongs to the Variables & Types area. Learn how Declarations & Primitives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "variable-declaration-var": {
+    "description": "Within Go, Variable Declaration (var, :=) belongs to the Variables & Types area. Learn how Variable Declaration (var, :=) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "constants-iota-enumerations": {
+    "description": "Within Go, Constants & iota Enumerations belongs to the Variables & Types area. Learn how Constants & iota Enumerations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "zero-values-type-inference": {
+    "description": "Within Go, Zero Values & Type Inference belongs to the Variables & Types area. Learn how Zero Values & Type Inference works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "type-conversion-casting": {
+    "description": "Within Go, Type Conversion & Casting belongs to the Variables & Types area. Learn how Type Conversion & Casting works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "primitive-data-types": {
+    "description": "Within Go, Primitive Data Types belongs to the Variables & Types area. Learn how Primitive Data Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "integers-floats-complex": {
+    "description": "Within Go, Integers, Floats & Complex belongs to the Variables & Types area. Learn how Integers, Floats & Complex works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "booleans-strings-utf-8": {
+    "description": "Within Go, Booleans & Strings (UTF-8) belongs to the Variables & Types area. Learn how Booleans & Strings (UTF-8) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "runes-byte-slices": {
+    "description": "Within Go, Runes & Byte Slices belongs to the Variables & Types area. Learn how Runes & Byte Slices works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "type-aliases-custom-defined-types": {
+    "description": "Within Go, Type Aliases & Custom Defined Types belongs to the Variables & Types area. Learn how Type Aliases & Custom Defined Types works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "control-flow-functions": {
+    "description": "Within Go, Control Flow & Functions belongs to the Go Syntax & Core Basics area. Learn how Control Flow & Functions works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "flow-control": {
+    "description": "Within Go, Flow Control belongs to the Control Flow & Functions area. Learn how Flow Control works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "if-else-with-short-statements": {
+    "description": "Within Go, if / else with Short Statements belongs to the Control Flow & Functions area. Learn how if / else with Short Statements works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "for-loops-traditional-while-style-infinite": {
+    "description": "Within Go, for Loops: Traditional, While-style, Infinite belongs to the Control Flow & Functions area. Learn how for Loops: Traditional, While-style, Infinite works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "for-range-iteration": {
+    "description": "Within Go, for range Iteration belongs to the Control Flow & Functions area. Learn how for range Iteration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "switch-type-switches": {
+    "description": "Within Go, switch & Type Switches belongs to the Control Flow & Functions area. Learn how switch & Type Switches works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "function-mechanics": {
+    "description": "Within Go, Function Mechanics belongs to the Control Flow & Functions area. Learn how Function Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "multiple-return-values-named-returns": {
+    "description": "Within Go, Multiple Return Values & Named Returns belongs to the Control Flow & Functions area. Learn how Multiple Return Values & Named Returns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "variadic-functions-t": {
+    "description": "Within Go, Variadic Functions (...T) belongs to the Control Flow & Functions area. Learn how Variadic Functions (...T) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "anonymous-functions-closures": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "defer-statement-stack-execution": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "init-function-lifecycle": {
+    "description": "Within Go, init() Function Lifecycle belongs to the Control Flow & Functions area. Learn how init() Function Lifecycle works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "modules-package-management": {
+    "description": "Within Go, Modules & Package Management belongs to the Go Syntax & Core Basics area. Learn how Modules & Package Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "dependency-management": {
+    "description": "Within Go, Dependency Management belongs to the Modules & Package Management area. Learn how Dependency Management works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "go-mod-init-go-mod-file-structure": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "go-sum-checksum-database": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "go-get-go-tidy-go-vendor": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "semantic-versioning-in-go-modules": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "code-organization": {
+    "description": "Within Go, Code Organization belongs to the Modules & Package Management area. Learn how Code Organization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "package-declaration-imports": {
+    "description": "Within Go, Package Declaration & Imports belongs to the Modules & Package Management area. Learn how Package Declaration & Imports works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "exported-vs-unexported-capitalization-rule": {
+    "description": "Within Go, Exported vs Unexported (Capitalization rule) belongs to the Modules & Package Management area. Learn how Exported vs Unexported (Capitalization rule) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "internal-packages-internal": {
+    "description": "Within Go, Internal Packages (internal/) belongs to the Modules & Package Management area. Learn how Internal Packages (internal/) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "standard-project-layout-structure": {
+    "description": "Within Go, Standard Project Layout Structure belongs to the Modules & Package Management area. Learn how Standard Project Layout Structure works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "arrays-slices-maps": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "slices-deep-dive": {
+    "description": "Within Go, Slices Deep Dive belongs to the Arrays, Slices & Maps area. Learn how Slices Deep Dive works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "fixed-size-arrays-vs-dynamic-slices": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "slice-internals-pointer-len-cap": {
+    "description": "Within Go, Slice Internals: Pointer, Len, Cap belongs to the Arrays, Slices & Maps area. Learn how Slice Internals: Pointer, Len, Cap works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "make-append-re-allocation": {
+    "description": "Within Go, make(), append() & Re-allocation belongs to the Arrays, Slices & Maps area. Learn how make(), append() & Re-allocation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "copy-function-memory-leaks": {
+    "description": "Within Go, copy() Function & Memory Leaks belongs to the Arrays, Slices & Maps area. Learn how copy() Function & Memory Leaks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "three-index-slicing-slice-i-j-k": {
+    "description": "Within Go, Three-index Slicing (slice[i:j:k]) belongs to the Arrays, Slices & Maps area. Learn how Three-index Slicing (slice[i:j:k]) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "hash-maps": {
+    "description": "Within Go, Hash Maps belongs to the Arrays, Slices & Maps area. Learn how Hash Maps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "map-declaration-make-map-k-v": {
+    "description": "Within Go, Map Declaration & make(map[K]V) belongs to the Arrays, Slices & Maps area. Learn how Map Declaration & make(map[K]V) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "comma-ok-idiom-for-key-existence": {
+    "description": "Within Go, Comma-ok Idiom for Key Existence belongs to the Arrays, Slices & Maps area. Learn how Comma-ok Idiom for Key Existence works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "delete-map-clearing": {
+    "description": "Within Go, delete() & Map Clearing belongs to the Arrays, Slices & Maps area. Learn how delete() & Map Clearing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "non-thread-safe-nature-of-maps": {
+    "description": "Within Go, Non-thread-safe Nature of Maps belongs to the Arrays, Slices & Maps area. Learn how Non-thread-safe Nature of Maps works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "sync-map-for-concurrent-access": {
+    "description": "Within Go, sync.Map for Concurrent Access belongs to the Arrays, Slices & Maps area. Learn how sync.Map for Concurrent Access works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "structs-pointers": {
+    "description": "Within Go, Structs & Pointers belongs to the Data Structures in Go area. Learn how Structs & Pointers works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "custom-structs": {
+    "description": "Within Go, Custom Structs belongs to the Structs & Pointers area. Learn how Custom Structs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "struct-declaration-instantiation": {
+    "description": "Within Go, Struct Declaration & Instantiation belongs to the Structs & Pointers area. Learn how Struct Declaration & Instantiation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "struct-field-tags-json-db-yaml": {
+    "description": "Within Go, Struct Field Tags (json, db, yaml) belongs to the Structs & Pointers area. Learn how Struct Field Tags (json, db, yaml) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "anonymous-structs": {
+    "description": "Within Go, Anonymous Structs belongs to the Structs & Pointers area. Learn how Anonymous Structs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "constructor-pattern-newstruct-functions": {
+    "description": "Within Go, Constructor Pattern (NewStruct functions) belongs to the Structs & Pointers area. Learn how Constructor Pattern (NewStruct functions) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "pointer-mechanics": {
+    "description": "Within Go, Pointer Mechanics belongs to the Structs & Pointers area. Learn how Pointer Mechanics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "pointer-operator-and-dereference": {
+    "description": "Within Go, Pointer Operator (&) and Dereference (*) belongs to the Structs & Pointers area. Learn how Pointer Operator (&) and Dereference (*) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "pass-by-value-vs-pointer-semantics": {
+    "description": "Within Go, Pass-by-value vs Pointer Semantics belongs to the Structs & Pointers area. Learn how Pass-by-value vs Pointer Semantics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "new-vs-make-differences": {
+    "description": "Within Go, new() vs make() Differences belongs to the Structs & Pointers area. Learn how new() vs make() Differences works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "escape-analysis-stack-vs-heap-allocation": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "interfaces-composition": {
+    "description": "Within Go, Interfaces & Composition belongs to the Object-Oriented Patterns & Interfaces area. Learn how Interfaces & Composition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "interface-contracts": {
+    "description": "Within Go, Interface Contracts belongs to the Interfaces & Composition area. Learn how Interface Contracts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "implicit-interface-satisfaction": {
+    "description": "Within Go, Implicit Interface Satisfaction belongs to the Interfaces & Composition area. Learn how Implicit Interface Satisfaction works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "small-interfaces-philosophy-io-reader-io-writer": {
+    "description": "Within Go, Small Interfaces Philosophy (io.Reader, io.Writer) belongs to the Interfaces & Composition area. Learn how Small Interfaces Philosophy (io.Reader, io.Writer) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "empty-interface-any-interface": {
+    "description": "Within Go, Empty Interface (any / interface{}) belongs to the Interfaces & Composition area. Learn how Empty Interface (any / interface{}) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "interface-values-type-value-tuple": {
+    "description": "Within Go, Interface Values: (type, value) Tuple belongs to the Interfaces & Composition area. Learn how Interface Values: (type, value) Tuple works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "nil-interface-vs-interface-containing-nil": {
+    "description": "Within Go, Nil Interface vs Interface Containing Nil belongs to the Interfaces & Composition area. Learn how Nil Interface vs Interface Containing Nil works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "polymorphism-via-composition": {
+    "description": "Within Go, Polymorphism via Composition belongs to the Interfaces & Composition area. Learn how Polymorphism via Composition works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "struct-embedding-composition": {
+    "description": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date knowledge by indexing chunked documents as embeddings and retrieving the most relevant passages at query time. High-accuracy RAG combines hybrid lexical+vector search, reranking, and citation checks.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Hugging Face — RAG & Embeddings Cookbook",
+        "url": "https://huggingface.co/learn/cookbook/rag_zephyr_langchain"
+      },
+      {
+        "kind": "docs",
+        "title": "Qdrant — Vector Search & RAG Documentation",
+        "url": "https://qdrant.tech/documentation/"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      }
+    ]
+  },
+  "promoted-fields-methods": {
+    "description": "Within Go, Promoted Fields & Methods belongs to the Interfaces & Composition area. Learn how Promoted Fields & Methods works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "method-sets-value-vs-pointer-receivers": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "composition-over-inheritance-in-go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "type-assertions-generics": {
+    "description": "Within Go, Type Assertions & Generics belongs to the Object-Oriented Patterns & Interfaces area. Learn how Type Assertions & Generics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "dynamic-typing-inspection": {
+    "description": "Within Go, Dynamic Typing & Inspection belongs to the Type Assertions & Generics area. Learn how Dynamic Typing & Inspection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "type-assertions-v-ok-x-t": {
+    "description": "Within Go, Type Assertions (v, ok := x.(T)) belongs to the Type Assertions & Generics area. Learn how Type Assertions (v, ok := x.(T)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "type-switches-switch-v-x-type": {
+    "description": "Within Go, Type Switches (switch v := x.(type)) belongs to the Type Assertions & Generics area. Learn how Type Switches (switch v := x.(type)) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "reflection-reflect-package-basics": {
+    "description": "Within Go, Reflection (reflect Package Basics) belongs to the Type Assertions & Generics area. Learn how Reflection (reflect Package Basics) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "generics-go-1-18": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "type-parameters-t-any": {
+    "description": "Within Go, Type Parameters ([T any]) belongs to the Type Assertions & Generics area. Learn how Type Parameters ([T any]) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "comparable-constraint": {
+    "description": "Within Go, comparable Constraint belongs to the Type Assertions & Generics area. Learn how comparable Constraint works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "custom-type-constraints-constraints-ordered": {
+    "description": "Within Go, Custom Type Constraints (constraints.Ordered) belongs to the Type Assertions & Generics area. Learn how Custom Type Constraints (constraints.Ordered) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "type-approximations-t-operator": {
+    "description": "Within Go, Type Approximations (~T operator) belongs to the Type Assertions & Generics area. Learn how Type Approximations (~T operator) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "generic-data-structures-queues-trees": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "goroutines-channels": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "core-concurrency": {
+    "description": "Within Go, Core Concurrency belongs to the Goroutines & Channels area. Learn how Core Concurrency works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "go-keyword-lightweight-coroutines": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "m-n-go-runtime-scheduler-g-m-p": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "unbuffered-channels-synchronization": {
+    "description": "Within Go, Unbuffered Channels (Synchronization) belongs to the Goroutines & Channels area. Learn how Unbuffered Channels (Synchronization) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "buffered-channels-queuing": {
+    "description": "Within Go, Buffered Channels (Queuing) belongs to the Goroutines & Channels area. Learn how Buffered Channels (Queuing) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "unidirectional-channels-chan-vs-chan": {
+    "description": "Within Go, Unidirectional Channels (chan<- vs <-chan) belongs to the Goroutines & Channels area. Learn how Unidirectional Channels (chan<- vs <-chan) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "channel-patterns": {
+    "description": "Within Go, Channel Patterns belongs to the Goroutines & Channels area. Learn how Channel Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "select-statement-multiplexing": {
+    "description": "Within Go, select Statement Multiplexing belongs to the Goroutines & Channels area. Learn how select Statement Multiplexing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "non-blocking-channel-ops-with-default": {
+    "description": "Within Go, Non-blocking Channel Ops with default belongs to the Goroutines & Channels area. Learn how Non-blocking Channel Ops with default works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "closing-channels-range-over-channels": {
+    "description": "Within Go, Closing Channels & Range over Channels belongs to the Goroutines & Channels area. Learn how Closing Channels & Range over Channels works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "nil-channel-behavior": {
+    "description": "Within Go, Nil Channel Behavior belongs to the Goroutines & Channels area. Learn how Nil Channel Behavior works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "preventing-goroutine-leaks": {
+    "description": "Within Go, Preventing Goroutine Leaks belongs to the Goroutines & Channels area. Learn how Preventing Goroutine Leaks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "synchronization-primitives": {
+    "description": "Within Go, Synchronization Primitives belongs to the Concurrency in Go area. Learn how Synchronization Primitives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "sync-package": {
+    "description": "Within Go, sync Package belongs to the Synchronization Primitives area. Learn how sync Package works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "sync-waitgroup-add-done-wait": {
+    "description": "Within Go, sync.WaitGroup (Add, Done, Wait) belongs to the Synchronization Primitives area. Learn how sync.WaitGroup (Add, Done, Wait) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "sync-mutex-sync-rwmutex": {
+    "description": "Within Go, sync.Mutex & sync.RWMutex belongs to the Synchronization Primitives area. Learn how sync.Mutex & sync.RWMutex works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "sync-once-for-thread-safe-lazy-loading": {
+    "description": "Within Go, sync.Once for Thread-Safe Lazy Loading belongs to the Synchronization Primitives area. Learn how sync.Once for Thread-Safe Lazy Loading works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "sync-atomic-primitives-addint64-compareandswap": {
+    "description": "Within Go, sync/atomic Primitives (AddInt64, CompareAndSwap) belongs to the Synchronization Primitives area. Learn how sync/atomic Primitives (AddInt64, CompareAndSwap) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "sync-pool-for-object-reuse-gc-tuning": {
+    "description": "Within Go, sync.Pool for Object Reuse & GC Tuning belongs to the Synchronization Primitives area. Learn how sync.Pool for Object Reuse & GC Tuning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "concurrency-patterns": {
+    "description": "Within Go, Concurrency Patterns belongs to the Synchronization Primitives area. Learn how Concurrency Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "race-detector-go-test-race": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "worker-pool-pattern": {
+    "description": "Within Go, Worker Pool Pattern belongs to the Synchronization Primitives area. Learn how Worker Pool Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "fan-out-fan-in-concurrency-pattern": {
+    "description": "Within Go, Fan-Out, Fan-In Concurrency Pattern belongs to the Synchronization Primitives area. Learn how Fan-Out, Fan-In Concurrency Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "pipeline-pattern-with-channels": {
+    "description": "Within Go, Pipeline Pattern with Channels belongs to the Synchronization Primitives area. Learn how Pipeline Pattern with Channels works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "rate-limiting-golang-org-x-time-rate": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "context-package": {
+    "description": "Within Go, Context Package belongs to the Concurrency in Go area. Learn how Context Package works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "context-lifecycle": {
+    "description": "Within Go, Context Lifecycle belongs to the Context Package area. Learn how Context Lifecycle works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "context-background-context-todo": {
+    "description": "Within Go, context.Background() & context.TODO() belongs to the Context Package area. Learn how context.Background() & context.TODO() works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "context-withcancel-cancellation-signals": {
+    "description": "Within Go, context.WithCancel() & Cancellation Signals belongs to the Context Package area. Learn how context.WithCancel() & Cancellation Signals works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "context-withtimeout-deadline-handling": {
+    "description": "Within Go, context.WithTimeout() & Deadline Handling belongs to the Context Package area. Learn how context.WithTimeout() & Deadline Handling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "context-withvalue-best-practices": {
+    "description": "Within Go, context.WithValue() Best Practices belongs to the Context Package area. Learn how context.WithValue() Best Practices works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "production-application": {
+    "description": "Within Go, Production Application belongs to the Context Package area. Learn how Production Application works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "http-request-cancellation-propagation": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "database-query-timeout-propagation": {
+    "description": "Within Go, Database Query Timeout Propagation belongs to the Context Package area. Learn how Database Query Timeout Propagation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "graceful-server-shutdowns": {
+    "description": "Within Go, Graceful Server Shutdowns belongs to the Context Package area. Learn how Graceful Server Shutdowns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "net-http-web-primitives": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "http-server-client": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "http-server-listenandserve": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "http-handler-http-handlerfunc": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "http-servemux-go-1-22-routing-enhancements": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "custom-middleware-chaining": {
+    "description": "Within Go, Custom Middleware Chaining belongs to the net/http & Web Primitives area. Learn how Custom Middleware Chaining works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "http-client-transport-configuration": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "json-encoding-decoding": {
+    "description": "Within Go, JSON Encoding & Decoding belongs to the net/http & Web Primitives area. Learn how JSON Encoding & Decoding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "encoding-json-marshal-unmarshal": {
+    "description": "Within Go, encoding/json: Marshal & Unmarshal belongs to the net/http & Web Primitives area. Learn how encoding/json: Marshal & Unmarshal works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "json-decoder-json-encoder-for-streams": {
+    "description": "Within Go, json.Decoder / json.Encoder for Streams belongs to the net/http & Web Primitives area. Learn how json.Decoder / json.Encoder for Streams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "custom-marshaler-json-marshaler": {
+    "description": "Within Go, Custom Marshaler (json.Marshaler) belongs to the net/http & Web Primitives area. Learn how Custom Marshaler (json.Marshaler) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "handling-dynamic-json-payloads": {
+    "description": "Within Go, Handling Dynamic JSON payloads belongs to the net/http & Web Primitives area. Learn how Handling Dynamic JSON payloads works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "i-o-os-primitives-cli": {
+    "description": "Within Go, I/O, OS Primitives & CLI belongs to the Standard Library & Networking area. Learn how I/O, OS Primitives & CLI works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "i-o-file-operations": {
+    "description": "Within Go, I/O & File Operations belongs to the I/O, OS Primitives & CLI area. Learn how I/O & File Operations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "io-reader-io-writer-io-copy": {
+    "description": "Within Go, io.Reader, io.Writer & io.Copy belongs to the I/O, OS Primitives & CLI area. Learn how io.Reader, io.Writer & io.Copy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "os-file-os-open-os-create": {
+    "description": "Within Go, os.File, os.Open, os.Create belongs to the I/O, OS Primitives & CLI area. Learn how os.File, os.Open, os.Create works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "bufio-scanner-buffered-i-o": {
+    "description": "Within Go, bufio Scanner & Buffered I/O belongs to the I/O, OS Primitives & CLI area. Learn how bufio Scanner & Buffered I/O works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "filepath-package-for-cross-platform-paths": {
+    "description": "Within Go, filepath Package for Cross-Platform Paths belongs to the I/O, OS Primitives & CLI area. Learn how filepath Package for Cross-Platform Paths works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "system-os-integration": {
+    "description": "Within Go, System & OS Integration belongs to the I/O, OS Primitives & CLI area. Learn how System & OS Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "flag-package-for-command-line-flags": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "os-getenv-environment-variables": {
+    "description": "Within Go, os.Getenv & Environment Variables belongs to the I/O, OS Primitives & CLI area. Learn how os.Getenv & Environment Variables works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "os-signal-for-sigterm-sigint-interception": {
+    "description": "Within Go, os/signal for SIGTERM / SIGINT Interception belongs to the I/O, OS Primitives & CLI area. Learn how os/signal for SIGTERM / SIGINT Interception works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "spf13-cobra-viper-for-advanced-clis": {
+    "description": "Within Go, spf13/cobra & viper for Advanced CLIs belongs to the I/O, OS Primitives & CLI area. Learn how spf13/cobra & viper for Advanced CLIs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "testing-benchmarking": {
+    "description": "Within Go, Testing & Benchmarking belongs to the Standard Library & Networking area. Learn how Testing & Benchmarking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "unit-testing": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "testing-package-conventions-test-go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "table-driven-tests-pattern": {
+    "description": "Within Go, Table-Driven Tests Pattern belongs to the Testing & Benchmarking area. Learn how Table-Driven Tests Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "t-run-subtests-parallel-tests-t-parallel": {
+    "description": "Within Go, t.Run Subtests & Parallel Tests (t.Parallel) belongs to the Testing & Benchmarking area. Learn how t.Run Subtests & Parallel Tests (t.Parallel) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "test-fixtures-testmain": {
+    "description": "Within Go, Test Fixtures & TestMain belongs to the Testing & Benchmarking area. Learn how Test Fixtures & TestMain works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "stretchr-testify-assert-require": {
+    "description": "Within Go, stretchr/testify (assert & require) belongs to the Testing & Benchmarking area. Learn how stretchr/testify (assert & require) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "benchmarking-profiling": {
+    "description": "Within Go, Benchmarking & Profiling belongs to the Testing & Benchmarking area. Learn how Benchmarking & Profiling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "benchmark-functions-testing-b": {
+    "description": "Within Go, Benchmark Functions (testing.B) belongs to the Testing & Benchmarking area. Learn how Benchmark Functions (testing.B) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "b-reportallocs-allocation-profiling": {
+    "description": "Within Go, b.ReportAllocs & Allocation Profiling belongs to the Testing & Benchmarking area. Learn how b.ReportAllocs & Allocation Profiling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "go-test-bench-benchmem": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "fuzz-testing-go-test-fuzz": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "code-coverage-go-test-cover": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "web-routing-frameworks": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "web-frameworks": {
+    "description": "Within Go, Web Frameworks belongs to the Web Routing & Frameworks area. Learn how Web Frameworks works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "gin-web-framework": {
+    "description": "Within Go, Gin Web Framework belongs to the Web Routing & Frameworks area. Learn how Gin Web Framework works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "echo-framework": {
+    "description": "Within Go, Echo Framework belongs to the Web Routing & Frameworks area. Learn how Echo Framework works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "fiber-fasthttp-based": {
+    "description": "Within Go, Fiber (fasthttp based) belongs to the Web Routing & Frameworks area. Learn how Fiber (fasthttp based) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "chi-lightweight-idiomatic-router": {
+    "description": "Within Go, chi Lightweight Idiomatic Router belongs to the Web Routing & Frameworks area. Learn how chi Lightweight Idiomatic Router works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "api-infrastructure": {
+    "description": "Within Go, API Infrastructure belongs to the Web Routing & Frameworks area. Learn how API Infrastructure works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "request-binding-validation-validator-v10": {
+    "description": "Within Go, Request Binding & Validation (validator.v10) belongs to the Web Routing & Frameworks area. Learn how Request Binding & Validation (validator.v10) works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "cors-security-headers-middleware": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "jwt-authentication-middleware": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "error-handling-centralized-response-formatter": {
+    "description": "Within Go, Error Handling & Centralized Response Formatter belongs to the Web Routing & Frameworks area. Learn how Error Handling & Centralized Response Formatter works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "databases-sql-orms": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "relational-databases": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "database-sql-connection-pooling": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "sqlx-extensions-for-struct-scanning": {
+    "description": "Within Go, sqlx: Extensions for Struct Scanning belongs to the Databases, SQL & ORMs area. Learn how sqlx: Extensions for Struct Scanning works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Go projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      }
+    ]
+  },
+  "pgx-high-performance-postgresql-driver": {
+    "description": "PostgreSQL is an advanced open-source relational database prized for strict ACID guarantees, MVCC concurrency, rich indexing (B-Tree, GIN, GiST, BRIN), JSONB, and extensibility. Mastering query plans (`EXPLAIN ANALYZE`), vacuuming, WAL, and connection pooling is critical at scale.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "course",
+        "title": "PostgreSQL Tutorial (Free)",
+        "url": "https://www.postgresqltutorial.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "database-migrations-golang-migrate-goose": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "orms-data-stores": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "gorm-feature-rich-go-orm": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "sqlc-compile-time-type-safe-sql-from-queries": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "redis-client-go-redis": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "mongodb-driver-mongo-go-driver": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "grpc-microservices-production": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "grpc-rpc-protocols": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "protocol-buffers-proto-syntax": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "protoc-protoc-gen-go-compiler": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "grpc-server-client-implementation": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "grpc-streaming-unary-client-server-bidirectional": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "grpc-interceptors-for-auth-tracing": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "production-observability-deployment": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "structured-logging-with-slog-standard-in-go-1-21": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "uber-go-zap-for-blazing-fast-logging": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "prometheus-metrics-health-checks": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "opentelemetry-distributed-tracing": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "multi-stage-docker-builds-for-tiny-images-scratch-alpine": {
+    "description": "Containers package an application with its runtime and dependencies into portable, isolated units that run identically from laptop to production. Multi-stage Dockerfiles, layer caching, minimal base images, and non-root execution keep images fast and secure.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Docker Official Get Started Guide",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "kind": "docs",
+        "title": "Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+    ]
+  }
+}

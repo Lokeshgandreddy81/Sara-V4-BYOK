@@ -1,0 +1,2297 @@
+{
+  "internet": {
+    "description": "The internet is a global network of interconnected computers communicating via standardized packet-switching protocols (TCP/IP). Understanding how packets route across ISPs, routers, DNS resolvers, and origin servers gives you a reliable mental model for debugging latency, outages, and security.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning — What is the Internet?",
+        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50 — Web Programming Lectures (Harvard)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "how-does-the-internet-work": {
+    "description": "The internet is a global network of interconnected computers communicating via standardized packet-switching protocols (TCP/IP). Understanding how packets route across ISPs, routers, DNS resolvers, and origin servers gives you a reliable mental model for debugging latency, outages, and security.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — How does the Internet work?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning — What is the Internet?",
+        "url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50 — Web Programming Lectures (Harvard)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "what-is-http": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "what-is-domain-name": {
+    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "kind": "article",
+        "title": "MDN — What is a Domain Name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "article",
+        "title": "How DNS Works (Visual Walkthrough)",
+        "url": "https://howdns.works/"
+      }
+    ]
+  },
+  "what-is-hosting": {
+    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — Publishing Your Website & Hosting Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is a CDN?",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      }
+    ]
+  },
+  "dns-and-how-it-works": {
+    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "kind": "article",
+        "title": "MDN — What is a Domain Name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "article",
+        "title": "How DNS Works (Visual Walkthrough)",
+        "url": "https://howdns.works/"
+      }
+    ]
+  },
+  "browsers-and-how-they-work": {
+    "description": "Web browsers fetch HTML, CSS, and JavaScript, build DOM and CSSOM trees, compute layout geometry, and paint/composite layers onto the screen. Understanding the critical rendering path helps you avoid layout thrashing and ship smooth 60fps UIs.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "web.dev — How Browsers Work",
+        "url": "https://web.dev/articles/howbrowserswork"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Populating the Page: How Browsers Work",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
+      }
+    ]
+  },
+  "html": {
+    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated HTML Roadmap",
+        "roadmapId": "skill-html"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn HTML",
+        "url": "https://web.dev/learn/html"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — HTML & CSS Lecture",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "css": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated CSS Roadmap",
+        "roadmapId": "skill-css"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "javascript": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated JavaScript Roadmap",
+        "roadmapId": "skill-javascript"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "version-control": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "git": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Git & GitHub Roadmap",
+        "roadmapId": "skill-git-github"
+      },
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "vcs-hosting": {
+    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — Publishing Your Website & Hosting Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is a CDN?",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      }
+    ]
+  },
+  "github": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "gitlab": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "package-managers": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "npm": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "pnpm": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "yarn": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "bun": {
+    "description": "JavaScript package managers resolve dependency graphs, enforce reproducible installs via lockfiles, and run workspace scripts. Choosing between npm, pnpm, yarn, and Bun balances speed, disk efficiency, monorepo ergonomics, and supply-chain safety.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "npm Documentation",
+        "url": "https://docs.npmjs.com/"
+      },
+      {
+        "kind": "official",
+        "title": "pnpm Documentation",
+        "url": "https://pnpm.io/motivation"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Package Management Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
+      }
+    ]
+  },
+  "css-frameworks": {
+    "description": "CSS (Cascading Style Sheets) controls visual layout, typography, spacing, theming, and responsive design across screen sizes. Mastering the cascade, box model, Flexbox, CSS Grid, and custom properties lets you build resilient layouts cleanly.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — CSS Documentation & Guides",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn CSS",
+        "url": "https://web.dev/learn/css"
+      },
+      {
+        "kind": "article",
+        "title": "CSS-Tricks — Complete Guide to Flexbox",
+        "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+      }
+    ]
+  },
+  "tailwind": {
+    "description": "Tailwind CSS is a utility-first CSS framework that composes responsive, consistent UI designs directly in markup using constrained design tokens, emitting only the classes used in production.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Tailwind CSS Official Documentation",
+        "url": "https://tailwindcss.com/docs"
+      },
+      {
+        "kind": "article",
+        "title": "Tailwind CSS — Styling with Utility Classes",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+      }
+    ]
+  },
+  "learn-a-framework": {
+    "description": "Learn a Framework is a core competency for a Frontend Developer, directly supporting shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering. Start by learning the mental model behind Learn a Framework, then practice applying it on a small end-to-end project.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "react": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated React Roadmap",
+        "roadmapId": "skill-react"
+      },
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "vue-js": {
+    "description": "Vue is a progressive JavaScript framework centered around reactive state, Single-File Components, and the Composition API. Paired with Nuxt for full-stack SSR and routing, it delivers a concise, high-ergonomics developer experience.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Vue Roadmap",
+        "roadmapId": "skill-vue"
+      },
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "angular": {
+    "description": "Angular is a full-featured TypeScript framework with built-in dependency injection, reactive signals, routing, forms, and strong architectural conventions tailored for large engineering teams.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Angular Roadmap",
+        "roadmapId": "skill-angular"
+      },
+      {
+        "kind": "official",
+        "title": "Angular Official Documentation",
+        "url": "https://angular.dev/overview"
+      },
+      {
+        "kind": "course",
+        "title": "Angular Interactive Learn",
+        "url": "https://angular.dev/tutorials/learn-angular"
+      }
+    ]
+  },
+  "svelte": {
+    "description": "Svelte compiles declarative components into minimal, surgical DOM updates at build time rather than shipping a virtual DOM runtime, while SvelteKit adds routing, SSR, and server endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Svelte Official Interactive Tutorial",
+        "url": "https://svelte.dev/tutorial/svelte/welcome-to-svelte"
+      },
+      {
+        "kind": "docs",
+        "title": "SvelteKit Documentation",
+        "url": "https://svelte.dev/docs/kit/introduction"
+      }
+    ]
+  },
+  "solid-js": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "learn-the-basics": {
+    "description": "In Frontend Developer work, Learn the Basics is a key part of AI in Development. Study how Learn the Basics fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "how-llms-work": {
+    "description": "Large Language Models (LLMs) are transformer-based neural networks trained to predict tokens over vast corpora, enabling reasoning, code generation, and tool use. Understanding tokenization, attention, context windows, and sampling parameters (temperature, top-p) is key to predictable behavior.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — But what is a GPT? Visual Intro to Transformers (Video)",
+        "url": "https://www.3blue1brown.com/lessons/gpt"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face LLM Course (Free)",
+        "url": "https://huggingface.co/learn/llm-course"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering & LLM Overview",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      }
+    ]
+  },
+  "ai-vs-traditional-coding": {
+    "description": "In Frontend Developer work, AI vs Traditional Coding is a key part of Learn the Basics. Study how AI vs Traditional Coding fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "applications": {
+    "description": "In Frontend Developer work, Applications is a key part of Learn the Basics. Study how Applications fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "code-reviews": {
+    "description": "In Frontend Developer work, Code Reviews is a key part of Learn the Basics. Study how Code Reviews fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Code Review Roadmap",
+        "roadmapId": "skill-code-review"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "refactoring": {
+    "description": "In Frontend Developer work, Refactoring is a key part of Learn the Basics. Study how Refactoring fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "docs-generation": {
+    "description": "In Frontend Developer work, Docs Generation is a key part of Learn the Basics. Study how Docs Generation fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "ai-assisted-coding": {
+    "description": "In Frontend Developer work, AI Assisted Coding is a key part of AI in Development. Study how AI Assisted Coding fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "claude-code": {
+    "description": "In Frontend Developer work, Claude Code is a key part of AI Assisted Coding. Study how Claude Code fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Claude Code Roadmap",
+        "roadmapId": "skill-claude-code"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "cursor": {
+    "description": "In Frontend Developer work, Cursor is a key part of AI Assisted Coding. Study how Cursor fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "copilot": {
+    "description": "In Frontend Developer work, Copilot is a key part of AI Assisted Coding. Study how Copilot fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "antigravity": {
+    "description": "In Frontend Developer work, Antigravity is a key part of AI Assisted Coding. Study how Antigravity fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "prompting-techniques": {
+    "description": "In Frontend Developer work, Prompting Techniques is a key part of AI in Development. Study how Prompting Techniques fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Prompt Engineering Roadmap",
+        "roadmapId": "skill-prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "description": "Prompt and context engineering guide model behavior through clear system instructions, schemas, tool definitions, and concise retrieved context. Combining structured JSON outputs, tool calling, and automated evals turns fragile prompts into reliable software.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Prompt Engineering Roadmap",
+        "roadmapId": "skill-prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "OpenAI — Prompt Engineering Guide",
+        "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+      },
+      {
+        "kind": "docs",
+        "title": "Anthropic — Prompt Engineering Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "kind": "docs",
+        "title": "Google Gemini API — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      }
+    ]
+  },
+  "ai-agents-roadmap": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated AI Agents Roadmap",
+        "roadmapId": "skill-ai-agents"
+      },
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "agents": {
+    "description": "In Frontend Developer work, Agents is a key part of AI in Development. Study how Agents fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "mcp": {
+    "description": "AI agents pair LLMs with tools, memory, and iterative planning loops to complete multi-step tasks. Production agents rely on strict tool schemas (like MCP), bounded loops, human-in-the-loop approvals, and end-to-end trajectory evals.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "kind": "official",
+        "title": "Model Context Protocol (MCP) Official Docs",
+        "url": "https://modelcontextprotocol.io/introduction"
+      },
+      {
+        "kind": "course",
+        "title": "Hugging Face AI Agents Course (Free)",
+        "url": "https://huggingface.co/learn/agents-course"
+      }
+    ]
+  },
+  "skills": {
+    "description": "In Frontend Developer work, Skills is a key part of AI in Development. Study how Skills fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "implementing-ai": {
+    "description": "In Frontend Developer work, Implementing AI is a key part of AI in Development. Study how Implementing AI fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "gemini": {
+    "description": "In Frontend Developer work, Gemini is a key part of Implementing AI. Study how Gemini fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "openai": {
+    "description": "In Frontend Developer work, OpenAI is a key part of Implementing AI. Study how OpenAI fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "anthropic": {
+    "description": "In Frontend Developer work, Anthropic is a key part of Implementing AI. Study how Anthropic fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "linters-formatters": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "prettier": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "eslint": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "biome": {
+    "description": "Linters catch static bugs, hook misuse, and unsafe code patterns before runtime, while formatters enforce deterministic style automatically—eliminating style debates in pull requests.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "ESLint Documentation",
+        "url": "https://eslint.org/docs/latest/"
+      },
+      {
+        "kind": "official",
+        "title": "Prettier Documentation",
+        "url": "https://prettier.io/docs/en/"
+      },
+      {
+        "kind": "docs",
+        "title": "Biome Documentation",
+        "url": "https://biomejs.dev/guides/getting-started/"
+      }
+    ]
+  },
+  "module-bundlers": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "vite": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "esbuild": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "swc": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "rollup": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "parcel": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "rolldown": {
+    "description": "Module bundlers transform TypeScript, JSX, CSS, and ESM dependency graphs into optimized, code-split browser bundles. Vite pairs native ESM dev serving with fast production builds for instant local feedback and lean bundles.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vite Official Guide",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "kind": "docs",
+        "title": "esbuild Documentation",
+        "url": "https://esbuild.github.io/"
+      }
+    ]
+  },
+  "auth-strategies": {
+    "description": "Authentication verifies caller identity, while authorization enforces what actions and resources they may access. Production apps combine short-lived tokens or HttpOnly cookies, OAuth 2.0 / OIDC flows, RBAC/ABAC policies, and strict server-side checks.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OAuth 2.0 Simplified (Free Guide)",
+        "url": "https://www.oauth.com/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "kind": "article",
+        "title": "JWT.io — Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    ]
+  },
+  "testing": {
+    "description": "In Frontend Developer work, Testing is a key part of Advanced Frontend. Study how Testing fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "vitest": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "playwright": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "jest": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "cypress": {
+    "description": "Software testing validates behavior across unit, integration, API, and end-to-end layers so teams can ship and refactor confidently without regressions. Prioritize fast, deterministic tests focused on user-visible contracts over brittle implementation details.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vitest Official Guide",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "kind": "official",
+        "title": "Playwright Official Documentation",
+        "url": "https://playwright.dev/docs/intro"
+      },
+      {
+        "kind": "article",
+        "title": "Testing Library — Guiding Principles",
+        "url": "https://testing-library.com/docs/guiding-principles"
+      }
+    ]
+  },
+  "web-apis": {
+    "description": "In Frontend Developer work, Web APIs is a key part of Advanced Frontend. Study how Web APIs fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "web-security": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "cors": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "https": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "csp": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "owasp-risks": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "nuxt-js": {
+    "description": "Vue is a progressive JavaScript framework centered around reactive state, Single-File Components, and the Composition API. Paired with Nuxt for full-stack SSR and routing, it delivers a concise, high-ergonomics developer experience.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Nuxt Official Documentation",
+        "url": "https://nuxt.com/docs"
+      }
+    ]
+  },
+  "sveltekit": {
+    "description": "Svelte compiles declarative components into minimal, surgical DOM updates at build time rather than shipping a virtual DOM runtime, while SvelteKit adds routing, SSR, and server endpoints.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Svelte Official Interactive Tutorial",
+        "url": "https://svelte.dev/tutorial/svelte/welcome-to-svelte"
+      },
+      {
+        "kind": "docs",
+        "title": "SvelteKit Documentation",
+        "url": "https://svelte.dev/docs/kit/introduction"
+      }
+    ]
+  },
+  "next-js": {
+    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Next.js Roadmap",
+        "roadmapId": "skill-nextjs"
+      },
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "tanstack-start": {
+    "description": "In Frontend Developer work, Tanstack Start is a key part of React. Study how Tanstack Start fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      }
+    ]
+  },
+  "astro": {
+    "description": "In Frontend Developer work, Astro is a key part of React. Study how Astro fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      }
+    ]
+  },
+  "react-router": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "ssr": {
+    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "ssg": {
+    "description": "Next.js is a full-stack React framework supporting React Server Components, file-system routing, streaming SSR, static generation, and server endpoints—bridging client interactivity with fast server rendering and edge caching.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      }
+    ]
+  },
+  "eleventy": {
+    "description": "In Frontend Developer work, Eleventy is a key part of SSG. Study how Eleventy fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      }
+    ]
+  },
+  "vuepress": {
+    "description": "In Frontend Developer work, Vuepress is a key part of SSG. Study how Vuepress fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Next.js Official Documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "kind": "course",
+        "title": "Next.js Learn — Interactive Free Course",
+        "url": "https://nextjs.org/learn"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      }
+    ]
+  },
+  "type-checkers": {
+    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook (Official Docs)",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      },
+      {
+        "kind": "course",
+        "title": "Total TypeScript — Beginners Tutorial (Free)",
+        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
+      }
+    ]
+  },
+  "typescript": {
+    "description": "TypeScript adds structural static typing on top of JavaScript, catching contract mismatches, null-safety bugs, and broken refactors at compile time. Strict mode, discriminated unions, and generics make large codebases dramatically safer to evolve.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated TypeScript Roadmap",
+        "roadmapId": "skill-typescript"
+      },
+      {
+        "kind": "official",
+        "title": "TypeScript Handbook (Official Docs)",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      },
+      {
+        "kind": "course",
+        "title": "Total TypeScript — Beginners Tutorial (Free)",
+        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript"
+      }
+    ]
+  },
+  "deployment": {
+    "description": "In Frontend Developer work, Deployment is a key part of Advanced Frontend. Study how Deployment fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "github-pages": {
+    "description": "Git is a distributed version control system that tracks code history via snapshots, branches, and cryptographic commits. Clean commit hygiene, branching workflows, rebasing, and focused pull requests are essential on every engineering team.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Pro Git Book (Free Official Book)",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "kind": "course",
+        "title": "Learn Git Branching (Interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "kind": "docs",
+        "title": "GitHub Docs — Pull Requests & Collaboration",
+        "url": "https://docs.github.com/en/pull-requests"
+      }
+    ]
+  },
+  "cloudflare": {
+    "description": "In Frontend Developer work, Cloudflare is a key part of Deployment. Study how Cloudflare fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Cloudflare Roadmap",
+        "roadmapId": "skill-cloudflare"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "vercel": {
+    "description": "In Frontend Developer work, Vercel is a key part of Deployment. Study how Vercel fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "netlify": {
+    "description": "In Frontend Developer work, Netlify is a key part of Deployment. Study how Netlify fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "railway": {
+    "description": "In Frontend Developer work, Railway is a key part of Deployment. Study how Railway fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "render": {
+    "description": "In Frontend Developer work, Render is a key part of Deployment. Study how Render fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "design-systems": {
+    "description": "Product and UX design connect qualitative user research and problem framing directly to clear information architecture, reusable design systems, and testable prototypes—catching usability friction long before engineering builds it.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Design System Roadmap",
+        "roadmapId": "skill-design-system"
+      },
+      {
+        "kind": "article",
+        "title": "Nielsen Norman Group — UX Articles & Research",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "kind": "official",
+        "title": "Figma Learn — Design & Prototyping Guides",
+        "url": "https://help.figma.com/hc/en-us"
+      },
+      {
+        "kind": "article",
+        "title": "Laws of UX — Psychology Principles for Designers",
+        "url": "https://lawsofux.com/"
+      }
+    ]
+  },
+  "performance": {
+    "description": "In Frontend Developer work, Performance is a key part of Advanced Frontend. Study how Performance fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "lighthouse": {
+    "description": "Performance and load testing measure latency percentiles (p50/p95/p99), throughput, and browser rendering vitals (LCP, INP, CLS) under realistic traffic so bottlenecks are caught before production spikes.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "web.dev — Core Web Vitals & Performance",
+        "url": "https://web.dev/explore/learn-core-web-vitals"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring & Performance",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "devtools-usage": {
+    "description": "In Frontend Developer work, DevTools Usage is a key part of Performance. Study how DevTools Usage fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "service-workers": {
+    "description": "In Frontend Developer work, Service Workers is a key part of Performance. Study how Service Workers fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "streamed-responses": {
+    "description": "In Frontend Developer work, Streamed Responses is a key part of Performance. Study how Streamed Responses fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "cache-control": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "web-components": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "html-templates": {
+    "description": "HTML (HyperText Markup Language) defines the semantic structure and accessible document tree of every web page. Using native landmarks, headings, labels, and form controls improves accessibility, keyboard navigation, and SEO automatically.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — HTML: HyperText Markup Language",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      },
+      {
+        "kind": "course",
+        "title": "web.dev — Learn HTML",
+        "url": "https://web.dev/learn/html"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — HTML & CSS Lecture",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "custom-elements": {
+    "description": "In Frontend Developer work, Custom Elements is a key part of Web Components. Study how Custom Elements fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      }
+    ]
+  },
+  "shadow-dom": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated GraphQL Roadmap",
+        "roadmapId": "skill-graphql"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "apollo": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "relay-modern": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "accessibility": {
+    "description": "Accessibility ensures people using screen readers, keyboards, voice control, or assistive displays can perceive and operate every workflow. Build on semantic HTML, visible focus indicators, strong color contrast, and WCAG 2.1 AA audits.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "web.dev — Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility"
+      },
+      {
+        "kind": "official",
+        "title": "W3C WAI — Accessibility Fundamentals",
+        "url": "https://www.w3.org/WAI/fundamentals/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+      }
+    ]
+  },
+  "pwas": {
+    "description": "In Frontend Developer work, PWAs is a key part of Advanced Frontend. Study how PWAs fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "mobile-apps": {
+    "description": "In Frontend Developer work, Mobile Apps is a key part of Advanced Frontend. Study how Mobile Apps fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "react-native": {
+    "description": "React is a declarative UI library for building composable, state-driven user interfaces. Mastering one-way data flow, pure rendering, hooks lifecycle, server-cache libraries (TanStack Query), and clean state boundaries prevents bugs and unnecessary re-renders.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated React Native Roadmap",
+        "roadmapId": "skill-react-native"
+      },
+      {
+        "kind": "official",
+        "title": "React Official Documentation (Learn React)",
+        "url": "https://react.dev/learn"
+      },
+      {
+        "kind": "article",
+        "title": "React — You Might Not Need an Effect",
+        "url": "https://react.dev/learn/you-might-not-need-an-effect"
+      },
+      {
+        "kind": "course",
+        "title": "Full Stack Open — React & State Management (Free)",
+        "url": "https://fullstackopen.com/en/"
+      }
+    ]
+  },
+  "flutter": {
+    "description": "In Frontend Developer work, Flutter is a key part of Mobile Apps. Study how Flutter fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Flutter Roadmap",
+        "roadmapId": "skill-flutter"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "ionic": {
+    "description": "In Frontend Developer work, Ionic is a key part of Mobile Apps. Study how Ionic fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "desktop-apps": {
+    "description": "In Frontend Developer work, Desktop Apps is a key part of Advanced Frontend. Study how Desktop Apps fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "electron": {
+    "description": "In Frontend Developer work, Electron is a key part of Desktop Apps. Study how Electron fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  },
+  "tauri": {
+    "description": "In Frontend Developer work, Tauri is a key part of Desktop Apps. Study how Tauri fits into shipping accessible, responsive browser interfaces with clean state boundaries and fast rendering, including its core mechanics, practical configuration, and trade-offs compared to adjacent approaches.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN Web Docs — Learn Web Development",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Modern Web Engineering Guides",
+        "url": "https://web.dev/learn"
+      },
+      {
+        "kind": "video",
+        "title": "Harvard CS50W — Web Programming (Free Video Course)",
+        "url": "https://cs50.harvard.edu/web/"
+      }
+    ]
+  }
+}

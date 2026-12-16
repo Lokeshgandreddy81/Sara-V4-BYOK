@@ -185,7 +185,7 @@ export const ActiveRunsTray: React.FC<{
 
   return (
     <section aria-label="Active runs" className="mb-2.5">
-      <h2 className="px-2.5 pt-0.5 pb-1 text-[11px] font-medium uppercase tracking-[0.04em] text-neutral-400">
+      <h2 className="px-2.5 pt-0.5 pb-1 text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted,#747474)]">
         Active runs
       </h2>
       <div className="flex flex-col gap-0.5" aria-live="polite">
@@ -825,7 +825,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
               {workspaceSpend && !trimmedSearchQuery && (
                 <WorkspaceSpendPanel spend={workspaceSpend} onOpenRun={onOpenSpendRun} />
               )}
-              <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[#a3a3a3] select-none">
+              <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
                 <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
                 {trimmedSearchQuery && isSearchingRemote && (
                   <span className="inline-flex items-center gap-1 text-[11px] font-normal text-[var(--text-muted,#8c8c8c)]">

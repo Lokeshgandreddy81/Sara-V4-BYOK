@@ -1,0 +1,4487 @@
+{
+  "pick-a-language": {
+    "description": "Within Computer Science, Pick a Language belongs to the Programming & Language Foundations area. Learn how Pick a Language works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "systems-languages": {
+    "description": "Within Computer Science, Systems Languages belongs to the Pick a Language area. Learn how Systems Languages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lang-c": {
+    "description": "Within Computer Science, C belongs to the Pick a Language area. Learn how C works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lang-cpp": {
+    "description": "Within Computer Science, C++ belongs to the Pick a Language area. Learn how C++ works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lang-rust": {
+    "description": "Rust delivers C-level performance with compile-time memory safety via ownership, borrowing, and lifetimes—without a garbage collector. It excels in high-throughput servers, CLIs, WebAssembly, and systems infrastructure.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Rust Roadmap",
+        "roadmapId": "skill-rust"
+      },
+      {
+        "kind": "official",
+        "title": "The Rust Programming Language (Free Official Book)",
+        "url": "https://doc.rust-lang.org/book/"
+      },
+      {
+        "kind": "course",
+        "title": "Rustlings — Interactive Small Exercises",
+        "url": "https://github.com/rust-lang/rustlings"
+      }
+    ]
+  },
+  "lang-go": {
+    "description": "Go is a statically typed, compiled language designed for fast, reliable network services and cloud infrastructure. Lightweight goroutines, channels, simple syntax, and single-binary builds make it a favorite for backend APIs and DevOps tooling.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Go Roadmap",
+        "roadmapId": "skill-go"
+      },
+      {
+        "kind": "official",
+        "title": "A Tour of Go (Interactive Official Tutorial)",
+        "url": "https://go.dev/tour/welcome/1"
+      },
+      {
+        "kind": "docs",
+        "title": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "kind": "article",
+        "title": "Go by Example",
+        "url": "https://gobyexample.com/"
+      }
+    ]
+  },
+  "application-languages": {
+    "description": "Within Computer Science, Application Languages belongs to the Pick a Language area. Learn how Application Languages works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lang-python": {
+    "description": "Python is a versatile, readable language widely used for backend APIs, automation, data pipelines, and AI/ML engineering. Mastering data structures, type hints, virtual environments, async I/O, and clean packaging unlocks the entire Python ecosystem.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Python Roadmap",
+        "roadmapId": "skill-python"
+      },
+      {
+        "kind": "official",
+        "title": "Python Official Tutorial & Docs",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "kind": "video",
+        "title": "CS50's Introduction to Programming with Python (Harvard Video Course)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "Real Python — Python Tutorials",
+        "url": "https://realpython.com/"
+      }
+    ]
+  },
+  "lang-java": {
+    "description": "Java is a mature, strongly typed JVM language powering enterprise backends and distributed data systems. Modern Java pairs records and virtual threads with frameworks like Spring Boot for resilient microservices.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Java Roadmap",
+        "roadmapId": "skill-java"
+      },
+      {
+        "kind": "official",
+        "title": "Dev.java — Official Java Tutorials",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html"
+      }
+    ]
+  },
+  "lang-csharp": {
+    "description": "Within Computer Science, C# belongs to the Pick a Language area. Learn how C# works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "data-structures": {
+    "description": "Data Structures is an essential building block of Computer Science. Build solid intuition for how Data Structures works under real workloads, then reinforce it by writing small, testable examples.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated DSA Roadmap",
+        "roadmapId": "skill-dsa"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "linear-data-structures": {
+    "description": "Within Computer Science, Linear Data Structures belongs to the Data Structures area. Learn how Linear Data Structures works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "array": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "linked-list": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "stack": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "queue": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "hash-table": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "binary-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "binary-search-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "full-binary-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "complete-binary-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "balanced-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "unbalanced-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "graphs": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "graph": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "directed-graph": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "undirected-graph": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "spanning-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "representation": {
+    "description": "Within Computer Science, Representation belongs to the Data Structures area. Learn how Representation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "adjacency-matrix": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "adjacency-list": {
+    "description": "Within Computer Science, Adjacency List belongs to the Data Structures area. Learn how Adjacency List works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "priority-queues-heaps": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "heap": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "asymptotic-notation": {
+    "description": "Asymptotic complexity (Big-O, Big-Theta, Big-Omega) quantifies how an algorithm's runtime and memory scale as input size grows—letting you compare solutions objectively before writing a single line of code.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "asymptotic-bounds": {
+    "description": "Asymptotic complexity (Big-O, Big-Theta, Big-Omega) quantifies how an algorithm's runtime and memory scale as input size grows—letting you compare solutions objectively before writing a single line of code.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "big-o": {
+    "description": "Asymptotic complexity (Big-O, Big-Theta, Big-Omega) quantifies how an algorithm's runtime and memory scale as input size grows—letting you compare solutions objectively before writing a single line of code.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "big-theta": {
+    "description": "Within Computer Science, Big-Theta belongs to the Asymptotic Notation area. Learn how Big-Theta works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "big-omega": {
+    "description": "Within Computer Science, Big Omega belongs to the Asymptotic Notation area. Learn how Big Omega works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "small-o": {
+    "description": "Within Computer Science, Small O belongs to the Asymptotic Notation area. Learn how Small O works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "small-omega": {
+    "description": "Within Computer Science, Small Omega belongs to the Asymptotic Notation area. Learn how Small Omega works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "common-runtimes": {
+    "description": "Within Computer Science, Common Runtimes belongs to the Asymptotic Notation area. Learn how Common Runtimes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "constant": {
+    "description": "Within Computer Science, Constant belongs to the Asymptotic Notation area. Learn how Constant works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "logarithmic": {
+    "description": "Within Computer Science, Logarithmic belongs to the Asymptotic Notation area. Learn how Logarithmic works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "linear": {
+    "description": "Within Computer Science, Linear belongs to the Asymptotic Notation area. Learn how Linear works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "polynomial": {
+    "description": "Within Computer Science, Polynomial belongs to the Asymptotic Notation area. Learn how Polynomial works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "exponential": {
+    "description": "Within Computer Science, Exponential belongs to the Asymptotic Notation area. Learn how Exponential works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "factorial": {
+    "description": "Within Computer Science, Factorial belongs to the Asymptotic Notation area. Learn how Factorial works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "common-algorithms": {
+    "description": "Within Computer Science, Common Algorithms belongs to the Algorithms & Asymptotic Analysis area. Learn how Common Algorithms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "MIT OpenCourseWare — Introduction to Algorithms",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Introduction to Computer Science (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "sorting": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "quick-sort": {
+    "description": "Within Computer Science, Quick Sort belongs to the Common Algorithms area. Learn how Quick Sort works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "merge-sort": {
+    "description": "Within Computer Science, Merge Sort belongs to the Common Algorithms area. Learn how Merge Sort works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "heap-sort": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "insertion-sort": {
+    "description": "Within Computer Science, Insertion Sort belongs to the Common Algorithms area. Learn how Insertion Sort works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "bubble-sort": {
+    "description": "Within Computer Science, Bubble Sort belongs to the Common Algorithms area. Learn how Bubble Sort works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "selection-sort": {
+    "description": "Within Computer Science, Selection Sort belongs to the Common Algorithms area. Learn how Selection Sort works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "searching-recursion": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "binary-search": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "linear-search": {
+    "description": "Within Computer Science, Linear Search belongs to the Common Algorithms area. Learn how Linear Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "tail-recursion": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "non-tail-recursion": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "tree-traversals": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "pre-order-traversal": {
+    "description": "Within Computer Science, Pre-Order Traversal belongs to the Common Algorithms area. Learn how Pre-Order Traversal works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "in-order-traversal": {
+    "description": "Within Computer Science, In-Order Traversal belongs to the Common Algorithms area. Learn how In-Order Traversal works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "post-order-traversal": {
+    "description": "Within Computer Science, Post Order Traversal belongs to the Common Algorithms area. Learn how Post Order Traversal works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "tree-bfs": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "tree-dfs": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "graph-algorithms": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "graph-bfs": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "graph-dfs": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "graph-dijkstra": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "bellman-ford-s-algorithm": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "a-algorithm": {
+    "description": "Within Computer Science, A* Algorithm belongs to the Common Algorithms area. Learn how A* Algorithm works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "greedy-algorithms": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "greedy-dijkstra": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "kruskal-s-algorithm": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "prim-s-algorithm": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "huffman-coding": {
+    "description": "Within Computer Science, Huffman Coding belongs to the Common Algorithms area. Learn how Huffman Coding works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "ford-fulkerson-algorithm": {
+    "description": "Within Computer Science, Ford-Fulkerson Algorithm belongs to the Common Algorithms area. Learn how Ford-Fulkerson Algorithm works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "back-tracking": {
+    "description": "Within Computer Science, Back Tracking belongs to the Common Algorithms area. Learn how Back Tracking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "solving-n-queen-problem": {
+    "description": "Within Computer Science, Solving N Queen Problem belongs to the Common Algorithms area. Learn how Solving N Queen Problem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "finding-hamiltonian-paths": {
+    "description": "Within Computer Science, Finding Hamiltonian Paths belongs to the Common Algorithms area. Learn how Finding Hamiltonian Paths works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "maze-solving-problem": {
+    "description": "Within Computer Science, Maze Solving Problem belongs to the Common Algorithms area. Learn how Maze Solving Problem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "the-knight-s-tour-problem": {
+    "description": "Within Computer Science, The Knight's Tour Problem belongs to the Common Algorithms area. Learn how The Knight's Tour Problem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "caches": {
+    "description": "Within Computer Science, Caches belongs to the Common Algorithms area. Learn how Caches works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lru-cache": {
+    "description": "Within Computer Science, LRU Cache belongs to the Common Algorithms area. Learn how LRU Cache works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lfu-cache": {
+    "description": "Within Computer Science, LFU Cache belongs to the Common Algorithms area. Learn how LFU Cache works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "mfu-cache": {
+    "description": "Within Computer Science, MFU Cache belongs to the Common Algorithms area. Learn how MFU Cache works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "low-level-computational-primitives": {
+    "description": "Within Computer Science, Low-Level Computational Primitives belongs to the Computer Architecture & String Algorithms area. Learn how Low-Level Computational Primitives works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "endianess": {
+    "description": "Within Computer Science, Endianess belongs to the Low-Level Computational Primitives area. Learn how Endianess works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "big-endian": {
+    "description": "Within Computer Science, Big Endian belongs to the Low-Level Computational Primitives area. Learn how Big Endian works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "little-endian": {
+    "description": "Within Computer Science, Little Endian belongs to the Low-Level Computational Primitives area. Learn how Little Endian works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "character-encodings": {
+    "description": "Within Computer Science, Character Encodings belongs to the Low-Level Computational Primitives area. Learn how Character Encodings works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "ascii": {
+    "description": "Within Computer Science, ASCII belongs to the Low-Level Computational Primitives area. Learn how ASCII works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "unicode": {
+    "description": "Within Computer Science, Unicode belongs to the Low-Level Computational Primitives area. Learn how Unicode works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "bit-manipulation": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "bitwise-operators": {
+    "description": "Within Computer Science, Bitwise Operators belongs to the Low-Level Computational Primitives area. Learn how Bitwise Operators works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "numerical-representation": {
+    "description": "Within Computer Science, Numerical Representation belongs to the Low-Level Computational Primitives area. Learn how Numerical Representation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "floating-point-math": {
+    "description": "Within Computer Science, Floating Point Math belongs to the Low-Level Computational Primitives area. Learn how Floating Point Math works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "string-search-manipulations": {
+    "description": "Within Computer Science, String Search & Manipulations belongs to the Computer Architecture & String Algorithms area. Learn how String Search & Manipulations works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "text-pattern-processing": {
+    "description": "Within Computer Science, Text & Pattern Processing belongs to the String Search & Manipulations area. Learn how Text & Pattern Processing works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "substring-search": {
+    "description": "Within Computer Science, Substring Search belongs to the String Search & Manipulations area. Learn how Substring Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "brute-force-search": {
+    "description": "Within Computer Science, Brute Force Search belongs to the String Search & Manipulations area. Learn how Brute Force Search works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "search-pattern-in-text": {
+    "description": "Within Computer Science, Search Pattern in Text belongs to the String Search & Manipulations area. Learn how Search Pattern in Text works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "suffix-arrays": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "string-matching-algorithms": {
+    "description": "Within Computer Science, String Matching Algorithms belongs to the String Search & Manipulations area. Learn how String Matching Algorithms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "knuth-morris-pratt": {
+    "description": "Within Computer Science, Knuth-Morris Pratt belongs to the String Search & Manipulations area. Learn how Knuth-Morris Pratt works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "boyer-moore": {
+    "description": "Within Computer Science, Boyer-Moore belongs to the String Search & Manipulations area. Learn how Boyer-Moore works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "robin-karp": {
+    "description": "Within Computer Science, Robin-Karp belongs to the String Search & Manipulations area. Learn how Robin-Karp works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "rabin-karp-full": {
+    "description": "Within Computer Science, Rabin-Karp Algorithm belongs to the String Search & Manipulations area. Learn how Rabin-Karp Algorithm works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "design-patterns-uml": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "common-uml-diagrams": {
+    "description": "Within Computer Science, Common UML Diagrams belongs to the Design Patterns & UML area. Learn how Common UML Diagrams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "class-diagrams": {
+    "description": "Within Computer Science, Class Diagrams belongs to the Design Patterns & UML area. Learn how Class Diagrams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "sequence-diagrams": {
+    "description": "Within Computer Science, Sequence Diagrams belongs to the Design Patterns & UML area. Learn how Sequence Diagrams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "usecase-diagrams": {
+    "description": "Within Computer Science, Usecase Diagrams belongs to the Design Patterns & UML area. Learn how Usecase Diagrams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "activity-diagrams": {
+    "description": "Within Computer Science, Activity Diagrams belongs to the Design Patterns & UML area. Learn how Activity Diagrams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "statemachine-diagrams": {
+    "description": "Within Computer Science, Statemachine Diagrams belongs to the Design Patterns & UML area. Learn how Statemachine Diagrams works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "design-patterns": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "gof-design-patterns": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "architectural-patterns": {
+    "description": "Within Computer Science, Architectural Patterns belongs to the Design Patterns & UML area. Learn how Architectural Patterns works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "description": "Within Computer Science, Dependency Injection belongs to the Design Patterns & UML area. Learn how Dependency Injection works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "null-object-pattern": {
+    "description": "Within Computer Science, Null Object Pattern belongs to the Design Patterns & UML area. Learn how Null Object Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "type-object-pattern": {
+    "description": "Within Computer Science, Type Object Pattern belongs to the Design Patterns & UML area. Learn how Type Object Pattern works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "basic-math-skills": {
+    "description": "Within Computer Science, Basic Math Skills belongs to the Theory of Computation & Mathematics area. Learn how Basic Math Skills works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "discrete-mathematics": {
+    "description": "Within Computer Science, Discrete Mathematics belongs to the Basic Math Skills area. Learn how Discrete Mathematics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "probability": {
+    "description": "Mathematics and statistics provide the quantitative foundation behind data analysis, experimentation, and machine learning. Intuition for vectors, matrices, eigenvalues/SVD, gradients, probability distributions, and hypothesis testing prevents false conclusions from noisy data.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — Essence of Linear Algebra & Calculus (Video Lessons)",
+        "url": "https://www.3blue1brown.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Khan Academy — Statistics and Probability (Free)",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+      },
+      {
+        "kind": "course",
+        "title": "Seeing Theory — Visual Probability & Statistics",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "combinatorics": {
+    "description": "Within Computer Science, Combinatorics belongs to the Basic Math Skills area. Learn how Combinatorics works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "prefix-trees-retrieval": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "tries": {
+    "description": "Within Computer Science, Tries belongs to the Basic Math Skills area. Learn how Tries works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "complexity-classes": {
+    "description": "Within Computer Science, Complexity Classes belongs to the Theory of Computation & Mathematics area. Learn how Complexity Classes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "core-complexity-classes": {
+    "description": "Within Computer Science, Core Complexity Classes belongs to the Complexity Classes area. Learn how Core Complexity Classes works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "p": {
+    "description": "Within Computer Science, P belongs to the Complexity Classes area. Learn how P works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "np": {
+    "description": "Within Computer Science, NP belongs to the Complexity Classes area. Learn how NP works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "p-np": {
+    "description": "Within Computer Science, P = NP belongs to the Complexity Classes area. Learn how P = NP works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "np-hard": {
+    "description": "Within Computer Science, NP Hard belongs to the Complexity Classes area. Learn how NP Hard works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "co-np": {
+    "description": "Within Computer Science, Co-NP belongs to the Complexity Classes area. Learn how Co-NP works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "np-complete": {
+    "description": "Within Computer Science, NP Complete belongs to the Complexity Classes area. Learn how NP Complete works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "travelling-salesman-problem": {
+    "description": "Within Computer Science, Travelling Salesman Problem belongs to the Complexity Classes area. Learn how Travelling Salesman Problem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "knapsack-problem": {
+    "description": "Core algorithmic paradigms—binary search, divide-and-conquer, greedy choice, backtracking, and dynamic programming (memoization and bottom-up tabulation)—break exponential search spaces into polynomial-time solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Dynamic Programming & Search",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Problem Solving (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "longest-path-problem": {
+    "description": "Within Computer Science, Longest Path Problem belongs to the Complexity Classes area. Learn how Longest Path Problem works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "networking": {
+    "description": "Within Computer Science, Networking belongs to the Systems, Databases & Networking area. Learn how Networking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "network-protocols-models": {
+    "description": "Within Computer Science, Network Protocols & Models belongs to the Networking area. Learn how Network Protocols & Models works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "osi-model": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "tcp-ip-model": {
+    "description": "Computer networking governs how packets traverse Layer 2 switches, Layer 3 routers, VLANs, firewalls, and internet autonomous systems. Mastering CIDR subnetting, TCP congestion control, OSPF/BGP routing, and packet captures is essential for diagnosing connectivity and latency.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare Learning Center — Networking Basics",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-the-network-layer/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      },
+      {
+        "kind": "docs",
+        "title": "Wireshark Official User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+      }
+    ]
+  },
+  "dns": {
+    "description": "The Domain Name System (DNS) translates human-readable domain names into IP addresses through recursive resolvers, root servers, TLD servers, and authoritative name servers. Understanding A, AAAA, CNAME, MX, TXT records and TTL caching is essential for deployments and reliability.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "kind": "article",
+        "title": "MDN — What is a Domain Name?",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+      },
+      {
+        "kind": "article",
+        "title": "How DNS Works (Visual Walkthrough)",
+        "url": "https://howdns.works/"
+      }
+    ]
+  },
+  "http": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "tls-https": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "sockets": {
+    "description": "Within Computer Science, Sockets belongs to the Networking area. Learn how Sockets works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "specialized-networking": {
+    "description": "Within Computer Science, Specialized Networking belongs to the Networking area. Learn how Specialized Networking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "network-engineer-track": {
+    "description": "Within Computer Science, Network Engineer Track belongs to the Networking area. Learn how Network Engineer Track works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "databases": {
+    "description": "Within Computer Science, Databases belongs to the Systems, Databases & Networking area. Learn how Databases works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "data-modeling": {
+    "description": "Business Intelligence and dimensional modeling transform raw warehouse tables into clean star/snowflake schemas, unambiguous KPI definitions, and executive dashboards that stakeholders can trust and act on.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Microsoft Learn — Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/"
+      },
+      {
+        "kind": "docs",
+        "title": "dbt — Analytics Engineering & Dimensional Modeling",
+        "url": "https://docs.getdbt.com/guides"
+      },
+      {
+        "kind": "course",
+        "title": "Mode — SQL & BI Analytics Tutorials",
+        "url": "https://mode.com/sql-tutorial/"
+      }
+    ]
+  },
+  "sql-vs-nosql-databases": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "normalization-denormalization": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "entity-relationship-model": {
+    "description": "Within Computer Science, Entity-Relationship Model belongs to the Databases area. Learn how Entity-Relationship Model works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "sql-sublanguages": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "ddl": {
+    "description": "Within Computer Science, DDL belongs to the Databases area. Learn how DDL works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "dml": {
+    "description": "Within Computer Science, DML belongs to the Databases area. Learn how DML works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "dql": {
+    "description": "Within Computer Science, DQL belongs to the Databases area. Learn how DQL works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "dcl": {
+    "description": "Within Computer Science, DCL belongs to the Databases area. Learn how DCL works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "transactions-internals": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "locking": {
+    "description": "Within Computer Science, Locking belongs to the Databases area. Learn how Locking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "acid-model": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "transactions": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "indexes": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "views": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "stored-procedures": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "base": {
+    "description": "Within Computer Science, BASE belongs to the Databases area. Learn how BASE works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "distributed-systems": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "cap-theorem": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "pacelc": {
+    "description": "Within Computer Science, PACELC belongs to the Databases area. Learn how PACELC works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "database-federation": {
+    "description": "Within Computer Science, Database Federation belongs to the Databases area. Learn how Database Federation works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "replication": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "sharding": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "system-design": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated System Design Roadmap",
+        "roadmapId": "skill-system-design"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "scalability-resilience": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "horizontal-vs-vertical-scaling": {
+    "description": "Within Computer Science, Horizontal vs Vertical Scaling belongs to the System Design area. Learn how Horizontal vs Vertical Scaling works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "load-balancing": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "clustering": {
+    "description": "Classical machine learning solves tabular prediction, ranking, and clustering problems with strong interpretability and fast iteration. Disciplined train/validation/test splits, leakage-free feature pipelines, hyperparameter tuning, and task-aligned metrics matter more than algorithm complexity.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html"
+      },
+      {
+        "kind": "course",
+        "title": "Google Machine Learning Crash Course (Free)",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "kind": "course",
+        "title": "Kaggle Learn — Intro & Intermediate Machine Learning",
+        "url": "https://www.kaggle.com/learn"
+      }
+    ]
+  },
+  "caching": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "cdn": {
+    "description": "Web hosting provides the compute, storage, and networking required to serve web apps and assets, while Content Delivery Networks (CDNs) cache content at edge nodes close to users to cut latency and absorb traffic spikes.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "MDN — Publishing Your Website & Hosting Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is a CDN?",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      }
+    ]
+  },
+  "queues": {
+    "description": "Linear data structures (arrays, linked lists, stacks, queues) and hash tables form the backbone of everyday software and coding interviews. Pairing them with two-pointer, sliding-window, and prefix-sum patterns turns O(n^2) brute force into O(n) solutions.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Data Structures & Algorithms Reference",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "CS50 — Algorithms & Data Structures (Harvard)",
+        "url": "https://cs50.harvard.edu/python/"
+      }
+    ]
+  },
+  "proxy": {
+    "description": "Within Computer Science, Proxy belongs to the System Design area. Learn how Proxy works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "apis-integration": {
+    "description": "Within Computer Science, APIs & Integration belongs to the System Design area. Learn how APIs & Integration works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "architectural-styles": {
+    "description": "Within Computer Science, Architectural Styles belongs to the System Design area. Learn how Architectural Styles works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "rest": {
+    "description": "Well-designed APIs expose predictable resources, clear HTTP semantics, strict schema validation, idempotency keys, cursor pagination, and backward-compatible versioning. OpenAPI specs enable typed SDKs and reliable cross-team contracts.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "OpenAPI Specification",
+        "url": "https://swagger.io/specification/"
+      },
+      {
+        "kind": "article",
+        "title": "Microsoft REST API Guidelines",
+        "url": "https://github.com/microsoft/api-guidelines"
+      },
+      {
+        "kind": "article",
+        "title": "Google Cloud API Design Guide",
+        "url": "https://cloud.google.com/apis/design"
+      }
+    ]
+  },
+  "graphql": {
+    "description": "GraphQL lets clients request the exact fields they need via a strongly typed schema, eliminating over-fetching across complex object graphs. Production servers rely on DataLoader batching, depth limits, and persisted queries.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated GraphQL Roadmap",
+        "roadmapId": "skill-graphql"
+      },
+      {
+        "kind": "official",
+        "title": "GraphQL Official Learning Guide",
+        "url": "https://graphql.org/learn/"
+      },
+      {
+        "kind": "docs",
+        "title": "Apollo GraphQL Documentation",
+        "url": "https://www.apollographql.com/docs/"
+      }
+    ]
+  },
+  "grpc": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "cloud-design-patterns": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "real-time-communication": {
+    "description": "Within Computer Science, Real-Time Communication belongs to the System Design area. Learn how Real-Time Communication works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "long-polling": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "short-polling": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "web-sockets": {
+    "description": "Within Computer Science, Web Sockets belongs to the System Design area. Learn how Web Sockets works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "sse": {
+    "description": "Real-time transport protocols push updates from server to client without constant polling. Server-Sent Events (SSE) provide simple unidirectional HTTP streaming (ideal for LLM tokens and feeds), while WebSockets enable full-duplex bidirectional messaging.",
+    "resources": [
+      {
+        "kind": "docs",
+        "title": "MDN — Using Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      }
+    ]
+  },
+  "balanced-search-trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "avl-trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "red-black-trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "b-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "2-3-search-trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "2-3-4-trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "k-ary-m-ary-tree": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "k-d-trees": {
+    "description": "Trees, heaps, tries, and graphs model hierarchical and networked relationships. Mastering BFS/DFS traversals, shortest paths (Dijkstra/Bellman-Ford), topological sorting, and Union-Find unlocks fast solutions to routing, scheduling, and dependency problems.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Graph & Tree Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Red Blob Games — Interactive Graph & Pathfinding Guides",
+        "url": "https://www.redblobgames.com/"
+      }
+    ]
+  },
+  "skip-lists": {
+    "description": "Within Computer Science, Skip Lists belongs to the System Design area. Learn how Skip Lists works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      }
+    ]
+  },
+  "security": {
+    "description": "Within Computer Science, Security belongs to the Security & Operating Systems area. Learn how Security works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "cryptography-web-security": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "owasp-top-10": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "public-key-cryptography": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "hashing-encryption-encoding": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "hashing-algorithms": {
+    "description": "Application and software supply-chain security defends users and infrastructure from injection, broken access control, credential leaks, and compromised dependencies. Combine TLS everywhere, parameterized queries, strict CSP/CORS, Argon2/bcrypt hashing, and automated SAST/SCA checks.",
+    "resources": [
+      {
+        "kind": "official",
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "kind": "docs",
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "kind": "course",
+        "title": "PortSwigger Web Security Academy (Free Labs)",
+        "url": "https://portswigger.net/web-security"
+      }
+    ]
+  },
+  "security-specialization": {
+    "description": "Within Computer Science, Security Specialization belongs to the Security area. Learn how Security Specialization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "cyber-security-track": {
+    "description": "Within Computer Science, Cyber Security Track belongs to the Security area. Learn how Cyber Security Track works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "how-computers-work": {
+    "description": "Within Computer Science, How Computers Work belongs to the Security & Operating Systems area. Learn how How Computers Work works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "computer-hardware-architecture": {
+    "description": "Within Computer Science, Computer Hardware & Architecture belongs to the How Computers Work area. Learn how Computer Hardware & Architecture works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "how-cpu-executes-programs": {
+    "description": "Within Computer Science, How CPU Executes Programs belongs to the How Computers Work area. Learn how How CPU Executes Programs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "registers-and-ram": {
+    "description": "Within Computer Science, Registers and RAM belongs to the How Computers Work area. Learn how Registers and RAM works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "instructions-and-programs": {
+    "description": "Within Computer Science, Instructions and Programs belongs to the How Computers Work area. Learn how Instructions and Programs works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "cpu-cache": {
+    "description": "Within Computer Science, CPU Cache belongs to the How Computers Work area. Learn how CPU Cache works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "how-computers-calculate": {
+    "description": "Within Computer Science, How Computers Calculate belongs to the How Computers Work area. Learn how How Computers Calculate works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "hardware-interrupts": {
+    "description": "Within Computer Science, Hardware Interrupts belongs to the How Computers Work area. Learn how Hardware Interrupts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "cpu-interrupts": {
+    "description": "Within Computer Science, CPU Interrupts belongs to the How Computers Work area. Learn how CPU Interrupts works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "processes-and-threads": {
+    "description": "Within Computer Science, Processes and Threads belongs to the Security & Operating Systems area. Learn how Processes and Threads works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "os-process-model": {
+    "description": "Within Computer Science, OS Process Model belongs to the Processes and Threads area. Learn how OS Process Model works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "processes-vs-threads": {
+    "description": "Within Computer Science, Processes vs Threads belongs to the Processes and Threads area. Learn how Processes vs Threads works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "process-forking": {
+    "description": "Within Computer Science, Process Forking belongs to the Processes and Threads area. Learn how Process Forking works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "memory-management": {
+    "description": "Linux is the operating system foundation of cloud servers, containers, and developer tooling. Proficiency with the shell, processes, file permissions, systemd, networking diagnostics (`ss`, `lsof`, `curl`), and resource profiling is indispensable.",
+    "resources": [
+      {
+        "kind": "course",
+        "title": "Linux Journey (Free Interactive Guide)",
+        "url": "https://linuxjourney.com/"
+      },
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education (Video Lectures)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "concurrency-synchronization": {
+    "description": "Within Computer Science, Concurrency & Synchronization belongs to the Processes and Threads area. Learn how Concurrency & Synchronization works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "lock-mutex-semaphore": {
+    "description": "Within Computer Science, Lock / Mutex / Semaphore belongs to the Processes and Threads area. Learn how Lock / Mutex / Semaphore works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "concurrency-in-multiple-cores": {
+    "description": "Within Computer Science, Concurrency in Multiple Cores belongs to the Processes and Threads area. Learn how Concurrency in Multiple Cores works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  },
+  "scheduling-algorithms": {
+    "description": "Within Computer Science, Scheduling Algorithms belongs to the Processes and Threads area. Learn how Scheduling Algorithms works in practice, when to apply it, and the edge cases or trade-offs to watch for in real Computer Science projects.",
+    "resources": [
+      {
+        "kind": "video",
+        "title": "MIT — The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "kind": "article",
+        "title": "CP-Algorithms — Algorithms & Data Structures",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Beej's Guide to Network Concepts (Free Book)",
+        "url": "https://beej.us/guide/bgnet0/"
+      }
+    ]
+  }
+}

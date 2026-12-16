@@ -1613,6 +1613,26 @@ select:focus-visible,
   }
 }
 
+/* Phones: a centered round control sits in the gutter between paragraphs
+   instead of over line endings at the right edge. */
+@media (max-width: 767px) {
+  button.chat-jump-to-latest {
+    right: auto;
+    left: 50%;
+    bottom: 10px;
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: color-mix(in srgb, var(--surface-base, #ffffff) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+}
+
 .chat-jump-to-latest:hover {
   background: var(--surface-raised, #fafafa);
   color: var(--text-strong, #161616);
@@ -1974,23 +1994,25 @@ select:focus-visible,
     letter-spacing: -0.01em;
     text-wrap: pretty;
   }
+  /* A clear step between levels so long answers scan by section. */
   .assistant-markdown h1 {
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.5;
-    margin: 28px 0 12px;
+    font-size: 20px;
+    font-weight: 620;
+    line-height: 1.35;
+    margin: 32px 0 12px;
+    letter-spacing: -0.015em;
   }
   .assistant-markdown h2 {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.5;
-    margin: 24px 0 10px;
+    font-size: 17px;
+    font-weight: 620;
+    line-height: 1.4;
+    margin: 28px 0 10px;
   }
   .assistant-markdown h3 {
-    font-size: 14px;
-    font-weight: 670;
-    line-height: 1.5;
-    margin: 20px 0 8px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.45;
+    margin: 22px 0 8px;
     letter-spacing: 0;
   }
   .assistant-markdown h4 {
@@ -2131,6 +2153,52 @@ select:focus-visible,
   padding: 0.25rem 0.65rem 0.25rem 0.85rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   background: #fafafa;
+}
+.assistant-markdown-document-layout {
+  margin: 12px 0 20px;
+}
+.assistant-markdown-document-layout > .assistant-markdown-document {
+  margin: 0;
+}
+.assistant-markdown-document-views {
+  display: inline-flex;
+  gap: 0.15rem;
+  padding: 0.125rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.035);
+}
+.assistant-markdown-document-body {
+  padding: 1rem 1.35rem 1.15rem;
+  background: #ffffff;
+  font-size: 14.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.assistant-markdown-document-body > :first-child {
+  margin-top: 0 !important;
+}
+.assistant-markdown-document-body > :last-child {
+  margin-bottom: 0 !important;
+}
+/* Nested surfaces stay inside the document card instead of breaking out again. */
+.assistant-markdown-document-body .chat-breakout-surface {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  transform: none !important;
+}
+/* Markdown documents always wrap their code, so the wrap toggle is noise there. */
+.assistant-markdown-document-body .assistant-code-wrap-toggle {
+  display: none;
+}
+.assistant-markdown .assistant-markdown-document-body pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.assistant-markdown .assistant-markdown-document-source {
+  max-height: min(40rem, 75vh);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .assistant-code-language {
   color: #5c5c5c;
@@ -2549,8 +2617,25 @@ select:focus-visible,
 }
 .assistant-mobile-table-values {
   display: grid;
-  gap: 0.55rem;
+  gap: 0;
   margin: 0;
+}
+/* Label and value side by side: a 4-field row reads as four short lines,
+   not eight stacked ones. */
+.assistant-mobile-table-values > div {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 36%) minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+.assistant-mobile-table-values > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.assistant-mobile-table-values > div:last-child {
+  padding-bottom: 0;
 }
 .assistant-mobile-table-values dt {
   color: #666;
@@ -2559,7 +2644,7 @@ select:focus-visible,
   line-height: 1.4;
 }
 .assistant-mobile-table-values dd {
-  margin: 0.14rem 0 0;
+  margin: 0;
   color: #404040;
   font-size: 0.84rem;
   line-height: 1.5;
@@ -2856,9 +2941,11 @@ select:focus-visible,
   }
 }
 .assistant-markdown blockquote {
-  border-left: 1.5px solid rgba(0, 0, 0, 0.16);
+  /* currentColor keeps the rule visible in every theme. */
+  border-left: 3px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 1px;
   margin: 1rem 0 1.25rem;
-  padding: 0.05rem 0 0.05rem 0.85rem;
+  padding: 0.1rem 0 0.1rem 0.95rem;
   color: #5c5c5c;
 }
 .assistant-markdown hr {
@@ -2948,15 +3035,15 @@ select:focus-visible,
   }
 
   .assistant-markdown h1 {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   .assistant-markdown h2 {
-    font-size: 15px;
+    font-size: 16.5px;
   }
 
   .assistant-markdown h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .assistant-markdown h4 {
@@ -3462,6 +3549,24 @@ select:focus-visible,
   }
 }
 
+/* Text-flow elements keep their natural size: a 44px box inside a line of
+   prose or code breaks line rhythm (links) and gutter alignment (line numbers). */
+@media (max-width: 1023px) {
+  .assistant-markdown p a[href],
+  .assistant-markdown li a[href],
+  .assistant-markdown td a[href],
+  .assistant-markdown blockquote a[href] {
+    display: inline;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .assistant-markdown .assistant-code-line-number-btn {
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
 @media (max-width: 767px) and (max-height: 450px) {
   .chat-composer-actions {
     flex-wrap: wrap;
@@ -3742,6 +3847,30 @@ select:focus-visible,
 [data-color-scheme="dark"] .assistant-code-block {
   border-color: var(--theme-code-border);
   background: var(--surface-raised);
+}
+
+[data-color-scheme="dark"] .assistant-mobile-table-values > div {
+  border-top-color: var(--border-weak);
+}
+
+[data-color-scheme="dark"] .assistant-mobile-table-values > div:first-child {
+  border-top: 0;
+}
+
+[data-color-scheme="dark"] .assistant-mobile-table-values dt {
+  color: var(--text-weak);
+}
+
+[data-color-scheme="dark"] .assistant-mobile-table-values dd {
+  color: var(--text-strong);
+}
+
+[data-color-scheme="dark"] .assistant-markdown-document-body {
+  background: var(--theme-code-bg);
+}
+
+[data-color-scheme="dark"] .assistant-markdown-document-views {
+  background: rgba(255, 255, 255, 0.05);
 }
 
 [data-color-scheme="dark"] .assistant-code-toolbar {
@@ -4505,4 +4634,41 @@ select:focus-visible,
     animation: none;
     opacity: 0.55;
   }
+}
+
+/* Roadmap "Free Resources" card: the kind badges and heading use fixed pastel
+   Tailwind colours that glare on dark themes. Re-tint them from the theme. */
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] {
+  --resource-official: #34d399;
+  --resource-docs: #38bdf8;
+  --resource-article: #fbbf24;
+  --resource-video: #c084fc;
+  --resource-course: #818cf8;
+}
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] .bg-emerald-100 {
+  background-color: color-mix(in srgb, var(--resource-official) 18%, transparent);
+  color: var(--resource-official);
+}
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] .bg-sky-100 {
+  background-color: color-mix(in srgb, var(--resource-docs) 18%, transparent);
+  color: var(--resource-docs);
+}
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] .bg-amber-200\/90 {
+  background-color: color-mix(in srgb, var(--resource-article) 18%, transparent);
+  color: var(--resource-article);
+}
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] .bg-purple-200\/90 {
+  background-color: color-mix(in srgb, var(--resource-video) 18%, transparent);
+  color: var(--resource-video);
+}
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] .bg-indigo-100 {
+  background-color: color-mix(in srgb, var(--resource-course) 20%, transparent);
+  color: var(--resource-course);
+}
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] .text-emerald-700 {
+  color: var(--resource-official);
+}
+[data-color-scheme="dark"] [data-testid="roadmap-free-resources"] .fill-emerald-600 {
+  fill: var(--resource-official);
+  color: var(--resource-official);
 }

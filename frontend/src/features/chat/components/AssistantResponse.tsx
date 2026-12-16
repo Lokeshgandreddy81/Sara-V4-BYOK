@@ -6,7 +6,6 @@ import {
   sanitizeSvgMarkup,
   type ComparisonTablePayload,
 } from "@charan-interiors/contracts";
-import { renderToString as renderKatexToString } from "katex";
 import "katex/dist/katex.min.css";
 import Prism from "prismjs";
 import "../../../app/rendering/registerPrismLanguages";
@@ -15,8 +14,10 @@ const LazyMermaidRenderer = React.lazy(() =>
   import("./intelligent-ui/MermaidRenderer").then((m) => ({ default: m.MermaidRenderer }))
 );
 import { parseMixedMarkdownList, type MarkdownListItem } from "./markdownList";
-import { splitUnclosedInlineMath } from "./inlineMath";
-import { completeStreamingInlineMarkdown } from "./streamingMarkdown";
+import { InlineMarkdown } from "./inlineMarkdown";
+import { renderKatex } from "./katexRender";
+import { tableNeedsBreakout } from "./tableWidth";
+import { isMarkdownDocumentLanguage, isWideMarkdownDocument } from "./markdownDocumentBlock";
 import type { InteractiveUiMessageScope } from "./intelligent-ui/interactiveUiState";
 import { SpeechPlaybackControl } from "./SpeechPlaybackControl";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
@@ -279,13 +280,14 @@ function renderMarkdownLines({
         index += 1;
       }
       const [header, ...body] = tableRows;
+      const breaksOut = tableNeedsBreakout(tableRows);
       const hasOpenStreamingTableRow = isStreaming && isMessageTail && index === lines.length;
       precedingParagraph = "";
       const tableNode = (
         <div
           key={`table-${startIndex}`}
           className={`assistant-markdown-table-layout @container w-full min-w-0 ${
-            (header?.length ?? 0) >= 4 ? "chat-breakout-surface" : ""
+            breaksOut ? "chat-breakout-surface" : ""
           }`}
         >
           <div
@@ -296,7 +298,9 @@ function renderMarkdownLines({
           >
             <table
               style={{
-                tableLayout: (header?.length ?? 0) >= 4 ? "auto" : "fixed",
+                // Narrow tables use the fixed label/value colgroup below; wider ones
+                // size columns to their content.
+                tableLayout: (header?.length ?? 0) < 4 ? "fixed" : "auto",
               }}
             >
               <caption className="sr-only">{(header ?? []).join("; ")}</caption>
@@ -1144,6 +1148,20 @@ function renderVisualOrCodeBlock({
     );
   }
 
+  if (isMarkdownDocumentLanguage(rawLanguage)) {
+    return (
+      <AssistantMarkdownDocumentBlock
+        key={`markdown-doc-${startIndex}`}
+        startIndex={startIndex}
+        source={code}
+        isStreaming={isStreaming && !isFenceClosed}
+        onSelectSuggestion={onSelectSuggestion}
+        onSaveRecommendationAsTask={onSaveRecommendationAsTask}
+        interactiveUiStateScope={interactiveUiStateScope}
+      />
+    );
+  }
+
   return (
     <AssistantCodeBlock
       key={`code-${startIndex}`}
@@ -1156,6 +1174,132 @@ function renderVisualOrCodeBlock({
     />
   );
 }
+
+/**
+ * A fenced Markdown document (```markdown) shown as formatted content, with the
+ * raw source one toggle away. Sized like tables: column width by default, the
+ * wide breakout surface when wide tables or long code lines need the room.
+ */
+const AssistantMarkdownDocumentBlock = React.memo(function AssistantMarkdownDocumentBlock({
+  startIndex,
+  source,
+  isStreaming,
+  onSelectSuggestion,
+  onSaveRecommendationAsTask,
+  interactiveUiStateScope,
+}: {
+  startIndex: number;
+  source: string;
+  isStreaming: boolean;
+  onSelectSuggestion?: ((prompt: string) => void) | undefined;
+  onSaveRecommendationAsTask?:
+    ((recommendation: NonNullable<ComparisonTablePayload["recommendation"]>) => void) | undefined;
+  interactiveUiStateScope?: InteractiveUiMessageScope | undefined;
+}) {
+  const [view, setView] = useState<"preview" | "source">("preview");
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  const navigationId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    },
+    []
+  );
+
+  const isWide = useMemo(() => isWideMarkdownDocument(source), [source]);
+  const preview = useMemo(
+    () =>
+      renderMarkdownLines({
+        lines: normalizeVisualFences(source).replace(/\r\n/g, "\n").split("\n"),
+        lineOffset: 0,
+        initialPrecedingParagraph: "",
+        isStreaming,
+        isMessageTail: isStreaming,
+        navigationId: `doc-${navigationId}`,
+        repairStatus: null,
+        onSelectSuggestion,
+        onSaveRecommendationAsTask,
+        onAnnotateCodeLines: undefined,
+        interactiveUiStateScope,
+      }),
+    [
+      source,
+      isStreaming,
+      navigationId,
+      onSelectSuggestion,
+      onSaveRecommendationAsTask,
+      interactiveUiStateScope,
+    ]
+  );
+
+  const copySource = async () => {
+    try {
+      await writeTextToClipboard(source);
+      setCopied(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div
+      className={`assistant-markdown-document-layout w-full min-w-0 ${
+        isWide ? "chat-breakout-surface" : ""
+      }`}
+      data-markdown-document-start={startIndex}
+    >
+      <div className="assistant-code-block assistant-markdown-document">
+        <div className="assistant-code-toolbar">
+          <span className="assistant-code-language">Markdown</span>
+          {!isStreaming && (
+            <div className="assistant-code-actions">
+              <div className="assistant-markdown-document-views" role="group" aria-label="View">
+                {(["preview", "source"] as const).map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={view === option}
+                    onClick={() => setView(option)}
+                    className={`assistant-code-copy ${
+                      view === option
+                        ? "!bg-[var(--surface-inset,#f2f2f2)] !text-[var(--text-strong,#161616)]"
+                        : "!bg-transparent"
+                    }`}
+                  >
+                    {option === "preview" ? "Preview" : "Source"}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={copySource}
+                aria-label={copied ? "Markdown copied to clipboard" : "Copy markdown"}
+                className="assistant-code-copy"
+              >
+                {copied ? (
+                  <Check size={14} aria-hidden="true" strokeWidth={2} />
+                ) : (
+                  <Copy size={14} aria-hidden="true" strokeWidth={1.75} />
+                )}
+                <span>{copied ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
+          )}
+        </div>
+        {view === "source" && !isStreaming ? (
+          <pre tabIndex={0} className="assistant-markdown-document-source">
+            <code>{source}</code>
+          </pre>
+        ) : (
+          <div className="assistant-markdown-document-body">{preview}</div>
+        )}
+      </div>
+    </div>
+  );
+});
 
 const codeLanguageAliases: Record<string, string> = {
   py: "python",
@@ -1298,7 +1442,7 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
               aria-pressed={wrapLines}
               aria-label={wrapLines ? "Disable line wrap" : "Wrap long lines"}
               title={wrapLines ? "Unwrap lines" : "Wrap lines"}
-              className={`assistant-code-copy ${wrapLines ? "!text-[var(--text-strong,#161616)] !bg-[var(--surface-inset,#f2f2f2)] font-medium" : ""}`}
+              className={`assistant-code-copy assistant-code-wrap-toggle ${wrapLines ? "!text-[var(--text-strong,#161616)] !bg-[var(--surface-inset,#f2f2f2)] font-medium" : ""}`}
             >
               <WrapText size={13} aria-hidden="true" strokeWidth={1.75} />
               <span>{wrapLines ? "Wrapped" : "Wrap"}</span>
@@ -1525,155 +1669,4 @@ function renderMixedMarkdownLists(
   };
 
   return renderGroups(items, "list");
-}
-
-function renderMarkdownSpan(span: string, isStreaming = false): React.ReactNode {
-  if (isStreaming) {
-    const partialMath = splitUnclosedInlineMath(span);
-    if (partialMath) {
-      return (
-        <>
-          {renderMarkdownSpan(partialMath.prefix)}
-          <span className="assistant-math-streaming-inline">
-            {partialMath.expression || " "}
-            <span className="assistant-streaming-caret" aria-hidden="true" />
-          </span>
-        </>
-      );
-    }
-  }
-
-  const renderableSpan = isStreaming ? completeStreamingInlineMarkdown(span) : span;
-  const tokens = renderableSpan.split(
-    /(`[^`]+`|\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\((?!\s)[\s\S]+?\\\)|\$(?!\s)[^$\n]+?\$|\*\*(?!\s)[^*\n]+?(?<!\s)\*\*|\*(?!\s)[^*\n]+?(?<!\s)\*|~~[^~]+~~|\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s<>()]+|www\.[^\s<>()]+)/g
-  );
-  return tokens.map((token, index) => {
-    const isDollarMath = token.startsWith("$") && token.endsWith("$");
-    const isBracketMath = token.startsWith("\\[") && token.endsWith("\\]");
-    const isParenthesizedMath = token.startsWith("\\(") && token.endsWith("\\)");
-    if (isDollarMath || isBracketMath || isParenthesizedMath) {
-      const display = (token.startsWith("$$") && token.endsWith("$$")) || isBracketMath;
-      const delimiterLength =
-        token.startsWith("$$") || isBracketMath || isParenthesizedMath ? 2 : 1;
-      const source = token.slice(delimiterLength, -delimiterLength);
-      const markup = renderKatex(source, display);
-      if (markup) {
-        return (
-          <span
-            key={index}
-            className={display ? "assistant-math-display" : "assistant-math-inline"}
-            dangerouslySetInnerHTML={{ __html: markup }}
-          />
-        );
-      }
-    }
-    if (token.startsWith("**") && token.endsWith("**"))
-      return <strong key={index}>{token.slice(2, -2)}</strong>;
-    if (token.startsWith("*") && token.endsWith("*"))
-      return <em key={index}>{token.slice(1, -1)}</em>;
-    if (token.startsWith("~~") && token.endsWith("~~"))
-      return <del key={index}>{token.slice(2, -2)}</del>;
-    if (token.startsWith("`") && token.endsWith("`"))
-      return <code key={index}>{token.slice(1, -1)}</code>;
-    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
-    if (link) {
-      const href = safeHref(link[2] ?? "");
-      return href ? (
-        <a key={index} href={href} target="_blank" rel="noopener noreferrer">
-          {link[1]}
-        </a>
-      ) : (
-        <React.Fragment key={index}>{link[1]}</React.Fragment>
-      );
-    }
-    const bareLink = /^(https?:\/\/|www\.)/i.test(token) ? token : null;
-    if (bareLink) {
-      const punctuation = /[.,!?;:]+$/.exec(token)?.[0] ?? "";
-      const label = punctuation ? token.slice(0, -punctuation.length) : token;
-      const href = safeHref(label.startsWith("www.") ? `https://${label}` : label);
-      return href ? (
-        <React.Fragment key={index}>
-          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${label}`}>
-            {label}
-          </a>
-          {punctuation}
-        </React.Fragment>
-      ) : (
-        token
-      );
-    }
-    return token;
-  });
-}
-
-const KATEX_CACHE_LIMIT = 256;
-const katexRenderCache = new Map<string, string | null>();
-
-function renderKatex(source: string, displayMode: boolean): string | null {
-  if (!source.trim()) return null;
-  const cacheKey = `${displayMode ? "D" : "I"}:${source}`;
-  const cached = katexRenderCache.get(cacheKey);
-  if (cached !== undefined) {
-    // Refresh LRU order
-    katexRenderCache.delete(cacheKey);
-    katexRenderCache.set(cacheKey, cached);
-    return cached;
-  }
-  let rendered: string | null = null;
-  try {
-    rendered = renderKatexToString(source, {
-      displayMode,
-      output: "htmlAndMathml",
-      throwOnError: false,
-      strict: "ignore",
-      trust: false,
-    });
-  } catch {
-    rendered = null;
-  }
-  if (katexRenderCache.size >= KATEX_CACHE_LIMIT) {
-    const oldestKey = katexRenderCache.keys().next().value;
-    if (oldestKey !== undefined) katexRenderCache.delete(oldestKey);
-  }
-  katexRenderCache.set(cacheKey, rendered);
-  return rendered;
-}
-
-function InlineMarkdown({
-  text,
-  streamingCaret = false,
-}: {
-  text: string;
-  streamingCaret?: boolean;
-}) {
-  // Markdown single newlines are soft wraps. Preserve only explicit <br>,
-  // trailing double-space, and backslash breaks as visible line breaks.
-  const hardBreak = "\u0000";
-  const normalized = text
-    .replace(/<br\s*\/?>/gi, hardBreak)
-    .replace(/ {2,}\n|\\\n/g, hardBreak)
-    .replace(/\n/g, " ");
-  const lines = normalized.split(hardBreak);
-
-  return (
-    <>
-      {lines.map((line, index) => (
-        <React.Fragment key={index}>
-          {index > 0 && <br />}
-          {renderMarkdownSpan(line, streamingCaret)}
-        </React.Fragment>
-      ))}
-      {streamingCaret && <span className="assistant-streaming-caret" aria-hidden="true" />}
-    </>
-  );
-}
-
-function safeHref(value: string): string | null {
-  try {
-    const base = typeof window === "undefined" ? "https://sara.invalid/" : window.location.href;
-    const url = new URL(value, base);
-    return ["http:", "https:", "mailto:"].includes(url.protocol) ? url.href : null;
-  } catch {
-    return null;
-  }
 }

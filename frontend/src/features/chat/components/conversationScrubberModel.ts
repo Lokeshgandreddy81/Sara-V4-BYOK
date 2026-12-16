@@ -60,6 +60,9 @@ function formatAttachmentFallback(message: ChatMessage): string {
   return `${count} attached files`;
 }
 
+/** Below this many turns the rail is a lone dash that reads as a glitch, not navigation. */
+export const MIN_SCRUBBER_TURNS = 3;
+
 /**
  * Groups linear chat messages into Antigravity-style Q&A turn markers so each dash
  * targets a question and tracks its trailing answer(s).

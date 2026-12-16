@@ -1,0 +1,1527 @@
+{
+  "n-1-prevention-query-execution-plans": {
+    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring & Latency",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "query-hygiene": {
+    "description": "As part of N+1 Prevention & Query Execution Plans in Backend Performance Best Practices, applying Query Hygiene directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "eliminate-n-1-queries-with-eager-loading-dataloader": {
+    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring & Latency",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "profile-queries-using-explain-analyze-buffers": {
+    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring & Latency",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "prevent-full-table-scans-on-filtered-columns": {
+    "description": "As part of N+1 Prevention & Query Execution Plans in Backend Performance Best Practices, applying Prevent Full Table Scans on Filtered Columns directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "indexing-strategy": {
+    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring & Latency",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "design-compound-covering-indexes-index-only-scan": {
+    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring & Latency",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "use-partial-filtered-indexes-for-sparse-flags": {
+    "description": "SQL and relational databases model structured data with strong schemas, foreign-key integrity, and ACID transactions. Fluency in joins, CTEs, window functions, indexing strategies, and isolation levels underpins both transactional backends and analytical workloads.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "course",
+        "title": "SQLBolt — Interactive SQL Lessons",
+        "url": "https://sqlbolt.com/"
+      },
+      {
+        "kind": "course",
+        "title": "Mode SQL Tutorial (Basic to Advanced)",
+        "url": "https://mode.com/sql-tutorial/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  "avoid-wildcard-select-project-needed-columns": {
+    "description": "As part of N+1 Prevention & Query Execution Plans in Backend Performance Best Practices, applying Avoid Wildcard SELECT * (Project Needed Columns) directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "connection-pooling-database-scaling": {
+    "description": "As part of Database Query & Index Optimization in Backend Performance Best Practices, applying Connection Pooling & Database Scaling directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "connection-pooling": {
+    "description": "As part of Connection Pooling & Database Scaling in Backend Performance Best Practices, applying Connection Pooling directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "configure-connection-poolers-hikaricp-pgbouncer": {
+    "description": "Database round trips dominate backend tail latency. Eliminate N+1 queries with eager loading or DataLoader batching, verify index usage with `EXPLAIN ANALYZE`, and place connection poolers (like PgBouncer) in front of relational databases.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — SQL Indexing & Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "official",
+        "title": "PostgreSQL Documentation — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring & Latency",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "right-size-pool-limits-to-match-db-core-count": {
+    "description": "As part of Connection Pooling & Database Scaling in Backend Performance Best Practices, applying Right-Size Pool Limits to Match DB Core Count directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "set-aggressive-idle-max-lifetime-timeouts": {
+    "description": "As part of Connection Pooling & Database Scaling in Backend Performance Best Practices, applying Set Aggressive Idle & Max Lifetime Timeouts directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "scaling-partitioning": {
+    "description": "As part of Connection Pooling & Database Scaling in Backend Performance Best Practices, applying Scaling & Partitioning directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "read-replicas-with-read-write-connection-splitting": {
+    "description": "As part of Connection Pooling & Database Scaling in Backend Performance Best Practices, applying Read Replicas with Read/Write Connection Splitting directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "implement-table-partitioning-for-high-volume-time-series": {
+    "description": "As part of Connection Pooling & Database Scaling in Backend Performance Best Practices, applying Implement Table Partitioning for High-Volume Time-Series directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "sharding-distributed-dbs-vitess-cockroachdb": {
+    "description": "Software architecture and distributed systems balance consistency, availability, latency, and team autonomy under real failure modes. Clear domain boundaries, timeouts, circuit breakers, idempotency, and incremental scaling prevent premature complexity.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Software Architecture Guide",
+        "url": "https://martinfowler.com/architecture/"
+      },
+      {
+        "kind": "article",
+        "title": "The Twelve-Factor App",
+        "url": "https://12factor.net/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Distributed Systems Patterns",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "multi-tier-caching-invalidation-patterns": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "caching-topologies": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "cache-aside-lazy-loading-for-high-read-ratios": {
+    "description": "As part of Multi-Tier Caching & Invalidation Patterns in Backend Performance Best Practices, applying Cache-Aside (Lazy Loading) for High Read Ratios directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "write-through-write-behind-for-high-write-throughput": {
+    "description": "As part of Multi-Tier Caching & Invalidation Patterns in Backend Performance Best Practices, applying Write-Through & Write-Behind for High Write Throughput directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "l1-in-memory-cache-caffeine-lru-l2-redis-cluster": {
+    "description": "Caching stores hot data in low-latency tiers (browser, CDN, or in-memory stores like Redis) to cut database load and tail latency. Effective caching requires deliberate TTLs, invalidation rules, stampede protection, and memory eviction policies.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ]
+  },
+  "invalidation-stampede": {
+    "description": "As part of Multi-Tier Caching & Invalidation Patterns in Backend Performance Best Practices, applying Invalidation & Stampede directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "event-driven-invalidation-cdc-pubsub": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "deterministic-cache-keys-semantic-namespacing": {
+    "description": "As part of Multi-Tier Caching & Invalidation Patterns in Backend Performance Best Practices, applying Deterministic Cache Keys & Semantic Namespacing directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "mitigate-cache-stampede-with-mutex-locks-probabilistic-early-expiry": {
+    "description": "As part of Multi-Tier Caching & Invalidation Patterns in Backend Performance Best Practices, applying Mitigate Cache Stampede with Mutex Locks / Probabilistic Early Expiry directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Redis Official Documentation",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — HTTP Caching Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "background-worker-queues-event-driven-design": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "task-queues": {
+    "description": "As part of Background Worker Queues & Event-Driven Design in Backend Performance Best Practices, applying Task Queues directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "offload-non-blocking-i-o-to-background-queues": {
+    "description": "As part of Background Worker Queues & Event-Driven Design in Backend Performance Best Practices, applying Offload Non-Blocking I/O to Background Queues directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "deploy-distributed-task-workers-bullmq-celery-sidekiq": {
+    "description": "Message brokers and event streaming platforms decouple producers from consumers, absorb traffic bursts, and power replayable event logs. Reliable consumers require idempotency, dead-letter queues, backpressure handling, and schema evolution.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    ]
+  },
+  "idempotent-consumer-processing-with-de-duplication-keys": {
+    "description": "As part of Background Worker Queues & Event-Driven Design in Backend Performance Best Practices, applying Idempotent Consumer Processing with De-duplication Keys directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "streaming-resilience": {
+    "description": "As part of Background Worker Queues & Event-Driven Design in Backend Performance Best Practices, applying Streaming & Resilience directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "event-driven-streaming-apache-kafka-rabbitmq-sqs": {
+    "description": "Web servers and reverse proxies terminate TLS, route HTTP/gRPC traffic, balance load across healthy backends, enforce rate limits, and serve static files efficiently. Proper timeouts, keep-alives, and health checks prevent cascading failures.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "NGINX Beginner's Guide & Docs",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+      },
+      {
+        "kind": "docs",
+        "title": "Caddy Official Documentation",
+        "url": "https://caddyserver.com/docs/"
+      }
+    ]
+  },
+  "dead-letter-queues-dlq-with-exponential-backoff-retries": {
+    "description": "As part of Background Worker Queues & Event-Driven Design in Backend Performance Best Practices, applying Dead Letter Queues (DLQ) with Exponential Backoff Retries directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "transactional-outbox-pattern-for-guaranteed-delivery": {
+    "description": "As part of Background Worker Queues & Event-Driven Design in Backend Performance Best Practices, applying Transactional Outbox Pattern for Guaranteed Delivery directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/"
+      },
+      {
+        "kind": "official",
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "protocols-compression-payload-sizing": {
+    "description": "As part of Network & Serialization Efficiency in Backend Performance Best Practices, applying Protocols, Compression & Payload Sizing directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "transport-protocols": {
+    "description": "As part of Protocols, Compression & Payload Sizing in Backend Performance Best Practices, applying Transport Protocols directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "grpc-protocol-buffers-for-low-latency-microservices": {
+    "description": "gRPC is a high-performance RPC framework built on HTTP/2 and Protocol Buffers, supporting bidirectional streaming and strongly typed contracts for low-latency microservice communication.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/"
+      },
+      {
+        "kind": "docs",
+        "title": "Protocol Buffers Documentation",
+        "url": "https://protobuf.dev/"
+      }
+    ]
+  },
+  "http-2-http-3-multiplexing-with-persistent-connections": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "keep-alive-connection-reuse-across-http-clients": {
+    "description": "HTTP (Hypertext Transfer Protocol) is the stateless application-layer protocol powering the web through request methods, headers, and status codes. Production apps rely on HTTPS (TLS-encrypted HTTP), HTTP/2 multiplexing, and HTTP/3 over QUIC for speed and security.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — An Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      },
+      {
+        "kind": "article",
+        "title": "Cloudflare — What is HTTP?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/hypertext-transfer-protocol-http/"
+      },
+      {
+        "kind": "article",
+        "title": "web.dev — Introduction to HTTP/2",
+        "url": "https://web.dev/articles/performance-http2"
+      }
+    ]
+  },
+  "payload-optimization": {
+    "description": "As part of Protocols, Compression & Payload Sizing in Backend Performance Best Practices, applying Payload Optimization directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "enable-gzip-brotli-compression-for-large-payloads": {
+    "description": "As part of Protocols, Compression & Payload Sizing in Backend Performance Best Practices, applying Enable Gzip / Brotli Compression for Large Payloads directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "cursor-based-pagination-over-offset-based-pagination": {
+    "description": "Unrestricted resource consumption lets buggy clients or attackers exhaust CPU, memory, and database pools. Enforce per-caller rate limits, strict request payload caps, bounded pagination, and server-side timeouts at both edge and application layers.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OWASP API Security Top 10 — Unrestricted Resource Consumption",
+        "url": "https://owasp.org/API-Security/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Timeouts, Retries & Backoff",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "sparse-fieldsets-field-projection-avoid-bloat": {
+    "description": "As part of Protocols, Compression & Payload Sizing in Backend Performance Best Practices, applying Sparse Fieldsets & Field Projection (Avoid Bloat) directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "non-blocking-i-o-runtime-resource-profiling": {
+    "description": "As part of Concurrency, Threading & Memory Profiling in Backend Performance Best Practices, applying Non-Blocking I/O & Runtime Resource Profiling directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "runtime-concurrency": {
+    "description": "As part of Non-Blocking I/O & Runtime Resource Profiling in Backend Performance Best Practices, applying Runtime Concurrency directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "async-non-blocking-event-loops-node-js-tokio-netty": {
+    "description": "Node.js runs JavaScript on the server atop V8 and libuv's non-blocking event loop, excelling at I/O-heavy APIs and streaming services. Frameworks like Express, Fastify, and NestJS structure routing, validation, and middleware cleanly.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "Node.js Official Learn Guides",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+      },
+      {
+        "kind": "docs",
+        "title": "Fastify Official Documentation",
+        "url": "https://fastify.dev/docs/latest/"
+      },
+      {
+        "kind": "docs",
+        "title": "Express.js Guide",
+        "url": "https://expressjs.com/en/guide/routing.html"
+      }
+    ]
+  },
+  "worker-thread-pool-sizing-cpu-bound-vs-i-o-bound": {
+    "description": "As part of Non-Blocking I/O & Runtime Resource Profiling in Backend Performance Best Practices, applying Worker Thread Pool Sizing (CPU-bound vs I/O-bound) directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "avoid-event-loop-starvation-with-chunked-iterations": {
+    "description": "JavaScript is the programming language of the web platform and Node.js servers. Deep fluency in closures, prototypes, the event loop, Promises/async-await, DOM APIs, and ES modules is foundational for reliable frontend and full-stack engineering.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "docs",
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+      },
+      {
+        "kind": "course",
+        "title": "JavaScript.info — The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/"
+      },
+      {
+        "kind": "course",
+        "title": "Eloquent JavaScript (Free Online Book)",
+        "url": "https://eloquentjavascript.net/"
+      }
+    ]
+  },
+  "memory-garbage-collection": {
+    "description": "As part of Non-Blocking I/O & Runtime Resource Profiling in Backend Performance Best Practices, applying Memory & Garbage Collection directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "continuous-cpu-profiling-flamegraphs-pprof": {
+    "description": "As part of Non-Blocking I/O & Runtime Resource Profiling in Backend Performance Best Practices, applying Continuous CPU Profiling (Flamegraphs & pprof) directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "detect-heap-memory-leaks-gc-pause-optimization": {
+    "description": "As part of Non-Blocking I/O & Runtime Resource Profiling in Backend Performance Best Practices, applying Detect Heap Memory Leaks & GC Pause Optimization directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "stream-large-files-data-avoid-buffer-allocations": {
+    "description": "As part of Non-Blocking I/O & Runtime Resource Profiling in Backend Performance Best Practices, applying Stream Large Files & Data (Avoid Buffer Allocations) directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      },
+      {
+        "kind": "article",
+        "title": "Use The Index, Luke — Database Performance",
+        "url": "https://use-the-index-luke.com/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "apm-tracing-golden-signals-latency-budgets": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "distributed-tracing": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "distributed-apm-tracing-opentelemetry-datadog": {
+    "description": "Observability exposes live production behavior through three core signals: structured logs, time-series metrics, and distributed traces. Instrumenting with OpenTelemetry and alerting on user-impacting SLOs dramatically reduces mean time to recovery.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "Google SRE Book — Monitoring Distributed Systems (Free)",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      }
+    ]
+  },
+  "monitor-4-golden-signals-latency-traffic-errors-saturation": {
+    "description": "As part of APM Tracing, Golden Signals & Latency Budgets in Backend Performance Best Practices, applying Monitor 4 Golden Signals: Latency, Traffic, Errors, Saturation directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "correlate-spans-across-microservice-boundaries": {
+    "description": "As part of APM Tracing, Golden Signals & Latency Budgets in Backend Performance Best Practices, applying Correlate Spans Across Microservice Boundaries directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "slas-benchmarking": {
+    "description": "As part of APM Tracing, Golden Signals & Latency Budgets in Backend Performance Best Practices, applying SLAs & Benchmarking directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "enforce-p95-p99-latency-budgets-in-ci-performance-tests": {
+    "description": "As part of APM Tracing, Golden Signals & Latency Budgets in Backend Performance Best Practices, applying Enforce p95 & p99 Latency Budgets in CI Performance Tests directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  },
+  "automated-canary-deployments-with-rollback-on-regression": {
+    "description": "CI/CD pipelines automate linting, type-checking, tests, artifact builds, and safe progressive deployments on every commit. Pairing automated quality gates with canary or blue-green rollouts enables fast shipping with low-risk rollbacks.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions"
+      },
+      {
+        "kind": "article",
+        "title": "Martin Fowler — Continuous Integration & Delivery",
+        "url": "https://martinfowler.com/articles/continuousIntegration.html"
+      }
+    ]
+  },
+  "continuous-synthetic-health-sla-probes": {
+    "description": "As part of APM Tracing, Golden Signals & Latency Budgets in Backend Performance Best Practices, applying Continuous Synthetic Health & SLA Probes directly supports eliminating database bottlenecks, tail-latency spikes, and resource contention under load. Verify this check in code review, CI automation, or production telemetry so regressions are caught early.",
+    "resources": [
+      {
+        "kind": "roadmap",
+        "title": "Visit Dedicated Backend Roadmap",
+        "roadmapId": "backend"
+      },
+      {
+        "kind": "official",
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/"
+      },
+      {
+        "kind": "official",
+        "title": "Prometheus Official Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "kind": "article",
+        "title": "AWS Builders' Library — Performance & Reliability",
+        "url": "https://aws.amazon.com/builders-library/"
+      }
+    ]
+  }
+}
