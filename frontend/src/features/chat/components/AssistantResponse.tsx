@@ -492,21 +492,25 @@ function renderMarkdownLines({
         index += 1;
       }
       const hasOpenStreamingListItem = isStreaming && isMessageTail && index === lines.length;
-      const renderItems = (listItems: UnorderedListItem[]): React.ReactNode =>
-        listItems.map((item, itemIndex) => (
-          <li key={`${item.indent}-${itemIndex}`}>
-            <InlineMarkdown
-              text={item.text}
-              streamingCaret={
-                hasOpenStreamingListItem &&
-                itemIndex === listItems.length - 1 &&
-                item.children.length === 0
-              }
-            />
-            {item.children.length > 0 && <ul>{renderItems(item.children)}</ul>}
-          </li>
-        ));
-      const ulNode = <ul key={`list-${startIndex}`}>{renderItems(items)}</ul>;
+      const renderItems = (
+        listItems: UnorderedListItem[],
+        isTrailingBranch = true
+      ): React.ReactNode =>
+        listItems.map((item, itemIndex) => {
+          const isLastItem = isTrailingBranch && itemIndex === listItems.length - 1;
+          return (
+            <li key={`${item.indent}-${itemIndex}`}>
+              <InlineMarkdown
+                text={item.text}
+                streamingCaret={
+                  hasOpenStreamingListItem && isLastItem && item.children.length === 0
+                }
+              />
+              {item.children.length > 0 && <ul>{renderItems(item.children, isLastItem)}</ul>}
+            </li>
+          );
+        });
+      const ulNode = <ul key={`list-${startIndex}`}>{renderItems(items, true)}</ul>;
       allBlocks.push(ulNode);
       continue;
     }
@@ -552,25 +556,31 @@ function renderMarkdownLines({
           index += 1;
         }
         const hasOpenStreamingListItem = isStreaming && isMessageTail && index === lines.length;
-        const renderItems = (listItems: OrderedListItem[]): React.ReactNode =>
-          listItems.map((item, itemIndex) => (
-            <li key={`${item.indent}-${itemIndex}`} value={item.ordinal}>
-              <InlineMarkdown
-                text={item.text}
-                streamingCaret={
-                  hasOpenStreamingListItem &&
-                  itemIndex === listItems.length - 1 &&
-                  item.children.length === 0
-                }
-              />
-              {item.children.length > 0 && (
-                <ol start={item.children[0]?.ordinal}>{renderItems(item.children)}</ol>
-              )}
-            </li>
-          ));
+        const renderItems = (
+          listItems: OrderedListItem[],
+          isTrailingBranch = true
+        ): React.ReactNode =>
+          listItems.map((item, itemIndex) => {
+            const isLastItem = isTrailingBranch && itemIndex === listItems.length - 1;
+            return (
+              <li key={`${item.indent}-${itemIndex}`} value={item.ordinal}>
+                <InlineMarkdown
+                  text={item.text}
+                  streamingCaret={
+                    hasOpenStreamingListItem && isLastItem && item.children.length === 0
+                  }
+                />
+                {item.children.length > 0 && (
+                  <ol start={item.children[0]?.ordinal}>
+                    {renderItems(item.children, isLastItem)}
+                  </ol>
+                )}
+              </li>
+            );
+          });
         allBlocks.push(
           <ol key={`ordered-${startIndex}`} start={roots[0]?.ordinal}>
-            {renderItems(roots)}
+            {renderItems(roots, true)}
           </ol>
         );
         continue;

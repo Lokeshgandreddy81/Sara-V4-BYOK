@@ -142,7 +142,12 @@ import {
 } from "../state/workspaceNavigation";
 import { AgentsWorkspaceRail } from "./AgentsWorkspaceRail";
 import { buildPatchRevisionPrompt } from "../state/patchRevision";
-import { resumeActiveChatRun, stripSupersededTrailingUserMessages } from "../state/chatRunExecutor";
+import {
+  clearResumableChatRun,
+  markRunStoppedByUser,
+  resumeActiveChatRun,
+  stripSupersededTrailingUserMessages,
+} from "../state/chatRunExecutor";
 import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
 import {
   type ChatAttachmentFile,
@@ -621,7 +626,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [childAttemptsByKey, setChildAttemptsByKey] = useState<
     Record<string, SubagentAttemptRecord[]>
   >({});
-  const [subagentFollowUpError, setSubagentFollowUpError] = useState<string | null>(null);
+  const [subagentFollowUpErrors, setSubagentFollowUpErrors] = useState<Record<string, string>>({});
   const [agentPreviewWidth, setAgentPreviewWidth] = useState(560);
   const isMountedRef = useRef(true);
   useEffect(() => {
@@ -1397,7 +1402,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setEnabledSkills([]);
     setPersistedSubagentsByConversation({});
     setSendingSubagentKey(null);
-    setSubagentFollowUpError(null);
+    setSubagentFollowUpErrors({});
   }, [currentUserId]);
 
   const activeConversation = useMemo(() => {
@@ -1704,13 +1709,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const stopGeneration = useCallback(async () => {
     if (!currentRunKey) return;
     const run = chatRunStore.getRun(currentRunKey);
+    clearResumableChatRun(run?.conversationId ?? currentRunKey);
+    if (run?.backendRunId) {
+      markRunStoppedByUser(run.backendRunId);
+    }
     chatRunStore.stopRun(currentRunKey);
     if (run?.backendRunId) {
-      const result = await cancelActiveRun({
+      const cancelParams = {
         runId: run.backendRunId,
         steerToken: run.steerToken,
         expectedUserId: user?.uid,
-      });
+      };
+      let result = await cancelActiveRun(cancelParams);
+      if (result !== "cancelled") {
+        await new Promise((resolve) => window.setTimeout(resolve, 500));
+        result = await cancelActiveRun(cancelParams);
+      }
       if (result !== "cancelled") {
         chatRunStore.setSaveMessageWarning(
           currentRunKey,
@@ -1730,8 +1744,17 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       swarmModeOverride?: SwarmMode,
       priorVersions?: ResponseVersion[],
       quotes?: ChatQuote[]
-    ) =>
-      chatRunStore.executeRun({
+    ) => {
+      const sessionKey = isTemporaryChat
+        ? "__temporary__"
+        : activeConversation?.id || "__temporary__";
+      setRevertStackBySession((prev) => {
+        if (!prev[sessionKey]) return prev;
+        const next = { ...prev };
+        delete next[sessionKey];
+        return next;
+      });
+      return chatRunStore.executeRun({
         text,
         model,
         effort,
@@ -1752,7 +1775,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         temporaryRunKey,
         user: user?.uid ? { uid: user.uid } : null,
         chapters,
-      }),
+      });
+    },
     [
       activeConversation,
       activeConversationId,
@@ -1946,13 +1970,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleStopRun = useCallback(
     async (runKey: string) => {
       const run = chatRunStore.getRun(runKey);
+      clearResumableChatRun(run?.conversationId ?? runKey);
+      if (run?.backendRunId) {
+        markRunStoppedByUser(run.backendRunId);
+      }
       chatRunStore.stopRun(runKey);
       if (run?.backendRunId) {
-        const result = await cancelActiveRun({
+        const cancelParams = {
           runId: run.backendRunId,
           steerToken: run.steerToken,
           expectedUserId: user?.uid,
-        });
+        };
+        let result = await cancelActiveRun(cancelParams);
+        if (result !== "cancelled") {
+          await new Promise((resolve) => window.setTimeout(resolve, 500));
+          result = await cancelActiveRun(cancelParams);
+        }
         if (result !== "cancelled") {
           chatRunStore.setSaveMessageWarning(
             runKey,
@@ -2385,7 +2418,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   useEffect(() => {
-    setSubagentFollowUpError(null);
+    if (!activeConversationId || !inspectedAgentId) return;
+    const key = `${activeConversationId}:${inspectedAgentId}`;
+    setSubagentFollowUpErrors((prev) => {
+      if (!(key in prev)) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
   }, [activeConversationId, inspectedAgentId]);
 
   useEffect(() => {
@@ -3275,7 +3315,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       const followUpKey = `${conversationId}:${agent.id}`;
       if (sendingSubagentKey === followUpKey) return;
       setSendingSubagentKey(followUpKey);
-      setSubagentFollowUpError(null);
+      setSubagentFollowUpErrors((prev) => {
+        if (!(followUpKey in prev)) return prev;
+        const next = { ...prev };
+        delete next[followUpKey];
+        return next;
+      });
 
       const providerConfig = getProviderChatRequestConfig(selectedModel, userId);
       const customModel =
@@ -3334,12 +3379,24 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           }
           if (res.unavailable) {
             if (activeConversationIdRef.current === conversationId) {
+              const parentStreaming = chatRunStore.getRun(conversationId)?.status === "streaming";
+              if (prompt === CHILD_RETRY_PROMPT && parentStreaming) {
+                setSubagentFollowUpErrors((prev) => ({
+                  ...prev,
+                  [followUpKey]:
+                    "Stop or wait for the active response to finish before retrying this agent.",
+                }));
+                return;
+              }
               dispatchLegacyAgentFollowUp(agent, prompt);
             }
             return;
           }
           if (activeConversationIdRef.current === conversationId) {
-            setSubagentFollowUpError(res.error || "Could not deliver follow-up to this agent.");
+            setSubagentFollowUpErrors((prev) => ({
+              ...prev,
+              [followUpKey]: res.error || "Could not deliver follow-up to this agent.",
+            }));
           }
         })
         .finally(() => {
@@ -5594,6 +5651,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     ) : (
                       <>
                         {(() => {
+                          if (isThinking) return null;
                           const sessionKey = isTemporaryChat
                             ? "__temporary__"
                             : activeConversation?.id || "__temporary__";
@@ -6124,7 +6182,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 activeConversationId &&
                 sendingSubagentKey === `${activeConversationId}:${openAgentEntries[0]!.agent.id}`
               )}
-              followUpError={subagentFollowUpError}
+              followUpError={
+                activeConversationId
+                  ? (subagentFollowUpErrors[
+                      `${activeConversationId}:${openAgentEntries[0]!.agent.id}`
+                    ] ?? null)
+                  : null
+              }
               onMessageAgent={handleMessageInspectedAgent}
               onCancelAgent={handleCancelAgent}
               onResizeStart={handleAgentPreviewResizeStart}
@@ -6456,7 +6520,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           activeConversationId &&
                           sendingSubagentKey === `${activeConversationId}:${entry.agent.id}`
                         )}
-                        followUpError={subagentFollowUpError}
+                        followUpError={
+                          activeConversationId
+                            ? (subagentFollowUpErrors[
+                                `${activeConversationId}:${entry.agent.id}`
+                              ] ?? null)
+                            : null
+                        }
                         onMessageAgent={handleMessageInspectedAgent}
                         onCancelAgent={handleCancelAgent}
                       />

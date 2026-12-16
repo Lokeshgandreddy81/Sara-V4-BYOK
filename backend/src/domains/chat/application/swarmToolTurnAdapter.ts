@@ -295,12 +295,15 @@ export function parseSseJsonPayload(
 /** Stream-decode an SSE HTTP response into framed `{ event, data }` events with abort support. */
 const DEFAULT_INITIAL_SSE_CHUNK_TIMEOUT_MS = 90_000;
 const DEFAULT_MID_STREAM_SSE_CHUNK_TIMEOUT_MS = 45_000;
+const DEFAULT_INITIAL_SSE_EVENT_TIMEOUT_MS = 120_000;
+const DEFAULT_MID_STREAM_SSE_EVENT_TIMEOUT_MS = 60_000;
 
 export async function consumeSseFrames(
   response: Response,
   signal: AbortSignal,
   onFrame: (frame: SseFrame) => void,
-  chunkTimeoutMs?: number
+  chunkTimeoutMs?: number,
+  eventTimeoutMs?: number
 ): Promise<{ aborted: boolean }> {
   if (signal.aborted) {
     await response.body?.cancel().catch(() => undefined);
@@ -316,6 +319,8 @@ export async function consumeSseFrames(
   let currentEvent = "";
   let dataLines: string[] = [];
   let finishedNormally = false;
+  let receivedAnyFrame = false;
+  let lastFrameAt = Date.now();
 
   const dispatchFrame = () => {
     if (dataLines.length === 0) {
@@ -325,6 +330,8 @@ export async function consumeSseFrames(
     const frame: SseFrame = { event: currentEvent, data: dataLines.join("\n") };
     currentEvent = "";
     dataLines = [];
+    receivedAnyFrame = true;
+    lastFrameAt = Date.now();
     onFrame(frame);
   };
 
@@ -398,12 +405,35 @@ export async function consumeSseFrames(
   try {
     while (true) {
       if (signal.aborted) return { aborted: true };
-      const effectiveTimeoutMs =
+      const effectiveChunkTimeoutMs =
         chunkTimeoutMs !== undefined
           ? chunkTimeoutMs
           : receivedAnyChunk
             ? DEFAULT_MID_STREAM_SSE_CHUNK_TIMEOUT_MS
             : DEFAULT_INITIAL_SSE_CHUNK_TIMEOUT_MS;
+      const effectiveEventBudgetMs =
+        eventTimeoutMs !== undefined
+          ? eventTimeoutMs
+          : receivedAnyFrame
+            ? DEFAULT_MID_STREAM_SSE_EVENT_TIMEOUT_MS
+            : DEFAULT_INITIAL_SSE_EVENT_TIMEOUT_MS;
+      const remainingEventMs =
+        effectiveEventBudgetMs > 0
+          ? Math.max(0, effectiveEventBudgetMs - (Date.now() - lastFrameAt))
+          : 0;
+      if (effectiveEventBudgetMs > 0 && remainingEventMs === 0) {
+        const err = new Error(
+          "Provider stream stalled (no SSE events received; keepalives only)."
+        ) as Error & { code?: string };
+        err.code = "ETIMEDOUT";
+        throw err;
+      }
+      const effectiveTimeoutMs =
+        effectiveChunkTimeoutMs > 0 && effectiveEventBudgetMs > 0
+          ? Math.min(effectiveChunkTimeoutMs, remainingEventMs)
+          : effectiveChunkTimeoutMs > 0
+            ? effectiveChunkTimeoutMs
+            : remainingEventMs;
       let chunkTimer: ReturnType<typeof setTimeout> | undefined;
       const readPromise = reader.read().then(
         (chunk) => ({ ...chunk, abortedBySignal: false as const }),

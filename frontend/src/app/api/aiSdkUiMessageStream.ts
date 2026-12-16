@@ -38,7 +38,9 @@ export async function consumeAiSdkUiMessageStream(
   signal?: AbortSignal,
   options?: {
     idleTimeoutMs?: number;
+    eventIdleTimeoutMs?: number;
     onActivity?: () => void;
+    onEventActivity?: () => void;
     createStallError?: () => Error;
   }
 ): Promise<string> {
@@ -58,6 +60,28 @@ export async function consumeAiSdkUiMessageStream(
   const seenTextIds = new Set<string>();
   let stepStartLength = 0;
 
+  const eventIdleTimeoutMs = options?.eventIdleTimeoutMs ?? 0;
+  const createStallError =
+    options?.createStallError ??
+    (() => new Error("Stream stalled with no events received (keepalives only)."));
+  let eventIdleTimer: ReturnType<typeof setTimeout> | undefined;
+  let rejectEventIdle: ((error: Error) => void) | null = null;
+  const eventIdlePromise: Promise<never> | null =
+    eventIdleTimeoutMs > 0
+      ? new Promise<never>((_, reject) => {
+          rejectEventIdle = reject;
+        })
+      : null;
+  eventIdlePromise?.catch(() => undefined);
+  const resetEventIdleTimer = () => {
+    if (!(eventIdleTimeoutMs > 0) || !rejectEventIdle) return;
+    if (eventIdleTimer !== undefined) clearTimeout(eventIdleTimer);
+    eventIdleTimer = setTimeout(() => {
+      rejectEventIdle?.(createStallError());
+    }, eventIdleTimeoutMs);
+  };
+  resetEventIdleTimer();
+
   const emit = (delta: string) => {
     content += delta;
     onDelta(delta);
@@ -66,6 +90,8 @@ export async function consumeAiSdkUiMessageStream(
   const handleFrame = (frame: SseFrame) => {
     const rawData = frame.data;
     if (!rawData) return;
+    resetEventIdleTimer();
+    options?.onEventActivity?.();
     if (rawData === "[DONE]") {
       if (!finished) throw invalidStream("[DONE] arrived before finish.");
       doneMarkerSeen = true;
@@ -175,7 +201,9 @@ export async function consumeAiSdkUiMessageStream(
   let completed = false;
   try {
     while (true) {
-      const { value, done } = await chunkReader.readNext();
+      const { value, done } = eventIdlePromise
+        ? await Promise.race([chunkReader.readNext(), eventIdlePromise])
+        : await chunkReader.readNext();
       if (value && value.byteLength > 0) {
         options?.onActivity?.();
       }
@@ -190,6 +218,8 @@ export async function consumeAiSdkUiMessageStream(
       }
     }
   } finally {
+    if (eventIdleTimer !== undefined) clearTimeout(eventIdleTimer);
+    rejectEventIdle = null;
     chunkReader.dispose();
     if (!completed) {
       await Promise.race([

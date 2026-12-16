@@ -304,7 +304,7 @@ export function AgentInspectorDrawer({
   const elapsedLabel = elapsedSeconds === null ? null : formatSubagentDuration(elapsedSeconds);
 
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 1279px)");
+    const media = window.matchMedia("(max-width: 767px)");
     const update = () => setIsMobileModal(media.matches);
     update();
     media.addEventListener("change", update);
@@ -1128,17 +1128,18 @@ export function AgentInspectorDrawer({
                       </span>
                     ) : null}
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     {isFailed(agent) && onMessageAgent ? (
                       <button
                         type="button"
                         disabled={isSendingFollowUp}
                         data-testid="retry-agent-button"
+                        aria-label={`Retry ${agent.name}`}
+                        title={`Retry ${agent.name}`}
                         onClick={() => onMessageAgent(agent, CHILD_RETRY_PROMPT)}
-                        className={`${OPENCODE_QUESTION_NEUTRAL_BTN} gap-1 px-2.5 py-1 text-[12px]`}
+                        className={`${OPENCODE_QUESTION_NEUTRAL_BTN} h-8 w-8 sm:h-[28px] sm:w-[28px] shrink-0 justify-center p-0`}
                       >
-                        <RotateCcw size={11} aria-hidden="true" />
-                        <span>Retry agent</span>
+                        <RotateCcw size={13} strokeWidth={1.85} aria-hidden="true" />
                       </button>
                     ) : null}
                     {canCancel && onCancelAgent ? (

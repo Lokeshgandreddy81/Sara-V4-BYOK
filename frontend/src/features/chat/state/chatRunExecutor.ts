@@ -118,7 +118,23 @@ function saveResumableChatRun(pointer: ResumableChatRunPointer): void {
   }
 }
 
-function clearResumableChatRun(conversationId: string): void {
+const MAX_STOPPED_RUN_TOMBSTONES = 100;
+const userStoppedRunIds = new Set<string>();
+
+export function markRunStoppedByUser(runId: string): void {
+  if (!runId) return;
+  userStoppedRunIds.add(runId);
+  if (userStoppedRunIds.size > MAX_STOPPED_RUN_TOMBSTONES) {
+    const oldest = userStoppedRunIds.values().next().value;
+    if (oldest !== undefined) userStoppedRunIds.delete(oldest);
+  }
+}
+
+export function wasRunStoppedByUser(runId: string): boolean {
+  return Boolean(runId && userStoppedRunIds.has(runId));
+}
+
+export function clearResumableChatRun(conversationId: string): void {
   try {
     if (typeof window === "undefined" || !window.sessionStorage) return;
     window.sessionStorage.removeItem(`${ACTIVE_STREAM_RESUME_PREFIX}${conversationId}`);
@@ -163,54 +179,127 @@ function createThrottledResumableChatRunSaver(delayMs = 0) {
  * Batches rapid SSE token deltas onto vsync frames (~25ms cadence) so both live
  * streams and reload replays stay smooth without freezing the browser tab.
  */
-function createStreamTextPacer(onFlush: (chunk: string) => void, cadenceMs = 25) {
+function snapUtf16SafeBoundary(text: string, targetLen: number): number {
+  if (targetLen >= text.length) return text.length;
+  if (targetLen <= 0) return 0;
+  // Never split a UTF-16 surrogate pair (e.g. emoji or CJK extension) across frame boundaries.
+  const code = text.charCodeAt(targetLen - 1);
+  if (code >= 0xd800 && code <= 0xdbff && targetLen < text.length) {
+    return targetLen + 1;
+  }
+  return targetLen;
+}
+
+const STREAM_PACER_BURST_SMOOTH_THRESHOLD = 160;
+const STREAM_PACER_BACKGROUND_FALLBACK_MS = 120;
+
+export function createStreamTextPacer(
+  onFlush: (chunk: string) => void,
+  cadenceMs = 16,
+  options?: {
+    backgroundFallbackMs?: number;
+    burstSmoothThreshold?: number;
+  }
+) {
   let queuedText = "";
   let rafId: number | null = null;
+  let fallbackTimerId: ReturnType<typeof setTimeout> | null = null;
   let lastTickAt = 0;
+
+  const backgroundFallbackMs = options?.backgroundFallbackMs ?? STREAM_PACER_BACKGROUND_FALLBACK_MS;
+  const burstSmoothThreshold = options?.burstSmoothThreshold ?? STREAM_PACER_BURST_SMOOTH_THRESHOLD;
 
   const canUseRaf =
     typeof window !== "undefined" &&
     typeof window.requestAnimationFrame === "function" &&
     typeof window.cancelAnimationFrame === "function";
 
+  const clearScheduled = () => {
+    if (rafId !== null && canUseRaf) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (fallbackTimerId !== null) {
+      clearTimeout(fallbackTimerId);
+      fallbackTimerId = null;
+    }
+  };
+
+  const emitChunk = (drainAll: boolean) => {
+    if (!queuedText) return;
+    if (drainAll || queuedText.length <= burstSmoothThreshold) {
+      const chunk = queuedText;
+      queuedText = "";
+      onFlush(chunk);
+      return;
+    }
+    // Smooth large bursts across frames so fast providers/replays glide instead of jumping.
+    const rawSliceLen = Math.max(48, Math.ceil(queuedText.length / 4));
+    const safeLen = snapUtf16SafeBoundary(queuedText, rawSliceLen);
+    const chunk = queuedText.slice(0, safeLen);
+    queuedText = queuedText.slice(safeLen);
+    onFlush(chunk);
+  };
+
+  const scheduleNext = () => {
+    if (!queuedText) return;
+    if (!canUseRaf) {
+      emitChunk(true);
+      return;
+    }
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(step);
+    }
+    // Background tabs pause rAF; flush cleanly on a bounded timer so text never piles up.
+    if (fallbackTimerId === null && backgroundFallbackMs > 0) {
+      fallbackTimerId = setTimeout(() => {
+        fallbackTimerId = null;
+        if (rafId !== null && canUseRaf) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        emitChunk(true);
+      }, backgroundFallbackMs);
+    }
+  };
+
   const step = (now: number) => {
     rafId = null;
+    if (fallbackTimerId !== null) {
+      clearTimeout(fallbackTimerId);
+      fallbackTimerId = null;
+    }
     if (!queuedText) return;
-    if (now - lastTickAt < cadenceMs) {
-      rafId = window.requestAnimationFrame(step);
+    // Allow 2ms VSync jitter tolerance so 60Hz frames (~16.67ms) never drop to 30fps.
+    if (lastTickAt > 0 && now - lastTickAt < Math.max(0, cadenceMs - 2)) {
+      scheduleNext();
       return;
     }
     lastTickAt = now;
-    const chunk = queuedText;
-    queuedText = "";
-    onFlush(chunk);
+    emitChunk(false);
+    if (queuedText) {
+      scheduleNext();
+    }
   };
 
   const flush = () => {
-    if (rafId !== null && canUseRaf) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+    clearScheduled();
     if (!queuedText) return;
-    const chunk = queuedText;
-    queuedText = "";
-    onFlush(chunk);
+    emitChunk(true);
   };
 
   const cancel = () => {
-    if (rafId !== null && canUseRaf) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+    clearScheduled();
     queuedText = "";
   };
 
   const queue = (delta: string, flushNow = false) => {
+    if (!delta) return;
     queuedText += delta;
     if (flushNow || !canUseRaf) {
       flush();
-    } else if (rafId === null) {
-      rafId = window.requestAnimationFrame(step);
+    } else {
+      scheduleNext();
     }
   };
 
@@ -289,6 +378,176 @@ function parseStreamSources(raw: unknown): ChatSource[] {
  * adopts the stored ID locally. Saving the same run twice returns the first
  * copy. Returns false when the reply is not in chat history.
  */
+const PERSISTENCE_TIMEOUT_MS = 15_000;
+const STREAM_EVENT_IDLE_TIMEOUT_MS = 90_000;
+const RECONNECT_CONNECT_TIMEOUT_MS = 15_000;
+const NON_RETRYABLE_RECONNECT_STATUSES = new Set([400, 401, 403, 404, 410]);
+
+function sleepWithAbortSignal(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+function createBoundedConnectSignal(
+  parentSignal: AbortSignal,
+  timeoutMs: number = RECONNECT_CONNECT_TIMEOUT_MS
+) {
+  const connectController = new AbortController();
+  let timedOut = false;
+  const onParentAbort = () => connectController.abort(parentSignal.reason);
+  if (parentSignal.aborted) {
+    connectController.abort(parentSignal.reason);
+  } else {
+    parentSignal.addEventListener("abort", onParentAbort, { once: true });
+  }
+  const timer = setTimeout(() => {
+    timedOut = true;
+    connectController.abort("reconnect_timeout");
+  }, timeoutMs);
+  return {
+    signal: connectController.signal,
+    didTimeout: () => timedOut && !parentSignal.aborted,
+    onSuccess: () => {
+      clearTimeout(timer);
+      // Keep parentSignal -> connectController forwarding active so Stop cancels the SSE body.
+    },
+    onError: () => {
+      clearTimeout(timer);
+      parentSignal.removeEventListener("abort", onParentAbort);
+    },
+  };
+}
+
+export async function fetchWithBoundedConnectTimeout(
+  fetchFn: (signal: AbortSignal) => Promise<Response>,
+  parentSignal: AbortSignal,
+  timeoutMs: number = RECONNECT_CONNECT_TIMEOUT_MS
+): Promise<Response> {
+  if (parentSignal.aborted) {
+    throw new DOMException("Aborted", "AbortError");
+  }
+  const connect = createBoundedConnectSignal(parentSignal, timeoutMs);
+  try {
+    const response = await fetchFn(connect.signal);
+    connect.onSuccess();
+    return response;
+  } catch (err) {
+    connect.onError();
+    if (connect.didTimeout()) {
+      throw new Error("Reconnect timed out while waiting for server response.");
+    }
+    throw err;
+  }
+}
+
+export async function attemptReconnectStream(params: {
+  startAttempt: number;
+  maxAttempts: number;
+  signal: AbortSignal;
+  isCurrentIdentity: () => boolean;
+  onRetryState: (retry: { attempt: number; message: string; nextAt: number } | null) => void;
+  fetchAttempt: (attemptSignal: AbortSignal) => Promise<Response>;
+  originalError: unknown;
+  baseDelayMs?: number;
+  connectTimeoutMs?: number;
+}): Promise<{ response: Response; nextAttempt: number }> {
+  const baseDelayMs = params.baseDelayMs ?? 1_000;
+  const connectTimeoutMs = params.connectTimeoutMs ?? RECONNECT_CONNECT_TIMEOUT_MS;
+  let attempt = params.startAttempt;
+
+  while (attempt < params.maxAttempts) {
+    if (params.signal.aborted || !params.isCurrentIdentity()) {
+      params.onRetryState(null);
+      throw new DOMException("Aborted", "AbortError");
+    }
+    const delayMs = baseDelayMs * 2 ** attempt;
+    params.onRetryState({
+      attempt: attempt + 1,
+      message: "Connection interrupted — reconnecting to active run…",
+      nextAt: Date.now() + delayMs,
+    });
+    await sleepWithAbortSignal(delayMs, params.signal);
+    try {
+      const response = await fetchWithBoundedConnectTimeout(
+        params.fetchAttempt,
+        params.signal,
+        connectTimeoutMs
+      );
+      if (response.ok) {
+        params.onRetryState(null);
+        return { response, nextAttempt: attempt };
+      }
+      await response.body?.cancel().catch(() => undefined);
+      if (NON_RETRYABLE_RECONNECT_STATUSES.has(response.status)) {
+        params.onRetryState(null);
+        throw params.originalError;
+      }
+    } catch (reconnectErr: unknown) {
+      const isAbort = reconnectErr instanceof Error && reconnectErr.name === "AbortError";
+      if (isAbort || params.signal.aborted || !params.isCurrentIdentity()) {
+        params.onRetryState(null);
+        throw reconnectErr;
+      }
+      if (reconnectErr === params.originalError) {
+        throw reconnectErr;
+      }
+    }
+    attempt += 1;
+  }
+
+  params.onRetryState(null);
+  throw params.originalError;
+}
+
+function createBoundedIdentitySignal(
+  ownerUserId: string | null,
+  timeoutMs: number = PERSISTENCE_TIMEOUT_MS
+): { signal: AbortSignal; cleanup: () => void } {
+  const identitySignal = chatRunStore.getIdentitySignal(ownerUserId);
+  const controller = new AbortController();
+  if (identitySignal?.aborted) {
+    controller.abort(identitySignal.reason);
+    return { signal: controller.signal, cleanup: () => undefined };
+  }
+  const onIdentityAbort = () => controller.abort(identitySignal?.reason);
+  identitySignal?.addEventListener("abort", onIdentityAbort, { once: true });
+  const timer = setTimeout(() => controller.abort("persistence_timeout"), timeoutMs);
+  return {
+    signal: controller.signal,
+    cleanup: () => {
+      clearTimeout(timer);
+      identitySignal?.removeEventListener("abort", onIdentityAbort);
+    },
+  };
+}
+
+async function awaitBounded(promise: Promise<unknown>, timeoutMs: number = PERSISTENCE_TIMEOUT_MS) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      promise.catch(() => undefined),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 async function persistAssistantCompletion(params: {
   conversationId: string;
   userUid: string;
@@ -299,9 +558,14 @@ async function persistAssistantCompletion(params: {
   fallbackModel: AiModelId;
   getAccessToken?: Parameters<typeof authenticatedChatFetch>[3];
   fetcher?: typeof fetch;
+  timeoutMs?: number;
 }): Promise<boolean> {
   const { message } = params;
   if (!message.content) return false;
+  const { signal, cleanup } = createBoundedIdentitySignal(
+    params.ownerUserId,
+    params.timeoutMs ?? PERSISTENCE_TIMEOUT_MS
+  );
   try {
     const response = await authenticatedChatFetch(
       `/api/conversations/${encodeURIComponent(params.conversationId)}/messages`,
@@ -324,7 +588,7 @@ async function persistAssistantCompletion(params: {
             ...(message.taskPlan ? { taskPlan: message.taskPlan } : {}),
           },
         }),
-        signal: chatRunStore.getIdentitySignal(params.ownerUserId),
+        signal,
       },
       params.userUid,
       params.getAccessToken,
@@ -360,6 +624,8 @@ async function persistAssistantCompletion(params: {
   } catch (error: unknown) {
     console.warn("Assistant response could not be saved to conversation history:", error);
     return false;
+  } finally {
+    cleanup();
   }
 }
 
@@ -561,6 +827,11 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
   let requestProgress: LiveChatProgress = getInitialChatProgress();
   const generationStartMs = startedAt;
   chatRunStore.updateElapsed(runKey, startedAt + 1000);
+  const MAX_RUN_WALL_CLOCK_MS = 600_000;
+  const wallClockTimeoutId: ReturnType<typeof setTimeout> = setTimeout(
+    () => controller.abort(),
+    MAX_RUN_WALL_CLOCK_MS
+  );
   let requestTimeoutId: ReturnType<typeof setTimeout> = setTimeout(
     () => controller.abort(),
     195000
@@ -572,6 +843,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
   const stoppedForIdentityChange = () => {
     if (chatRunStore.isCurrentIdentity(ownerUserId)) return false;
     clearTimeout(requestTimeoutId);
+    clearTimeout(wallClockTimeoutId);
     return true;
   };
   let pendingStreamMessageId: string | null = null;
@@ -688,6 +960,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
 
       if (user) {
         let createdRealId: string | null = null;
+        const createConnect = createBoundedConnectSignal(controller.signal, PERSISTENCE_TIMEOUT_MS);
         try {
           const created = await authenticatedChatFetch(
             "/api/conversations",
@@ -699,10 +972,11 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                 model,
                 ...(inheritedProjectId ? { projectId: inheritedProjectId } : {}),
               }),
-              signal: controller.signal,
+              signal: createConnect.signal,
             },
             user.uid
           );
+          createConnect.onError();
           if (created.ok) {
             const data = (await created.json()) as { conversation: { id: string } };
             createdRealId = data.conversation.id;
@@ -713,6 +987,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             throw new Error("Failed to create conversation.");
           }
         } catch {
+          createConnect.onError();
           if (stoppedForIdentityChange()) return;
           // Roll back the draft if the server could not create its persisted conversation.
           chatConversationStore.setConversations((prev) => prev.filter((c) => c.id !== tempId));
@@ -792,6 +1067,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           !isNewConversation &&
           (!activeConversation || activeConversation.messages.length === 0)
         ) {
+          const titleSignal = createBoundedIdentitySignal(ownerUserId, PERSISTENCE_TIMEOUT_MS);
           try {
             const titleResponse = await authenticatedChatFetch(
               `/api/conversations/${encodeURIComponent(currentTargetId)}`,
@@ -799,7 +1075,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title: text.slice(0, 200) || "New chat" }),
-                signal: controller.signal,
+                signal: titleSignal.signal,
               },
               user.uid
             );
@@ -819,24 +1095,31 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
               }));
             }
             console.warn("Failed to update conversation title:", e);
+          } finally {
+            titleSignal.cleanup();
           }
         }
 
         const attemptSave = async () => {
-          const res = await authenticatedChatFetch(
-            `/api/conversations/${encodeURIComponent(currentTargetId)}/messages`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(savePayload),
-              signal: chatRunStore.getIdentitySignal(ownerUserId),
-            },
-            user.uid
-          );
-          if (!res.ok) {
-            throw new Error(`Failed to save user message: HTTP ${res.status}`);
+          const saveSignal = createBoundedIdentitySignal(ownerUserId, PERSISTENCE_TIMEOUT_MS);
+          try {
+            const res = await authenticatedChatFetch(
+              `/api/conversations/${encodeURIComponent(currentTargetId)}/messages`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(savePayload),
+                signal: saveSignal.signal,
+              },
+              user.uid
+            );
+            if (!res.ok) {
+              throw new Error(`Failed to save user message: HTTP ${res.status}`);
+            }
+            return res;
+          } finally {
+            saveSignal.cleanup();
           }
-          return res;
         };
 
         let res: Response | null = null;
@@ -952,7 +1235,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       !isDraftConversationId(targetId) &&
       userMessageSavePromise
     ) {
-      await userMessageSavePromise;
+      await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
       if (userMessageWasSaved) {
         const durableAttachments = attachments.map((attachment) => {
           const uploadedImage = imageAttachments.find((image) => image.id === attachment.id);
@@ -972,6 +1255,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           };
         });
         let attachmentSaveOk = false;
+        const attachmentSignal = createBoundedIdentitySignal(ownerUserId, PERSISTENCE_TIMEOUT_MS);
         try {
           const attachmentResponse = await authenticatedChatFetch(
             `/api/conversations/${encodeURIComponent(targetId)}/messages/${encodeURIComponent(userMessage.id)}/attachments`,
@@ -979,13 +1263,15 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
               method: "PATCH",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ attachments: durableAttachments }),
-              signal: chatRunStore.getIdentitySignal(ownerUserId),
+              signal: attachmentSignal.signal,
             },
             user.uid
           );
           attachmentSaveOk = attachmentResponse.ok;
         } catch {
           attachmentSaveOk = false;
+        } finally {
+          attachmentSignal.cleanup();
         }
         if (!attachmentSaveOk) {
           chatRunStore.updateRun(runKey, (run) => ({
@@ -1351,8 +1637,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                   });
                 }
               },
-              onActivity: resetRequestTimeout,
+              onEventActivity: resetRequestTimeout,
               idleTimeoutMs: 45_000,
+              eventIdleTimeoutMs: STREAM_EVENT_IDLE_TIMEOUT_MS,
               initialContent:
                 (chatRunStore.getRun(runKey)?.streamingContent || assistantMessage.content) +
                 textPacer.getPending(),
@@ -1373,36 +1660,34 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           if (!canResume) {
             throw streamErr;
           }
-          const delayMs = 1_000 * 2 ** resumeAttempt;
-          chatRunStore.setRetry(runKey, {
-            attempt: resumeAttempt + 1,
-            message: "Connection interrupted — reconnecting to active run…",
-            nextAt: Date.now() + delayMs,
-          });
-          await sleepWithAbort(delayMs, controller.signal);
-          const resumeHeaders = new Headers({
-            "Last-Event-ID": lastEventId,
-            "X-Chat-Run-Token": steerToken,
-          });
           const resumeUrl = `/api/chat/runs/${encodeURIComponent(backendRunId)}/events`;
-          const resumeInit: RequestInit = {
-            method: "GET",
-            headers: resumeHeaders,
+          const { response: resumedResponse, nextAttempt } = await attemptReconnectStream({
+            startAttempt: resumeAttempt,
+            maxAttempts: MAX_RESUME_ATTEMPTS,
             signal: controller.signal,
-          };
-          const resumedResponse = user
-            ? await authenticatedChatFetch(resumeUrl, resumeInit, user.uid)
-            : await fetch(resumeUrl, resumeInit);
-          if (!resumedResponse.ok) {
-            chatRunStore.setRetry(runKey, null);
-            throw streamErr;
-          }
+            isCurrentIdentity: () => chatRunStore.isCurrentIdentity(ownerUserId),
+            onRetryState: (retry) => chatRunStore.setRetry(runKey, retry),
+            originalError: streamErr,
+            fetchAttempt: (attemptSignal) => {
+              const resumeInit: RequestInit = {
+                method: "GET",
+                headers: new Headers({
+                  "Last-Event-ID": lastEventId,
+                  "X-Chat-Run-Token": steerToken,
+                }),
+                signal: attemptSignal,
+              };
+              return user
+                ? authenticatedChatFetch(resumeUrl, resumeInit, user.uid)
+                : fetch(resumeUrl, resumeInit);
+            },
+          });
+          resumeAttempt = nextAttempt;
           if (lastEventId === "0") {
             textPacer.cancel();
             chatRunStore.updateRun(runKey, (run) => ({ ...run, streamingContent: "" }));
             updateAssistant({ content: "" });
           }
-          chatRunStore.setRetry(runKey, null);
           activeResponse = resumedResponse;
         }
       }
@@ -1444,7 +1729,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           ? snapshot.temporaryRunKey
           : snapshot.activeConversationId;
         chatRunStore.completeRun(runKey, viewedRunKey);
-        if (userMessageSavePromise) await userMessageSavePromise;
+        if (userMessageSavePromise) {
+          await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
+        }
         return;
       }
       const elapsedThinking = firstTokenAt
@@ -1489,7 +1776,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         : snapshot.activeConversationId;
       chatRunStore.completeRun(runKey, viewedRunKey);
       if (userMessageSavePromise) {
-        await userMessageSavePromise;
+        await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
       }
       if (
         user &&
@@ -1660,28 +1947,36 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           if (user && !isDraftConversationId(targetId) && stoppedMessage.content) {
             const persistStopped = async () => {
               if (userMessageSavePromise) {
-                await userMessageSavePromise.catch(() => undefined);
+                await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
               }
-              await authenticatedChatFetch(
-                `/api/conversations/${encodeURIComponent(targetId)}/messages`,
-                {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    role: "assistant",
-                    content: stoppedMessage.content,
-                    metadata: {
-                      thinkingTime: stoppedMessage.thinkingTime,
-                      ...(stoppedMessage.taskPlan ? { taskPlan: stoppedMessage.taskPlan } : {}),
-                      ...(stoppedMessage.swarmState
-                        ? { swarmState: stoppedMessage.swarmState }
-                        : {}),
-                    },
-                  }),
-                  signal: chatRunStore.getIdentitySignal(ownerUserId),
-                },
-                user.uid
-              ).catch(() => undefined);
+              const stoppedSignal = createBoundedIdentitySignal(
+                ownerUserId,
+                PERSISTENCE_TIMEOUT_MS
+              );
+              try {
+                await authenticatedChatFetch(
+                  `/api/conversations/${encodeURIComponent(targetId)}/messages`,
+                  {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      role: "assistant",
+                      content: stoppedMessage.content,
+                      metadata: {
+                        thinkingTime: stoppedMessage.thinkingTime,
+                        ...(stoppedMessage.taskPlan ? { taskPlan: stoppedMessage.taskPlan } : {}),
+                        ...(stoppedMessage.swarmState
+                          ? { swarmState: stoppedMessage.swarmState }
+                          : {}),
+                      },
+                    }),
+                    signal: stoppedSignal.signal,
+                  },
+                  user.uid
+                ).catch(() => undefined);
+              } finally {
+                stoppedSignal.cleanup();
+              }
             };
             void persistStopped();
           }
@@ -1760,25 +2055,32 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       requestProgress.mode === "swarm" &&
       errorAssistantMessage.content
     ) {
-      if (userMessageSavePromise) await userMessageSavePromise;
-      await authenticatedChatFetch(
-        `/api/conversations/${encodeURIComponent(targetId)}/messages`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            role: "assistant",
-            content: errorAssistantMessage.content,
-            metadata: {
-              generationStatus: "error",
-              swarmState: errorAssistantMessage.swarmState,
-              thinkingTime: `${elapsedSeconds}s`,
-            },
-          }),
-          signal: chatRunStore.getIdentitySignal(ownerUserId),
-        },
-        user.uid
-      ).catch(() => undefined);
+      if (userMessageSavePromise) {
+        await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
+      }
+      const errSaveSignal = createBoundedIdentitySignal(ownerUserId, PERSISTENCE_TIMEOUT_MS);
+      try {
+        await authenticatedChatFetch(
+          `/api/conversations/${encodeURIComponent(targetId)}/messages`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              role: "assistant",
+              content: errorAssistantMessage.content,
+              metadata: {
+                generationStatus: "error",
+                swarmState: errorAssistantMessage.swarmState,
+                thinkingTime: `${elapsedSeconds}s`,
+              },
+            }),
+            signal: errSaveSignal.signal,
+          },
+          user.uid
+        ).catch(() => undefined);
+      } finally {
+        errSaveSignal.cleanup();
+      }
     }
     chatRunStore.failRun(runKey, errorMessage);
   } finally {
@@ -1787,6 +2089,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     }
     cancelPendingStreamText();
     if (requestTimeoutId) clearTimeout(requestTimeoutId);
+    clearTimeout(wallClockTimeoutId);
     if (chatRunStore.isCurrentIdentity(ownerUserId)) {
       chatRunStore.clearUploadProgress(runKey);
       const run = chatRunStore.getRun(runKey);
@@ -1810,8 +2113,16 @@ export async function resumeActiveChatRun(params: {
   getAccessToken?: Parameters<typeof authenticatedChatFetch>[3];
   /** Current page context, read at settlement, for dispatching queued follow-ups. */
   getExecutionContext?: () => ChatRunExecutionContext;
+  connectTimeoutMs?: number;
 }): Promise<boolean> {
-  const { conversationId, user, model, fetcher = fetch, getAccessToken } = params;
+  const {
+    conversationId,
+    user,
+    model,
+    fetcher = fetch,
+    getAccessToken,
+    connectTimeoutMs = RECONNECT_CONNECT_TIMEOUT_MS,
+  } = params;
   const settleAndDispatch = () =>
     settleRunAndDispatchQueued(conversationId, params.getExecutionContext?.() ?? null);
   if (!conversationId || isDraftConversationId(conversationId)) return false;
@@ -1820,9 +2131,17 @@ export async function resumeActiveChatRun(params: {
 
   const pointer = getResumableChatRun(conversationId);
   if (!pointer) return false;
+  if (wasRunStoppedByUser(pointer.runId)) {
+    clearResumableChatRun(conversationId);
+    return false;
+  }
 
   const ownerUserId = user?.uid ?? null;
   const controller = new AbortController();
+  const resumeWallClockTimeoutId: ReturnType<typeof setTimeout> = setTimeout(
+    () => controller.abort(),
+    600_000
+  );
   let resumeTimeoutId: ReturnType<typeof setTimeout> = setTimeout(() => controller.abort(), 195000);
   const resetResumeTimeout = () => {
     clearTimeout(resumeTimeoutId);
@@ -1842,31 +2161,36 @@ export async function resumeActiveChatRun(params: {
 
   try {
     let response: Response;
+    const initialConnect = createBoundedConnectSignal(controller.signal, connectTimeoutMs);
     try {
       const init: RequestInit = {
         method: "GET",
         headers: resumeHeaders,
-        signal: controller.signal,
+        signal: initialConnect.signal,
       };
       response = user
         ? await authenticatedChatFetch(resumeUrl, init, user.uid, getAccessToken, fetcher)
         : await fetcher(resumeUrl, init);
+      initialConnect.onSuccess();
     } catch {
+      initialConnect.onError();
       return false;
     }
 
     if (!response.ok) {
       if (response.status === 404) {
+        const planConnect = createBoundedConnectSignal(controller.signal, connectTimeoutMs);
         try {
           const planUrl = `/api/chat/runs/${encodeURIComponent(pointer.runId)}/resume-plan`;
           const planInit: RequestInit = {
             method: "GET",
             headers: { "X-Chat-Run-Token": pointer.steerToken },
-            signal: controller.signal,
+            signal: planConnect.signal,
           };
           const planRes = user
             ? await authenticatedChatFetch(planUrl, planInit, user.uid, getAccessToken, fetcher)
             : await fetcher(planUrl, planInit);
+          planConnect.onError();
           if (planRes.ok) {
             const planData = (await planRes.json()) as {
               recoverable?: boolean;
@@ -1899,6 +2223,7 @@ export async function resumeActiveChatRun(params: {
             }
           }
         } catch {
+          planConnect.onError();
           // Best-effort checkpoint recovery check.
         }
       }
@@ -2128,8 +2453,9 @@ export async function resumeActiveChatRun(params: {
                 if (Number.isFinite(numericId)) savedCursor = numericId;
                 resumePointerSaver.schedule({ ...pointer, lastEventId: id });
               },
-              onActivity: resetResumeTimeout,
+              onEventActivity: resetResumeTimeout,
               idleTimeoutMs: 45_000,
+              eventIdleTimeoutMs: STREAM_EVENT_IDLE_TIMEOUT_MS,
               initialContent:
                 (chatRunStore.getRun(conversationId)?.streamingContent ||
                   assistantMessage.content) + resumeTextPacer.getPending(),
@@ -2150,49 +2476,34 @@ export async function resumeActiveChatRun(params: {
           if (!canReconnect) {
             throw streamErr;
           }
-          const delayMs = 1_000 * 2 ** reconnectAttempt;
-          chatRunStore.setRetry(conversationId, {
-            attempt: reconnectAttempt + 1,
-            message: "Connection interrupted — reconnecting to active run…",
-            nextAt: Date.now() + delayMs,
-          });
-          await new Promise<void>((resolve, reject) => {
-            if (controller.signal.aborted) {
-              reject(new DOMException("Aborted", "AbortError"));
-              return;
-            }
-            const onAbort = () => {
-              clearTimeout(timer);
-              reject(new DOMException("Aborted", "AbortError"));
-            };
-            const timer = setTimeout(() => {
-              controller.signal.removeEventListener("abort", onAbort);
-              resolve();
-            }, delayMs);
-            controller.signal.addEventListener("abort", onAbort, { once: true });
-          });
-          const reconnectInit: RequestInit = {
-            method: "GET",
-            headers: new Headers({
-              "Last-Event-ID": String(savedCursor),
-              "X-Chat-Run-Token": pointer.steerToken,
-            }),
+          const { response: reconnected, nextAttempt } = await attemptReconnectStream({
+            startAttempt: reconnectAttempt,
+            maxAttempts: MAX_RECONNECT_ATTEMPTS,
             signal: controller.signal,
-          };
-          const reconnected = user
-            ? await authenticatedChatFetch(
-                resumeUrl,
-                reconnectInit,
-                user.uid,
-                getAccessToken,
-                fetcher
-              )
-            : await fetcher(resumeUrl, reconnectInit);
-          if (!reconnected.ok) {
-            chatRunStore.setRetry(conversationId, null);
-            throw streamErr;
-          }
-          chatRunStore.setRetry(conversationId, null);
+            isCurrentIdentity: () => chatRunStore.isCurrentIdentity(ownerUserId),
+            onRetryState: (retry) => chatRunStore.setRetry(conversationId, retry),
+            originalError: streamErr,
+            fetchAttempt: (attemptSignal) => {
+              const reconnectInit: RequestInit = {
+                method: "GET",
+                headers: new Headers({
+                  "Last-Event-ID": String(savedCursor),
+                  "X-Chat-Run-Token": pointer.steerToken,
+                }),
+                signal: attemptSignal,
+              };
+              return user
+                ? authenticatedChatFetch(
+                    resumeUrl,
+                    reconnectInit,
+                    user.uid,
+                    getAccessToken,
+                    fetcher
+                  )
+                : fetcher(resumeUrl, reconnectInit);
+            },
+          });
+          reconnectAttempt = nextAttempt;
           activeResumeResponse = reconnected;
         }
       }
@@ -2300,5 +2611,6 @@ export async function resumeActiveChatRun(params: {
     }
   } finally {
     clearTimeout(resumeTimeoutId);
+    clearTimeout(resumeWallClockTimeoutId);
   }
 }

@@ -616,6 +616,8 @@ test("child session detail pane renders model, context, access, attempts, receip
   assert.match(markup, /aria-label="Agent response"/);
   assert.match(markup, /data-testid="branch-agent-button"/);
   assert.match(markup, /data-testid="retry-agent-button"/);
+  assert.match(markup, /aria-label="Retry Parser fixer"/);
+  assert.doesNotMatch(markup, />Retry agent</);
   assert.doesNotMatch(markup, /basePath|\/Users\//);
 });
 

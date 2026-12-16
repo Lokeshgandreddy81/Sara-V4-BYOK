@@ -15,6 +15,7 @@ export interface SseFrameScanner {
  */
 export function createSseFrameScanner(onFrame: (frame: SseFrame) => void): SseFrameScanner {
   let pending = "";
+  let scanOffset = 0;
   let frameId: string | null = null;
   let frameEvent: string | null = null;
   let dataLines: string[] = [];
@@ -57,30 +58,37 @@ export function createSseFrameScanner(onFrame: (frame: SseFrame) => void): SseFr
   return {
     push(chunk: string, shouldStop?: () => boolean) {
       if (!chunk) return;
+      const previousLength = pending.length;
       pending += chunk;
       let start = 0;
+      let searchFrom = Math.max(start, scanOffset, previousLength);
       while (true) {
         if (shouldStop?.()) {
           pending = "";
+          scanOffset = 0;
           return;
         }
-        const newlineIndex = pending.indexOf("\n", start);
+        const newlineIndex = pending.indexOf("\n", searchFrom);
         if (newlineIndex === -1) break;
         processLine(pending.slice(start, newlineIndex));
         start = newlineIndex + 1;
+        searchFrom = start;
       }
       if (start > 0) {
         pending = pending.slice(start);
       }
+      scanOffset = pending.length;
     },
     flush(shouldStop?: () => boolean) {
       if (shouldStop?.()) {
         pending = "";
+        scanOffset = 0;
         return;
       }
       if (pending.length > 0) {
         processLine(pending);
         pending = "";
+        scanOffset = 0;
       }
       if (!shouldStop?.()) {
         dispatchFrame();

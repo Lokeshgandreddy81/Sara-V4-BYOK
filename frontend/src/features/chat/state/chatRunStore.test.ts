@@ -9,7 +9,9 @@ import {
 import type { QueuedChatMessage } from "./chatRunStore";
 import {
   assistantMessageIdForRun,
+  clearResumableChatRun,
   createQueuedRunRequest,
+  markRunStoppedByUser,
   resumeActiveChatRun,
 } from "./chatRunExecutor";
 import { mapStoredConversationToChatConversation } from "./conversationFork";
@@ -1265,5 +1267,49 @@ test("appendContent updates streamingContent without notifying structural subscr
     unsubStructural();
     unsubContent();
     unsubConversation();
+  }
+});
+
+test("resumeActiveChatRun ignores runs explicitly stopped by the user and clears the pointer", async () => {
+  const convId = "conv-stop-tombstone";
+  const runId = "run-stop-tombstone-1";
+  const storageMap = new Map<string, string>();
+  const prevWindow = (globalThis as { window?: unknown }).window;
+  (globalThis as { window?: unknown }).window = {
+    sessionStorage: {
+      getItem: (key: string) => storageMap.get(key) ?? null,
+      setItem: (key: string, value: string) => storageMap.set(key, value),
+      removeItem: (key: string) => storageMap.delete(key),
+    },
+  };
+  let fetchCalled = false;
+  try {
+    storageMap.set(
+      `sara:active-stream:${convId}`,
+      JSON.stringify({
+        runId,
+        steerToken: "tok-1",
+        lastEventId: "3",
+        conversationId: convId,
+        startedAt: Date.now(),
+      })
+    );
+    markRunStoppedByUser(runId);
+    const resumed = await resumeActiveChatRun({
+      conversationId: convId,
+      user: { uid: "user-stop" },
+      model: "gemini-2.5-flash",
+      fetcher: async () => {
+        fetchCalled = true;
+        return new Response("", { status: 200 });
+      },
+      getAccessToken: async () => "token",
+    });
+    assert.equal(resumed, false);
+    assert.equal(fetchCalled, false);
+    assert.equal(storageMap.has(`sara:active-stream:${convId}`), false);
+    clearResumableChatRun(convId);
+  } finally {
+    (globalThis as { window?: unknown }).window = prevWindow;
   }
 });

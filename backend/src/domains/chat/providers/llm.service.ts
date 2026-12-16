@@ -78,6 +78,8 @@ function getSseProviderError(
 
 const DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS = 90_000;
 const DEFAULT_SSE_CHUNK_TIMEOUT_MS = 45_000;
+const DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS = 120_000;
+const DEFAULT_SSE_EVENT_TIMEOUT_MS = 60_000;
 const PROVIDER_CONNECT_TIMEOUT_MS = 15_000;
 const PROVIDER_HEADERS_TIMEOUT_MS = 90_000;
 
@@ -147,12 +149,16 @@ function readStreamChunkWithTimeout(
   });
 }
 
-async function consumeSseResponse(
+export async function consumeSseResponse(
   response: Response,
   extract: (data: unknown) => string | null,
   onDelta: (delta: string) => void,
   onEvent?: (data: unknown, eventType: string) => void,
-  options?: { signal?: AbortSignal | undefined; chunkTimeoutMs?: number | undefined }
+  options?: {
+    signal?: AbortSignal | undefined;
+    chunkTimeoutMs?: number | undefined;
+    eventTimeoutMs?: number | undefined;
+  }
 ): Promise<string> {
   if (!response.ok) {
     const body = await response.text().catch(() => "");
@@ -173,6 +179,8 @@ async function consumeSseResponse(
   let dataLines: string[] = [];
   let full = "";
   let reachedEnd = false;
+  let receivedAnyFrame = false;
+  let lastFrameAt = Date.now();
 
   const dispatchFrame = () => {
     if (dataLines.length === 0) {
@@ -183,7 +191,10 @@ async function consumeSseResponse(
     const eventType = currentEvent;
     currentEvent = "";
     dataLines = [];
-    if (!data || data === "[DONE]") return;
+    if (!data) return;
+    receivedAnyFrame = true;
+    lastFrameAt = Date.now();
+    if (data === "[DONE]") return;
 
     let parsed: unknown;
     try {
@@ -255,9 +266,29 @@ async function consumeSseResponse(
   let receivedAnyChunk = false;
   try {
     while (true) {
-      const effectiveTimeoutMs =
+      const effectiveChunkTimeoutMs =
         options?.chunkTimeoutMs ??
         (receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS);
+      const effectiveEventBudgetMs =
+        options?.eventTimeoutMs ??
+        (receivedAnyFrame ? DEFAULT_SSE_EVENT_TIMEOUT_MS : DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS);
+      const remainingEventMs =
+        effectiveEventBudgetMs > 0
+          ? Math.max(0, effectiveEventBudgetMs - (Date.now() - lastFrameAt))
+          : effectiveChunkTimeoutMs;
+      if (effectiveEventBudgetMs > 0 && remainingEventMs === 0) {
+        const err = new Error(
+          "Provider stream stalled (no streaming events received)."
+        ) as Error & { code?: string };
+        err.code = "ETIMEDOUT";
+        throw err;
+      }
+      const effectiveTimeoutMs =
+        effectiveEventBudgetMs > 0 && effectiveChunkTimeoutMs > 0
+          ? Math.min(effectiveChunkTimeoutMs, remainingEventMs)
+          : effectiveEventBudgetMs > 0
+            ? remainingEventMs
+            : effectiveChunkTimeoutMs;
       const { value, done } = await readStreamChunkWithTimeout(
         reader,
         options?.signal,
@@ -596,111 +627,125 @@ export async function generateMultiProviderChatStream(
         fetch: geminiApiFetch(provider, cleanApiKey, params.allowLocalHttpForTests),
       },
     });
-    const stream = await ai.models.generateContentStream({
-      model: upstreamModelId,
-      contents,
-      config: {
-        ...(params.signal ? { abortSignal: params.signal } : {}),
-        maxOutputTokens: maxTokens,
-        systemInstruction: params.systemInstruction,
-        ...(supportsNativeEffort
-          ? { thinkingConfig: { thinkingLevel: resolveGeminiThinkingLevel(effectiveEffort) } }
-          : {}),
-      },
-    });
-    try {
-      const iterator = stream[Symbol.asyncIterator]();
-      let receivedAnyChunk = false;
-      while (true) {
-        const nextPromise = iterator.next();
-        const step = await new Promise<Awaited<typeof nextPromise>>((resolve, reject) => {
-          if (params.signal?.aborted) {
-            reject(
-              params.signal.reason instanceof Error
-                ? params.signal.reason
-                : new DOMException("The provider request was aborted.", "AbortError")
-            );
-            return;
-          }
-          let settled = false;
-          const cleanup = () => {
-            clearTimeout(timer);
-            params.signal?.removeEventListener("abort", onAbort);
-          };
-          const onAbort = () => {
-            if (settled) return;
-            settled = true;
-            cleanup();
-            void iterator.return?.(undefined).catch(() => undefined);
-            reject(
-              params.signal?.reason instanceof Error
-                ? params.signal.reason
-                : new DOMException("The provider request was aborted.", "AbortError")
-            );
-          };
-          const timer = setTimeout(
-            () => {
+    for (let geminiAttempt = 0; geminiAttempt < 2; geminiAttempt += 1) {
+      const stream = await ai.models.generateContentStream({
+        model: upstreamModelId,
+        contents,
+        config: {
+          ...(params.signal ? { abortSignal: params.signal } : {}),
+          maxOutputTokens: maxTokens,
+          systemInstruction: params.systemInstruction,
+          ...(supportsNativeEffort
+            ? { thinkingConfig: { thinkingLevel: resolveGeminiThinkingLevel(effectiveEffort) } }
+            : {}),
+        },
+      });
+      try {
+        const iterator = stream[Symbol.asyncIterator]();
+        let receivedAnyChunk = false;
+        while (true) {
+          const nextPromise = iterator.next();
+          const step = await new Promise<Awaited<typeof nextPromise>>((resolve, reject) => {
+            if (params.signal?.aborted) {
+              reject(
+                params.signal.reason instanceof Error
+                  ? params.signal.reason
+                  : new DOMException("The provider request was aborted.", "AbortError")
+              );
+              return;
+            }
+            let settled = false;
+            const cleanup = () => {
+              clearTimeout(timer);
+              params.signal?.removeEventListener("abort", onAbort);
+            };
+            const onAbort = () => {
               if (settled) return;
               settled = true;
               cleanup();
               void iterator.return?.(undefined).catch(() => undefined);
-              const err = new Error("Provider stream stalled (no data received).") as Error & {
-                code?: string;
-              };
-              err.code = "ETIMEDOUT";
-              reject(err);
-            },
-            receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
-          );
-          params.signal?.addEventListener("abort", onAbort, { once: true });
-          nextPromise.then(
-            (result) => {
-              if (settled) return;
-              settled = true;
-              cleanup();
-              resolve(result);
-            },
-            (err) => {
-              if (settled) return;
-              settled = true;
-              cleanup();
-              reject(err);
-            }
-          );
-        });
-        if (step.done) break;
-        receivedAnyChunk = true;
-        const chunk = step.value;
-        const candidates = (chunk as { candidates?: Array<{ finishReason?: unknown }> }).candidates;
-        const nextFinishReason = safeProviderReason(candidates?.[0]?.finishReason);
-        if (nextFinishReason) googleFinishReason = nextFinishReason;
-        const promptFeedback = (chunk as { promptFeedback?: { blockReason?: unknown } })
-          .promptFeedback;
-        googleBlockReason ??= safeProviderReason(promptFeedback?.blockReason);
-        const usageMetadata = (
-          chunk as {
-            usageMetadata?: {
-              promptTokenCount?: unknown;
-              candidatesTokenCount?: unknown;
-              totalTokenCount?: unknown;
-              cachedContentTokenCount?: unknown;
+              reject(
+                params.signal?.reason instanceof Error
+                  ? params.signal.reason
+                  : new DOMException("The provider request was aborted.", "AbortError")
+              );
             };
+            const timer = setTimeout(
+              () => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                void iterator.return?.(undefined).catch(() => undefined);
+                const err = new Error("Provider stream stalled (no data received).") as Error & {
+                  code?: string;
+                };
+                err.code = "ETIMEDOUT";
+                reject(err);
+              },
+              receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
+            );
+            params.signal?.addEventListener("abort", onAbort, { once: true });
+            nextPromise.then(
+              (result) => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                resolve(result);
+              },
+              (err) => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                reject(err);
+              }
+            );
+          });
+          if (step.done) break;
+          receivedAnyChunk = true;
+          const chunk = step.value;
+          const candidates = (chunk as { candidates?: Array<{ finishReason?: unknown }> })
+            .candidates;
+          const nextFinishReason = safeProviderReason(candidates?.[0]?.finishReason);
+          if (nextFinishReason) googleFinishReason = nextFinishReason;
+          const promptFeedback = (chunk as { promptFeedback?: { blockReason?: unknown } })
+            .promptFeedback;
+          googleBlockReason ??= safeProviderReason(promptFeedback?.blockReason);
+          const usageMetadata = (
+            chunk as {
+              usageMetadata?: {
+                promptTokenCount?: unknown;
+                candidatesTokenCount?: unknown;
+                totalTokenCount?: unknown;
+                cachedContentTokenCount?: unknown;
+              };
+            }
+          ).usageMetadata;
+          const parsedUsage = normalizeUsage(
+            usageMetadata?.promptTokenCount,
+            usageMetadata?.candidatesTokenCount,
+            usageMetadata?.totalTokenCount,
+            usageMetadata?.cachedContentTokenCount
+          );
+          if (parsedUsage) usage = parsedUsage;
+          const delta = chunk.text || "";
+          if (delta) {
+            emitDelta(delta);
           }
-        ).usageMetadata;
-        const parsedUsage = normalizeUsage(
-          usageMetadata?.promptTokenCount,
-          usageMetadata?.candidatesTokenCount,
-          usageMetadata?.totalTokenCount,
-          usageMetadata?.cachedContentTokenCount
-        );
-        if (parsedUsage) usage = parsedUsage;
-        const delta = chunk.text || "";
-        if (delta) {
-          emitDelta(delta);
         }
+        break;
+      } catch (error) {
+        if (
+          geminiAttempt === 0 &&
+          !text.trim() &&
+          !params.signal?.aborted &&
+          isTransientProviderNetworkError(error)
+        ) {
+          await waitForProviderRetry(params.signal);
+          continue;
+        }
+        recoverInterruptedStream(error);
+        break;
       }
-    } catch (error) {
-      recoverInterruptedStream(error);
     }
     modelUsed = upstreamModelId;
   } else if (provider === "amazon-bedrock") {
@@ -721,9 +766,15 @@ export async function generateMultiProviderChatStream(
     const reader = response.body.getReader();
     const events = new BedrockEventStream();
     let reachedEnd = false;
+    let receivedAnyChunk = false;
     try {
       while (true) {
-        const { value, done } = await readStreamChunkWithTimeout(reader, params.signal);
+        const { value, done } = await readStreamChunkWithTimeout(
+          reader,
+          params.signal,
+          receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
+        );
+        receivedAnyChunk = true;
         if (done) {
           reachedEnd = true;
           events.finish();
@@ -1274,7 +1325,7 @@ function isTransientProviderNetworkError(error: unknown): boolean {
     const code = (cause as Error & { code?: unknown }).code;
     if (typeof code === "string" && connectionFailureCodes.has(code)) return true;
     if (
-      /econnreset|socket hang up|connection reset|econnrefused|enetunreach|ehostunreach|fetch failed/i.test(
+      /econnreset|socket hang up|connection reset|econnrefused|enetunreach|ehostunreach|fetch failed|incomplete json segment|unexpected end of json|premature close/i.test(
         cause.message
       )
     ) {

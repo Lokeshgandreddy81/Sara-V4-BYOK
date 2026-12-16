@@ -225,6 +225,15 @@ function hydrateReplayFromDisk(runId: string, persistDir?: string): ReplayEntry 
   }
 }
 
+function disposeReplayEntry(entry: ReplayEntry): void {
+  if (entry.flushTimer) {
+    clearTimeout(entry.flushTimer);
+    entry.flushTimer = undefined;
+  }
+  entry.subscribers.clear();
+  entry.onAttachCallbacks.clear();
+}
+
 export function pruneExpiredReplays(now = Date.now(), persistDir?: string): void {
   for (const [runId, entry] of replayEntries) {
     if (
@@ -233,6 +242,7 @@ export function pruneExpiredReplays(now = Date.now(), persistDir?: string): void
       entry.subscribers.size === 0 &&
       now - entry.finishedAt >= COMPLETED_RUN_TTL_MS
     ) {
+      disposeReplayEntry(entry);
       replayEntries.delete(runId);
       removeReplayFile(entry.logPath);
     }
@@ -288,11 +298,16 @@ export function pruneExpiredReplays(now = Date.now(), persistDir?: string): void
       oldestRunId = replayEntries.keys().next().value ?? null;
     }
     if (!oldestRunId) break;
+    const evicted = replayEntries.get(oldestRunId);
+    if (evicted) disposeReplayEntry(evicted);
     replayEntries.delete(oldestRunId);
   }
 }
 
 export function clearInMemoryReplaysForTest(): void {
+  for (const entry of replayEntries.values()) {
+    disposeReplayEntry(entry);
+  }
   replayEntries.clear();
 }
 
@@ -395,8 +410,13 @@ export function createChatStreamReplay(params: {
         event !== "token",
         event === "done" || event === "error"
       );
-      for (const subscriber of entry.subscribers) {
-        subscriber(item);
+      for (const subscriber of [...entry.subscribers]) {
+        try {
+          subscriber(item);
+        } catch {
+          // Isolate faulty/closed subscribers so they never break the primary stream or siblings.
+          entry.subscribers.delete(subscriber);
+        }
       }
       return item.id;
     },
@@ -413,8 +433,12 @@ export function createChatStreamReplay(params: {
         true,
         true
       );
-      for (const subscriber of entry.subscribers) {
-        subscriber(null);
+      for (const subscriber of [...entry.subscribers]) {
+        try {
+          subscriber(null);
+        } catch {
+          // Ignore subscriber errors during teardown.
+        }
       }
       entry.subscribers.clear();
       entry.onAttachCallbacks.clear();
@@ -472,8 +496,12 @@ export function subscribeChatStreamReplay(params: {
   }
 
   entry.subscribers.add(params.onEvent);
-  for (const callback of entry.onAttachCallbacks) {
-    callback();
+  for (const callback of [...entry.onAttachCallbacks]) {
+    try {
+      callback();
+    } catch {
+      entry.onAttachCallbacks.delete(callback);
+    }
   }
   return {
     status: "ok",

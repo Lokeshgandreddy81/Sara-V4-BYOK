@@ -680,6 +680,7 @@ test("consumeChatStream fires onActivity on SSE ping comments so keepalives prev
     })
   );
 
+  let eventActivityCalls = 0;
   const content = await consumeChatStream(
     response,
     () => undefined,
@@ -689,10 +690,18 @@ test("consumeChatStream fires onActivity on SSE ping comments so keepalives prev
       onActivity: () => {
         activityCalls += 1;
       },
+      onEventActivity: () => {
+        eventActivityCalls += 1;
+      },
     }
   );
   assert.equal(content, "Done");
   assert.ok(activityCalls >= 3, `expected at least 3 activity callbacks, got ${activityCalls}`);
+  assert.equal(
+    eventActivityCalls,
+    2,
+    "onEventActivity must fire only on real SSE frames (token + done), not : ping keepalives"
+  );
 });
 
 test("consumeChatStream throws StreamStallError for stalled AI SDK UI streams within idleTimeoutMs", async () => {

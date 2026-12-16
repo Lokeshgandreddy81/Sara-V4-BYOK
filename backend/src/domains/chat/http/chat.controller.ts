@@ -539,6 +539,9 @@ interface SseBackpressureState {
   waitingDrain: boolean;
 }
 
+export const MAX_SSE_PENDING_CHUNKS = 512;
+export const MAX_SSE_DRAIN_WAIT_MS = 10_000;
+
 const sseBackpressureStates = new WeakMap<Response, SseBackpressureState>();
 
 function flushSseQueue(res: Response, state: SseBackpressureState): void {
@@ -574,10 +577,22 @@ function configureSseResponse(res: Response): void {
   res.flushHeaders();
 }
 
-function safeWriteSse(res: Response, chunk: string): void {
+export function safeWriteSse(res: Response, chunk: string): void {
   if (res.destroyed || res.writableEnded) return;
   let state = sseBackpressureStates.get(res);
   if (state?.waitingDrain) {
+    // Keepalive comments are redundant while the socket buffer is already saturated.
+    if (chunk === ": ping\n\n") return;
+    if (state.queue.length >= MAX_SSE_PENDING_CHUNKS) {
+      // Half-open or severely stalled client: drop the dead socket cleanly so the
+      // decoupled run can finish in the background without leaking memory.
+      state.queue.length = 0;
+      state.waitingDrain = false;
+      if (typeof res.destroy === "function") {
+        res.destroy();
+      }
+      return;
+    }
     state.queue.push(chunk);
     return;
   }
@@ -605,18 +620,56 @@ function safeWriteSse(res: Response, chunk: string): void {
   }
 }
 
-function endSseResponse(res: Response): void {
+export function endSseResponse(
+  res: Response,
+  drainTimeoutMs: number = MAX_SSE_DRAIN_WAIT_MS
+): void {
   if (res.destroyed || res.writableEnded) return;
   const state = sseBackpressureStates.get(res);
   if (state && (state.waitingDrain || state.queue.length > 0)) {
     if (typeof res.once === "function") {
+      let settled = false;
+      let drainTimer: ReturnType<typeof setTimeout> | undefined;
+      const cleanup = () => {
+        if (settled) return;
+        settled = true;
+        if (drainTimer !== undefined) {
+          clearTimeout(drainTimer);
+          drainTimer = undefined;
+        }
+        if (typeof res.off === "function") {
+          res.off("drain", checkEnd);
+          res.off("close", cleanup);
+          res.off("finish", cleanup);
+        }
+      };
       const checkEnd = () => {
+        if (settled) return;
         if (!state.waitingDrain && state.queue.length === 0) {
+          cleanup();
           if (!res.destroyed && !res.writableEnded) res.end();
         } else {
           res.once("drain", checkEnd);
         }
       };
+      if (drainTimeoutMs > 0) {
+        drainTimer = setTimeout(() => {
+          if (settled) return;
+          cleanup();
+          state.queue.length = 0;
+          state.waitingDrain = false;
+          if (!res.destroyed && !res.writableEnded) {
+            if (typeof res.destroy === "function") {
+              res.destroy();
+            } else {
+              res.end();
+            }
+          }
+        }, drainTimeoutMs);
+        drainTimer.unref?.();
+      }
+      res.once("close", cleanup);
+      res.once("finish", cleanup);
       res.once("drain", checkEnd);
       return;
     }
@@ -1135,7 +1188,7 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
     onEvent: (event) => {
       if (event === null) {
         if (pingRef.timer) clearInterval(pingRef.timer);
-        if (!res.destroyed && !res.writableEnded) res.end();
+        endSseResponse(res);
         return;
       }
       writeBufferedEvent(event);
@@ -1153,13 +1206,14 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
 
   const unsubscribe = outcome.unsubscribe;
   configureSseResponse(res);
+  safeWriteSse(res, ": open\n\n");
 
   for (const buffered of outcome.replayed) {
     writeBufferedEvent(buffered);
   }
 
   if (outcome.finished) {
-    if (!res.destroyed && !res.writableEnded) res.end();
+    endSseResponse(res);
     return;
   }
 
@@ -1934,7 +1988,7 @@ export async function handleChapterChatStream(
       onGenerationStarted: () => sendEvent("phase", { phase: "responding" }),
     });
     sendEvent("done", result);
-    if (!res.destroyed && !res.writableEnded) res.end();
+    endSseResponse(res);
   } catch (error: unknown) {
     if (abortController.signal.aborted) return;
     const message = error instanceof Error ? error.message : "Chapter chat failed.";
@@ -1953,7 +2007,7 @@ export async function handleChapterChatStream(
       provider: providerForModelRequest(request),
       model: request.model,
     });
-    if (!res.destroyed && !res.writableEnded) res.end();
+    endSseResponse(res);
   } finally {
     clearInterval(pingInterval);
   }

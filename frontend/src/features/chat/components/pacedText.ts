@@ -34,6 +34,11 @@ export function nextSliceEnd(text: string, start: number): number {
         return i + 1;
       }
     }
+    // Never split a UTF-16 surrogate pair (e.g. emoji or CJK extension) across paced frames.
+    const lastCode = text.charCodeAt(end - 1);
+    if (lastCode >= 0xd800 && lastCode <= 0xdbff) {
+      return end + 1;
+    }
   }
 
   return end;
@@ -112,6 +117,8 @@ function isSameState(a: PacedTextState, b: PacedTextState): boolean {
   );
 }
 
+const PACED_TEXT_BACKGROUND_FALLBACK_MS = 120;
+
 /**
  * React hook that paces the reveal of streaming text over 512 chars at 24ms intervals,
  * snapping immediately when inactive, under the immediate threshold, or reset.
@@ -145,22 +152,41 @@ export function usePacedText(text: string, active: boolean): string {
       };
     }
     let rafId = 0;
+    let fallbackTimerId: number | null = null;
     let lastTickAt = 0;
     let cancelled = false;
+    const scheduleFallback = () => {
+      if (fallbackTimerId !== null) {
+        window.clearTimeout(fallbackTimerId);
+      }
+      // Background tabs throttle or pause rAF; keep paced text catching up cleanly.
+      fallbackTimerId = window.setTimeout(() => {
+        fallbackTimerId = null;
+        if (cancelled) return;
+        lastTickAt = performance.now();
+        runTick();
+        scheduleFallback();
+      }, PACED_TEXT_BACKGROUND_FALLBACK_MS);
+    };
     const step = (now: number) => {
       if (cancelled) return;
       if (lastTickAt === 0) {
         lastTickAt = now;
-      } else if (now - lastTickAt >= TEXT_RENDER_PACE_MS) {
+      } else if (now - lastTickAt >= Math.max(0, TEXT_RENDER_PACE_MS - 2)) {
         lastTickAt = now;
         runTick();
       }
+      scheduleFallback();
       rafId = window.requestAnimationFrame(step);
     };
+    scheduleFallback();
     rafId = window.requestAnimationFrame(step);
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(rafId);
+      if (fallbackTimerId !== null) {
+        window.clearTimeout(fallbackTimerId);
+      }
     };
   }, [state.phase, state.active]);
 

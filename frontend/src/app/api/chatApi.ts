@@ -446,14 +446,60 @@ export async function branchConversationSubagent(
   }
 }
 
+const DEFAULT_ACCESS_TOKEN_TIMEOUT_MS = 15_000;
+
+async function resolveAccessTokenBounded(
+  getAccessToken: typeof getSupabaseAccessToken,
+  signal: AbortSignal | null | undefined,
+  timeoutMs: number
+): Promise<string | null> {
+  if (signal?.aborted) {
+    throw new DOMException("Aborted", "AbortError");
+  }
+  const tokenPromise = Promise.resolve().then(() => getAccessToken());
+  if (!signal && !(timeoutMs > 0)) {
+    return tokenPromise;
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let abortListener: (() => void) | undefined;
+  const contenders: Array<Promise<string | null>> = [tokenPromise];
+  if (signal) {
+    contenders.push(
+      new Promise<never>((_, reject) => {
+        abortListener = () => reject(new DOMException("Aborted", "AbortError"));
+        signal.addEventListener("abort", abortListener, { once: true });
+      })
+    );
+  }
+  if (timeoutMs > 0) {
+    contenders.push(
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error("Authentication timed out. Please try again.")),
+          timeoutMs
+        );
+      })
+    );
+  }
+  try {
+    return await Promise.race(contenders);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+    if (signal && abortListener) {
+      signal.removeEventListener("abort", abortListener);
+    }
+  }
+}
+
 export async function authenticatedChatFetch(
   input: RequestInfo | URL,
   init: RequestInit = {},
   expectedUserId?: string,
   getAccessToken: typeof getSupabaseAccessToken = getSupabaseAccessToken,
-  fetcher: typeof fetch = fetch
+  fetcher: typeof fetch = fetch,
+  tokenTimeoutMs: number = DEFAULT_ACCESS_TOKEN_TIMEOUT_MS
 ) {
-  const token = await getAccessToken();
+  const token = await resolveAccessTokenBounded(getAccessToken, init.signal, tokenTimeoutMs);
   if (!token) throw new Error("Sign in to access your saved chats and artifacts.");
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${token}`);
@@ -766,7 +812,14 @@ export async function consumeChatStream(
   options?: {
     onEventId?: (eventId: string) => void;
     onActivity?: () => void;
+    /** Fires only when a parsed SSE frame (not a `: ping` keepalive comment) arrives. */
+    onEventActivity?: () => void;
     idleTimeoutMs?: number;
+    /**
+     * Maximum time allowed without a parsed SSE frame (ignores `: ping` keepalives).
+     * Throws `StreamStallError` so callers can trigger automatic reconnect/replay.
+     */
+    eventIdleTimeoutMs?: number;
     initialContent?: string;
     signal?: AbortSignal;
   }
@@ -782,7 +835,11 @@ export async function consumeChatStream(
   if (response.headers.get("x-vercel-ai-ui-message-stream") === "v1") {
     return consumeAiSdkUiMessageStream(response, onDelta, onEvent, options?.signal, {
       ...(options?.idleTimeoutMs !== undefined ? { idleTimeoutMs: options.idleTimeoutMs } : {}),
+      ...(options?.eventIdleTimeoutMs !== undefined
+        ? { eventIdleTimeoutMs: options.eventIdleTimeoutMs }
+        : {}),
       ...(options?.onActivity ? { onActivity: options.onActivity } : {}),
+      ...(options?.onEventActivity ? { onEventActivity: options.onEventActivity } : {}),
       createStallError: () => new StreamStallError(),
     });
   }
@@ -800,6 +857,30 @@ export async function consumeChatStream(
   let agUiActiveMessageId: string | null = null;
   let terminalEventReceived = false;
   const agUiMessages = new Map<string, AgUiMessage>();
+  const eventIdleTimeoutMs = options?.eventIdleTimeoutMs ?? 0;
+  let eventIdleTimer: ReturnType<typeof setTimeout> | undefined;
+  let rejectEventIdle: ((error: Error) => void) | null = null;
+  const eventIdlePromise: Promise<never> | null =
+    eventIdleTimeoutMs > 0
+      ? new Promise<never>((_, reject) => {
+          rejectEventIdle = reject;
+        })
+      : null;
+  eventIdlePromise?.catch(() => undefined);
+  const resetEventIdleTimer = () => {
+    if (!(eventIdleTimeoutMs > 0) || !rejectEventIdle) return;
+    if (eventIdleTimer !== undefined) clearTimeout(eventIdleTimer);
+    eventIdleTimer = setTimeout(() => {
+      rejectEventIdle?.(
+        new StreamStallError("Stream stalled with no events received (keepalives only).")
+      );
+    }, eventIdleTimeoutMs);
+  };
+  const notifyEventProgress = () => {
+    resetEventIdleTimer();
+    options?.onEventActivity?.();
+  };
+  resetEventIdleTimer();
   const handleFrame = (frame: SseFrame) => {
     if (frame.id) {
       options?.onEventId?.(frame.id);
@@ -913,6 +994,7 @@ export async function consumeChatStream(
         }
       }
       onEvent({ type: "ag-ui", data: { ...data, type: candidateAgUiType } });
+      notifyEventProgress();
       return;
     }
 
@@ -947,6 +1029,7 @@ export async function consumeChatStream(
       streamFormat = "sara";
     }
     onEvent({ type: eventName || "message", data });
+    notifyEventProgress();
     if (eventName === "done" && typeof data.content === "string") {
       finalContent = data.content;
     }
@@ -982,7 +1065,9 @@ export async function consumeChatStream(
   let completed = false;
   try {
     while (true) {
-      const { value, done } = await chunkReader.readNext();
+      const { value, done } = eventIdlePromise
+        ? await Promise.race([chunkReader.readNext(), eventIdlePromise])
+        : await chunkReader.readNext();
       if (value && value.byteLength > 0) {
         options?.onActivity?.();
       }
@@ -998,6 +1083,8 @@ export async function consumeChatStream(
       }
     }
   } finally {
+    if (eventIdleTimer !== undefined) clearTimeout(eventIdleTimer);
+    rejectEventIdle = null;
     chunkReader.dispose();
     if (!completed) {
       await cancelReaderBounded(reader);
