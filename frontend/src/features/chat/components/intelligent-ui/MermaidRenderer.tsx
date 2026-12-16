@@ -423,7 +423,7 @@ export const MermaidRenderer: React.FC<MermaidRendererProps> = ({
   return (
     <figure className="chat-visual-column chat-breakout-surface @container my-3.5 border-0 bg-transparent p-0 shadow-none">
       {title && (
-        <figcaption className="mb-2 text-[15px] font-semibold tracking-tight text-neutral-900">
+        <figcaption className="mb-2 text-[15px] font-semibold tracking-tight text-[var(--text-strong,#161616)]">
           {title}
         </figcaption>
       )}
@@ -457,7 +457,7 @@ export const MermaidRenderer: React.FC<MermaidRendererProps> = ({
                 setIsExpanded(true);
               }
             }}
-            className="inline-flex h-7 items-center gap-1.5 rounded-full border-0 px-3 text-xs font-medium text-neutral-700 bg-neutral-100 hover:bg-neutral-200 hover:text-neutral-950 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 active:scale-[0.98]"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full border-0 px-3 text-xs font-medium text-[var(--text-weak,#5c5c5c)] bg-[var(--surface-inset,#f5f5f5)] hover:bg-[var(--surface-raised,#e5e5e5)] hover:text-[var(--text-strong,#161616)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] active:scale-[0.98]"
             aria-label={isPreviewActive ? "Close diagram preview" : "Open diagram preview"}
           >
             {isPreviewActive ? (
@@ -488,10 +488,10 @@ export const MermaidRenderer: React.FC<MermaidRendererProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={title || "Full diagram"}
-            className="flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] shadow-2xl"
           >
             <header className="flex shrink-0 items-center gap-4 px-5 py-3">
-              <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-neutral-900">
+              <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--text-strong,#161616)]">
                 {title || "Diagram"}
               </h2>
               <button
@@ -499,7 +499,7 @@ export const MermaidRenderer: React.FC<MermaidRendererProps> = ({
                 type="button"
                 onClick={() => setIsExpanded(false)}
                 aria-label="Close full diagram"
-                className="grid size-9 shrink-0 place-items-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                className="grid size-9 shrink-0 place-items-center rounded-full text-[var(--text-muted,#808080)] transition hover:bg-[var(--surface-inset,#f5f5f5)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)]"
               >
                 <X size={17} />
               </button>

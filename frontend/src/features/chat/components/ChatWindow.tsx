@@ -52,6 +52,7 @@ const LazyDiagramPreviewTools = React.lazy(() =>
 );
 import {
   Archive,
+  ArrowLeft,
   Check,
   ChevronDown,
   ChevronRight,
@@ -548,6 +549,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [sideBranchesByParent, setSideBranchesByParent] = useState<
     Record<string, { ids: string[]; activeId: string | null }>
   >({});
+  const [returnParentSession, setReturnParentSession] = useState<{
+    childId: string;
+    parentId: string | null;
+  } | null>(null);
   const [branchComposerNotice, setBranchComposerNotice] = useState<string | null>(null);
   const [btwComposerPrefill, setBtwComposerPrefill] = useState<{
     text: string;
@@ -4605,6 +4610,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   <PanelLeft size={16} strokeWidth={1.75} />
                 </button>
               )}
+              {returnParentSession?.childId === activeConversationId && (
+                <button
+                  type="button"
+                  data-testid="chat-back-to-main-session"
+                  onClick={() => {
+                    const targetParentId = returnParentSession.parentId;
+                    setReturnParentSession(null);
+                    if (targetParentId && conversations.some((c) => c.id === targetParentId)) {
+                      setIsTemporaryChat(false);
+                      setActiveConversationId(targetParentId);
+                    } else {
+                      handleNewChat();
+                    }
+                  }}
+                  title="Back to main session"
+                  aria-label="Back to main session"
+                  className="inline-flex h-7 shrink-0 items-center gap-1 rounded-[7px] border-0 bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                >
+                  <ArrowLeft size={13} strokeWidth={2} aria-hidden="true" />
+                  <span>Main session</span>
+                </button>
+              )}
               {currentMessages.length > 0 && (isTemporaryChat || activeConversation?.title) && (
                 <div ref={titleMenuRef} className="relative flex items-center gap-2 min-w-0">
                   {isRenamingTitle && activeConversation && !isTemporaryChat ? (
@@ -5017,8 +5044,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           )}
 
           {isEmptyChat ? (
-            <div className="relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden bg-[var(--surface-base)] select-none animate-in fade-in duration-200">
-              <div className="relative z-10 flex w-full max-w-[72.5rem] -translate-y-10 flex-col items-center px-2 sm:px-6">
+            <div className="chat-empty-main relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden bg-[var(--surface-base)] select-none animate-in fade-in duration-200">
+              <div className="relative z-10 flex w-full max-w-[72.5rem] min-w-0 -translate-y-10 flex-col items-center px-2 sm:px-6">
                 {/* Hero Heading */}
                 {isTemporaryChat ? (
                   <div className="mb-6 text-center animate-landing-hero">
@@ -5988,22 +6015,25 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       ...prev,
                       [parentId]: { ids: [], activeId: null },
                     }));
+                    setReturnParentSession({
+                      childId: id,
+                      parentId: conversations.some((item) => item.id === parentId)
+                        ? parentId
+                        : null,
+                    });
                     setIsTemporaryChat(false);
                     setActiveConversationId(id);
                     if (target) {
                       setSelectedModel(getSelectableChatModel(target.model));
                     }
                   }}
+                  onEditUserMessage={(text) => setBtwComposerPrefill({ text, nonce: Date.now() })}
                   composer={
                     <ChatInput
                       draftScopeId={currentSide.id}
                       isTemporaryChat={false}
-                      initialText={
-                        currentSide.isSideQuestion ? btwComposerPrefill?.text : undefined
-                      }
-                      initialTextNonce={
-                        currentSide.isSideQuestion ? btwComposerPrefill?.nonce : undefined
-                      }
+                      initialText={btwComposerPrefill?.text}
+                      initialTextNonce={btwComposerPrefill?.nonce}
                       onSendMessage={(msg, modelId, eff, files) => {
                         void chatRunStore.executeRun({
                           dispatchRunKey: currentSide.id,

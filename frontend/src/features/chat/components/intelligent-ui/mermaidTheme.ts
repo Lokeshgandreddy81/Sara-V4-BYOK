@@ -36,22 +36,23 @@ export const MERMAID_THEME_CSS = `
     .cluster rect {
       rx: 12px !important;
       ry: 12px !important;
-      stroke: #cbd5e1 !important;
+      stroke: var(--border-weak, #cbd5e1) !important;
       stroke-width: 1px !important;
       stroke-dasharray: 4 4 !important;
-      fill: rgba(248, 250, 252, 0.5) !important;
+      fill: var(--surface-raised, rgba(248, 250, 252, 0.5)) !important;
+      fill-opacity: 0.55 !important;
     }
     .cluster text {
       font-family: ui-sans-serif, system-ui, -apple-system, sans-serif !important;
       font-weight: 600 !important;
       font-size: 11px !important;
-      fill: #475569 !important;
+      fill: var(--text-weak, #475569) !important;
       text-transform: uppercase !important;
       letter-spacing: 0.06em !important;
     }
     .cluster .nodeLabel {
-      color: #475569 !important;
-      fill: #475569 !important;
+      color: var(--text-weak, #475569) !important;
+      fill: var(--text-weak, #475569) !important;
       font-family: ui-sans-serif, system-ui, -apple-system, sans-serif !important;
       font-size: 11px !important;
       font-weight: 600 !important;
@@ -81,9 +82,9 @@ export const MERMAID_THEME_CSS = `
     .edgeLabel rect,
     .edgeLabel .labelBkg,
     rect.labelBkg {
-      fill: #ffffff !important;
+      fill: var(--surface-base, #ffffff) !important;
       fill-opacity: 1 !important;
-      stroke: #e2e8f0 !important;
+      stroke: var(--border-weak, #e2e8f0) !important;
       stroke-width: 1px !important;
       rx: 6px !important;
       ry: 6px !important;
@@ -93,8 +94,8 @@ export const MERMAID_THEME_CSS = `
     .edgeLabel tspan,
     .messageText,
     .labelText {
-      fill: #0f172a !important;
-      color: #0f172a !important;
+      fill: var(--text-strong, #0f172a) !important;
+      color: var(--text-strong, #0f172a) !important;
       font-size: 11px !important;
       font-weight: 600 !important;
       stroke: none !important;
