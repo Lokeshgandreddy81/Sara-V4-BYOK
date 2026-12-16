@@ -124,6 +124,7 @@ export interface SubagentUiProjector {
         startedAt?: number;
         durationMs?: number;
         summary?: string;
+        currentAction?: string;
         skipPersistence?: boolean;
       }
   ) => void;
@@ -137,6 +138,7 @@ export interface SubagentUiProjector {
     content: string;
     kind?: ChatAgentMessage["kind"];
     status?: ChatAgentMessage["status"];
+    handoffContract?: ChatAgentMessage["handoffContract"];
   }) => void;
   recordToolEvent: (event: ChatAgentToolEvent) => void;
   finalize: (outcome?: "completed" | "failed" | "cancelled") => ChatSwarmState | undefined;
@@ -202,7 +204,9 @@ export function createSubagentUiProjector(params: {
         typeName: node.role,
         objective: node.objective,
         status: node.status,
-        ...(node.status === "running" || node.status === "queued"
+        ...(node.status === "running" ||
+        node.status === "queued" ||
+        node.status === "waiting_approval"
           ? { workerId: SUBAGENT_WORKER_ID, leaseExpiresAt: subagentLeaseExpiry(now) }
           : {}),
         ...(node.startedAt !== undefined ? { startedAt: node.startedAt } : {}),
@@ -282,6 +286,9 @@ export function createSubagentUiProjector(params: {
       ...(input.startedAt !== undefined ? { startedAt: input.startedAt } : {}),
       ...(input.durationMs !== undefined ? { durationMs: input.durationMs } : {}),
       ...(input.summary !== undefined ? { summary: input.summary.slice(0, 4_000) } : {}),
+      ...(input.currentAction !== undefined
+        ? { currentAction: input.currentAction.slice(0, 140) }
+        : {}),
       ...sanitizeSubagentSessionDetails(input),
     };
 
@@ -290,6 +297,9 @@ export function createSubagentUiProjector(params: {
       const merged: ChatSubagentNode = { ...prev, ...node };
       if (node.status === "running" && node.summary === undefined) {
         delete merged.summary;
+      }
+      if (TERMINAL_SUBAGENT_STATUSES.has(node.status)) {
+        delete merged.currentAction;
       }
       state.agents[existingIndex] = merged;
     } else {
@@ -355,6 +365,7 @@ export function createSubagentUiProjector(params: {
       content: input.content.slice(0, 600),
       ...(input.kind ? { kind: input.kind } : { kind: "update" }),
       ...(input.status ? { status: input.status } : { status: "completed" }),
+      ...(input.handoffContract ? { handoffContract: input.handoffContract } : {}),
     };
     if (state.messages.length >= CHAT_SWARM_LIMITS.messages) {
       state.messages.shift();
@@ -418,6 +429,24 @@ export function createSubagentUiProjector(params: {
     });
 
     const matchedAgent = resolveAgentByIdentifier(toolEvent.agentId);
+    if (matchedAgent && (matchedAgent.status === "running" || matchedAgent.status === "queued")) {
+      const nextAction =
+        toolEvent.status === "running"
+          ? (toolEvent.summary || `Running ${toolEvent.toolName}`).slice(0, 140)
+          : undefined;
+      const agentIdx = state.agents.findIndex((a) => a.id === matchedAgent.id);
+      if (agentIdx >= 0) {
+        const updatedAgent: ChatSubagentNode = { ...state.agents[agentIdx]! };
+        if (nextAction) updatedAgent.currentAction = nextAction;
+        else delete updatedAgent.currentAction;
+        state.agents[agentIdx] = updatedAgent;
+        params.onProgress?.({
+          type: "swarm_agent_update",
+          swarmId: state.swarmId,
+          agent: updatedAgent,
+        });
+      }
+    }
     const targetRunId = matchedAgent?.id ?? toolEvent.agentId;
     enqueuePersistence((repo, persistence) =>
       repo.appendToolEvent(persistence.userId, targetRunId, toolEvent)
@@ -434,13 +463,18 @@ export function createSubagentUiProjector(params: {
     if (!finalized) {
       finalized = true;
       for (const [index, agent] of state.agents.entries()) {
-        if (agent.status === "running" || agent.status === "queued") {
+        if (
+          agent.status === "running" ||
+          agent.status === "queued" ||
+          agent.status === "waiting_approval"
+        ) {
           // Previously emitted events and queued writes retain their original status.
           const cancelled: ChatSubagentNode = {
             ...agent,
             status: "cancelled",
             summary: "Parent run ended before this subagent completed.",
           };
+          delete cancelled.currentAction;
           state.agents[index] = cancelled;
           params.onProgress?.({
             type: "swarm_agent_update",

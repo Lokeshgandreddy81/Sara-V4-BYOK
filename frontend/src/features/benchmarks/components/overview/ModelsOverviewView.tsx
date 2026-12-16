@@ -693,7 +693,9 @@ export const BenchmarkBarCard: React.FC<{
                     8,
                     Math.min(
                       24,
-                      Math.round(((item.ciUpper! - item.ciLower!) / Math.max(1, maxVal - minVal * 0.7)) * 120)
+                      Math.round(
+                        ((item.ciUpper! - item.ciLower!) / Math.max(1, maxVal - minVal * 0.7)) * 120
+                      )
                     )
                   )
                 : 0;

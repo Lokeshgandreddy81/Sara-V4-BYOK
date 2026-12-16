@@ -1,3 +1,6 @@
+import { TYPED_HANDOFF_LIMITS } from "@charan-interiors/contracts";
+import type { TypedHandoffContract } from "@charan-interiors/contracts";
+import type { EvidenceLedger } from "./evidenceLedger.js";
 import type {
   SubagentAssessment,
   SubagentDecisionAxis,
@@ -23,25 +26,263 @@ export function normalizeHandoffIds(raw: unknown, maxSources = MAX_HANDOFF_UPSTR
   ].slice(0, maxSources);
 }
 
+const VAGUE_SUMMARY_RE =
+  /^(?:done|completed|finished|ok|okay|all set|looks good|no issues|updated|implemented)\.?$/i;
+
+export interface HandoffValidationResult {
+  valid: boolean;
+  repaired: boolean;
+  reasons: string[];
+  contract: TypedHandoffContract;
+}
+
+/**
+ * Builds a typed, lossless handoff contract from a settled SubagentRecord and optional EvidenceLedger.
+ */
+export function buildTypedHandoffContract(params: {
+  record: SubagentRecord;
+  evidenceLedger?: EvidenceLedger | undefined;
+  evidenceSlotIndex?: number | undefined;
+  nextOwner?: string | undefined;
+  goal?: string | undefined;
+}): TypedHandoffContract {
+  const { record, evidenceLedger, evidenceSlotIndex, nextOwner, goal } = params;
+  const rawSummary = (record.summary ?? "").trim();
+  const lines = rawSummary
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^[-*]\s+/, "").trim())
+    .filter(Boolean);
+
+  const findings = lines.slice(0, 6).map((line) => line.slice(0, 260));
+  const verifiedFacts: string[] = [];
+  const citations = new Set<string>();
+  const artifacts = new Set<string>();
+  const openQuestions: string[] = [];
+
+  if (record.evidence) {
+    for (const ev of record.evidence) {
+      if (ev.verified) {
+        citations.add(ev.citation);
+        verifiedFacts.push(`${ev.citation} (${ev.path}:${ev.startLine}-${ev.endLine})`);
+      }
+    }
+  }
+  if (record.documentEvidence) {
+    for (const doc of record.documentEvidence) {
+      if (doc.verified) {
+        citations.add(doc.citation);
+        verifiedFacts.push(`${doc.citation} (${doc.document} p.${doc.startPage}-${doc.endPage})`);
+      }
+    }
+  }
+  if (evidenceLedger && evidenceSlotIndex !== undefined) {
+    for (const rec of evidenceLedger.forSlot(evidenceSlotIndex)) {
+      if (rec.status === "ok") {
+        citations.add(rec.id);
+        verifiedFacts.push(`[${rec.id}] ${rec.sourceLabel}: ${rec.excerpt.slice(0, 140)}`);
+      }
+    }
+  }
+  if (record.patchPreview?.changedFiles) {
+    for (const f of record.patchPreview.changedFiles) {
+      artifacts.add(f.path);
+    }
+  }
+  if (record.assessment?.hasBlockingGap && record.assessment.blockingGapReason) {
+    openQuestions.push(record.assessment.blockingGapReason.slice(0, 220));
+  }
+
+  const confidence: "high" | "medium" | "low" =
+    record.assessment?.confidence ??
+    (verifiedFacts.length > 0 && !record.assessment?.hasBlockingGap
+      ? "high"
+      : findings.length > 0
+        ? "medium"
+        : "low");
+
+  return {
+    goal: (goal ?? `${record.role} (${record.typeName})`).slice(0, 200),
+    findings,
+    verifiedFacts: verifiedFacts.slice(0, 8),
+    openQuestions: openQuestions.slice(0, 4),
+    artifacts: [...artifacts].slice(0, 12),
+    citations: [...citations].slice(0, 16),
+    confidence,
+    nextOwner: (nextOwner ?? "Lead").slice(0, 100),
+  };
+}
+
+function clampHandoffItems(items: readonly string[], max: number): string[] {
+  return items
+    .map((item) => item.trim().slice(0, TYPED_HANDOFF_LIMITS.itemChars))
+    .filter(Boolean)
+    .slice(0, max);
+}
+
+/** Bounds a contract to TYPED_HANDOFF_LIMITS so it always fits the persisted swarm schema. */
+export function clampHandoffContract(contract: TypedHandoffContract): TypedHandoffContract {
+  return {
+    goal: contract.goal.slice(0, TYPED_HANDOFF_LIMITS.goal),
+    findings: clampHandoffItems(contract.findings, TYPED_HANDOFF_LIMITS.findings),
+    verifiedFacts: clampHandoffItems(contract.verifiedFacts, TYPED_HANDOFF_LIMITS.verifiedFacts),
+    openQuestions: clampHandoffItems(contract.openQuestions, TYPED_HANDOFF_LIMITS.openQuestions),
+    artifacts: clampHandoffItems(contract.artifacts, TYPED_HANDOFF_LIMITS.artifacts),
+    citations: clampHandoffItems(contract.citations, TYPED_HANDOFF_LIMITS.citations),
+    confidence: contract.confidence,
+    nextOwner: contract.nextOwner.slice(0, TYPED_HANDOFF_LIMITS.nextOwner),
+  };
+}
+
+/**
+ * Validates and auto-repairs vague or ungrounded handoffs before they poison downstream synthesis.
+ */
+export function validateAndRepairHandoffContract(
+  contract: TypedHandoffContract,
+  options?: {
+    evidenceLedger?: EvidenceLedger | undefined;
+    strictGrounding?: boolean | undefined;
+  }
+): HandoffValidationResult {
+  const reasons: string[] = [];
+  let repaired = false;
+  const next: TypedHandoffContract = {
+    ...contract,
+    findings: [...contract.findings],
+    verifiedFacts: [...contract.verifiedFacts],
+    openQuestions: [...contract.openQuestions],
+    artifacts: [...contract.artifacts],
+    citations: [...contract.citations],
+  };
+
+  if (options?.evidenceLedger) {
+    const validCitations: string[] = [];
+    for (const cit of next.citations) {
+      if (cit.startsWith("ev_")) {
+        const rec = options.evidenceLedger.get(cit);
+        if (rec && rec.status === "ok") {
+          validCitations.push(cit);
+        } else {
+          reasons.push(`Removed unverified evidence reference ${cit}`);
+          repaired = true;
+        }
+      } else {
+        validCitations.push(cit);
+      }
+    }
+    next.citations = validCitations;
+  }
+
+  const hasVagueFindings =
+    next.findings.length === 0 ||
+    next.findings.every((f) => f.trim().length < 8 || VAGUE_SUMMARY_RE.test(f.trim()));
+
+  if (hasVagueFindings) {
+    if (next.verifiedFacts.length > 0) {
+      next.findings = next.verifiedFacts.slice(0, 3).map((fact) => `Verified: ${fact}`);
+      reasons.push("Auto-repaired vague findings from verifiedFacts");
+      repaired = true;
+    } else {
+      reasons.push("Handoff lacks concrete findings or verified facts");
+      if (next.confidence !== "low") {
+        next.confidence = "low";
+        repaired = true;
+      }
+      if (!next.openQuestions.some((q) => /ungrounded|missing/i.test(q))) {
+        next.openQuestions.unshift(
+          "Upstream handoff lacked grounded findings; verify before relying."
+        );
+        repaired = true;
+      }
+    }
+  }
+
+  if (
+    next.verifiedFacts.length === 0 &&
+    next.citations.length === 0 &&
+    next.confidence === "high"
+  ) {
+    next.confidence = "medium";
+    reasons.push("Downgraded confidence from high to medium due to missing citations");
+    repaired = true;
+  }
+
+  const valid =
+    !options?.strictGrounding ||
+    (!hasVagueFindings && (next.verifiedFacts.length > 0 || next.citations.length > 0));
+
+  return {
+    valid,
+    repaired,
+    reasons,
+    contract: clampHandoffContract(next),
+  };
+}
+
+export function formatTypedHandoffContract(contract: TypedHandoffContract): string {
+  const lines: string[] = [
+    `Goal: ${escapeAngleBrackets(contract.goal)}`,
+    `Confidence: ${contract.confidence} | NextOwner: ${escapeAngleBrackets(contract.nextOwner)}`,
+  ];
+  if (contract.findings.length > 0) {
+    lines.push(
+      `Findings:\n${contract.findings.map((f) => `- ${escapeAngleBrackets(f)}`).join("\n")}`
+    );
+  }
+  if (contract.verifiedFacts.length > 0) {
+    lines.push(
+      `Verified Facts:\n${contract.verifiedFacts.map((v) => `- ${escapeAngleBrackets(v)}`).join("\n")}`
+    );
+  }
+  if (contract.artifacts.length > 0) {
+    lines.push(`Artifacts: ${contract.artifacts.map(escapeAngleBrackets).join(", ")}`);
+  }
+  if (contract.citations.length > 0) {
+    lines.push(`Citations: ${contract.citations.map(escapeAngleBrackets).join(", ")}`);
+  }
+  if (contract.openQuestions.length > 0) {
+    lines.push(
+      `Open Questions:\n${contract.openQuestions.map((q) => `- ${escapeAngleBrackets(q)}`).join("\n")}`
+    );
+  }
+  return lines.join("\n");
+}
+
 /**
  * Builds an untrusted, bounded handoff block from upstream subagent records so downstream
- * specialists inherit settled findings and explicit partial-coverage gap notes.
+ * specialists inherit typed contracts, verified facts, citations, and explicit partial-coverage gap notes.
  */
 export function buildStructuredHandoffBlock(params: {
   handoffIds: readonly string[];
   getRecord: (id: string) => SubagentRecord | undefined;
   allowPartial?: boolean | undefined;
+  evidenceLedger?: EvidenceLedger | undefined;
+  nextOwner?: string | undefined;
+  strictGrounding?: boolean | undefined;
 }):
-  | { ok: true; context: string; resolvedIds: string[]; missingIds: string[] }
+  | {
+      ok: true;
+      context: string;
+      resolvedIds: string[];
+      missingIds: string[];
+      contracts: Record<string, TypedHandoffContract>;
+    }
   | { ok: false; error: string } {
-  const { handoffIds, getRecord, allowPartial = true } = params;
+  const {
+    handoffIds,
+    getRecord,
+    allowPartial = true,
+    evidenceLedger,
+    nextOwner,
+    strictGrounding = false,
+  } = params;
   if (handoffIds.length === 0) {
-    return { ok: true, context: "", resolvedIds: [], missingIds: [] };
+    return { ok: true, context: "", resolvedIds: [], missingIds: [], contracts: {} };
   }
 
   const sections: string[] = [];
   const resolvedIds: string[] = [];
   const missing: string[] = [];
+  const contracts: Record<string, TypedHandoffContract> = {};
 
   for (const id of handoffIds) {
     const rec = getRecord(id);
@@ -50,9 +291,33 @@ export function buildStructuredHandoffBlock(params: {
       continue;
     }
     if (rec.status === "completed" && rec.summary?.trim()) {
+      const rawContract = buildTypedHandoffContract({
+        record: rec,
+        evidenceLedger,
+        nextOwner,
+      });
+      const validation = validateAndRepairHandoffContract(rawContract, {
+        evidenceLedger,
+        strictGrounding,
+      });
+      if (!validation.valid) {
+        if (allowPartial) {
+          missing.push(
+            `${rec.role} (ungrounded handoff rejected: ${validation.reasons.join("; ")})`
+          );
+          continue;
+        }
+        return {
+          ok: false,
+          error: `Upstream subagent '${id}' produced an ungrounded handoff: ${validation.reasons.join("; ")}`,
+        };
+      }
+      contracts[id] = validation.contract;
       resolvedIds.push(id);
+      const formattedContract = formatTypedHandoffContract(validation.contract);
+      const rawExcerpt = escapeAngleBrackets(rec.summary.trim().slice(0, 900));
       sections.push(
-        `### ${escapeAngleBrackets(rec.role)} (${rec.typeName}, id=${rec.conversationId})\n${escapeAngleBrackets(rec.summary.trim().slice(0, 1_400))}`
+        `### ${escapeAngleBrackets(rec.role)} (${rec.typeName}, id=${rec.conversationId})\n${formattedContract}\nSummary:\n${rawExcerpt}`
       );
     } else if (allowPartial) {
       missing.push(`${rec.role} (${rec.status}${rec.error ? `: ${rec.error.slice(0, 120)}` : ""})`);
@@ -83,6 +348,7 @@ export function buildStructuredHandoffBlock(params: {
     context: body ? `\n\n<handoff_context>\n${body}\n</handoff_context>` : "",
     resolvedIds,
     missingIds: missing,
+    contracts,
   };
 }
 

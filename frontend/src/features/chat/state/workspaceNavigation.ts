@@ -40,7 +40,9 @@ export function classifyChildSessionStatusBucket(
   status: ChatSubagentStatus,
   pending: { hasPendingPermission?: boolean; hasPendingPatch?: boolean } = {}
 ): WorkspaceStatusBucket {
-  if (pending.hasPendingPermission || pending.hasPendingPatch) return "awaiting_approval";
+  if (status === "waiting_approval" || pending.hasPendingPermission || pending.hasPendingPatch) {
+    return "awaiting_approval";
+  }
   if (ACTIVE.has(status)) return "active";
   if (FINISHED.has(status)) return "finished";
   return "interrupted";

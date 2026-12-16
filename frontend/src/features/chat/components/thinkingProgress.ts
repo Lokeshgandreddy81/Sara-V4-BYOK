@@ -16,6 +16,7 @@ import {
   CHAT_AGENT_ARCHETYPES,
   CHAT_SWARM_LIMITS,
   ChatSubagentAccountingSchema,
+  TypedHandoffContractSchema,
 } from "@charan-interiors/contracts";
 
 export interface LiveChatActivity {
@@ -97,6 +98,7 @@ const SWARM_PHASES = new Set<ChatSwarmPhase>([
 const SUBAGENT_STATUSES = new Set([
   "queued",
   "running",
+  "waiting_approval",
   "idle",
   "closed",
   "aborted",
@@ -107,6 +109,42 @@ const SUBAGENT_STATUSES = new Set([
   "cancelled",
 ]);
 const REVIEW_STATUSES = new Set(["pending", "completed", "failed", "not_required"]);
+const AGENT_MESSAGE_KINDS = new Set<NonNullable<ChatAgentMessage["kind"]>>([
+  "update",
+  "verification",
+  "followup",
+  "handoff",
+  "reconciliation",
+  "decision",
+  "finding",
+  "blocker",
+  "artifact",
+  "question",
+]);
+const CURRENT_ACTION_MAX_CHARS = 200;
+
+function normalizeAgentMessageKind(value: unknown): ChatAgentMessage["kind"] | undefined {
+  return typeof value === "string" &&
+    AGENT_MESSAGE_KINDS.has(value as NonNullable<ChatAgentMessage["kind"]>)
+    ? (value as NonNullable<ChatAgentMessage["kind"]>)
+    : undefined;
+}
+
+/** An invalid contract is dropped on its own; it never discards the message that carries it. */
+function normalizeHandoffContract(value: unknown): ChatAgentMessage["handoffContract"] {
+  if (value === undefined) return undefined;
+  const parsed = TypedHandoffContractSchema.safeParse(value);
+  return parsed.success ? parsed.data : undefined;
+}
+
+function normalizeCurrentAction(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const text = value
+    .replace(/\p{Cc}/gu, " ")
+    .trim()
+    .slice(0, CURRENT_ACTION_MAX_CHARS);
+  return text || undefined;
+}
 const AGENT_ARCHETYPES = new Set<ChatAgentArchetype>(CHAT_AGENT_ARCHETYPES);
 
 function normalizeDecisionAxis(value: unknown): PlannedDecisionAxis | null {
@@ -320,6 +358,9 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
       ...(typeof agent.reviewStatus === "string"
         ? { reviewStatus: agent.reviewStatus as NonNullable<ChatSubagentNode["reviewStatus"]> }
         : {}),
+      ...(normalizeCurrentAction(agent.currentAction) !== undefined
+        ? { currentAction: normalizeCurrentAction(agent.currentAction)! }
+        : {}),
       ...(agent.recoveryStatus === "primary_model" || agent.recoveryStatus === "transient_retry"
         ? { recoveryStatus: agent.recoveryStatus }
         : {}),
@@ -387,16 +428,14 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
       to: message.to,
       round: message.round,
       content: message.content.slice(0, 1_000),
-      ...(message.kind === "update" ||
-      message.kind === "verification" ||
-      message.kind === "followup" ||
-      message.kind === "handoff" ||
-      message.kind === "reconciliation" ||
-      message.kind === "decision"
-        ? { kind: message.kind }
+      ...(normalizeAgentMessageKind(message.kind)
+        ? { kind: normalizeAgentMessageKind(message.kind)! }
         : {}),
       ...(message.status === "sent" || message.status === "completed" || message.status === "failed"
         ? { status: message.status }
+        : {}),
+      ...(normalizeHandoffContract(message.handoffContract)
+        ? { handoffContract: normalizeHandoffContract(message.handoffContract)! }
         : {}),
     });
   }
@@ -659,6 +698,10 @@ export function applyChatProgressEvent(
           if (updated.status === "running" && rawAgent?.summary === undefined) {
             delete merged.summary;
           }
+          // Agent updates carry the full node: a missing currentAction means the step ended.
+          if (rawAgent?.currentAction === undefined) {
+            delete merged.currentAction;
+          }
           return merged;
         })
       : [...current.swarm.agents, updated];
@@ -682,15 +725,8 @@ export function applyChatProgressEvent(
     ) {
       return current;
     }
-    const validKind =
-      rawMsg.kind === "update" ||
-      rawMsg.kind === "verification" ||
-      rawMsg.kind === "followup" ||
-      rawMsg.kind === "handoff" ||
-      rawMsg.kind === "reconciliation" ||
-      rawMsg.kind === "decision"
-        ? rawMsg.kind
-        : undefined;
+    const validKind = normalizeAgentMessageKind(rawMsg.kind);
+    const handoffContract = normalizeHandoffContract(rawMsg.handoffContract);
     const validStatus =
       rawMsg.status === "sent" || rawMsg.status === "completed" || rawMsg.status === "failed"
         ? rawMsg.status
@@ -714,6 +750,7 @@ export function applyChatProgressEvent(
         .slice(0, 600),
       ...(validKind ? { kind: validKind } : {}),
       ...(validStatus ? { status: validStatus } : {}),
+      ...(handoffContract ? { handoffContract } : {}),
     };
     const exists = current.swarm.messages.some((m) => m.id === msg.id);
     let nextMessages: ChatAgentMessage[];

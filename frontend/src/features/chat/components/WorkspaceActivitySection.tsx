@@ -14,11 +14,11 @@ import { moveFocusInContainer } from "../state/workspaceKeyboard";
 
 const MAX_VISIBLE_SESSIONS = 12;
 
-const BUCKET_PILL_CLASSES: Record<WorkspaceStatusBucket, string> = {
-  active: "bg-sky-50 text-sky-800",
-  awaiting_approval: "bg-amber-50 text-amber-800",
-  interrupted: "bg-rose-50 text-rose-800",
-  finished: "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-weak,#5c5c5c)]",
+const BUCKET_DOT_CLASSES: Record<WorkspaceStatusBucket, string> = {
+  active: "bg-sky-500 animate-pulse motion-reduce:animate-none",
+  awaiting_approval: "bg-amber-500 animate-pulse motion-reduce:animate-none",
+  interrupted: "bg-rose-500",
+  finished: "bg-neutral-400",
 };
 
 export interface WorkspaceActivitySectionProps {
@@ -160,7 +160,6 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
   initialProjectId = "all",
   now = Date.now(),
 }) => {
-  const [expanded, setExpanded] = useState(true);
   const [status, setStatus] = useState<WorkspaceSessionFilter>(initialStatus);
   useEffect(() => {
     setStatus(initialStatus);
@@ -174,6 +173,14 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
     [sessions, initialProjectId]
   );
   const counts = useMemo(() => countWorkspaceSessionsByStatus(inProject), [inProject]);
+  const hasLiveWork = counts.active > 0 || counts.awaiting_approval > 0;
+  const hasExplicitFilter = initialStatus !== "all" || initialProjectId !== "all";
+  const [expanded, setExpanded] = useState(() => hasLiveWork || hasExplicitFilter);
+  useEffect(() => {
+    if (hasLiveWork) {
+      setExpanded(true);
+    }
+  }, [hasLiveWork]);
   const visible = useMemo(
     () => filterWorkspaceSessions(inProject, { status }).slice(0, MAX_VISIBLE_SESSIONS),
     [inProject, status]
@@ -254,13 +261,20 @@ export const WorkspaceActivitySection: React.FC<WorkspaceActivitySectionProps> =
                           : "hover:bg-[var(--surface-inset,#f0f0f0)]"
                       }`}
                     >
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${BUCKET_DOT_CLASSES[session.statusBucket]}`}
+                      />
+                      <span className="sr-only">
+                        {WORKSPACE_BUCKET_LABELS[session.statusBucket]}
+                      </span>
                       <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[var(--text-strong,#171717)]">
                         {session.role}
-                      </span>
-                      <span
-                        className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10.5px] font-medium ${BUCKET_PILL_CLASSES[session.statusBucket]}`}
-                      >
-                        {WORKSPACE_BUCKET_LABELS[session.statusBucket]}
+                        {session.conversationTitle ? (
+                          <span className="ml-1 font-normal text-[var(--text-muted,#808080)]">
+                            · {session.conversationTitle}
+                          </span>
+                        ) : null}
                       </span>
                       <time
                         dateTime={new Date(session.updatedAt).toISOString()}

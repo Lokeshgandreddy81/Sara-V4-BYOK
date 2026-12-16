@@ -92,6 +92,14 @@ export interface SwarmRunTelemetry {
   subagentRetries?: number;
   circuitBreakerTripped?: boolean;
   directBypass?: boolean;
+  ttftMs?: number;
+  handoffCompleteness?: {
+    total: number;
+    valid: number;
+    repaired: number;
+    rejected: number;
+  };
+  verifierReworkRounds?: number;
   plannedSpecialistCount: number;
   totalModelCalls: number;
   usage: {

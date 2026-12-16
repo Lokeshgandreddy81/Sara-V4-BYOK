@@ -118,6 +118,7 @@ function agentUsageTitle(agent: ChatSubagentNode): string {
 function statusLabel(status: ChatSubagentStatus, reviewStatus?: ChatSubagentReviewStatus) {
   if (reviewStatus === "pending") return "Reviewing";
   if (reviewStatus === "failed") return "Review failed";
+  if (status === "waiting_approval") return "Awaiting approval";
   if (status === "running") return "Thinking";
   if (status === "idle") return "Ready for follow-up";
   if (status === "closed") return "Closed";
@@ -331,13 +332,23 @@ export function AgentSwarmPanel({
     (message) => message.kind === "handoff" || (message.kind === undefined && message.round > 1)
   ).length;
   const isDelegating = ["planning", "spawning"].includes(swarm.phase);
-  const hasRunningAgents = swarm.agents.some((agent) => agent.status === "running");
+  const hasRunningAgents = swarm.agents.some(
+    (agent) => agent.status === "running" || agent.status === "waiting_approval"
+  );
   const coordinationMessages = swarm.messages.filter(
     (message) =>
       message.round > 1 ||
-      ["update", "followup", "handoff", "reconciliation", "verification"].includes(
-        message.kind ?? ""
-      )
+      [
+        "update",
+        "followup",
+        "handoff",
+        "reconciliation",
+        "verification",
+        "finding",
+        "blocker",
+        "artifact",
+        "question",
+      ].includes(message.kind ?? "")
   );
 
   const roster = useSwarmHistory(swarm.swarmId, "Subagent pages", swarm.agents, 12, false);
@@ -541,7 +552,10 @@ export function AgentSwarmPanel({
                         hasPendingPatch: awaitingApprovalAgentIds?.has(agent.id) ?? false,
                       });
                       const modelTag = formatModelProviderTag(agent);
-                      const isLive = agent.status === "running" || agent.status === "queued";
+                      const isLive =
+                        agent.status === "running" ||
+                        agent.status === "queued" ||
+                        agent.status === "waiting_approval";
                       return (
                         <li key={agent.id} className="flex min-w-0 items-center gap-1">
                           <button
@@ -590,6 +604,13 @@ export function AgentSwarmPanel({
                                   {extraRunningTools > 0
                                     ? `${activeToolEvent.summary} (+${extraRunningTools} more)`
                                     : activeToolEvent.summary}
+                                </span>
+                              ) : agent.currentAction ? (
+                                <span
+                                  data-slot="basic-tool-tool-subtitle"
+                                  className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
+                                >
+                                  {agent.currentAction}
                                 </span>
                               ) : toolSummary ? (
                                 <span
@@ -712,7 +733,15 @@ export function AgentSwarmPanel({
                                 ? "Update"
                                 : message.kind === "decision"
                                   ? "Decision"
-                                  : "Handoff";
+                                  : message.kind === "finding"
+                                    ? "Finding"
+                                    : message.kind === "blocker"
+                                      ? "Blocker"
+                                      : message.kind === "artifact"
+                                        ? "Artifact"
+                                        : message.kind === "question"
+                                          ? "Question"
+                                          : "Handoff";
                       const status =
                         message.status === "failed"
                           ? "Reply unavailable"

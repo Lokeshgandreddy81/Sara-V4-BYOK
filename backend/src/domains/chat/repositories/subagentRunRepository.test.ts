@@ -781,3 +781,29 @@ test("schema upgrade adds conversations.project_id and subagent_runs.metadata_js
   assert.ok(convCols.includes("project_id"));
   assert.ok(subCols.includes("metadata_json"));
 });
+
+test("waiting_approval persists as a leased running row so heartbeats and recovery still own it", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  const repo = new SubagentRunRepository(db);
+  parent(db, "conv-1");
+  const now = 2_000_000;
+
+  const stored = await repo.upsertRun("user-a", {
+    id: "gated-child",
+    conversationId: "conv-1",
+    parentRunId: "run-1",
+    role: "Deployer",
+    status: "waiting_approval",
+    startedAt: now,
+    updatedAt: now,
+    workerId: "worker-a",
+    leaseExpiresAt: now + 30_000,
+  });
+
+  assert.equal(stored.status, "running");
+  assert.equal(await repo.renewLeases("user-a", "run-1", "conv-1", "worker-a", now + 90_000), 1);
+  assert.equal(await repo.reconcileStaleActiveRuns({ now: now + 60_000 }), 0);
+  assert.equal(await repo.reconcileStaleActiveRuns({ now: now + 120_000 }), 1);
+  assert.equal((await repo.getRun("user-a", "gated-child"))?.status, "aborted");
+});

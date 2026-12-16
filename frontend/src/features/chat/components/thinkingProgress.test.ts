@@ -982,3 +982,111 @@ test("invalid accounting is rejected at archive time and the client retains the 
     assert.deepEqual(normalizeChatSwarmState(swarmState)?.agents[0], worker);
   }
 });
+
+test("approval state, live step narration, typed kinds and handoff contracts survive live events and reload", () => {
+  const agent = {
+    id: "deployer",
+    name: "Deployer",
+    role: "Ops",
+    objective: "Ship the fix",
+    status: "running",
+  } as const;
+  const contract = {
+    goal: "Audit session handling",
+    findings: ["Session tokens rotate hourly."],
+    verifiedFacts: ["[ev_s0_1] src/auth.ts: rotate()"],
+    openQuestions: [],
+    artifacts: ["src/auth.ts"],
+    citations: ["ev_s0_1"],
+    confidence: "high",
+    nextOwner: "Deployer",
+  } as const;
+  let progress = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId: "swarm-gate",
+    goal: "Ship the fix",
+    agents: [agent],
+  });
+
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId: "swarm-gate",
+    agent: { ...agent, status: "waiting_approval", currentAction: "Waiting for approval: bash" },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.equal(progress.swarm.agents[0]?.status, "waiting_approval");
+  assert.equal(progress.swarm.agents[0]?.currentAction, "Waiting for approval: bash");
+
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId: "swarm-gate",
+    agent: { ...agent, currentAction: "Reading auth.ts" },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.equal(progress.swarm.agents[0]?.status, "running");
+  assert.equal(progress.swarm.agents[0]?.currentAction, "Reading auth.ts");
+
+  // A full-node update without currentAction means the step ended: no stale narration.
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_agent_update",
+    swarmId: "swarm-gate",
+    agent: { ...agent },
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.equal(progress.swarm.agents[0]?.currentAction, undefined);
+
+  for (const kind of ["finding", "blocker", "artifact", "question"] as const) {
+    progress = applyChatProgressEvent(progress, {
+      type: "swarm_message",
+      swarmId: "swarm-gate",
+      message: { id: `m-${kind}`, from: "Deployer", to: "Sara", round: 1, content: kind, kind },
+    });
+  }
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_message",
+    swarmId: "swarm-gate",
+    message: {
+      id: "m-handoff",
+      from: "Sara",
+      to: "Deployer",
+      round: 1,
+      content: "Handed off settled findings.",
+      kind: "handoff",
+      handoffContract: contract,
+    },
+  });
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_message",
+    swarmId: "swarm-gate",
+    message: {
+      id: "m-bad-contract",
+      from: "Sara",
+      to: "Deployer",
+      round: 1,
+      content: "Malformed contract is dropped, message kept.",
+      kind: "handoff",
+      handoffContract: { ...contract, confidence: "certain" },
+    } as never,
+  });
+  assert.ok(progress?.mode === "swarm");
+  assert.deepEqual(
+    progress.swarm.messages.map((message) => message.kind),
+    ["finding", "blocker", "artifact", "question", "handoff", "handoff"]
+  );
+  assert.deepEqual(progress.swarm.messages[4]?.handoffContract, contract);
+  assert.equal(progress.swarm.messages[5]?.handoffContract, undefined);
+
+  const live = {
+    ...progress.swarm,
+    agents: [{ ...agent, status: "waiting_approval" as const, currentAction: "Awaiting deploy" }],
+  };
+  const archive = AppendConversationMessageRequestSchema.parse({
+    role: "assistant",
+    content: "Finished",
+    metadata: { swarmState: live },
+  });
+  const reloaded = normalizeChatSwarmState(JSON.parse(JSON.stringify(archive)).metadata.swarmState);
+  assert.equal(reloaded?.agents[0]?.status, "waiting_approval");
+  assert.equal(reloaded?.agents[0]?.currentAction, "Awaiting deploy");
+  assert.deepEqual(reloaded?.messages[4]?.handoffContract, contract);
+});

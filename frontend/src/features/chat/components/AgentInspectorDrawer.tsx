@@ -133,6 +133,7 @@ function mergeAgentToolEvents(
 function statusLabel(agent: ChatSubagentNode) {
   if (agent.reviewStatus === "pending") return "Reviewing";
   if (agent.reviewStatus === "failed") return "Review failed";
+  if (agent.status === "waiting_approval") return "Awaiting approval";
   if (agent.status === "running") return "Thinking";
   if (agent.status === "queued") return "Queued";
   if (agent.status === "idle") return "Ready for follow-up";
@@ -386,7 +387,8 @@ export function AgentInspectorDrawer({
     return () => window.clearInterval(timer);
   }, [agent.id, agent.startedAt, agent.status]);
 
-  const canCancel = agent.status === "running" || agent.status === "queued";
+  const canCancel =
+    agent.status === "running" || agent.status === "queued" || agent.status === "waiting_approval";
   const hasChildPrompt = childPrompt.trim().length > 0;
   const submitChildMessage = () => {
     if (!onMessageAgent || isSendingFollowUp) return;
@@ -494,7 +496,9 @@ export function AgentInspectorDrawer({
               className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--text-muted,#808080)]"
               aria-hidden="true"
             >
-              {agent.status === "running" ? (
+              {agent.status === "waiting_approval" ? (
+                <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none" />
+              ) : agent.status === "running" ? (
                 <SubagentProgressIndicator />
               ) : isFailed(agent) ? (
                 <X size={14} />
@@ -648,12 +652,16 @@ export function AgentInspectorDrawer({
           <AttemptHistorySection attempts={attempts ?? agent.attempts} />
 
           <section className="space-y-2.5" aria-label="Agent response" aria-live="polite">
-            {agent.status === "running" && (
+            {(agent.status === "running" || agent.status === "waiting_approval") && (
               <div
                 className="mb-2 text-[13px] text-neutral-600 dark:text-neutral-600"
                 role="status"
               >
-                {activeToolEvent?.summary ?? "Thinking through the assignment…"}
+                {activeToolEvent?.summary ??
+                  agent.currentAction ??
+                  (agent.status === "waiting_approval"
+                    ? "Waiting for your approval…"
+                    : "Thinking through the assignment…")}
               </div>
             )}
             {hasStructuredResult && result ? (
@@ -834,6 +842,40 @@ export function AgentInspectorDrawer({
                       </span>
                     ) : null}
                     <p className="mt-0.5 text-[var(--text-weak,#5c5c5c)]">{note.content}</p>
+                    {note.handoffContract ? (
+                      <div className="mt-1.5 space-y-1 rounded border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-[12px] text-[var(--text-weak,#5c5c5c)]">
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[var(--text-strong,#161616)]">
+                          <span>Typed handoff · {note.handoffContract.nextOwner}</span>
+                          <span className="uppercase text-[var(--text-muted,#808080)]">
+                            {note.handoffContract.confidence} confidence
+                          </span>
+                        </div>
+                        {note.handoffContract.findings.length > 0 ? (
+                          <p className="text-[var(--text-weak,#5c5c5c)]">
+                            <span className="font-medium text-[var(--text-strong,#161616)]">
+                              Findings:
+                            </span>{" "}
+                            {note.handoffContract.findings.slice(0, 3).join(" · ")}
+                          </p>
+                        ) : null}
+                        {note.handoffContract.verifiedFacts.length > 0 ? (
+                          <p className="text-[var(--text-weak,#5c5c5c)]">
+                            <span className="font-medium text-[var(--text-strong,#161616)]">
+                              Verified:
+                            </span>{" "}
+                            {note.handoffContract.verifiedFacts.slice(0, 3).join(" · ")}
+                          </p>
+                        ) : null}
+                        {note.handoffContract.openQuestions.length > 0 ? (
+                          <p className="text-[var(--text-weak,#5c5c5c)]">
+                            <span className="font-medium text-[var(--text-strong,#161616)]">
+                              Open questions:
+                            </span>{" "}
+                            {note.handoffContract.openQuestions.slice(0, 2).join(" · ")}
+                          </p>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </li>
                 ))}
               </ul>

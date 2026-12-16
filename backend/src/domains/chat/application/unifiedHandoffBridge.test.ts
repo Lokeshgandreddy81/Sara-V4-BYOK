@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {
+  TYPED_HANDOFF_LIMITS,
+  TypedHandoffContractSchema,
+  type TypedHandoffContract,
+} from "@charan-interiors/contracts";
+import { EvidenceLedger } from "./evidenceLedger.js";
 import type { SubagentRecord } from "./subagentPrimitives.js";
 import {
   buildBatchConvergenceBrief,
   buildStructuredHandoffBlock,
   normalizeHandoffIds,
+  validateAndRepairHandoffContract,
 } from "./unifiedHandoffBridge.js";
 import { resolveSameProviderFallbackModel } from "./swarmModelTier.js";
 
@@ -143,4 +150,81 @@ test("resolveSameProviderFallbackModel selects a verified sibling model on the s
     provider: "custom",
   });
   assert.equal(customFallback, null);
+});
+
+function makeContract(overrides: Partial<TypedHandoffContract> = {}): TypedHandoffContract {
+  return {
+    goal: "Audit session handling",
+    findings: ["Session tokens rotate hourly via the refresh middleware."],
+    verifiedFacts: [],
+    openQuestions: [],
+    artifacts: [],
+    citations: [],
+    confidence: "medium",
+    nextOwner: "Lead",
+    ...overrides,
+  };
+}
+
+test("handoff validation drops citations the evidence ledger cannot back", () => {
+  const ledger = new EvidenceLedger(0, () => 0);
+  const ok = ledger.register({
+    slotIndex: 0,
+    capabilityId: "workspace_files",
+    toolName: "read_file",
+    sourceLabel: "src/auth.ts",
+    excerpt: "rotate()",
+    status: "ok",
+  });
+  const failed = ledger.register({
+    slotIndex: 0,
+    capabilityId: "workspace_files",
+    toolName: "read_file",
+    sourceLabel: "src/missing.ts",
+    excerpt: "",
+    status: "empty",
+  });
+
+  const result = validateAndRepairHandoffContract(
+    makeContract({ citations: [ok.id, failed.id, "ev_s7_1", "[1]"] }),
+    { evidenceLedger: ledger }
+  );
+
+  assert.deepEqual(result.contract.citations, [ok.id, "[1]"]);
+  assert.equal(result.repaired, true);
+});
+
+test("vague handoffs are repaired from verified facts, or flagged and downgraded", () => {
+  const repairedFromFacts = validateAndRepairHandoffContract(
+    makeContract({ findings: ["Done."], verifiedFacts: ["[ev_s0_1] auth.ts: rotate()"] })
+  );
+  assert.deepEqual(repairedFromFacts.contract.findings, ["Verified: [ev_s0_1] auth.ts: rotate()"]);
+
+  const fullQuestions = ["q1", "q2", "q3", "q4"];
+  const ungrounded = validateAndRepairHandoffContract(
+    makeContract({ findings: ["ok"], confidence: "high", openQuestions: fullQuestions }),
+    { strictGrounding: true }
+  );
+  assert.equal(ungrounded.valid, false);
+  assert.equal(ungrounded.contract.confidence, "low");
+  // The grounding warning survives clamping even when open questions were already full.
+  assert.match(ungrounded.contract.openQuestions[0] ?? "", /lacked grounded findings/);
+  assert.equal(ungrounded.contract.openQuestions.length, TYPED_HANDOFF_LIMITS.openQuestions);
+});
+
+test("validated handoff contracts always fit the persisted swarm schema", () => {
+  const long = "x".repeat(2_000);
+  const result = validateAndRepairHandoffContract(
+    makeContract({
+      goal: long,
+      nextOwner: long,
+      findings: Array.from({ length: 20 }, () => long),
+      verifiedFacts: Array.from({ length: 20 }, () => long),
+      artifacts: Array.from({ length: 40 }, () => long),
+      citations: Array.from({ length: 40 }, () => long),
+    })
+  );
+
+  assert.equal(TypedHandoffContractSchema.safeParse(result.contract).success, true);
+  assert.equal(result.contract.findings.length, TYPED_HANDOFF_LIMITS.findings);
 });

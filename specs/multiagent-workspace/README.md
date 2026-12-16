@@ -232,3 +232,16 @@ Non-blocking findings from the Item 18 (P2) review (follow-ups, not fixed):
 - ~~`matchTeamMemberRoute` falls back to a unique `typeName`, so an ad-hoc child of that type (for example default `"self"`) silently gets that member's model and provider.~~ Resolved: the type-only fallback is removed; a call matches a member only by `TeamMemberId` or the member's exact id, name or role.
 - ~~A member with only `providerId` (no `modelId`) gets the first verified tool-capable model in `MODEL_REGISTRY` for that provider (registry order decides which one).~~ Resolved: the contract requires `modelId` whenever a member sets `providerId`, the panel shows "Choose a model" instead of a default, and the backend no longer guesses from registry order.
 - Item 20 (P4, non-blocking): the double-submit Chromium case proves the active-stream guard (Send is replaced by Stop/Queue, one stream call, one save, one message after reload) but never attempts a second submit. Deduplication under real concurrent sends is covered by the backend P3 tests (`conversationRepository.test.ts` Test 20, `acceptanceMatrix.p3.test.ts`).
+
+Non-blocking findings from the multi-agent parity review (2026-12-16; follow-ups, not fixed):
+
+- The new `SwarmRunTelemetry` fields `ttftMs`, `handoffCompleteness` and `verifierReworkRounds` are declared but never set.
+- `writeScopes` on `spawn_agent` are only checked against siblings at spawn time; nothing stops a specialist writing outside its declared scope while it runs.
+- `stopInstance` aborts before it marks the child `killed`, so the approval callback can emit a brief `running` update before the terminal update.
+- A tool call waiting for approval holds one of the six `providerToolLoop` slots for up to the 5-minute approval timeout.
+- `subagentId` / `subagentName` on `ChatPermissionRequest` are not read by the frontend yet, so there is no per-agent inline approval card.
+- About 27 frontend checks still test only `status === "running"`; `pinnedPlanBanner` and `AgentWorkspaceLayoutMenu` show `waiting_approval` as pending. A shared "agent is live" helper would remove the drift.
+- `WorkspaceActivitySection` auto-expands when work starts but does not collapse again once idle.
+- The inspector's handoff card uses `bg-white/80`, which is remapped for dark mode only inside `data-chat-surface="opencode"`; theme tokens would be safer.
+- `chatStreamReplay` now flushes `done`/`error` synchronously, outside the async write chain (as `finish()` already did), so the line can land on disk before earlier queued lines.
+- `EvidenceLedger.inheritedForSlot` records handoff inheritance but nothing reads it yet besides tests; downstream specialists see upstream evidence through the handoff context text.

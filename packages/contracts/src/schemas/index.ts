@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { PROVIDER_IDS } from "../types/models.js";
-import { CHAT_AGENT_ARCHETYPES, CHAT_SWARM_LIMITS } from "../types/chatProgress.js";
+import {
+  CHAT_AGENT_ARCHETYPES,
+  CHAT_SWARM_LIMITS,
+  TYPED_HANDOFF_LIMITS,
+} from "../types/chatProgress.js";
 import { PromptGeniePreferencesSchema } from "./promptGenie.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
@@ -599,6 +603,7 @@ export const SubagentAttemptRecordSchema = z.object({
   status: z.enum([
     "queued",
     "running",
+    "waiting_approval",
     "idle",
     "closed",
     "aborted",
@@ -662,6 +667,7 @@ export const WorkspaceChildSessionSchema = z.object({
   status: z.enum([
     "queued",
     "running",
+    "waiting_approval",
     "idle",
     "closed",
     "aborted",
@@ -753,6 +759,7 @@ export const WorkspaceSpendEntrySchema = z.object({
   status: z.enum([
     "queued",
     "running",
+    "waiting_approval",
     "idle",
     "closed",
     "aborted",
@@ -971,6 +978,7 @@ export const SelectiveRerunMemberResultSchema = z.object({
   status: z.enum([
     "queued",
     "running",
+    "waiting_approval",
     "idle",
     "closed",
     "aborted",
@@ -1029,6 +1037,20 @@ export const ChatSubagentAccountingSchema = z.object({
 
 export type ChatSubagentAccounting = z.infer<typeof ChatSubagentAccountingSchema>;
 
+const handoffItems = (max: number) =>
+  z.array(z.string().max(TYPED_HANDOFF_LIMITS.itemChars)).max(max);
+
+export const TypedHandoffContractSchema = z.object({
+  goal: z.string().max(TYPED_HANDOFF_LIMITS.goal),
+  findings: handoffItems(TYPED_HANDOFF_LIMITS.findings),
+  verifiedFacts: handoffItems(TYPED_HANDOFF_LIMITS.verifiedFacts),
+  openQuestions: handoffItems(TYPED_HANDOFF_LIMITS.openQuestions),
+  artifacts: handoffItems(TYPED_HANDOFF_LIMITS.artifacts),
+  citations: handoffItems(TYPED_HANDOFF_LIMITS.citations),
+  confidence: z.enum(["high", "medium", "low"]),
+  nextOwner: z.string().max(TYPED_HANDOFF_LIMITS.nextOwner),
+});
+
 const ChatSwarmStateSchema = z.object({
   swarmId: z.string().min(1).max(120),
   goal: z.string().max(1_200),
@@ -1070,6 +1092,7 @@ const ChatSwarmStateSchema = z.object({
         status: z.enum([
           "queued",
           "running",
+          "waiting_approval",
           "idle",
           "closed",
           "aborted",
@@ -1079,6 +1102,7 @@ const ChatSwarmStateSchema = z.object({
           "timed_out",
           "cancelled",
         ]),
+        currentAction: z.string().max(200).optional(),
         startedAt: z.number().nonnegative().finite().optional(),
         specialistResult: ChatSwarmSpecialistResultSchema.optional(),
         reviewStatus: z.enum(["pending", "completed", "failed", "not_required"]).optional(),
@@ -1109,9 +1133,21 @@ const ChatSwarmStateSchema = z.object({
         round: z.number().int().min(1).max(50),
         content: z.string().max(1_000),
         kind: z
-          .enum(["update", "verification", "followup", "handoff", "reconciliation", "decision"])
+          .enum([
+            "update",
+            "verification",
+            "followup",
+            "handoff",
+            "reconciliation",
+            "decision",
+            "finding",
+            "blocker",
+            "artifact",
+            "question",
+          ])
           .optional(),
         status: z.enum(["sent", "completed", "failed"]).optional(),
+        handoffContract: TypedHandoffContractSchema.optional(),
       })
     )
     .max(CHAT_SWARM_LIMITS.messages),

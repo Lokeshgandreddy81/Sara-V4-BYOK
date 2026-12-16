@@ -44,6 +44,7 @@ export interface ProviderToolLoopOptions {
   stream?: boolean | undefined;
   agentId?: string | undefined;
   workspaceDir?: string | undefined;
+  maxConcurrentTools?: number | undefined;
   permissionCoordinator?: RunPermissionCoordinator | undefined;
   doomLoopGuard?: DoomLoopGuard | undefined;
   disableDoomLoopGuard?: boolean | undefined;
@@ -87,6 +88,7 @@ interface SettledToolOutcome {
 const DEFAULT_MAX_OUTPUT_CONTINUATIONS = 2;
 const MAX_EMPTY_POST_TOOL_RECOVERIES = 2;
 const DEFAULT_PRUNE_KEEP_RECENT_TURNS = 2;
+const DEFAULT_MAX_CONCURRENT_TOOLS = 6;
 const AUTO_CONTINUE_PROMPT =
   "Your previous response reached the output token limit. Continue directly from where you stopped without repeating earlier sections.";
 const EMPTY_MAX_TOKENS_CONTINUE_PROMPT =
@@ -218,6 +220,38 @@ export async function runProviderToolLoop(
     Math.floor(options.maxOutputContinuations ?? DEFAULT_MAX_OUTPUT_CONTINUATIONS)
   );
   const agentId = options.agentId ?? "lead";
+  const maxConcurrentTools =
+    typeof options.maxConcurrentTools === "number" &&
+    Number.isFinite(options.maxConcurrentTools) &&
+    options.maxConcurrentTools >= 1
+      ? Math.floor(options.maxConcurrentTools)
+      : DEFAULT_MAX_CONCURRENT_TOOLS;
+  let activeToolCount = 0;
+  const toolSlotWaiters: Array<() => void> = [];
+  const acquireToolSlot = async (signal?: AbortSignal): Promise<void> => {
+    while (activeToolCount >= maxConcurrentTools) {
+      if (signal?.aborted) throw toAbortError(signal);
+      await new Promise<void>((resolve, reject) => {
+        const onWake = () => {
+          signal?.removeEventListener("abort", onAbort);
+          resolve();
+        };
+        const onAbort = () => {
+          const idx = toolSlotWaiters.indexOf(onWake);
+          if (idx >= 0) toolSlotWaiters.splice(idx, 1);
+          reject(toAbortError(signal));
+        };
+        toolSlotWaiters.push(onWake);
+        signal?.addEventListener("abort", onAbort, { once: true });
+      });
+    }
+    activeToolCount += 1;
+  };
+  const releaseToolSlot = (): void => {
+    activeToolCount = Math.max(0, activeToolCount - 1);
+    const next = toolSlotWaiters.shift();
+    if (next) next();
+  };
   const doomLoopGuard = options.disableDoomLoopGuard
     ? null
     : (options.doomLoopGuard ?? createDoomLoopGuard());
@@ -311,13 +345,18 @@ export async function runProviderToolLoop(
 
     options.onActivity?.(`Executing ${call.name}`);
     let result: { content: string; isError?: boolean };
+    let slotAcquired = false;
     try {
+      await acquireToolSlot(options.signal);
+      slotAcquired = true;
       result = await options.executeCustomTool(call.name, call.input, options.signal);
     } catch (err) {
       result = {
         content: `Error: ${err instanceof Error ? err.message : "Tool execution failed."}`,
         isError: true,
       };
+    } finally {
+      if (slotAcquired) releaseToolSlot();
     }
 
     const isError = Boolean(result.isError);

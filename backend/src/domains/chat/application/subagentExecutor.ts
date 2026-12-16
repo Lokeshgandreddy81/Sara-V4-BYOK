@@ -1134,7 +1134,12 @@ export function createSubagentToolCoordinator(
     toolInput: Record<string, unknown>,
     signal: AbortSignal,
     run: () => Promise<{ content: string; isError?: boolean }>,
-    options: { originGated?: boolean } = {}
+    options: {
+      originGated?: boolean;
+      subagentId?: string;
+      subagentName?: string;
+      onApprovalStateChange?: (state: "waiting_approval" | "running") => void;
+    } = {}
   ): Promise<{ content: string; isError?: boolean }> => {
     const loopCheck = doomLoopGuard.checkBeforeExecute(toolName, toolInput);
     if (loopCheck.blocked) {
@@ -1149,7 +1154,14 @@ export function createSubagentToolCoordinator(
       const permDecision = await params.permissionCoordinator.evaluateToolCall(
         toolName,
         toolInput,
-        { signal }
+        {
+          signal,
+          ...(options.subagentId ? { subagentId: options.subagentId } : {}),
+          ...(options.subagentName ? { subagentName: options.subagentName } : {}),
+          ...(options.onApprovalStateChange
+            ? { onApprovalStateChange: options.onApprovalStateChange }
+            : {}),
+        }
       );
       if (permDecision.decision === "deny") {
         return {
@@ -2024,6 +2036,26 @@ export function createSubagentToolCoordinator(
                         originGated:
                           GATED_BROWSER_TOOL_NAMES.has(toolName) &&
                           (inst.definition.builtinToolNames ?? []).includes(toolName),
+                        subagentId: inst.record.conversationId,
+                        subagentName: inst.record.role,
+                        onApprovalStateChange: (approvalState) => {
+                          if (inst.record.status === "killed" || disposed) return;
+                          if (inst.record.parentAgentId === null && !inst.suppressParentWakeup) {
+                            uiProjector.upsertAgent({
+                              id: inst.record.conversationId,
+                              name: inst.record.role,
+                              role: inst.record.typeName,
+                              objective: inst.record.role,
+                              status: approvalState,
+                              ...agentAccountingPayload(inst.record),
+                              startedAt: inst.record.startedAt,
+                              currentAction:
+                                approvalState === "waiting_approval"
+                                  ? `Waiting for approval: ${toolName}`
+                                  : `Running ${toolName}`,
+                            });
+                          }
+                        },
                       }
                     );
                   },
@@ -3035,12 +3067,14 @@ export function createSubagentToolCoordinator(
         !instance.suppressParentWakeup &&
         handoffResolution.resolvedIds.length > 0
       ) {
+        const firstContract = Object.values(handoffResolution.contracts)[0];
         uiProjector.appendMessage({
           from: "Sara",
           to: role,
           content: `Handed off settled findings from ${handoffResolution.resolvedIds.length} upstream ${handoffResolution.resolvedIds.length === 1 ? "specialist" : "specialists"}.`,
           kind: "handoff",
           status: "completed",
+          ...(firstContract ? { handoffContract: firstContract } : {}),
         });
       }
       runInstanceTurn(instance);

@@ -83,6 +83,20 @@ test("initial status and project filters narrow the list", () => {
   assert.equal(render({ sessions: [] }), "");
 });
 
+test("collapses quietly when idle and expands when active or awaiting approval", () => {
+  const idleOnly = [
+    session("x", { statusBucket: "interrupted", status: "failed" }),
+    session("y", { statusBucket: "finished", status: "completed" }),
+  ];
+  const idleMarkup = render({ sessions: idleOnly });
+  assert.match(idleMarkup, /aria-expanded="false"/);
+  assert.doesNotMatch(idleMarkup, /data-testid="workspace-session-row"/);
+
+  const liveMarkup = render();
+  assert.match(liveMarkup, /aria-expanded="true"/);
+  assert.match(liveMarkup, /data-testid="workspace-session-row"/);
+});
+
 test("activity age is compact", () => {
   assert.equal(formatActivityAge(NOW, NOW), "now");
   assert.equal(formatActivityAge(NOW - 5 * 60_000, NOW), "5m");
