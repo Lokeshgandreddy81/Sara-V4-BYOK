@@ -826,7 +826,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
         <div className="relative flex-1 min-h-0 w-full overflow-hidden flex flex-col">
           <div className="flex min-h-0 flex-1 max-md:flex-col">
             {/* PDF canvas and its document/chapter context stay together. */}
-            <div className="relative flex min-h-0 min-w-0 flex-1 basis-[46%] flex-col border-neutral-200/80 max-md:border-b md:border-r lg:basis-[60.5%]">
+            <div className="relative flex min-h-0 min-w-0 flex-1 basis-full flex-col border-neutral-200/80 max-md:border-b md:basis-[58%] md:border-r lg:basis-[62%]">
               <div
                 aria-label="Reading breadcrumb"
                 className="relative z-20 grid h-[52px] min-h-[52px] shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 select-none border-b border-neutral-200/70 bg-white px-3 sm:gap-3 sm:px-4"
@@ -883,11 +883,11 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                     {breadcrumbChapter}
                   </span>
                 </div>
-                <div className="flex items-center justify-self-end gap-2">
+                <div className="flex shrink-0 items-center justify-self-end gap-2">
                   <div
                     role="group"
                     aria-label="PDF zoom controls"
-                    className="inline-flex h-9 items-center justify-self-end gap-0.5 rounded-full bg-neutral-100/90 px-1"
+                    className="inline-flex h-9 shrink-0 items-center justify-self-end gap-0.5 rounded-full bg-neutral-100/90 px-1"
                   >
                     <button
                       type="button"
@@ -898,7 +898,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                         hasManualChapterZoomRef.current = true;
                         setChapterZoom((zoom) => Math.max(0.8, Number((zoom - 0.1).toFixed(1))));
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-900 disabled:text-neutral-300 transition-colors border-0 cursor-pointer"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-900 disabled:text-neutral-300 transition-colors border-0 cursor-pointer"
                     >
                       <Minus size={14} aria-hidden="true" />
                     </button>
@@ -910,7 +910,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                         hasManualChapterZoomRef.current = true;
                         setChapterZoom(1);
                       }}
-                      className="min-w-9 rounded-full px-1 text-center font-mono text-[11px] font-medium tabular-nums text-neutral-700 hover:bg-neutral-200/70 transition-colors border-0 cursor-pointer"
+                      className="inline-flex h-7 min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-1.5 text-center font-mono text-[11px] font-medium tabular-nums text-neutral-700 hover:bg-neutral-200/70 transition-colors border-0 cursor-pointer"
                     >
                       {Math.round(chapterZoom * 100)}%
                     </button>
@@ -923,7 +923,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                         hasManualChapterZoomRef.current = true;
                         setChapterZoom((zoom) => Math.min(1.8, Number((zoom + 0.1).toFixed(1))));
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-900 disabled:text-neutral-300 transition-colors border-0 cursor-pointer"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-900 disabled:text-neutral-300 transition-colors border-0 cursor-pointer"
                     >
                       <Plus size={14} aria-hidden="true" />
                     </button>
@@ -989,7 +989,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                 )}
               </div>
             </div>
-            <div className="flex min-h-0 min-w-0 flex-1 basis-[54%] lg:basis-[39.5%]">
+            <div className="flex min-h-0 min-w-0 flex-1 basis-full md:basis-[42%] md:min-w-[300px] lg:basis-[38%]">
               {showReview ? (
                 <ChapterReviewPanel
                   key={reviewDocumentIdentity}

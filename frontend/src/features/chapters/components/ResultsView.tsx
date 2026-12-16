@@ -1489,7 +1489,9 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
   return (
     <div
-      className="w-full h-dvh min-h-dvh md:h-screen flex flex-col bg-[var(--surface-base)] overflow-hidden animate-view-fade"
+      className={`w-full ${
+        isEmbedded ? "h-full min-h-0" : "h-dvh min-h-dvh md:h-screen"
+      } flex flex-col bg-[var(--surface-base)] overflow-hidden animate-view-fade`}
       onDragOver={(e) => {
         if (onAddFiles) {
           e.preventDefault();

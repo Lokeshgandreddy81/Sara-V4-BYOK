@@ -323,7 +323,7 @@ export const ChapterReviewPanel: React.FC<ChapterReviewPanelProps> = ({
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between gap-3 bg-white px-4 py-3">
         <div className="min-w-0">
-          <h2 className="font-serif text-xl font-medium tracking-tight text-neutral-950">
+          <h2 className="truncate font-serif text-xl font-medium tracking-tight text-neutral-950">
             Review chapters
           </h2>
         </div>
