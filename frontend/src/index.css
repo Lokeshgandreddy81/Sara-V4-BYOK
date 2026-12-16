@@ -1694,18 +1694,23 @@ select:focus-visible,
   margin-inline: auto;
 }
 
+.chat-preview-main .chat-scroll-container {
+  container-type: inline-size;
+}
+
 /* Data-dense surfaces (4+ column tables, comparison workspaces, diagrams) break
-   out of the 46.5rem prose rail up to 67.5rem (1080px) while automatically
-   contracting whenever a side pane shrinks .chat-preview-main. */
+   out of the 46.5rem prose rail up to 67.5rem (1080px) while staying strictly
+   bounded within the visible scroll container so neither side ever clips. */
 .chat-preview-main .chat-content-column .chat-breakout-surface {
   --chat-breakout-max-width: 67.5rem;
   width: min(
     var(--chat-breakout-max-width),
     calc(100cqw - (var(--chat-layout-gutter) * 2) - var(--chat-rail-lane, 0rem))
   );
-  max-width: none;
-  margin-left: 50%;
+  max-width: calc(100cqw - (var(--chat-layout-gutter) * 2) - var(--chat-rail-lane, 0rem));
+  margin-left: calc(50% + (var(--chat-rail-lane, 0rem) / 2));
   transform: translateX(-50%);
+  box-sizing: border-box;
 }
 
 .assistant-response-streaming,
@@ -2633,7 +2638,8 @@ select:focus-visible,
 .comparison-workspace-table-frame {
   width: 100%;
   max-width: 100%;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 0;
   border-radius: 0;
   background: var(--surface-base, #ffffff);
@@ -2652,8 +2658,8 @@ select:focus-visible,
 }
 .comparison-workspace-table {
   width: 100%;
-  min-width: 100%;
-  table-layout: auto;
+  max-width: 100%;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   background: var(--surface-base, #ffffff);
@@ -2664,17 +2670,17 @@ select:focus-visible,
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
-/* Pinned edge columns keep a clean readable width while criteria columns
-   scroll smoothly horizontally instead of squeezing into narrow strips. */
-.comparison-workspace-table thead th:first-child {
-  min-width: 10rem;
+.comparison-workspace-table thead th,
+.comparison-workspace-table tbody th,
+.comparison-workspace-table tbody td {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
-.comparison-workspace-table thead th:not(:first-child):not(:last-child),
-.comparison-workspace-table tbody td:not(.comparison-workspace-score) {
-  min-width: 9.5rem;
+.comparison-workspace-table thead th:first-child {
+  width: 18%;
 }
 .comparison-workspace-table thead th:last-child {
-  min-width: 7.5rem;
+  width: 14%;
 }
 .comparison-workspace-table thead th {
   position: sticky;

@@ -1005,7 +1005,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           role="log"
           aria-live="off"
           aria-label="Chat messages"
-          className="absolute inset-0 overflow-x-clip overflow-y-auto pt-2 pb-8 md:pt-3 select-text flex flex-col justify-start no-native-scrollbar no-scrollbar"
+          className="chat-scroll-container absolute inset-0 overflow-x-clip overflow-y-auto pt-2 pb-8 md:pt-3 select-text flex flex-col justify-start no-native-scrollbar no-scrollbar"
         >
           <div
             ref={contentColumnRef}
