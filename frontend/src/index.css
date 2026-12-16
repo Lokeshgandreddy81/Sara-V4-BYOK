@@ -3004,7 +3004,12 @@ select:focus-visible,
     display: block;
   }
 
-  .has-agent-preview > .chat-empty-main,
+  .has-agent-preview > .chat-empty-main {
+    width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 52%)));
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+
   .chat-preview-split.has-agent-preview .chat-preview-main {
     width: calc(100% - var(--agent-workspace-width, min(var(--agent-preview-width, 560px), 52%)));
     flex: 0 0 auto;
